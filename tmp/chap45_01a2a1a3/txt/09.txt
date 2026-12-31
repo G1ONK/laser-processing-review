@@ -1,0 +1,1012 @@
+Optics & Laser Technology 176 (2024) 110914
+Available online 3 April 2024
+0030-3992/© 2024 Elsevier Ltd. All rights reserved.
+Contents lists available at ScienceDirect
+Optics and Laser Technology
+journal homepage: www.elsevier.com/locate/optlastec
+Full length article
+Cross-modal texture transformer for thermal infrared reference-based
+super-resolution reconstruction
+Yichun Jiang a, Yunqing Liu a,∗, Weida Zhan a, Yanfeng Tang a, Jin Li b, Yanyan Liu a
+a Changchun University of Science and Technology, 130000, Changchun, China
+b Beihang University, School of Instrumentation and Optoelectronic Engineering, Beihang University, 100191, Beijing, China
+A R T I C L E
+I N F O
+Keywords:
+Super-resolution reconstruction
+Deep learning
+Cross modal
+Thermal infrared
+A B S T R A C T
+The Reference-based super-resolution(RefSR) methods add a reference image as an extra information source,
+which effectively resolves the issue of poor reconstruction accuracy resulting from the limited data in single-
+image super-resolution (SISR). However, the significant differences in thermal infrared and visible imaging
+mechanisms and image textures make it challenging to accomplish cross-modal texture matching and transfer.
+To address these issues, we propose a cross-modal texture transfer method for thermal infrared reference
+super-resolution reconstruction. First, we introduce a pre-trained feature encoder based on contrastive learning,
+which equips the encoder with the capability to match textures between thermal infrared and visible images.
+Next, to decrease computational complexity when matching features, we suggest a new sparse feature matching
+approach that regards areas of the image with abundant textures as suitable matching regions. Ultimately, we
+introduce a feature mapping module to identify differences in the distribution between infrared and visible
+images and to remap visible features to the infrared feature distribution. Extensive experiments demonstrate
+that our method effectively transfers textures from visible reference images to infrared images, resulting in
+superior visual effects and evaluation metrics.
+1. Introduction
+Infrared imaging technology is becoming increasingly important in
+areas such as security [1,2], remote sensing [3,4], and autonomous
+driving [5,6] due to its remarkable advantages such as all-weather
+functionality and high resistance to interference. However, infrared
+images often suffer from low resolution and imaging details because of
+restrictions in manufacturing processes and heat dissipation capabilities
+of infrared imaging devices. The research on sensor enhancement tends
+to have a long development cycle, and significant progress in the short
+term is challenging to accomplish. Therefore, in order to recover and
+enhance high-frequency information in infrared images to achieve su-
+perior texture and detail effects, image super-resolution reconstruction
+is widely used.
+Over the past few years, advances have been made in super-
+resolution infrared reconstruction using deep neural networks. These
+methods aim to replace traditional manually designed methods by
+using neural networks to learn the mapping relationship from low-
+resolution to high-resolution thermal infrared images. Nevertheless, in
+the degradation process, numerous high-frequency details in infrared
+images are lost and cannot be restored. Due to the ill-posed nature
+of super-resolution reconstruction, networks using Mean squared error
+∗Corresponding author.
+E-mail addresses: jiangyichun@mails.cust.edu.cn (Y. Jiang), mzlyq@cust.edu.cn (Y. Liu), zhanweida@cust.edu.cn (W. Zhan).
+(MSE) loss tend to generate blurry reconstruction results [7]. Some
+studies have introduced Generative Adversarial Networks (GANs) [8]
+in order to enhance the similarity between the data distribution of
+the output and actual images. However, when there are significant
+dissimilarities between the test and training data, the GAN-induced
+artifacts can significantly affect the accuracy of the reconstruction [9].
+As an alternative paradigm for super-resolution reconstruction,
+Reference-based Super-Resolution (RefSR) has become a research fo-
+cus [10,11]. RefSR transfers textures from a reference image, typically
+a high-resolution, clear image, to the low-resolution image, resulting in
+visually satisfying results. Visible images, with higher pixel and spatial
+resolutions than infrared images, make ideal reference images. This
+suggests that reference-based super-resolution is a viable method for
+achieving infrared super-resolution.
+Most of the previous work in this field has been based on aligned
+infrared and visible images, which greatly reduces the difficulty and
+workload in the super-resolution process [12]. However, acquiring a
+aligned multimodal dataset is challenging. Non-aligned reference super-
+resolution methods have been extensively studied in visible images.
+These methods primarily rely on optical flow or feature matching,
+https://doi.org/10.1016/j.optlastec.2024.110914
+Received 2 November 2023; Received in revised form 14 February 2024; Accepted 26 March 2024
+Optics and Laser Technology 176 (2024) 110914
+2
+Y. Jiang et al.
+which depend on the strong similarity between images. Neverthe-
+less, in the context of cross-modal RefSR, existing methods tend to
+generate more texture matching errors due to significant differences
+between different modalities. Moreover, direct texture transfer dur-
+ing super-resolution can negatively affect the resulting image quality,
+which has not been effectively addressed in current methods. Addition-
+ally, performing dense feature matching becomes slow and inefficient
+when dealing with large input image sizes, which hinders the practical
+application of these methods.
+To address the mentioned issues, we propose a cross-modal tex-
+ture transformer for thermal infrared super-resolution reconstruction.
+We have made three key improvements targeting the major steps
+of reference-based super-resolution, namely, feature encoding, feature
+matching, and feature transfer. Our model is believed to achieve state-
+of-the-art performance in the cross-modal RefSR task for thermal in-
+frared images. Our contributions are outlined below.
+• The proposed feature encoder and pre-training mechanism im-
+proved the accuracy of cross-modal texture matching and effec-
+tively captured relevant visible textures through a contrastive
+learning scheme designed for cross-modal RefSR.
+• The proposed sparse feature matching method based on image
+complexity limits the matching computation to regions with
+richer image texture, effectively reducing the matching space and
+significantly reducing the computational complexity.
+• The proposed texture remapping module alleviates the problem of
+large differences in infrared and visible features by better utilizing
+visible features during the texture transfer process.
+2. Related work
+2.1. Single image super-resolution
+In the field of deep learning-based super-resolution reconstruction,
+single image super-resolution reconstruction (SISR) is the earliest and
+most extensively studied technique. Since the introduction of SRCNN
+by Dong et al. [13], many neural networks have been proposed for
+super-resolution. Initially, most research focused on developing deeper
+and wider networks in an attempt to improve the representational
+capability of the network [14–16]. Inspired by some design princi-
+ples commonly used in other computer vision tasks, such as residual
+learning [17–19], dense connections [20,21], and multi-scale represen-
+tations [22,23], these approaches have been widely adopted in super-
+resolution networks. However, this approach has limited effectiveness
+once the network reaches a certain scale, as the representational capa-
+bility of the network is limited by the size of the dataset, leading to
+diminishing performance gains.
+In recent years, instead of focusing on further improving perfor-
+mance, many studies have shifted their attention to effectively re-
+ducing the number of parameters or computations in networks. The
+main methods include the use of attention mechanisms [24,25], more
+complex feature reuse [26,27], or simplified alternatives to certain
+operations [28]. These methods introduce some basic priors of super-
+resolution tasks into the models, thus avoiding the need for exten-
+sive modeling processes in more complex networks. However, the
+specific principles behind these methods are still unclear. Addition-
+ally, Transformer has been applied in restoration tasks such as super-
+resolution [29,30], with impressive reconstruction performance. This
+approach abandons the convolutional operations used in convolutional
+neural networks and instead employs self-attention mechanisms, giving
+the network stronger representational capabilities. However, it also
+implies the need for extra training datasets [29].
+In addition to improvements in network structures, there is also
+interesting research focusing on visually perceptually driven super-
+resolution methods. Ledig et al. [8] first introduced Generative Ad-
+versarial Networks (GANs) to super-resolution to address the ill-posed
+problem and generate visually plausible high-resolution images. These
+methods focus on building degradation models, which are the core
+issues that guide network training. Some researchers tend to use a
+combination of image processing techniques to simulate real-world
+degradations [31,32], such as blur, noise, or compression. There are
+also works that implicitly model the degradation and reconstruction
+process through CircleGAN [33], which is more in line with real-world
+scenarios, but poses challenges in data acquisition [34,35].
+2.2. Reference-based super-resolution
+Unlike SISR, which only takes a low-resolution (LR) image as in-
+put, RefSR incorporates a reference image to provide effective and
+reliable information for recovering difficult-to-recover textures. Typ-
+ically, LR images and reference images are assumed to have similar
+texture details, and the key challenge is to match these similar tex-
+tures. Early research used convolutional neural network structures and
+methods such as optical flow estimation or spatial transformations.
+Classic approaches include CrossNet [36] and SRNTT [37]. However,
+these methods struggle to maintain network performance in cases
+where there is long-range information dependency or significant dif-
+ferences between images, and optical flow estimation introduces high
+computational complexity.
+Subsequently, methods based on patch matching and feature trans-
+fer have been proposed [37,38], providing new insights for reference-
+based super-resolution. Yang et al. [39] first introduced the idea of us-
+ing transformers in reference-based super-resolution and proposed the
+use of hard attention to solve the feature transfer problem. Lu et al. [40]
+proposed an improved coarse-to-fine feature matching method, which
+effectively reduced the computational complexity of feature matching.
+However, for cross-modal RefSR, feature matching and transfer
+remain challenging. Due to the significant differences between fea-
+tures, image alignment is difficult to achieve. Therefore, existing works
+mostly rely on pre-aligned multimodal images [12,41–44], which im-
+poses strict requirements on the acquisition devices. There are also
+some works that have achieved reference-based super-resolution be-
+tween weakly aligned multimodal images, such as CMSR [45].
+3. Method
+3.1. Network architecture
+The overall structure of our proposed network is shown in Fig. 1.
+It consists of a multi-scale cross-modal feature transfer module and a
+multi-stage super-resolution reconstruction network. In the figure, 𝐼𝐿𝑅
+and 𝐼𝑅𝑒𝑓represent the LR thermal infrared image and reference image,
+respectively. After loading the pre-trained feature encoder in texture
+transfer module, all parts of the network are trained end-to-end.
+The multi-scale cross-modal feature transfer module consists of
+three cross-modal texture transformers at different scales. These trans-
+formers extract and align the texture features of LR and Ref images
+at different scales, allowing us to obtain reference features 𝐹1×
+𝑟𝑒𝑓, 𝐹2×
+𝑟𝑒𝑓,
+and 𝐹4×
+𝑟𝑒𝑓, which are transmitted during the super-resolution process.
+This multi-scale approach allows us to progressively capture and align
+texture details from coarse to fine levels.
+To obtain the final SR output, the LR image is fed into a multi-stage
+super-resolution reconstruction network that performs the necessary
+feature extraction, feature fusion, and image reconstruction. First, the
+LR image undergoes an initial coding by an input head layer consisting
+of two convolutional layers and an activation function, which maps it
+to the corresponding feature space.
+The entire network consists of three stages. At the front end of
+each stage, a feature fusion layer is introduced to merge the infrared
+feature 𝐹𝑖𝑟and the reference feature 𝐹𝑟𝑒𝑓, as shown in Fig. 1(b). This
+module generates a fusion attention map by measuring the differences
+Optics and Laser Technology 176 (2024) 110914
+3
+Y. Jiang et al.
+Fig. 1. The architecture of our proposed network. The green arrow, red arrow, and blue arrow respectively represent the texture source image (visible), reference image (visible),
+and low-resolution image (thermal infrared) that are input to the Cross-Modal Texture Transformer (CMTT).
+Fig. 2. The structure of the cross-modal texture transformer.
+between the features 𝐹𝑟𝑒𝑓and 𝐹𝑖𝑟, enhancing and aggregating more
+representative feature.
+Considering that reusing features at different levels can effectively
+improve the representational capacity of the network, we adopt a dense
+connection structure at all stages to further process the feature maps.
+This allows better information flow and facilitates the extraction of
+more comprehensive and discriminative features.
+3.2. Cross-modal texture transformer
+As is well known, in non-aligned reference-based super-resolution,
+how to search and match relevant image patches between the reference
+image and the low-resolution image is crucial. As shown in Fig. 2,
+we have designed a new scheme for cross-modal texture transfer,
+which includes pre-trained feature encoding, feature matching, feature
+remapping, and feature updating.
+Feature Encoding. We have designed a pre-trained feature encoder
+(PFE) that does not belong to any existing network. It is a neural
+network with 7 convolutional layers, with the kernel size of each filter
+set to 3. Given the significant differences between different modalities,
+we introduce instance normalization to ensure the independence of
+each image instance. We do not intend to use a pre-trained semantic
+feature extractor or to perform joint feature learning from scratch.
+Instead, we use a contrastive learning approach to encourage the PFE
+to capture more accurate texture features at different wavelengths. This
+will be further discussed in the following sections.
+The input infrared image 𝐼𝑖𝑟and its corresponding 𝐼𝑟𝑒𝑓downsam-
+pled version 𝐼𝑟𝑒𝑓↓are separately encoded in the PFE, resulting in the
+query vector Q and the key vector K. Meanwhile, the image 𝐼𝑟𝑒𝑓is
+encoded individually by a network with 5 convolutional layers and 2
+pooling layers, resulting in the value vector V. At different scales, the
+corresponding resolution features are selected as the value vector V.
+This process can be represented as follows:
+𝑄= 𝑓𝑃𝐹𝐸(𝐼𝑖𝑟),
+(1)
+𝐾= 𝑓𝑃𝐹𝐸(𝐼𝑟𝑒𝑓↓),
+(2)
+𝑉= 𝑓𝑣(𝐼𝑟𝑒𝑓),
+(3)
+Afterwards, Q and K are separately unfolded into two sets of patch
+collections. We excluded some pixels at the edges of the image, denoted
+as 𝑞𝑖and 𝑘𝑖(𝑖∈[1, (𝐻−2𝐾)(𝑊−2𝐾)] represents the number of patches,
+and 𝐾represents the depth of the PFE).
+Feature Matching. In previous work, intensive feature search and
+matching were performed on images, which had high computational
+complexity and inefficiency. Therefore, we propose a sparse feature
+matching approach based on the complexity of the image structure, as
+shown in Fig. 3. This approach is based on the intuitive assumption
+that regions with more complex structures tend to lose high-frequency
+information and thus require feature transfer for restoration.
+In the implementation, we simplify the complexity of the image
+structure by computing the local variances 𝜎𝑖𝑟and 𝜎𝑟𝑒𝑓of the images
+𝐼𝑖𝑟and 𝐼𝑟𝑒𝑓. We then decompose the local standard deviation matrix
+into two sets of voting values, 𝑠𝑖
+𝑖𝑟(𝑖∈[1, (𝐻−2𝐾)(𝑊−2𝐾)]) and
+𝑠𝑗
+𝑣𝑖𝑠(𝑗∈[1, (𝐻−2𝐾)(𝑊−2𝐾)]). We then set a threshold to filter
+Optics and Laser Technology 176 (2024) 110914
+4
+Y. Jiang et al.
+Fig. 3. The process of sparse feature matching.
+Fig. 4. The structure of the feature remapping module. To simplify the representation,
+we omitted the calculation process of mean and standard deviation for transferred
+features, and directly used them in the figure.
+out potential matching regions, which can be manually adjusted to
+balance computational speed and reconstruction accuracy. Through the
+thresholding process, we obtain the corresponding indices 𝑚𝑖𝑟and 𝑚𝑣𝑖𝑠
+of the search regions in the infrared and reference images. This process
+can be represented as follows:
+𝑚𝑖𝑟= {𝑖|𝑠𝑖
+𝑖𝑟> 𝜂, 𝑖∈[1, (𝐻−2𝐾)(𝑊−2𝐾)]},
+(4)
+𝑚𝑣𝑖𝑠= {𝑗|𝑠𝑗
+𝑣𝑖𝑠> 𝜀, 𝑗∈[1, (𝐻−2𝐾)(𝑊−2𝐾)]},
+(5)
+where the index value of the 𝑘th highest value in 𝑠𝑖
+𝑣𝑖𝑠is denoted as 𝜀.
+We set 𝑘to 1.2 times the length of 𝑚𝑖𝑟. According to this index, we
+were able to effectively reduce the search space and obtain new sets
+of patcheŝ 𝑞𝑖(𝑖∈𝑚𝑖𝑟) and̂ 𝑘𝑗(𝑗∈𝑚𝑣𝑖𝑠) for the Q and K, respectively.
+Based on this, we calculated the cosine similarity between each patch
+in̂ 𝑞𝑖and̂ 𝑘𝑗to characterize their correlation, resulting in the cosine
+similarity matrix 𝑅𝑖,𝑗:
+𝑅𝑖,𝑗=
+⟨̂
+𝑞𝑖
+‖‖̂𝑞𝑖‖‖
+,̂
+𝑘𝑗
+‖‖‖̂𝑘𝑗
+‖‖‖
+⟩
+.
+(6)
+After this step, the patch matching indices 𝐷𝑖(𝑖∈𝑚𝑖𝑟) and their
+matching confidence scores 𝐶𝑖(𝑖∈𝑚𝑖𝑟) between the LR image and
+reference image are obtained. The index 𝐷𝑛of the 𝑛𝑡ℎpatch in the LR
+image can be calculated using the following formula:
+𝐷𝑛= arg max
+𝑗
+𝑅𝑛,𝑗.
+(7)
+The formula to calculate the confidence score 𝐶𝑛for the index of
+the 𝑛𝑡ℎpatch in the LR image is as follows:
+𝐶𝑛= max
+𝑗
+𝑅𝑛,𝑗.
+(8)
+Reference Feature Remapping. We transfer the corresponding
+encoded features from the reference image starting from the respective
+positions based on the indices. For the 𝑛𝑡ℎpatch in the LR image, the
+operation to obtain its transmitted feature 𝑡𝑛can be represented as:
+𝑡𝑛= 𝑣𝐷𝑛.
+(9)
+The specific structure of the feature remapping module is shown in
+Fig. 4, which is primarily designed to remap the transmitted features
+to match the infrared features. Inspired by methods like AdaIN [46],
+we consider the differences in feature distributions between infrared
+and visible images as statistical differences in the transmitted features,
+mainly in terms of channel-wise mean and standard deviation. First, we
+transform the transmitted feature 𝑡𝑖into a feature map representation
+𝐹𝑡∈𝐹𝐶×𝐻×𝑊. Then we combine it with the input infrared feature
+𝐹𝑖𝑟as input to this module. Not all textures have the same importance
+during the transfer process, so direct remapping is not feasible. To solve
+this problem, we introduce the previously obtained confidence indices
+𝐶to adaptively normalize the input features. This operation can be
+represented as:
+𝐹′
+𝑡= 𝑓2
+𝑐𝑜𝑛𝑣(𝐹𝑡⊙𝑓1
+𝑐𝑜𝑛𝑣(𝐶)),
+(10)
+𝐹′
+𝑖𝑟= 𝑓3
+𝑐𝑜𝑛𝑣(𝐹𝑡⊙𝑓1
+𝑐𝑜𝑛𝑣(𝐶)),
+(11)
+where 𝑓𝑐𝑜𝑛𝑣represents the convolutional layer. We normalize the trans-
+fer feature 𝐹′𝑡, which can be expressed as:̃
+𝐹𝑡=
+𝐹′𝑡−𝜇𝐹′𝑡
+𝜎𝐹′𝑡
+,
+(12)
+where 𝜇𝐹′𝑡∈𝐹𝐶×1×1 and 𝜎𝐹′𝑡∈𝐹𝐶×1×1 are the mean and standard
+deviation of 𝐹𝑡. Meanwhile, we obtain the mean and standard deviation
+of the infrared features in different channels, 𝜇𝐹′𝑖𝑟and 𝜎𝐹′𝑖𝑟. Then,
+we concatenate the mean and standard deviation of the two feature
+sets and pass them through two MLP layers for adaptive adjustment,
+obtaining the remapping parameters 𝜇and 𝜎. This process can be
+represented as:
+𝜇= 𝑓1
+𝑚𝑙𝑝([𝜇𝐹′𝑡, 𝜇𝐹′𝑖𝑟]),
+(13)
+𝜎= 𝑓2
+𝑚𝑙𝑝([𝜎𝐹′𝑡, 𝜎𝐹′𝑖𝑟]),
+(14)
+where 𝑓𝑚𝑙𝑝represents the multi-layer perceptron. Finally, we remap the
+normalized transfer features to obtain the output reference features.
+𝐹𝑟𝑒𝑓= 𝜎⋅̃ 𝐹𝑡+ 𝜇.
+(15)
+3.3. The pretraining method of feature encoder
+Previous work on texture transfer often uses a VGG network pre-
+trained on ImageNet, or directly trains a module end-to-end. Con-
+sidering that pre-trained networks are trained on visible datasets, it
+is feasible and appropriate to perform feature encoding within the
+same modality, especially in visible images. However, in the process
+of texture transfer between different modalities, there are significant
+differences in the encoded features. This approach can lead to more
+matching errors and a sharp decrease in reconstruction accuracy. In
+addition, we have observed that even with continuous optimization of
+the module in subsequent training processes, pre-trained weights only
+slightly accelerate the optimization, but hardly yield any performance
+gains.
+The training process of the proposed PFE is illustrated in Fig. 5.
+Firstly, we collected a small-scale dataset of infrared-visible image
+pairs, which contains rich common features, for pre-training the PFE.
+Due to the need for subsequent positive and negative sample partition-
+ing, it is necessary to perform registration processing on the dataset
+Optics and Laser Technology 176 (2024) 110914
+5
+Y. Jiang et al.
+Fig. 5. The pre-training process of the feature encoder. The vectors representing the images as positive samples were identified with the same color.
+to spatially align the corresponding features. During each iteration
+of training, we randomly select image blocks {𝑝1
+𝑖𝑟, 𝑝2
+𝑖𝑟, … , 𝑝𝑁
+𝑖𝑟
+} and
+{𝑝1
+𝑣𝑖𝑠, 𝑝2
+𝑣𝑖𝑠, … , 𝑝𝑁
+𝑣𝑖𝑠
+} of size (2𝐾+1)×(2𝐾+1) from a pair of images 𝐻×𝑊
+and {𝐼𝑖𝑟, 𝐼𝑣𝑖𝑠
+} of size 𝐻× 𝑊. To ensure the stability of training, we
+removed samples from the image block set that were too close or too
+smooth. Then, these image blocks were simultaneously inputted into
+the encoder, creating feature vector representations {𝑣1
+𝑖𝑟, 𝑣2
+𝑖𝑟, … , 𝑣𝑁
+𝑖𝑟
+}
+and {𝑣1
+𝑣𝑖𝑠, 𝑣2
+𝑣𝑖𝑠, … , 𝑣𝑁
+𝑣𝑖𝑠
+} for the images. This process can be represented
+by the following equation:
+𝑣𝑖
+𝑖𝑟= 𝑃𝐹𝐸(𝑝𝑖
+𝑖𝑟),
+(16)
+𝑣𝑖
+𝑣𝑖𝑠= 𝑃𝐹𝐸(𝑝𝑖
+𝑣𝑖𝑠).
+(17)
+Due to the registration of the training dataset, feature vectors at the
+same positions are treated as positive samples to maximize their prox-
+imity in spatial correlation. Conversely, vectors at different positions
+are considered negative samples, and we strive to place them as far
+apart as possible in the feature space. It is worth noting that spatial
+distortions often exist between thermal infrared and visible images,
+which is particularly common in non-paired data collected in practice.
+However, in order to accurately classify positive and negative samples,
+the pre-training dataset we used is strictly aligned, thus requiring en-
+hanced generalization capability of PFE. During the pre-training of PFE,
+we applied slight perspective transformations to the captured image
+patches in order to simulate the distortions in real-world scenarios.
+This was done to train PFE to adapt to these artificially introduced
+feature distortions. In order to train the model, we utilize the infoNCE
+Loss [47], which is expressed through the following formula:
+𝐿= −log
+exp(𝑠𝑖𝑚(𝑣𝑖
+𝑖𝑟, 𝑣𝑖
+𝑣𝑖𝑠)∕𝜏)
+∑𝑁
+𝑖=11[𝑖≠𝑗] exp(𝑠𝑖𝑚(𝑣𝑖
+𝑖𝑟, 𝑣𝑗
+𝑣𝑖𝑠)∕𝜏)
+,
+(18)
+where 𝑠𝑖𝑚(⋅) is a similarity metric function, in our case, we use cosine
+similarity 𝑠𝑖𝑚(𝑥, 𝑦) = 𝑥𝑇𝑦∕(‖𝑥‖ ⋅‖𝑦‖). After training the PFE to conver-
+gence, we embed it into the super-resolution network. For further joint
+optimization, we do not freeze its weight parameters.
+3.4. Loss function
+To train our proposed network, it is necessary to assess the similarity
+between the network’s output and the Ground Truth (GT), aiming to
+effectively restore the thermal radiation information of the infrared
+image. We employ a hybrid loss function that encompasses intensity
+loss, adversarial loss, and perceptual loss.
+The reconstruction loss is designed to recover the pixel value infor-
+mation of the infrared image. For the intensity loss, we utilize the Mean
+Absolute Error (MAE). Given a training sample pair {𝐼𝑖𝑟, 𝐼𝑟𝑒𝑓, 𝐼𝐺𝑇},
+where 𝐼𝑖𝑟, 𝐼𝑟𝑒𝑓and 𝐼𝐺𝑇represent the LR version of the thermal infrared
+image, the visible image as the reference, and the HR version of the
+thermal infrared image, respectively. The reconstruction loss can be
+expressed as follows:
+𝐿𝑟𝑒𝑐(𝜃𝑠) = 1
+𝑁
+|||𝐺(𝐼𝑖𝑟, 𝐼𝑟𝑒𝑓|𝜃𝑠) −𝐼𝐺𝑇
+||| ,
+(19)
+where 𝐺(⋅, ⋅) represents the network model proposed in this paper,
+while 𝜃𝑠represents the weight parameters of the network model.
+Due to the high weighting of low-frequency components in the loss
+function and the ill-posed nature of the super-resolution problem, using
+only reconstruction loss during training will result in more blurriness
+and artifacts in the reconstructed images, leading to a decrease in
+visual quality. Therefore, we introduce adversarial loss to model the
+data distribution of real thermal infrared images, thus guiding the
+super-resolution network to generate more realistic SR infrared images.
+Additionally, we employ perceptual loss to enhance important details
+in the images, improving the overall visual effect. The adversarial loss
+and perceptual loss can be expressed as follows.
+𝐿𝑎𝑑𝑣(𝜃𝑠) = 1
+𝑁
+‖‖‖1 −𝐷(𝐺(𝐼𝑖𝑟, 𝐼𝑟𝑒𝑓|𝜃𝑠))‖‖‖
+2
+,
+(20)
+𝐿𝑝𝑒𝑟(𝜃𝑠) = 1
+𝑁
+∑
+𝑗∈𝛺
+‖‖‖𝜑𝑗(𝐺(𝐼𝑖𝑟, 𝐼𝑟𝑒𝑓|𝜃𝑠)) −𝜑𝑗(𝐼𝐺𝑇)‖‖‖
+2
+,
+(21)
+where 𝐷(⋅) represents the discriminator network, while 𝜑𝑗(⋅) represents
+the feature maps from the 𝑗th layer of the VGG19 network. The hybrid
+loss we used can be represented by the following equation:
+𝐿𝑡𝑜𝑡𝑎𝑙(𝜃𝑠) = 𝜆𝑟𝑒𝑐𝐿𝑟𝑒𝑐(𝜃𝑠) + 𝜆𝑝𝑒𝑟𝐿𝑝𝑒𝑟(𝜃𝑠) + 𝜆𝑎𝑑𝑣𝐿𝑎𝑑𝑣(𝜃𝑠).
+(22)
+Our ultimate goal is to minimize the hybrid loss value and obtain the
+corresponding network parameter weights, as shown in the following
+equation:̂
+𝜃𝑠= arg min𝜃𝑠𝐿𝑡𝑜𝑡𝑙𝑎𝑙(𝜃𝑠).
+(23)
+4. Experiment
+4.1. Dataset settings
+To evaluate the effectiveness and advanced nature of our approach,
+we conducted comparative and ablation experiments. For infrared visi-
+ble reference super-resolution tasks, there is currently no widely avail-
+able general-purpose dataset. Therefore, we took the following steps
+Optics and Laser Technology 176 (2024) 110914
+6
+Y. Jiang et al.
+Fig. 6. Visualization of a subset of samples in the dataset.
+Table 1
+PSNR/SSIM comparison among different SR methods on testing datasets. Methods are
+grouped by normal SISR (Normal), GANs and RefSR. The best and the second best
+results are colored in red and blue.
+Methods
+Type
+Parameters
+PSNR
+SSIM
+SRCNN
+Normal
+–
+30.15
+0.7268
+RCAN
+Normal
+16M
+31.02
+0.7925
+EDSR
+Normal
+43M
+31.21
+0.8312
+SRGAN
+GAN
+20M
+27.64
+0.6654
+Real-ESRGAN
+GAN
+60M
+27.45
+0.6585
+TTSR
+Reference
+6M
+28.03
+0.7168
+TTSR-rec
+Reference
+6M
+31.53
+0.8215
+MASA-SR
+Reference
+4M
+28.31
+0.7374
+MASA-SR-rec
+Reference
+4M
+31.37
+0.8227
+Ours
+Reference
+3M
+28.44
+0.7408
+Ours-rec
+Reference
+3M
+31.87
+0.8529
+to construct our dataset. We obtained a portion of infrared-visible
+image pairs from FLIR, totaling 2823 pairs. These image pairs are
+typically from the same or similar scenes but exhibit significant spatial
+misalignment. To increase the diversity of the dataset, we also set up
+an image collection platform and gathered non-aligned infrared and
+visible images from multiple scenes, totaling 1152 pairs. To illustrate
+the content of the dataset, we show some example images in Fig. 6.
+During the evaluation, we used 100 pairs of images as the test dataset,
+while the remaining 3875 pairs were used to train our model. This
+partitioning allowed us to comprehensively assess the performance and
+robustness of our method. Following the standard protocol for RefSR,
+we define the HR thermal infrared images obtained from the infrared
+camera as the Ground Truth. LR images are obtained through bicubic
+downscaling from the HR images.
+Both the generator and discriminator were optimized using the
+ADAM optimizer, with parameters set as 𝛽1 = 0.9, 𝛽2 = 0.999 and
+𝜀= 10−8. During the training process, the initial learning rate was set
+to 5e–4, and a total of 100 epochs were trained, with the learning rate
+reduced to 0.1 every 50 epochs. For the training data, we segmented the
+test images into 256 × 256 image patches and set a MiniBatch size of
+16, considering the storage capacity limitations of the testing platform.
+4.2. Comparative experiments
+To evaluate the superiority of our method, we performed compar-
+ative experiments with SISR and RefSR methods. In SISR, we selected
+not only basic methods but also some visually impressive GANs meth-
+ods, including SRCNN [13], RCAN [24], EDSR [15], SRGAN [8], and
+Real-ESRGAN [31]. RefSR methods are mostly designed for visible
+images, but we chose two methods, TTSR [39] and MASA-SR [40],
+that can be applied to infrared images. Both represent the most ad-
+vanced reference-based super-resolution techniques currently available.
+All evaluations were performed with a scale factor of 4× between low
+and high-resolution images.
+To ensure a fair comparison, we used the hyperparameters provided
+by the original authors for all methods and trained and tested them
+on the same dataset. The test results are reported as the average
+performance across all test images. For a visual comparison, we first
+present the performance of all methods on the test dataset, as shown
+in Table 1. We utilized commonly used evaluation metrics in super-
+resolution reconstruction, namely SSIM [48] and PSNR, to assess the
+performance of different methods. The best and second best values are
+highlighted in red and blue, respectively. It is well-known that networks
+trained with adversarial losses tend to have lower SSIM and PSNR
+scores but produce better visual results. Therefore, we also included
+a version of all RefSR methods trained only with reconstruction loss,
+denoted with the suffix ‘‘rec’’ in the table. From the Table 1, it can
+be observed that our method outperforms all comparative methods in
+terms of PSNR and SSIM, while also having the fewest parameters. This
+indicates that our method possesses strong reconstruction capabilities
+and can effectively utilize the useful information in the visible modality
+compared to other RefSR methods.
+Next, we evaluated the visual quality of the reconstructed images
+produced by each method, as shown in Fig. 7. In order to demon-
+strate the optimal visual performance of each method, the versions of
+Real-ESRGAN, TTSR, MASA-SR, and our method used for qualitative
+comparison are all trained with adversarial loss. Due to the limited
+number of infrared image samples and their homogeneous textures,
+traditional SISR methods, even with the use of generative adversarial
+learning, still suffer from severe blurring and artifacts. This indicates
+that relying solely on training to embed prior knowledge in the weight
+parameters is unreliable for super-resolution tasks, mainly due to the
+incomplete and sparse sampling of the real world. On the other hand,
+RefSR methods show some improvement in image quality. However,
+methods developed for visible images, such as TTSR and MASA-SR,
+do not perform well in cross-modal texture transfer, resulting in in-
+correct textures or significant artifacts. Compared to other methods,
+our approach shows superior and more accurate visual performance,
+especially in the restoration of fine textures.
+Finally, considering the extensive use of thermal infrared imagery in
+night vision, it is essential to assess the generalization ability of our pro-
+posed Cross-Modal Texture Transformer for nighttime scenes. Both the
+training and testing datasets utilized in this research include nighttime
+scenes. Accordingly, we randomly selected two scenes for comparative
+analysis, as depicted in Fig. 8. The nighttime visible images noticeably
+suffer from reduced clarity and contrast, which present substantial
+challenges for RefSR methods. Obviously, the images reconstructed
+by TTSR and MASA-SR are more distorted and erroneous due to the
+decrease in the quality of visible reference images. It is evident that the
+reconstructed images by TTSR and MASA-SR lack details and exhibit
+distortions and errors. In sharp contrast, our method demonstrates ex-
+cellent robustness under nighttime conditions, enabling more proficient
+extraction and transfer of shared features from reference images, thus
+achieving more accurate reconstruction results and enhanced visual
+effects.
+4.3. Ablation study
+To evaluate the effectiveness of the improvements made, we con-
+ducted a series of extensive ablation experiments. These experiments
+focused primarily on analyzing the feature encoder, sparse feature
+matching scheme, and reference feature remapping within the feature
+transfer module.
+Analysis of Feature Encoders. To validate the effectiveness and
+characteristics of the PFE and its pretraining scheme employed, we
+compared four different approaches. Scheme A utilized partial convolu-
+tional layers of the VGG classification network. Scheme B utilized par-
+tial convolutional layers of a VGG classifier pretrained on the ImageNet
+dataset. In Scheme C, we employed the PFE without any pretraining.
+Scheme D utilized the PFE and underwent the contrastive learning
+method proposed earlier, as described.
+The final network performance for the four schemes is shown in
+Table 2. Whether it is the VGG network or our encoder without pre-
+training, the performance does not differ significantly. Additionally, the
+Optics and Laser Technology 176 (2024) 110914
+7
+Y. Jiang et al.
+Fig. 7. Visual comparison of SR results using different methods on the dataset. Zoom in for best view.
+VGG encoder with pre-training for classification tasks does not show a
+significant improvement compared to the VGG encoder without pre-
+training. However, as shown in Fig. 9(a), we found that pre-training
+for the classification task helps to accelerate subsequent optimization,
+possibly due to the activation of certain texture feature representations
+in the classification network. Furthermore, by employing our proposed
+contrastive learning pre-training approach, not only did we effectively
+improve the final performance, but as shown in Fig. 9(b), it also accel-
+erated the convergence speed during network training. This indicates
+that our proposed PFE and its pre-training method are reasonable and
+effective.
+Analysis of Sparse Feature Matching. We proposed sparse feature
+matching with the aim of improving the issue of excessive computa-
+tional resources during feature matching. There are two questions here.
+Firstly, how should we determine the values of the hyperparameters,
+specifically the threshold? Secondly, does this mechanism have any
+negative impact on performance, and how much computational load
+does it reduce?
+We analyze the first question regarding the threshold 𝜂. There are
+two possible approaches to determine its value: using a fixed STD
+Table 2
+The impact of threshold selection for different sparse feature matching on network
+performance.
+Methods
+Type
+Pretraining
+PSNR
+SSIM
+Scheme A
+VGG
+w/o
+31.77
+0.8485
+Scheme B
+VGG
+Classification
+31.79
+0.8497
+Scheme C
+PFE
+w/o
+31.73
+0.8479
+Scheme D
+PFE
+Contrastive learning
+31.87
+0.8529
+threshold or a proportional threshold. The fixed STD threshold refers to
+setting a specific value for the STD threshold. In the feature selection
+mechanism, all feature vectors with STD greater than this threshold are
+adaptively selected. The number of selected feature vectors can vary for
+different images. On the other hand, the proportion threshold selects a
+fixed proportion of the most complex feature vectors for each image.
+For inputs with the same resolution, the number of selected feature
+vectors remains constant for each selection.
+For the purpose of observation, we removed the sparse feature
+matching mechanism and considered the performance of the network
+as the baseline. The comparison of the four schemes is shown in Fig. 10,
+Optics and Laser Technology 176 (2024) 110914
+8
+Y. Jiang et al.
+Fig. 8. Visual comparison of SR results using different methods under Nighttime Scenes. Zoom in for best view.
+Fig. 9. The curve of the variation accuracy for different encoders and pre-training
+methods during training.
+Table 3
+Ablation study on the feature remapping module.
+Methods
+FRM
+PSNR
+SSIM
+Scheme A
+w/o
+31.69
+0.8452
+Scheme B
+w/
+31.87
+0.8529
+where we present their computational complexity and performance on
+the test dataset. From the graph, we can see that for a low threshold,
+the performance of the two thresholds is close to the baseline. This
+indicates that there is indeed significant redundancy in the feature
+matching process, and our assumption about the basic relationship be-
+tween image complexity and texture transfer requirements holds true.
+However, as the threshold continues to decrease, there is a significant
+degradation in performance. We have chosen an optimal balance point
+for both thresholds. By comparing the performance of the two schemes,
+we found that although they are similar in terms of computational com-
+plexity and performance, considering the larger STD threshold range in
+practical use (especially when there is significant complexity difference
+between images), the proportion threshold is more stable compared to
+the STD threshold. Therefore, we finally chose the proportion threshold
+and the adaptively adjusted threshold 𝜂to select 40% of the candidate
+regions.
+Analysis of reference feature remapping. As shown in Table 3, we
+also explored the effectiveness and characteristics of the feature remap-
+ping mechanism. We labeled the full texture transformer as Scheme
+A, and the one without the feature remapping module as Scheme B.
+Considering the small number of parameters and low computational
+complexity of this module, any performance changes resulting from the
+reduction in the number of learnable parameters and computational
+complexity can be disregarded. By comparing the final performance of
+the two schemes, we found that this module can effectively improve
+the performance of the network, indicating that our proposed feature
+remapping module can improve the texture transfer effect.
+We also observed the effect of feature transformation. We selected
+a pair of aligned infrared and visible images and fed them directly
+into the remapping module after encoding. The comparison of feature
+maps before and after remapping for the reference features is shown
+in Fig. 11, which demonstrates that feature remapping can effectively
+align the infrared and visible features. In Fig. 12, we show the visual
+differences in image resolution with and without the feature remapping
+Optics and Laser Technology 176 (2024) 110914
+9
+Y. Jiang et al.
+Fig. 10. Influence of different threshold of sparse feature matching on PSNR and FLOPS.
+Fig. 11. Visualization of feature maps before and after feature mapping. We applied a
+colormap to different feature vectors, where similar feature vectors are assigned similar
+color mappings.
+Fig. 12. Ablation study on the feature remapping module. Zoom in for best view.
+module. It can be observed that the addition of the Feature Remapping
+module significantly improves certain texture details. This is because
+during the feature transfer process, the differences in feature distribu-
+tion between different modal images are reduced, thereby improving
+the accuracy of the texture transfer.
+5. Conclusion
+In this paper, we propose a novel cross-modal texture transformer
+for non-aligned infrared reference super-resolution task, which enables
+the transfer of useful texture details from visible images to infrared
+images. In this cross-modal texture transfer, we design a new feature
+encoder and its contrastive learning-based pre-training method, which
+effectively enhances the texture matching capability between infrared
+and visible images and accelerates the training process of the network.
+We also introduce a remapping module for the transfer of visible
+features to account for the differences in feature distribution between
+different modal images and better utilize the transferred features. In ad-
+dition, we constrain the potential space for feature matching to reduce
+the computational complexity during similarity measurement. Exten-
+sive experimental results demonstrate the superiority of our approach
+in terms of reconstruction accuracy, visual quality, and parameter
+efficiency compared to other state-of-the-art methods.
+CRediT authorship contribution statement
+Yichun Jiang: Conceptualization, Data curation, Formal analysis,
+Methodology, Software, Visualization, Writing – original draft, Writing
+– review & editing. Yunqing Liu: Conceptualization, Methodology,
+Project administration, Supervision. Weida Zhan: Formal analysis,
+Funding acquisition, Investigation. Yanfeng Tang: Validation, Visu-
+alization, Writing – review & editing. Jin Li: Resources, Validation.
+Yanyan Liu: Formal analysis, Investigation, Resources.
+Declaration of competing interest
+The authors declare that they have no known competing finan-
+cial interests or personal relationships that could have appeared to
+influence the work reported in this paper.
+Optics and Laser Technology 176 (2024) 110914
+10
+Y. Jiang et al.
+Data availability
+Data will be made available on request.
+Acknowledgments
+This study was supported by the Chongqing Natural Science Foun-
+dation, China (CSTB2022NSCQ-MSX1071).
+References
+[1] Qianjin Yu, Yinchao Ma, Jianfeng He, Dawei Yang, Tianzhu Zhang, A unified
+transformer based tracker for anti-UAV tracking, in: Proceedings of the IEEE/CVF
+Conference on Computer Vision and Pattern Recognition, 2023, pp. 3035–3045.
+[2] Michal Shimoni, Rob Haelterman, Christiaan Perneel, Hypersectral imaging for
+military and security applications: Combining myriad processing and sensing
+techniques, IEEE Geosci. Remote Sens. Mag. 7 (2) (2019) 101–117.
+[3] Max Gerhards, Martin Schlerf, Kaniska Mallick, Thomas Udelhoven, Challenges
+and future perspectives of multi-/hyperspectral thermal infrared remote sensing
+for crop water-stress detection: A review, Remote Sens. 11 (10) (2019) 1240.
+[4] Yi Xiao, Qiangqiang Yuan, Kui Jiang, Jiang He, Yuan Wang, Liangpei Zhang,
+From degrade to upgrade: Learning a self-supervised degradation guided adaptive
+network for blind remote sensing image super-resolution, Inf. Fusion 96 (2023)
+297–311.
+[5] Xuerui Dai, Xue Yuan, Xueye Wei, TIRNet: Object detection in thermal infrared
+images for autonomous driving, Appl. Intell. 51 (2021) 1244–1261.
+[6] Ukcheol Shin, Jinsun Park, In So Kweon, Deep depth estimation from thermal
+image, in: Proceedings of the IEEE/CVF Conference on Computer Vision and
+Pattern Recognition, 2023, pp. 1043–1053.
+[7] Hang Zhao, Orazio Gallo, Iuri Frosio, Jan Kautz, Loss functions for image
+restoration with neural networks, IEEE Trans. Comput. Imaging 3 (1) (2016)
+47–57.
+[8] Christian Ledig, Lucas Theis, Ferenc Huszár, Jose Caballero, Andrew Cunning-
+ham, Alejandro Acosta, Andrew Aitken, Alykhan Tejani, Johannes Totz, Zehan
+Wang, et al., Photo-realistic single image super-resolution using a generative
+adversarial network, in: Proceedings of the IEEE Conference on Computer Vision
+and Pattern Recognition, 2017, pp. 4681–4690.
+[9] Mengyao Zhai, Lei Chen, Frederick Tung, Jiawei He, Megha Nawhal, Greg
+Mori, Lifelong gan: Continual learning for conditional image generation, in:
+Proceedings of the IEEE/CVF International Conference on Computer Vision,
+2019, pp. 2759–2768.
+[10] Yang Tan, Haitian Zheng, Yinheng Zhu, Xiaoyun Yuan, Xing Lin, David
+Brady, Lu Fang, Crossnet++: Cross-scale large-parallax warping for reference-
+based super-resolution, IEEE Trans. Pattern Anal. Mach. Intell. 43 (12) (2020)
+4291–4305.
+[11] Yuemei Zhou, Gaochang Wu, Ying Fu, Kun Li, Yebin Liu, Cross-mpi: Cross-scale
+stereo for image super-resolution using multiplane images, in: Proceedings of the
+IEEE/CVF Conference on Computer Vision and Pattern Recognition, 2021, pp.
+14842–14851.
+[12] Bowen Wang, Yan Zou, Linfei Zhang, Yuhai Li, Qian Chen, Chao Zuo, Multimodal
+super-resolution reconstruction of infrared and visible images via deep learning,
+Opt. Lasers Eng. 156 (2022) 107078.
+[13] Chao Dong, Chen Change Loy, Kaiming He, Xiaoou Tang, Learning a deep
+convolutional network for image super-resolution, in: Computer Vision–ECCV
+2014: 13th European Conference, Zurich, Switzerland, September 6-12, 2014,
+Proceedings, Part IV 13, Springer, 2014, pp. 184–199.
+[14] Jiwon Kim, Jung Kwon Lee, Kyoung Mu Lee, Accurate image super-resolution
+using very deep convolutional networks, in: Proceedings of the IEEE Conference
+on Computer Vision and Pattern Recognition, 2016, pp. 1646–1654.
+[15] Bee Lim, Sanghyun Son, Heewon Kim, Seungjun Nah, Kyoung Mu Lee, Enhanced
+deep residual networks for single image super-resolution, in: Proceedings of the
+IEEE Conference on Computer Vision and Pattern Recognition Workshops, 2017,
+pp. 136–144.
+[16] Yulun Zhang, Yapeng Tian, Yu Kong, Bineng Zhong, Yun Fu, Residual dense
+network for image super-resolution, in: Proceedings of the IEEE Conference on
+Computer Vision and Pattern Recognition, 2018, pp. 2472–2481.
+[17] Yan Zou, Linfei Zhang, Chengqian Liu, Bowen Wang, Yan Hu, Qian Chen, Super-
+resolution reconstruction of infrared images based on a convolutional neural
+network with skip connections, Opt. Lasers Eng. 146 (2021) 106717.
+[18] Fangyuan Kong, Mingxi Li, Songwei Liu, Ding Liu, Jingwen He, Yang Bai,
+Fangmin Chen, Lean Fu, Residual local feature network for efficient super-
+resolution, in: Proceedings of the IEEE/CVF Conference on Computer Vision and
+Pattern Recognition, 2022, pp. 766–776.
+[19] Yichun Jiang, Yunqing Liu, Weida Zhan, Depeng Zhu, Lightweight dual-stream
+residual network for single image super-resolution, IEEE Access 9 (2021)
+129890–129901.
+[20] Juncheng Li, Faming Fang, Jiaqian Li, Kangfu Mei, Guixu Zhang, MDCN: Multi-
+scale dense cross network for image super-resolution, IEEE Trans. Circuits Syst.
+Video Technol. 31 (7) (2020) 2547–2561.
+[21] Saeed Anwar, Nick Barnes, Densely residual laplacian super-resolution, IEEE
+Trans. Pattern Anal. Mach. Intell. 44 (3) (2020) 1192–1204.
+[22] Juncheng Li, Faming Fang, Kangfu Mei, Guixu Zhang, Multi-scale residual
+network for image super-resolution, in: Proceedings of the European Conference
+on Computer Vision, ECCV, 2018, pp. 517–532.
+[23] Xiang Lv, Changzhong Wang, Xiaodong Fan, Qiangkui Leng, Xiaoli Jiang, A novel
+image super-resolution algorithm based on multi-scale dense recursive fusion
+network, Neurocomputing 489 (2022) 98–111.
+[24] Yulun Zhang, Kunpeng Li, Kai Li, Lichen Wang, Bineng Zhong, Yun Fu,
+Image super-resolution using very deep residual channel attention networks, in:
+Proceedings of the European Conference on Computer Vision, ECCV, 2018, pp.
+286–301.
+[25] Hengyuan Zhao, Xiangtao Kong, Jingwen He, Yu Qiao, Chao Dong, Efficient
+image super-resolution using pixel attention, in: Computer Vision–ECCV 2020
+Workshops: Glasgow, UK, August 23–28, 2020, Proceedings, Part III 16, Springer,
+2020, pp. 56–72.
+[26] Biao Li, Bo Wang, Jiabin Liu, Zhiquan Qi, Yong Shi, S-lwsr: Super lightweight
+super-resolution network, IEEE Trans. Image Process. 29 (2020) 8368–8380.
+[27] Zheng Hui, Xinbo Gao, Yunchu Yang, Xiumei Wang, Lightweight image super-
+resolution with information multi-distillation network, in: Proceedings of the
+27th Acm International Conference on Multimedia, 2019, pp. 2024–2032.
+[28] Gaodian Zhou, Weitao Chen, Qianshan Gui, Xianju Li, Lizhe Wang, Split
+depth-wise separable graph-convolution network for road extraction in complex
+environments from high-resolution remote-sensing images, IEEE Trans. Geosci.
+Remote Sens. 60 (2021) 1–15.
+[29] Hanting Chen, Yunhe Wang, Tianyu Guo, Chang Xu, Yiping Deng, Zhenhua
+Liu, Siwei Ma, Chunjing Xu, Chao Xu, Wen Gao, Pre-trained image processing
+transformer, in: Proceedings of the IEEE/CVF Conference on Computer Vision
+and Pattern Recognition, 2021, pp. 12299–12310.
+[30] Jingyun Liang, Jiezhang Cao, Guolei Sun, Kai Zhang, Luc Van Gool, Radu
+Timofte, Swinir: Image restoration using swin transformer, in: Proceedings of the
+IEEE/CVF International Conference on Computer Vision, 2021, pp. 1833–1844.
+[31] Xintao Wang, Liangbin Xie, Chao Dong, Ying Shan, Real-esrgan: Training real-
+world blind super-resolution with pure synthetic data, in: Proceedings of the
+IEEE/CVF International Conference on Computer Vision, 2021, pp. 1905–1914.
+[32] Kai Zhang, Jingyun Liang, Luc Van Gool, Radu Timofte, Designing a practical
+degradation model for deep blind image super-resolution, in: Proceedings of the
+IEEE/CVF International Conference on Computer Vision, 2021, pp. 4791–4800.
+[33] Woohyeon Shim, Minsu Cho, CircleGAN: generative adversarial learning across
+spherical circles, Adv. Neural Inf. Process. Syst. 33 (2020) 21081–21091.
+[34] Yuan Yuan, Siyuan Liu, Jiawei Zhang, Yongbing Zhang, Chao Dong, Liang Lin,
+Unsupervised image super-resolution using cycle-in-cycle generative adversarial
+networks, in: Proceedings of the IEEE Conference on Computer Vision and
+Pattern Recognition Workshops, 2018, pp. 701–710.
+[35] Yongbing Zhang, Siyuan Liu, Chao Dong, Xinfeng Zhang, Yuan Yuan, Mul-
+tiple cycle-in-cycle generative adversarial networks for unsupervised image
+super-resolution, IEEE Trans. Image Process. 29 (2019) 1101–1112.
+[36] Haitian Zheng, Mengqi Ji, Haoqian Wang, Yebin Liu, Lu Fang, Crossnet: An
+end-to-end reference-based super resolution network using cross-scale warping,
+in: Proceedings of the European Conference on Computer Vision, ECCV, 2018,
+pp. 88–104.
+[37] Zhifei Zhang, Zhaowen Wang, Zhe Lin, Hairong Qi, Image super-resolution by
+neural texture transfer, in: Proceedings of the IEEE/CVF Conference on Computer
+Vision and Pattern Recognition, 2019, pp. 7982–7991.
+[38] Haitian Zheng, Mengqi Ji, Lei Han, Ziwei Xu, Haoqian Wang, Yebin Liu,
+Lu Fang, Learning cross-scale correspondence and patch-based synthesis for
+reference-based super-resolution., in: BMVC, volume 1, 2017, p. 2.
+[39] Fuzhi Yang, Huan Yang, Jianlong Fu, Hongtao Lu, Baining Guo, Learning texture
+transformer network for image super-resolution, in: Proceedings of the IEEE/CVF
+Conference on Computer Vision and Pattern Recognition, 2020, pp. 5791–5800.
+[40] Liying Lu, Wenbo Li, Xin Tao, Jiangbo Lu, Jiaya Jia, Masa-sr: Matching
+acceleration and spatial adaptation for reference-based image super-resolution,
+in: Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern
+Recognition, 2021, pp. 6368–6377.
+[41] Feras Almasri, Olivier Debeir, Multimodal sensor fusion in single thermal
+image super-resolution, in: Computer Vision–ACCV 2018 Workshops: 14th Asian
+Conference on Computer Vision, Perth, Australia, December 2–6, 2018, Revised
+Selected Papers 14, Springer, 2019, pp. 418–433.
+[42] Feras Almasri, Olivier Debeir, Rgb guided thermal super-resolution enhancement,
+in: 2018 4th International Conference on Cloud Computing Technologies and
+Applications (Cloudtech), IEEE, 2018, pp. 1–5.
+[43] Lijun Zhao, Huihui Bai, Jie Liang, Bing Zeng, Anhong Wang, Yao Zhao, Si-
+multaneous color-depth super-resolution with conditional generative adversarial
+networks, Pattern Recognit. 88 (2019) 356–369.
+[44] Riccardo de Lutio, Stefano D’aronco, Jan Dirk Wegner, Konrad Schindler, Guided
+super-resolution as pixel-to-pixel transformation, in: Proceedings of the IEEE/CVF
+International Conference on Computer Vision, 2019, pp. 8829–8837.
+Optics and Laser Technology 176 (2024) 110914
+11
+Y. Jiang et al.
+[45] Guy Shacht, Dov Danon, Sharon Fogel, Daniel Cohen-Or, Single pair cross-
+modality super resolution, in: Proceedings of the IEEE/CVF Conference on
+Computer Vision and Pattern Recognition, 2021, pp. 6378–6387.
+[46] Xun Huang, Serge Belongie, Arbitrary style transfer in real-time with adaptive
+instance normalization, in: Proceedings of the IEEE International Conference on
+Computer Vision, 2017, pp. 1501–1510.
+[47] Alec Radford, Jong Wook Kim, Chris Hallacy, Aditya Ramesh, Gabriel Goh,
+Sandhini Agarwal, Girish Sastry, Amanda Askell, Pamela Mishkin, Jack Clark,
+et al., Learning transferable visual models from natural language supervision, in:
+International Conference on Machine Learning, PMLR, 2021, pp. 8748–8763.
+[48] Zhou Wang, Alan C Bovik, Hamid R Sheikh, Eero P Simoncelli, Image quality
+assessment: from error visibility to structural similarity, IEEE Trans. Image
+Process. 13 (4) (2004) 600–612.

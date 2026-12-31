@@ -1,0 +1,1214 @@
+Optics & Laser Technology 162 (2023) 109291
+Available online 21 February 2023
+0030-3992/© 2023 Elsevier Ltd. All rights reserved.
+Full length article 
+Surface modification and mechanical properties of laser powder bed fusion 
+Inconel 718 after magnetic-assisted laser polishing 
+Yimeng Wang a, Yuhang Li a, Yingchun Guan a,b,c,* 
+a School of Mechanical Engineering and Automation, Beihang University, 37 Xueyuan Road, Beijing 100083, China 
+b National Engineering Laboratory of Additive Manufacturing for Large Metallic Components, Beihang University, 37 Xueyuan Road, Beijing 100083, China 
+c International Research Institute for Multidisciplinary Science, Beihang University, 37 Xueyuan Road, Beijing 100083, China   
+A R T I C L E I N F O  
+Keywords: 
+Laser polishing 
+Selective laser melting 
+Surface quality 
+Microstrutcure 
+Mechanical properties 
+A B S T R A C T  
+Industrial application of additive manufactured (AM) metal components are hindered by high rough surface. The 
+current study focuses on instability control of laser polished molten pool on basis of magnetic-assisted technique 
+to obtain smooth surface. Both surface topography and microstructure development of the magnetic-assisted 
+laser polished layer has been quantitatively characterized via laser confocal scanning microscopy (LCSM), 
+scanning electron microscopy (SEM), electron backscattered diffraction (EBSD) and X-ray diffractometer (XRD). 
+Results indicate that compared to conventional laser polishing, Ra value of roughness can be further decreased 
+by more than 98% while chemical element micro-segregation lead to more strengthen γ′′ phase formation. 
+Correspondingly, the current surface exhibits higher sub-surface microhardness, lower residual tensile stress, and 
+better tensile property. This study demonstrates the feasibility of magnetic-assisted laser polishing on surface 
+modification, and clarifies the mechanism of surface enhancement together with complementary multiphysics 
+simulations of laser-magnetic-metal interactions.   
+1. Introduction 
+Metal-based additive manufacturing (AM) technology has been 
+developed to produce complex functional metallic components utilizing 
+intense heat sources including laser or electron beam to melt/sinter 
+metal powders locally with solidification rates between 0.1 m/s and 5 
+m/s, which is a promising technology across aerospace, biomedical and 
+automotive industries [1]. Especially, laser powder bed fusion (PBF-LB/ 
+M) process with the capability of net-shape fabrication has attracted 
+intensive attentions on manufacturing nickel-based super alloys [2], 
+titanium alloys [3], stainless alloys [4] and multi-material structures 
+[5]. For example, Inconel 718 (IN718) is extensively employed in gas 
+turbine blades, rocket motors [6], aircraft engines, and nuclear reactors 
+[7] owing to superior yield strength, excellent creep resistance proper­
+ties as well as desirable structural stability at elevated temperature. 
+However, it is worth noting that PBF-LB/M IN718 components still 
+suffers from poor surface finish that are far from meeting the expected 
+requirements [8], in which a surface roughness of Ra > 5 μm was re­
+ported mainly caused by step structure and powder adhesion phenom­
+enon during PBF-LB/M procedure [9]. 
+Although optimizing PBF-LB/M process parameters including laser 
+power [10], scanning speed [11], layer thickness, etc. can improve 
+surface quality to some extent, it can’t solve the volumetric solidification 
+shrinkage and non-uniform undercooled temperature in PBF-LB/M 
+forming process. Besides, traditional post-treatment technologies 
+including mechanical lapping, abrasive blasting, electrochemical pol­
+ishing and electropolishing, which often lead to process-induced irreg­
+ularities and defects on the workpiece, such as deep scratches, pits, 
+micro-cracks and subsurface damage [12]. Laser polishing can flexibly 
+adapt to curvature variations on a workpiece [13] and reduce Ra value 
+of roughness on intricate and freeform surface parts via melting [14] and 
+leveling solidification instead of material elimination, which has formed 
+one of the most promising methods for surface finishing of AM parts [15] 
+The influence of laser processing conditions including laser fluence, 
+pulse duration, scanning velocity, overlapping ratio of path, assist gas on 
+surface smooth of nickel-based superalloys has been carefully investi­
+gated. Perry et al. [16] investigated the effects of laser pulse length and 
+feed rate on surface roughness, the reduction of 50 % was achieved on 
+the original microfabricated nickel sample surface. In Ref [17], the 
+optimal laser spot scanning speed and spot size of laser polished Ni 
+metallic surface was obtained, the surface roughness was improved up to 
+52 %. Chen et al. [18] carried out a fundamental study on Ti-6Al-4 V 
+* Corresponding author at: School of Mechanical Engineering and Automation, Beihang University, 37 Xueyuan Road, Beijing 100083, China. 
+E-mail address: guanyingchun@buaa.edu.cn (Y. Guan).  
+Contents lists available at ScienceDirect 
+Optics and Laser Technology 
+journal homepage: www.elsevier.com/locate/optlastec 
+https://doi.org/10.1016/j.optlastec.2023.109291 
+Received 22 March 2022; Received in revised form 3 November 2022; Accepted 15 February 2023   
+Optics and Laser Technology 162 (2023) 109291
+2
+alloy slabs to investigate the formation of bulge structure and the in­
+fluence of processing parameters on the bulge structure through para­
+metric analyses. Kumstel et al. [19] used a CW laser to polish Inconel 
+718 alloys and the Ra value was reduced from 1 μm to 0.11 μm within a 
+processing time t = 10 s/cm2. In our previous work [20], the local 
+surface roughness of PBF-LB/M Inconel718 could be decreased from 7 
+μm to 0.1 μm by an optimized parameters, while the polishing process 
+implicitly time-dependent and these procedures still rely entirely on the 
+skill and experience of the operator. However, the impact mechanism of 
+intrinsic surface tension and convection effect in the molten pool has not 
+yet been well understood [21], which is a bottleneck in achieving the 
+desired surface quality [22]. 
+The application of magnetic field during laser processing has been 
+explored for various purpose, e.g. grain refinement, stabilization of 
+liquid surfaces, acceleration of solute distribution. Bachmann et al. [23] 
+studied the influence of a steady magnetic field on weld pool dynamics, 
+and claimed that inspired Lorentz force configuration alleviates the 
+heavy thermocapillary surface flow. As reported in Ref [24], the applied 
+magnetic field can greatly perfect formation of laser weld and change 
+the distribution of solutes in the molten pool, consequently forming 
+multiple fine structures at interface. Wang et al. [25] have investigated 
+the suppression effect of a steady magnetic field (with a flux density of 
+0.2/0.4 T) on molten pool during laser remelting, surface undulation is 
+effectively suppressed and smooth surface after laser remelting can be 
+achieved. Meanwhile, Xiao et al. [21] explored the significant suppres­
+sion effect of a steady magnetic field with B = 0.4 T during CW laser 
+polishing of S136H tool steel for the first time, secondary roughness was 
+effectively reduced. Besides, Liu et al. [26] demonstrated that the re­
+sidual stress distribution is proved to be more uniform through elec­
+tromagnetic stirring, which is beneficial to the grain refinement after 
+recrystallilzaiton. Du et al. [27] used a constant magnetic field to trim 
+the microstructure and mechanical property of PBF-LB/M AlSi10Mg 
+part, then the grain refinement endow the part with excellent tensile 
+strength and better ductility. 
+In this study, we firstly introduce magnetic field into laser polishing 
+process of PBF-LB/M Inconel 718 parts with the aim to achieve high 
+surface quality. The influence of magnetic-assisted laser polishing on 
+surface modification has been studied comprehensively. Surface 
+morphology, hump/valley suppression mechanism, microstructure as 
+well as mechanical properties have been carefully characterized. 
+Moreover, Inconel 718, as a precipitation strengthening alloy, strong 
+micro-segregation of Nb, Mo, Ti and formation of Laves phase in inter- 
+dendritic network of PBF-LB/M Inconel 718 has been further investi­
+gated. To the best of our knowledge, there is no public literature focused 
+on element segregation of laser polished Inconel 718, Finally, a surface 
+undulation inhibition mechanism of magnetic-assisted laser polishing 
+has been proposed. 
+2. Materials and methods 
+2.1. Sample preparation 
+During PBF-LB/M experiments, pre-alloyed spherical Inconel 718 
+powder with particle sizes ranging from 30 to 50 μm was used as the 
+feedstock material. The chemical compositions of Inconel 718 powder 
+are given in Table 1. Three Inconel 718 alloy blocks with dimensions of 
+30 × 30 × 5 mm3 were fabricated by an DMLS system equipped with an 
+Yb-fiber laser. The optimized PBF-LB/M parameters were set as follows: 
+output power 270 W [28], scan speed 900 mm/s, spot diameter 100 μm 
+[29], overlap ratio 30 % and layer thickness 40 μm. Additionally, the 
+scanning direction was rotated by 67◦after each layer to homogenize 
+heat distribution and minimize part residual stress [30]. Then, the 
+samples were ultrasonically cleaned in ethanol for 15 min to remove 
+Inconel 718 powder, then dried using compressed air. 
+2.2. Laser polishing process 
+Laser polishing system was conducted on the surface of PBF-LB/M 
+part using an SPI fiber laser with the wavelength of 1060 nm, beam 
+quality factor M2 less than 1.1, laser power of 100 W. In this experiment, 
+the laser focused on the sample with a beam diameter of 50 μm and a 
+scanning speed of 600 mm/s was used. The overlap percentage between 
+scanning paths was 50 %. Argon gas atmosphere work chamber was 
+used to protect the surface from oxidation during LP process. The re­
+sidual oxygen content less than 0.1 % was obtained at the flow rate of 8 
+L/min. According to the method of magnetic field selection in reference 
+[22], we compared the polished quality with B = 0 mT and B = 400 mT 
+under the same polishing parameters mentioned above, in which a pair 
+of NdFeB magnets were fixed on both sides of the PBF-LB/M part after 
+finishing conventional laser polishing with B = 0 mT. The same mag­
+netic induction intensity of 400 mT in center of the PBF-LB/M specimen 
+was measured by a high-accuracy Gauss meter (TD8620) with the 
+measurement error of 5 mT. The schematic diagram of force distribution 
+within molten pool under magnetic field condition is shown in Fig. 1a, in 
+which the test piece is placed in the middle of the two magnetic poles 
+and the magnetic field intensity B points to the S pole. 
+2.3. Material characterization 
+The Ra value of roughness of as-PBF-LB/M and laser polished spec­
+imens were measured by roughness measuring instrument (MarSurf M 
+300C). The surface morphology was observed with scanning electron 
+microscopy (SEM, Quanta 450 FEG) and laser scanning confocal mi­
+croscope (LSCM, VK-X100). The polishing layer was cut off by a preci­
+sion cutting machine (SinCUT Micro2.0) and its phase identification was 
+performed by X-ray diffractometer (XRD, D/MAX 2500) with a Cu 
+target. Each group of polishing layers was measured for 5 times and the 
+average value was taken. The scanning speed was 0.02◦/s and the 
+scanning Angle was 30◦-100◦. Microhardness tester (FUTURE-TECH FM- 
+800) was utilized to measure microhardness distribution from re-melt 
+layer to base metal with load force of 100 g and indentation time of 
+10 s and six indentation measurements in same depth were averaged for 
+microhardness. Then the microstructure of the laser polished layer was 
+characterized by scanning electron microscopy equipped with energy 
+dispersive X-ray spectrometer (EDS) and electron backscattered 
+diffraction (EBSD, Zeiss Merlin). Tensile test was conducted by an 
+electronic universal testing machine (Instron-8801) with a loading 
+speed of 1 mm/min, three samples were tested for each condition and 
+the average value of tensile strength were calculated to ensure the ac­
+curacy of result. The residual stress was measured by the XRD method 
+(XA-350X instrument with a Co-Kα radiation source, installed with a 1 
+mm collimator) with a voltage of 26 KV and current of 7 mA. For the top 
+surface and side surface, it was measured along the polishing direction 
+with the step spacing of 2 mm, in which each step is measured 5 times 
+and the average value is taken. Integrated software (Proto iXRD® X-ray, 
+Siemens, Hanover, Germany) can realize the direct display of the stress 
+results. 
+Table 1 
+Chemical compositions of Inconel 718 powder.  
+Elements 
+Ni 
+Cr 
+Nb 
+Mo 
+Ti 
+Al 
+C 
+Fe 
+Wt.% 
+50–55 
+17–21 
+4.75–5.5 
+2.8–3.0 
+0.65–1.15 
+0.2–0.8  
+≤1.0 
+Bal  
+Y. Wang et al.                                                                                                                                                                                                                                   
+Optics and Laser Technology 162 (2023) 109291
+3
+2.4. Mathematical model and numerical simulation 
+2.4.1. Basic assumptions and heat source model 
+As mentioned above, simulation on molten pool dynamics during 
+laser polishing of magnetic field support, involves complex multi- 
+physical mechanisms (e.g., considering the beam multiple reflections 
+and absorptions and plasma eruption, et al.). Therefore, several basic 
+assumptions and simplifications were made to hold the certain accuracy 
+and listed as follows:  
+(1) The material is isotropic, and the liquid metal is known as 
+incompressible fluids of Newtonian mechanics.  
+(2) The molten flow is regarded as laminar flow pattern, and 
+Neglecting the effect of Argon gas on liquid motion.  
+(3) The evaporation and condensation processes of the material are 
+not calculated during laser polishing.  
+(4) The thermal electric currents (TECs) due to the Seebeck effect is 
+ignored in the molten pool.  
+(5) A homogeneously distributed magnetic field over the molten pool 
+is used to refrain from the appearance of uneven Lorentz forces, 
+and the heat effect of the plasma was left out. 
+The laser heat source of Gaussian-like axisymmetric distribution 
+model was applied to this study, which is defined by Eq. (1) [31]: 
+qL(x, y, z) = Q
+πr2
+z
+exp(−x2 + y2
+r2
+z
+)
+(1)  
+where qL denotes the heat flux of laser at point(x, y, z), Q is the laser 
+power, and rz is laser beam radius. 
+2.4.2. Governing equations 
+Here, the simulation of heat transfer, fluid flow and free surface 
+Fig. 1. (a) Schematic diagram of force distribution within molten pool under magnetic field condition; Macroscopic images, SEM micrographs and 3D topographic 
+images of Inconel 718 alloys: (b) as-PBF-LB/M surface; (c) laser polished surface with B = 0 mT; (d) magnetic-assisted laser polished surface with B = 400 mT. 
+Y. Wang et al.                                                                                                                                                                                                                                   
+Optics and Laser Technology 162 (2023) 109291
+4
+profile can be obtained by Mass conservation, Momentum conservation, 
+and Energy conservation equations within the simulation framework of 
+COMSOL Multiphysics as follows: 
+⋅Mass conservation: 
+∇⋅(ρ⋅v→) = 0
+(2)  
+where ρ is the mass density, and v→= (u, v, w) is the velocity vector of 
+the melt flow. 
+Momentum conservation: 
+∂
+∂t (ρ v→) + ρ⋅(∇v→)⋅v→= −∇p + μ∇2 v→−ρk v→−Fb + ρg + FL
+(3)  
+where p is the pressure,μ is the dynamic viscosity,k is the Carman- 
+Kozeny coefficient, and FL represent the volumetric Lorentz force ( J→×
+B→, J→and B→are the current density and magnetic flux density, 
+respectively.). 
+Here, the gravity, thermal buoyancy, flow drag in the mushy and 
+solid regions and Lorentz force should be defined by additional volume 
+forces, as follows Eq. (4) [32]: 
+Fψ = ρ g→−ρ g→β(T −Tliq) −c1
+(1 −fl)2
+f 3
+l + c2
+( v→−
+v0
+→) + J→× B→
+(4)  
+where β,g, Tliq were the thermal expansion coefficient, gravity constant 
+and liquidus temperature, respectively. c1 was a large constant that 
+describes the resistance when liquid flowed through the mushy zone, 
+while c2 was much smaller to continue the calculation in the case 
+offl = 0, in which v0 was the polishing velocity and fl was the liquid 
+fraction. The liquid fraction fl is defined to be linearly varying with 
+temperature, which could be expressed as: 
+fl = ψ(T) =
+⎧
+⎪
+⎪
+⎪
+⎪
+⎨
+⎪
+⎪
+⎪
+⎪
+⎩
+0
+T < Tsol
+T −Tsol
+Tliq −Tsol
+Tsol⩽T⩽Tliq
+1
+T > Tliq
+(5)  
+where the volume fraction ψ(T) varies continuously from 0 at the solid 
+side to 1 at the liquid side, while the Tsol and Tliq represent the solidus 
+and the liquidus temperature of the IN718, respectively. 
+⋅Energy conservation: 
+∂
+∂t (ρh) + ∇⋅(ρh v→) = ∇⋅(k∇T) + QJ
+(6)  
+where h is the enthalpy,k is the thermal conductivity and QJ is the Joule 
+heat, as follows Eq. (6). 
+QJ = 1
+σ⃒⃒⃒J→⃒⃒⃒2
+(7)  
+where σ is the electric conductivity of the flow. 
+Besides, the volume of fluid (VOF) method is applied to track the free 
+surface: 
+∂F
+∂t + v→⋅∇F = 0
+(8)  
+where F is the volume of fluid. 
+The magnetohydrodynamics can be derived from Ohm’s law, the 
+total current law and Faraday’s law of induction combined with mo­
+mentum and energy conservation equations. According to general 
+Ohm’s law, the movement of conducting particles in the magnetic field 
+induces a current, which can be expressed by Eq. (9): 
+J→= σε( E→+ v→× B→)
+(9)  
+where σε and E→are the electrical conductivity, and electric field, 
+respectively. Besides, the differential equation of Maxwell equations in 
+stationary form of every point for the steady flow field under magnetic 
+field are as follows: 
+∇⋅B→= 0
+∇× H
+→= J→+ ∂D
+→
+∂t
+∇× E→=
+−∂B→
+∂t
+∇⋅D
+→= ρe
+(10)  
+where H
+→is the magnetic field intensity, D
+→is the electric displacement, 
+and ρe is the quantity of electric charge. ∂D
+→
+∂t represents the displacement 
+current density, which is used to characterize the change rate of electric 
+field in the medium. When there is a medium, the electric field, magnetic 
+field and medium will influence each other, so that the above Maxwell 
+equations are not complete at this time, and the physical property 
+equations describing the properties of the medium (isotropic medium) 
+need to be supplemented: 
+D = εE
+B = μH
+J = σE
+(11)  
+here,ε, μ and σ are the absolute permittivity, the absolute permeability of 
+the medium and the conductivity of the conductor, respectively. 
+2.4.3. Boundary conditions 
+At the initial polishing time, that is, the simulation time t = 0, the 
+velocity field of the fluid in the computational domain is as follows: 
+u0 = v0 = w0 = 0
+(12)  
+where u0,v0 and w0 are the initial velocities of the fluid in ×, y and z 
+directions, respectively. 
+The initial magnetic induction intensity in the fluid domain is: 
+B0x = B0y = B0z = 0
+(13) 
+The boundary of the computational domain is the velocity entrance, 
+that is, the fluid flows along the + X direction perpendicular to the 
+interface, and the velocity value is the polishing velocity. 
+u = upolishing
+v = 0
+w = 0
+(14) 
+The electrical flux and magnetic flux at the fluid inlet are both 0, i.e: 
+∂Ex
+∂n→= ∂Ey
+∂n→= ∂Ez
+∂n→= 0
+∂Bx
+∂n→= ∂By
+∂n→= ∂Bz
+∂n→= 0
+(15) 
+The inlet temperature is set to room temperature, and the wall 
+temperature is to evaporation as follows: 
+T = Tevap
+(16) 
+At the surface of the workpiece, the thermal boundary condition is 
+given by [31,33]: 
+- k ∂T
+∂n→= hcc(T −T0) + εrσSB
+(
+T4 −T4
+0
+)
++ ρVTV
+(17)  
+where hcc is the convection coefficient; T0 is the ambient temper­
+ature;σSB is the Stefan-Boltzmann constant;εr is the radiation emissivity; 
+V the free surface recession speed, and TV is the evaporating tempera­
+ture. At the free surface, the surface tension of liquid metal is calculated 
+as a linear function of temperature: 
+Y. Wang et al.                                                                                                                                                                                                                                   
+Optics and Laser Technology 162 (2023) 109291
+5
+γ(T) = γ0 + dγ
+dT
+(
+T −Tliq
+)
+(18)  
+where γ is the surface tension coefficient, and dγ
+dT is the Marangoni co­
+efficient. In this work, the workpiece is a nickel alloy, so the content of 
+sulfur is assumed to be zero. The keyhole wall is subject to a recoil 
+pressure due to evaporation during polishing, the recoil pressure can be 
+calculated as [34]: 
+PR = Psvexp
+[ LaM
+σSBNa
+( 1
+Trt
+−
+1
+T)
+]
+(19)  
+where PR is recoil pressure;Na and M are Avogadro constant, and molar 
+mass of the workpiece, respectively,La is the latent heat of boiling, and 
+Psv is the saturated vapor pressure at a reference temperatureTrt. From 
+the perspective of momentum, the boundaries of the model are free 
+sliding walls dominated by Marangoni shear stress: 
+τma = ∂γ
+∂T
+∂T
+∂S
+(20)  
+where S is the tangential vector. The buoyancy force is calculated by the 
+Boussinesq approximation: 
+Fb = ρf g→β(T −Tl)
+(21)  
+where ρf is the fluid density. 
+The mechanism of pool flow and hump suppression in magnetic field 
+with the required boundary conditions are simulated using the com­
+mercial COMSOL Multiphysics. The polished area is evenly divided into 
+fine mesh cells, and the other areas are gradually divided into coarse 
+mesh cells. The minimum mesh size of 0.2 μm is set in the polishing 
+region, and the complete mesh consists of around 121,357 tetrahedral 
+elements. The material physical parameters and varying with tempera­
+ture of Inconel 718 alloy assumed in the simulations are listed in Table 2 
+and Table 3, respectively. 
+3. Results and discussions 
+3.1. Surface morphology 
+To investigate the effect of magnetic-assisted laser polishing on the 
+surface morphology, the as-PBF-LB/M and laser polished samples are 
+compared, as shown in Fig. 1. It is noted that the PBF-LB/M Inconel 718 
+specimen exhibited a rough surface in Fig. 1b. Partially melt particle, 
+adhered powder and balling of the melt track are displayed clearly in the 
+SEM image of as-PBF-LB/M surface (Fig. 1b-1). After laser polishing (B 
+= 0 mT), almost all the adhered particles were re-melted, meanwhile the 
+surface was significantly smoothed (Fig. 1c), in which the peak-to-valley 
+height decreased from 191.6 μm to 36.6 μm and the average surface 
+roughness decreased from over Ra 6.51 ± 3 μm to Ra 0.53 ± 0.2 μm, as 
+shown in Fig. 1b-2 and c-2. However, the polishing stripes and ripples 
+were still clearly observed in Fig. 1c-1. In order to further stabilize the 
+molten pool and improve surface quality of laser polished area, the 
+magnetic-assisted laser polishing process with B = 400 mT was carried 
+out by using the same polishing parameters with B = 0 mT according to 
+the literature [22]. As shown in Fig. 1d and d-1, surface quality has been 
+considerably improved and the surface uneven structure almost dis­
+appeared. Subsequently, a peak-to-valley height of 13.7 μm and an 
+average surface roughness of Ra 0.13 ± 0.1 μm were achieved in Fig. 1d- 
+2. Compared with B = 0 mT, the improvement of surface roughness was 
+more than 98 % on magnetic-assisted laser polished regions, illustrating 
+a better surface quality. 
+Generally, the final surface roughness varies considerably depending 
+on dynamic characteristics of molten pool. During laser polishing pro­
+cess, the surface was melted by laser radiation, then the melted material 
+flowed into valleys due to the combined driving effect of surface tension, 
+gravity, viscous and buoyancy forces [13], which can be seen in Section 
+3.2. In nature, Marangoni effect in the molten pool is driven by surface 
+tension variation due to temperature gradient [35]. It should be noted 
+that the negative surface tension coefficient in the Inconel 718 melt pool 
+causes an outward flow, meanwhile, the high flow velocity influenced 
+by Marangoni convection result in the formation of surface ripples. 
+Fig. 1a schematically illustrates the interaction mechanism inside the 
+melt pool when external magnetic field was introduced. When the 
+melted fluid flows under magnetic field condition, the induced current 
+will generate, accompanying with the generation of Lorentz force. Since 
+the direction of Lorentz force is opposite to the velocity vector of fluid, 
+the thermocapillary flow near the edge of molten pool can be slowed 
+down. As a result, the surface ripples or humps in the melt pool and 
+valleys near melt pool boundary are withstood, leading to the improved 
+polished surface. This phenomenon also reported in Ref. [23] that 
+inspired Lorentz force eases the sturdy thermocapillary convection in 
+the molten pool. 
+3.2. Evolution process and suppression mechanism 
+The roughness of workpiece is actually determined by the height of 
+hump and valley belonging to micro geometry error, in which the lower 
+the height of hump and valley, the smoother the surface [36]. To deeply 
+understand the evolution process of molten pool and hump/valley 
+suppression mechanism of polished surface, the cases of no magnetic 
+field support (B = 0 mT) and magnetic field support (B = 400 mT) are 
+revealed based on simulation pattern, which are provided in Fig. 2 and 
+Fig. 3, respectively. As shown in Fig. 2a and Fig. 3a, a same height of 
+hump/valley with 28 μm is considered to calculate the evolution process 
+of hump/valley variation, temperature distribution and heat flux at 
+different times. Fig. 2b and Fig. 3b exhibit the magnitude and direction 
+of the heat transfer at t = 1000 μs, and the peak temperature instanta­
+neously reached 1237 K and 1245 K, respectively. High temperature and 
+Table 2 
+Material physical parameters of Inconel 718 alloy.  
+Category 
+Symbol 
+Unit 
+Value 
+Special heat of solid phase 
+Cs 
+J⋅kg−1⋅K−1 
+435 (298.15 K) 
+Special heat of liquid phase 
+Cl 
+J⋅kg−1⋅K−1 
+705 (1673.15 
+K) 
+Dynamic viscosity 
+μ 
+kg⋅m−1⋅s−1 
+3.503 × 10-3 
+Surface tension coefficient 
+γ0 
+N⋅m−1. 
+1.015 
+Temperature coefficient of surface 
+tension 
+dγ/dT 
+N⋅m−1⋅K−1 
+−1.8 × 10-4 
+Ambient temperature 
+T0 
+K 
+298.15 
+Solid density 
+ρs 
+kg⋅m−3 
+8.24 × 103 
+Liquid density 
+ρl 
+kg⋅m−3 
+7.38 × 103 
+Radiation emissivity 
+εr  
+0.25 
+Stefan-Boltzmann constant 
+σSB 
+W⋅m−2⋅K−4 
+5.67 × 10-8 
+Latent heat of fusion 
+hsl 
+J⋅kg−1 
+2.94 × 10-5 
+Solidus temperature 
+Ts 
+K 
+1535.15 
+Liquidus temperature 
+Tl 
+K 
+1616.15 
+Boiling temperature 
+Tb 
+K 
+3003.15 
+Electric conductivity 
+σe 
+S⋅m−1 
+1/ρel  
+Table 3 
+Material parameters varying with temperature of Inconel 718 alloy.  
+Temperature 
+(K) 
+Thermal conductivity 
+(W⋅m−1⋅K−1) 
+Thermal expansion coefficient 
+(K−1) 
+300  
+11.80 
+1.18 × 105 
+400  
+12.91 
+1.18 × 105 
+800  
+20.10 
+1.31 × 105 
+1000  
+21.72 
+1.35 × 105 
+1200  
+25.02 
+1.41 × 105 
+1400  
+26.20 
+1.44 × 105 
+1800  
+27.10 
+1.84 × 105 
+2000  
+28.00 
+1.87 × 105 
+2200  
+28.20 
+2.08 × 105  
+Y. Wang et al.                                                                                                                                                                                                                                   
+Optics and Laser Technology 162 (2023) 109291
+6
+sharp thermal gradient are generated in the vicinity of laser source, but 
+the mesh displacement does not occur on the surface of the model due to 
+the peak temperature unexceed the melting point. When t = 2000 μs 
+(Fig. 2c and Fig. 3c), the part that has been irradiated by the laser is 
+descended slightly in the opposite heat flux direction. Note that the 
+smooth metallic surfaces can be realized by melting and leveling 
+Fig. 2. The evolution process of hump/valley under the cases of B = 0 mT: (a) meshes of hump and valley; (b)-(f) variation of surface and heat flux at different times. 
+(white arrows is the direction of heat flux and colored decorative patterns mean the temperature distribution). 
+Fig. 3. The evolution process of hump/valley under the cases of B = 400 mT: (a) meshes of hump and valley; (b)-(f) variation of surface and heat flux at different 
+times. (white arrows is the direction of heat flux and colored decorative patterns mean the temperature distribution). 
+Y. Wang et al.                                                                                                                                                                                                                                   
+Optics and Laser Technology 162 (2023) 109291
+7
+solidification instead of material elimination during laser polishing [37], 
+thus the hump in the model has not been removed. The smooth region in 
+the hump is gradually extended over the time but ends up with a dis­
+similar height, which can be seen in the Fig. 2d and Fig. 3d. With regard 
+to the magnitude and direction of the heat flux, it reaches its highest 
+temperature point with 2317 K under magnetic field assist (Fig. 3d) and 
+the direction of the heat flux has a high degree of consistency comparing 
+to that of the no magnetic field (Fig. 2d). The reason for this phenom­
+enon rest with the braking of the Marangoni convection dynamics 
+especially surface of the molten pool [25]. According to the damping 
+effect obtained by magnetic field, the molten pool grows more well- 
+distributed towards to a horizontal flow around the surface. Further, 
+the induced Lorentz forces (about 6.7 × 105N / m3) can decrease the 
+upward flow of the molten pool and be beneficial for the downward heat 
+transfer, which changes the flow pattern and the molten pool geometry. 
+When the laser reaches the valley region (Fig. 2e and Fig. 3e), the 
+liquid phase will be dragged to leave away from the hump part and 
+influx into the valleys by thermal capillary force while the valleys will be 
+further remelted by laser radiation result in an accelerated and unstable 
+molten pool. Since the flow reversal of the Marangoni vortex happens 
+under magnetic field assist, the liquid phase transferred from the bottom 
+to the top surface and from center to edge of the molten pool is sup­
+pressed. Under this circumstance, the surface of the molten pool suffered 
+less from the surface tension gradient and the temperature gradient 
+[38]. The intermediate continuous zone experimentally watched along 
+the surface is well observed in the simulation corresponding to the 
+temperature values of above 2328 K within the valley (Fig. 3e). The 
+surface proceeds to iterate while the heat flux behind the polishing point 
+along with the forward radiation facilitates the formation of a flat zone 
+(Fig. 3f). For the above reasons, the height of the hump/valley can be 
+dropped from 28 μm to 16 μm with B = 400 mT, while the height of the 
+hump/valley dropped from 28 μm to 21 μm with B = 0 mT, which can be 
+seen in Fig. 2f and Fig. 3f. Consequently, the metallic surface could be 
+more uniformly heated and melted during the laser polishing process by 
+magnetic field controlled. 
+3.3. Microstructural evolution 
+The metallurgical characteristics of polished layer was analyzed in 
+Fig. 4. From Fig. 4a and b can be found that the thickness of laser layer 
+instantly increased from 53 ± 3.5 μm to 76 ± 2.5 μm as the intensity of 
+magnetic field increased from 0 mT to 400 mT. It can be contributed to 
+the influence of magnetic field on thermal transfer, in which the mag­
+netic field can suppress center-to-edge molten flows of the molten pool 
+and over-heated melt phase lingers at the bottom side and towards the 
+back to the solid–liquid interface under recoil pressure, resulting in heat 
+accumulation at the depth direction [33]. It can be discovered that the 
+lattice pattern is mainly consisted of coarse columnar grains and fine 
+equiaxed grains in the polished layer. Different from the overlapping 
+distribution of the columnar grain and the equiaxed grain under B =
+0 mT, the unity of the lattice pattern is obvious improved in the B = 400 
+mT, which can be seen in Fig. 5 a-1 and b-1. In the microstructure 
+nonuniform area, the breed mode of columnar crystal changes and the 
+length of columnar crystal decreases. after adding the magnetic field. 
+This is owing to the essence that the large dendritic crystals primitively 
+synthetized in the molten pool are destroyed by the produced electro­
+magnetic stirring force, and many new crystal nucleus are synthetized in 
+the molten pool [39]. 
+Fig. 4c displays the XRD patterns of as-PBF-LB/M and laser polished 
+surface. The robust diffraction peaks consistent with crystal face (111), 
+(200), (220) of face-centered cubic (fcc) austenite (γ phase) are 
+discovered. And due to the overlapping with the diffraction peaks of 
+phase, the peak of γ′′ phase is failed to be well distinguished. The four 
+insert graphs in Fig. 4c are the amplification of fcc (111), (200), (220) 
+and austenite (311) diffraction peaks. According to the Bragg diffrac­
+tion, fcc (200) and austenite (311) peaks are deviated to low angle in 
+polished specimens, which indicates that the lattice constant is 
+increased. Equally important, the fcc (111) peak decreased signifi­
+cantly, while the (220) peak increased after laser polishing, which 
+means that crystallite size is changed distinctly. Note that the intensity 
+of diffraction peak at (111) further decreased under the assistance of 
+Fig. 4. (a) Cross section analysis of polished layers without magnetic field and (b) B = 400 mT; (c) XRD patters with different treatments and Peak amplifica­
+tion spectrum. 
+Y. Wang et al.                                                                                                                                                                                                                                   
+Optics and Laser Technology 162 (2023) 109291
+8
+magnetic field with B = 400 mT, indicating that the introduction of 
+magnetic field may change the growth direction of dendrites. Although 
+the diffraction peaks of (200), (220) and (311) after polishing are 
+stronger than the As-PBF-LB/M, the intensity of diffraction peak appears 
+at (200) crystalline plane increased for the laser polished layer of B =
+400 mT comparing to the polished layer of B = 0 mT indicating high 
+crystallinity under magnetic field assist. 
+EBSD investigation corresponding to Fig. 4a and b was conducted on 
+the X-Y plane vertical to the PBF-LB/M building direction to confirm the 
+sub-surface crystallographic texture, as demonstrated in Fig. 5, which 
+reveal a distinguishable difference in structure between polished layer 
+and PBF-LB/M substrate. In terms of crystal orientation, the inverse pole 
+figure (IPF) in Fig. 5a and b coloring reveal that magnetic-assisted laser 
+polished layer shows more obvious preferred crystallographic direction 
+comparing to without magnetic-assisted layer. The columnar crystals of 
+the polished layer are distributed in parallel with the as-received layer 
+under without a magnetic field, and the columnar crystals of the pol­
+ished layer are distributed at an angle to the as-received layer under a 
+magnetic field with 400 mT. Further, the pole figures (PF) of texture in 
+Fig. 5a-1 and b-1 show that the texture index from 7.24 increases to 9.10 
+with the increase of magnetic field from 0 mT to 400 mT. Besides, we 
+measured more than 1600 grains intercepts, and from Fig. 5a-2 and b-2 
+can be concluded that the average grain size (Intercept Lengths) of the 
+polished layer is 8.36 μm with B = 0 mT, while the average grain size 
+(Intercept Lengths) of the magnetic-assisted polished layer is 8.56 μm. 
+Although the grain sizes are similar, a careful comparison of the leftmost 
+side of the histogram shows that a larger number of the grain sizes are 
+reduced after adding the magnetic field. 
+According to the literature from [27] and [40], Modifications of the 
+solidification structure and the orientation relationship (OR) under the 
+magnetic field are attributed to the thermoelectric magnetic convection 
+(TEMC) effects and the changes in the interfacial energy caused by the 
+magnetic field. As shown in Fig. 6, the damping effect will be furnished 
+by magnetic field, and the quick and instability Marangoni convection 
+can be inhibited forming regular flow. Compared to the case with B =
+0 mT in Fig. 6a, the B = 400 mT in Fig. 6b can amply affect the 
+morphology of the convection in the solid/liquid interface. As a conse­
+quence of high ∇
+→T value, the thermoelectric magnetic force (TEMF) can 
+be applied on the columnar crystals and the liquid neighboring through 
+the Lorentz forces J→× B→, in which the solidification direction of 
+columnar crystals tends to orient along the 〈100〉direction[26]. Besides, 
+the breed mode of crystal grains was varied due to different thermal 
+fields, resulting to more methodic grain orientation under magnetic 
+field. 
+As can be seen in Fig. 7a-c, a massive segregation phase appears in 
+the inter-dendritic region at magnified SEM images corresponding to 
+Fig. 4, and this phase was detected by EDS as a Laves phase based on the 
+analysis of chemical compositions (Ni, Cr, Nb, Mo) [41]. It’s noted that 
+the morphology of the Laves phase changed from discrete island to 
+irregular chain shape with the increment of layer depth. On the top of 
+polished layer, no obvious precipitate was observed due to the solid/ 
+liquid interface advanced so rapidly that solute partitioning cannot 
+follow during solidification. The precipitates at the bottom of the molten 
+pool are partaken to more thermal cycles, heat accumulation induced by 
+repeated laser radiation as well as comparatively prolonged cooling time 
+provided strengthened kinetics qualifications for the Laves phase 
+growth. Therefore, larger precipitates are discovered at the bottom than 
+near the top surface. As a eutectic product, Laves phase generally forms 
+in the inter-dendritic regions or grain boundaries. Fig. 7g shows the TEM 
+bright field image of precipitates with B = 400 mT. The precipitate 
+shown in Fig. 7g-1 is of the same type as the ones visible under SEM, in 
+which it can be identified as Laves phase and carbon nitride-based 
+precipitate by the selected area diffraction (SAD) pattern in Fig. 7g-2 
+and g-3, respectively. Compared with the literature [42] and [43], there 
+Fig. 5. Analysis of EBSD maps after laser polishing: (a), (a-1) and (a-2) are the IPF, PF of texture and grain size maps with B = 0 mT,; (b), (b-1) and (b-2) are the IPF, 
+PF of texture and grain size maps with B = 400 mT. 
+Y. Wang et al.                                                                                                                                                                                                                                   
+Optics and Laser Technology 162 (2023) 109291
+9
+are relatively few discrete phases in Fig. 7g, it can be inferred that the 
+discrete phase produced by magnetic field assisted polishing has a weak 
+influence on the micro-hardness and tensile properties in 3.4 and 3.5, 
+respectively. To explore the effect of magnetic field on element micro- 
+segregation, the elemental compositions and distribution in laser pol­
+ished layer were measured as indicated different regions (top, middle, 
+bottom) in Fig. 7d-f. Three points in each region were measured to 
+obtain an average element content as summarized in Table 4. It is also 
+worth mentioning that the Nb concentration in the near inter-dendritic 
+regions deviates from the equilibrium composition because of its strong 
+partitioning. While, other elements including Ni, Cr, Fe and Ti show a 
+homogeneous distribution. When the magnetic flux density increased to 
+400 mT, the number of chain shape crystals are approximately parallel 
+to the 〈110〉solidification direction decreased, and the microstructure 
+was uniform and shorter than that of the magnetic field-free condition. 
+While, the middle region that was surrounded by the regularly rhombic 
+and the bottom is speckled morphology well-distributed in the polished 
+layer. The concentrate of Nb element in top, middle and bottom areas 
+decreased by 11.7 %, 18.8 %, 31.9 %, respectively. Combined with TEM 
+analysis, that signifies the Nb expended by Laves is completely inspired 
+and re-distributed homogeneously in the matrix. Consequently, the 
+micro-segregation of Nb and Mo in laser polished layer was efficiently 
+inhibited. 
+3.4. Micro-hardness and residual stress analyses 
+Vickers hardness (HV) and its distribution along the depth is 
+described in Fig. 8a. The average sub-surface microhardness of as-PBF- 
+LB/M sample is 343 ± 12 HV, while it is increased to 450 ± 26 HV 
+after laser polishing with B = 0 mT. Moreover, the microhardness of 
+magnetic-assisted laser polishing (about 525 ± 27 HV) was increased by 
+53.1 % than that of as-PBF-LB/M sample. This enhancement of hardness 
+is probably ascribed to grain refinement, element micro-segregation, 
+and methodic grain orientation. Grain size refinement leads to a high 
+volumetric density of grain boundaries, which would hinder dislocation 
+motion and contribute to the enhancement of microhardness according 
+to Hall-Petch formula [44]. 
+To explain the formation of residual stress, the residual stress dis­
+tribution in different zones (Top and side surface) of tensile specimen 
+under different magnetic field is presented in Fig. 8b, b-1 and c. The 
+specimen size and a cross section of tensile specimen in A-A profile can 
+be seen in Fig. 9a and a-1, respectively. For the tested polished speci­
+mens in Fig. 8b, the top and side surface did not exhibit any plastic 
+deformation, and there is no mechanical loading that causes plastic 
+deformation during polishing. Also, as shown in Fig. 4c, there is no new 
+phase in the polished layer. Therefore, it can be speculated that the re­
+sidual stress in this paper arises due to thermal strain. All surface 
+residual stress is tensile stress in the as-PBF-LB/M specimen, and the 
+average stress values of the top and side surface are 385 ± 33 MPa and 
+403 ± 41 MPa, respectively, which is a typical PBF-LB/M process due to 
+the nature of the heating–cooling cycle as well as due to the high- 
+temperature change and rapid cooling rates [45]. For the polished 
+specimens in Fig. 8c, the residual tensile stress on the top and side 
+surface is obviously released to a lower level compare to that of as-PBF- 
+LB/M specimen. After laser polishing (B = 0 mT), the average residual 
+stress values on the top and side surface are 22 ± 33 MPa and 5 ± 37 
+MPa, respectively, while the average residual stress values on the top 
+and side surface are 16 ± 39 MPa and 7 ± 41 MPa, respectively, under 
+magnetic field assist. According to the hardening curve in Fig. 8a and the 
+phenomenon of rapid heating and cooling cycles in literature [46], it can 
+be inferred that the temperatures in the polishing region achieve an 
+energy balance between the amount of incoming laser energy and the 
+amount of thermal energy being conducted away from the specimen 
+surface, that is laser heat treatment [47]. 
+3.5. Tensile property 
+Tensile tests were performed on the as-PBF-LB/M and laser polished 
+alloys, the associated 0.2 % offset yield strength (σy), ultimate tensile 
+strength, and uniform elongation (ε) are presented in Fig. 9. The tensile 
+specimens were clamped by a rotating three jaw chuck, in which the 
+tensile specimens can be polished on four sides as the rotation. The 
+specimen size and a cross section of tensile specimen in A-A profile can 
+be seen in Fig. 9a and a-1, respectively. The polishing layer forms a 
+bright rectangular ring of uniform distribution around the PBF-LB/M 
+substrate (Fig. 9a-1) due to rapid melting and recrystallization. Since 
+the tensile specimens have been stress-relieved due to laser polishing, 
+the change in the tensile properties with the polishing conditions should 
+be mainly related to the hardened layer and the microstructure factors. 
+The typical tensile stress–strain curves (room temperature) of the three 
+types are exhibited in Fig. 9a-2, which have a clear yield platform 
+including linear region and the nonlinear region. This indicates that the 
+specimen experienced necking and plastic deformation before instan­
+taneous fracture, and the ultimate tensile strength (UTS) of the speci­
+mens is obtained by the maximum stress value of the nonlinear region, 
+while the Young’s modulus is calculated by a linear fit on the linear part. 
+As shown in Table 5, the magnetic-assisted sample exhibits a highest 
+average UTS value with 1216.5 ± 21.7 MPa than the as-PBF-LB/M 
+sample (average value: 1115.7 ± 23.1 MPa) and the sample of 
+without magnetic field (average value: 1130.3 ± 20.2 MPa), while the 
+elongation of magnetic-assisted exhibits a lowest average value with 
+13.8 ± 0.7 %. Besides, the Young’s modulus of the magnetic-assisted 
+sample is 1089.8 ± 15.8 GPa, which is increased by up to 4.2 % and 
+27.1 % compared with that of the as-PBF-LB/M and the sample of B =
+Fig. 6. Microstructure and element distribution during laser polishing process: (a) B = 0 mT; (b) B = 400 mT.  
+Y. Wang et al.                                                                                                                                                                                                                                   
+Optics and Laser Technology 162 (2023) 109291
+10
+0 mT, respectively. 
+Comparing the polished sample of B = 0 mT and B = 400 mT, no 
+river-like patterns, cleavage steps, and large cleavage surfaces appear at 
+the micro-fracture surfaces, and all of the fracture morphologies show 
+the characteristics of plastic fracture under all conditions, which can be 
+seen in Fig. 9b-c. However, the fracture surfaces of the polishing area 
+present a flat without great fluctuation morphology and mixed with tiny 
+dimples, as shown in Fig. 9b-1 and c-1. It can be inferred that the rapid 
+solidification process can greatly appear the grain refinement and solid 
+solution strengthening of element in austenitic phase, thus leading to a 
+very smaller polar density in the remelting layer [48]. While the internal 
+areas exhibit a relatively multiple and shallow dimples in Fig. 9b-2 and 
+Fig. 7. Partial enlarged SEM images and EDS analysis in polished layers corresponding to A, B, C, D, E and F regions in Fig. 4: (a), (b) and (c) are the B = 0 mT; (d), 
+(e) and (f) are the B = 400 mT; (g) TEM analysis of polished layer with B = 400 mT. 
+Table 4 
+The average element contents in selected points of Fig. 7 (wt %).  
+Area 
+Ni K 
+Cr K 
+Fe K 
+Nb K 
+Mo L 
+Ti K 
+A  
+50.32  
+18.29  
+17.45  
+8.85  
+4.07  
+1.05 
+B  
+50.1  
+17.62  
+16.17  
+10.83  
+4.16  
+1.12 
+C  
+47.08  
+16.78  
+14.51  
+15.34  
+4.79  
+1.50 
+D  
+50.85  
+18.67  
+17.70  
+7.82  
+3.89  
+1.07 
+E  
+50.32  
+18.36  
+17.25  
+8.80  
+4.14  
+1.13 
+F  
+49.7  
+17.49  
+16.83  
+10.42  
+4.39  
+1.17 
+Measurement errors  
+0.25  
+0.17  
+0.12  
+0.10  
+0.03  
+0.04  
+Y. Wang et al.                                                                                                                                                                                                                                   
+Optics and Laser Technology 162 (2023) 109291
+11
+Fig. 8. (a) Micro-hardness distribution after laser polishing; (b) and (b-1) Measurement method of residual stress of tensile specimen by laser polishing; (c) Surface 
+residual stress distribution at top and side surface. 
+Fig. 9. Analysis of tensile properties after laser polishing: (a), (a-1) and (a-2) are the specimen size, cross section of tensile specimen in A-A profile, and stress–strain 
+curve, respectively; (b), (b-1) and (b-2) are the tensile fracture with B = 0 mT; (c), (c-1) and (c-2) are the tensile fracture with B = 400 mT. 
+Y. Wang et al.                                                                                                                                                                                                                                   
+Optics and Laser Technology 162 (2023) 109291
+12
+c-2, indicating that the tensile test experience a relatively stable and 
+continuous transformation associated with ductile rupture. It should be 
+noted that the dimples mainly distributed in parallel arrangement of 
+columnar dendrite, and tear ridges located in the inter-dendritic area 
+[49]. Besides, it can be also found that the fracture surface of internal 
+areas was mainly composed of larger and uniform dimples in Fig. 9b-2, 
+but in Fig. 9c-2 it mostly consisted of fine sized dimples. It can be 
+inferred that the magnetic field produces more columnar crystals par­
+allel to the tensile direction in the polishing layer, because between the 
+columnar intergranular crystals perpendicular to or at an angle to the 
+tensile direction is easier to appear micro-cracks. When the stress con­
+centration is high enough, γ grains were separated from the eutectic 
+microstructure, and these competitive growth of dendrites and lower 
+volume fraction of elemental segregation tend to embrittle grain 
+boundaries, making the ductility in the current study highly selective. 
+Further, due to the thinner crystal and dendrite spacing refinement 
+though thermoelectric magnetic effects, the entire grain boundary sur­
+face region within a given volume was raised, which is known to tenace 
+the matrix and eradicate intergranular cracking. And the pinning effect 
+on the dislocation due to the damping effect from Marangoni convection 
+in magnetic field, also contributes to a lower ductility. Therefore, the 
+magnetic-assisted sample fails at lower strain values and exhibits higher 
+tensile strength. 
+4. Conclusions 
+In this present study, the influence of magnetic-assisted laser pol­
+ished PBF-LB/M Inconel 718 part on microstructure, mechanical prop­
+erties and corresponding physical mechanism are systematically 
+discussed. The main conclusions are summarized as follows:  
+(1) Compared to conventional laser polishing, magnetic-assisted 
+laser polished surface had a smoother surface with the surface 
+roughness decreased from Ra 6.51 ± 3 μm to Ra 0.13 ± 0.1 μm 
+μm due to surface undulation inhibition mechanism.  
+(2) The mechanism of a higher roughness appearance can be 
+formulated as a result of the instability of molten pool flow along 
+with the drastic shear fluctuate at the interface during the pol­
+ishing. With the damping effect supplied by B = 400 mT, the 
+molten pool becomes more integration awarding to a horizontal 
+flow encircle the surface owing to the suppression effect of 
+Marangoni convection and thermocapillary convection.  
+(3) Different from the crisscross array of the columnar and the 
+equiaxed dendrites under B = 0 mT, the homogenization of the 
+microstructure is obvious ameliorated in the B = 400 mT. 
+Magnetic-assisted laser polished layer shows more obvious 
+preferred crystallographic direction comparing to without 
+magnetic-assisted layer, and the texture index from 7.24 in­
+creases to 9.10 with the increase of magnetic field from 0 mT to 
+400 mT.  
+(4) The micro-segregation of alloying elements was inhibited since 
+magnetic field modified the thermodynamics within molten pool. 
+Besides, the morphology and distribution of laves phase signifi­
+cantly changed, more strengthen phase γ′′ were detected in 
+magnetic-assisted laser polished layer.  
+(5) The applied magnetic field influence mechanical properties of 
+laser-polished zone in a positive way, in which the microhardness 
+of magnetic-assisted laser polishing (about 525 ± 27 HV) was 
+increased by 53.1 % than that of as-PBF-LB/M sample. Mean­
+while, the magnetic-assisted sample exhibits a highest average 
+UTS value with 1216.5 ± 21.7 MPa among the as-PBF-LB/M 
+sample (average value: 1115.7 ± 23.1 MPa) and the sample of 
+without magnetic field (average value: 1130.3 ± 20.2 MPa). The 
+combined effect of grain refinement, solid-solution strengthening 
+and residual tensile stress release contributed to the improvement 
+of mechanical performance. 
+5. Novelty statement 
+This work firstly demonstrates the feasibility of introducing mag­
+netic field into laser polishing process of laser powder bed fusion Inconel 
+718 parts with the aim to achieve high surface quality. Results indicate 
+that compared to conventional laser polishing, surface roughness can be 
+further reduced by more than 98% while chemical element micro- 
+segregation lead to more strengthen γ′′ phase formation. Correspond­
+ingly, the current surface exhibits higher sub-surface microhardness, 
+lower residual tensile stress, and better tensile property. This study 
+further demonstrates the mechanism of surface enhancement together 
+with complementary multi-physics simulations of laser-magnetic-metal 
+interactions, which can be served as guidance or reference for surface 
+modification in laser polishing process. 
+Declaration of Competing Interest 
+The authors declare that they have no known competing financial 
+interests or personal relationships that could have appeared to influence 
+the work reported in this paper. 
+Data availability 
+The authors are unable or have chosen not to specify which data has 
+been used. 
+Acknowledgement 
+This work was financially supported by Ningbo Major Program for 
+“Science and Technology Innovation 2025” (2020Z071); and Beijing 
+Natural Science Foundation (L202006). 
+References 
+[1] H. Dobbelstein, E.P. George, E.L. Gurevich, A. Kostka, A. Ostendorf, G. Laplanche, 
+Laser metal deposition of refractory high-entropy alloys for high-throughput 
+synthesis and structure-property characterization, Int. J. Extreme Manuf. 3 (2020), 
+015201. 
+[2] C. Panwisawas, Y.T. Tang, R.C. Reed, Metal 3D printing as a disruptive technology 
+for superalloys, Nat. Commun. 11 (2020) 2327. 
+[3] L.S. Sing, Perspectives on Additive Manufacturing Enabled Beta-Titanium Alloys 
+for Biomedical Applications, Int. J. Bioprinting 8 (2022) 478. 
+[4] H. Sehhat, A.T. Sutton, C.H. Hung, B. Brown, Plasma spheroidization of gas- 
+atomized 304L stainless steel powder for laser powder bed fusion process, Mater. 
+Sci. Additive Manuf. 1 (2022) 1. 
+[5] D. Wang, L. Liu, G. Deng, C. Deng, Recent progress on additive manufacturing of 
+multi-material structures with laser powder bed fusion, Virtual Phys. Prototyping 
+17 (2022) 329–365. 
+[6] S. Sui, H. Tan, J. Chen, C. Zhong, Z. Li, W. Fan, A. Gasser, W. Huang, The influence 
+of Laves phases on the room temperature tensile properties of Inconel 718 
+fabricated by powder feeding laser additive manufacturing, Acta Mater. 164 (2019) 
+413–427. 
+[7] M. Xia, D. Gu, G. Yu, D. Dai, H. Chen, Q. Shi, Influence of hatch spacing on heat and 
+mass transfer, thermodynamics and laser processability during additive 
+manufacturing of Inconel 718 alloy, Int. J. Mach. Tool Manu. 109 (2016) 147–157. 
+[8] S. Marimuthu, A. Triantaphyllou, M. Antar, D. Wimpenny, H. Morton, M. Beard, 
+Laser polishing of selective laser melted components, Int. J. Mach. Tool Manu. 95 
+(2015) 97–104. 
+Table 5 
+Results of tensile test for the three types of samples.  
+Samples 
+Young’s modulus 
+/GPa 
+Ultimate tensile strength 
+(UTS) /MPa 
+Elongation 
+/% 
+As-PBF-LB/M 
+857.3 ± 15.3 
+1115.7 ± 23.1 
+17.0 ± 0.5 
+Polished B =
+0 mT 
+1045.7 ± 16.7 
+1130.3 ± 20.2 
+15.9 ± 0.5 
+Polished B =
+400 mT 
+1089.8 ± 15.8 
+1216.5 ± 21.7 
+13.8 ± 0.7  
+Y. Wang et al.                                                                                                                                                                                                                                   
+Optics and Laser Technology 162 (2023) 109291
+13
+[9] L. Chen, B. Richter, X. Zhang, X. Ren, F.E. Pfefferkorn, Modification of surface 
+characteristics and electrochemical corrosion behavior of laser powder bed fused 
+stainless-steel 316L after laser polishing, Addit. Manuf. 32 (2020), 101013. 
+[10] I. Koutiri, E. Pessard, P. Peyre, O. Amlou, T. De Terris, Influence of SLM process 
+parameters on the surface finish, porosity rate and fatigue behavior of as-built 
+Inconel 625 parts, J. Mater. Process. Technol. 255 (2018) 536–546. 
+[11] A.A. Martin, N.P. Calta, S.A. Khairallah, J. Wang, P.J. Depond, A.Y. Fong, V. 
+Thampy, G.M. Guss, A.M. Kiss, K.H. Stone, C.J. Tassone, J. Nelson Weker, M.F. 
+Toney, T. van Buuren, M.J. Matthews, Dynamics of pore formation during laser 
+powder bed fusion additive manufacturing, Nat. Commun. 10 (2019) 1987. 
+[12] W.L. Zhu, A. Beaucamp, Compliant grinding and polishing: A review, Int. J. Mach. 
+Tool Manu. 158 (2020). 
+[13] Y. Li, X. Cheng, Y. Guan, Ultrafine microstructure development in laser polishing of 
+selective laser melted Ti alloy, J. Mater. Sci. Technol. 83 (2021) 1–6. 
+[14] D. Bhaduri, P. Penchev, A. Batal, S. Dimov, S.L. Soo, S. Sten, U. Harrysson, 
+Z. Zhang, H. Dong, Laser polishing of 3D printed mesoscale components, Appl. 
+Surf. Sci. 405 (2017) 29–46. 
+[15] W.J. Wang, K.C. Yung, H.S. Choy, T.Y. Xiao, Z.X. Cai, Effects of laser polishing on 
+surface microstructure and corrosion resistance of additive manufactured CoCr 
+alloys, Appl. Surf. Sci. 443 (2018) 167–175. 
+[16] D.W. Tyler L. Perry, Xiaochun Li, Frank E. Pfefferkorn, Neil A. Duffie, The Effect of 
+Laser Pulse Duration and Feed Rate on Pulsed Laser Polishing of Microfabricated 
+Nickel Samples, J. Manuf. Sci. Eng. 131 (2009) 031002-031001-031007. 
+[17] P.-R. Jang, C.-G. Kim, G.-P. Han, M.-C. Ko, U.-C. Kim, H.-S. Kim, Influence of laser 
+spot scanning speed on micro-polishing of metallic surface using UV nanosecond 
+pulse laser, Int. J. Adv. Manuf. Technol. 103 (2019) 423–431. 
+[18] A.M.K. Hafiz, E.V. Bordatchev, R.O. Tutunea-Fatan, Experimental analysis of 
+applicability of a picosecond laser for micro-polishing of micromilled Inconel 718 
+superalloy, Int. J. Adv. Manuf. Technol. 70 (2014) 1963–1978. 
+[19] J. Kumstel, B. Kirsch, Polishing Titanium- and Nickel-based Alloys using Cw-Laser 
+Radiation, Phys. Procedia 41 (2013) 362–371. 
+[20] Z. Fang, L. Lu, L. Chen, Y. Guan, Laser Polishing of Additive Manufactured 
+Superalloy, Procedia CIRP 71 (2018) 150–154. 
+[21] Z. Zhang, K. Geng, G. Qiao, J. Zhang, The heat flow coupling effect of laser-assisted 
+magnetorheological polishing, Int. J. Adv. Manuf. Technol. 114 (2021) 91–603. 
+[22] H. Xiao, Y. Zhou, M. Liu, X. Xu, Laser polishing of tool steel using a continuous- 
+wave laser assisted by a steady magnetic field, AIP Adv. 10 (2020), 025319. 
+[23] M. Bachmann, V. Avilov, A. Gumenyuk, M. Rethmeier, About the influence of a 
+steady magnetic field on weld pool dynamics in partial penetration high power 
+laser beam welding of thick aluminium parts, Int. J. Heat Mass Transf. 60 (2013) 
+309–321. 
+[24] J. Chen, Y. Wei, X. Zhan, Q. Gao, D. Zhang, X. Gao, Influence of magnetic field 
+orientation on molten pool dynamics during magnet-assisted laser butt welding of 
+thick aluminum alloy plates, Opt. Laser Technol. 104 (2018) 148–158. 
+[25] L. Wang, J. Yao, Y. Hu, S. Song, Suppression effect of a steady magnetic field on 
+molten pool during laser remelting, Appl. Surf. Sci. 351 (2015) 794–802. 
+[26] F. Liu, H. Cheng, X. Yu, G. Yang, C. Huang, X. Lin, J. Chen, Control of 
+microstructure and mechanical properties of laser solid formed Inconel 718 
+superalloy by electromagnetic stirring, Opt. Laser Technol. 99 (2018) 342–350. 
+[27] D. Du, J.C. Haley, A. Dong, Y. Fautrelle, D. Shu, G. Zhu, X. Li, B. Sun, E.J. Lavernia, 
+Influence of static magnetic field on microstructure and mechanical behavior of 
+selective laser melted AlSi10Mg alloy, Mater. Des. 181 (2019). 
+[28] S. Huang, R.L. Narayan, J.H.K. Tan, S.L. Sing, W.Y. Yeong, Resolving the porosity- 
+unmelted inclusion dilemma during in-situ alloying of Ti34Nb via laser powder bed 
+fusion, Acta Mater. 204 (2021), 116522. 
+[29] X. Gong, D. Zeng, W.G. Meijer, G.P. Manogharan, Additive manufacturing: A 
+machine learning model of process-structure-property linkages for machining 
+behavior of Ti-6Al-4V, Mater. Sci. Additive Manuf. 1 (2022) 6. 
+[30] H. Zhang, D. Gu, D. Dai, Laser printing path and its influence on molten pool 
+configuration, microstructure and mechanical properties of laser powder bed 
+fusion processed rare earth element modified Al-Mg alloy, Virtual Phys. 
+Prototyping 17 (2021) 308–328. 
+[31] R. Zhang, X. Tang, L. Xu, F. Lu, H. Cui, Mechanism study of thermal fluid flow and 
+weld root hump suppression in full penetration laser welding of Al alloy with 
+alternating magnetic field support, Int. J. Heat Mass Transf. 166 (2021), 120759. 
+[32] J. Chen, Y. Wei, X. Zhan, Y. Li, W. Ou, T. Zhang, Melt flow and thermal transfer 
+during magnetically supported laser beam welding of thick aluminum alloy plates, 
+J. Mater. Process. Technol. 254 (2018) 325–337. 
+[33] L. Cao, Q. Zhou, H. Liu, J. Li, S. Wang, Mechanism investigation of the influence of 
+the magnetic field on the molten pool behavior during laser welding of aluminum 
+alloy, Int. J. Heat Mass Transf. 162 (2020), 120390. 
+[34] A.N. Volkov, L.V. Zhigilei, Melt dynamics and melt-through time in continuous 
+wave laser heating of metal films: Contributions of the recoil vapor pressure and 
+Marangoni effects, Int. J. Heat Mass Transf. 112 (2017) 300–317. 
+[35] D. Zhang, P. Zhang, Z. Liu, Z. Feng, C. Wang, Y. Guo, Thermofluid field of molten 
+pool and its effects during selective laser melting (SLM) of Inconel 718 alloy, Addit. 
+Manuf. 21 (2018) 567–578. 
+[36] A. Krishnan, F. Fang, Review on mechanism and process of surface polishing using 
+lasers, Front. Mech. Eng. 14 (2019) 299–319. 
+[37] T. Deng, J. Li, Z. Zheng, Fundamental aspects and recent developments in metal 
+surface polishing with energy beam irradiation, Int. J. Mach. Tool Manu 148 
+(2020), 103472. 
+[38] J.S. Li, R.N. Raoelison, T. Sapanathan, Y.L. Hou, M. Rachik, Interface evolution 
+during magnetic pulse welding under extremely high strain rate collision: 
+mechanisms, thermomechanical kinetics and consequences, Acta Mater. 195 
+(2020) 404–415. 
+[39] J. Chen, Y. Wei, X. Zhan, P. Pan, Weld profile, microstructure, and mechanical 
+property of laser-welded butt joints of 5A06 Al alloy with static magnetic field 
+support, Int. J. Adv. Manuf. Technol. 92 (2017) 1677–1686. 
+[40] D. Du, Y. Fautrelle, Z. Ren, R. Moreau, X. Li, Effect of a high magnetic field on the 
+growth of ternary Al-Cu-Ag alloys during directional solidification, Acta Mater. 121 
+(2016) 240–256. 
+[41] Y. Chen, F. Lu, K. Zhang, P. Nie, S.R. Elmi Hosseini, K. Feng, Z. Li, Dendritic 
+microstructure and hot cracking of laser additive manufactured Inconel 718 under 
+improved base cooling, J. Alloys Compounds 670 (2016) 312-321. 
+[42] G.H. Cao, T.Y. Sun, C.H. Wang, X. Li, M. Liu, Z.X. Zhang, P.F. Hu, A.M. Russell, 
+R. Schneider, D. Gerthsen, Z.J. Zhou, C.P. Li, G.F. Chen, Investigations of γ′, γ′′ and 
+δ precipitates in heat-treated Inconel 718 alloy fabricated by selective laser 
+melting, Mater Charact 136 (2018) 398–406. 
+[43] D. Deng, R.L. Peng, H. S¨oderberg, J. Moverare, On the formation of microstructural 
+gradients in a nickel-base superalloy during electron beam melting, Mater. Des. 
+160 (2018) 251–261. 
+[44] H. Yu, Y. Xin, M. Wang, Q. Liu, Hall-Petch relationship in Mg alloys: A review, 
+J. Mater. Sci. Technol. 34 (2018) 248–256. 
+[45] K. Georgilas, R.H.U. Khan, M.E. Kartal, The influence of pulsed laser powder bed 
+fusion process parameters on Inconel 718 material properties, Mater. Sci. Eng. A 
+769 (2020), 138527. 
+[46] S. Santhanakrishnan, R. Kovacevic, Hardness prediction in multi-pass direct diode 
+laser heat treatment by on-line surface temperature monitoring, J. Mater. Process. 
+Technol. 212 (2012) 2261–2271. 
+[47] V.G. Gregson, Laser heat treatment, Laser Materials Processing, Chapter 4, Elsevier, 
+Amsterdam Netherlands, 1983. 
+[48] Z. Yu, Y. Zheng, J. Chen, C. Wu, J. Xu, H. Lu, C. Yu, Effect of laser remelting 
+processing on microstructure and mechanical properties of 17–4 PH stainless steel 
+during laser direct metal deposition, J. Mater. Process. Technol. 284 (2020), 
+116738. 
+[49] J.H. Yi, J.W. Kang, T.J. Wang, X. Wang, Y.Y. Hu, T. Feng, Y.L. Feng, P.Y. Wu, Effect 
+of laser energy density on the microstructure, mechanical properties, and 
+deformation of Inconel 718 samples fabricated by selective laser melting, J. Alloy. 
+Compd. 786 (2019) 481–488. 
+Y. Wang et al.                                                                                                                                                                                                                                   

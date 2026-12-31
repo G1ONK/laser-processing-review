@@ -1,0 +1,1119 @@
+Surface machinability enhancement of 4H–SiC wafer by ultrafast laser: 
+Phase transformation and microstructural evolution
+Bo Li, Haonan Yan, Dongsheng Ji, Zhanpeng Hu, Yunsong Lian, Weisong Ling, Baocai Zhang *, 
+Wei Zhou
+Pen-Tung Sah Institute of Micro-Nano Science and Technology, Xiamen University, Xiamen, 361100, China
+ARTICLE INFO
+Keywords:
+4H–SiC
+Femtosecond laser
+Surface modification
+Phase transition
+Microstructural evolution
+ABSTRACT
+To address the poor surface machinability of hard and brittle single-crystal SiC caused by its high hardness, 
+brittleness, and strong chemical inertness, femtosecond laser surface modification offers an effective approach to 
+enhance machinability. However, limited understanding of surface phase transformation and reconstruction 
+hinders precise process control. In this study, combined finite element method (FEM), reactive force field molecular dynamics (ReaxFF MD), and experiments were employed to reveal the mechanisms of femtosecond laserinduced surface phase transformation and reconstruction. The modification threshold of SiC under single-pulse 
+irradiation was determined to be 1.91 J/cm2
+, with a critical free electron density Ncrit established as a criterion 
+for modification. XPS, Raman, and ReaxFF MD jointly confirmed phase separation, C–Si bond dissociation, and 
+Si–O bond formation on the modified surface. A two-stage “modification-ablation” mechanism was further 
+revealed: above the modification threshold, phase separation and formation of an amorphous oxide layer occur; 
+above the ablation threshold, phase explosion and nanoparticle redeposition take place, accompanied by subsurface amorphization due to stress waves. Additionally, the systematic control of laser-induced periodic surface 
+structures (LIPSS) via laser parameters was elucidated. By adjusting pulse fluence and overlap rate, a controllable 
+evolution from low-spatial-frequency LIPSS to high-spatial-frequency LIPSS and nanoparticle composite structures was achieved, enabling effective modulation of surface stress distribution and stiffness. This study elucidates the intrinsic mechanisms by which femtosecond laser modification enhances SiC machinability from the 
+perspectives of phase transformation and microstructure evolution, providing a theoretical basis for efficient, 
+high-quality surface modification of hard and brittle wafers.
+1. Introduction
+Silicon Carbide (SiC) has become the superior material for 
+manufacturing high-performance power MOSFETs, Schottky diodes, and 
+GaN-on-SiC RF devices due to its wide bandgap, high breakdown field 
+strength, high thermal conductivity, and other excellent characteristics 
+[1,2]. The fabrication process of single-crystal SiC substrates for device 
+manufacturing involves procedures such as wire saw slicing of ingots, 
+mechanical grinding, and chemical mechanical polishing (CMP) [3]. 
+However, the inherent properties of single-crystal SiC, including its high 
+hardness, brittleness, and chemical inertness, naturally limit its 
+machinability [4,5], thereby increasing the difficulty and time cost of 
+subsequent CMP post-processing [6].
+In recent years, researchers have attempted to enhance the 
+machinability of SiC surfaces to achieve efficient grinding and CMP. 
+Zhou et al. [7] introduced catalyst nanoparticles into the polishing 
+slurry to induce an oxidation reaction on the SiC surface, which significantly enhanced the material removal rate on the Si-face of SiC. Deng 
+et al. [8] enhanced the machinability of single-crystal SiC through 
+thermal oxidation pretreatment, followed by slurry polishing to achieve 
+efficient removal of the damaged layer. Yuan et al. [9] utilized ultraviolet light to trigger the oxidation reaction between hydroxyl radicals and 
+SiC, thereby improving the surface machinability during the CMP process. Deng and Yamamura [10] employed plasma-induced generation of 
+high-quality SiO2/SiC interfaces, enabling atomically flat surfaces on 
+4H–SiC. The above approaches achieve surface phase transformation by 
+inducing chemical reactions, thereby improving machinability. However, the material removal rate remains relatively low due to reaction 
+efficiency constraints [11]. With the advancement of pulsed laser technology, ultrashort pulsed laser surface modification methods have 
+* Corresponding author.
+E-mail address: zhangbaocai@xmu.edu.cn (B. Zhang). 
+Contents lists available at ScienceDirect
+Journal of Materials Research and Technology
+journal homepage: www.elsevier.com/locate/jmrt
+https://doi.org/10.1016/j.jmrt.2026.04.224
+Received 9 April 2026; Received in revised form 24 April 2026; Accepted 25 April 2026 
+Journal of Materials Research and Technology 42 (2026) 6113–6128
+Available online 27 April 2026
+2238-7854/© 2026 The Authors. Published by Elsevier B.V. This is an open access article under the CC BY-NC-ND license (http://creativecommons.org/licenses/bync-nd/4.0/).gradually gained increasing attention [12].
+Ultrashort pulsed laser-induced phase transformation (phase separation) in the surface has been demonstrated to enhance machinability. 
+Choi et al. [13] confirmed that ultrashort pulses can induce phase 
+transformation in the surface, specifically the transformation of crystalline SiC into amorphous Si and amorphous C, thereby embrittling the 
+surface material. Furthermore, utilizing ultrashort-pulse lasers enables 
+the delivery of photon energy to material surfaces within extremely 
+small spatiotemporal scales. This facilitates laser-induced surface 
+oxidation modification in ambient air. Vanthanh et al. [14] employed a 
+femtosecond laser to irradiate 6H–SiC in ambient air. They observed the 
+formation of silicon oxide within the modified surface layer, attributing 
+this to the capture and diffusion of oxygen atoms from the air by 
+laser-induced surface dangling bonds [15]. Although these studies have 
+demonstrated the feasibility of laser-induced surface embrittlement, the 
+specific mechanisms underlying laser-induced surface phase transformation remain poorly understood.
+In addition to inducing surface phase transformation, tuning the 
+surface stress state via microstructure modulation also improves 
+machinability. Bonse et al. [16] pointed out that irradiation with ultrashort pulsed lasers can induce the formation of laser-induced periodic 
+surface structures (LIPSS), which also modify the surface mechanical 
+properties, significantly reducing the scratch force. However, the contributions of phase separation and oxidation remain unconsidered. 
+Huang et al. [17] suggested that the LIPSS formed by femtosecond laser 
+irradiation improved the high brittleness and high toughness of the SiC 
+surface, rendering it more easily removed than the pristine surface. 
+However, the evolution of microstructure morphology and the 
+laser-induced compositional changes in the surface layer were not 
+examined. Zhang et al. [18] conducted compositional analysis on periodic array structures induced by femtosecond laser irradiation on an SiC 
+surface, finding that higher laser fluence irradiation increased the proportion of oxygen in the irradiated surface. However, surface phase 
+separation was not investigated. Long et al. [19] discovered that the 
+silica clusters and oxide-containing LIPSS formed in the femtosecond 
+pulse irradiation region can enhance the removal efficiency and improve 
+the surface quality during CMP processes. Furthermore, studies on hard 
+and brittle multiphase composite systems [20–22] also emphasize that 
+the material's microstructure influences its macroscopic mechanical 
+behavior, thereby determining its removal performance. These findings 
+indicate that ultrashort pulsed laser possesses the dual capability of 
+inducing both surface phase transformation and microstructures, 
+thereby holding great potential for improving the machinability of SiC 
+surfaces. However, most existing studies have primarily focused on 
+utilizing laser assistance to enhance material removal efficiency, with 
+limited attention given to elucidating the underlying mechanisms of 
+ultrafast laser-induced machinability improvement from the perspectives of surface phase transformation and microstructure evolution.
+Therefore, achieving high-quality surface modification of hard and 
+brittle SiC requires understanding the underlying phase transformation 
+and microstructural evolution mechanisms, particularly the critical role 
+of the interaction between ultrashort laser parameters and the SiC surface response. In this work, femtosecond laser irradiation was applied to 
+modify the Si (0001) face of 4H–SiC. Using a combined FEM, ReaxFF MD, 
+and experimental approach, we investigated the surface modification 
+and reconstruction mechanisms, focusing on phase transformation and 
+microstructure. Results reveal that laser-induced surface oxidation and 
+phase separation lead to material embrittlement. The effects of laser 
+parameters on surface microstructural reconstruction were also examined, emphasizing the evolution of surface morphology and 
+nanostructures.
+2. Materials and method
+2.1. Single-pulse irradiation and surface modification experiments
+Fig. 1(a), (b) shows the schematic diagram of the experimental setup. 
+The laser system (supplied by Altechna R&D) consisted of a Pharos PH2 
+laser (wavelength λ: 1030 nm; maximum pulse energy: 0.4 mJ@1Hz; 
+beam diameter at 1/e2 before focusing (2ω): 4.0 ± 0.5 mm; beam quality 
+factor M2 < 1.2). The beam was focused using a 0.4 NA lens (20 ×
+magnification). The laser intensity I(r, t) obeyed a Gaussian spatiotemporal distribution, as shown in Fig. 1(c). The theoretical focused spot 
+radius (ω0), calculated using Eq. (1), was 1.57 μm. Laser fluence Fp was 
+calculated using Eq. (2) and Eq. (3). 
+ω0 = 0.61λ
+NA (1) 
+The laser fluence, F(r), within any given beam radius r for a Gaussian 
+laser beam can be expressed as Eq. (2): 
+F(r) = Fp exp(
+− 2r2
+ω0
+2
+)
+(2) 
+Where, Fp represents the peak laser fluence of the single-pulse Gaussian 
+laser beam, calculated using Eq. (3): 
+Fp = 2Ee
+πω0
+2 (3) 
+The research target in present work is the N-type 4H–SiC wafers 
+(MTCN TECHNOLOGY CO., LTD, China). To expose the Si (0001) face in 
+SiC wafer, the chemical mechanical polishing was employed to 
+achieving a surface roughness (Ra) of ≤0.2 nm within a measured area of 
+5 × 5 μm2
+. Furthermore, these wafers were then cut into a series of 10 ×
+10 × 0.35 mm3 specimens (Fig. 1(d)) for the convenience of observation 
+and characterization. Prior to the laser irradiation experiments, above 
+well-treated wafer specimens were ultrasonically cleaned in anhydrous 
+ethanol and deionized water for 20 min to eliminate the possible impurities on the surface in case of disturbing the latter morphology 
+observation and element analysis.
+Determining the energy threshold (Fpeak) for femtosecond laserinduced oxidation of SiC is the primary prerequisite for achieving its 
+controllable surface modification. To determine the laser fluence 
+threshold for oxidation modification, single-pulse irradiation experiments (Fig. 1(e)) were performed on the Si (0001) polar faces of the SiC 
+specimens in ambient air (26 ◦C ± 2 ◦C). Experiments were conducted 
+by varying the single pulse laser energy, Ee, as shown in Table 1. At each 
+level of single pulse energy, two thermally oxidized modified regions 
+were irradiated to eliminate random errors, resulting in a total of 18 
+modified regions. Surface modification experiments on SiC were performed in ambient air (Temperature: 26 ◦C ± 2 ◦C, atmospheric pressure) via femtosecond pulsed laser linear scanning (Fig. 1(f)). The 
+modified region was confined to 1 × 1 mm2 to enable comparison of the 
+effects of single pulse energy (Ee), scan pitch (Ps), and effective pulse 
+count (Nep) on the modification quality. The experimental parameters 
+are given in Table 2. 
+Nep = 2ω0f
+Vscan
+(4) 
+In the experiments, the pulse frequency (f) was fixed at 100 kHz, and a 
+gradient in Nep was achieved by varying the scanning speed (Vscan).
+2.2. Calculation method on material response
+2.2.1. TTM-FEM simulation
+When a femtosecond laser is applied to a material, the laser energy is 
+absorbed by the outer electrons of the surface atoms due to the ultrashort process. A series of nonlinear effects such as multiphoton 
+B. Li et al. Journal of Materials Research and Technology 42 (2026) 6113–6128
+6114ionization and avalanche ionization are induced. This nonlinear process 
+excites numerous free electrons and subsequent non-equilibrium temperature response, which in turn causes material modification and even 
+removal. To fully understand the potential modification mechanisms, 
+FEM models were developed to simulate the thermodynamic processes 
+and free electron density evolution during laser irradiation in order to 
+link experimental observations with theoretical predictions.
+After experimentally determining the threshold fluence, FEM simulations were employed to calculate the spatiotemporal evolution of the 
+temperature field and the free electron density evolution within the 
+region irradiated by a single femtosecond laser pulse at the threshold 
+fluence. Since the femtosecond pulse duration used in this study is 
+significantly shorter than the electron-phonon relaxation time (order of 
+picoseconds) [23], the thermal responses of the electrons and the lattice 
+are asynchronous. Therefore, a Two-Temperature Model (TTM) was 
+incorporated into the FEM simulations to account for the thermal 
+relaxation process involving the electrons (Eq. (5)) and lattice temperature (Eq. (6)) systems [24,25]: 
+Ce
+∂Te
+∂t = ∇(κe∇Te)− G(Te − Tl) + L(r, z, t) (5) 
+Cl
+∂Tl
+∂t = ∇(κl∇Tl) + G(Te − Tl) (6) 
+Where, C represents the heat capacity, κ represents the thermal conductivity, G is the electron-phonon coupling coefficient, T represents the 
+temperature, with subscripts e and l denoting the electron and lattice 
+systems, respectively.
+In Eq. (5), L(r, z, t) represents the femtosecond laser volumetric heat 
+source considering Beer-Lambert energy attenuation, whose spatial and 
+temporal distributions both follow a Gaussian profile, as shown in Eq. 
+(7): 
+L(r, z, t) = (1 − R)
+tP
+2P
+πfω2
+0
+exp(− 2r2
+ω2
+0
+)
+exp(− 4 ln 2
+(
+t − tp
+)2
+tp
+2
+)
+α exp(− αz)
+(7) 
+For semiconductor materials, some current literatures involved the 
+theoretical calculations demonstrate that the photon energy undergoes 
+dissipation primarily via two main pathways. A portion is utilized to 
+excite valence electrons into the conduction band, while the other is 
+absorbed directly by electrons within the conduction band and subsequently relaxes via electron-phonon coupling [26]. Due to the combined 
+effects of laser energy deposition and the initial concentration of free 
+carriers, the material is ionized, generating free electrons. Therefore, a 
+model describing the evolution of the free electron density in the irradiated SiC surface is established in the FEM simulation. Concurrently, 
+the modified region can be determined by the critical threshold of 
+electron density [27]. The evolution of the free electron density is 
+modeled using the Fokker-Planck equation (Eq. (8) ~ Eq. (10)) 28,29: 
+∂Ne
+∂t = Da∇2Ne + Termexcitation − Termcomposite (8) 
+Termexcitation = αQ(r, z, t)
+hν + βQ(r, z, t)
+2
+2hν (9) 
+Fig. 1. Experimental setup: (a) Femtosecond laser processing platform, (b) Optical path system of the experimental platform; (c) laser Gaussian intensity distribution; 
+(d) SiC samples for processing; (e) Single-pulse irradiation experiment; (f) Surface modification experiments.
+Table 1 
+Experimental parameters for single-pulse irradiation.
+Parameters Unit Value
+Single pulse laser energy, Ee μJ 0.05, 0.1, 0.2, 0.3, 0.4, 0.5, 0.8, 1.0, 1.5
+Pulse frequency, f Hz 1
+Single laser pulse duration, 
+FWHM
+fs 290
+Table 2 
+Experimental parameters for surface modification.
+Parameters Unit Value
+Single pulse laser energy, Ee μJ 0.1, 0.3, 0.5, 0.8, 1.0
+Scan pitch, Ps μm 0.5, 1.0, 1.5, 2.0, 2.5
+Effective pulse count, Nep — 2, 5, 10, 20, 50
+Pulse frequency, f kHz 100
+Single laser pulse duration, FWHM fs 290
+B. Li et al. Journal of Materials Research and Technology 42 (2026) 6113–6128
+6115Termcomposite = aNe + bNe
+2 + cNe3 (10) 
+Q(r, z, t) = L(r, z, t)
+α (11) 
+Where, Ne represents the electron density, Da denotes the ambipolar 
+diffusion coefficient; α and β represent the one-photon and two-photon 
+absorption coefficients, respectively; a, b, and c signify the composite 
+coefficients for different orders; In Eq. (11), Q(r, z, t) represents the 
+femtosecond laser facet heat source.
+Considering the rotational symmetry of the Gaussian beam, a twodimensional axisymmetric model was established. The configuration 
+of the FEM model is shown in Fig. 2(a), where the center of the Gaussian 
+beam coincides with the symmetry axis. In the simulation, thermal 
+insulation boundary conditions were applied (Tl|boundary = 300K), with 
+the initial temperatures of both the electronic system and the lattice 
+system set to room temperature (300 K). For the free-carrier density 
+system, the density at all boundaries is set to the initial density 
+Ne|boundary = 1 × 1024 1/m3
+, with the initial conditions of Ne(r, z)|t = 0 =
+1 × 1024 1/m3
+. To simplify the model, the laser absorptivity of the 
+bottom and side electron subsystems is taken to be zero. The corresponding boundary conditions for the bottom and side surfaces are thus 
+given by: 
+z = zbottom − κe
+∂Te
+∂z = 0 (12) 
+r = rmax − κe
+∂Te
+∂r = 0 (13) 
+To balance computational accuracy and efficiency, a quadrilateral 
+mesh (element size: 0.05 μm, 16000 elements) was employed within the 
+radial 5 μm range covering the Gaussian beam's influence, while a 
+triangular mesh (element size: 0.05-0.296 μm, 2595 elements) was used 
+for the remaining regions. Partial parameters adopted in the FEM simulations are presented in Table 3.
+2.2.2. ReaxFF MD simulation
+Laser-induced thermal oxidative modification occurs in an air atmosphere. As a strong tool to analyze the dynamics between two matters 
+in microscopic scale, ReaxFF MD simulations were employed to investigate the thermal oxidation reaction process on the Si (0001) surface of 
+4H–SiC induced by laser irradiation. It should be noted that the ReaxFF 
+MD simulations serve as a thermodynamic surrogate model to reveal the 
+thermochemical reaction products between the SiC surface and oxygen 
+under laser-induced high-temperature conditions, rather than to directly 
+replicate the non-equilibrium dynamic processes of femtosecond laser 
+irradiation. The gas-solid interface configuration used for the thermal 
+oxidation simulation was depicted in Fig. 2(b). The simulation domain 
+dimensions were 26.80 × 15.48 × 143.42 Å3
+, containing a total of 4600 
+atoms. The system consisted of an oxygen atmosphere (300 O2 molecules) and the 4H–SiC lattice structure. Periodic boundary conditions 
+were applied in the directions (x, y directions) parallel to the Si polar 
+surface. The system was first stabilized through energy minimization, 
+followed by relaxation for 10 ps at 300 K. Subsequently, thermal 
+oxidation reaction simulations were performed under the NVT ensemble 
+for 400 ps. In ambient air, the thermal oxidation decomposition temperature range of SiC is 1473-2400 K [26]. Therefore, to investigate the 
+thermal oxidation mechanisms at different temperatures, the system 
+temperature was maintained within the range of 1500 K-2400 K using a 
+Nose-Hoover thermostat. The reactive force field potential developed by 
+Chen et al. [33], suitable for Si/C/O/H systems, was employed to 
+describe interatomic interactions. Simulations were carried out using 
+the LAMMPS software [34] with a small timestep of 0.25 fs to ensure 
+accurate results. Post-processing was conducted using software OVITO 
+[35].
+3. Results and discussion
+3.1. Criteria for irreversible modification of single-pulse irradiated surface
+3.1.1. Response of irradiated surfaces
+After irradiated by the ultrafast laser beam under the condition of 
+Fig. 2. Simulation scheme for laser-induced surface modification: (a) TTM-FEM model setup; (b) Schematic of ReaxFF MD simulation.
+Table 3 
+TTM-FEM simulation parameters.
+Parameters Symbol Unit Value
+TTM Electron-phonon coupling 
+constant
+G W/m3
+/ 
+K
+1.12 × 1017 
+[24]
+Specific heat of electron Ce J/m3
+/ 
+K
+78.3 [24]
+Thermal conductivity of 
+electron
+κe W/m/ 
+K
+27.3 [24]
+FokkerPlanckAmbipolar diffusion 
+coefficient
+Da cm2
+/s 2.5 [29]
+Single-photon absorption 
+coefficient
+α cm− 1 4.464 × 105 
+[30]
+Two-photon absorption 
+coefficient
+β cm/ 
+GW
+0.4 [29]
+Single-photon recombination 
+coefficient
+a 1/s 3.846 × 106 
+[31]
+Two-photon recombination 
+coefficient
+b cm3/s 3 × 10 − 11 
+[31]
+Auger recombination 
+coefficient
+c cm6
+/s 7 × 10 − 31 
+[32]
+B. Li et al. Journal of Materials Research and Technology 42 (2026) 6113–6128
+6116single-pulse energy gradient (Table 1), the SiC wafer surface was 
+doomed to generate the corresponding physical or chemical change 
+when the photon was absorbed by the substrate material, resulting in the 
+superficial morphology difference of wafer surface. As shown in Fig. 3
+(a), the irradiated regions presented the distinct circular shape, correlating with the energy spatial distribution of single-pulse laser beam. 
+Owing to the non-uniform energy distribution of the Gaussian beam, 
+partitioning characteristics are evident within the irradiated area. At the 
+periphery of the Gaussian beam, where the energy density is lower and 
+exceeds the modification threshold Ftm but not the material ablation 
+threshold Fta, only material modification occurs. In contrast, the central 
+region of the Gaussian beam possesses a sufficiently high energy density 
+to surpass the ablation threshold Fta. Here, modified material is removed 
+in micro-bulk, and subsequently forms the flocculent material attached 
+Fig. 3. Response of single-pulse irradiation zones: (a) Response characteristics of material zones in the irradiation region; (b) EDS analysis of the surface modified 
+area (Ee = 0.1 μJ); (c) Surface morphology of irradiated areas at different single pulse energies; (d) Fitting profile of the threshold for modification; (e) Temperature 
+field evolution and (f) Free electron density evolution at threshold fluence of 1.91 J/cm2
+; (g) Evolution of free electron density at Ee = 0.3 μJ; (h) Evolution of the size 
+of the modified zone; (i) Comparison between experimental and simulated values of the radius of the modified zone.
+B. Li et al. Journal of Materials Research and Technology 42 (2026) 6113–6128
+6117by gravity. Fta is introduced here only as a conceptual reference to 
+describe the observed spatial separation between the peripheral modification zone and the central ablation crater at low pulse energies. it was 
+neither measured nor used in subsequent analysis.
+The EDS results for the irradiated region are shown in Fig. 3(b). 
+Compared to the non-irradiated area (point1) and the edge of the irradiated area (point2), the energy spectrum of the irradiated area (point3) 
+exhibits a distinct oxygen peak, with a significant increase in the percentage of oxygen. This indicates that laser irradiation in ambient air 
+induced thermal oxidation modification on the irradiated surface. 
+Analyzing the experimental results, the single-crystal structure of SiC 
+started to decompose in an air atmosphere, induced by high temperature 
+of high-energy laser irradiation above the modification threshold Ftm, 
+and reacted with oxygen in the air to generate a silicon oxide. Meanwhile, in the ablation zone above the ablation threshold Fta, the generated oxide-modified material was removed and attached to the surface.
+The surface morphologies of the irradiated regions under different 
+single-pulse energies (Ee) are presented in Fig. 3(c). At a pulse energy of 
+0.05 μJ, no discernible modification traces were observed, and this case 
+is not shown. For pulse energies ranging from 0.1 to 0.8 μJ, the diameter 
+of the modified zone (De) increased with increasing energy. Meanwhile, 
+as the energy rises, the ablation zone reaching the ablation threshold Fta 
+gradually increases and its size gradually overlaps with the modified 
+zone. Further, for pulse energies >1.0 μJ, significant ablation sputter 
+was observed surrounding the modified zone, obscuring the modification traces at the periphery. To avoid the influence of this effect, measurements at 1.0 μJ and 1.5 μJ were excluded from the calculation of the 
+modification threshold.
+3.1.2. Calculation of modified threshold, Ftm
+Threshold theory is critical for identifying irreversible material 
+modifications. The modification threshold is the minimum laser energy 
+density required to modify a material without affecting the surrounding 
+area. For Gaussian laser beams, the method proposed by Liu et al. [36] 
+for calculating single-pulse ablation thresholds has gained widespread 
+recognition. This paper extends this approach to the computation of 
+modification thresholds. Drawing on Liu et al.’s calculation method, the 
+laser-induced modification threshold fluence Ftm can be obtained by 
+fitting Eq. (14): 
+De
+2 = 2ω0
+2 ln( Fp
+Ftm)
+(14) 
+Where, De represents the experimentally measured diameter of the 
+modification zone. Therefore, based on Eqs. (2), (3) and (14), a linear 
+fitting relationship between De and lnEe can be established, as shown in 
+Eq. (15) [37]: 
+De
+2 = 2ω0
+2 ln Ee − 2ω02 ln(πω0
+2Ftm
+2
+)
+(15) 
+The modified zone diameter measurements obtained by laser scanning microscope for different experimental groups are shown in Table 4. 
+By performing linear fitting on the experimental data (Fig. 3(d)), the 
+actual spot radius ω0 was determined to be 1.78 μm from the slope of the 
+fitted line, while the modification threshold fluence Ftm was calculated 
+to be 1.91 J/cm2 from the intercept of the fitted line.
+3.1.3. TTM-FEM prediction simulation of irreversible modified area
+Unraveling the non-equilibrium electron-lattice temperature 
+evolution and free-electron density evolution produced during femtosecond laser irradiation of SiC is essential for a fundamental understanding of the laser energy absorption and subsequent surface 
+modification and ablation processes. The evolution of electron temperature, lattice temperature, and free electron density of the laser irradiated center under the threshold fluence of 1.91 J/cm2 is presented in 
+Fig. 3(e) and (f), which reflecting the modification zone generation and 
+ablation process. As shown in Fig. 3(e), due to the ultra-high peak laser 
+energy density, the electron temperature rises rapidly on the picosecond 
+timescale, reaching its maximum value at the pulse width (290 fs). 
+Meanwhile, high-energy electrons transfer energy to the lattice atoms 
+through electron-phonon coupling. After the removal of the single pulse, 
+the electron temperature decreases sharply. In contrast, the temperature 
+of the lattice system gradually increases both before and after the pulse 
+removal. After 0.8 ps, the temperatures of the electron system and the 
+lattice system finally reach equilibrium. When the SiC lattice temperature at the center of the irradiation exceeds the boiling point, the intense 
+phase transition induced by the high intensity laser power leads to the 
+removal of the modified material. Fig. 3(f) illustrates the evolution of the 
+free electron density at the focal point under the threshold fluence of 
+1.91 J/cm2
+. During the pulse duration, the electron density rises rapidly 
+and peaks at 2.59 × 1028 m− 3
+. Subsequently, the electron density 
+gradually decreases. As indicated by the marker in the figure, this peak 
+electron density value at the threshold fluence of 1.91 J/cm2 is defined 
+as the critical electron density, NCrit. It should be emphasized that NCrit is 
+not a universal physical constant independent of the model, but rather a 
+value calibrated within the framework of the present model using the 
+experimentally determined modification threshold (1.91 J/cm2
+). Its 
+validity is therefore constrained by the material parameters adopted in 
+this study. In terms of order of magnitude, this value is close to the 
+critical plasma density for 1030 nm laser irradiation in SiC (approximately 1027 -1028 m-3), suggesting that when the free electron density 
+exceeds NCrit, the material absorbs sufficient optical energy to induce 
+modification, leading to the formation of a modified zone [38].
+To demonstrate the evolution of the identified modified region, Fig. 3
+(h) shows the temporal and spatial evolution of the free electron density 
+at 0.3 μJ irradiation. The yellow contour line represents the critical 
+electron density NCrit. The region where the electron density exceeds 
+NCrit is identified as the modified zone, and its radius is defined as the 
+modified zone radius Rs. During the laser pulse duration, the modified 
+zone exhibits a semi-elliptical shape and gradually expands, with the 
+peak electron density concentrated at the focal center. Following the 
+removal of the laser pulse, the electron density gradually decreases 
+(Fig. 3(f)) due to a balance between electron diffusion and composite 
+mechanisms [39], leading to a concurrent reduction in the size of the 
+modified zone. Fig. 3(g) shows the evolution of the modified zone radius 
+Rs. The temporal evolution of Rs exhibits a symmetric form centered 
+around the end of the pulse duration (290 fs). It is important to note that 
+Rs reaches its maximum value at the pulse duration of 290 fs. By this 
+time, within the region exceeding NCrit, sufficient laser energy has been 
+absorbed through nonlinear mechanisms such as multiphoton ionization 
+and avalanche ionization. Under ambient air conditions, oxidation 
+modification can be considered to have formed at this stage.
+To validate the conclusions presented above, the experimentally 
+measured modified zone radii (Re) across different Ee were compared 
+with the simulated modified zone radii (Rs), as shown in Fig. 3(i). It can 
+be observed that within the single-pulse energy range of 0.2 μJ to 1.0 μJ, 
+the experimental values agree well with the simulation results. However, at energies close to the modification threshold of 1.91 J/cm2 (0.1 
+Table 4 
+Measurement results of the modified zone diameter.
+Single pulse laser energy, Ee (μJ) 0.05 0.1 0.2 0.3 0.4 0.5 0.8 1.0 1.5
+Group 1, De (μm) — 1.664 2.173 2.564 2.757 2.98 3.578 — —
+Group 2, De (μm) — 1.576 2.163 2.771 2.900 3.153 3.462 — —
+B. Li et al. Journal of Materials Research and Technology 42 (2026) 6113–6128
+6118μJ) and at higher single-pulse energy (1.5 μJ), the simulated values are 
+significantly smaller than the experimental values. Near the modification threshold, the material's nonlinear absorption mechanisms are 
+sensitive to the initial electron density, and the simulations assumed an 
+ideal initial electron density. Experimentally, the rough material surface 
+can induce pre-ionization via the local field enhancement effect, effectively lowering the actual modification threshold and resulting in a 
+larger experimental modified zone compared to the simulation. At 
+higher single-pulse energies, SEM observations reveal distinct ablation 
+marks (Fig. 3(c)), indicating the onset of thermal ablation mechanisms. 
+The simulations did not account for the enhanced laser absorption due to 
+material phase changes, leading to the experimental values exceeding 
+the simulated ones. In summary, within the lower fluence range above 
+the modification threshold, the simulations accurately capture the 
+overall trend of modification.
+3.1.4. Subsurface lattice transformation of irreversible modified area
+Femtosecond irradiation-induced material removal and plasma 
+recoil trigger the propagation of stress waves, potentially causing 
+damage to the subsurface lattice structure. Therefore, it is necessary to 
+investigate the lattice structure transformation in the subsurface region 
+of the irradiated area. Fig. 4 shows the Raman spectra of the nonirradiated areas and the single-pulse irradiation areas (Ee = 1.0, 1.5 
+μJ). Ultrasonic cleaning was performed on the sample prior to Raman 
+measurement to remove oxidized deposits and expose the irradiation 
+zone subsurface (Fig. 4(a)). The Raman spectral peaks obtained with Ee 
+below 1.5 μJ are identical to those of the unirradiated single-crystal 
+4H–SiC, as shown in Fig. 4(b). This phenomenon indicates that the 
+low laser fluence is insufficient to break the Si–C bonds within the 
+subsurface, and no phase transformation occurs.
+The displacement of the Raman main peak implies lattice deformation information, as shown in Fig. 4(c)–(f) and Table 5. After irradiation, 
+the E2 (TA) peak position shifted from 202.4 cm− 1 to 200.9 cm− 1
+, while 
+the E2 (TO) peak shifted from 776.5 cm− 1 to 775.0 cm− 1
+. both the 
+E2(TA) and E2(TO) peak positions shifted toward lower wavenumbers 
+(redshift) after laser irradiation, indicating that the laser introduced 
+tensile stress, leading to slight lattice expansion. MD simulations reveal 
+that the tensile stress originates from non-equilibrium kinetic energy 
+transfer along the thickness direction within the irradiated area [17]. 
+E1(TO) mode exhibits insensitivity to stress variations, with its peak 
+position showing no significant shift under irradiation. As shown by the 
+shift in the A1 (LO) peak position, after irradiation, the peak position at 
+Ee = 1.0 μJ shifted from 985.6 cm− 1 to 984.1 cm− 1
+. while the peak 
+position at Ee = 1.5 μJ shifted from 985.6 cm− 1 to 981.2 cm− 1
+. This 
+indicates a more pronounced red shift in peak position at higher laser 
+fluences, suggesting distinct amorphization characteristics. In summary, 
+the irradiation-induced subsurface Raman peak exhibits a redshift. This 
+redshift is attributed to lattice disorder, simultaneously indicating lattice 
+deformation and stress concentration at the test site [24].
+3.2. Energy dependence of surface phase transitions and reconstruction
+3.2.1. Microstructures evolution on femtosecond laser-modified surfaces
+The micro-morphology of single-track laser scanning was examined 
+to isolate the complex effects of overlapping tracks. Fig. 5(a) presents 
+SEM images acquired at different pulse energies (Ee) under linear polarization, with the polarization axis maintained perpendicular to the 
+scan direction. After ultrasonic cleaning, laser-irradiated areas exhibited 
+ablation features characterized by laser-induced periodic surface structures (LIPSS) oriented perpendicular to the laser polarization. The formation of LIPSS is attributed to the periodic distribution of energy 
+resulting from the coupling between the incident laser and surface 
+plasmas [40]. Based on their period (Λ), these structures are classified as 
+high-spatial frequency LIPSS (HSFL, Λ < λ/2) and low-spatial frequency 
+LIPSS (LSFL, Λ ≈ λ or Λ > λ/2), where λ is the laser wavelength. With 
+increasing Ee, the LIPSS are gradually disrupted by high-fluence pulses, 
+evolving into a composite microstructure comprising nanoparticles and 
+Fig. 4. Raman measurement results of subsurface: (a) Test point setup; (b) Raman spectral data after baseline processing; Shifts in peak positions of (c) E2 (TA) mode, 
+(d) E2 (TO) mode, (e) E1 (TO) mode and (f) A1 (LO) mode after irradiation.
+Table 5 
+Comparison of Raman peak shifts before and after laser irradiation.
+Raman peak E2(TA) E2(TO) E1(TO) A1(LO)
+No process 202.4 776.5 797.2 985.6
+Ee = 1.0 μJ 200.9(-1.5) 775.0(-1.5) 797.2(0) 984.1(-1.5)
+Ee = 1.5 μJ 200.9(-1.5) 774.9(-1.6) 797.2(0) 981.2(-4.4)
+B. Li et al. Journal of Materials Research and Technology 42 (2026) 6113–6128
+6119periodic pits. These nanoparticles are attributed to redeposited silicon 
+oxide [11]. Similarly, increasing the number of overlapping pulses per 
+unit time (Nep) induces a comparable evolution, where LIPSS are progressively replaced by nanoparticles and pits, as shown in Fig. 5(b). The 
+resulting random surface topography introduces mechanical property 
+instability.
+After surface modification of the Si (0001) face with different parameters, the resulting surface morphology, arithmetic mean roughness 
+(Sa), and root mean square roughness (Sq) are presented in Fig. 6. As 
+shown in Fig. 6(a1), low pulse energy (0.1 μJ) laser scanning leads to 
+discontinuous modification, with residual material still adhering to the 
+surface, increasing the surface roughness and mechanical instability. 
+Increasing the pulse energy (Ee) enables continuous modification, and 
+further increases in Ee intensify the heat-affected zone (HAZ), causing a 
+monotonic rise in surface roughness; however, Sa and Sq remain below 
+160 nm. At an extremely small scan pitch (Ps = 0.5 μm ≈ 0.28ω0), severe 
+overlap of the HAZ between adjacent scan lines results in molten material splashing and the formation of periodic grooves on the surface, as 
+depicted in Fig. 6(b1). This greatly increases surface roughness and 
+raises the material removal cost in subsequent polishing. As Ps increases, 
+Sa and Sq significantly decrease, restoring a smooth modified surface. 
+Similarly, at a high effective number of pulses (Nep = 20), excessive 
+overlap of the HAZ also produces rough, periodic grooves (Fig. 6(c4)). 
+Reducing Nep lowers Sa and Sq, achieving a smooth surface.
+The changes in surface roughness can be attributed to variations in 
+the surface micro-morphology, the evolution of which was observed via 
+SEM as shown in Fig. 7 (linear polarization direction perpendicular to 
+the scanning direction). Fig. 7(a) illustrates the energy-dependent evolution of LIPSS morphologies. Under low-energy irradiation (0.1-0.5 μJ), 
+both LSFL and HSFL are observed, with LSFL occupying most of the area 
+while HSFL is distributed within the grooves of LSFL. When the pulse 
+energy reaches 0.8 μJ, similar to the results of single-line scanning, the 
+LIPSS are disrupted by high-fluence pulses, evolving into silica nanoparticles attached to the residual LIPSS surface. Under even higher energy irradiation (1.0 μJ), intense phase transformation on the surface 
+exposes a brittle fracture surface, and the LIPSS structure completely 
+disappears. Fig. 7(b) depicts the evolution of LIPSS morphologies under 
+different Ps. At a high overlap of scanning trajectories (Ps = 0.5 μm), the 
+surface is completely covered by HSFL, and the splashed silica nanoparticles aggregate to form strip-like clusters. The EDS analysis shown in 
+Fig. 7(d) confirms the oxidation of the strip-like clusters. As Ps increases 
+(Ps = 1.0-2.5 μm), the reduced overlap of scanning trajectories causes 
+the thermal accumulation effect to diminish, and the morphology 
+gradually transitions from residual LSFL covered with nanoparticles to 
+well-defined LSFL. Fig. 7(c) illustrates the effect of different Nep. Similar 
+to the single-line scanning results, as the pulse overlap rate increases 
+(Nep = 2-10), the LSFL is disrupted into nanoparticles and periodic pits. 
+With a further increase in the pulse overlap rate (Nep = 20-50), the 
+emergence of thermal accumulation leads to the surface being covered 
+by silica deposits and nanoparticles, while some HSFL structures are also 
+distributed. The experimental results indicate that appropriately 
+increasing the fluence and pulse overlap rate can transform intact LSFL 
+into nanoparticles and HSFL, altering the surface stress distribution and 
+thereby promoting effective material removal. This underscores that 
+precise control of LIPSS structures is a feasible strategy for enhancing 
+material removal performance.
+The results reveal a functional trade-off in femtosecond laser 
+parameter control: a continuous modified layer and regular LIPSS 
+facilitate subsequent processing, but excessive energy or pulse overlap 
+significantly increases roughness and the polishing burden. Based on 
+Figs. 6 and 7, pulse energies of 0.3-0.5 μJ, scanning pitches of 1.0-2.0 
+μm, and effective pulse numbers of 5-10 achieve effective modification 
+while maintaining a relatively low Sa.
+3.2.2. Phase transitions in femtosecond laser surface modification
+The phase composition of the modified surface was obtained through 
+Raman analysis, as shown in Fig. 8. Fig. 8(a) presents the typical Raman 
+spectrum of the original 4H–SiC, including the E2(TA), E2(TO), and 
+A1(LO) phonon modes characteristic of the crystal, as well as the secondorder scattering modes in the range of approximately 1500-1700 cm− 1 
+[41]. It can be observed that after laser irradiation, the surface still retains sharp characteristic peaks of crystalline SiC (c-SiC), indicating that 
+the femtosecond laser modification induces minimal thermal damage to 
+the surface without significant graphitization. Fig. 8(b) displays the 
+Raman results under different pulse energies. A broad peak corresponding to amorphous silicon (a-Si, TO) appears at ~480 cm− 1
+, while 
+the D and G bands of amorphous carbon (a-C) are observed at ~1350 
+cm− 1 and ~1580 cm− 1
+, indicating the presence of disordered carbon 
+and graphite. These results suggest that laser scanning induces surface 
+phase separation, i.e., the decomposition of c-SiC into a-Si, disordered 
+carbon, and graphite. Fig. 8(c) shows the Raman results under different 
+Ps. Increasing Ps reduces the overlap rate of scanning trajectories, 
+thereby diminishing the degree of phase separation caused by thermal 
+accumulation, which is reflected in the decreased intensity of the 
+characteristic peaks of a-Si, disordered carbon, and graphite. Similarly, a 
+reduction in Nep lowers the pulse overlap rate and decreases the degree 
+Fig. 5. Microscopic morphology after laser single-track scanning: (a) Energy-dependent evolution of microstructure, Nep = 10; (b) Evolution of microstructure 
+relating to effective pulse count (Nep), Ee = 0.5 μJ.
+B. Li et al. Journal of Materials Research and Technology 42 (2026) 6113–6128
+6120of surface phase separation, as illustrated in Fig. 8(d).
+EDS results indicated significant oxidation on the modified surface. 
+However, Raman analysis was limited by the choice of laser wavelength 
+(532 nm) and exhibited low sensitivity to shallow-layer materials, 
+potentially masking compositional information of the surface [11]. 
+Therefore, XPS measurements were conducted to further investigate the 
+surface oxidation characteristics, using the C–C peak at 284.8 eV for 
+charge correction. The results are presented in Fig. 9. The C 1s spectrum 
+of the pristine surface (Fig. 9(a)) reveals chemical bonds corresponding 
+to C––O at 288.8 eV, C–O at 286.4 eV, C–C at 284.8 eV, and C–Si at 
+282.7 eV. The presence of C––O and C–O peaks is attributed to the 
+adsorption of ambient CO2 on the surface. The Si 2p spectrum of the 
+pristine surface (Fig. 9(e)) identifies chemical bonds corresponding to 
+Si–O at 102.9 eV, Si–C at 100.5 eV, and Si–Si at 100.0 eV. The Si–O peak 
+is attributed to the formation of a nanoscale oxide layer on the surface in 
+the air atmosphere. After laser irradiation with a fluence (Ee = 0.1 μJ, 
+2.01J/cm2
+) close to the modification threshold Ftm, the chemical 
+bonding state of the surface showed no significant change, as shown in 
+Fig. 9(b) and (f), indicating no obvious oxidative phase transformation. 
+When the irradiation energy exceeded Ftm, the C 1s spectrum revealed 
+the disappearance of the C–Si bond on the irradiated surface, accompanied by the emergence of the C–Si–O peak at 283.9 eV, as illustrated in 
+Fig. 9(c) and (d). The Si 2p spectra obtained at fluences above Ftm (Fig. 9
+(g) and (h)) showed the disappearance of the Si–C bond and the 
+appearance of the Si–C–O bond at 101.5 eV. Moreover, with increasing 
+pulse energy, both the intensity and the relative atomic content of the 
+Fig. 6. Surface height maps obtained using femtosecond laser scanning under different conditions: (a) Various Ee, Ps = 1.5 μm, Nep = 10, (b) Various Ps, Ee = 0.5 μJ, 
+Nep = 10 and (c) Various Nep, Ee = 0.5 μJ, Ps = 1.5 μm; Evolution of surface roughness Sa and Sq with (d1) Various Ee, Ps = 1.5 μm, Nep = 10, (d2) Various Ps, Ee = 0.5 
+μJ, Nep = 10 and (d3) Various Nep, Ee = 0.5 μJ, Ps = 1.5 μm.
+B. Li et al. Journal of Materials Research and Technology 42 (2026) 6113–6128
+6121Si–O peak increased (Fig. 9(j)), reflecting an intensification of oxidative 
+phase transformation on the surface.
+3.2.3. ReaxFF MD simulation of surface oxidation
+Laser irradiation in air atmosphere induces surface oxidation, and 
+experiments and FEM simulations are unable to provide atomic-scale 
+insights into the oxidative mechanisms. Therefore, the details of the 
+thermal oxidation reaction on the Si (0001) surface of 4H–SiC were 
+investigated using ReaxFF MD simulations. The constant-temperature 
+MD simulations capture thermally activated oxidation trends but 
+cannot reflect non-equilibrium electron-phonon dynamics or ultrafast 
+quenching. Future work using the two-temperature model-MD coupled 
+method will enable a more comprehensive description. To analyze reaction processes and mechanisms, Fig. 10(a) illustrates the reaction 
+process and structural evolution of the oxide layer on the Si-face at 
+temperature 1800 K. At 1800 K, as shown by the evolution of molecular 
+oxygen count and the number of Si–C, Si–O, and C–C bonds statistically 
+presented in Fig. 10(d)–(g), the number of oxygen molecules and Si–C 
+bonds gradually decreases over time, while the number of Si–O bonds 
+progressively increases. This phenomenon aligns with thermal oxidation 
+simulation results for 2H–SiC reported in the literature [42,43], indicating that oxygen molecules in air react with SiC, leading to the formation of an amorphous silica layer on the surface. Furthermore, the 
+thickness of the generated oxide layer converges to approximately 2.5 
+nm (Fig. 10(a)), demonstrating a decrease in oxidation rate over time. 
+This observation is consistent with predictions from the Deal-Grove 
+oxidation model [44], where the decrease in oxidation rate is attributed to the barrier effect of the formed oxide layer hindering further 
+diffusion of oxygen atoms. Additionally, as the oxidation proceeds, 
+localized crystallization of amorphous silica is observed at both 1800 K 
+and 2100 K, as shown in Fig. 10(b). Literature has reported that crystallization of amorphous nano-silica can be achieved by experiments 
+with thermal crystallization mechanisms [45].
+Temperature is recognized as an accelerating factor for the oxidation 
+process [33]. To analyze the influence of temperature on thermal 
+oxidation, the surface structures of the Si (0001) polar surface after 125 
+ps of reaction at different temperatures are presented in Fig. 10(b). As 
+revealed by the evolution of C–C bond counts statistically shown in 
+Fig. 10(g), during thermal oxidation, the remaining carbon atoms 
+gradually combine to form carbon-rich layer after the breakage of Si–C 
+bonds, and accumulate beneath the formed oxide layer (Fig. 10(b)), a 
+phenomenon consistent with other reports [46]. Within the temperature 
+range of 1500 K to 2100 K, a stable oxide layer can be generated on the 
+Si (0001) polar surface. Furthermore, the oxide layer exhibits a tendency 
+to increase in thickness with rising temperature, as quantified in Fig. 10
+(c). However, when the temperature exceeds 2400 K, the high temperature induces thermal decomposition of the carbon-rich layer, causing 
+the formed oxide layer to gradually delaminate from the Si (0001) 
+surface, which consistent with the silicon dioxide nanoparticles 
+observed by SEM (Figs. 5 and 7). At this stage, as the carbon-rich layer 
+becomes exposed to the ambient atmosphere, the molecular product 
+counts shown in Fig. 10(d) indicate that it reacts with oxygen to form CO 
+gas. In summary, the formation of the carbon-rich layer introduces 
+thermal instability into the lattice structure.
+Quantitative analyses of the evolution of molecular and bond 
+numbers allow further details of the thermal oxidation reaction in the 
+modified surface to be obtained. Fig. 10(d) shows the evolution of oxygen molecular counts at different temperatures. During the initial 
+oxidation stage, the number of oxygen molecules decreases sharply. As 
+the temperature increases, the slope of the curves becomes steeper, 
+indicating that higher temperatures accelerate the oxidation rate. Subsequently, due to the diffusion barrier imposed by the formed oxide 
+layer, the oxygen molecular count curves gradually enter a plateau 
+period, signifying the convergence of the oxidation reaction. The trend 
+Fig. 7. Femtosecond laser-modified surface SEM images under different parameters: (a) Ee = 0.1-1.0 μJ, Ps = 1.5 μm, Nep = 10; (b) Ps = 0.5-2.5 μm, Ee = 0.5 μJ, Nep =
+10; (c) Nep = 2-50, Ee = 0.5 μJ, Ps = 1.5 μm; (d1-d4) EDS analysis of striped clusters at Ps = 0.5 μm.
+B. Li et al. Journal of Materials Research and Technology 42 (2026) 6113–6128
+6122in Si–C bond counts, shown in Fig. 10(e), parallels that of the oxygen 
+molecules. Higher temperatures lead to a greater number of Si–C bonds 
+participating in the reaction within the SiC lattice. The evolution of Si–O 
+bond counts (Fig. 10(f)) and C–C bond counts (Fig. 10(g)) reveals that as 
+the temperature increases from 1500 K to 2100 K, the number of Si–O 
+bonds formed within the oxide layer and the number of C–C bonds 
+formed within the carbon-rich layer increase. This signifies an intensification of the oxidation reaction. However, at temperatures of 2400 K 
+and 3000 K, the number of Si–O bonds and C–C bonds formed exhibits a 
+decrease with increasing temperature. As analyzed previously, the 
+thermal decomposition of the carbon-rich layer causes delamination of 
+the oxide layer. Furthermore, compared to 2400 K, delamination occurs 
+at an earlier time point at 3000 K, hindering the oxidation reaction 
+sooner and resulting in fewer Si–O bonds. The reduction in C–C bonds is 
+attributed to the reaction of the exposed carbon-rich layer with oxygen, 
+forming CO gas (Fig. 10(d)). Additionally, when the temperature increases from 2400 K to 3000 K, the reaction between the carbon-rich 
+layer and oxygen intensifies, consuming more C–C bonds.
+3.2.4. Verification of improved machinability via scratch testing
+To verify the improvement in surface machinability imparted by 
+LIPSS and surface phase transformation, scratch tests under constant 
+load were conducted. The test conditions are listed in Table 6. The 
+modified-zone parameters of the test samples were Ee = 0.5 μJ, Ps = 1.5 
+μm, and Nep = 10, which simultaneously ensure good surface quality and 
+modification effect.
+Fig. 11(a) shows the test results under an axial load of 4 N. For the 
+original region, no distinct scratch was observed due to the high hardness of 4H–SiC; the near-zero tangential force and sporadic, intense AE 
+bursts indicate that the original region underwent purely elastic sliding 
+under the 4 N indenter load. The penetration depth was less than 1.8 μm, 
+reflecting extremely limited material removal and demonstrating the 
+difficulty of surface machining on original 4H–SiC. In contrast, the 
+modified surface exhibited an increased tangential force and dense, lowamplitude AE bursts, indicating stable micro-cutting/plastic removal. 
+The enhanced ploughing effect improves material removal efficiency, as 
+confirmed by the increased penetration depth. Under axial loads of 
+Fig. 11 (b) 6 N and Fig. 11 (c) 8 N, brittle material removal occurred in 
+the original region, and scratches gradually appeared. However, the 
+material removal efficiency remained lower than that in the modified 
+region, and the conclusions were similar to the 4 N case. In summary, 
+femtosecond laser modification within an appropriate processing window can improve the surface machinability of the material while 
+ensuring well surface quality.
+3.3. Surface modification mechanism leading to improved machinability
+3.3.1. Phase transition mechanism responsible for surface embrittlement
+The interaction of a femtosecond pulse with the 4H–SiC surface induces a series of ultrafast processes within an extremely short timescale, 
+including surface phase transformation, phase explosion, redeposition of 
+ablated material, and subsurface amorphization caused by stress wave 
+Fig. 8. Raman spectra of surfaces modified with different parameters: (a) unmodified surface; (b) Different Ee; (c) Different Ps; (d) Different Nep.
+B. Li et al. Journal of Materials Research and Technology 42 (2026) 6113–6128
+6123impacts, as shown in Fig. 12. In the initial stage of femtosecond laser 
+irradiation, as a result of the hysteresis of the electron-lattice coupling, 
+the laser energy absorbed by the electronic system is transferred to the 
+lattice system with less energy, and the ablation removal of the material 
+has not yet occurred in the region of pulse center acts. Instead, oxidative 
+modification of the material in the region where the laser energy density 
+exceeds the modification threshold occurs due to the reaction of the 
+material with oxygen in the air, and therefore, this phase is defined as 
+Stage I: Modification. At this stage, the results of ReaxFF MD simulations 
+show that an amorphous oxide layer is generated on the surface of the 
+SiC lattice structure by reacting with oxygen molecules in the air, i.e., by 
+the breaking of Si–C bonds and the formation of Si–O bonds. At the same 
+time, the C atoms formed after the fracture of the Si–C bond will form a 
+C-rich layer between the amorphous oxide layer and the SiC lattice. 
+Additionally, Raman results indicate the presence of phase separation, 
+specifically the decomposition of 4H–SiC into amorphous Si and C. 
+Therefore, the surface phase transformation process can be represented 
+by Eqs. (16)–(20). 
+c-SiC→a-Si + a-C (16) 
+a-Si + O2→SiO2 (17) 
+2a-C + O2→2CO (18) 
+2SiO(g) + O2→2SiO2(s) (19) 
+2CO + O2→2CO2 (20) 
+Subsequently, when the energy transferred fro1m the electron system to the lattice system exceeds a certain threshold, the material regions where the energy density exceeds the material ablation threshold 
+begin to produce the removal of the modified material due to the 
+ablation mechanism, thus defining this phase as Stage II: Ablation. In 
+this phase, the atomic kinetic energy of the surface material increases to 
+exceed the atomic bonding energy, resulting in the gradual expansion of 
+the surface material [17], which in turn leads to the material removal 
+within the ablation zone. Meanwhile, the upwardly diffusing Si and O 
+atoms and clusters are ejected from the ablation region,a process known 
+as phase explosion [47]. The reaction of gaseous silicon and carbon with 
+oxygen produces silicon oxide and carbon oxide compounds, which then 
+redeposit on the surface as nanoparticles, as shown in Figs. 3, 5 and 7. 
+Additionally, material removal and plasma backflow simultaneously 
+induce stress wave propagation, leading to the amorphization of the 
+subsurface, as revealed by Raman analysis (Fig. 4). Zhang et al. [11] 
+Fig. 9. XPS spectra of the pristine surface and surfaces modified with different pulse energies (Ee): (a) C 1s spectra of unmodified surface; (b) C 1s spectra of 0.1 μJ 
+(2.01J/cm2
+); (c) C 1s spectra of 0.5 μJ (10.00J/cm2); (d) C 1s spectra of 0.8 μJ (16.10J/cm2); (e) Si 2p spectra of unmodified surface; (f) Si 2p spectra of 0.1 μJ; (g) Si 
+2p spectra of 0.5 μJ; (h) Si 2p spectra of 0.8 μJ; (i) Evolution of relative atomic contents of C 1s with Ee; (j) Evolution of relative atomic contents of Si 2p with Ee.
+B. Li et al. Journal of Materials Research and Technology 42 (2026) 6113–6128
+6124believe that the subsurface amorphous layer contains defects such as 
+dislocations, cracks, and pores along with other imperfections. The 
+silicon-rich phases, carbon-rich phases, and silicon-oxygen compounds 
+induced by femtosecond laser irradiation exhibit lower brittleness and 
+hardness compared to pristine single-crystal SiC, thereby enhancing the 
+surface machinability.
+3.3.2. Microstructural evolution mechanism responsible for regulating 
+surface stress
+In addition to phase transformation-induced surface embrittlement, 
+the LIPSS structures induced by femtosecond laser irradiation feature 
+undulating peaks and valleys. The bottom of the peak structures provides additional torque for abrasive scratching, acting as stress concentration regions, thereby reducing surface stiffness [48]. Zhang et al. 
+[11] suggested that this reduction in stiffness leads to a decrease in the 
+elastic recovery rate, consequently enhancing both the depth and efficiency of material removal. The scratch test results confirm improved 
+processability after modification. Based on the literature and these results, a reasonable explanation is as follows: The LIPSS peak-and-valley 
+structure provides stress concentration sites, shifting material removal 
+from elastic sliding to plastic plowing, dense acoustic emission signals 
+support this conclusion. Controlling LIPSS evolution via laser 
+parameters enables effective surface stress modulation. However, the 
+introduction of LIPSS may increase surface roughness, presenting a 
+trade-off between efficiency and precision [19]. Therefore, a fundamental understanding of the microstructural evolution mechanisms of 
+LIPSS is required to achieve high-quality surface modification. The 
+evolution mechanism of LIPSS in relation to energy and pulse overlap is 
+illustrated in Fig. 13. The pulse fluence Fp is calculated using Eq. (3), and 
+a dimensionless pulse overlap rate η is defined to represent the average 
+coverage number of pulses per unit area, in order to investigate the influence of thermal accumulation effects. 
+η = πω2
+0
+2ps
+Nep (21) 
+As Fp and η increase, the femtosecond laser-induced LIPSS on the 
+4H–SiC surface exhibit a distinct morphological evolution. Under conditions of Fp close to the modification threshold Fm and a low overlap 
+rate, LSFL with a period close to the laser wavelength predominantly 
+form on the surface. As the fluence increases to 6.03 J/cm2 and the 
+overlap rate rises to 18.6, the LSFL structures are gradually disrupted, 
+and a composite structure consisting of both HSFL and LSFL begins to 
+appear. With a further increase in Fp and η, the LSFL completely disappear, and the surface becomes dominated by HSFL. This transition 
+mechanism can be attributed to the competition between thermal effects 
+and nonlinear ionization effects during laser irradiation. Under low 
+fluence conditions, the interference between the incident laser and 
+surface plasmons dominates the formation of periodic structures, giving 
+rise to LSFL. As the fluence and overlap rate increase, the cumulative 
+thermal effect becomes significantly enhanced, triggering processes 
+such as melting, oxidation, and phase separation on the surface, which 
+disrupt the LSFL [49]. Local field enhancement at nanocavities or 
+Fig. 10. ReaxFF MD simulation of modified surface oxidation: (a) Thickness and structural evolution of the oxide layer on the Si (0001) face at temperature 1800 K; 
+(b) Simulated snapshots of the Si (0001) surface structure at different temperature of 125 ps, (c) Evolution of oxide layer thickness at different temperatures, (d) O2 
+and CO molecules number evolution, (e) Si–C bonds number evolution, (f) Si–O bonds number evolution; (g) C–C bonds number evolution.
+Table 6 
+Scratch test conditions.
+Axial loads Scratch 
+length
+Scratch speed Indenter type Tip radius
+4, 6, 8 (N) 1000 (μm) 1000 (μm/ 
+min)
+Rockwell 
+diamond
+100(μm)
+B. Li et al. Journal of Materials Research and Technology 42 (2026) 6113–6128
+6125nano-plasmons within the LSFL ridges induces the splitting of LSFL into 
+finer structures. Under high fluence conditions, melting and fluid flow 
+facilitate the rearrangement of these split structures, leading to the 
+formation of uniform HSFL characterized by shorter periods and more 
+pronounced directionality. Additionally, the scattering and modulation 
+of the local optical field by deposited Si–O nanoparticles further influence the morphological evolution and structural transformation of the 
+ripples. The finer and more uniform LIPSS structures provide an 
+improved surface stress field, effectively reducing the surface stiffness 
+and enabling uniform plowing removal of the surface material.
+In summary, oxidation and LIPSS synergistically affect processability: oxidation alters the surface chemistry and LIPSS modulates stress 
+distribution. Within the suggested window (0.3-0.5 μJ, 1.0-2.0 μm, 5- 
+10), oxidation yields a bonded oxide layer that aids embrittlement; 
+beyond it, oxide delamination and increased roughness occur.
+4. Conclusions
+Laser surface modification is considered an effective approach to 
+improve the machinability of the surface of hard and brittle singlecrystal SiC. However, a limited understanding of the mechanisms underlying phase transformation and microstructure evolution restricts the 
+achievement of high-quality surface modification. In this study, by 
+combining FEM, ReaxFF MD, and experimental approaches, the surface 
+modification and reconstruction mechanisms of n-type 4H–SiC that lead 
+to improved machinability were investigated from the perspectives of 
+surface phase transformation and microstructure evolution. The main 
+conclusions are as follows. 
+(1). Based on the Gaussian beam threshold theory, the modification 
+threshold of n-type 4H–SiC under 290 fs laser irradiation was 
+calculated to be 1.91 J/cm2
+. FEM simulations incorporating the 
+Fig. 11. Scratch morphology, penetration depth, tangential force, and AE signals versus scratch length under axial loads of (a) 4 N, (b) 6 N, and (c) 8 N. The 
+modified-zone parameters are Ee = 0.5 μJ, Ps = 1.5 μm, and Nep = 10, balancing the modification effect and surface quality.
+Fig. 12. Schematic representation of the surface phase transitions and phase explosion irradiated by single-pulse femtosecond laser in the air atmosphere.
+B. Li et al. Journal of Materials Research and Technology 42 (2026) 6113–6128
+6126two-temperature model and free electron density evolution 
+revealed that irreversible modification occurs when the free 
+electron density exceeds the critical value Ncrit = 2.59 × 1028 
+m− 3. The simulated modification radius was found to be consistent with experimental measurements over the pulse energy 
+range of 0.2-1.0 μJ.
+(2). Femtosecond laser irradiation in air induces phase separation and 
+oxidation processes. Raman analysis reveals the phase separation 
+of surface n-type 4H–SiC, resulting in the formation of amorphous 
+silicon, amorphous carbon, and graphite. XPS results show the 
+gradual disappearance of Si–C bonds and the emergence of newly 
+formed Si–C–O bonds, with the degree of oxidation increasing 
+with higher laser fluence. ReaxFF MD simulations further indicate 
+that the surface reacts with oxygen in the air to form an amorphous silicon oxide layer and a carbon-rich layer.
+(3). The femtosecond laser-induced surface modification mechanism 
+can be summarized into two temporally sequential stages: Stage I 
+is the modification stage, during which oxidation and phase 
+separation occur within the electron-lattice coupling relaxation 
+time, resulting in the formation of an amorphous oxide layer and 
+a carbon-rich layer; Stage II is the ablation stage, characterized by 
+phase explosion and material removal, accompanied by subsurface amorphization and nanoparticle redeposition, ultimately 
+leading to embrittlement of the surface.
+(4). The surface microstructure of n-type 4H–SiC exhibits a systematic 
+evolution with varying laser parameters. Under low fluence and 
+low pulse overlap rate, LSFL structures predominantly form on 
+the surface. As fluence and overlap rate increase, the thermal 
+accumulation effect intensifies, leading to the gradual breakdown 
+of LSFL and their evolution into composite structures comprising 
+HSFL and nanoparticles. However, when fluence and pulse 
+overlap rate become excessively high, uncontrolled brittle fracture morphologies and oxidized deposition layers appear on the 
+surface. The controllable evolution of LIPSS structures enables 
+the modulation of surface stress distribution and stiffness.
+Therefore, synergistic optimization of surface phase transformation 
+and LIPSS structures by tailoring laser parameters can significantly 
+reduce the brittleness and hardness of the n-type 4H–SiC surface while 
+improving stress distribution, thereby providing a theoretical foundation for enhancing the surface machinability of hard and brittle SiC 
+wafers. It should be noted that the conclusions of this study are strictly 
+based on experimental results obtained from processing the Si-face of ntype 4H–SiC wafers in ambient atmosphere using a single laser wavelength of 1030 nm. The influence of other parameters, such as doping 
+type and concentration, polytype variations, controlled atmospheres, 
+and the absorption mechanisms associated with different wavelengths, 
+on the processing behavior remains to be clarified. Systematic investigation of these variables will be a primary focus of future work.
+CRediT authorship contribution statement
+Bo Li: Writing – original draft, Visualization, Investigation, Validation, Conceptualization, Methodology. Haonan Yan: review & editing. 
+Dongsheng Ji: review & editing, Validation. Zhanpeng Hu: review & 
+editing. Yunsong Lian: review & editing, Validation, Funding acquisition. Weisong Ling: review & editing, Validation. Baocai Zhang: review 
+& editing, Resources, Validation, Funding acquisition. Wei Zhou: review 
+& editing, Validation, Funding acquisition.
+Declaration of competing interest
+The authors declare that they have no known competing financial 
+interests or personal relationships that could have appeared to influence 
+the work reported in this paper.
+Acknowledgements
+This work was supported by the State Key Laboratory of Highperformance Precision Manufacturing (NO. HPMKF202409), Fujian 
+Provincial Natural Science Foundation of China (No. 2025J08015), 
+Natural Science Foundation of Xiamen City (No. 3502Z202571013), 
+President's Funding of Xiamen University (No. 20720250152), the National Science Fund for Distinguished Young Scholars of China 
+(No.52325507), the National Key R&D Program of China 
+(No.2023YFB4604600), and the Major Science and Technology Program 
+of Xiamen City (No. 3502Z20241022).
+References
+[1] Chaudhary OS, Denaï M, Refaat SS, et al. Technology and applications of wide 
+bandgap semiconductor materials: current state and future trends. Energies 2023; 
+16(18):6689. https://doi.org/10.3390/en16186689.
+[2] Xu M, Girish YR, Rakesh KP, et al. Recent advances and challenges in silicon 
+carbide (SiC) ceramic nanoarchitectures and their applications. Mater Today 
+Commun 2021;28:102533. https://doi.org/10.1016/j.mtcomm.2021.102533.
+[3] Musolino M, Xu X, Wang H, et al. Paving the way toward the world's first 200mm 
+SiC pilot line. Mater Sci Semicond Process 2021;135:106088. https://doi.org/ 
+10.1016/j.mssp.2021.106088.
+[4] Zhou Y, Liu F, Cao S, et al. Modulation of ultrafast laser-induced modified structure 
+inside silicon carbide for thin wafer dicing. Mater Sci Semicond Process 2024;182: 
+108730. https://doi.org/10.1016/j.mssp.2024.108730.
+Fig. 13. Evolutionary mechanisms of LIPSS related to the fluence-pulse overlap.
+B. Li et al. Journal of Materials Research and Technology 42 (2026) 6113–6128
+6127[5] Feng S, Zhang R, Huang C, et al. An investigation of recast behavior in laser 
+ablation of 4H-silicon carbide wafer. Mater Sci Semicond Process 2020;105: 
+104701. https://doi.org/10.1016/j.mssp.2019.104701.
+[6] Li Y, Zhang Z, Song Q, et al. Surface micromorphology and nanostructures 
+evolution in hybrid laser processes of slicing and polishing single crystal 4H-SiC. 
+J Mater Sci Technol 2024;184:235–44. https://doi.org/10.1016/j. 
+jmst.2023.09.046.
+[7] Zhou Y, Pan G, Shi X, et al. Chemical mechanical planarization (CMP) of on-axis Siface SiC wafer using catalyst nanoparticles in slurry. Surf Coating Technol 2014; 
+251:48–55. https://doi.org/10.1016/j.surfcoat.2014.03.044.
+[8] Deng H, Liu N, Endo K, et al. Atomic-scale finishing of carbon face of single crystal 
+SiC by combination of thermal oxidation pretreatment and slurry polishing. Appl 
+Surf Sci 2018;434:40–8. https://doi.org/10.1016/j.apsusc.2017.10.159.
+[9] Yuan Z, He Y, Sun X, et al. UV-TiO2 photocatalysis-assisted chemical mechanical 
+polishing 4H-SiC wafer. Mater Manuf Process 2018;33(11):1214–22. https://doi. 
+org/10.1080/10426914.2017.1364855.
+[10] Deng HK. Yamamura Atomic-scale flattening mechanism of 4H-SiC (0001) in 
+plasma assisted polishing. CIRP Ann 2013;62(1):575–8. https://doi.org/10.1016/j. 
+cirp.2013.03.028.
+[11] Zhang Q, Li K, Zhang X, et al. Effects of picosecond laser ablation and surface 
+modification on the surface/interface characteristics and removal performance of 
+4H-SiC. J Mater Sci Technol 2025;234:199–216. https://doi.org/10.1016/j. 
+jmst.2025.01.043.
+[12] Sun F, Penchev P, Pruncu CI, et al. On enhancement of fracture resistance of 
+adhesive joints by surface micropatterning using a femtosecond laser. J Mater 
+Process Technol 2023;315:117904. https://doi.org/10.1016/j. 
+jmatprotec.2023.117904.
+[13] Choi I, Jeong HY, Shin H, et al. Laser-induced phase separation of silicon carbide. 
+Nat Commun 2016;7(1):13562. https://doi.org/10.1038/ncomms13562.
+[14] Khuat V, Ma Y, Si J, et al. Fabrication of through holes in silicon carbide using 
+femtosecond laser irradiation and acid etching. Appl Surf Sci 2014;289:529–32. 
+https://doi.org/10.1016/j.apsusc.2013.11.030.
+[15] Ma Y, Ren H, Si J, et al. An alternative approach for femtosecond laser induced 
+black silicon in ambient air. Appl Surf Sci 2012;261:722–6. https://doi.org/ 
+10.1016/j.apsusc.2012.08.087.
+[16] Bonse J, Hohm ¨ S, Kirner SV, et al. Laser-induced periodic surface structures— A 
+scientific evergreen. IEEE J Sel Top Quant Electron 2017;23(3):1. https://doi.org/ 
+10.1109/JSTQE.2016.2614183.
+[17] Huang Y, Zhou Y, Li J, et al. Femtosecond laser surface modification of 4H-SiC 
+improves machinability. Appl Surf Sci 2023;615:156436. https://doi.org/10.1016/ 
+j.apsusc.2023.156436.
+[18] Zhang R, Huang C, Wang J, et al. Analysis of the microscopic characteristics of 
+periodic structure arrays on silicon carbide fabricated by femtosecond laser. Ceram 
+Int 2024;50(1):1193–204. https://doi.org/10.1016/j.ceramint.2023.10.212.
+[19] Long J, Peng Q, Chen G, et al. Centimeter-scale low-damage micromachining on 
+single-crystal 4H–SiC substrates using a femtosecond laser with square-shaped flattop focus spots. Ceram Int 2021;47(16):23134–43. https://doi.org/10.1016/j. 
+ceramint.2021.05.027.
+[20] Bagherzadeh F, Shafighfard T. Ensemble machine learning approach for evaluating 
+the material characterization of carbon nanotube-reinforced cementitious 
+composites. Case Stud Constr Mater 2022;17:e01537. https://doi.org/10.1016/j. 
+cscm.2022.e01537.
+[21] Ӧzyüksel Çiftçioglu ˘ A, Kazemi F, Shafighfard T. Grey wolf optimizer integrated 
+within boosting algorithm: application in mechanical properties prediction of ultra 
+high-performance concrete including carbon nanotubes. Appl Mater Today 2025; 
+42:102601. https://doi.org/10.1016/j.apmt.2025.102601.
+[22] Çiftçioglu ˘ AO, ¨ Delikanlı A, Shafighfard T, et al. Machine learning based shear 
+strength prediction in reinforced concrete beams using levy flight enhanced 
+decision trees. Sci Rep 2025;15(1):27488. https://doi.org/10.1038/s41598-025- 
+12359-y.
+[23] Yan Z, Lin Q, Li G, et al. A combined model for formation mechanism of ripples 
+induced by femtosecond laser on silicon carbide. Appl Phys A 2020;126:1–10. 
+https://doi.org/10.1007/s00339-020-04004-4.
+[24] Wang L, Zhang C, Liu F, et al. Ultrafast pulsed laser stealth dicing of 4H-SiC wafer: 
+structure evolution and defect generation. J Manuf Process 2022;81:562–70. 
+https://doi.org/10.1016/j.jmapro.2022.06.064.
+[25] Verburg P, Romer ¨ G, Huis A. In’T Veld Two-temperature model for pulsed-laserinduced subsurface modifications in Si. Appl Phys A 2014;114(4):1135–43. 
+https://doi.org/10.1007/s00339-013-7668-5.
+[26] An H, Wang J, Fang F. Removal of SiC at atomic and close-to-atomic scale by 
+nanosecond ultraviolet laser. Opt Laser Technol 2023;158:108863. https://doi. 
+org/10.1016/j.optlastec.2022.108863.
+[27] Wu W, Yu X, Li B, et al. Stress and crack dynamics in nanosecond laser slicing of 
+silicon carbide. Appl Surf Sci 2025:163052. https://doi.org/10.1016/j. 
+apsusc.2025.163052.
+[28] Zhao J, Han X, Dong F, et al. Innovative multiscale simulation with experimental 
+validation of ultrafast laser processing in silicon carbide (4H-SiC). J Manuf Process 
+2025;137:252–62. https://doi.org/10.1016/j.jmapro.2025.02.002.
+[29] Mahadik NA, Stahlbush RE, Klein PB, et al. Carrier lifetime variation in thick 4HSiC epilayers using two-photon absorption. Appl Phys Lett 2017;111(22). https:// 
+doi.org/10.1063/1.5001935.
+[30] Wang L, Zhao Y, Yang Y, et al. Experimental investigation on ablation of 4H-SiC by 
+infrared femtosecond laser. Micromachines 2022;13(8):1291. https://doi.org/ 
+10.3390/mi13081291.
+[31] Neimontas K, Malinauskas T, Aleksiejunas ¯ R, et al. The determination of highdensity carrier plasma parameters in epitaxial layers, semi-insulating and heavily 
+doped crystals of 4H-SiC by a picosecond four-wave mixing technique. Semicond 
+Sci Technol 2006;21(7):952. https://doi.org/10.1088/0268-1242/21/7/021.
+[32] Sˇˇcajev P, Gudelis V, Jaraˇsiunas ¯ K, et al. Fast and slow carrier recombination 
+transients in highly excited 4H–and 3C–SiC crystals at room temperature. J Appl 
+Phys 2010;108(2). https://doi.org/10.1063/1.3459894.
+[33] Chen X, Sun Z, Chen Z, et al. ReaxFF molecular dynamics simulation of oxidation 
+behavior of 3C-SiC in O2 and CO2. Comput Mater Sci 2021;191:110341.
+[34] Plimpton S. Fast parallel algorithms for short-range molecular dynamics. J Comput 
+Phys 1995;117(1):1–19. https://doi.org/10.1006/jcph.1995.1039.
+[35] Stukowski A. Visualization and analysis of atomistic simulation data with 
+OVITO–the Open visualization tool. Model Simulat Mater Sci Eng 2009;18(1): 
+015012. https://doi.org/10.1088/0965-0393/18/1/015012.
+[36] Liu J-M. Simple technique for measurements of pulsed Gaussian-beam spot sizes. 
+Opt Lett 1982;7(5):196–8. https://doi.org/10.1364/OL.7.000196.
+[37] Chen C, Zhang F, Zhang Y, et al. Single-pulse femtosecond laser ablation of 
+monocrystalline silicon: a modeling and experimental study. Appl Surf Sci 2022; 
+576:151722. https://doi.org/10.1016/j.apsusc.2021.151722.
+[38] Kong L, Chai C, Song Y, et al. Two novel SiC phases: structure, mechanical, and 
+transport properties. Mater Res Express 2020;7(8):085902. https://doi.org/ 
+10.1088/2053-1591/abaafe.
+[39] Gu Kang K, Hyuk Lee S, Ki Choi Y, et al. Fokker-planck approach to laser-induced 
+damage in dielectrics with subpicosecond pulses. Nanoscale Microscale 
+Thermophys Eng 2006;10(3):217–32. https://doi.org/10.1080/ 
+15567260600901907.
+[40] Bonse J, Graf ¨ S. Maxwell meets marangoni—A review of theories on laser-induced 
+periodic surface structures. Laser Photon Rev 2020;14(10):2000215. https://doi. 
+org/10.1002/lpor.202000215.
+[41] Burton JC, Sun L, Pophristic M, et al. Spatial characterization of doped SiC wafers 
+by raman spectroscopy. J Appl Phys 1998;84(11):6268–73. https://doi.org/ 
+10.1063/1.368947.
+[42] Newsome DA, Sengupta D, Foroutan H, et al. Oxidation of silicon carbide by O2 
+and H2O: a ReaxFF reactive molecular dynamics study, Part I. J Phys Chem C 2012; 
+116(30):16111–21. https://doi.org/10.1021/jp306391p.
+[43] Newsome DA, Sengupta D. A.C. van Duin high-temperature oxidation of SiC-based 
+composite: rate constant calculation from ReaxFF MD simulations, Part II. J Phys 
+Chem C 2013;117(10):5014–27. https://doi.org/10.1021/jp307680t.
+[44] Costello JARE. Tressler Oxidation kinetics of silicon carbide crystals and ceramics: 
+i, in dry oxygen. J Am Ceram Soc 1986;69(9):674–81. https://doi.org/10.1111/ 
+j.1151-2916.1986.tb07470.x.
+[45] Borouni M, Niroumand B, Maleki A. A study on crystallization of amorphous nano 
+silica particles by mechanical activation at the presence of pure aluminum. J Solid 
+State Chem 2018;263:208–15. https://doi.org/10.1016/j.jssc.2018.04.014.
+[46] An H, Wang J. F. Fang Study on surface thermal oxidation of silicon carbide 
+irradiated by pulsed laser using reactive molecular dynamics. J Chem Phys 2023; 
+158(10). https://doi.org/10.1063/5.0137778.
+[47] Chen Z, Sun J, Lin G, et al. Atomistic insights into ultrafast phase transitions 
+driving nanoparticle formation in femtosecond laser–irradiated nickel-based 
+superalloys. J Mater Process Technol 2025:119145. https://doi.org/10.1016/j. 
+jmatprotec.2025.119145.
+[48] Huang Y, Zhou Y, Li J, et al. Femtosecond laser surface modification coupling with 
+surface metallurgical reaction promotes surface plasticity of SiC. J Mater Process 
+Technol 2023;319:118077. https://doi.org/10.1016/j.jmatprotec.2023.118077.
+[49] Wang E, Shan C, Zhao X, et al. Mechanism of tailoring laser-induced periodic 
+surface structures on 4H-SiC crystal using ultrashort-pulse laser. Nanomaterials 
+2025;15(18). https://doi.org/10.3390/nano15181398.
+B. Li et al. Journal of Materials Research and Technology 42 (2026) 6113–6128
+6128

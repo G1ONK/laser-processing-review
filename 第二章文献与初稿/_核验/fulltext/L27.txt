@@ -1,0 +1,526 @@
+Full length article
+Low-damage precision slicing of SiC by simultaneous dual-beam 
+laser-driven crack expansion of silicon carbide
+Xiaozhu Xie a,b , Hao Xiong b , Kaijun Lv b, Ziyu He b, Hao Zeng b, Yajun Huang a,b,*
+a Department of Experiment Teaching, Guangdong University of Technology, Guangzhou, Guangdong 510006, China b Laser Micro/Nano Processing Lab, School of Electromechanical Engineering, Guangdong University of Technology, Guangzhou, Guangdong 510006, China
+ARTICLE INFO
+Keywords:
+Laser slicing
+Silicon carbide
+Internal modification
+Double beam
+ABSTRACT
+Silicon carbide (SiC) is a pivotal substrate material for high-power electronics due to its superior thermal and 
+mechanical properties, yet achieving low-damage, high-efficiency processing remains challenging. Here, we 
+propose a synchronous dual-beam laser strategy to optimize internal modification in SiC. A numerical model to 
+simulate the transient temperature field and stress distribution during dual-beam laser interaction within SiC, 
+elucidating the mechanisms of crack propagation and material modification. Experimental results demonstrate 
+that synchronous dual-beam processing significantly enhances crack propagation efficiency compared to conventional single-beam asynchronous processing. Specifically, compared to prior studies, the average lateral crack 
+length increases by 88 %, from 162.66 μm to 306.65 μm, and the maximum peel stress is markedly reduced to 
+just 2.738 MPa. This reduction in mechanical stress minimizes subsurface damage, thereby improving the 
+integrity of processed SiC substrates. Our findings offer valuable insights into the interplay between laser parameters and material response, suggesting a potentially scalable strategy for precision laser slicing of SiC wafers 
+with potentially reduced thermal and mechanical defects. Our approach advances the understanding of laserinduced material restructuring in wide-bandgap semiconductors and offers a scalable pathway for industrial 
+applications requiring precision and cost-efficiency.
+1. Introduction
+Silicon Carbide (SiC), a representative of the third-generation semiconductor materials, offers significant advantages for high-power electronic devices and high-frequency applications due to its outstanding 
+physical properties [1–3]. In the fabrication of SiC wafers, the ingot 
+must undergo a series of precision machining steps, including slicing, 
+grinding, polishing, and cleaning, to meet the surface quality and geometric accuracy requirements necessary for semiconductor device 
+manufacturing [4]. Wire sawing technology remains the predominant 
+process for cutting SiC ingots due to its maturity and cost-effectiveness 
+[5]. However, the exceptionally high Mohs hardness of SiC (9.5) presents technical challenges, such as low processing efficiency, high material loss rates, and significant mechanical damage to the wafer surface 
+during wire sawing. These issues pose potential threats to the stability 
+and reliability of subsequent device performance [6].
+Laser slicing is a technique that utilizes laser-induced internal material modification to achieve low-damage separation of materials 
+through the formation of modified structures. Researchers have 
+extensively investigated the mechanisms involved in the formation of 
+these modified structures. Shimamura et al. [7] employed molecular 
+dynamics simulations to study the mechanism of void formation in 
+crystalline silicon following laser irradiation. They found that voids 
+persist even after the recrystallization process ceases, and that a portion 
+of the laser-irradiated region remains amorphous at room temperature. 
+Currently, lasers are recognized as a crucial tool for the delamination of 
+SiC wafers. To enhance delamination effectiveness, researchers have 
+developed various laser processing techniques and auxiliary delamination methods. Kim et al. [8] employed a dual-pulse femtosecond laser 
+with a wavelength of 780 nm and a pulse duration of 220 fs to induce 
+slicing, successfully delaminating 4H-SiC. Subsequently, Swoboda et al. 
+[9] proposed a COLD SPLIT process, which achieves the successful 
+delamination of single-crystal SiC wafers. This method reportedly yields 
+50 % more wafers than state-of-the-art wire sawing technology. Han 
+et al. [10] utilized an infrared picosecond laser with a wavelength to 
+successfully delaminate 500 μm-thick 4H-SiC wafers while investigating 
+the effects of etching rate and interval on the tensile stress during 
+delamination. Geng et al. [11] combined femtosecond laser irradiation 
+* Corresponding author at: Department of Experiment Teaching, Guangdong University of Technology, Guangzhou, Guangdong 510006, China.
+E-mail address: yajunhuang@gdut.edu.cn (Y. Huang). 
+Contents lists available at ScienceDirect
+Optics and Laser Technology
+journal homepage: www.elsevier.com/locate/optlastec
+https://doi.org/10.1016/j.optlastec.2025.113960
+Received 24 April 2025; Received in revised form 8 July 2025; Accepted 16 September 2025 
+Optics & Laser Technology 192 (2025) 113960
+Available online 22 September 2025
+0030-3992/© 2025 Elsevier Ltd. All rights are reserved, including those for text and data mining, AI training, and similar technologies.with bandgap-selective photoelectrochemical (PEC) etching to analyze 
+the surface properties after both mechanical and PEC delamination. 
+During the PEC etching process, photogenerated holes selectively 
+oxidize and corrode the damaged layer with the assistance of the HF 
+solution, preserving the upper and lower pristine 4H-SiC regions. Wang 
+et al. [12] studied the influence of surface pretreatment on the ultrafast 
+laser cutting of 4H-SiC wafers, using an infrared femtosecond laser with 
+a wavelength of 1030 nm and a pulse width of 500 fs to separate 1 mmthick 4H-SiC wafers. Lv et al. [13] found that ultrasonic vibration 
+effectively induces crack propagation and reduces delamination difficulty after laser treatment of single-crystal SiC. Jiang et al. [14] first 
+modified the interior of SiC using a picosecond laser and then employed 
+continuous laser irradiation to achieve direct splitting of a 1 cm × 1 cm 
+× 500 μm SiC wafer without applying of external force.
+In summary, most current studies on SiC delamination focus primarily on investigating processing parameters and auxiliary techniques, 
+with limited research on enhancing delamination efficiency through 
+beam shaping technology. This paper employs a spatial light modulator 
+in combination with dual-beam synchronous slicing of 4H-SiC while 
+utilizing short-pulse scanning nanosecond laser modulation. By integrating a thermal conduction model of dual-beam laser interaction 
+within silicon carbide, the structural and crack characteristics are 
+refined, and a thorough analysis of the formation mechanisms during 
+the modification process is conducted. This approach provides a novel 
+methodology for achieving high-quality slicing of silicon carbide.
+2. Experiment methods
+2.1. Experiment setup
+The material used in this experiment is a semi-insulating commercial 
+4H-SiC single-crystal polished substrate produced by Shandong Tianyue 
+Advanced Technology Materials Co., Ltd. The substrate has a diameter 
+of approximately 100 mm (4 in.) and a thickness of 500 μm. Before the 
+experiment, the entire wafer was sliced into several rectangular samples, 
+each measuring 5 × 5 mm2
+.
+Fig. 1(a) illustrates the schematic diagram of the laser processing 
+system. The laser emits a Gaussian beam with a wavelength of 532 nm, a 
+pulse duration of 1 ns, a maximum single pulse energy of 60μJ, and a 
+pulse repetition rate of 1 kHz. The beam sequentially passes through a 
+beam expander, a half-wave plate, and a polarizing beam splitter. After 
+modulation by the SLM, the beam is reflected into a 4f system. Finally, 
+the beam is focused through a 50X objective lens (PAL-50-NIR-HRLC00), with a numerical aperture of 0.67. The sample is placed on a 
+stepper motor-driven X/Y motion platform. The dual-beam laser modulation is achieved using a liquid crystal silicon-based reflective spatial 
+light modulator (X10468) manufactured by Hamamatsu. In this paper, 
+two laser processing modes will be used: (1) dual-beam parallel processing is defined as synchronous processing (Fig. 1b), and (2) singlebeam laser sequential lap scanning processing is defined as asynchronous processing (Fig. 1c). In this case, the distance d between the two 
+beams is equal to the single-beam lap distance. The laser-modified 
+samples were affixed to a rectangular substrate using cyanoacrylate 
+adhesive, and the delamination was tested using a universal testing 
+machine (Inspekt Table Blue 5 kN).
+The modified 4H-SiC samples are observed using an optical microscope (CX40M) to gain an overall understanding of the material. For a 
+detailed examination of the microstructure of the vertical cross-section 
+and the delamination surface, a field emission scanning electron microscope (SU8220) was employed. Raman spectroscopy is utilized to 
+detect changes in the material within the modified region. Additionally, 
+a confocal microscope (OLS4110) is used to analyze the morphology of 
+the separation surfaces of the 4H-SiC. Finally, beam quality measurements (genetic-eo/4M) were conducted to assess parameters such as 
+spot energy distribution and shape.
+2.2. Modulation of dual-beam laser
+The modulation method simulating a diffraction grating is employed 
+to generate parallel dual beams. When the laser beam interacts with the 
+diffraction grating, it induces corresponding phase changes, thereby 
+concentrating the energy of the incident laser at specific energy levels of 
+the diffracted light. This physical process can be effectively simulated by 
+loading a phase pattern onto the spatial light modulator, emulating the 
+phase modulation behavior of the diffraction grating. This approach 
+facilitates the beam-splitting functionality of the diffraction grating.
+Fig. 2(a) illustrates the principle of light diffraction by a twodimensional grating. The normal to the grating plane is denoted as N, 
+and the incident light approaches from the left side of N. The width of 
+the grooves is represented by c, which is also referred to as the grating 
+constant or grating period. The angle between the incident light and N is 
+defined as the incident angle α, while the angle between the diffracted 
+Fig. 1. (a) Schematic diagram of laser processing system; (b) Schematic diagram of synchronous mode; (c) Schematic diagram of Asynchronous mode.
+X. Xie et al. Optics and Laser Technology 192 (2025) 113960
+2light and N is defined as the diffraction angle β. The relationship between the diffraction angles for various orders of diffracted light is given 
+by: 
+c(sinα ± sinβ) = nλ(n = 0, ±1, ±2, ±3, ...) (1) 
+where n is the order of diffraction, and λ is the wavelength of the incident light. Fig. 2(c) simplifies the reflective spatial light modulator and 
+presents it as a transmissive device, although the functional effect remains equivalent.
+In the practical application of simulating diffraction gratings with 
+spatial light modulators (SLMs), the grating constant c can be adjusted to 
+control the diffraction angle β and the spacing d between the ± 1 
+diffraction orders. This is closely linked to the placement angle of the 
+SLM in the optical path, which determines the light’s angle of incidence. 
+In the realm of laser processing, blazed gratings are commonly used for 
+dual-focus beam modulation. However, due to the fill − factor gaps of 
+SLMs, residual energy remains at the zeroth order. To address this and 
+enhance energy efficiency during dual-focus modulation, the duty cycle 
+of blazed gratings can be altered and a sine-phase overlay introduced. 
+This approach redirects some beam energy to the zeroth order, effectively modulating dual-focus beams. As a result, energy efficiency is 
+significantly improved while maintaining controllable beam intensity. 
+The energy distribution of the double beams after beam modulation is 
+shown in Fig. 2(d), and the energy distribution of the double beams is 
+consistent with circularity of above 90 %. The normalized energy distribution of the double beams along the X-axis shows that the double 
+beams are symmetrically distributed along the center.
+A power meter was employed to measure the energy W0 of the 
+incident beam on the spatial light modulator and the total power Wi of 
+the modulated dual focal beams after being focused through a Fourier 
+lens. The energy relationship between the two is presented in Fig. 3(a). 
+The results indicate that the total power Wi of the modulated dual beams 
+is approximately equal to the total power W0 of the incident light before 
+modulation, with a diffraction efficiency ranging from 65.2 % to 67.8 %. 
+To calculate the fluctuation deviation of the dual beam energy, the 
+overall standard deviation between the energy of the left and right 
+beams and half of the total power is defined as the dual beam energy 
+deviation σ. The calculation formula is defined as follows: 
+σ =
+̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅
+(Wi1 − Wi/2)
+2 + (Wi2 − Wi/2)2
+2
+√
+(2) 
+Fig. 3(b) shows the statistical energy deviation σ of the modulated dual 
+beams under varying inter-beam spacing d and different incident energy 
+levels W0. The energy deviation of the dual beams remains within the 
+range of 0 to 0.2 mW. Within this range, the variation in laser energy has 
+Fig. 2. (a) Schematic diagram of the diffraction principle of a two-dimensional blazed grating to light; (b) Two-dimensional grating grayscale image when d = 60 μm; 
+(c) Schematic diagram of the principle of a transmissive SLM modulating a diffraction grating; (d) Energy distribution of the double beam.
+Fig. 3. (a) The total power of the focus beam corresponding to different input power W0; (b) The energy deviation of the modulated beam calculated at different 
+input energies W0.
+X. Xie et al. Optics and Laser Technology 192 (2025) 113960
+3a negligible effect on the structures formed by the laser interactions 
+within silicon carbide.
+2.3. Heat conduction model of dual-beam laser irradiation
+The ultrafast laser processing of SiC involves intense nonlinear effects such as self-focusing [15], plasma scattering [16], and photoinjection [17]. In contrast, short nanosecond lasers primarily induce the 
+formation of high dislocation density layers within silicon carbide 
+through thermal conduction. Ohmura et al. [18] developed a simulation 
+model for the formation process of the nanosecond laser-induced 
+modification layer in silicon, utilizing a laser thermal conduction 
+model along with the absorption coefficient of single-crystal silicon.
+To investigate the formation process of the nanosecond laser-induced 
+modification layer within SiC, a simplified numerical model of the 
+temperature field induced by nanosecond lasers in SiC was established 
+based on the expression for the laser heat source and the solid heat 
+conduction equation. The calculation formulas [19] for the dual beam 
+energies Q1 and Q2 are given by: 
+Q1(x, z) = S(x, z)⋅T(t) (3) 
+Q2(x, z, t) = S(x + w, z)⋅T(t) (4) 
+S(x, z) = 1 − R
+α ⋅F⋅
+ω2
+0
+ω2 × exp(
+− z − zs
+α − 2(x − x0)
+2
+ω2(z)
+)
+(5) 
+T(t) = 1
+tp
+̅̅̅̅̅̅̅̅̅̅ 4ln2
+π
+√
+exp(− 4ln2(t − 2tp
+tp
+)2 )
+(6) 
+Where w is the lateral distance between beams, R = 2.6473 is the 
+reflectivity of the material, α is the absorption coefficient of SiC material, the value in the model is 5340 (m− 1
+) [20], zs is the distance from the 
+focal plane to the irradiated surface, ω0 is e-1 of the laser spot radius, x0 
+is the position of the focus point, F is the laser energy flux density, tp is 
+the full peak half width (FWHM) time of the laser pulse.
+The governing equation [21] is expressed as: 
+Cp
+∂T(x, t)
+∂t = ∇⋅(k∇T) + Q(x, z, t) (7) 
+k = (2.65 × 105T)
+− 1.26 (8) 
+The specific heat capacity Cp is 0.62 J/ (g • K), the material density ρ is 
+3.22 g / cm3
+, and k is the thermal conductivity of the radiation material.
+Fig. 4. (a) The overall structure of the modified area was observed by SEM; (b) Recondensed structure in modified area; (c) Nanopore structure modified area; (d) 
+Raman spectrum of the original structure; (e) Raman spectrum of the crack structure; (f) Raman spectrum of the re-solidification structures.
+X. Xie et al. Optics and Laser Technology 192 (2025) 113960
+43. Results and discussion
+3.1. Phase analyses of internal modified zones
+To understand the process of nanosecond laser interaction within the 
+SiC and the mechanism of the formation of the modified layer, scanning 
+electron microscopy (SEM) is used to observe the microscopic 
+morphology of the laser-induced modified layer formed under a single 
+pulse energy of E = 5.67 μJ, as illustrated in Fig. 4(a-c). Most of the 
+modified zone is a cluster-like recondensed structure as shown in Fig. 4
+(b), which displays clear ablation and recondensation characteristics, 
+indicating a significant destructive thermal effect during the interaction 
+between the laser and the material. In addition, there are several 
+outwardly orientated nano-microcrack and nano-hole structures in the 
+peripheral contour of the recondensed structure. These phenomena can 
+be attributed to the formation of the recondensed structure by melting of 
+the internal regions of SiC at temperatures higher than the equilibrium 
+temperature of the melting point of SiC (~3400 K), which is followed by 
+liquid-phase flow and then rapid cooling and re-solidification. In this 
+process of rapid heating, rapid cooling, and re-solidification, the liquid 
+phase flow of the melt and the presence of a temperature gradient 
+generates thermal stresses within the material and thus caused crack 
+expansion, while the interaction between the stresses and the defective 
+surface in this process will trigger a strong tensile wave that will 
+generate the pore structure [22].
+To further understand the changes in the structure and composition 
+of the material during the internal processing, Raman spectroscopy is 
+used to measure and analyze the SiC original structure, the recondensed 
+structure in the modified zone, and the cracked structure, respectively. 
+The original structural Raman spectrum of semi-insulating SiC is shown 
+in Fig. 4(d). The peak positions corresponding to the E1 transverse 
+acoustic (TA) mode, the A1 longitudinal acoustic (LA) mode, the E2 
+transverse optical (TO) mode, the E1 transverse optical (TO) mode, and 
+the A1 longitudinal optical (LO) mode appear in the frequency domain 
+range of 200–2000 cm− 1 at 265.4, respectively, 610.0, 782.5, 797.7, and 
+970.4 cm− 1
+. The results align with the previously reported data related 
+to unprocessed 4H-SiC [23]. The Raman spectrum of the cracked 
+structure is shown in Fig. 4(e), where the intensity of the E2(TO) peak 
+was found to decay to about half of the corresponding signal of the 
+original structure in comparison with the original structure with the 
+same measurement parameters. Sharp SiC characteristic signal peaks 
+still exist at 782.5 cm− 1 and 970.4 cm− 1
+, the SiC crystal structure still 
+exists in the cracked structure species. However, compared with the 
+pristine structure, the peak intensity of the SiC crystal signal of the 
+cracked structure decreased significantly, i.e., the silicon carbide crystallinity decreased. Fig. 4(f) demonstrates the Raman spectrum of the 
+recondensed structure, and the characteristic signal peaks of SiC crystals 
+appeared at 763.8 cm− 1 and 945.5 cm− 1
+, but the SiC crystallinity in the 
+recondensed structure decreased dramatically. The peak intensity of its 
+signal dropped to 1.8 % of the intensity of the pristine structure. Signal 
+valleys associated with amorphous silicon appear near 480 cm− 1 [24], 
+while G- and D-peak signals attributed to amorphous carbon appear at 
+1330.4 cm− 1 and 1573.7 cm− 1
+.
+In our previous study [25], the signal intensity of the characteristic 
+peaks of SiC in the laser internal processing of semi-insulating silicon 
+carbide using a near-infrared ultrafast laser with a pulse width of 15 ps 
+in the modified structure was reduced to about 1/40 of the unprocessed 
+region. It was much higher than the signal intensity of the D-peak and Gpeak corresponding to amorphous carbon. While, in the nanosecond 
+laser-modified structure shown in this paper, the signal of the characteristic peaks of SiC crystals is reduced to 1/50 of the unprocessed region 
+and is close to the intensity of the amorphous carbon signal. The comparison indicates that more SiC crystals have been destroyed and 
+transformed toward an amorphous carbon composition due to the 
+stronger thermal effect of the nanosecond laser. Therefore, compared 
+with ultrafast laser, internal modification by nanosecond laser can 
+further reduce the crystallinity of SiC internal processing region and 
+lower the mechanical properties and hardness of its modification zone, 
+thus reducing the minimum stress applied to the modified structure 
+during the subsequent separation process, which can help to separate 
+the SiC material from both ends of the modification zone.
+3.2. Comparison of different processing modes
+When the laser single pulse energy is 6 μJ and the scanning speed is 1 
+mm/s, the cross-sectional morphology of the modified layer is investigated under two laser processing modes, as shown in Fig. 5. The black 
+longitudinal cracks extending to the bottom or top of the modified layer 
+in the figure may be stress cracks generated during the splitting process, 
+which has been confirmed by Wang et al. [26] to not compromise the 
+integrity of the modified layer. The spacing between the two parallel 
+modified layers in Fig. 5(a1) and (b1) is 30 μm. There is no significant 
+difference in the size and morphology of the modified layer, which are 
+all composed of a combination of re-solidified structures and cracked 
+structures. Notably, the central region between the two adjacent modified layers is smooth and flat, without any transverse cracks.
+However, reducing the spacing to 20 μm in the synchronous processing mode results in the formation of a transverse crack between the 
+two adjacent modified layers, as depicted in Fig. 5(b1), which results in 
+an ‘H’ shape of the two modification zones. Furthermore, when the 
+spacing is further reduced to 18 μm, stable transverse cracks can be 
+formed between the two adjacent modified layers during synchronous 
+processing. In contrast, as illustrated in Fig. 5(b2), no transverse cracks 
+are observed between the two adjacent modified layers obtained by laser 
+asynchronous processing. The result indicates that there is no transverse 
+crack connection between the two modified layers in either the doublebeam synchronous processing mode or the single-beam asynchronous 
+processing mode when the spacing between the two modified layers is 
+large. However, when the spacing decreases, transverse crack connections are formed between the two modified layers in the synchronous 
+processing mode, whereas no transverse crack connections are formed 
+between the two modified layers in the asynchronous processing mode.
+In the simultaneous processing mode, the temperature distribution of 
+the SiC material after internal irradiation with a beam spacing of 20 μm, 
+a focal depth of 100 μm, and a single pulse energy of 6 μJ is simulated by 
+the established temperature conduction model for dual-beam laser 
+processing of SiC, as shown in Fig. 6. When the laser irradiated the SiC, 
+the peak temperature in the region near the focal point reached 5000 K, 
+and then the heat started to diffuse in the surrounding region (Fig. 6a). 
+By 0.1 μs, the temperature between the two focal points starts to increase, and the temperature in this region reaches 600 K by 1.2 μs 
+(Fig. 6b-e). An ellipsoidal high-temperature region with a high temperature inside and a low temperature outside is formed inside the SiC, 
+and the heat is mainly concentrated on the line connecting the two focal 
+points.
+The temperature variation curves of the SiC interior with time were 
+collected by probes A and B, as shown in Fig. 6(f). When the two laser 
+beams act on the SiC synchronously, the heating rate and amplitude of 
+the double-beam link region are higher than those of the double-beam 
+peripheral region due to the simultaneous influence of heat transfer 
+from two high-temperature heat sources at the midpoint of the doublefocus link. Because the duration of the process from heating to cooling of 
+the material due to the laser pulse is about 2 μs, in the asynchronous 
+processing mode, when the second pulse of the laser is applied in the 
+adjacent position, the irradiated area of the previous laser pulse has 
+already completed the process of warming up and cooling down, and 
+thus the high temperature region at the centre of the double-beam line in 
+Fig. 6(e) cannot be formed.
+3.3. Line processing with different processing modes
+Under the condition that single pulse energy, scanning speed, and 
+X. Xie et al. Optics and Laser Technology 192 (2025) 113960
+5focusing depth remain constant, both synchronous processing mode and 
+asynchronous processing mode are employed for line scanning to form 
+two parallel modified structures. As depicted in Fig. 7(a1-c1), the 
+transverse crack length is increased from 162.66 μm to 203.46 μm, as the 
+scanning space of the asynchronous processing increases from 30 μm to 
+60 μm. In contrast, the transverse crack length increases from 306.65 μm 
+to 343.87 μm when machined synchronously, as shown in Fig. 7(a2-c2). 
+It is evident that the crack length increases with increasing scanning 
+spacing for both processing modes. the crack length resulting from dualbeam synchronous processing is significantly longer than that from 
+asynchronous processing. This phenomenon can be explained by the 
+prior temperature conduction simulation results. In the case of dualFig. 5. (a1-c1) Morphology of the parallel modified layer with beam spacing of 30,20,18 μm, respectively, during the simultaneous processing of double focus; (a2- 
+c2) Parallel modified layer morphology with beam spacing of 30,20,18 μm, respectively, during single-focus asynchronous processing.
+Fig. 6. The temperature distribution in the irradiated region of 4H-SiC material irradiated by (a-e) bifocal laser varies with time; (f) Temperature profiles of different 
+regions inside SiC with time.
+X. Xie et al. Optics and Laser Technology 192 (2025) 113960
+6beam simultaneous processing, the two beams interact concurrently 
+within the SiC, resulting in a more intense heat accumulation between 
+the two beams, which facilitates further crack expansion. Fig. 7(e) 
+presents the curve depicting the total length change of the transverse 
+cracks formed during line scanning for both processing modes, which 
+indicates a significant increase in the length of transverse cracks for 
+synchronous processing compared to asynchronous processing.
+3.4. SiC peeling
+The samples subjected to synchronous and asynchronous processing 
+were peeled separately. As shown in Fig. 8(a-b), the tensile stresses 
+required to achieve silicon carbide peeling are 4.116 MPa and 6.281 
+MPa for the two processing modes, respectively. Compared to asynchronous processing, the transverse crack propagation of the modified 
+structure is longer in synchronous processing, resulting in a larger internal fracture area of the material, which in turn requires less tensile 
+force for peeling. The tensile stress curves presented in Fig. 8(c-d) 
+illustrate that when the distance between the modified lines is increased 
+to 100 μm, the tensile stress required for the SiC sample to achieve 
+peeling is 2.738 MPa for synchronous processing and 2.952 MPa for 
+asynchronous processing. The decrease in the tensile stress required for 
+peeling is attributed to the fact that the modified structure formed 
+during laser interaction remains strongly bonded, whereas the material 
+in the cracked region is fractured and loses its bonding integrity. The 
+increase in laser scanning spacing results in a reduction of the modified 
+structure area, resulting in the binding force generated by the modified 
+structure being decreased, and the connection strength inside the sample 
+is significantly reduced, causing a decrease in the tension required for 
+peeling.
+Fig. 9 illustrates the morphology of the separated surface after SiC 
+stripping. the separation surface of SiC samples processed in synchronous mode is flat with only a few surface defects when the modification 
+line spacing is 60 μm (Fig. 9a). However, increasing the modification 
+line spacing to 100 μm results in a higher number of defects on the 
+separation surface (Fig. 9b). Compared to the asynchronous processing, 
+the separation surface of the synchronously processed SiC samples is 
+flatter. In contrast, the separation surface of the asynchronously processed samples has a large number of cracks, grooves, and protrusions, 
+since the cracks of the asynchronously processed samples have a shorter 
+length and cannot be lapped together, which results in uneven stress on 
+the separation surface during tensile stretching (Fig. 9c-d).
+Fig. 9 (a1-d1) shows the 3D confocal contours of the SiC peeling 
+surface with modification line spacing of 60 μm and 100 μm. Five areas 
+on each sample are selected and the Sa values are averaged to represent 
+the surface roughness. Compared to asynchronous processing, synchronous processing reduces the separation surface roughness Sa of the 
+SiC samples. At a modification line spacing of 60 μm, Sa decreased from 
+6.402 μm to 5.074 μm, and Sq from 8.223 μm to 7.511 μm. Similarly, at 
+100 μm spacing, Sa dropped from 6.573 μm to 5.493 μm, and Sq from 
+14.793 μm to 13.991 μm. Compared with asynchronous processing, the 
+crack extension induced by synchronous processing is controllable and 
+has a high degree of flatness, with less material loss during the stripping 
+process and fewer defects such as surface burrs and grooves on the 
+stripped surface.
+4. Conclusion
+In this study, both modulated dual-beam lasers and unmodulated 
+single-beam lasers are used for the internal processing of silicon carbide, 
+The results indicate that synchronous processing can increase the crack 
+length by approximately 100 μm compared to asynchronous processing. 
+This enhancement occurs because a localized high-temperature region, 
+reaching temperatures of 600 K, is formed between the two focal points 
+during synchronous processing, which facilitates the expansion of 
+cracks. Furthermore, compared to the asynchronously processed samples, the synchronously processed samples exhibit a larger fracture area, 
+resulting in a minimum peel stress of 2.738 MPa and a surface roughness 
+of 5.493 μm. This method shows promise in reducing the force required 
+for laser slicing of large-size wafers.
+Fig. 7. (a1-c1) and (a2-c2) show the connection between the modified layer and the transverse crack when the scanning spacing d is 30,40 and 60 μm, respectively, 
+for single-beam asynchronous and dual-beam synchronous line scanning; (d) The SEM image of the modified area of the two-beam synchronous scanning when the 
+scanning spacing is 40 μm; (d1) and (d2) are high magnification images of the left and right sides of the modified area; (e) Changes in the total length of transverse 
+cracks formed by line scanning of two processing modes.
+X. Xie et al. Optics and Laser Technology 192 (2025) 113960
+7Fig. 8. Peeling tensile stress curves for the two processing methods. (a-b) d = 60 μm; (c-d) d = 100 μm.
+Fig. 9. Surface micromorphology and 3D profiles of SiC stripped surfaces. (a- b1) Synchronous processing scanning spacing d of 60 and 100 μm; (c- d1) Asynchronous scanning spacing d of 60 and 100 μm.
+X. Xie et al. Optics and Laser Technology 192 (2025) 113960
+8CRediT authorship contribution statement
+Xiaozhu Xie: Writing – review & editing, Investigation, Funding 
+acquisition. Hao Xiong: Writing – original draft, Investigation, Data 
+curation. Kaijun Lv: Investigation. Ziyu He: Investigation, Data curation. Hao Zeng: Methodology, Investigation. Yajun Huang: Writing – 
+review & editing, Writing – original draft, Project administration, 
+Investigation, Funding acquisition, Data curation.
+Declaration of competing interest
+The authors declare that they have no known competing financial 
+interests or personal relationships that could have appeared to influence 
+the work reported in this paper.
+Acknowledgments
+This research was performed at Laser Micro/Nano Processing Lab, 
+School of Electromechanical Engineering, Guangdong University of 
+Technology and it has been supported by Basic Research Plan of 
+Guangzhou Science and Technology Bureau (2025A04J3758); National 
+Natural Science Foundation of China (No.52075103); Basic and Applied 
+Basic Research Foundation of Guangdong Province 
+(No.2020B1515120058).
+Data availability
+Data will be made available on request.
+References
+[1] P.J. Wellmann, Review of SiC crystal growth technology, Semicond. Sci. Technol. 
+33 (2018) 103001.
+[2] K.C. Mandal, J.W. Kleppinger, S.K. Chaudhuri, Advances in high-resolution 
+radiation detection using 4h-SiC epitaxial layer devices, Micromachines 11 (2020) 
+254.
+[3] X. Yang, R. Sun, K. Kawai, K. Arima, K. Yamamura, Surface modification and 
+microstructuring of 4h-SiC (0001) by anodic oxidation with sodium chloride 
+aqueous solution, ACS Appl. Mater. Interfaces 11 (2019) 2535–2542.
+[4] P. Chen, W. Miao, T. Ahmed, Y. Pan, C. Lin, S. Chen, et al., Defect inspection 
+techniques in SiC, Nanoscale Res. Lett. 17 (2022) 17.
+[5] H. Wu, Wire sawing technology: a state-of-the-art review, Precis. Eng. 43 (2016) 
+1–9.
+[6] X. Liu, R. Wang, J. Zhang, Y. Lu, Y. Zhang, D. Yang, et al., Doping-dependent 
+nucleation of basal plane dislocations in 4h-SiC, J. Phys. D-Appl. Phys. 55 (2022) 
+334002.
+[7] K. Shimamura, J. Okuma, S. Ohmura, F. Shimojo, Molecular-dynamics study of 
+void-formation inside silicon wafers in stealth dicing, J. Phys. Conf. Ser. 402 
+(2012) 12044–12049.
+[8] E. Kim, Y. Shimotsuma, M. Sakakura, K. Miura, 4h-SiC wafer slicing by using 
+femtosecond laser double-pulses, Opt. Mater. Express 7 (2017) 2450.
+[9] M. Swoboda, R. Rieske, C. Beyer, A. Ullrich, G. Gesell, J. Richter, Cold split kerffree wafering results for doped 4h-SiC boules, Mater. Sci. Forum 963 (2019) 10–13.
+[10] S. Han, H. Yu, C. He, S. Zhao, C. Ning, L. Jiang, et al., Laser slicing of 4h-SiC wafers 
+based on picosecond laser-induced micro-explosion via multiphoton processes, 
+Opt. Laser Technol. 154 (2022) 108323.
+[11] W. Geng, Q. Shao, Y. Pei, L. Xu, C. Cui, X. Pi, et al., Slicing of 4h-SiC wafers 
+combining ultrafast laser irradiation and bandgap-selective photo-electrochemical 
+exfoliation, Adv. Mater. Interfaces 10 (2023) 2300200.
+[12] H. Wang, Q. Chen, Y. Yao, L. Che, B. Zhang, H. Nie, et al., Influence of surface 
+preprocessing on 4h-SiC wafer slicing by using ultrafast laser, Crystals 13 (2023) 
+15.
+[13] B. Lv, L. Ye, X. Zhu, Y. Liu, S. Chuai, Z. Wang, Ultrasonic-assisted stripping of 
+single-crystal SiC after laser modification, Ceram. Int. 50 (2024) 48517–48525.
+[14] L. Jiang, S. Zhao, S. Han, H. Liang, J. Du, H. Yu, et al., CW laser-assisted splitting of 
+SiC wafer based on modified layer by picosecond laser, Opt. Laser Technol. 174 
+(2024) 110700.
+[15] Marburger JH. Self-focusing: theory. In: Progress in Quantum Electronics, IEEE; 
+2005, p. 1593.
+[16] A. Couairon, A. Mysyrowicz, Femtosecond filamentation in transparent media, 
+Phys. Rep. 441 (2007) 47–189.
+[17] C.B. Schaffer, A. Brodeur, E. Mazur, Laser-induced breakdown and damage in bulk 
+transparent materials induced by tightly focused femtosecond laser pulses, Meas. 
+Sci. Technol. 12 (2001) 1784–1794.
+[18] E. Ohmura, Y. Kawahito, K. Fukumitsu, J. Okuma, H. Morita, Analysis of internal 
+crack propagation in silicon due to permeable pulse laser irradiation -study on 
+processing mechanism of stealth dicing, Proc. SPIE 7996 (2011) 1413.
+[19] J. Zhang, Y. Chen, M. Hu, X. Chen, An improved three-dimensional twotemperature model for multi-pulse femtosecond laser ablation of aluminum, 
+J. Appl. Phys. 117 (2015) 063104.
+[20] B. Adelmann, R. Hellmann, SiC absorption of near-infrared laser radiation at high 
+temperatures, Appl. Phys. A-Mater. Sci. Process. 122 (2016) 642.
+[21] C. Dutto, E. Fogarassy, D. Mathiot, Numerical and experimental analysis of pulsed 
+excimer laser processing of silicon carbide, Appl. Surf. Sci. 184 (2001) 362–366.
+[22] Wu C, Christensen MS, Savolainen J, Balling P, Zhigilei LV, Oak Ridge National 
+Laboratory Ornl ORTU. Generation of subsurface voids and a nanocrystalline 
+surface layer in femtosecond laser irradiation of a single-crystal ag target. Physical 
+review. B, Condensed matter and materials physics 2015;91: 035413.
+[23] J. Wasyluk, T.S. Perova, S.A. Kukushkin, A.V. Osipov, N.A. Feoktistov, S. 
+A. Grudinkin, Raman investigation of different polytypes in SiC thin films grown by 
+solid-gas phase epitaxy on si (111) and 6h-SiC substrates, Mater. Sci. Forum 
+645–648 (2010) 359–362.
+[24] M. Yamaguchi, S. Ueno, R. Kumai, K. Kinoshita, T. Murai, T. Tomita, et al., Raman 
+spectroscopic study of femtosecond laser-induced phase transformation associated 
+with ripple formation on single-crystal SiC, Appl. Phys. A-Mater. Sci. Process. 99 
+(2010) 23–27.
+[25] Y. Zhang, X. Xie, Y. Huang, W. Hu, J. Long, Internal modified structure of silicon 
+carbide prepared by ultrafast laser for wafer slicing, Ceram. Int. 49 (2023) 
+5249–5260.
+[26] L. Wang, C. Zhang, F. Liu, H. Zheng, G.J. Cheng, Process mechanism of ultrafast 
+laser multi-focal-scribing for ultrafine and efficient stealth dicing of SiC wafers, 
+A. Materials Science & Processing. 128 (2022) 872.
+X. Xie et al. Optics and Laser Technology 192 (2025) 113960
+9

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>项目组论文检索 | 第四、五章</title>
+<style>
+:root{--ink:#193648;--muted:#526a77;--line:#d6e0e1;--teal:#08685f;--faint:#e4f2ee;--bg:#f4f7f6;--warm:#8c4c18;--sand:#fff4e2;--navy:#15394a;--blue:#245b87}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font-family:"Microsoft YaHei UI","PingFang SC","Noto Sans SC",sans-serif;font-size:15px;line-height:1.72}
+button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+button{border:0;background:transparent;padding:0}button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #78b9d1;outline-offset:3px}
+.wrap{width:min(1360px,94%);margin:0 auto}header{background:#123848;color:white;border-bottom:4px solid #58ab9e}
+header .wrap{display:flex;align-items:center;justify-content:space-between;padding:22px 0;gap:22px}.eyebrow{color:#a7d9d2;letter-spacing:.13em;font-weight:600;font-size:13px;margin:0 0 2px}
+h1{font-size:27px;line-height:1.44;margin:0;font-weight:650;letter-spacing:.02em}h2,h3,p{margin:0}
+header .quick{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
+.quick a{color:white;font-size:14px;line-height:2.4;border:1px solid #7595a2;padding:0 14px;border-radius:4px}
+.quick a:first-child{color:#0e443d;background:#c9eee4;border-color:#c9eee4;font-weight:600}
+.layout{display:grid;grid-template-columns:244px minmax(0,1fr);align-items:start;gap:28px;padding:24px 0 42px}
+aside{position:sticky;top:15px;max-height:calc(100vh - 30px);overflow:auto}
+.sidehd{font-size:13px;font-weight:600;letter-spacing:.07em;color:var(--muted);margin:14px 0 4px 10px}
+.navitem{display:flex;align-items:center;justify-content:space-between;text-align:left;width:100%;padding:8px 10px;gap:7px;line-height:1.6;border-radius:5px;font-size:14px}
+.navitem.active{background:#d9ece7;color:#07564d;font-weight:700}
+.navitem:hover{background:#e2eeed}.navitem .num{font-variant-numeric:tabular-nums;font-size:13px;color:var(--muted);flex-shrink:0}
+.asnote{font-size:13px;color:var(--muted);line-height:1.8;border-top:1px solid var(--line);margin:13px 10px 0;padding-top:12px}
+.asnote p+p{margin-top:9px}
+main{min-width:0}.tabs{border-bottom:1px solid #c8d7d8;display:flex;gap:26px;margin:0 0 16px}
+.tabs button{padding:0 0 9px;border-bottom:3px solid transparent;color:#4c6570;font-weight:600;font-size:16px;white-space:nowrap;line-height:1.6}
+.tabs button.active{color:var(--teal);border-color:var(--teal)}.tabs span{font-size:13px;padding-left:4px}
+.intro{border-left:3px solid #148477;padding:2px 0 2px 14px;margin:0 0 16px}
+.intro h2{font-size:19px;line-height:1.45;margin-bottom:4px}.intro p{font-size:14px;color:#425f6d}.intro p+p{margin-top:1px}
+.toolbar{display:flex;flex-flow:row wrap;gap:8px;align-items:center}
+select,input,.reset{background:white;border:1px solid #cbd9db;border-radius:5px;height:40px;padding:0 10px;line-height:1.4;font-size:14px;max-width:100%}
+input{flex:1;min-width:218px;width:100%}input::placeholder{color:#6b808b}.reset{color:#466575}.reset:hover,.small:hover,.pages a:hover{background:#e2f2ef;text-decoration:none}
+.filters{display:flex;gap:8px;flex-wrap:wrap}.countline{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;color:var(--muted);margin:11px 0}
+#count{font-weight:600;color:var(--teal)}#results{display:grid;gap:14px}
+article{border:1px solid var(--line);border-radius:8px;background:white;padding:18px 22px;box-shadow:0 2px 3px #18364604;overflow-wrap:anywhere}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+h3{font-size:19px;line-height:1.55;display:flex;gap:11px;align-items:baseline}h3 .idx{font-size:13px;color:var(--teal);font-weight:700;letter-spacing:.025em;white-space:nowrap}
+.tags,.pages,.dynlinks,.actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.tags{margin:6px 0 12px}
+.tag{display:inline-block;font-size:12px;background:#edf3f6;color:#3b5f74;padding:2px 8px;line-height:1.65;border-radius:4px;font-weight:500;max-width:100%}
+.good{color:#005d50;background:var(--faint)}.warn{color:var(--warm);background:var(--sand)}.subtle{background:#f1f3f5;color:#536975}
+.field{display:grid;grid-template-columns:68px minmax(0,1fr);gap:10px;font-size:14px;line-height:1.7;margin-top:6px}
+.field b{font-weight:600;color:#4e6a76}.field.bound b{color:var(--warm)}
+.field.data b{color:var(--teal)}.field.data div{font-weight:500;color:#102f3f}
+.actions{justify-content:flex-end;flex-shrink:0}.small,.pages a{background:#f5f9fb;color:#235a7b;border:1px solid #d6e4e9;border-radius:4px;padding:4px 11px;font-size:13px;line-height:1.6;white-space:nowrap}
+.small.pdf{color:#fff;background:#12675f;border-color:#12675f}.small.pdf:hover{background:#0b574f;text-decoration:none}
+.small.alt{background:white;border-color:#bfd2d4;color:#33626c}
+.pages{margin:10px 0 0}.pages a{padding:2px 9px;font-size:13px}
+.pages .hint,.hint{color:var(--muted);font-size:13px}.pages .hint{margin-right:5px}
+details{margin-top:12px;border-top:1px solid #e4ebed;padding-top:9px}
+summary{font-size:13px;cursor:pointer;color:var(--blue);font-weight:600}
+summary:hover{text-decoration:underline}.citation{margin-top:9px;color:#173c54;line-height:1.6;font-size:14px}.citation strong{display:block;font-family:Georgia,"Times New Roman",serif;font-size:17px}
+.paperinfo{margin-top:7px;padding:7px 12px 9px;background:#f5f8fa;border-radius:4px}
+.paperinfo .field{font-size:13px}.path{font-size:12px;color:#536e79;margin-top:6px;overflow-wrap:anywhere}
+.dynlinks{margin-top:12px}.jump{color:var(--blue);background:#f0f5f9;border-radius:4px;padding:3px 8px;font-size:13px;text-align:left}
+.jump:hover{background:#d9e8f4}.empty{padding:26px;border:1px dashed #c3d6d3;border-radius:6px;background:#fff}.empty p{color:var(--muted);font-size:14px;margin-bottom:15px}
+.metricTitle{padding-top:10px;font-size:14px;color:var(--teal);font-weight:600}.dataTable{overflow-x:auto;margin-top:6px}
+table{width:100%;border-collapse:collapse;font-size:13px;text-align:left;line-height:1.65;font-variant-numeric:tabular-nums}
+th{background:#eaf1f5;color:#264c61;white-space:nowrap}td,th{padding:6px 8px;border-bottom:1px solid #e3eaed;vertical-align:top}td.v{font-weight:600;color:#006359;white-space:nowrap}
+td a{text-decoration:underline;white-space:nowrap}
+.foot{margin-top:18px;font-size:13px;color:var(--muted)}
+.back{color:var(--teal);font-size:14px;margin-top:10px}
+@media(min-width:1550px){.wrap{width:min(1420px,91%)}}
+@media(max-width:1120px){.layout{grid-template-columns:203px minmax(0,1fr);gap:18px}.navitem{font-size:13px;padding:7px}.tabs{gap:17px}.filters{width:100%}.filters select{flex:auto}.toolbar input{flex-basis:100%}.asnote{font-size:12px}.actions{flex-wrap:wrap}}
+@media(max-width:800px){header .wrap{flex-direction:column;align-items:flex-start;gap:11px;padding:18px 0}.quick a{font-size:13px;padding:0 9px}header .quick{justify-content:flex-start;gap:7px}h1{font-size:23px}
+.layout{display:block;padding:14px 0 25px}.tabs{gap:18px;overflow:auto}.tabs button{font-size:14px}.intro h2{font-size:17px}aside{position:static;max-height:none;overflow:visible}
+#sections{display:flex;gap:6px;overflow:auto;padding-bottom:12px;margin-bottom:7px}.navitem{width:auto;white-space:nowrap;flex-shrink:0;border:1px solid var(--line);background:#fff;padding:6px 9px;gap:9px}.sidehd,.asnote{display:none}
+article{padding:15px}.field{grid-template-columns:58px minmax(0,1fr);gap:8px}h3{font-size:17px}.top{flex-direction:column;gap:8px}.actions{justify-content:flex-start}.filters{gap:6px}.filters select{font-size:13px;padding:0 5px}
+.tabs span{font-size:12px}.countline{align-items:flex-start;flex-wrap:wrap}.countline span:last-child{font-size:12px}.intro p{font-size:13px}
+}
+@media print{body{background:white}.quick,aside,.toolbar,.tabs,.actions,.back,.jump{display:none!important}.layout{display:block}header{color:var(--ink);background:white;border:0}.eyebrow{color:var(--teal)}article{break-inside:avoid;box-shadow:none;padding:10px 0;border:none;border-top:1px solid #888}.wrap{width:100%}#results{gap:6px}details:not([open]){display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div><p class="eyebrow">激光加工三要素综述　/　第四、五章</p><h1>项目组论文与写作证据</h1></div>
+<div class="quick"><a id="sheet" href="#">查看完整统计表</a><a id="ris1" download>常规期刊 28 篇 RIS</a><a id="ris2" download>另列 2 篇 RIS</a></div></div></header>
+<div class="wrap layout">
+<aside><nav id="sections" aria-label="按大纲小节筛选"></nav>
+<div class="asnote"><p>小节旁为包含兼用的论文数，同一篇可出现多次。Excel 按主用小节统计，每篇只计一次。</p>
+<p>第 5 号为 SPIE 会议文，第 11 号发表于 MDPI 期刊。两篇另列，保留作组内讨论。</p>
+<p>按指定文集识别项目组相关工作。合作分工以论文署名和作者贡献说明为准。</p>
+<p>资料整理于 2026 年 12 月 23 日。</p></div></aside>
+<main><nav class="tabs" id="tabs" aria-label="内容种类"></nav>
+<section id="intro" class="intro"></section>
+<div class="toolbar"><input id="q" type="search" aria-label="检索" autocomplete="off" placeholder="查原表号、作者、材料、DOI 或指标"><div class="filters" id="filters"></div><button id="reset" class="reset">重置</button></div>
+<div class="countline"><span id="count" aria-live="polite"></span><span id="hint"></span></div>
+<div id="results"></div>
+<div class="foot">原表序号沿用《论文列表.xlsx》。页码含出版封页，按本机 PDF 页序计。原文链接依赖指定目录，个别阅读器可能从首页打开。论文题录已与 Scopus 交叉核对。<br>原清单有 99 条题名，23 号和 99 号重复。去重后 98 篇，入选 30 篇。其余 68 篇的排除理由见统计表“全量筛选”。</div>
+<button class="back" onclick="window.scrollTo(0,0)">回到顶部 ↑</button>
+</main></div>
+<noscript>启用浏览器 JavaScript 可按章节筛选。也可在同目录打开 Excel 统计表。</noscript>
+<script id="index" type="application/json">__DATA__</script>
+<script>
+'use strict';
+const data=JSON.parse(document.getElementById('index').textContent);
+const {papers,sections,claims,cases,metrics,audit,groups,meta}=data;
+const byID=new Map(papers.map(p=>[p.n,p]));
+const el=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[<>"'&]/g,k=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[k]);
+const ids=t=>(String(t).match(/\d+/g)||[]).map(Number);
+const tag=(v,k='')=>'<span class="tag '+k+'">'+esc(v)+'</span>';
+const fld=(a,v,cl='')=>'<div class="field '+cl+'"><b>'+esc(a)+'</b><div>'+esc(v)+'</div></div>';
+const link=(v,url,cl='small')=>'<a class="'+cl+'" target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+esc(v)+'</a>';
+const pageURL=(p,i)=>p.url+'#page='+i;
+const paperLink=(p,i,v,cl='small')=>link(v,pageURL(p,i),cl);
+const nformat=n=>String(n).padStart(2,'0');
+const normalize=t=>String(t).normalize('NFKC').toLowerCase().replace(/[\s_\-‐‑–—]+/g,'').replace(/μ|µ/g,'u');
+const state={mode:0,sec:'',rank:'',type:'',flag:'',scope:'',verdict:'',focus:0};
+const labels=['论文','第四章核对','第五章案例','引用注意'];
+const counts=[papers.length,claims.length,cases.length,audit.length];
+const titles=['30 篇论文可用于第四、五章，先读 4 篇加工研究','逐条核对大纲中的指标与技术主张','按统一结构梳理器件与应用','引用前需要区分的数值、工况和证据'];
+const intros=['先看 3 号 SiC 减薄、17 号硅开槽、1 号 SiC 切片与抛光、5 号异质晶圆隐切。第五章优先从 18 号光纤氢传感器入手。','大纲中的目标值及比较值保留原意。只有对象、指标定义和工况相符，才能用论文数据支撑相应结论。','按应用需求、工艺难点、光控、热控、材料响应及成效排列。未见产线结果的部分列出还需补充的证据。','保留论文实测、模拟、预测和上限的区别。下列原表号可直接调出原文及图表页。'];
+const quickTitles=['光控与精密运动','热控与脉冲簇','冷加工与低损伤','闭环与装备','红外焦平面','射频微系统','特种光传感','光子集成'];
+el('sheet').href=encodeURIComponent(meta.excel);el('ris1').href=encodeURIComponent(meta.ris[0]);el('ris2').href=encodeURIComponent(meta.ris[1]);
+const secCount=s=>papers.filter(x=>Object.hasOwn(x.mapping,s)).length;
+function nav(){
+ const item=(s,label,k)=>'<button data-sec="'+s+'" class="navitem '+(s===state.sec?'active':'')+'" aria-pressed="'+(s===state.sec)+'"><span>'+label+'</span><span class="num">'+k+'</span></button>';
+ let html=item('','全部小节',papers.length);
+ sections.forEach(([s],i)=>{
+  if(i===0||i===4)html+='<p class="sidehd">'+(i===0?'第四章　关键技术与装备':'第五章　典型应用')+'</p>';
+  html+=item(s,s+'　'+quickTitles[i],secCount(s));
+ });el('sections').innerHTML=html;
+ el('tabs').innerHTML=labels.map((v,i)=>'<button data-mode="'+i+'" class="'+(i===state.mode?'active':'')+'" aria-pressed="'+(i===state.mode)+'">'+v+'<span>'+counts[i]+'</span></button>').join('');
+ const a=sections.find(v=>v[0]===state.sec);
+ el('intro').innerHTML=a?'<h2>'+esc(a[0]+'　'+a[1])+'</h2><p>'+esc(a[3])+'</p><p>'+esc(a[4])+'</p>':'<h2>'+titles[state.mode]+'</h2><p>'+intros[state.mode]+'</p>';
+ const sel=(k,label,options)=>'<select aria-label="'+label+'" data-filter="'+k+'"><option value="">'+label+'</option>'+options.map(v=>'<option '+(state[k]===v?'selected ':'')+'value="'+v+'">'+v+'</option>').join('')+'</select>';
+ el('filters').innerHTML=state.mode===0?sel('rank','全部优先级',['优先','补充'])+sel('type','全部证据',[...new Set(papers.map(p=>p.typ))])+sel('flag','全部来源',['常规期刊','两篇另列'])+(state.sec?sel('scope','含兼用',['仅主用']):''):state.mode===1?sel('verdict','全部结论',[...new Set(claims.map(r=>r[2]))]):'';
+ el('q').placeholder=state.mode===0?'查原表号、作者、材料、DOI 或指标':'查原表号、指标或关键词';
+ el('hint').textContent=state.mode===0?'展开题录可查看署名、条件和数据，点页码回查原文。':'点击下方论文简称查看题录与原文。';
+}
+

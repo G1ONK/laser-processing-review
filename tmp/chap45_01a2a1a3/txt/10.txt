@@ -1,0 +1,1217 @@
+Full length article
+Flat-fop femtosecond laser-induced thinning of SiC wafer substrate: 
+Mechanisms, defect control, and process optimization
+Yuhang Li a
+, Lei Chen b,*, Haiyan Shi c, Xurui Peng c
+, Zhe Zhang c, Zichen Zhang c,d,**
+a Institute of Microelectronics of the Chinese Academy of Sciences, Beijing 100029, China
+b Hangzhou International Innovation Institute, Beihang University, Hangzhou 311115, China
+c School of Integrated Circuit Science and Engineering, Beihang University, Beijing 100191, China
+d Shanxi Key Laboratory of Advanced Semiconductor Optoelectronic Devices and Integrated Systems, Jincheng 048000, China
+A R T I C L E I N F O
+Keywords:
+SiC semiconductor
+Laser micro nano processing
+Laser thinning
+Molecular dynamic simulation
+Experimental characterization
+Deep learning
+A B S T R A C T
+Femtosecond laser thinning technology has emerged as a promising approach for processing silicon carbide (SiC) 
+wafer substrates due to its precision, efficiency, and minimal thermal damage. This study investigates the 
+mechanism and experimental outcomes of flat-top femtosecond laser thinning applied to 4H-SiC wafers, focusing 
+on the Si-face. A custom-designed optical system was utilized to generate square flat-top laser profiles, enabling 
+controlled material removal with minimal heat-affected zones. Comprehensive analyses, including scanning 
+electron microscopy (SEM), confocal microscopy, X-ray diffraction (XRD), transmission electron microscope 
+(TEM) and molecular dynamics (MD) simulations, revealed significant improvements in surface morphology and 
+uniformity. Deep learning models were employed to optimize laser parameters, linking input parameters such as 
+laser power, scanning velocity, and frequency with output characteristics like material removal rate and surface 
+roughness. Optimal laser parameters resulted in a surface roughness (Ra) of 0.39 µm with minimal lattice 
+distortion. MD simulations provided insights into atomic-scale interactions, elucidating the mechanisms of bond 
+rupture and material removal. These findings contribute to the understanding of laser-material interaction dy­
+namics and demonstrate the potential of flat-top femtosecond lasers for high-precision thinning of ultrathin SiC 
+substrates in semiconductor applications.
+1. Introduction
+Wide-bandgap semiconductor silicon carbide (SiC) has become a 
+critical strategic material for aerospace powerhouses and advanced 
+military technologies due to its exceptional properties, including a high 
+breakdown electric field strength, a high exciton binding energy, and a 
+high saturated electron drift velocity [1–3]. These attributes make SiC 
+widely used in extreme environments, such as high spatial radiation, 
+high-frequency operations (e.g., GHz range), high voltage applications 
+(exceeding 10 kV), and high-density integration [4]. With the trend of 
+microelectronic products toward thinner and more highly integrated 
+designs, the thinning of SiC wafers—often targeting thicknesses below 
+100 µm—has emerged as a key factor limiting improvements in chip 
+performance [5]. High-quality ultrathin SiC wafer substrates not only 
+significantly reduce chip packaging volumes (by up to 30 %), but also 
+enhance heat dissipation efficiency, effectively lower thermal resistance 
+to values below 0.1 K⋅cm2/W, and improve high-frequency performance 
+and overall device reliability [6].
+Conventional wafer thinning processes primarily include methods 
+such as mechanical grinding, chemical mechanical polishing (CMP), wet 
+etching, and plasma dry chemical etching [7]. The core principle of 
+these methods involves initiating chemical reactions on the SiC surface 
+to form a low-hardness oxide layer (e.g., SiO2, with a hardness of 
+approximately 1 GPa, compared to bulk SiC’s 30 GPa), which is subse­
+quently removed using abrasive particles [8–10]. Specifically, me­
+chanical polishing methods like Bonnet polishing typically achieve 
+surface roughness (Ra) values of 0.5–1.2 μm with significant surface 
+height variations (up to 13.9 μm) and residual tensile stress, accompa­
+nied by substantial subsurface damage extending 30-40 nm in depth 
+[11,12]. However, when thinning SiC wafers to thicknesses below 100 
+μm, these techniques often encounter challenges such as residual me­
+chanical stress levels exceeding 200 MPa, defect depths up to 5 μm, and 
+* Corresponding author.
+** Corresponding author at: School of Integrated Circuit Science and Engineering, Beihang University, Beijing 100191, China.
+E-mail addresses: chenlei2019@buaa.edu.cn (L. Chen), zz241@buaa.edu.cn (Z. Zhang). 
+Contents lists available at ScienceDirect
+Optics and Laser Technology
+journal homepage: www.elsevier.com/locate/optlastec
+https://doi.org/10.1016/j.optlastec.2025.114382
+Received 6 September 2025; Received in revised form 2 November 2025; Accepted 27 November 2025  
+Optics & Laser Technology 194 (2026) 114382 
+Available online 5 December 2025 
+0030-3992/© 2025 Elsevier Ltd. All rights are reserved, including those for text and data mining, AI training, and similar technologies. 
+stringent environmental control requirements [3,7,13]. In contrast, laser 
+thinning technology enables selective, efficient, and highly precise 
+thinning by forming modified layers within or on the surface of the 
+material and leveraging laser-induced ablation effects as well as physical 
+and chemical processes [14–19]. For instance, femtosecond laser pro­
+cessing can achieve sub-micron precision with thermal-affected zones 
+(TAZs) limited to <1 μm. This approach effectively reduces wafer 
+damage, with defect depths controlled within <1 μm, enhances thinning 
+efficiency, and minimizes material waste by over 30 % [18,19]. 
+Consequently, its application in the semiconductor industry is steadily 
+increasing, particularly in the production of ultrathin wafers for high- 
+power and high-frequency devices [20].
+For SiC wafer laser internal modification and thinning, companies 
+like IBM, Disco, and Siltectra have developed advanced laser peeling and 
+invisible modification cutting technologies. These innovations achieve 
+remarkable precision, with wafer thinning accuracy reaching ±1 μm, 
+surface roughness reduced by over 80 %. Compared to traditional me­
+chanical thinning processes, these techniques reduce material loss by 
+70–80 % and significantly improve overall manufacturing efficiency 
+[3,21–25]. For SiC wafer laser surface modification and thinning, SiC 
+machinability is dramatically improved by Chen et al. [26], with nano- 
+indentation tests revealing a 35–45 % reduction in surface hardness, 
+nano-scratch tests showing a 50–60 % decrease in material removal 
+force. Liu et al. [27] investigated the surface structural changes and 
+material removal mechanisms of 4H-SiC under picosecond laser irradi­
+ation, establishing a temperature gradient distribution model. They 
+found that thermal effects and phase explosion jointly controlled the 
+formation of spherical SiO2 particles on the laser-modified surface and 
+revealed that tensile stresses caused by thermal effects and volumetric 
+changes in the molten material led to cracking in the recast region. 
+Huang et al. [28] demonstrated that fs laser surface removal achieves a 
+coefficient of friction (COF) around 0.2 under various axial loads and 
+revealing deeper conformal scratching profiles, while multi-scale sim­
+ulations showed that the process generates recoil flow exceeding 1.2 m/ 
+s, peak temperatures over 8000 K, and subsurface voids due to high 
+electronic temperature gradients, highlighting the need to balance 
+improved machinability with control of heat effects and subsurface 
+damage. Chen et al. [29] reported that by selectively irradiating SiC with 
+femtosecond laser, material removal rates for the C face and Si face are 
+dramatically improved by 77 % and 207 % respectively. Xie et al. [30] 
+discovered that increasing laser fluence is associated with improved 
+material removal rates, evidenced by an increase in the material abla­
+tion rate (MARSE) and acoustic emission (AE) components within the 
+range of 300–400 kHz, as well as notable variations in the root mean 
+square (RMS) values. Long et al. [31] demonstrated that by employing a 
+customized diffractive optical element(DOE) to transform the Gaussian 
+intensity distribution of femtosecond lasers into asquare-shaped Flat- 
+Top profile, they achieved centimeter-scale low-damage micro­
+machining on single-crystal 4H-SiC substrates; the surface roughness Sa, 
+was reduced to 120 ± 8 nm, and the average profile roughness Rz, 
+decreased from 920 ± 120 nm to 286 ± 90 nm after effective removal of 
+micro-burrsand a 10 μm thick surface layer. It should be noted that our 
+previous research proposed a hybrid process combining laser internal 
+modification and laser surface modification for the development of SiC 
+wafer substrates, reducing material loss by 75 % [3].
+Although numerous studies have demonstrated the significant 
+capability of laser high peak power to control the heat-affected zone 
+(HAZ) to within <1 μm, systematic research on optimizing laser energy 
+distribution to further reduce thermal effects and the subsurface defects 
+they induce remains lacking. Moreover, existing literature predomi­
+nantly focuses on the mechanisms and effects of laser processing with 
+traditional Gaussian beam profiles, while the material response mech­
+anisms of non-Gaussian beams, such as flat-top beams, have been 
+explored to a much lesser extent. It should be noted that the flat-top 
+femtosecond laser technique, characterized by its ultra-short pulse 
+width and high peak power, can effectively reduce the heat-affected 
+zone and uniformly form modified layers during the surface process­
+ing of SiC wafers, offering a novel solution for the thinning process 
+[32–34]. Beyond SiC, flat-top femtosecond laser technology has shown 
+significant potential for surface processing and thinning of other wide- 
+bandgap semiconductor materials. For gallium nitride (GaN), flat-top 
+beam profiles have been demonstrated to achieve more uniform abla­
+tion depths and reduced edge effects compared to Gaussian beams, 
+which is crucial for CMP process [35]. In diamond processing, the use of 
+top-hat beam–modulated ultrashort laser pulses enables efficient mate­
+rial removal (0.00015 mm3/s) and smooth surfaces (Sa = 250 nm), 
+significantly improving machining precision and efficiency [36]. These 
+studies collectively demonstrate that flat-top beam shaping provides 
+advantages across various wide-bandgap materials by ensuring homo­
+geneous energy deposition, minimizing localized thermal effects, and 
+improving process repeatability. However, the optimization effect of 
+parameter selection and control for flat-top femtosecond lasers on ma­
+terial removal rates during the thinning process of SiC wafers remains 
+unclear, leading to poor process repeatability. Studies on the response 
+differences between different surfaces, such as the Si face and C face, are 
+mostly focused on macro-scale experiments and micro-scale finite 
+element analyses, while the atomic-scale mechanisms of material 
+removal are yet to be thoroughly investigated.
+To overcome these limitations in understanding and controlling the 
+atomic-scale mechanisms, data-driven approaches such as deep learning 
+are increasingly being explored for laser processing parameter optimi­
+zation. Deep learning models can establish complex, nonlinear re­
+lationships between laser parameters, material properties, and 
+processing outcomes, offering a pathway to predict and optimize ma­
+terial removal rates and surface characteristics [37]. For example, deep 
+learning have shown the capability to predict the optical properties and 
+color spectra of laser ablation processes metasurfaces with high accu­
+racy, achieving a prediction error lower than the perceptual just 
+noticeable change threshold, leading to significant improvements in 
+precision compared to traditional methods [38]. By integrating experi­
+mental data with simulation results, deep learning facilitates a more 
+comprehensive understanding of laser-material interactions, potentially 
+leading to enhanced process control and improved outcomes in SiC 
+wafer thinning.
+Therefore, this study combines experimental characterization, mo­
+lecular dynamics simulations, and machine learning to investigate the 
+removal mechanisms and surface processing effects of flat-top femto­
+second lasers during the thinning process of SiC wafers on the Si face. By 
+integrating experimental data with simulation results, machine learning 
+algorithms will be employed to predict optimal laser parameters for 
+achieving desired material removal rates and surface finishes, ultimately 
+enhancing process efficiency and reducing manufacturing costs. The 
+goal is to not only uncover the microstructural changes during thinning 
+but also to develop a predictive method that enhances process control 
+and repeatability, providing both theoretical insights and practical 
+strategies for high-quality thinning of SiC wafers in industrial semi­
+conductor manufacturing.
+2. Experimental procedure and methods
+2.1. Experimental procedure
+The custom-designed optical system employed in this study, as 
+illustrated in Fig. 1a, comprises a femtosecond laser serving as the 
+excitation source. The optical path was specifically designed to trans­
+form the native Gaussian beam profile into a uniform square flat-top 
+distribution while maintaining beam quality and minimizing optical 
+aberrations throughout the system. Subsequent to the laser source, a 
+beam expander (magnification: 3×, input diameter: ~3 mm, output 
+diameter: ~9 mm) is utilized to precisely adjust the beam diameter and 
+reduce beam divergence, which is critical for ensuring adequate illu­
+mination of the downstream DOE. The beam expander consists of two 
+Y. Li et al.                                                                                                                                                                                                                                        
+Optics and Laser Technology 194 (2026) 114382 
+2 
+anti-reflection coated plano-convex lenses arranged in a Galilean 
+configuration, selected to minimize spherical aberration and maintain 
+wavefront quality. The DOE is a phase-modulating optical element 
+fabricated with a precisely calculated surface relief microstructure that 
+redistributes the Gaussian intensity profile into a uniform square flat-top 
+distribution through controlled diffraction. Key design specifications of 
+the DOE include: (1) designed wavelength: 515 nm with >85 % 
+diffraction efficiency, (2) input beam diameter: 9 mm, (3) uniformity: 
+>90 % intensity uniformity across the flat-top region (defined as the 
+ratio of minimum to maximum intensity), and (4) edge steepness: 10–90 
+% intensity transition within <3 μm to ensure sharp boundaries. The 
+generated square flat-top beam is then directed via a series of high- 
+reflectivity dielectric mirrors (R > 99.5 % at 515 nm) optimized for 
+ultrafast pulse transmission to minimize pulse stretching and dispersion. 
+A broadband beam splitter (50:50 splitting ratio, AR-coated for 515 nm) 
+enables meticulous control over the beam’s spatial path and facilitates 
+in-situ beam monitoring using a CCD camera for profile verification 
+before processing. A precision galvanometer scanner head (equipped 
+with an F-Theta lens with a focal length of 160 mm) focuses the 
+conditioned laser beam onto the surface of the SiC wafer, which is 
+secured onto a high-resolution XYZ-θ stage to facilitate controlled, 
+multi-axial movement during the thinning process. Synchronization and 
+control of all system components are achieved through a dedicated 
+controller interfaced with a PC, ensuring accurate parameter modula­
+tion and real-time process monitoring. An NKT Photonics femtosecond 
+laser, emitting radiation at a wavelength of 515 ± 2 nm with a pulse 
+duration of <500 fs, a maximum power output of <25 W, and a repe­
+tition frequency of <1 MHz, was utilized for the experiments.
+Commercially procured 4H-SiC wafers, featuring N-type doping, a 
+thickness of 350 ± 0.5 μm, a surface roughness of Ra ≤0.5 μm, and a 4◦
+off-axis cut toward the [11–20] direction, served as the substrate ma­
+terial. This off-axis configuration is standard for commercial N-type 4H- 
+SiC wafers, primarily designed to reduce basal plane dislocations and 
+stacking faults during epitaxial growth. A schematic representation of 
+the 4H-SiC crystal structure is provided in Fig. 1b. For experimental 
+convenience, the wafers were diced into 10 × 10 mm square samples. 
+The (0001) Si face is commonly chosen as the processing and thinning 
+surface for SiC due to its superior physical and chemical properties, 
+better machining characteristics, and alignment with application de­
+mands. Compared to the C face, the Si face offers more uniform bond 
+Fig. 1. (a) Schematic diagram of the flat-top laser optical path used for laser thinning; (b) Schematic illustration of 4H-SiC crystal structure showing the hexagonal 
+stacking sequence along the [0001] c-axis direction, and the (0001) Si-face was used as the thinning surface in this study; (c) Square flat-top morphology produced by 
+a single laser pulse, showing uniform ablation crater with dimensions of approximately 45 ± 1 μm width and 3.64 μm depth; (d) Neural network architecture di­
+agram showing the feedforward network structure: input layer with 4 neurons (laser power, scanning velocity, frequency, scanning interval), two hidden layers with 
+64 and 32 neurons respectively using ReLU activation functions, and output layer with 2 neurons (surface roughness Ra and material removal rate MRR) using linear 
+activation; (e) and (f) Training performance showing excellent correlation between neural network predictions (y-axis) and experimental measurements (x-axis) for 
+surface roughness and material removal rate, respectively. (g) and (h) Test dataset performance on 60 independent samples (20 % held-out data never used in 
+training), showing maintained high accuracy for surface roughness and material removal rate, validating the model’s generalization capability and mini­
+mal overfitting.
+Y. Li et al.                                                                                                                                                                                                                                        
+Optics and Laser Technology 194 (2026) 114382 
+3 
+energy distribution, greater thermal stability, and results in lower sur­
+face roughness and fewer subsurface defects during machining. Addi­
+tionally, it facilitates high-quality epitaxial layer growth and meets the 
+stringent surface requirements of power electronic devices [39,40]. 
+Therefore, the (0001) Si face was used as the processing and thinning 
+surface in this paper. Before the experiment, the energy distribution and 
+uniformity of the flat-top laser beam were verified to ensure laser uni­
+formity. The flat-top laser profile was confirmed to be square in shape, 
+with dimensions of 42 ± 0.2 μm. Fig. 1c shows the single-point square 
+flat-top laser morphology produced by the optical system, with a width 
+of approximately 45 ± 1 μm and a depth of 3.64 μm.
+With our square flat-top spot size of 42 μm × 42 μm (area ≈1.764 ×
+10−5 cm2), this corresponds to pulse energies of approximately 180–350 
+μJ as the lower operational boundary. We therefore set the minimum 
+laser energy at 340 μJ (corresponding to 17 W at 50 kHz) to ensure 
+consistent ablation while avoiding subthreshold processing. Thermal 
+damage limitations: The thermal conductivity of 4H-SiC (K ≈370 W/ 
+(m⋅K) perpendicular to c-axis) and its melting point (~2830 ◦C) dictate 
+the maximum energy that can be deposited without inducing cata­
+strophic thermal damage, excessive melting, or phase transformations 
+that compromise substrate integrity. We established the upper limit at 
+440 μJ (22 W at 50 kHz) to maintain the heat-affected zone below 1 μm 
+depth. Our NKT Photonics femtosecond laser has a maximum output of 
+25 W. To maintain system stability and avoid approaching damage 
+thresholds of optical components (particularly the DOE and F-Theta 
+lens), we limited the maximum power to 22 W, providing a 3 W safety 
+margin. Existing research on femtosecond laser processing of SiC pro­
+vided important guidance: These studies confirmed that our selected 
+energy range (340–440 μJ, corresponding to 0.19–0.25 J/cm2) was 
+appropriate for achieving controlled material removal.
+A laser confocal microscope (OLYMPUS LEXT OLS5000) was used to 
+measure the surface roughness, 3D surface morphology, and surface 
+profile after processing. A D/Max-2500PC X-ray diffractometer (XRD, 
+Cu Kα, λ = 1.54056 Å) was employed for phase analysis of samples 
+before and after thinning, with a scanning speed of 0.05◦/s and a 
+scanning angle range of 15–90◦. Residual stress was also measured using 
+XRD, with a Cr target to scan the samples before and after polishing. The 
+residual stress values were calculated based on diffraction peak shifts 
+using the Sin2ψ method. A ZEISS S-1530 field emission scanning elec­
+tron microscope (SEM) was utilized to analyze the microstructural 
+changes before and after thinning, and the attached EDS spectrometer 
+was used for elemental and compositional analysis. Additionally, a 
+transmission electron microscope (TEM, JEM-2100F) was employed to 
+investigate the crystal quality and microstructural interface of the pro­
+cessed samples in detail. Before focused ion beam (FIB) milling, the top 
+surface of the TEM sample was protected by a platinum (Pt) thin coating.
+2.2. Neural networks
+In this study, a neural network model was developed using Python 
+programming language and the TensorFlow 2.0 library integrated in the 
+Anaconda release version to predict surface roughness and material 
+removal rate based on input parameters of laser power, scanning ve­
+locity, frequency, and scanning interval, with the goal of optimizing the 
+laser processing parameters for high-quality thinning of SiC wafers. The 
+parameter ranges used for model training were systematically estab­
+lished through preliminary experiments and material property consid­
+erations as described in Section 2.1, ensuring that the model learns 
+relationships within a physically relevant and practically useful 
+parameter space. A dataset of 300 samples was collected (shown in 
+Table S1), each containing input features such as Laser Power (W), 
+Scanning Velocity (mm/s), Frequency (kHz), and Scanning Interval 
+(μm), along with output features including Surface Roughness (Ra, μm) 
+and Material Removal Rate (MRR, mm3/s). The MRR was determined by 
+dividing the total thickness removed by the processing time, which was 
+calculated from the scanning velocity and the number of passes (five 
+passes). The dataset was then split into training and validation sets, with 
+240 samples (80 %) used for training and 60 samples (20 %) reserved for 
+validation. The neural network model consisted of an input layer with 
+four neurons (corresponding to the input features), two hidden layers 
+with 64 and 32 neurons respectively, and an output layer with two 
+neurons (corresponding to the output features). The activation functions 
+used were ReLU for the hidden layers and linear for the output layer. The 
+model architecture is summarized as follows: Input Layer: 4 neurons; 
+Hidden Layer 1: 64 neurons (ReLU activation); Hidden Layer 2: 32 
+neurons (ReLU activation); Output Layer: 2 neurons (Linear activation). 
+The neural network architecture model is shown in Fig. 1d. The model 
+was trained using the mean squared error (MSE) as the loss function and 
+the Adam optimizer with a learning rate of 0.001. The model’s perfor­
+mance was evaluated using Mean Absolute Error (MAE) and Coefficient 
+of Determination (R2) for both surface roughness and material removal 
+rate predictions. The detailed model training process and evaluation 
+methods can be found in the “1.1 Neural Networks” section of the 
+Supplementary Information. By iteratively training and adjusting model 
+parameters and hyperparameters (such as learning rate and the number 
+of hidden layer neurons), the model’s performance can be further 
+optimized.
+The neural network architecture employed in this study was 
+designed with transferability and adaptability in mind, enabling its 
+application to different wide-bandgap semiconductor materials (e.g., 
+GaN, diamond) and various laser systems (e.g., picosecond lasers, 
+different wavelengths) with minimal modifications. The model’s 
+generalizability stems from three key design principles: First, the input 
+features (laser power, scanning velocity, frequency, scanning interval) 
+and output features (surface roughness, material removal rate) are 
+universal parameters common to all laser processing applications, 
+making the model architecture material- and system-agnostic. Second, 
+the feedforward neural network with ReLU activation functions can 
+capture arbitrary nonlinear relationships without embedding material- 
+specific physics, allowing the model to learn new material responses 
+through retraining. Third, the modular architecture separates feature 
+extraction (hidden layers) from prediction (output layer), facilitating 
+transfer learning approaches.
+2.3. Molecular dynamics simulation with laser-material interaction model
+To investigate the atomic-scale mechanisms of SiC thinning by flat- 
+top femtosecond lasers, we employed molecular dynamics (MD) simu­
+lations using the LAMMPS software. The simulation methodology in­
+cludes a two-temperature model (TTM) to account for the non- 
+equilibrium dynamics between the electronic and lattice subsystems, 
+and a refined approach for calculating stress. The basic unit was estab­
+lished according to the atomic coordinates of the 4H-SiC unit cell, with 
+the crystal orientation set as [0001]. A cubic simulation domain with 
+periodic boundary conditions in all three directions (xyz) was defined to 
+minimize surface effects. The domain dimensions were set as 124.74 Å 
+× 125.36 Å × 176.43 Å, containing approximately 25,600 atoms. The 
+atomic types were defined as Si and C, with relative atomic masses of 
+28.09 and 12.01, respectively. The detailed steps are as follows: inter­
+atomic potential and TTM implementation, stress calculation, simula­
+tion parameters and boundary conditions, refer to section “1.2 
+Molecular Dynamics Simulation” in the Supplementary Information. To 
+validate the MD simulation results, we compared the simulated ablation 
+thresholds, material removal rates, and thermal-affected zone sizes with 
+the experimentally obtained data from laser thinning experiments 
+described in Table 1. Additionally, we compared the simulated stress 
+distribution and defect formation with experimental TEM results to 
+ensure the reliability of our simulations. The Tersoff potential, while 
+widely used for Si-C systems, is an empirical potential fitted to limited 
+experimental data (bulk properties, elastic constants, surface energies). 
+It may not accurately capture: High-temperature behavior near melting. 
+Despite these uncertainties and limitations, the key conclusions derived 
+Y. Li et al.                                                                                                                                                                                                                                        
+Optics and Laser Technology 194 (2026) 114382 
+4 
+from MD simulations remain robust. The integration of MD simulations 
+with experimental characterization (SEM, TEM, XRD, confocal micro­
+scopy) provides complementary information: simulations reveal atomic- 
+scale mechanisms and ultrafast dynamics inaccessible to experiments, 
+while experiments provide quantitative validation and capture long- 
+timescale, large-scale phenomena beyond MD capabilities.
+3. Results and discussion
+During training, the model achieved an R2 of 0.9809 and a MAE of 
+0.0033 for surface roughness, and an R2 of 0.9994 with an MAE of 
+0.0050 for MRR, as shown in Fig. 1e and f, respectively. These metrics 
+indicate a strong correlation between predicted and actual values, 
+validating the model’s ability to capture complex relationships between 
+input parameters and output features. On the test dataset, the model 
+maintained a high performance with an R2 of 0.9700 and MAE of 0.0050 
+for surface roughness, and an R2 of 0.9358 with an MAE of 0.0498 for 
+MRR, as shown in Fig. 1g and h, respectively. To validate the predictive 
+capabilities of our neural network model and further elucidate the un­
+derlying mechanisms governing flat-top femtosecond laser thinning of 
+SiC wafer substrates, we designed a new set of laser thinning experi­
+ments guided by the model’s predictions. It is important to note that the 
+model was trained on 300 samples systematically collected across the 
+parameter space established through preliminary experiments (as 
+described in Section 2.1), covering laser energies from 340-440 μJ and 
+scanning velocities from 600-1000 mm/s. The initial experimental 
+design (as described previously) provided valuable insights into the 
+laser-material interaction. However, to specifically test and leverage the 
+model’s capacity for optimization, we curated six new parameter sets, 
+outlined in Table 1, based on the model’s predicted surface roughness 
+and material removal rates, where we explored various combinations of 
+laser energy, power, scanning velocity, frequency, and scanning inter­
+val. These parameters were chosen to systematically explore the region 
+around the model’s predicted optimal settings, as well as to assess the 
+model’s performance under conditions predicted to yield both desirable 
+and less desirable outcomes. This data-driven approach enabled a direct 
+comparison between experimental results and model predictions, 
+thereby enhancing the applicability of our findings in optimizing the 
+femtosecond laser thinning process of SiC wafer substrates. These six 
+laser parameter sets were then characterized through SEM, confocal 
+microscopy to identify optimal laser settings for future MD simulations 
+and TEM analysis.
+To illustrate the impact of single-pass laser thinning on the overall 
+surface modification process, a detailed analysis of the thinning effects 
+achieved with the six laser parameter sets from Table 1 is presented in 
+the Supplementary Information (Fig. S1), revealing the delicate inter­
+play between laser energy fluence and scanning velocity on material 
+ablation dynamics. Based on the results in Fig. S1, further processing 
+with laser parameters from Table 1 was conducted for full-surface 
+thinning, yielding the surface morphology data presented in Fig. 2. 
+Specifically, Fig. 2a through Fig. 2f correspond to laser parameter sets I 
+through VI. The surfaces processed with parameter groups I and II (low 
+laser energy combinations) exhibited notably rougher characteristics 
+compared to the pristine surface, with pronounced surface heterogene­
+ity. Analyzing the 3D confocal morphologies in Fig. 2a-1 and b-1, the Ra 
+values for the two groups was determined to be 0.67 and 0.56 μm, 
+respectively, closely aligning with the model’s predicted Ra values of 
+0.63 μm and 0.57 μm (as shown in Table 2). This phenomenon can be 
+attributed to the inhomogeneous material removal caused by low laser 
+energy, where the thermal input is insufficient to completely melt and 
+vaporize the SiC surface. The limited energy density restricts the laser- 
+Table 1 
+Laser thinning parameters guided by neural network predictions (with a fixed 
+pulse width of 300 fs).
+Factor
+Unit
+Value
+I
+II
+III
+IV
+V
+VI
+Laser energy
+μJ
+340
+360
+380
+400
+420
+440
+Laser power
+W
+17
+18
+19
+20
+21
+22
+Scanning velocity
+mm/s
+600
+600
+800
+800
+1000
+1000
+Frequency
+kHz
+50
+50
+50
+50
+50
+50
+Scanning interval
+μm
+15
+15
+15
+15
+15
+15
+Predicted Ra
+μm
+0.63
+0.57
+0.40
+0.40
+0.46
+0.62
+Predicted MRR
+mm3/s
+0.36
+0.27
+0.43
+0.59
+0.52
+0.61
+Fig. 2. Surface morphologies obtained under six sets of laser thinning parameters: (a), (b), (c), (d), (e), and (f) correspond to laser parameter sets I, II, III, IV, V, and 
+VI, respectively; (a-1), (b-1), (c-1), (d-1), (e-1), and (f-1) represent the laser 3D confocal morphologies of (a), (b), (c), (d), (e), and (f), respectively. The black arrows 
+indicate the scanning direction of the surface profile in Fig. S2. The progression from rough (Groups I-II) to optimal (Group IV) to thermally-affected (Groups V-VI) 
+demonstrates the critical importance of balanced laser energy and scanning velocity for achieving high-quality SiC wafer thinning.
+Y. Li et al.                                                                                                                                                                                                                                        
+Optics and Laser Technology 194 (2026) 114382 
+5 
+material interaction depth, generating only superficial thermal defor­
+mation and minimal material ablation, consequently creating a discon­
+tinuous and non-uniform surface topography [7]. Furthermore, 
+parameter groups V and VI (high laser energy combinations) produced 
+surfaces slightly smoother than groups I and II, yet still exhibiting pro­
+nounced laser-induced thermal effects, with experimental Ra values of 
+0.46 and 0.57 μm, respectively, compared to the predicted values of 0.46 
+and 0.62 μm. The underlying mechanism can be attributed to the non- 
+uniform thermal stress and deformation induced by rapid material 
+heating and melting under high laser energy [27]. The excessive energy 
+density potentially triggers localized material vaporization and melting, 
+resulting in surface splashing, microcracking, and thermal-affected 
+zones. Despite a relatively smooth surface appearance, distinct ther­
+mal processing signatures remain evident. Notably, parameter group IV 
+demonstrated a distinctly planar surface morphology with minimal 
+surface fluctuations, consistent with the SEM observations and indi­
+cating the optimal laser parameter combination for SiC wafer surface 
+modification. Referencing the experimental data in Table 2, group IV 
+exhibited the lowest experimental roughness value, with Ra of 0.39 
+μm—the most minimal among the six parameter sets—and closely 
+aligned with the predicted Ra value of 0.40 μm, thus signifying the most 
+uniform thinning process, validating the model’s accuracy and its utility 
+in optimizing the laser thinning process. Fig. S2 in the Supplementary 
+Information provides further insights into the surface profile along the 
+scanning direction, illustrating the relationship between laser energy, 
+scanning speed, and surface morphology. These observations high­
+lighting the impact of laser parameters on surface uniformity and sup­
+porting the model’s accuracy in predicting optimal thinning conditions. 
+This phenomenon can be explained by the thermodynamic interactions 
+between laser radiation and SiC material, where an optimal energy- 
+velocity balance facilitates controlled material removal and minimizes 
+thermal-induced surface defects [30]. These microscale features, 
+demonstrating consistency with the thermal-affected zone morphologies 
+observed in the single-track laser scanning experiments presented in 
+Fig. S1, are further elucidated through subsequent MD simulations 
+focusing on the optimal group IV parameters. This integrated approach, 
+combined with subsequent TEM analysis, aims to reveal the atomic-scale 
+mechanisms underlying the high-precision SiC thinning process facili­
+tated by flat-top femtosecond lasers.
+To ensure the robustness and statistical relevance of our analysis, we 
+measured the depth profile at five different locations on each sample and 
+averaged the results, which are depicted in Fig. 3. These results not only 
+visualizes the thinning depths but also provides a basis for comparison 
+with the MRR predicted by our deep learning model and the experi­
+mentally measured MRR values. As shown in Table 2, the model pre­
+dicted MRRs for groups I-VI as 0.36, 0.27, 0.43, 0.59, 0.52, and 0.61 
+mm3/s, respectively, while the corresponding experimental values were 
+measured as 0.36, 0.25, 0.43, 0.63, 0.57, and 0.66 mm3/s. As the laser 
+energy increases from 340 μJ to 440 μJ, the thinning depth exhibits a 
+clear parametric dependency. For low-energy groups (I and II), both the 
+experimental and predicted thinning depths are relatively shallow, 
+approximately 15.2 μm and 18.6 μm, respectively (Fig. 3a and b). The 
+limited MRR at lower laser energies, as indicated by the low MRR values, 
+is attributed to insufficient laser interaction with the crystal structure. In 
+contrast, the mid-energy groups (III and IV) show a significant increase 
+Table 2 
+The experimentally measured surface roughness and MRR values after laser 
+thinning, compared with the model’s predicted values.
+Factor
+Unit
+Value
+I
+II
+III
+IV
+V
+VI
+Predicted Ra
+μm
+0.63
+0.57
+0.40
+0.40
+0.46
+0.62
+Predicted MRR
+mm3/s
+0.36
+0.27
+0.43
+0.59
+0.52
+0.61
+Experimental Ra
+μm
+0.67
+0.56
+0.41
+0.39
+0.46
+0.57
+Experimental MRR
+mm3/s
+0.36
+0.25
+0.43
+0.63
+0.57
+0.66
+Fig. 3. Laser thinning depths obtained under six parameter sets: (a), (b), (c), (d), (e), and (f) correspond to laser parameter sets I, II, III, IV, V, and VI, respectively. 
+The nonlinear relationship between laser parameters and thinning depth reflects the complex interplay of thermal effects, material phase transitions, and ablation 
+dynamics. The progressive increase in depth from Groups I to IV validates the neural network’s ability to predict material removal rates, while the saturation trend in 
+Groups V-VI indicates approaching a processing regime where additional energy input yields diminishing returns in depth while potentially compromising surface 
+quality. (Note: The profile curves in the figure were obtained by averaging measurements taken at five different locations on each sample.).
+Y. Li et al.                                                                                                                                                                                                                                        
+Optics and Laser Technology 194 (2026) 114382 
+6 
+in thinning depth, reaching approximately 23.7 μm and 26.9 μm, 
+respectively (Fig. 3c and d), accompanied by substantially higher MRR 
+values. This notable improvement underscores the impact of increased 
+laser energy on material removal, likely due to the enhanced local 
+thermal effects and phase transitions induced by higher energy input, 
+which accelerate the thinning process. For high-energy groups (V and 
+VI), the thinning depths further increase to approximately 24.5 μm and 
+27.8 μm (Fig. 3e and f), and the MRR values reach their highest. How­
+ever, the incremental increase in thinning depth and MRR becomes less 
+pronounced, suggesting that the process is approaching a saturation 
+phase. The nonlinear variation in thinning depth and MRR is influenced 
+not only by the laser energy itself but also by factors such as the thermal 
+and physical properties of the material, surface plasma dynamics, heat 
+conduction, and material removal mechanisms. The consistency be­
+tween model predictions and experimental MRR values across the 
+parameter groups validates the accuracy and reliability of our deep 
+learning model. The differences in thinning depth across parameter 
+groups underline the precision control capability of laser parameters 
+over material removal efficiency, providing critical experimental evi­
+dence and theoretical insights for optimizing laser processing parame­
+ters to achieve controlled and high-precision micromachining of SiC 
+wafers.
+To provide a more comprehensive understanding of the experimental 
+study on flat-top femtosecond laser thinning of 4H-SiC crystals, the MD 
+simulation in Fig. 4 reveals the dynamic morphological evolution at the 
+atomic scale, with the laser energy density being approximately 0.226 J/ 
+m2 (Note: The laser energy is 400 μJ, and the area of the square flat-top 
+spot is 42 × 42 μm2). At the initial moment (0 ps), the crystal displays a 
+typical 4H-SiC hexagonal crystal structure, with Sii–C covalent bonds 
+arranged in an orderly manner, and Si–Si and C–C nearest-neighbor 
+bonds maintaining stability. As the laser interaction time progresses, 
+the atomic structure of the crystal surface begins to exhibit complex 
+dynamic changes. At 5 ps, Si and C atoms initiate local oscillations and 
+minute displacements, with Sii–C bond lengths experiencing slight 
+perturbations, indicating that material absorption of laser energy leads 
+to instability between atomic bonds. At 10 ps, the crystal surface un­
+dergoes evident morphological deformation, with localized reconstruc­
+tion occurring between atomic layers. Partial Sii–C bonds fracture, and 
+Si and C atoms begin to deviate from their original lattice positions, 
+forming local atomic clusters. At 15 ps, the material surface develops 
+more significant morphological undulations. Sii–Si and Ci–C nearest- 
+neighbor bonds are significantly affected, creating more complex 
+reconstruction zones and revealing the heat-induced material removal 
+process driven by femtosecond laser. As time progresses to 20 ps and 25 
+ps, the crystal surface microstructure continues to evolve, with Si and C 
+atoms exhibiting non-uniform removal characteristics. Partial atomic 
+Fig. 4. Side views of simulated atomic configurations and morphological evolution of laser thinning of 4H-SiC with a laser energy density of 0.226 J/m2 from 3D 
+TTM-MD simulations. Atoms are colored by coordination number to visualize bond breaking and surface reconstruction. (a) Schematic illustration of the 3D TTM-MD 
+computational model; (b), (c), (d), (e), (f), (g), and (h) correspond to the thinning morphologies at 0, 5, 10, 15, 20, 25, and 30 ps, respectively. The simulation 
+captures the fundamental mechanisms of femtosecond laser-induced material removal. These atomic-scale mechanisms directly correlate with experimental ob­
+servations of controlled ablation, minimal heat-affected zones, and the superior surface quality achieved with Group IV parameters. (Note: The black rectangular 
+dashed box in the figure corresponds to the localized magnified view.).
+Y. Li et al.                                                                                                                                                                                                                                        
+Optics and Laser Technology 194 (2026) 114382 
+7 
+clusters detach from the crystal surface, forming microscale material 
+removal traces. In the final state at 30 ps, the SiC crystal surface has 
+formed evident microscale machining marks, with the Sii–C bond 
+network partially destroyed and Si and C atoms forming irregularly 
+distributed surface morphologies. This uniquely demonstrates the pre­
+cise material removal mechanism of flat-top femtosecond laser at 
+extremely short time scales.
+Specifically, the 400 μJ laser energy precisely provides the optimal 
+thermal input to induce controlled thermally-driven vaporization and 
+melting of the SiC surface. Simultaneously, the 800 mm/s scanning 
+velocity ensures uniform heat distribution and rapid thermal transfer, 
+effectively preventing localized thermal stress accumulation. This 
+energy-velocity synergy facilitates material processing with minimal 
+thermal-affected zones and the most uniform surface material removal, 
+achieving an ideal surface morphology. At the microscale, this param­
+eter combination drives a phase transformation mechanism character­
+ized by rapid and homogeneous surface material ablation while 
+minimizing thermally-induced microstructural defects. However, at 
+higher laser energies, excessive thermal accumulation and increased 
+plasma shielding effects can reduce the effective laser-material inter­
+action depth, limiting further increases in thinning depth and potentially 
+inducing surface damage. Through the continuous morphological 
+evolution sequence, the MD simulation elucidates the intrinsic physical 
+processes of laser-induced Si-C bond fracture, atomic rearrangement, 
+and surface morphology evolution. These atomic-scale mechanisms 
+directly correlate with the experimental observations of surface rough­
+ness and material removal rates discussed earlier. The optimal laser 
+parameters identified in the simulations correspond to the lowest sur­
+face roughness and highest material removal efficiency measured 
+experimentally, confirming the interplay between laser energy, scan­
+ning velocity, and material response.
+Fig. 5 illustrates the Von Mises stress evolution during laser thinning 
+of 4H-SiC under a laser energy density of 0.226 J/m2, providing insight 
+into the dynamic response of the material at the atomic level. Initially, at 
+0 ps (Fig. 5a), the stress distribution is relatively uniform throughout the 
+4H-SiC crystal, indicating a stable equilibrium state with minimal in­
+ternal lattice stress. As the laser interacts with the material (5 ps, 
+Fig. 5b), localized stress concentrations begin to emerge, primarily 
+around the Si-C bonds, with peak stress values reaching approximately 
+40 MPa. This suggests the onset of laser energy absorption and the 
+initiation of thermal motion and atomic displacement. By 10 ps (Fig. 5c), 
+significant lattice heating occurs, leading to a rapid rise in stress. The 
+stress distribution becomes increasingly complex, with stress concen­
+trations intensifying and expanding across the surface. The maximum 
+Fig. 5. Stress evolution of laser thinning of 4H-SiC with a laser energy density of 0.226 J/m2 from 3D TTM-MD simulations. Atoms are colored according to local 
+stress magnitude (blue: low stress < 50 MPa, green-yellow: moderate stress 50–150 MPa, red: high stress > 150 MPa). (a), (b), (c), (d), (e) and (g) correspond to the 
+stress contour maps at 0, 5, 10, 15, 20, 25 and 30 ps, respectively. The residual stress in the simulation (~200 MPa) is significantly higher than experimentally 
+measured values (53.2 ± 5.8 MPa for Group IV, measured by XRD) because: (1) experiments measure residual stress after complete cooling and stress relaxation over 
+millisecond timescales, (2) simulations capture instantaneous stress during active laser-material interaction, (3) the limited simulation domain cannot fully capture 
+long-range stress redistribution occurring in macroscopic samples, and (4) finite size effects in MD constrain stress wave propagation and energy dissipation. Black 
+rectangular dashed boxes indicate regions shown in magnified views, revealing atomic-scale stress-driven defect formation including dangling bonds, atomic clusters, 
+dislocations, and voids. (Note: The black rectangular dashed box in the figure corresponds to the localized magnified view. The symbol ’S’ represents Von 
+Mises stress.).
+Y. Li et al.                                                                                                                                                                                                                                        
+Optics and Laser Technology 194 (2026) 114382 
+8 
+stress escalates to approximately 100 MPa, reflecting the significant 
+deformation and potential stretching or compression of Sii–C bonds. At 
+15 ps (Fig. 5d), the stress continues to rise, reaching approximately 185 
+MPa, indicating the onset of local bond fracture, structural reconstruc­
+tion within the crystal lattice, and the initiation of material damage. The 
+most complex stress state occurs at 20 ps (Fig. 5e), where the laser en­
+ergy input results in significant thermal accumulation and the formation 
+of a melt pool. At this stage, peak stress values reach a maximum of 
+approximately 220 MPa (as shown in Fig. 5f). The map reveals sub­
+stantial stress concentrations and localized regions of high stress gra­
+dients, indicating extensive deformation and potential fracture of Sii–C 
+and Sii–Si bonds. Beyond 20 ps, the absence of a simulated cooling 
+process leads to continued stress evolution driven by sustained thermal 
+input. At 25 ps, the stress remains elevated, with a peak value around 
+210 MPa, reflecting the ongoing accumulation of thermal stress and 
+material flow. The elevated stress promotes further material ejection 
+and contributes to the formation of more spatter, with molten material 
+being expelled from the ablation zone due to intense pressure gradients. 
+By 30 ps (Fig. 5g), while the peak stress decreases slightly to approxi­
+mately 200 MPa, the stress distribution still indicates significant plastic 
+deformation and structural modifications. The reduced peak stress is 
+attributed to the start of structural relaxation; however, the absence of 
+cooling and the continued thermal effects sustain the stress and enhance 
+the molten pool’s fluidity, resulting in more spatter. The magnified 
+Fig. 6. High-magnification SEM morphologies and EDS element analysis obtained under six sets of laser thinning parameters: (a), (b), (c), (d), (e), and (f) correspond 
+to laser parameter sets I, II, III, IV, V, and VI, respectively. The EDS analysis in the figure examines the differences in C, O, and Si elemental content between the valley 
+and ridge regions of the LIPSS patterns, along with their quantitative indicators.
+Y. Li et al.                                                                                                                                                                                                                                        
+Optics and Laser Technology 194 (2026) 114382 
+9 
+views in Fig. 5 highlight the formation of various atomic-scale defects, 
+including dangling bonds and cluster structures, demonstrating the 
+profound impact of laser energy on altering the microstructure of crys­
+talline materials in extremely short time scales. These atomic-scale stress 
+dynamics, coupled with the observed defect formation and the ejection 
+of molten material under high-stress conditions, explain the mechanisms 
+driving selective material removal and surface microstructural recon­
+struction during laser thinning. It is important to note that the experi­
+mental residual stress measurements for group IV (53.2 ± 5.8 MPa), as 
+detailed in the Supplementary Information, are lower than the peak 
+stresses observed in these MD simulations. This discrepancy may arise 
+from the fact that the MD simulations capture the instantaneous stress 
+state during the laser-material interaction, while the XRD measurements 
+reflect the residual stress after the entire thinning process, including any 
+stress relaxation that occurs over longer timescales. Furthermore, the 
+limited simulation volume in MD may not fully capture the long-range 
+stress distribution and grain boundary effects present in the macro­
+scopic material.
+While Figs. 4 and 5 focus on detailed MD morphological and stress 
+evolution specifically for the optimal group IV laser thinning parame­
+ters, it is essential to broaden the investigation to all six parameter sets to 
+fully understand the effects of varying laser conditions on the SiC wafer 
+surface morphology, phase composition, and mechanical properties. 
+Therefore, Fig. 6 presents the SEM morphologies and corresponding EDS 
+elemental analyses of the surfaces processed under all six laser param­
+eter groups (I to VI). This comprehensive experimental characterization 
+complements the simulation insights by revealing how laser energy and 
+scanning velocity collectively influence surface nanostructuring and 
+chemical modifications across the parameter spectrum. In Fig. 6, the 
+emergence and evolution of laser-induced periodic surface structures 
+(LIPSS) are clearly observed, with lateral periodicities ranging from 
+approximately 106.7 nm for group I to 319.5 nm for group VI. The low- 
+energy groups (I and II) show only faint traces of periodic structures, 
+whereas the high-energy groups (V and VI) display more uniform and 
+pronounced LIPSS, with surface morphologies revealing significant pe­
+riodic textures. The intermediate groups (III and IV) exhibit periodic 
+structures of approximately 178.5 nm and 212.9 nm, respectively, 
+suggesting that these size variations are closely related to incident laser 
+energy, surface plasma interactions, and thermal diffusion processes in 
+the SiC crystal [41]. The EDS mapping distinctly shows compositional 
+differences between the valley and ridge regions of the LIPSS: oxygen 
+(O) is significantly enriched in the valleys, indicating localized oxida­
+tion, while C and Si are relatively more abundant in the ridges, consis­
+tent with rapid melting and resolidification effects. For instance, in 
+group I, the valley regions exhibit a notable enrichment of O, reaching 
+approximately 15.53 At.% (14.04 wt%), compared to the ridge regions, 
+which contain about 8.68 At.% (7.85 wt%) O. Conversely, in the same 
+group, Si and C contents are relatively depleted in the valleys (Si ~ 
+31.51 At.%, C ~ 52.96 At.%) compared to the ridges (Si ~ 33.18 At.%, C 
+~ 58.15 At.%). These spatially resolved elemental redistributions align 
+with the mechanisms of laser-induced surface melting, and material 
+rearrangement elucidated by the atomic-scale simulations in Figs. 4 and 
+5, thereby linking microscopic physical processes with macroscopic 
+surface features. Notably, the symmetric distribution of LIPSS patterns 
+across all parameter groups, without preferential orientation along 
+specific crystallographic directions, further confirms that the 4◦off-axis 
+cut does not significantly influence the laser thinning process under the 
+optimized flat-top beam configuration employed in this study.
+To further contextualize these morphological and chemical changes, 
+detailed XRD phase analyses and nanohardness measurements for all six 
+parameter groups are provided in the Supplementary Information
+(Fig. S4 and S5). The XRD data reveal partial phase transformation from 
+4H-SiC to cubic 3C-SiC and the formation of SiO2, corroborating the 
+oxygen enrichment observed in EDS and indicating laser-induced lattice 
+reconstruction and surface oxidation. Nanohardness testing shows a 
+parameter-dependent decrease in surface hardness after thinning, from 
+approximately 37.1 ± 0.3 GPa for the as-received wafer to values 
+ranging from 28.3 ± 0.2 GPa (group I) down to 13.2 ± 0.3 GPa (group 
+VI), reflecting microstructural rearrangements and defect accumulation 
+caused by rapid thermal cycling during laser processing. Additionally, to 
+highlight the distinct advantages of femtosecond laser thinning over 
+conventional mechanical methods, the Bonnet polishing thinning pro­
+cess was investigated, with morphological and performance results 
+detailed in Supplementary Fig. S6. As shown in Table 3, the flat-top 
+femtosecond laser thinning method demonstrates substantial advan­
+tages over conventional Bonnet polishing across multiple critical pa­
+rameters. The most significant improvements include the dramatic 
+reduction in surface height variation (>78 %), which directly translates 
+to improved wafer uniformity critical for subsequent device fabrication. 
+The lower residual stress (28 % reduction) minimizes wafer warpage 
+and reduces the risk of cracking during handling and subsequent pro­
+cessing steps, particularly important for ultrathin wafers below 100 μm 
+thickness. Furthermore, the substantially reduced subsurface damage 
+depth (<10 nm vs. 30–40 nm) preserves the crystalline integrity of the 
+SiC substrate, as confirmed by our TEM analysis in Fig. 7, which is 
+crucial for maintaining the electrical properties of power devices. Unlike 
+laser thinning, Bonnet polishing involves mechanical-chemical abrasion 
+that induces more pronounced subsurface damage, surface defects, and 
+greater roughness fluctuations, which results in higher residual tensile 
+stress compared to the non-contact laser process. Together, these com­
+plementary experimental and simulation results provide a comprehen­
+sive understanding of how laser parameters govern surface morphology, 
+chemical modification, phase transformation, and mechanical perfor­
+mance in SiC wafer thinning.
+Having established the surface morphology, chemical modification, 
+phase transformation, and mechanical performance of laser-thinned SiC 
+wafers through a combination of experimental and simulation tech­
+niques (Figs. 2–6), and recognizing the need for direct visualization of 
+the subsurface crystal structure, Fig. 7 now delves into the cross- 
+sectional microstructural evolution of 4H-SiC, focusing on a compara­
+tive TEM investigation of pristine material, mechanically thinned 
+(Bonnet polishing), and laser-thinned (group IV) samples. Fig. 7 shows 
+the cross-sectional microstructures of 4H-SiC with different processing 
+types, revealing the evolution of material microstructure through TEM. 
+Fig. 7a displays the crystal structure of the pristine 4H-SiC, with the fast 
+Fourier transform (FFT) pattern in the inset showing a perfect lattice 
+arrangement. Lattice spacing measurements indicate that the Si-C bond 
+length and interatomic distances in the pristine sample remain in an 
+ideal state, with a lattice spacing of d = 0.2518 nm, without significant 
+structural defects, and the lattice constant and orientation are highly 
+consistent with the ideal 4H-SiC crystal structure. Fig. 7b shows the 
+Table 3 
+Quantitative comparison between flat-top femtosecond laser thinning (Group IV 
+parameters) and conventional Bonnet polishing for 4H-SiC wafer thinning.
+Parameter
+Bonnet Polishing
+Laser Thinning 
+(Group IV)
+Improvement
+Surface 
+Roughness Ra 
+(μm)
+0.5–1.2
+0.39
+35–68 % reduction
+Surface Height 
+Variation (μm)
+~13.9
+<3.0
+>78 % reduction
+Residual Tensile 
+Stress (MPa)
+73.6 ± 5.0
+53.2 ± 5.8
+28 % reduction
+Subsurface 
+Damage Depth 
+(nm)
+30–40
+<10
+>75 % reduction
+Material Removal 
+Rate (mm3/s)
+0.1–0.3
+0.63
+>110 % increase
+Process Contact
+Contact 
+(mechanical 
+wear)
+Non-contact 
+(thermal ablation)
+Eliminates 
+mechanical 
+damage
+Material Waste
+High (grinding 
+debris)
+Minimal 
+(vaporization)
+~70–80 % 
+reduction [3]
+Y. Li et al.                                                                                                                                                                                                                                        
+Optics and Laser Technology 194 (2026) 114382 
+10 
+cross-sectional structure of 4H-SiC after mechanical thinning (Bonnet 
+polishing in Fig. S6), clearly presenting localized lattice dislocations and 
+distortions, particularly in the area marked by the yellow dashed box, 
+with the mechanically affected region being approximately 37.20 nm. In 
+the inverse fast Fourier transform (IFFT) patterns of Fig. 7b-1 and b-2, 
+local variations in lattice spacing, dislocations, and lattice distortions 
+can be observed. These microstructural changes indicate significant 
+lattice deformation during mechanical thinning, with lattice spacing in 
+Fig. 7b-1-1 reaching approximately 0.2774 nm, possibly due to local 
+crystal structure reorganization caused by shear stress and thermal stress 
+during mechanical processing. Notably, the elemental analysis in 
+Fig. 7b-3 shows an increase in O element content after mechanical 
+thinning, with Si accounting for about 37.07 wt%, C accounting for 
+about 54.55 wt%, and atomic percentages of Si at 20.67 At.% and C at 
+71.13 At.%. This indicates that the thinning process not only altered the 
+material’s microstructural morphology but also changed its chemical 
+composition. These microstructural and compositional changes result 
+from surface oxidation, chemical interactions with the polishing 
+medium, and the local high-temperature and high-pressure environment 
+generated during processing.
+Fig. 7c shows the low-magnification cross-sectional morphology of 
+4H-SiC after thinning using Group IV laser parameters. High- 
+magnification Fig. 7d and e reveal detailed lattice distortion and local 
+structure reconstruction through multiple dashed box IFFT and FFT 
+patterns. Fig. 7d provides a high-magnification view of the dashed box 
+region from Fig. 7c, where the high-resolution transmission electron 
+microscope (HRTEM) image, with the inset IFFT pattern, clearly reveals 
+slight dislocation structure characteristics in the thinning area. In the 
+enlarged view of Fig. 7d-1, subtle local lattice spacing variations can be 
+observed, with the lattice spacing being approximately 0.2616 nm, 
+accompanied by local lattice distortion. According to the MD simulation 
+results, the minor variations in lattice spacing result from local crystal 
+structure rearrangement caused by thermal effects and instantaneous 
+extreme temperature gradients induced by laser pulses.
+Fig. 7e shows a high-magnification view of another region from 
+Fig. 7c. The FFT patterns from Fig. 7e-1 to e-4 allow for detailed analysis 
+Fig. 7. Cross-sectional TEM microstructures of pristine 4H-SiC, bonnet-polished 4H-SiC, and laser-thinned 4H-SiC: (a) Crystal structure of pristine 4H-SiC, with insets 
+showing the lattice spacing and the FFT pattern of 4H-SiC; (b) Cross-sectional crystal structure after Bonnet polishing thinning; (b-1) and (b-2) are the IFFT patterns 
+corresponding to the yellow dashed boxes in (b), respectively; (b-1-1) is the magnified view of (b-1) in (b), showing the lattice spacing and local lattice distortion; (b- 
+3) shows the elemental distribution and chemical composition (Wt.% and At.%) after thinning; (c) Low-magnification cross-sectional morphology after thinning with 
+laser parameters of group IV; (d) High-magnification view of the dashed box in (c), with the inset showing the IFFT pattern of the red dashed box (d-1); (d-1) is the 
+magnified view of the red dashed box in (d), showing the lattice spacing and local lattice distortion; (e) High-magnification view of another dashed box in (c); (e-1), 
+(e-2), (e-3), and (e-4) are the FFT patterns of the yellow dashed boxes in (e); (e-2-1) is the IFFT pattern of (e-2) in (e); (e-2-2) is the magnified view of (e-2) in (e), 
+showing the lattice spacing and local lattice distortion; (e-4-1) is the IFFT pattern of (e-4) in (e); (e-5) shows the elemental distribution and chemical composition (Wt. 
+% and At.%) of the red dashed box in (e). These TEM results provide direct nanoscale evidence that flat-top femtosecond laser thinning achieves superior subsurface 
+quality compared to conventional mechanical methods, validating the atomic-scale mechanisms revealed by MD simulations (Figs. 4–5) and supporting the tech­
+nological advantages demonstrated by macroscopic measurements (lower residual stress, better surface roughness). The preservation of crystalline integrity within 
+10 nm of the surface is critical for maintaining the electrical properties of power devices fabricated on ultrathin (<100 μm) SiC substrates, where subsurface damage 
+can significantly degrade breakdown voltage, leakage current, and carrier mobility.
+Y. Li et al.                                                                                                                                                                                                                                        
+Optics and Laser Technology 194 (2026) 114382 
+11 
+of lattice structure variations in different areas. Particularly in the IFFT 
+patterns of Fig. 7e-2 and e-4, local lattice distortion and dislocation 
+characteristics can be clearly observed, along with the discovery of local 
+amorphization regions. From Fig. 7e-2-2, the lattice spacing here rea­
+ches 0.2261 nm, and these microscale structural changes reveal the 
+complex atomic rearrangement mechanisms during laser thinning. 
+Notably, the elemental analysis in Fig. 7e-5, corresponding to the red 
+box area in Fig. 7e, shows subtle changes in the sample surface elemental 
+composition after laser thinning. While Si and C remain the primary 
+elements, the detection of O elements indicates a slight surface oxidation 
+during the thinning process. This is consistent with the SiO2 phase 
+observed in Fig. S4, resulting from a mild oxidation reaction between the 
+material surface and environmental oxygen during the high- 
+temperature environment created by laser pulses. These TEM results 
+underscore the distinct advantages of laser thinning over mechanical 
+polishing in preserving the crystal structure and minimizing subsurface 
+damage. While mechanical thinning induces significant lattice disloca­
+tions, distortions, and greater surface oxidation, laser thinning achieves 
+more precise and controllable material removal, resulting in milder 
+microstructural changes and a shallower damage depth. This further 
+demonstrates the superiority of laser thinning in precision processing of 
+4H-SiC. It should be noted that while the 4◦off-axis orientation may 
+introduce slight anisotropy in material properties such as thermal con­
+ductivity and stress distribution [42,43], the experimental results pre­
+sented in this study (Figs. 2–7) demonstrate no significant directional 
+dependence in thinning quality. This is attributed to the symmetric flat- 
+top beam profile ensuring uniform energy distribution, the optimized 
+multi-pass scanning strategy, and the ultra-short pulse duration (<500 
+fs) being significantly shorter than the phonon relaxation time in SiC, 
+which minimizes orientation-dependent thermal effects during the laser- 
+material interaction.
+4. Conclusions
+This study investigated the mechanisms and effects of flat-top 
+femtosecond laser thinning on 4H-SiC wafer substrates, providing in­
+sights into the optimization of processing parameters and the resulting 
+material behavior. Deep learning models were used to predict and 
+optimize the laser parameters, demonstrating the potential of machine 
+learning to enhance the precision and repeatability of the thinning 
+process by linking input parameters to output characteristics such as 
+material removal rate and surface roughness. The material-agnostic ar­
+chitecture, utilizing universal input parameters (laser power, scanning 
+velocity, frequency, scanning interval) and output characteristics (sur­
+face roughness, material removal rate), enables straightforward 
+retraining with new datasets without requiring architectural modifica­
+tions. MD simulations revealed that laser-induced bond rupture, lattice 
+rearrangement, and localized atomic displacement were key to the 
+material removal process, ensuring precise ablation with limited sub­
+surface defects. These mechanisms ensure precise ablation with limited 
+subsurface defects. Laser thinning led to noticeable surface oxidation 
+and partial phase transformations from 4H-SiC to 3C-SiC, as evidenced 
+by XRD and TEM analyses, along with EDS revealing spatial variations in 
+elemental composition. The formation of SiO2 layers and lattice distor­
+tions was found to depend on the energy fluence and thermal gradients 
+generated during processing. Compared to conventional mechanical 
+thinning, the femtosecond laser process provided control over surface 
+quality, reduced material waste, and minimized thermal impact, making 
+it a promising method for high-precision thinning of SiC wafers for 
+semiconductor applications.
+These findings contribute to optimizing femtosecond laser process­
+ing for SiC and provide valuable insights into its potential for 
+manufacturing ultrathin wafers with high structural integrity, particu­
+larly with the aid of machine learning for process optimization. The 
+demonstrated process capabilities directly enable critical applications in 
+electric 
+vehicle 
+power 
+electronics,5G/6G 
+communications 
+infrastructure, aerospace systems, and advanced 3D heterogeneous 
+integration, addressing key manufacturing challenges—particularly for 
+substrates below 100 μm thickness—that limit conventional approaches. 
+Future possible research directions include: (1) extending the process to 
+full 150–300 mm wafer-scale processing with uniform quality control, 
+(2) investigating multi-wavelength and burst-mode laser strategies to 
+further enhance material removal rates while maintaining surface 
+quality, (3) developing in-situ process monitoring and closed-loop con­
+trol systems for autonomous optimization, (4) exploring applicability to 
+other wide-bandgap semiconductors (GaN, diamond, AlN) and emerging 
+materials. By bridging fundamental understanding with practical 
+manufacturing needs, this work establishes a foundation for next- 
+generation SiC wafer processing technology capable of meeting the 
+stringent requirements of emerging high-power, high-frequency elec­
+tronic systems.
+Originality statement
+I write on behalf of myself and all co-authors to confirm that the 
+results reported in the manuscript are original and neither the entire 
+work, nor any of its parts have been previously published.
+CRediT authorship contribution statement
+Yuhang Li: Writing – review & editing, Writing – original draft, 
+Project administration, Investigation, Funding acquisition. Lei Chen: 
+Writing – review & editing, Writing – original draft, Methodology, 
+Investigation, Funding acquisition, Formal analysis. Haiyan Shi: Su­
+pervision, Software, Resources. Xurui Peng: Resources, Methodology, 
+Investigation. Zhe Zhang: Supervision, Software, Data curation. Zichen 
+Zhang: Writing – review & editing, Writing – original draft, Supervision, 
+Project administration, Investigation, Funding acquisition.
+Declaration of competing interest
+The authors declare that they have no known competing financial 
+interests or personal relationships that could have appeared to influence 
+the work reported in this paper.
+Acknowledgements
+This work was financially supported by National Natural Science 
+Foundation of China (No. 62304249) and a project funded by China 
+Postdoctoral Science Foundation (No. 2023M733704).
+Appendix A. Supplementary data
+Supplementary data to this article can be found online at https://doi. 
+org/10.1016/j.optlastec.2025.114382.
+Data availability
+Data will be made available on request.
+References
+[1] C.R.E. Jr, D.K. Gaskill, Silicon carbide as a platform for power electronics, Science 
+324 (2009) 1398–1400.
+[2] X. Yan, C. Liu, C.A. Gadre, et al., Single-defect phonons imaged by electron 
+microscopy, Nature 589 (7840) (2021) 65–69.
+[3] Y. Li, Z. Zhang, Q. Song, et al., Surface micromorphology and nanostructures 
+evolution in hybrid laser processes of slicing and polishing single crystal 4H-SiC, 
+J. Mater. Sci. Technol. 184 (2024) 235–244.
+[4] W.F. Koehl, B.B. Buckley, F.J. Heremans, et al., Room temperature coherent control 
+of defect spin qubits in silicon carbide, Nature 479 (7371) (2011) 84–88.
+[5] P.C. Chen, W.C. Miao, T. Ahmed, et al., Defect inspection techniques in SiC, 
+Nanoscale Res. Lett. 17 (30) (2022) 1–17.
+[6] Y. Zhang, F. Udrea, H. Wang, Multidimensional device architectures for efficient 
+power electronics, Nat. Electron. 5 (11) (2022) 723–734.
+Y. Li et al.                                                                                                                                                                                                                                        
+Optics and Laser Technology 194 (2026) 114382 
+12 
+[7] P.V. Pham, T.H. Mai, H.B. Do, et al., Layer-by-layer thinning of two-dimensional 
+materials, Chem. Soc. Rev. 53 (10) (2024) 5190–5226.
+[8] P.C. Chen, W.C. Miao, T. Ahmed, et al., Defect inspection techniques in SiC, 
+Nanoscale Res. Lett. 17 (1) (2022) 30.
+[9] H.K. Kim, S.I. Kim, S. Kim, et al., Relation between work function and structural 
+properties of triangular defects in 4H-SiC epitaxial layer: Kelvin probe force 
+microscopic and spectroscopic analyses, Nanoscale 12 (15) (2020) 8216–8229.
+[10] X. Yang, R. Sun, K. Kawai, et al., Surface modification and microstructuring of 4H- 
+SiC(0001) by anodic oxidation with sodium chloride aqueous solution, ACS Appl. 
+Mater. Interfaces 11 (2) (2019) 2535–2542.
+[11] Z.-C. Cao, C.F. Cheung, X. Zhao, A theoretical and experimental investigation of 
+material removal characteristics and surface generation in bonnet polishing, Wear 
+360–361 (2016) 137–146.
+[12] R. Pan, W. Zhao, Z. Wang, et al., Research on an evaluation model for the working 
+stiffness of a robot-assisted bonnet polishing system, J. Manuf. Process. 65 (2021) 
+134–143.
+[13] A. Tanaka, R. Sugiura, D. Kawaguchi, et al., Laser slice thinning of GaN-on-GaN 
+high electron mobility transistors, Sci. Rep. 12 (1) (2022) 7363.
+[14] C. Tessarek, O. Gridenco, M. Wiesing, et al., Controlled laser-thinning of MoS2 
+nanolayers and transformation to amorphous MoOx for 2D monolayer fabrication, 
+ACS Appl. Nano Mater. 3 (8) (2020) 7490–7498.
+[15] A. Castellanos-Gomez, M. Barkelid, A.M. Goossens, et al., Laser-thinning of MoS2: 
+on demand generation of a single-layer semiconductor, Nano Lett. 12 (6) (2012) 
+3187–3192.
+[16] L. Hu, X. Shan, Y. Wu, et al., Laser thinning and patterning of MoS2 with layer-by- 
+layer precision, Sci. Rep. 7 (1) (2017) 15538.
+[17] J. Lu, J. Wu, A. Carvalho, et al., Bandgap engineering of phosphorene by laser 
+oxidation toward functional 2D materials, ACS Nano 9 (10) (2015) 10411–10421.
+[18] D.W. Li, Y.S. Zhou, X. Huang, et al., In situ imaging and control of layer-by-layer 
+femtosecond laser thinning of graphene, Nanoscale 7 (8) (2015) 3651–3659.
+[19] J. Shim, S.-H. Bae, W. Kong, et al., Controlled crack propagation for atomic 
+precision handling of wafer-scale two-dimensional materials, Science 362 (6415) 
+(2018) 665–670.
+[20] A. Tanaka, R. Sugiura, D. Kawaguchi, et al., Smart-cut-like laser slicing of GaN 
+substrate using its own nitrogen, Sci. Rep. 11 (1) (2021) 17949.
+[21] R. Kling, K. Washio, U. Klotzbach, et al., New laser slicing technology named 
+KABRA process enables high speed and high efficiency SiC slicing. Laser-based 
+Micro- and Nanoprocessing XII, 2018.
+[22] J. Seo, A review on chemical and mechanical phenomena at the wafer interface 
+during chemical mechanical planarization, J. Mater. Res. 36 (1) (2021) 235–257.
+[23] N. Sudani, K. Venkatakrishnan, B. Tan, Laser singulation of thin wafer: die strength 
+and surface roughness analysis of 80μm silicon dice, Opt. Lasers Eng. 47 (7) (2009) 
+850–854.
+[24] S. Han, H. Yu, C. He, et al., Laser slicing of 4H-SiC wafers based on picosecond 
+laser-induced micro-explosion via multiphoton processes, Opt. Laser Technol. 154 
+(2022) 108323.
+[25] B. Lv, L. Ye, X. Zhu, et al., Ultrasonic-assisted stripping of single-crystal SiC after 
+laser modification, Ceram. Int. 50 (22) (2024) 48517–48525.
+[26] P. Chen, Z. Chi, R. Pan, et al., Materials removal mechanism of single crystalline 
+SiC with laser-induced periodic surface structures (LIPSS), J. Mater. Process. 
+Technol. 321 (2023) 118108.
+[27] H. Liu, Z. Li, P. Zhang, et al., Study of damage mechanism on single crystal 4H-SiC 
+surface layer bypicosecond laser modification (PLM), Appl. Surf. Sci. 672 (2024) 
+160722.
+[28] Y. Huang, Y. Zhou, J. Li, et al., Femtosecond laser surface modification of 4H-SiC 
+improves machinability, Appl. Surf. Sci. 615 (2023) 156436.
+[29] Y.-D. Chen, H.-Y. Liu, C.-Y. Cheng, et al., Comparison of C face (0001) and Si face 
+(0001) of silicon carbide wafers in femtosecond laser irradiation assisted 
+chemical–mechanical polishing process, Appl. Phys. A 128 (12) (2022) 1094.
+[30] X. Xie, Y. Zhang, Q. Huang, et al., Monitoring method for femtosecond laser 
+modification of silicon carbide via acoustic emission techniques, J. Mater. Process. 
+Technol. 290 (2021) 116990.
+[31] J. Long, Q. Peng, G. Chen, et al., Centimeter-scale low-damage micromachining on 
+single-crystal 4H–SiC substrates using a femtosecond laser with square-shaped Flat- 
+Top focus spots, Ceram. Int. 47 (16) (2021) 23134–23143.
+[32] M. Yu, I.D. Barton, R. Cheng, et al., Integrated femtosecond pulse generator on 
+thin-film lithium niobate, Nature 612 (7939) (2022) 252–258.
+[33] I.-B. Sohn, H.-K. Choi, Y.-C. Noh, et al., Laser assisted fabrication of micro-lens 
+array and characterization of their beam shaping property, Appl. Surf. Sci. 479 
+(2019) 375–385.
+[34] H.-K. Choi, M.S. Ahsan, D. Yoo, et al., Formation of cylindrical micro-lens array on 
+fused silica glass surface using CO2 laser assisted reshaping technique, Opt. Laser 
+Technol. 75 (2015) 63–70.
+[35] G.P. Chen, Q.F. Peng, J.Y. Long, et al., A novel strategy achieving GaN ultra- 
+Smooth surface via a square, flat top beam shaped femtosecond laser processing 
+combined with chemical mechanical polishing, ECS J. Solid State Sci. Technol. 11 
+(5) (2022) 054005.
+[36] R. Yoshizaki, M. Nakao, Ultrashort pulse laser processing of single crystalline 
+diamond for efficient and smooth grooving with top-hat beam modulation, Cirp. 
+Ann.-Manuf. Technol. 72 (1) (2023) 189–192.
+[37] K. Shimahara, S. Tani, H. Sakurai, et al., A deep learning-based predictive 
+simulator for the optimization of ultrashort pulse laser drilling, Commun. Eng. 2 
+(1) (2023) 1–8.
+[38] H. Ma, N. Dalloz, A. Habrard, et al., Predicting laser-induced colors of random 
+plasmonic metasurfaces and optimizing image multiplexing using deep learning, 
+ACS Nano 16 (6) (2022) 9410–9419.
+[39] H. Wang, Z. Dong, R. Kang, et al., Surface characteristics and material removal 
+mechanisms during nanogrinding on C-face and Si-face of 4H-SiC crystals: 
+experimental and molecular dynamics insights, Appl. Surf. Sci. 665 (2024) 160293.
+[40] G. Chen, J. Li, J. Long, et al., Surface modulation to enhance chemical mechanical 
+polishing performance of sliced silicon carbide Si-face, Appl. Surf. Sci. 536 (2021) 
+147963.
+[41] Y. Hu, Y. Ye, W. Zhang, et al., Laser-induced inverted patterning of nanocrystals 
+embedded glass for micro-light-emitting diodes, J. Mater. Sci. Technol. 150 (2023) 
+138–144.
+[42] S.G. Lu, B.J. Xu, Y.Z. Wang, et al., Distribution of basal plane dislocations in 4- 
+degree off-axis 4H-SiC single crystals, CrstEngComm 26 (16) (2024) 2143–2154.
+[43] B. Xu, Q. Shao, L. Xu, et al., Formation mechanisms of polytype-induced parallel 
+slits in off-axis 4H-SiC crystals, Cryst. Growth Des. 25 (13) (2025) 5067–5074.
+Y. Li et al.                                                                                                                                                                                                                                        
+Optics and Laser Technology 194 (2026) 114382 
+13 

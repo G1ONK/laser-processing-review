@@ -1,0 +1,4173 @@
+Journal
+ of
+ Materials
+ Science
+ &
+ Technology
+ 83
+ (2021)
+ 1–6
+Contents
+ lists
+ available
+ at
+ ScienceDirect
+Journal
+ of
+ Materials
+ Science
+ &
+ Technology
+j ournal
+ homepage:
+ www.jmst.org
+Letter
+Ultraﬁne
+ microstructure
+ development
+ in
+ laser
+polishing
+ of
+ selective
+ laser
+ melted
+ Ti
+ alloy
+1.
+ Introduction
+Titanium
+ (Ti)
+ alloys
+ have
+ been
+ widely
+ used
+ in
+ aerospace
+ [1],
+biomedical
+ industries
+ [2],
+ marine
+ and
+ offshore
+ [3],
+ due
+ to
+ their
+ high
+yield
+ strength,
+ low
+ density,
+ good
+ biocompatibility
+ and
+ outstand-
+ing
+ corrosion
+ resistance
+ [4–6].
+ Compared
+ with
+ traditional
+ material
+processing
+ methods,
+ such
+ as
+ forging
+ [7],
+ stamping
+ [8]
+ and
+ casting
+[9],
+ additive
+ manufacturing
+ (AM)
+ has
+ attracted
+ much
+ attention
+ to
+produce
+ complex
+ components
+ close
+ to
+ their
+ ﬁnal
+ prototypes
+ with
+the
+ formation
+ of
+ an
+ ultraﬁne
+ eutectoid
+ microstructure
+ caused
+ by
+high
+ cooling
+ rates
+ under
+ multiple
+ thermal
+ cycles
+ [2].
+ However,
+ poor
+surface
+ integrity
+ and
+ geometric
+ tolerances
+ usually
+ occur
+ due
+ to
+ the
+staircase
+ effect
+ [10],
+ balling
+ effect
+ [11]
+ and
+ molten
+ pool
+ splashing
+[12],
+ which
+ requires
+ additional
+ post-treatment.
+Recently,
+ laser
+ polishing
+ has
+ been
+ considered
+ as
+ a
+ promising
+technique
+ for
+ improving
+ surface
+ ﬁnish
+ of
+ AM
+ parts
+ by
+ re-melting
+the
+ rough
+ surface
+ [4,13–15].
+ For
+ AM
+ Ti
+ alloys,
+ Marimuthu
+ et
+ al.
+ [12]
+based
+ on
+ a
+ computational
+ ﬂuid
+ dynamic
+ formulation
+ to
+ investigate
+the
+ basic
+ fundamentals
+ of
+ continuous
+ wave
+ laser
+ polishing
+ SLM
+parts,
+ and
+ showed
+ that
+ the
+ surface
+ roughness
+ could
+ be
+ decreased
+from
+ 10.2
+ m
+ to
+ 2.4
+ m.
+ Tian
+ et
+ al.
+ [16]
+ evaluated
+ the
+ inﬂuence
+of
+ laser
+ polishing
+ on
+ the
+ Ti-6Al-4
+ V
+ electron
+ beam
+ melted
+ (EBM)
+components,
+ such
+ as
+ sub-surface
+ microstructure,
+ defects,
+ texture,
+and
+ residual
+ stresses,
+ and
+ the
+ Sa
+ value
+ of
+ the
+ surface
+ roughness
+was
+ reduced
+ to
+ below
+ 0.51
+ m.
+ In
+ our
+ previous
+ studies
+ [17–19],
+results
+ showed
+ that
+ the
+ surface
+ roughness
+ could
+ be
+ decreased
+from
+ over
+ 9.8
+ m
+ to
+ 0.2
+ ±
+ 0.05
+ m.
+ However,
+ to
+ achieve
+ reliable
+polished
+ smoothness,
+ the
+ laser
+ polishing
+ process
+ requires
+ highly
+experienced
+ users,
+ is
+ expensive,
+ and
+ the
+ experimentation
+ is
+ time
+consuming
+ [4],
+ while
+ the
+ numerical
+ modeling
+ process
+ requires
+deep
+ knowledge
+ on
+ physical
+ properties
+ of
+ material
+ and
+ in-depth
+understanding
+ of
+ the
+ laser
+ polishing
+ process
+ [20].
+ Moreover,
+ we
+have
+ achieved
+ the
+ mechanical
+ properties
+ of
+ polished
+ layer,
+ and
+ we
+notice
+ that
+ there
+ are
+ very
+ few
+ investigations
+ on
+ the
+ microstructure
+development
+ of
+ laser-polished
+ alloy,
+ which
+ is
+ crucial
+ for
+ surface
+integrity
+ and
+ its
+ performance.
+In
+ this
+ work,
+ the
+ conceptual
+ framework
+ on
+ the
+ combination
+of
+ laser
+ polishing
+ technology
+ and
+ machine
+ learning
+ is
+ applied
+ to
+improve
+ surface
+ smoothness
+ for
+ SLM
+ Ti-6Al-4
+ V
+ alloy.
+ The
+ micro-
+hardness
+ and
+ orientation
+ relationship
+ during
+ the
+ laser
+ polishing
+process
+ are
+ analyzed.
+ Special
+ attention
+ has
+ been
+ paid
+ to
+ surface
+microstructure
+ investigation
+ of
+ polished
+ layers
+ as
+ well
+ as
+ deforma-
+tion
+ resistance
+ of
+ laser-irradiated
+ zone.
+2.
+ Experimental
+ procedure
+In
+ the
+ present
+ work,
+ a
+ Ti-6Al-4V
+ alloy
+ Gable
+ Pipe
+ was
+ fabricated
+by
+ an
+ EOSINT-M280
+ DMLS
+ system,
+ which
+ employed
+ a
+ continuous
+Yb-ﬁbre
+ laser
+ at
+ an
+ inert
+ atmosphere
+ processing
+ chamber
+ (oxygen
+content
+ ≤
+ 50
+ ppm).
+ The
+ optimized
+ SLM
+ parameters
+ were
+ as
+ fol-
+lows:
+ output
+ power
+ 255
+ W, laser
+ beam
+ diameter
+ 100
+ m,
+ and
+ layer
+thickness
+ 40
+ m.
+ With
+ the
+ fabricated
+ Gable
+ Pipe,
+ heat
+ treatment
+was executed
+ in
+ a
+ tube
+ furnace,
+ with
+ a
+ heating
+ rate
+ of
+ 10 ◦C/min
+ to
+955 ◦C
+ and
+ hold
+ for
+ 1
+ h,
+ followed
+ by
+ air
+ cooling.
+ Then,
+ we utilized
+a
+ nanosecond
+ pulsed
+ ﬁber
+ laser
+ (SPI
+ red
+ ENERGY
+ G4,
+ wavelength
+1,064
+ nm,
+ and
+ spot
+ size
+ 50
+ m) to
+ polish
+ the
+ Gable
+ Pipe
+ under
+ Ar
+gas
+ protection.
+Further,
+ motivated
+ by
+ the
+ potential
+ advantages
+ offered
+ by
+machine
+ learning
+ in
+ optimizing
+ process
+ parameters
+ for
+ AM
+ [21,22],
+an
+ artiﬁcial
+ neural
+ network
+ (ANN)
+ algorithm
+ is
+ proposed
+ to
+ model
+the
+ surface
+ quality
+ in
+ the
+ laser
+ polishing
+ process.
+ The
+ entire
+ process
+was
+ run
+ with
+ Python
+ programming
+ language
+ and
+ the
+ Tensor-
+Flow
+ 2.0
+ library
+ integrated
+ in
+ Anaconda
+ release
+ version.
+ The
+ ANN
+included
+ three
+ input
+ nodes
+ as
+ the
+ three
+ process
+ parameters
+ (i.e.
+laser
+ power,
+ scanning
+ velocity,
+ track
+ offset)
+ and
+ the
+ levels
+ of
+ each
+parameter
+ were
+ selected
+ by
+ experience
+ and
+ references
+ [14,23],
+while
+ the
+ output
+ was
+ the
+ surface
+ roughness
+ of
+ the
+ polished
+ part.
+In
+ order
+ to
+ avoid
+ a
+ complex
+ ANN
+ learning
+ process,
+ all
+ input
+ and
+the
+ output
+ data
+ were
+ normalized
+ values
+ by
+ using
+ a
+ standard
+ nor-
+malization
+ before
+ they
+ were
+ fed
+ to
+ the
+ network
+ [24]. The
+ process
+parameters
+ for
+ the
+ experiments
+ and
+ their
+ levels
+ are
+ shown
+ in
+Table
+ 1, in
+ which
+ a
+ total
+ of
+ 512
+ groups
+ representing
+ the
+ laser
+ pol-
+ishing
+ technique
+ were
+ obtained.
+ The
+ number
+ of
+ hidden
+ nodes
+ were
+calculated
+ based
+ on
+ the
+ Kolmogorov’s
+ theorem
+ [25],
+ Nh =
+ 2Ni +
+ 1,
+where
+ Ni and
+ Nh is
+ the
+ number
+ of
+ input
+ nodes
+ and
+ hidden
+ nodes,
+respectively.
+ The
+ Rectiﬁed
+ Linear
+ Unit
+ (ReLU),
+ ϕ(x)
+ =
+ max(0,
+ x),
+ is
+chosen
+ as
+ the
+ activation
+ function
+ of
+ all
+ neurons
+ in
+ the
+ hidden
+ layer
+[26].
+ Then,
+ the
+ Sigmoid
+ function,
+ ϕ(x)
+ =
+1
+(1+exp(−x)), with
+ output
+ in
+the
+ range
+ [0,1],
+ is
+ used
+ as
+ the
+ active
+ function
+ for
+ the
+ output
+ layer
+since
+ a
+ negative
+ value
+ is
+ not
+ required
+ in
+ this
+ model.
+ During
+ train-
+ing
+ the
+ ANN
+ model
+ to
+ optimize
+ hyperparameters,
+ the
+ Adaptive
+Moment
+ Estimation
+ (Adam)
+ algorithm
+ was
+ selected
+ as
+ the
+ learning
+algorithm
+ and
+ is
+ governed
+ by
+ minimizing
+ the
+ loss
+ function.
+ Besides,
+the
+ mean
+ squared
+ error
+ (MSE)
+ was
+ chosen
+ as
+ the
+ loss
+ function
+ since
+the
+ prediction
+ of
+ surface
+ roughness
+ is
+ considered
+ the
+ regression
+model.
+ The
+ topological
+ network
+ structure
+ with
+ 3-7-1
+ architecture
+used
+ in
+ this
+ work
+ is
+ shown
+ in
+ Fig.
+ 1(a).
+ Predictive
+ performances
+ of
+the
+ proposed
+ models
+ were
+ presented
+ as
+ the
+ mean
+ absolute
+ error
+(MAE),
+ root
+ means
+ square
+ error
+ (RMSE)
+ and
+ coefﬁcient
+ of
+ determi-
+nation
+ (R2).
+ These
+ statistics
+ are
+ calculated
+ as
+ follows:
+MSE =
+ Loss = 1
+N
+n
+i=1
+(yi −
+ ri)
+2
+(1)
+MAE
+ = 1
+N
+n
+i=1
+yi −
+ ri
+
+(2)
+RMSE
+ =
+
+1
+N
+n
+i=1
+(yi −
+ ri)
+2
+(3)
+https://doi.org/10.1016/j.jmst.2020.12.056
+1005-0302/©
+ 2021
+ Published
+ by
+ Elsevier
+ Ltd
+ on
+ behalf
+ of
+ The
+ editorial
+ ofﬁce
+ of
+ Journal
+ of
+ Materials
+ Science
+ &
+ Technology.
+Y.
+ Li,
+ et
+ al.
+ 
+Journal
+ of
+ Materials
+ Science
+ &
+ Technology
+ 83
+ (2021)
+ 1–6
+Table 1
+Laser
+ polishing
+ process
+ parameters
+ used
+ for
+ experiment.
+Factor
+ 
+Unit
+ 
+Value
+Laser
+ power
+ 
+W
+ 
+120
+ 
+130
+ 
+140
+ 
+150
+ 
+160
+ 
+170
+ 
+180
+ 
+190
+Scanning
+ velocity
+mm/s
+ 
+180
+ 
+200
+ 
+220
+ 
+240
+ 
+260
+ 
+280
+ 
+300
+ 
+320
+Track
+ offset
+ 
+m
+ 
+5
+ 
+10
+ 
+15
+ 
+20
+ 
+25
+ 
+30
+ 
+35
+ 
+40
+Fig.
+ 1.
+ The
+ ANN
+ concept
+ for
+ predicting
+ surface
+ roughness
+ of
+ laser
+ polishing
+ SLMed
+ Ti-6Al-4V
+ alloy:
+ (a)
+ topological
+ network
+ structure
+ with
+ 3-7-1
+ architecture;
+ (b)
+ algorithms
+for
+ optimization
+ of
+ the
+ whole
+ process;
+ (c)
+ MAE
+ of
+ 10-fold
+ cross
+ validation
+ with
+ 2000
+ epochs.
+R2 =
+n
+i=1 (ri −
+ ri)
+ (yi −
+ yi)
+2
+n
+i=1 (ri −
+ ri)
+n
+i=1 (yi −
+ yi)
+(4)
+where
+ ri and
+ yi, and
+ N
+ are
+ predicted
+ value
+ of
+ the
+ model,
+ the
+ real
+value
+ of
+ the
+ experiment
+ output,
+ and
+ the
+ total
+ number
+ of
+ sam-
+ples,
+ respectively.
+ Additionally,
+ the
+ k-fold
+ cross
+ validation
+ was
+employed
+ in
+ this
+ study
+ since
+ it
+ can
+ then
+ be
+ averaged
+ to
+ produce
+a
+ single
+ estimation,
+ and
+ the
+ detailed
+ implementation
+ method
+ and
+advantage
+ during
+ the
+ k-fold
+ process
+ are
+ explained
+ in
+ the
+ references
+[27].
+ Among
+ those
+ 512
+ data,
+ 450
+ groups
+ of
+ instances
+ were
+ selected
+randomly
+ to
+ train
+ the
+ network
+ model,
+ and
+ the
+ other
+ 62
+ for
+ testing
+the
+ network.
+ To
+ avoid
+ overﬁtting,
+ the
+ dropout
+ method
+ is
+ used
+ in
+this
+ paper
+ during
+ training
+ [28].
+ The
+ algorithms
+ for
+ optimization
+ of
+the
+ whole
+ process
+ can
+ be
+ seen
+ in
+ Fig.
+ 1(b).
+Subsequently,
+ using
+ the
+ optimal
+ process
+ parameters
+ suggested
+from
+ the
+ above
+ system,
+ a
+ SLMed
+ part
+ was
+ polished
+ to
+ research
+its
+ performance
+ and
+ microstructure.
+ The
+ cross
+ sectional
+ and
+ sur-
+face
+ morphology
+ of
+ the
+ polished
+ surface
+ were
+ characterized
+ by
+ an
+SU8010
+ scanning
+ electron
+ microscope
+ (SEM).
+ The
+ surface
+ topog-
+raphy
+ and
+ roughness
+ measurements
+ were
+ carried
+ out
+ by
+ using
+ a
+3D
+ laser
+ scanning
+ confocal
+ microscope
+ (LSCM,
+ VK100,
+ Keyence).
+The
+ Nanoindentation
+ tester
+ (Brooke
+ UMT-2)
+ with
+ a
+ load
+ of
+ 20
+ mN
+and
+ dwell
+ time
+ of
+ 5
+ s
+ was
+ conducted
+ for
+ hardness
+ determina-
+tion.
+ The
+ solidiﬁed
+ microstructures
+ of
+ laser
+ polished
+ layer
+ were
+observed
+ by
+ a
+ ﬁeld
+ emission
+ SEM
+ ULVAC-PHI
+ equipped
+ with
+ a
+Hikari
+ electron
+ backscatter
+ diffraction
+ (EBSD)
+ module.
+ The
+ trans-
+mission
+ electron
+ microscopy
+ (TEM,
+ JEM-2100)
+ with
+ ﬁeld
+ emission
+guns
+ was
+ operated
+ at
+ an
+ accelerating
+ voltage
+ of
+ 200
+ kV
+ to
+ testify
+ the
+microstructure,
+ bright-ﬁeld
+ (BF)
+ imaging
+ and
+ selected
+ area
+ electron
+diffraction
+ (SAED).
+ Five
+ samples
+ were
+ conducted
+ in
+ compression
+procedure
+ for
+ as-received
+ and
+ polished
+ samples,
+ respectively,
+ and
+the
+ results
+ were
+ averaged.
+ Compression
+ test
+ methods
+ were
+ con-
+ducted
+ in
+ accordance
+ to
+ Ref.
+ [29]
+ with
+ dimensions
+ of
+ 5
+ ×
+ 5×10
+mm3, the
+ compressive
+ load
+ and
+ velocity
+ were
+ 1
+ kN
+ and
+ 0.5
+ mm/min,
+respectively,
+ until
+ the
+ compressive
+ distance
+ is
+ up
+ to
+ 2.5
+ mm.
+3.
+ Results
+ and
+ discussion
+For
+ the
+ surface
+ roughness
+ model,
+ the
+ 10-fold
+ cross
+ validation
+processes
+ of
+ the
+ neural
+ network
+ within
+ 200
+ epochs
+ for
+ each
+ fold
+is
+ shown
+ in
+ Fig.
+ 1(c),
+ and
+ the
+ learning
+ rate
+ was
+ set
+ as
+ 0.001.
+ It
+ can
+be
+ seen
+ that
+ the
+ developed
+ neural
+ network
+ is
+ not
+ overﬁtting,
+ and
+the
+ training
+ results
+ (MAE
+ =
+ 0.074)
+ are
+ in
+ good
+ agreement
+ with
+ the
+validation
+ values
+ (MAE
+ =
+ 0.079).
+ Further,
+ the
+ R
+ value
+ with
+ 0.992
+ is
+close
+ to
+ 1,
+ and
+ a
+ small
+ RMSE
+ with
+ 0.087
+ for
+ training
+ and
+ RMSE
+ with
+0.097
+ for
+ validation
+ concluded
+ that
+ the
+ developed
+ surface
+ rough-
+ness
+ model
+ has
+ a
+ good
+ prediction
+ performance.
+ Consequently,
+ we
+obtain
+ the
+ optimal
+ process
+ parameters:
+ laser
+ power
+ 160
+ W,
+ scan-
+ning
+ velocity
+ 280
+ mm/s,
+ and
+ track
+ offset
+ 20
+ m.
+Fig.
+ 2(a)
+ shows
+ the
+ macro
+ photograph
+ for
+ laser
+ polishing
+ using
+the
+ above
+ optimal
+ process
+ parameters,
+ and
+ the
+ polished
+ area
+ is
+remarkably
+ bright.
+ No
+ obvious
+ defects
+ were
+ found
+ at
+ the
+ polished
+surface
+ (Fig.
+ 2(b)),
+ and
+ the
+ thickness
+ of
+ the
+ surface
+ layer
+ of
+ as-
+received
+ and
+ polished
+ samples
+ is
+ 7266
+ ±
+ 31
+ m
+ and
+ 7227
+ ±
+ 06
+m,
+ respectively.
+ The
+ surface
+ roughness
+ and
+ topography
+ at
+ the
+ pol-
+ished
+ area
+ were
+ measured
+ by
+ LSCM,
+ indicating
+ that
+ the
+ average
+2
+Y.
+ Li,
+ et
+ al.
+ 
+Journal
+ of
+ Materials
+ Science
+ &
+ Technology
+ 83
+ (2021)
+ 1–6
+Fig.
+ 2.
+ Surface
+ topography
+ and
+ nanoindentation
+ analysis:
+ (a)
+ macroscopic
+ image;
+ (b)
+ SEM
+ morphology
+ of
+ as-received
+ and
+ laser
+ polished
+ surface;
+ (c)
+ 3D
+ topographic
+ image
+in
+ polished
+ surface;
+ (d)
+ cross-sectional
+ microstructures
+ after
+ laser
+ polishing
+ including
+ the
+ microstructure
+ of
+ HAZ
+ (d1)
+ and
+ the
+ polished
+ layer
+ (d2);
+ (e)
+ nanoindentation
+load–displacement
+ curves.
+roughness
+ is
+ decreased
+ from
+ over
+ Ra
+ 10
+ m
+ to
+ less
+ than
+ 0.15
+ m
+(Fig.
+ 2(c)).
+ As
+ shown
+ in
+ Fig.
+ 2(d),
+ the
+ microstructures
+ are
+ coarse
+ and
+distributed
+ non-homogeneously
+ at
+ the
+ heat
+ affected
+ zone
+ (HAZ)
+including
+ 
+ +
+ 
+ phase,
+ while
+ the
+ polished
+ layer
+ is
+ characterized
+by
+ abundant
+ ′ martensite
+ phase
+ with
+ an
+ average
+ thickness
+ of
+ 80
+±
+ 11.3
+ m.
+ Owing
+ to
+ the
+ complicated
+ thermal
+ history
+ undergone
+by
+ Ti-6Al-4
+ V
+ alloy
+ during
+ laser
+ polishing,
+ namely
+ sharp
+ cycles
+ of
+steep
+ heating
+ (∼105-107 ◦C/s)
+ and
+ cooling
+ (>103 ◦C/s)
+ rates
+ [17,30],
+the
+ ′ martensite
+ phase
+ forms
+ instead
+ of
+ the
+ equilibrium
+ phase
+transition
+ from
+ 
+ phase
+ to
+ 
+ phase.
+ Above
+ the
+ -transus
+ temper-
+ature
+ (T,
+ 990 ◦C),
+ 
+ phase
+ will
+ be
+ completely
+ transformed
+ to
+ be
+
+ phase.
+ Then,
+ almost
+ all
+ of
+ the
+ 
+ phase
+ will
+ transform
+ into
+ ′
+martensitic
+ at
+ excessive
+ cooling
+ rates
+ (>
+ 410 ◦C/s)
+ [18].
+ Fig.
+ 1(e)
+presents
+ the
+ load–displacement
+ (P-h)
+ curves
+ in
+ which
+ the
+ polished
+layer
+ represent
+ high
+ micro-hardness
+ with
+ 3.3
+ ±
+ 0.3
+ GPa
+ and
+ the
+ as-
+received
+ layer
+ is
+ 2.4
+ ±
+ 0.2
+ GPa.
+ Since
+ the
+ rapid
+ cooling
+ promotes
+the
+ formation
+ of
+ ′ phase,
+ which
+ is
+ inherently
+ less
+ ductile
+ than
+
+ phase.
+ Besides,
+ the
+ P-h
+ curves
+ of
+ the
+ as-received
+ layer
+ show
+ a
+deeper
+ indentation
+ depth
+ than
+ that
+ of
+ the
+ polished
+ layer.
+ During
+ the
+dwell
+ process,
+ a
+ relatively
+ deep
+ indentation
+ depth
+ is
+ produced
+ by
+plastic
+ deformation.
+ The
+ curve
+ of
+ dwell
+ period
+ at
+ the
+ maximum
+ load
+of
+ polished
+ layer
+ is
+ more
+ persistent
+ than
+ that
+ of
+ the
+ as-received.
+EBSD
+ measurement
+ is
+ useful
+ for
+ further
+ cognition
+ of
+ microstruc-
+ture
+ 
+development.
+ 
+Then,
+ 
+the
+ 
+orientation
+ 
+map
+ 
+and
+ 
+texture
+measurements
+ of
+ polishing
+ condition
+ using
+ EBSD
+ were
+ shown
+in
+ Fig.
+ 3(a)–(c),
+ in
+ which
+ the
+ cross-sectional
+ view
+ was
+ taken
+ on
+the
+ X-Y
+ plane
+ vertical
+ to
+ the
+ SLM
+ building
+ direction.
+ Fig.
+ 3(a)
+shows
+ the
+ whole
+ alteration
+ of
+ the
+ solidiﬁcation
+ mode
+ due
+ to
+ the
+synchronous
+ solidiﬁcation
+ front
+ and
+ nucleation
+ during
+ the
+ laser
+polishing
+ process.
+ Under
+ thermodynamic
+ nonequilibrium
+ condi-
+tions,
+ the
+ extensive
+ formation
+ of
+ ′ takes
+ place
+ in
+ the
+ rapid
+transformation
+ →′ state,
+ but
+ part
+ of
+ 
+ remains
+ come
+ from
+ the
+as-received
+ layer,
+ which
+ can
+ be
+ seen
+ in
+ Fig.
+ 3(b).
+ As
+ shown
+ in
+Fig.
+ 3(c),
+ the
+ pole
+ ﬁgure
+ of
+ ′ martensite
+ in
+ the
+ polished
+ layer
+is
+ relatively
+ strong.
+ This
+ occurs
+ because
+ when
+ there
+ is
+ a
+ conse-
+quence
+ of
+ the
+ texture
+ inherited
+ develops
+ from
+ the
+ parent
+ 
+ phase
+that
+ is
+ possible
+ within
+ each
+ parent
+ grain
+ from
+ the
+ Burger’s
+ rela-
+tionship
+ [31].
+ Further,
+ the
+ following
+ excessive
+ cooling
+ process
+ will
+promote
+ the
+ growth
+ of
+ the
+ ultraﬁne
+ basket-weave
+ microstructural
+characteristics,
+ and
+ the
+ parent
+ phase
+ (i.e.,
+ as-received)
+ will
+ form
+a
+ recrystallized-like
+ microstructure
+ [1,3],
+ in
+ which
+ the
+ polished
+layer
+ contains
+ the
+ extensive
+ distribution
+ of
+ tortuous
+ and
+ ultraﬁne
+′ martensite
+ laths,
+ and
+ the
+ average
+ lath
+ width
+ is
+ reduced
+ from
+ 2.8
+m
+ to
+ 0.6
+ m
+ (Fig.
+ 2(d,
+ e)).
+ It
+ can
+ be
+ inferred
+ that
+ the
+ grain
+ bound-
+aries
+ of
+ SLM
+ Ti-6Al-4
+ V
+ alloy
+ are
+ increased
+ by
+ the
+ ultraﬁne
+ laths
+owing
+ to
+ laser
+ polishing,
+ and
+ this
+ may
+ be
+ another
+ reason
+ for
+ the
+increase
+ in
+ micro-hardness.
+Considering
+ the
+ surface
+ integrity
+ and
+ mechanical
+ properties
+ of
+laser-polished
+ layer,
+ TEM
+ analyses
+ of
+ the
+ polished
+ layer
+ of
+ the
+ dislo-
+cations
+ and
+ crystal
+ lattices
+ become
+ necessary.
+ As
+ shown
+ in
+ Fig.
+ 4, the
+detailed
+ microstructural
+ characteristics
+ with
+ polished
+ layer
+ were
+detected
+ by
+ TEM.
+ Reconstruction
+ of
+ prior
+ 
+ grains
+ shows
+ ultraﬁne
+′ martensite
+ lath
+ extending
+ toward
+ the
+ interior
+ of
+ prior
+ 
+ grains
+from
+ their
+ boundaries
+ (Fig.
+ 4(a
+ and
+ b)).
+ In
+ Fig.
+ 4(c),
+ nanoscale
+ inter-
+granular
+ 
+ particles
+ (precipitated
+ phase)
+ with
+ a
+ width
+ less
+ than
+ 50
+nm
+ are
+ identiﬁed
+ at
+ ′ martensite
+ lath
+ boundaries
+ (MLB),
+ where
+ the
+orientation
+ relationship
+ (OR)
+ between
+ the
+ intergranular
+ 
+ particles
+and
+ ′ phase
+ is
+ found
+ to
+ be
+ Burgers
+ OR
+ [001]ˇ ||
+ [0001]˛ on
+ the
+ pol-
+ished
+ layer
+ (Fig.
+ 4(d)).
+ It
+ is
+ inferred
+ that
+ the
+ extreme
+ heating
+ cycles
+(∼105-107 ◦C/s)
+ and
+ cooling
+ rates
+ (>103 ◦C/s)
+ lead
+ to
+ the
+ redistri-
+bution
+ of
+ molten
+ material
+ facilitating
+ the
+ formation
+ of
+ amorphous
+intergranular
+ 
+ particles
+ in
+ those
+ ′ martensite
+ lath
+ boundaries
+during
+ the
+ rapid
+ solidiﬁcation,
+ which
+ is
+ consistent
+ with
+ the
+ Refs.
+[32].
+ Moreover,
+ the
+ rapid
+ cooling
+ rate
+ of
+ the
+ laser
+ polishing
+ process
+leads
+ to
+ a
+ large
+ number
+ of
+ dislocation
+ and
+ twinning
+ (Fig.
+ 4(c),
+ (e)
+and
+ (g)),
+ which
+ are
+ potential
+ nucleation
+ points
+ of
+ 
+ particles
+ [33].
+Besides,
+ partial
+ secondary
+ mechanical
+ nanotwins
+ ′ marten-
+site
+ are
+ observed
+ and
+ the
+ corresponding
+ SAED
+ pattern
+ can
+ be
+ seen
+in
+ Fig.
+ 4(e).
+ The
+ secondary
+ mechanical
+ twinning
+ occurs
+ on
+ the
+(1101)
+ plane
+ in
+ the
+ [1213]
+ direction,
+ and
+ the
+ inverse
+ fast
+ Fourier
+transformed
+ (IFFT)
+ image
+ on
+ the
+ (1101)
+ plane
+ shows
+ the
+ distance
+between
+ two
+ adjacent
+ lattice
+ planes
+ was
+ 0.224
+ nm
+ (Fig.
+ 4(f)).
+ As
+3
+Y.
+ Li,
+ et
+ al.
+ 
+Journal
+ of
+ Materials
+ Science
+ &
+ Technology
+ 83
+ (2021)
+ 1–6
+Fig.
+ 3.
+ EBSD
+ analysis
+ after
+ laser
+ polishing:
+ (a)
+ inverse
+ pole
+ ﬁgure
+ (IPF)
+ map;
+ (b)
+ phase
+ distribution
+ maps
+ corresponding
+ to
+ (a);
+ (c)
+ pole
+ ﬁgure
+ of
+ ′ martensite
+ in
+ polished
+layer;
+ (d)
+ the
+ average
+ lath
+ width
+ in
+ as-received
+ layer;
+ (e)
+ the
+ average
+ lath
+ width
+ in
+ polished
+ layer;
+ (a-1)
+ and
+ (b-1)
+ is
+ the
+ enlarged
+ map
+ in
+ (a)
+ and
+ (b),
+ respectively.
+Fig.
+ 4.
+ Typical
+ TEM
+ observations
+ of
+ the
+ laser
+ polished
+ layer:
+ (a)
+ ultraﬁne
+ martensite
+ contained
+ in
+ prior
+ 
+ grains,
+ the
+ grain
+ boundary
+ was
+ marked
+ by
+ yellow
+ dash
+ line,
+ and
+the
+ corresponding
+ SAED
+ pattern
+ recorded
+ from
+ the
+ red
+ circle;
+ (b)
+ high
+ magniﬁcation
+ TEM
+ image
+ of
+ ultraﬁne
+ martensite;
+ (c)
+ the
+ detailed
+ observations
+ on
+ ′ martensite
+ lath
+boundaries;
+ (d)
+ indexed
+ SAED
+ pattern
+ from
+ red
+ circle
+ marked
+ in
+ (c);
+ (e)
+ nanotwins
+ within
+ ′ martensite
+ lath
+ and
+ the
+ corresponding
+ SAED
+ pattern;
+ (f)
+ inverse
+ fast
+ Fourier
+transformed
+ (IFFT)
+ image
+ of
+ Nanotwins
+ and
+ the
+ corresponding
+ FFT
+ pattern;
+ (g)
+ typical
+ bright-ﬁeld
+ image
+ showing
+ the
+ presences
+ of
+ twins
+ and
+ stacking
+ faults
+ (SFs)
+ within
+ ′
+martensite
+ laths,
+ and
+ the
+ corresponding
+ SAED
+ pattern
+ recorded
+ from
+ the
+ red
+ circle;
+ (h)
+ HRTEM
+ morphology
+ of
+ interactions
+ of
+ SFs-dislocations;
+ (i)
+ the
+ IFFT
+ image
+ of
+ the
+ SFs
+and
+ the
+ corresponding
+ FFT
+ pattern,
+ (g)
+ the
+ atomic
+ structure
+ of
+ SFs
+ interacted
+ with
+ partial
+ dislocations.
+shown
+ in
+ Fig.
+ 4(c),
+ the
+ dislocation
+ debris
+ is
+ evident
+ in
+ both
+ the
+′ martensite
+ and
+ the
+ intergranular
+ 
+ particles.
+ At
+ extremely
+ high
+instantaneous
+ temperature
+ (above
+ 2500 ◦C),
+ the
+ localization
+ of
+ the
+thermal
+ input
+ will
+ lead
+ to
+ the
+ formation
+ of
+ dislocation
+ structures
+(Fig.
+ 4(c))
+ and
+ residual
+ stress
+ [16],
+ in
+ which
+ part
+ of
+ dislocations
+ may
+be
+ polygonized
+ and
+ form
+ a
+ number
+ of
+ sub-grains.
+ With
+ the
+ local
+stress
+ exceeds
+ the
+ critical
+ nucleation
+ energy,
+ nanotwins
+ may
+ nucle-
+ate
+ at
+ the
+ sub-grain
+ boundaries
+ and
+ grow
+ into
+ the
+ grain
+ interiors
+ via
+partial
+ dislocation
+ emission.
+ It
+ can
+ be
+ inferred
+ that
+ the
+ increment
+in
+ micro-hardness
+ of
+ the
+ polished
+ layer
+ is
+ due
+ to
+ an
+ increase
+ in
+dislocation
+ density
+ and
+ the
+ presence
+ of
+ mechanical
+ twinning.
+ Fur-
+ther,
+ another
+ microstructure
+ is
+ characterized
+ by
+ nanotwins
+ bundles
+embedded
+ in
+ martensite
+ lath
+ and
+ stacking
+ faults
+ (SFs)
+ structure
+(Fig.
+ 4(g)),
+ and
+ this
+ phenomenon
+ is
+ analogous
+ to
+ the
+ microstruc-
+ture
+ of
+ plastic
+ deformation
+ [34].
+ However,
+ the
+ high
+ cooling
+ rates
+and
+ thermal
+ cycles
+ lead
+ to
+ ultraﬁne
+ microstructure
+ in
+ the
+ laser
+polishing
+ is
+ different
+ from
+ that
+ in
+ the
+ area
+ of
+ plastic
+ deformation.
+Under
+ an
+ applied
+ thermal
+ stress
+ with
+ an
+ appropriate
+ orienta-
+tion
+ [35],
+ the
+ partial
+ dislocation
+ glides
+ on
+ the
+ (111)
+ slip
+ plane
+ across
+the
+ sub-grains
+ to
+ form
+ SFs.
+ The
+ HRTEM
+ morphology
+ in
+ Fig.
+ 4(h
+ and
+i)
+ can
+ testify
+ the
+ interactions
+ of
+ SFs-dislocations
+ in
+ polished
+ layer,
+and
+ the
+ corresponding
+ IFFT
+ image
+ exhibits
+ the
+ (0002)
+ lattice
+ planes
+(Fig.
+ 4(i)).
+ Due
+ to
+ laser
+ irradiation,
+ the
+ basal
+ SFs
+ obviously
+ con-
+nects
+ with
+ the
+ incoherent
+ twinning
+ boundary
+ (TB),
+ in
+ which
+ one
+end
+ of
+ the
+ SF
+ is
+ bounded
+ by
+ the
+ incoherent
+ TB,
+ and
+ the
+ other
+ end
+terminates
+ within
+ the
+ nanotwins
+ ′ martensite.
+ From
+ the
+ atomic
+4
+Y.
+ Li,
+ et
+ al.
+ 
+Journal
+ of
+ Materials
+ Science
+ &
+ Technology
+ 83
+ (2021)
+ 1–6
+Fig.
+ 5.
+ Analysis
+ of
+ deformation
+ resistance
+ by
+ compression
+ test:
+ (a)
+ SEM
+ morphology
+ of
+ as-received
+ sample;
+ (b)
+ SEM
+ morphology
+ of
+ laser
+ polished
+ sample;
+ (c)
+ compression
+yield
+ strength
+ curve.
+structure
+ of
+ SFs
+ interacted
+ with
+ dislocations
+ in
+ Fig.
+ 4(g),
+ the
+ pres-
+ence
+ of
+ the
+ SF
+ changes
+ the
+ local
+ atomic
+ stacking
+ sequence.
+ We
+speculate
+ that
+ it
+ is
+ due
+ to
+ the
+ gradient
+ variations
+ of
+ stress
+ in
+ the
+ laser
+irradiation
+ region.
+ Therefore,
+ the
+ existence
+ of
+ precipitated
+ phase,
+nanotwins
+ and
+ such
+ high
+ density
+ of
+ SFs-dislocations
+ afﬁrm
+ that
+ultraﬁne
+ microstructural
+ plays
+ an
+ important
+ role
+ in
+ laser
+ polishing.
+For
+ a
+ deeper
+ insight
+ into
+ the
+ strengthening
+ mechanism
+ of
+microstructural
+ in
+ polished
+ layer,
+ the
+ deformation
+ resistance
+results
+ by
+ compression
+ test
+ were
+ graven
+ in
+ Fig.
+ 5.
+ The
+ as-received
+sample
+ has
+ more
+ micro
+ collapse
+ and
+ cracks
+ than
+ that
+ of
+ polished
+sample
+ (Fig.
+ 5(a
+ and
+ b)).
+ Besides,
+ the
+ micro-hardness
+ is
+ propor-
+tional
+ to
+ yield
+ strength,
+ and
+ the
+ compression
+ yield
+ strength
+ of
+ the
+polished
+ sample
+ is
+ increased
+ by
+ 12.5
+ %
+ compared
+ to
+ that
+ of
+ the
+as-received
+ sample
+ (Fig.
+ 5(c)).
+ The
+ micro
+ collapse
+ and
+ cracks
+ will
+start
+ to
+ generate
+ and
+ propagate
+ from
+ the
+ initial
+ voids
+ and
+ lack-of-
+fusion
+ pores
+ on
+ the
+ as-received
+ sample
+ [12],
+ leading
+ to
+ the
+ yield
+strength
+ decrease.
+ It
+ can
+ be
+ inferred
+ that
+ the
+ effect
+ of
+ surface
+ rough-
+ness
+ was
+ stronger
+ on
+ the
+ polished
+ sample,
+ in
+ which
+ laser
+ polishing
+facilitating
+ the
+ surface
+ remelting
+ can
+ decrease
+ the
+ initial
+ voids
+ and
+lack-of-fusion
+ pores
+ [36].
+ Additionally,
+ the
+ interactions
+ between
+the
+ dislocations
+ and
+ the
+ TBs
+ take
+ place
+ inevitably
+ during
+ the
+ com-
+pressive
+ test.
+ Although
+ the
+ compressive
+ stress
+ at
+ the
+ SF
+ front
+ is
+compressive
+ on
+ one
+ side
+ of
+ the
+ dislocation
+ glide
+ plane
+ and
+ is
+ tensile
+on
+ the
+ other,
+ the
+ atomic
+ volume
+ is
+ less
+ affected
+ by
+ the
+ compres-
+sive
+ stress
+ [2].
+ For
+ laser
+ polished
+ samples,
+ TBs
+ can
+ act
+ as
+ barriers
+ to
+dislocation
+ movement
+ in
+ which
+ the
+ stress
+ concentration
+ was
+ sup-
+pressed
+ at
+ the
+ MLB
+ resulting
+ in
+ increasing
+ the
+ resistance
+ to
+ plastic
+deformation
+ further.
+4.
+ Conclusions
+We have
+ presented
+ how
+ laser
+ polishing
+ improves
+ surface
+ quality
+on
+ SLM
+ Ti-6Al-4
+ V
+ alloy
+ and
+ the
+ ultraﬁne
+ microstructure
+ devel-
+opment
+ is
+ investigated.
+ An
+ optimal
+ process
+ parameter
+ is
+ obtained
+from
+ experimental
+ results
+ of
+ various
+ laser
+ polishing
+ to
+ model
+ sur-
+face
+ roughness
+ after
+ being
+ treated
+ by
+ employing
+ ANN
+ method.
+The
+ formation
+ process
+ of
+ the
+ ultraﬁne
+ microstructure
+ is
+ attributed
+to
+ the
+ thermal
+ effect
+ and
+ high
+ cooling
+ rates,
+ which
+ leads
+ to
+ the
+ultraﬁne
+ ′ martensite
+ lath
+ and
+ secondary
+ mechanical
+ twinning.
+Further,
+ the
+ interactions
+ of
+ SFs-dislocations
+ and
+ nanoscale
+ inter-
+granular
+ 
+ particles
+ can
+ be
+ found
+ within
+ in
+ ′ martensite
+ lath
+ and
+the
+ lath
+ boundary,
+ respectively.
+ Consequently,
+ such
+ microstruc-
+ture
+ exhibits
+ a
+ superior
+ micro-hardness
+ and
+ deformation
+ resistance
+exceeding
+ the
+ conventional
+ SLM
+ Ti-6Al-4V
+ alloy
+ samples.
+ This
+study
+ paves
+ a
+ way
+ to
+ obtain
+ superior
+ surface
+ properties
+ and
+ high
+surface
+ ﬁnish
+ on
+ SLM
+ metallic
+ alloy.
+Declaration
+ of
+ Competing
+ Interest
+The
+ authors
+ declare
+ that
+ they
+ have
+ no
+ known
+ competing
+ ﬁnan-
+cial
+ interests
+ or
+ personal
+ relationships
+ that
+ could
+ have
+ appeared
+ to
+inﬂuence
+ the
+ work
+ reported
+ in
+ this
+ paper.
+Acknowledgements
+This
+ work
+ was
+ ﬁnancially
+ supported
+ by
+ the
+ National
+ Natu-
+ral
+ Science
+ Foundation
+ of
+ China
+ (No.
+ 51705013),
+ the
+ National
+Key
+ 
+Research
+ 
+and
+ 
+Development
+ 
+Program
+ 
+of
+ 
+China
+ 
+(Nos.
+2018YFB1106000,
+ 
+2018YFB1107400,
+ 
+2018YFB1107700,
+ 
+and
+2016YFB1102503).
+ The
+ authors
+ thank
+ Prof.
+ Zhang
+ Min
+ from
+ Beijing
+Jiaotong
+ University
+ for
+ the
+ TEM
+ observation.
+References
+[1]
+ P.
+ Barriobero-Vila,
+ J.
+ Gussone,
+ A.
+ Stark,
+ N.
+ Schell,
+ J.
+ Haubrich,
+ G.
+ Requena,
+ Nat.
+Commun.
+ 9
+ (2018)
+ 3426.
+[2]
+ D.
+ Zhang,
+ D.
+ Qiu,
+ M.A.
+ Gibson,
+ Y.
+ Zheng,
+ H.L.
+ Fraser,
+ D.H.
+ StJohn,
+ M.A.
+ Easton,
+Nature
+ 576
+ (2019)
+ 91–95.
+[3]
+ X.
+ Tan,
+ Y.
+ Kok,
+ Y.J.
+ Tan,
+ M.
+ Descoins,
+ D.
+ Mangelinck,
+ S.B.
+ Tor,
+ K.F.
+ Leong,
+ C.K.
+Chua,
+ Acta
+ Mater.
+ 97
+ (2015)
+ 1–16.
+[4]
+ T.
+ Deng,
+ J.
+ Li,
+ Z.
+ Zheng,Int.
+ J.
+ Mach.
+ Tools
+ Manuf.
+ 148
+ (2020),
+ 103472.
+[5]
+ Z.
+ Zhao,
+ J.
+ Chen,
+ H.
+ Tan,
+ G.H.
+ Zhang,
+ X.
+ Lin,
+ W.D.
+ Huang,
+ Scr.
+ Mater.
+ 146
+ (2018)
+187–191.
+[6]
+ H.L.
+ Hou,
+ T.
+ Ma,
+ N.S.
+ Johnson,
+ S.X.
+ Qian,
+ C.
+ Cissé,
+ D.
+ Stasak,
+ N.
+ Al
+ Hasan,
+ L.
+ Zhou,
+Y.
+ Hwang,
+ R.
+ Radermacher,
+ V.I.
+ Levitas,
+ M.J.
+ Kramer,
+ M.A.
+ Zaeem,
+ A.P.
+ Stebner,
+R.T.
+ Ott,
+ J.
+ Cui,
+ I.
+ Takeuchi,
+ Science
+ 366
+ (2019)
+ 1116–1121.
+[7]
+ D.C.
+ Hofmann,
+ S.N.
+ Roberts,
+ H.
+ Kozachkov,
+ Acta
+ Mater.
+ 95
+ (2015)
+ 192–200.
+[8]
+ M.
+ Kopec,
+ K.
+ Wang,
+ D.J.
+ Politis,
+ Y.
+ Wang,
+ L.
+ Wang,
+ J.
+ Lin,
+ Mater.
+ Sci.
+ Eng.
+ A
+ 719
+(2018)
+ 72–81.
+[9]
+ R.A.
+ Gaisin,
+ V.M.
+ Imayev,
+ R.M.
+ Imayev,
+ J.
+ Alloys.
+ Compd.
+ 723
+ (2017)
+ 385–394.
+[10]
+ B.C.
+ Zhang,
+ X.H.
+ Lee,
+ J.M.
+ Bai,
+ J.F.
+ Guo,
+ P.
+ Wang,
+ C.N.
+ Sun,
+ M.L.
+ Nai,
+ G.J.
+ Qi,
+ J.
+Wei,
+ Mater.
+ Des.
+ 116
+ (2017)
+ 531–537.
+[11]
+ D.
+ Bhaduri,
+ P.
+ Penchev,
+ A.
+ Batal,
+ S.
+ Dimov,
+ S.L.
+ Soo,
+ S.
+ Sten,
+ U.
+ Harrysson,
+ Z.
+Zhang,
+ H.
+ Dong,
+ Appl.
+ Surf.
+ Sci.
+ 405
+ (2017)
+ 29–46.
+[12]
+ S.
+ Marimuthu,
+ A.
+ Triantaphyllou,
+ M.
+ Antar,
+ D.
+ Wimpenny,
+ H.
+ Morton,
+ M.
+Beard,
+ Int.
+ J.
+ Mach.
+ Tools
+ Manuf.
+ 95
+ (2015)
+ 97–104.
+[13]
+ W.J.
+ Wang,
+ K.C.
+ Yung,
+ H.S.
+ Choy,
+ T.Y.
+ Xiao,
+ Z.X.
+ Cai,
+ Appl.
+ Surf.
+ Sci.
+ 443
+ (2018)
+167–175.
+[14]
+ A.
+ Krishnan,
+ F.
+ Fang,
+ Front.
+ Mech.
+ Eng.
+ 14
+ (2019)
+ 299–319.
+[15]
+ K.C.
+ Yung,
+ T.Y.
+ Xiao,
+ H.S.
+ Choy,
+ W.J.
+ Wang,
+ Z.X.
+ Cai,
+ J.
+ Mater.
+ Process.
+ Technol.
+262 (2018)
+ 53–64.
+[16]
+ Y.
+ Tian,
+ W.S.
+ Gora,
+ A.P.
+ Cabo,
+ L.L.
+ Parimi,
+ D.P.
+ Hand,
+ S.
+ Tammas-Williams,
+ P.B.
+Prangnell,
+ Addit.
+ Manuf.
+ 20
+ (2018)
+ 11–22.
+[17]
+ C.P.
+ Ma,
+ Y.C.
+ Guan,
+ W.
+ Zhou,
+ Opt.
+ Lasers
+ Eng.
+ 93
+ (2017)
+ 171–177.
+[18]
+ Y.H.
+ Li,
+ B.
+ Wang,
+ C.P.
+ Ma,
+ Z.H.
+ Fang,
+ L.F.
+ Chen,
+ Y.C.
+ Guan,
+ S.F.
+ Yang,
+ Metals
+ 9
+(2019)
+ 112.
+[19]
+ G.
+ Hu,
+ Y.
+ Song,
+ Y.
+ Guan,
+ Nanotechnol.
+ Precis.
+ Eng.
+ 2
+ (2019)
+ 29–34.
+[20]
+ Y.
+ Li,
+ K.
+ Zhou,
+ P.
+ Tan,
+ S.B.
+ Tor,
+ C.K.
+ Chua,
+ K.F.
+ Leong,
+ Int.
+ J.
+ Mech.
+ Sci.
+ 136
+ (2018)
+24–35.
+[21]
+ E.W.R.
+ Christian
+ Gobert,
+ Jan
+ Petrich,
+ Abdalla
+ R.
+ Nassar,
+ Shashi
+ Phoha,
+ Addit.
+Manuf.
+ 21
+ (2018)
+ 517–528.
+[22]
+ X.B.
+ Qi,
+ Y.
+ Li,
+ X.
+ Cheng,
+ C.P.
+ Li,
+ Engineering
+ 5
+ (2019)
+ 721–729.
+[23]
+ A.
+ Temmler,
+ D.
+ Liu,
+ J.
+ Preußner,
+ S.
+ Oeser,
+ J.
+ Luo,
+ R.
+ Poprawe,
+ J.H.
+Schleifenbaum,Mater.
+ Des.
+ 192
+ (2020),
+ 108689.
+[24]
+ D.S.
+ Nguyen,
+ H.S.
+ Park,
+ C.M.
+ Lee,
+ J.
+ Manuf.
+ Process.
+ 22
+ (2020)
+ 230–235.
+[25]
+ V.
+ K ˚urková,
+ Neural
+ Netw.
+ 5
+ (1992)
+ 501–506.
+[26]
+ Y.
+ LeCun,
+ Y.
+ Bengio,
+ G.
+ Hinton,
+ Nature
+ 44
+ (2015)
+ 436–444.
+[27]
+ J.P.B.A.
+ Sembiring,
+ A.
+ Amanov,
+ Y.S.
+ Pyun,Mater.
+ Today
+ Commun.
+ 25
+ (2020),
+101391.
+[28]
+ G.H.
+ de
+ Rosa,
+ J.P.
+ PaPa,
+ X.S.
+ Yang,
+ Soft
+ Comput.
+ 22
+ (2018)
+ 6147–6156.
+[29]
+ W. Zhu,
+ L.
+ Yang,
+ J.W.
+ Guo,
+ Y.C.
+ Zhou,
+ C.
+ Lu,
+ Int.
+ J. Plast.
+ 64
+ (2015)
+ 76–87.
+[30]
+ C.
+ Ma,
+ V.
+ Madhu,
+ N.A.
+ Dufﬁe,
+ F.E.
+ Pfefferkorn,
+ X.C.
+ Li,
+ J. Manuf.
+ Sci.
+ Eng.
+ 135
+(2013),
+ 061023-061021-061028.
+[31]
+ R.
+ Sabban,
+ S.
+ Bahl,
+ K.
+ Chatterjee,
+ S.
+ Suwas,
+ Acta
+ Mater.
+ 162
+ (2019)
+ 239–254.
+[32]
+ C.
+ de
+ Formanoir,
+ G.
+ Martin,
+ F.
+ Prima,
+ S.Y.P.
+ Allain,
+ T.
+ Dessolier,
+ F.
+ Sun,
+ S.
+ Vivès,
+B.
+ Hary,
+ Y.
+ Bréchet,
+ S.
+ Godet,
+ Acta
+ Mater.
+ 162
+ (2019)
+ 149–162.
+[33]
+ X.J.
+ Jiang,
+ G.Y.
+ Chen,
+ X.L.
+ Men,
+ R.H.
+ Han,
+ P.
+ Zhao,
+ X.L.
+ Dong,
+ R.P.
+ Liu,
+ Mater.
+ Sci.
+Eng.
+ A
+ 737
+ (2018)
+ 182–187.
+5
+Y.
+ Li,
+ et
+ al.
+ 
+Journal
+ of
+ Materials
+ Science
+ &
+ Technology
+ 83
+ (2021)
+ 1–6
+[34]
+ Y.
+ Lv,
+ Z.
+ Ding,
+ J.
+ Xue,
+ G.
+ Sha,
+ E.
+ Lu,
+ L.
+ Wang,
+ W.
+ Lu,
+ C.
+ Su,
+ L.-C.
+ Zhang,
+ Scr.
+ Mater.
+157
+ (2018)
+ 142–147.
+[35]
+ B.S.
+ Yilbas,
+ S.S.
+ Akhtar,
+ C.
+ Karatas,
+ Opt.
+ Lasers
+ Eng.
+ 48
+ (2010)
+ 740–749.
+[36]
+ E.
+ Yasa,
+ J.P.
+ Kruth,
+ J.
+ Deckers,
+ CIRP
+ Ann.
+ 60
+ (2011)
+ 263–266.
+Yuhang
+ Li
+School
+ of
+ Mechanical
+ Engineering
+ and
+ Automation,
+Beihang
+ University,
+ Beijing,
+ 100191,
+ China
+Xu
+ Cheng a,b,∗
+a National
+ Engineering
+ Laboratory
+ of
+ Additive
+Manufacturing
+ for
+ Large
+ Metallic
+ Components,
+Beihang
+ University,
+ Beijing,
+ 100191,
+ China
+b School
+ of
+ Materials
+ Science
+ and
+ Engineering,
+Beihang
+ University,
+ Beijing,
+ 100191,
+ China
+Yingchun
+ Guan a,b,c,∗∗
+a School
+ of
+ Mechanical
+ Engineering
+ and
+ Automation,
+Beihang
+ University,
+ Beijing,
+ 100083,
+ China
+b National
+ Engineering
+ Laboratory
+ of
+ Additive
+Manufacturing
+ for
+ Large
+ Metallic
+ Components,
+Beihang
+ University,
+ Beijing,
+ 100083,
+ China
+c International
+ Research
+ Institute
+ for
+Multidisciplinary
+ Science,
+ Beihang
+ University,
+ Beijing,
+100083,
+ China
+∗Correspondence
+ author
+ at:
+ National
+ Engineering
+Laboratory
+ of
+ Additive
+ Manufacturing
+ for
+ Large
+Metallic
+ Components,
+ Beihang
+ University,
+ Beijing,
+100191,
+ China.
+∗∗Correspondence
+ author
+ at:
+ School
+ of
+ Mechanical
+Engineering
+ and
+ Automation,
+ Beihang
+ University,
+Beijing,
+ 100191,
+ China.
+E-mail
+ addresses:
+ chengxu@buaa.edu.cn
+ (X.
+ Cheng),
+guanyingchun@buaa.edu.cn
+ (Y.
+ Guan).
+23
+ July
+ 2020
+Available
+ online
+ 30
+ January
+ 2021
+6

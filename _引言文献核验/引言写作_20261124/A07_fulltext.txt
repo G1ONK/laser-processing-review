@@ -1,0 +1,955 @@
+===== PDF PAGE 1 =====
+Article https://doi.org/10.1038/s41467-023-39047-7
+A heterogeneously integrated lithium
+niobate-on-silicon nitride photonic platform
+Mikhail Churaev 1,2,5, Rui Ning Wang 1,2,5,A n n i n aR i e d h a u s e r3,5,
+Viacheslav Snigirev1,2, Terence Blésin 1,2, Charles Möhl 3,M i l e sH .A n d e r s o n1,2,
+Anat Siddharth 1,2,Y o u r iP o p o f f3,4,U t eD r e c h s l e r3, Daniele Caimi3,
+Simon Hönl 3, Johann Riemensberger 1,2,J u n q i uL i u1,2, Paul Seidler 3 &
+Tobias J. Kippenberg 1,2
+The availability of thin-ﬁlm lithium niobate on insulator (LNOI) and advances in
+processing have led to the emergence of fully integrated LiNbO3 electro-optic
+devices. Yet to date, LiNbO3 photonic integrated circuits have mostly been
+fabricated using non-standard etching techniques and partially etched wave-
+guides, that lack the reproducibility achieved in silicon photonics. Widespread
+application of thin-ﬁlm LiNbO3 requires a reliable solution with precise litho-
+graphic control. Here we demonstrate a heterogeneously integrated LiNbO3
+photonic platform employing wafer-scale bonding of thin-ﬁlm LiNbO3 to sili-
+con nitride (Si3N4) photonic integrated circuits. The platform maintains the
+low propagation loss (<0.1 dB/cm) and efﬁcient ﬁber-to-chip coupling (<2.5 dB
+per facet) of the Si3N4 waveguides and provides a link between passive Si3N4
+circuits and electro-optic components with adiabatic mode converters
+experiencing insertion losses below0.1 dB. Using this approach we demon-
+strate several key applications, thus providing a scalable, foundry-ready solu-
+tion to complex LiNbO3 integrated photonic circuits.
+Modern society has a constantly increasing demand for optical
+communications bandwidth, with aggregate data rates doubling
+every 18 months 1, and optical modulators play a crucial role in this
+context, providing the means to transfer electronic signals to optical
+carriers. With the rise of commercial integrated photonics, a wide
+variety of modulation platforms have been demonstrated that are
+compatible with wafer-scale manufacturing, among which silicon and
+indium phosphide are the most prominent2–5. Among all the materials
+used, lithium niobate (LiNbO3) remains unique in term of its excellent
+physical properties and commercial availability6,7. Advances in wafer-
+scale transfer of LiNbO 3 thin-ﬁlms via the SmartCut TM technique,
+combined with improvements in its etching, have enabled low-loss
+integrated photonic circuits based on thin ﬁlm lithium niobate 8–11.
+This has led to several key demonstrations, including ultra-high- Q
+optical microresonators 9,e f ﬁcient electro-optic frequency comb
+generation12, frequency converters13 and non-reciprocal devices14,15.I n
+addition, using LiNbO 3integrated photonic circuits, electro-optic
+modulation both at CMOS voltage levels and at high speed (beyond
+100 GHz) has been achieved 16,17, offering routes toward compact
+integrated LiNbO3 modulators compatible for applications ranging
+from classical communication for 5G cellular networks and data-
+center interconnects to quantum interfaces for microwave-optical
+conversion18–20, and topological photonics employing synthetic
+dimensions21,22. Besides the electro-optic applications, integrated
+LiNbO3 photonic integrated circuits (PICs) are also of high interest for
+nonlinear photonics, for example, for ef ﬁcient second-harmonic
+generation, optical squeezing, parametric ampli ﬁcation, and Kerr
+comb generation23–26.
+Received: 19 October 2022
+Accepted: 17 May 2023
+Check for updates
+1Institute of Physics, Swiss Federal Institute of Technology Lausanne (EPFL), CH-1015 Lausanne, Switzerland.2Center for Quantum Science and Engineering,
+EPFL, Lausanne, Switzerland.3IBM Research - Europe, Zurich, Säumerstrasse 4, CH-8803 Rüschlikon, Switzerland.4Integrated Systems Laboratory, Swiss
+Federal Institute of Technology Zurich (ETH Zürich), CH-8092 Zürich, Switzerland.5These authors contributed equally: Mikhail Churaev, Rui Ning Wang,
+Annina Riedhauser. e-mail: pfs@zurich.ibm.com; tobias.kippenberg@epﬂ.ch
+Nature Communications|         (2023) 14:3499 1
+1234567890():,;
+1234567890():,;
+
+===== PDF PAGE 2 =====
+Despite numereous advances to date, widespread adoption of
+LiNbO3 integrated photonics is still impeded by several key issues. First,
+current LNOI-based devices are fabricated using speci ﬁcn o n -
+conventional (i.e. non -Si-based-foundry) ion-beam etching (IBE) to
+achieve smooth waveguide surfaces. Insufﬁcient etch-mask selectivity
+leads to the formation of shallow ridge waveguides that require more
+challenging process control to achieve the desired geometries, com-
+pared to the standard strip waveguides that are used in commercial Si
+or Si3N4 PIC foundries. This complicates the establishment of a reliable
+process design kit (PDK) for integrated LiNbO3 platforms. Second, edge
+coupling between ﬁbers and chips is challenging, as the ridge wave-
+guide structures demonstrated so far show signiﬁcant coupling loss, 5
+to 10 dB per facet 13, unless more complicated double-etching techni-
+ques are used27,28. Third, while record resonance quality factors (Q≈ 107,
+l i n e a rl o s so f2 . 7d B / m )h a v eb e e nr e p o r t e di nL i N b O3 microresonators9,
+this has only been demonstrated for selected optical resonances and
+has not been achieved broadly in other recently reported works, where
+losses are typically one order of magnitude higher (20 –30 dB/m, see
+Supplementary Table 1 for comparison). For future applications, uni-
+formly low loss across a wafer using precise and mature lithographic
+processes, along with ef ﬁcient coupling, are necessary to develop a
+foundry-level technology that includes PDKs with, e.g., splitters,
+arrayed-waveguide gratings, opticalﬁlters or beamforming networks.
+As an alternative to conventional bulk LiNbO 3 and ridge-
+waveguide-based photonic devices, hybrid platforms combining
+thin-ﬁlm LiNbO3 with waveguides made of Si, Si3N4,o rT a2O5 have been
+recently developed29–31 (see Fig. 1a, b). With proper geometry optimi-
+zation, the heterogeneously integrated LNOI devices can reach electro-
+optic performance comparable to that of the all-LNOI platforms 32
+(VπL=2 . 3 V ⋅ cm for push-pull Mach-Zehnder modulators, which cor-
+responds to 4.6 V ⋅ cm phase modulation). Heterogeneous integration
+using the organic adhesive benzocyclobutene (BCB) to bond LNOI to
+silicon and direct bonding of chiplets to silicon and silicon nitride PICs
+has been demonstrated, leading to modulators operating at CMOS
+voltages30,33. However, wafer-level bonding has to date never been
+shown. Even though hybrid Si 3N4-LiNbO3 waveguides were
+reported34,35, the previous works employed only short (mm scale)
+chiplets with strong transition losses to the chiplets, compounding
+precise determination of the losses. All prior approaches were aimed at
+speciﬁc device applications and could not reveal numerous beneﬁts of
+heterogeneous integration of LiNbO3 with a well-developed photonic
+platform.
+In this work, we demonstrate a high-yield, low-loss, integrated
+LiNbO3-Si3N4 photonic platform that solves multiple issues of LNOI
+integrated photonics. This is achieved by wafer-scale heterogeneous
+integration34,36 (i.e. direct wafer bonding 37) of an LNOI wafer onto a
+patterned and planarized ultra-low-loss Si3N4 substrate as depicted in
+Fig. 1c. Compared to the die-level integration, the wafer-scale bonding
+has several distinct advantages, chief among them an increased wafer
+throughput that is advantageous in high volume applications 38.I n
+ab
+c
+d
+Ti or proton exchange
+5-10 μm 0.5-1 μm
+Ridge waveguide devicesBulk devices Hybrid platforms This work
+SiO2
+Si3N4
+LiNbO3
+1 μm
+Substrate Si or Si/g3674N/g3675SiO/g3673LiNbO/g3674 Electrodes
+fe
+g
+4 nm
+2
+0
+-2
+2 μm
+σ = 400 pm
+1MZI transm., arb.u.0
+0-5 10 20
+Driving voltage, V
+h i
+51 5 2 5
+1 μm
+V∏L = 8.2 V.cmL = 0.4 cm
+ 
+V∏L=5.6 V·cm
+V∏L=8.8 V·cm
+Γ = 38%
+Γ = 52% Γ = 38%50 μm
+Fig. 1 | Heterogeneously integrated LiNbO3 photonic circuits based on wafer
+scale bonding. a Conventional approaches to LiNbO3 photonics consisting of
+traditional Ti- or proton-exchange-based waveguides and the recently emerged
+integrated photonics based on etching of thin-ﬁlm LNOI (mostly to create ridge
+waveguides).b The hybrid approach presented in this work, involving hetero-
+geneous integration of thin-ﬁlm LiNbO3 onto Si3N4 wafers with integrated photonic
+circuits.c Schematic showing our approach of bonding a 4 inch (100 mm) thin-ﬁlm
+LiNbO3 wafer onto planarized low-loss Si3N4 photonic integrated circuits.d AFM
+image of the Si3N4 Damascene wafer before bonding showing 400 pm RMS
+roughness over an area 5 μmb y5 μm. e Long-range proﬁlometry scan of the Si3N4
+Damascene wafer before bonding.f False-colored scanning electron micrograph of
+a cross-section of the hybrid structure. g Optical microscope image of a hybrid
+waveguide with gold electrodes.h Half-wave voltage measurements for phase
+modulators with 4 mm length using a Mach-Zehnder interferometer.i FEM simu-
+lations of the hybrid optical mode proﬁle for a waveguide with 38% optical mode
+participation in lithium niobate and 6μm separation between electrodes.
+Article https://doi.org/10.1038/s41467-023-39047-7
+Nature Communications|         (2023) 14:3499 2
+
+===== PDF PAGE 3 =====
+addition the approach is also extendable to larger wafer sizes (e.g. 6 or
+8 inch) and enables further processing using standard fabrication
+techniques, such as deep-ultraviolet (DUV) lithography used in this
+work for the adiabatic transitions fabrication and metal lift-off. Given
+the abundance of LiNbO3 in contrast to III-V materials, widely used in
+die bonding, and the availability of LNOI in large wafer sizes, the wafer-
+level integration becomes an attractive and cost effective method for
+heterogeneous LNOI PICs. Our approach combines the maturity of
+Si3N4 integrated photonics with the Pockels effect of LiNbO 3 and
+enables hybrid PICs that exhibit low propagation loss (8.5 dB/m).
+Results
+The process ﬂow for our hybrid PICs starts with the fabrication of
+Si3N4 waveguide structures using the photonic Damascene
+process39,40. We use a 100 mm-diameter silicon wafer with 4 μm-thick
+wet thermal SiO2, followed by DUV stepper lithography, preform dry
+etching, preform re ﬂow, low-pressure chemical vapor deposition
+(LPCVD) deposition of Si 3N4, chemical-mechanical polishing (CMP),
+and SiO2 interlayer deposition and annealing, as detailed in the Sup-
+plementary Information. The Si 3N4 photonic Damascene process
+is free of crack formation in the highly tensile LPCVD Si 3N4 ﬁlm
+and provides high fabrication yield and ultra-low propagation loss
+(<3 dB/m). In addition, double-inverse nanotapers41 are incorporated
+for efﬁcient edge coupling to lensed ﬁbers. We next perform direct
+wafer bonding to the wafer with the Si3N4 photonic integrated circuit.
+One of the key advantages of the photonic Damascene process is that
+it includes a surface planarization step. However, direct bonding to
+the planarized surface is not possible due to long range topography.
+Therefore, we instead perform CMP on an additional SiO 2 interlayer
+that is deposited and subsequently bond the fabricated Si 3N4
+Damascene substrate to a commercially available LNOI wafer
+(NanoLN). The critical prerequisites for achieving high bonding yield,
+the surface roughness and topography, are measured prior to bond-
+ing. Atomic force microscopy (AFM) measurements over a range of a
+few microns reveal a root-mean-square (RMS) roughness of
+400 pm (Fig. 1e). It is equally important that the long-range topo-
+graphy be reduced to OðnmÞ over Oð100μmÞ. This is achieved with
+the interlayer silicon oxide that is deposited prior to CMP. The result
+is long-range topography not exceeding 4 nm over 300μm, as shown
+in Fig. 1e - even in the presence of the underlying Si 3N4 photonic
+integrated circuits. We found this roughness level to be suf ﬁciently
+low for direct wafer bonding. The donor and the acceptor wafer (the
+Si3N4 substrate and the LNOI wafer, respectively) are cleaned, and
+both are coated by atomic layer deposition (ALD) with a few nan-
+ometers of alumina (Al2O3). The wafers are then bonded and annealed
+at 250 ∘C to enhance the bonding strength. After optimization of the
+CMP treatment, we have successfully bonded several wafers, includ-
+ing whole 100 mm LNOI wafers, with excellent yield - no bonding
+defects except at the very edge of the wafer, where several areas of a
+few μm2 were debonded. The use of standard cleanroom techniques
+combined with the high bonding yield makes our processing efﬁcient
+for the future large-scale LNOI integration with higher throughput
+compared to the state-of-the-art heterogeneous die-level lithium
+niobate bonding approaches. A scanning electron microscope image
+(Fig. 1f) of a cross-section of the layer structure reveals clean bonding
+results.
+To illustrate the versatility, lithographic precision, complexity,
+and yield of the hybrid platform, we design a reticle with various
+devices. Figure 2es h o w st h ed e s i g nl a y o u to ft h eS i3N4 photonic
+integrated circuits for a 100 mm wafer; it contains nine ﬁelds with 16
+chips each – in total, more than 100 chips with dimensions of
+5 mm × 5 mm. The reticle includes chips with different types of devices:
+(1) microresonators with a free spectral range (FSR) of either 100 GHz
+or 21 GHz, the former being used for electro-optic comb generation;
+(2) photonic molecules consisting of a pair of coupled
+microresonators each with a FSR of 50 GHz, as used for microwave-
+optical conversion schemes; and (3) waveguides with a length of sev-
+eral centimeters for supercontinuum generation. Finite-element-
+method simulations (see Fig. 1i) indicate that, for the waveguide and
+wafer parameters used in this design, the optical mode participation
+factor for LiNbO3 at the telecommunication wavelength of 1550 nm is
+Γ =
+RR
+LiNbO3 ∣E∣2dS=RRΩ∣E∣2dS = 12%. For a separate fabrication run wedesign photonic circuits with straight waveguides and multiple adia-
+batic transitions between silicon nitride and hybrid optical mode
+having larger (38–55%) mode participation in lithium niobate due to a
+different waveguide aspect ratio compared to the previous low-
+participation design (cf. Methods). To demonstrate the electro-optic
+capabilities of the heterogeneously integrated LiNbO 3 photonic cir-
+cuits, we deposit either tungsten or gold electrodes on top of the
+LiNbO3 adjacent to the waveguides with an electrode-electrode gap of
+6 μm. Figure 1h shows the performance of a phase modulator, with a
+length of 4 mm (device image in Fig. 1g) and a con ﬁnement of 38%.
+Measuring the phase shift with the use of a Mach-Zehnder inter-
+ferometer, we extract a Vπ value of 22 V, which corresponds to a V πL
+product of approximately 8.8 V ⋅ cm (blue line). By reducing the
+Si3N4waveguide width (and therefore increasing the mode participa-
+tion in the LiNbO 3 layer up to 52%) and decreasing the distance
+between electrodes down to 5.5 μm, we improve the electro-optic
+performance even further and achieve a V πL ≃ 6V ⋅ cm (red line),
+however at the expense of optical losses (cf. SI section IV).
+To measure the linear optical loss, evanescent coupling proper-
+ties, and group velocity dispersion (GVD) of the hybrid structures, we
+perform broadband frequency-comb-assisted spectroscopy42 of mul-
+tiple microresonators across the entire wafer with three different
+external-cavity diode lasers covering the wavelength ranges of
+1260–1360 nm, 1355–1505 nm, and 1500–1630 nm. The intrinsic qual-
+ity factors of individual 100-GHz microring resonators reach up to
+Q =3×1 0 6, while the 50-GHz photonic dimers (i.e., coupled micror-
+ings) and 21-GHz single rings exhibit even higher quality factors up to
+Q =4 . 5×1 06. The latter corresponds to a linear propagation loss of
+8.5 dB/m. We observe an absorption peak at approximately 1420 nm
+(207 THz), which we associate with an overtone of OH-bond vibrations
+in lithium niobate 43,44.A ss h o w ni nF i g . 2g, optical losses rise with
+increasing optical frequency. We associate this dependency with
+increased whispering-gallery (radiation) loss as the mode shifts into
+the LiNbO3 thin ﬁlm at higher frequencies and becomes less conﬁned
+(see Fig. 2f). For the same reason, we observe nearly uniform evanes-
+cent coupling of optical microresonators over a span of 55 THz. The
+layout in Fig. 2e is labeled with the most probable linewidth measured
+for 21-GHz microresonators in various regions, indicating the degree of
+variation across the wafer (see Supplementary Information). These
+results not only demonstrate high yield and wafer-scale fabrication but
+i n c l u d es o m eo ft h eh i g h e s tq u a l i t yf a c t o r sa c h i e v e dt od a t ew i t h
+integrated LiNbO3 devices. Notably, the Qs reported here are not iso-
+lated values, as in prior work on ridge resonators9, but are consistently
+high, i.e., we measure hundreds of resonances with Q above 4 × 106
+(linewidth below 50 MHz), as shown in Fig. 2h. Our hybrid platform
+also offers the possibility of dispersion engineering; the dispersion can
+be adjusted by varying the Si 3N4 waveguide geometry or the LiNbO3
+thickness. In this work, we designed the structure to work in the near-
+zero GVD regime advantageous for broadband optical frequency
+comb generation. As shown in Fig.2d for a microresonator with a FSR
+of 100 GHz, the measured integrated microresonator dispersion (Dint)
+only varies by 15 GHz over an optical bandwidth of 55 THz. The pre-
+sented design demonstrates an example of devices that are uniformly
+coupled over a broad frequency range and, at the same time, experi-
+ence ﬂat integrated dispersion withD2/2π of O(100 kHz). Note thatﬂat
+and anomalous dispersion can be achieved for the waveguide conﬁg-
+uration with low participation in LiNbO 3 (950 nm waveguide thick-
+ness), while for the electro-optic con ﬁguration (600 nm waveguide
+Article https://doi.org/10.1038/s41467-023-39047-7
+Nature Communications|         (2023) 14:3499 3
+
+===== PDF PAGE 4 =====
+thickness) the dispersion is strongly normal for any waveguide width.
+The trade-off between dispersion engineering and electro-optic
+interaction strength is a question of speci ﬁcd e s i g n sf o rs p e c iﬁc
+experiments.
+Efﬁcient input coupling from an opticalﬁber to the photonic chip
+is paramount for numerous applications. For air-cladded LiNbO3 ridge
+waveguides, inverse tapers lead to ﬁber-chip edge-coupling losses of
+5–10 dB per facet unless complicated multi-layer etching is used27,45,46.
+This is due to the signiﬁcant mode mismatch between the lensedﬁber
+mode (typically circular with about 2.5 μm diameter) and the asym-
+metric mode of partially etched air-cladded ridge waveguide struc-
+tures. Some recent work on integrated LiNbO3 devices demonstrated
+the possibility of using embedded silicon edge-couplers to overcome
+this challenge17. In our case, the geometrical mode pro ﬁle mismatch
+w o u l dl e a dt os i g n iﬁcant coupling loss if the LiNbO3 layer remained on
+top of underlying Si3N4 inverse tapers. Hence, we remove the LiNbO3
+f r o mt h ec o u p l i n gr e g i o n sa n dr e l yo ns t a n d a r dD a m a s c e n eS i3N4
+inverse tapers41. While this provides an efﬁcient input coupling, there
+remains the challenge of the transition between the regions with and
+without LiNbO3. To address this issue, we designed and implemented
+adiabatic tapers in the LiNbO3 layer, as shown in Fig. 3c. The inverse
+tapers are 100μm long with a tip width of 500 nm and a ﬁnal width of
+10 μm. Both ﬁlm removal and etching of the tapers are done in a single
+fabrication step using argon ion-beam etching with a photoresist etch
+mask. Crucially, all the functional photonic components do not
+depend on the etching of the LiNbO3 tapers, which are employed only
+at mode transition regions and which, due to the short taper length,
+does not require low roughness. We thus keep the LiNbO 3 layer
+unprocessed for all the photoniccomponents, where both roughness
+and precise alignment are critical to achieving low optical losses.
+To measure the efﬁciency of the adiabatic transitions and remove
+the ambiguity associated with the ﬁber-chip coupling loss from the
+measurement, we designed an experiment in which we introduce
+multiple breakouts on straight waveguides, where the optical mode
+experiences transitions from Si3N4 waveguides into the hybrid Si3N4-
+LiNbO3 mode and back, as depicted in Fig. 3b. We fabricated wave-
+guides with two, four, six, and 10 transitions (input/output tapers and
+zero, one, two, and four breakouts, respectively) to determine the
+increase in loss due to each transition. Figure 3d shows the results of
+these measurements. As a reference, we compare them with straight
+interfaces (schematic in Fig.3e). As can be seen in Fig.3f, each straight
+transition leads to approximately 1 dB loss, whereas the tapered input/
+output behaves in this measurement as a virtually lossless transition.
+For the case of the tapered transitions, we observe approximately
+0.8 dB additional loss for ten interfaces, as shown in Fig. 3d. Con-
+sidering the statistical uncertainty in the measurements, we deduce a
+70 MHz
+45 MHz
+65 MHz
+80 MHz 45 MHz
+c
+d
+ef
+Bonded area
+b
+a
+190 200 210 220 230
+Frequency, THz
+0
+50
+100
+150
+200
+250κ/2π, MHz60
+40
+20
+150 200 250 300
+Frequency, THz
+Γ, %
+100 GHz
+κ /2π, MHz
+0 100 200
+200
+150
+100
+50
+0
+g
+05 0 1 0 0
+100
+50
+0
+κ /2π, MHz
+Wavelength, nm
+0
+0.2
+0.4
+0.6
+0.8
+1
+Norm. transmission
+1600 1550 1500 1450 1400 1350 1300
+185 190 195 200 205 210 215 220 225 230 235
+Frequency, THz
+-10
+-5
+0
+5
+Dint/2π, GHz
+-0.5 0 0.50
+0.5
+1
+f - 184 THz, GHz
+-1 1
+- 0.5 GHz
+κ /2π = 80 MHz
++0.5 GHz
+(8.5 dB/m)
+(8.5 dB/m)
+0 50 1000
+100
+200
+Occurence
+21 GHz
+κ /2π, MHz
+h
+D /2π = 102.5 GHz
+Dispersion fit
+D /2π = 504.2 kHz
+D /2π = -7.02 kHz
+Fig. 2 | Optical loss measurements. a Photograph of a 3-inch LiNbO3 wafer fully
+bonded to a 4-inch photonic Si3N4 Damascene wafer.b Photograph of an integrated
+photonic chip (5 mm × 5 mm size) with electrodes.c Broadband transmission
+measurements of a ring resonator with a FSR of 100 GHz showing ﬂat coupling of
+resonances for wavelengths from 1260 nm to 1630 nm.d Extracted integrated
+dispersion of the ring resonator. The inset shows an expanded view of one of the
+modes at 184 THz with amplitude modulation sidebands at 500 MHz and the
+correspondingﬁtting curve. e Wafer map with average linewidth indicated for the
+ring resonators with a FSR of 21 GHz used as a reference.f Simulated optical mode
+conﬁnement in LiNbO3 as a function of optical frequency. Insets show typical mode
+proﬁles. The grey-shaded area represents the range measured.g Loaded (red),
+intrinsic (green), and external coupling (blue) linewidth of a 21-GHz microring (F6,
+see Supplementary Informaton).h The measured linewidth of three types of
+devices on the wafer accumulated over a measurement bandwidth of 55 THz.
+Article https://doi.org/10.1038/s41467-023-39047-7
+Nature Communications|         (2023) 14:3499 4
+
+===== PDF PAGE 5 =====
+transition loss of <0.1 dB per taper. Note that the presented results are
+achieved with the high-participation waveguide con ﬁguration
+(600 nm Si3N4 thickness).
+The lithographic precision of the Si 3N4 photonic circuit layer
+provides our heterogeneous integration approach with versatiliy and
+robustness, as conﬁrmed by the implementation of a W-shaped 3 dB
+splitter/coupler47 (see Fig. 3g) that uses the hybrid Si3N4-LiNbO3 mode
+but is de ﬁned solely by underlying Si 3N4 inverse tapers. Splitters are
+important components for many optical devices, such as electro-optic
+modulators, optical networks, and lasers based on re ﬂective semi-
+conductor optical ampliﬁers. The elegance of this type of splitter is in
+its simplicity of design. Due to the presence of the LiNbO3 slab and the
+single-mode nature of our hybrid waveguides, the optical mode is
+adiabatically transferred from the input arm to the output arms. We
+make the tapered sections 100μm long, ensuring a small footprint for
+integrated components exploiting this design. Transmission mea-
+surements of the device reveal aﬂat response, with power asymmetry
+between the two arms not exceeding 1.7 dB and on-chip insertion loss
+not exceeding 1 dB in the 1500–1620 nm wavelength range (Fig. 3h).
+To demonstrate the electro-optic performance achievable with
+the hybrid LiNbO 3 microresonators, we generate electro-optic fre-
+quency combs in microresonators with a FSR of 21 GHz pumped
+resonantly in the telecommunications C-band. We apply a high-power
+(40 dBm) microwave signal with a frequency of 20.97 GHz across the
+integrated electrodes such that microwave-induced sidebands are
+resonantly enhanced (Fig. 4a, b). As only 12% of the optical mode is
+conﬁned inside the lithium niobate, the phase modulation amplitude
+at 40 dBm injected microwave power is approximately 0.14 π (see
+Supplementary Information section VII). The electro-optic coupling is
+enhanced due to the device ’s high-quality factor and ﬂat dispersion.
+We observe around 60 sidebands within a 25 dB span, as depicted in
+Fig. 4c. We also make use of the previously mentioned homogeneous
+coupling of our hybrid devices at optical wavelengths ranging from
+1260 nm to 1630 nm to generate electro-optic combs at ﬁve different
+pump wavelengths (1290 nm, 1345 nm, 1500 nm, 1550 nm, and
+1625 nm) with a single device (Fig. 4d).
+According to the simulations presented in Supplementary Infor-
+mation section IV and the measurements of 4 mm-long phase mod-
+ulators with 38% mode participation in LiNbO3, the geometry can be
+optimized for maximum electro-optic efﬁciency with a characteristic
+Vπ ⋅ L product comparable to (2x larger than) the performance of X-cut
+ridge-waveguide platforms16 with similar electrode-induced loss. In
+ridge waveguides, most of the electro-optic interaction occurs not in
+the ridge itself, but in the slab layer, where the modulating electricﬁeld
+is an order of magnitude stronger. Therefore, the ridge waveguides
+and hybrid waveguides are conceptually similar in terms of electro-
+optic interactions (i.e., the role of the slab in ridge waveguides is being
+taken over by the bonded LiNbO3 layer in our hybrid structure). Similar
+studies on optimization of electro-optic performance of hetero-
+geneously integrated LiNbO3 devices can also be found elsewhere32.A s
+a further example of the electro-optic capabilities, we fabricate pho-
+tonic dimers, which are known building blocks for quantum-coherent
+transducers based on cavity electro-optics19,48,49.F i g u r e4gs h o w st h e
+mode hybridization in the system as a function of the applied DC
+10 um
+a b
+c d
+e
+Tapered transition
+500 um
+100 um
+3 dB splitter
+Straight transition
+h
+f
+g
+1500 1520 1540 1560 1580 1600 1620
+Wavelength, nm
+-8
+-6
+-4Norm. trans., dB2 tapers 4 tapers 6 tapers 10 tapers 2 straight
+<0.8 dB
+1500 1520 1540 1560 1580 1600 1620
+Wavelength, nm
+-14
+-10
+-6Norm. trans., dB2 tapers 2 straight 4 straight 6 straight
+approx. 2 dB
+1500 1520 1540 1560 1580 1600 1620
+Wavelength, nm
+-10
+-8
+-6Norm. trans., dBPort 1 Port 2 Port 1 + 2 Reference
+<1 dB
+Fig. 3 | Adiabatic mode transitions and optical splitters. a False-colored SEM
+image of a LiNbO3 taper fabricated to make a low loss optical mode transition from
+ap u r e l yS i3N4waveguide to the hybrid Si3N4-LiNbO3waveguide. b Optical micro-
+scope image of a chip used to estimate the performance of interface tapers. Hor-
+izontal dotted lines mark waveguides with two (blue), four (red), six (green), and
+ten interface transitions (purple). Ten transitions induce only 0.8 dB total loss. The
+inset shows an expanded view of a breakout region. c Schematic of a tapered
+(adiabatic) interface transition.d Transmission measurements of waveguides with
+breakouts as described inb as well as a typical straight (non-adiabatic) transition for
+comparison (orange line).e Schematic of a straight (non-adiabatic) interface
+transition. f Transmission measurements of waveguides with straight transition
+breakouts.g Optical image, simulation, and schematic of a W-type 3 dB splitter. The
+geometry is deﬁned by the underlying Si3N4 layer.h Transmission measurements of
+two ports of the splitter together with the transmission of a straight waveguide as
+reference.
+Article https://doi.org/10.1038/s41467-023-39047-7
+Nature Communications|         (2023) 14:3499 5
+
+===== PDF PAGE 6 =====
+voltage. We observe frequency tuning of 30 MHz/V when a DC voltage
+is applied to one of the rings. Moreover, the precise and mature fab-
+rication of the Si 3N4 waveguides enables the creation of high-Q pho-
+tonic dimers exhibiting broadband normal mode splitting even at
+zero-bias (see Fig. 4f–h). The presence of avoided mode crossings for
+the symmetric supermode (lower frequency) is due to interaction with
+higher order modes, which is common with the photonic dimer
+conﬁguration50. In one last experiment exploiting the χ(2) nonlinearity
+of the LiNbO3, we perform supercontinuum generation in the hybrid
+waveguides. We observe octave-spanning supercontinuum generation
+mediated by the χ(3) nonlinearity, together with simultaneous second-
+harmonic generation due to the optical ﬁeld in the LiNbO 3, allowing
+direct measurement of the carrier-envelope offset frequency of the
+femtosecond pulse laser used as a pump. The details of this experi-
+ment can be found in the Supplementary Information section VIII.
+To conclude, we have demonstrated a hybrid Si 3N4-LiNbO3 plat-
+form for photonic integrated circuits using direct wafer-scale bonding
+that endows the mature low-loss Si 3N4 technology with the second-
+order nonlinearity (χ(2) /P o c k e l se f f e c t )o fL i N b O3. The heterogeneous
+integration preserves the precise lithographic control, low propaga-
+tion loss, and ef ﬁcient ﬁber-to-chip coupling of the underlying Si3N4
+waveguides for use in a variety of important photonic building blocks.
+We have also presented a design for the transition from Si 3N4 wave-
+guides to hybrid Si3N4-L i N b O3 waveguides with a measured insertion
+loss not exceeding 0.1 dB per interface. The ability to achieve low-loss
+transitions is essential for the realization of complex devices,
+providing a bridge between passive silicon nitride photonics and
+electro-optic devices. We achieve a V πL product value of approxi-
+mately 8.8 V⋅ cm for the phase modulators (single-arm) in an electrode
+conﬁguration with negligible induced loss. To the best of our knowl-
+edge, this is the ﬁrst time a heterogeneously integrated LiNbO3 pho-
+tonic platform combines all the bene ﬁcial features of Si 3N4 PICs at
+wafer scale. A comparison of the simultaneously achieved desirable
+features is given in Supplementary Table 1. The electro-optic perfor-
+mance depends on the optical mode con ﬁnement in the LiNbO3 slab
+layer and can reach levels comparable to that of ridge waveguide
+structures while keeping propagation losses independent of the
+quality of the LiNbO 3 etching. Possible applications of our platform
+include photonic switching networks for neuromorphic or quantum
+computing, devices for quantum state transduction from microwave
+to optical photons, integrated electro-optic frequency comb sources,
+on-chip generation of second-harmonic and squeezed light, as well as
+high-speed electro-optic devices for optical communications or
+rapidly tunable, low-noise lasers.
+Methods
+Fabrication
+The schematics for all the fabrication steps taken are presented in
+Supplementary Figure 1. After theﬁrst CMP process, the surface is not
+yet ready for wafer bonding: In order to clean the silica particles from
+the CMP slurry, a short dip in buffered hydro ﬂuoric acid (BHF) is
+performed. This generates some t opography between the silicon
+1630 nm
+Wavelength, nm
+1345 nm
+1500 1501 1502
+1500 nm
+Wavelength, nm
+20 dB/div
+1289 1290 1291
+1290 nm
+20 dB/div
+ω ωωω ω
+ΩΩΩΩ
+1546 1548 1550 1552 1554 1556 1558
+Wavelength, nm
+-60
+-50
+-40
+-30
+-20
+-10
+0
+Power, dBm
+ Ω = 20.97 GHz β = 0.14π
+ab
+cd
+fe
+Norm. transmission
+1.00
+0.96
+0.92
+0.88
+Frequency - 193 THz, GHz
+0-2-4 4 2
+QS=2.26 x 10 QAS=3.97 x 10
+Δω/2π = 4.6 GHz
+g
+V
+h
+Norm. trans.
+0.7
+1
+Frequency, THz190185 195 200
+Dint/2π, GHz-1
+0
+-2
+No voltage applied
+No voltage applied
+g
+ω ω δ(V)
+Δω(V)
+1300 1350 1400 1450 1500 1550 1600-10
+-5
+0
+5
+Wavelength, nm
+Dint/2π, GHz
+CW pump
+FPC
+MWAMWG
+2 mm
+OSA
+30 MHz ⁄ V
+Norm. trans.
+1.0
+0.7
+0-100 100
+DC voltage, V
+0
+-2
+-4
+-6
+2
+4Laser detuning, GHz
+1
+S AS
+S-mode
+AS-mode
+Fig. 4 | Electro-optic frequency comb generation and tunable photonic dimers.
+a Experimental setup for electro-optic frequency comb generation. MWG - micro-
+wave generator, MWA - microwave ampliﬁer, OSA - optical spectrum analyzer.
+b Mode coupling schematic and integrated dispersion of the device.c Measured
+optical spectrum of the generated electro-optic comb with a central frequency of
+1552 nm. The dashed line corresponds to numerical simulations with phase mod-
+ulation amplitude β =0 . 1 4π. d Examples of electro-optic frequency combs
+generated at four other pump wavelengths.e Photonic dimer image and illustration
+of mode hybridization.f Splitting of high-Q resonances in a photonic dimer without
+additional biasing. S - symmetric supermode, AS - antisymmetric supermode.g DC
+tuning of the photonic dimer mode hybridization, corresponding to linear tuning
+of around 30 MHz/V for a single mode.h Echelle-type spectrogram of the photonic
+dimer transmission, showing mode hybridization over a broad scanning range.
+Article https://doi.org/10.1038/s41467-023-39047-7
+Nature Communications|         (2023) 14:3499 6
+
+===== PDF PAGE 7 =====
+nitride structures and the surrounding silicon oxide cladding. To
+obtain a bonding-ready surface, an interlayer of a few hundred nan-
+ometers of silicon oxide is deposited by LPCVD and subsequently
+polished down and planarized. As described in the main text, after this
+step, the roughness and long-range non-uniformity are low enough for
+bonding. The remaining interlayer thickness is about 100 nm. More-
+over, reﬂectometry measurements revealed that the thickness varia-
+tion of the interlayer was about 5 nm over the entire wafer. In order to
+bond the LNOI wafer, the surface of both wafers is cleaned, and a few
+nanometers alumina are deposited by ALD on both of them. The
+wafers are then brought into contact. To increase the bonding
+strength, the bonded wafers are annealed for several hours at 250 ∘C.
+After bonding, the Si of the LNOI carrier is removed by grinding and
+tetramethylammonium hydroxide. The buried oxide of the LNOI car-
+r i e ri sr e m o v e dw i t hB H F .T u n g s t e ni st h e ns p u t t e r e do n t ot h eb o n d e d
+lithium niobate and patterned into electrodes with ﬂuorine-based
+reactive ion etching (RIE). The next step is to pattern the bonded
+lithium niobate thin ﬁlm. The objective here is two-fold: remove the
+LiNbO3 from the chip facets and fabricate tapers to ensure a smooth
+transition in the waveguide as discussed in the main text. To this end, a
+SiO2 protection layer isﬁrst sputtered on the LiNbO3 surface. Ion beam
+etching is then employed with a photoresist etch mask to etch both the
+SiO2 protective layer and the LiNbO3, leaving only a slab of less than
+50 nm thickness. The etching is performed with an argon ion beam
+impinging at an angle of 30 ∘ while the wafer is rotating. In order to
+reduce the accumulation of sputtered material during etching, the
+photoresist mask is re ﬂown at 130 ∘Cf o r3 ’30” after exposure and
+development. After etching and removal of the photoresist, the sput-
+tered material is removed by wet etching in a concentrated solution of
+ammonia and hydrogen peroxide heated to 85∘C. During this cleaning,
+the surface of the LiNbO3 thin ﬁlm is protected by the SiO2 layer. After
+cleaning, the SiO2 layer can be removed using a BHF solution. In this
+process step, the thin remaining LiNbO3 slab acts as a protective layer
+to prevent the BHF from etching the interlayer covering the Si 3N4
+waveguides and undercutting the LiNbO3 tapers. To release the chips,
+the edges are de ﬁned by dry-etching the SiO2 cladding with ﬂuorine-
+based chemistry, and then further down into the Si carrier using the
+Bosch process. This ensures a relatively smooth chip facet that does
+not require further polishing. The chips are then separated by grinding
+the wafer down to the etched depth from the backside.
+Waveguide geometry
+The X-cut LNOI wafer used in the work is provided by NanoLN, with a
+LiNbO3 thickness of 300 nm. We use two con ﬁgurations of optical
+waveguides: 950 nm-thick Si 3N4 (wafer D67b01, low-participation
+regime) and 600 nm-thick Si 3N4 (wafer D8812, high-participation
+regime), and keep an interlayer SiO2 layer of about 100 nm thickness.
+The waveguide width ranges from 1.0–2.0 μm.
+Transmission calibration
+The absolute ﬁber-to-ﬁber transmission measurements are done in
+two steps as depicted in Supplementary Fig. 3. In the ﬁrst step we
+couple the light into the chip with lensed ﬁbers and record the trans-
+mission using a photodetector. To eliminate any uncertainty in input
+laser power we split the signal and track it directly, using an additional
+photodiode. Then we connect the input and output arms of the setup
+directly using a ﬁber patch cord. By recording the same metrics for a
+directly connected patch cord we are able to normalize the photonic
+chip transmission measurements.
+Data availability
+Data used in this study are available from the corresponding author
+upon request. Data used to produce the plots within this paper is
+available on Zenodo at https://doi.org/10.5281/zenodo.7781982.
+Code availability
+Code used in this study are available from the corresponding author
+upon request. Code used for the EO comb simulations is available on
+GitHub at github.com/ElKosto/PyCORe.
+References
+1. Agrell, E. et al. Roadmap of optical communications. J. Optics 18,
+063002 (2016).
+2. Xu, Q., Schmidt, B., Pradhan, S. & Lipson, M. Micrometre-scale
+silicon electro-optic modulator.Nature 435,3 2 5–327 (2005).
+3. Maram, R., Kaushal, S., Azaña, J. & Chen, L. R. Recent trends and
+advances of silicon-based integrated microwave photonics.
+Photonics 6,1 3( 2 0 1 9 ) .
+4. Ogiso, Y. et al. Over 67 GHz Bandwidth and 1.5 v V π InP-Based
+Optical IQ Modulator with n-i-p-n Heterostructure.J. Lightwave
+Technol. 35,1 4 5 0–1455 (2017).
+5. Witzens, J. High-Speed Silicon Photonics Modulators. Proc. IEEE
+106,2 1 5 8–2182 (2018).
+6. Poberaj, G., Hu, H., Sohler, W. & Günter, P. Lithium niobate on
+insulator (lnoi) for micro-photonic devices.Laser Photonics Rev. 6,
+488–503 (2012).
+7. Zhu, D. et al. Integrated photonics on thin- ﬁlm lithium niobate.Adv.
+Opt. Photon. 13,2 4 2–352 (2021).
+8. Krasnokutska, I., Tambasco, J.-L. J., Li, X. & Peruzzo, A. Ultra-low loss
+photonic circuits in lithium niobate on insulator.Opt. Express 26,
+897 (2018).
+9. Zhang, M., Wang, C., Cheng, R., Shams-Ansari, A. & Lon čar, M.
+Monolithic ultra-high-q lithiumniobate microring resonator.Optica
+4,1 5 3 6–1537 (2017).
+10. Luke, K. et al. Wafer-scale low-loss lithium niobate photonic inte-
+grated circuits.Opt. Express 28, 24452 (2020).
+1 1 . D e s i a t o v ,B . ,S h a m s - A n s a r i ,A . ,Z h a n g ,M . ,W a n g ,C .&L o nčar, M.
+Ultra-low-loss integrated visible photonics using thin-ﬁlm lithium
+niobate. Optica 6,3 8 0–384 (2019).
+12. Zhang, M. et al. Broadband electro-optic frequency comb genera-
+tion in a lithium niobate microring resonator.Nature 568,
+373–377 (2019).
+13. Hu, Y. et al. Recon ﬁgurable electro-optic frequency shifter.Arxiv
+http://arxiv.org/abs/2005.09621.( 2 0 2 0 ) .
+14. Shao, L. et al. Non-reciprocal tr ansmission of microwave acoustic
+waves in nonlinear parity–time symmetric resonators.Nat. Electron.
+3,2 6 7–272 (2020).
+15. Sohn, D., Örsel, O. E. & Bahl, G. Electrically driven linear optical
+isolation through phonon mediated autler-townes splitting.arXiv
+preprint arXiv:2104.04803(2021).
+16. Wang, C. et al. Integrated lithium niobate electro-optic modulators
+operating at CMOS-compatible voltages.Nature 562,
+101–104 (2018).
+17. He, M. et al. High-performance hybrid silicon and lithium niobate
+Mach–Zehnder modulators for 100 Gbit s -1 and beyond. Nat. Pho-
+tonics 13,3 5 9–364 (2019).
+1 8 . L a m b e r t ,N .J . ,R u e d a ,A . ,S e d l meir, F. & Schwefel, H. G. L. Coherent
+Conversion Between Microwave and Optical Photons—An Over-
+view of Physical Implementations.Adv. Quantum Technol.3,
+1900077 (2020).
+19. Javerzac-Galy, C. et al. On-chip microwave-to-optical quantum
+coherent converter based on a superconducting resonator
+coupled to an electro-optic microresonator. Phys. Rev. A 94,
+1–5 (2016).
+20. Wang, J., Sciarrino, F., Laing, A. & Thompson, M. G. Integrated
+photonic quantum technologies.Nature Photonicshttps://doi.org/
+10.1038/s41566-019-0532-1(2019).
+21. Yuan, L., Lin, Q., Xiao, M. & Fan, S. Synthetic dimension in photonics.
+Optica 5,1 3 9 6( 2 0 1 8 ) .
+Article https://doi.org/10.1038/s41467-023-39047-7
+Nature Communications|         (2023) 14:3499 7
+
+===== PDF PAGE 8 =====
+22. Hu, Y., Reimer, C., Shams-Ansari, A., Zhang, M. & Loncar, M. Reali-
+zation of high-dimensional frequency crystals in electro-optic
+microcombs.Optica 7, 1189 (2020).
+2 3 . Y u ,M . ,D e s i a t o v ,B . ,O k a w a c h i ,Y . ,G a e t a ,A .L .&L o nčar, M. Coherent
+two-octave-spanning supercontinuum generation in lithium-
+niobate waveguides.Opt. Lett. 44, 1222 (2019).
+24. Kanter, G. et al. Squeezing in a LiNbO3 integrated optical wave-
+guide circuit. Opt. Express 10,1 7 7( 2 0 0 2 ) .
+25. Lu, J. et al. Ultralow-threshold thin- ﬁlm lithium niobate optical
+parametric oscillator.Optica 8,5 3 9( 2 0 2 1 ) .
+26. Wang, C. et al. Monolithic lithium niobate photonic circuits for kerr
+frequency comb generation and modulation.Nat. Commun. 10,
+978 (2019).
+27. He, L. et al. Low-loss ﬁber-to-chip interface for lithium niobate
+photonic integrated circuits.Opt. Lett. 44,2 3 1 4( 2 0 1 9 ) .
+28. Ying, P. et al. Low-loss edge-coupling thin- ﬁlm lithium niobate
+modulator with an efﬁcient phase shifter.Opt. Lett.46, 1478 (2021).
+29. Weigel, P. O., Valdez, F., Zhao, J., Li, H. & Mookherjea, S. Lightwave
+circuits in lithium niobate through hybrid waveguides with silicon
+photonics.Sci. Rep. 6, 012001 (2016).
+30. Rao, A. et al. High-performance and linear thin-ﬁlm lithium niobate
+mach–zehnder modulators on silicon up to 50 ghz. Opt. Lett. 41,
+5700–5703 (2016).
+31. Jin, S., Xu, L., Zhang, H. & Li, Y. Linbo3 thin- ﬁlm modulators using
+silicon nitride surface ridge waveguides.IEEE Photonics Technol.
+Lett. 28,7 3 6–739 (2016).
+32. Weigel, P. O., Valdez, F., Zhao, J., Li, H. & Mookherjea, S. Design of
+high-bandwidth, low-voltage and low-loss hybrid lithium niobate
+electro-optic modulators.J. Phys.: Photonics 3,0 1 2 0 0 1( 2 0 2 0 ) .
+33. Boynton, N. et al. A heterogeneously integrated silicon photonic/
+lithium niobate travelling wave electro-optic modulator.Opt.
+Express 28, 1868 (2020).
+34. Chang, L. et al. Heterogeneous integration of lithium niobate and
+silicon nitride waveguides for wafer-scale photonic integrated cir-
+cuits on silicon. Opt. Lett. 42,8 0 3–806 (2017).
+35. Ahmed, A. N. R., Shi, S., Zablocki, M., Yao, P. & Prather, D. W. Tun-
+able hybrid silicon nitride and thin-ﬁlm lithium niobate electro-optic
+microresonator.Opt. Lett. 44,6 1 8–621 (2019).
+36. Komljenovic, T. et al. Photonic Integrated Circuits Using
+Heterogeneous Integration on Silicon. Proc. IEEE 106, 2246–2257
+(2018).
+37. Plößl, A. & Kräuter, G. Wafer direct bonding: tailoring adhesion
+between brittle materials. Mater. Sci. Eng.: R: Rep. 25,1 –88
+(1999).
+38. Matthias, T., Wimplinge, M., Pargfrieder, S. & Lindner, P. 3d process
+integration - wafer-to-waferand chip-to-wafer bonding.MRS Online
+Proc. Libr. 970, 408 (2011).
+39. Pfeiffer, M. H. P. et al. Photonic damascene process for low-loss,
+high-conﬁnement silicon nitride waveguides.IEEE J. Sel. Top.
+Quantum Electron.24,1 –11 (2018).
+40. Liu, J. et al. High-yield, wafer-scale fabrication of ultralow-loss,
+dispersion-engineered silicon nitride photonic circuits.Nat. Com-
+mun. 12, 2236 (2021).
+41. Liu, J. et al. Double inverse nanotapers for efﬁcient light coupling to
+integrated photonic devices.Opt. Lett. 43,3 2 0 0–3203 (2018).
+42. Liu, J. et al. Frequency-comb-assisted broadband precision spec-
+troscopy with cascaded diode lasers.Opt. Lett. 41, 3134 (2016).
+43. Schwesyg, J. R. et al. Suppression of mid-infrared light absorption in
+undoped congruent lithium niobate crystals.Opt. Lett. 35,
+1070–1072 (2010).
+44. Heinemeyer, U., Wengler, M. C. & Buse, K. Annihilation of the OH
+absorption due to domain inversion in MgO-doped lithium niobate
+crystals. Appl. Phys. Lett. 89,1 3–15 (2006).
+45. Mercante, A. J. et al. 110 GHz CMOS compatible thin ﬁlm LiNbO3
+modulator on silicon.Opt. Express 24, 15590 (2016).
+46. Hu, C. et al. High-ef ﬁcient coupler for thin-ﬁlm lithium niobate
+waveguide devices.Opt. Express 29,5 3 9 7–5406 (2021).
+4 7 . W a n g ,Y . ,G a o ,S . ,W a n g ,K .&S k aﬁdas, E. Ultra-broadband and low-
+loss 3 db optical power splitter based on adiabatic tapered silicon
+waveguides.Opt. Lett. 41,2 0 5 3–2056 (2016).
+48. Wade, M. T., Zeng, X. & Popovi ć, M. A. Wavelength conversion in
+modulated coupled-resonator systems and their design via an
+equivalent linearﬁlter representation.Opt. Lett. 40, 107 (2015).
+49. McKenna, T. P. et al. Cryogenic microwave-to-optical conversion
+using a triply resonant lithium-niobate-on-sapphire transducer.
+Optica 7,1 7 3 7–1745 (2020).
+50. Tikan, A. et al. Protected generation of dissipative Kerr solitons in
+supermodes of coupled optical microresonators.Sci. Adv. 8,
+eabm6982 (2022).
+Acknowledgements
+This work was supported by funding from the European Union Horizon
+2020 Research and Innovation Program under the Marie Sklodowska-
+Curie grant agreement No. 722923 (OMT) and No. 812818 (MICRO-
+COMB), as well as under the FET-Proactive grant agreement No. 732894
+(HOT). This work was also supported by the Swiss National Science
+Foundation under grant agreementNo. 176563 (BRIDGE) and 186364
+(QuantEOM), as well as by Contract HR0011-20-2-0046 (NOVEL) from
+the Defense Advanced Research Projects Agency (DARPA), Micro-
+systems Technology Ofﬁce (MTO). We thank the Operations Team of the
+Binnig and Rohrer Nanotechnology Center (BRNC), especially Diana
+Davila Pineda and Ronald Grundbacher, for their help and support.
+Silicon nitride substrates were fabricated in the EPFL center of Micro-
+NanoTechnology (CMi). J.R. acknowledges support from the SNSF via
+grant number 201923 (Ambizione). We also thank Aleksandr Tusnin for
+his help in numerical simulations.
+Author contributions
+P.S. and T.J.K. initiated the study and supervised the project; M.C.
+developed the idea and performed numerical analysis and design; A.R.,
+R.N.W., C.M. and J.L. developed the processes and fabricated the sam-
+ples with the assistance from S.H.; D.C. bonded the wafers; U.D., Y.P. and
+A.R. performed CMP; R.N.W. and V.S. developed adiabatic tapers etch-
+ing procedure; M.C., T.B., and M.A.A. performed the experiments and
+data analysis with the assistance of A.S., and J.R; M.C., R.N.W. and A.R.
+wrote the manuscript with contributions from all the authors.
+Competing interests
+T.J.K. is a co-founder and shareholder of LiGenTec SA and Luxtelligence
+SA, start-up companies engaged in making Si3N4 and LiNbO3 photonic
+chips available via foundry service.Other authors declare no competing
+interests.
+Additional information
+Supplementary informationThe online version contains
+supplementary material available at
+https://doi.org/10.1038/s41467-023-39047-7.
+Correspondenceand requests for materials should be addressed to
+Paul Seidler or Tobias J. Kippenberg.
+Peer review informationNature Communicationsthanks the anon-
+ymous, reviewer(s) for their contribution to the peer review of this work.
+Ap e e rr e v i e wﬁle is available.
+Reprints and permissions informationis available at
+http://www.nature.com/reprints
+Publisher’s note Springer Nature remains neutral with regard to jur-
+isdictional claims in published maps and institutional afﬁliations.
+Article https://doi.org/10.1038/s41467-023-39047-7
+Nature Communications|         (2023) 14:3499 8
+
+===== PDF PAGE 9 =====
+Open Access This article is licensed under a Creative Commons
+Attribution 4.0 International License, which permits use, sharing,
+adaptation, distribution and reproduction in any medium or format, as
+long as you give appropriate credit to the original author(s) and the
+source, provide a link to the Creative Commons license, and indicate if
+changes were made. The images or other third party material in this
+article are included in the article’s Creative Commons license, unless
+indicated otherwise in a credit line to the material. If material is not
+included in the article’s Creative Commons license and your intended
+use is not permitted by statutory regulation or exceeds the permitted
+use, you will need to obtain permission directly from the copyright
+holder. To view a copy of this license, visithttp://creativecommons.org/
+licenses/by/4.0/.
+© The Author(s) 2023
+Article https://doi.org/10.1038/s41467-023-39047-7
+Nature Communications|         (2023) 14:3499 9

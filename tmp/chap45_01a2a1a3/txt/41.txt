@@ -1,0 +1,1294 @@
+This work is licensed under a Creative Commons Attribution 4.0 License. For more information, see https://creativecommons.org/licenses/by/4.0/.
+This article has been accepted for publication in a future issue of this journal, but has not been fully edited. Content may change prior to final publication. Citation information: DOI
+10.1109/ACCESS.2019.2942215, IEEE Access
+ 
+VOLUME XX, 2017 
+1 
+Date of publication xxxx 00, 0000, date of current version xxxx 00, 0000. 
+Digital Object Identifier 10.1109/ACCESS.2017.Doi Number 
+A neural network processing method based on 
+self-assembly equipment for optical image 
+display standardization 
+Zilong Liu 1, Yiqin Jiang 1, Yuxiao Li 1, Jin Li2*, Zhuoran Li1, Shuguo Zhang 3,  
+Yusheng Lian4,  and Ruping Liu4 
+1Optic Division, National Institute of Metrology; Beijing, 100029, China 
+2Photonics and Sensors Group, Department of Engineering, University of Cambridge; Cambridge, cb3 0fa, UK 
+3State grid beijing electric power company training center; Beijing, 100041, China 
+4School of Printing and Packaging Engineering, Beijing Institute of Graphic Communication; Beijing, 102600, China 
+Corresponding author: Jin Li (e-mail: jl918@cam.ac.uk). 
+This work was supported in part by the National Natural Science Foundation of China(NSFC) under Grant 61875180, 61605012 and the National Key R&D 
+Program of China under Grant 2017YFF0205103. 
+ABSTRACT Optical image is a kind of important data for communication because it is a two or three 
+dimension data set to express communication information such as geographical signal, medical signal, 
+remote sensing signal, etc. Thus, how to express the optical image properly is critical for the 
+communication analytics. A new display method for optical image is described which is derived from the 
+concept-Grayscale Standard Display Function (GSDF) which has been defined in DICOM, a medical image 
+standard. The method analysis GSDF based on neural network processing which is different to DICOM. 
+And the training data are from a self-assembly Equipment in NIM which is a traceable optical display 
+equipment. Thus the method has common usage for all optical image display, exceeding medical image. 
+Furthermore, it is suitable for standardization because of the traceability. 
+INDEX TERMS optical image display   Grayscale Standard Display Function (GSDF)   neural network   
+standardization 
+I. INTRODUCTION 
+According 
+the 
+communication 
+technology 
+development, the signal is extended from one 
+dimension to high dimension. So image as a multi-
+dimension 
+data 
+is 
+suitable 
+to 
+express 
+the 
+communication data, especially optical image is used 
+more widely for visual usage [1-4]. But affected by the 
+difference in performance of display devices and the 
+environment, the same image will exhibit different 
+visual characteristics on different display devices, 
+which interferes with the interpretation of the image[5-
+7]. Different display effects may lead to misdiagnosis 
+and potential safety hazards, especially in industries 
+requiring results identification, such as medical 
+imaging, non-destructive flaw detection imaging, etc. 
+[8-10] Therefore, it is necessary to propose and 
+implement a display standard. 
+the Grayscale Standard Display Function (GSDF) 
+which 
+is 
+defined 
+in 
+Digital 
+Imaging 
+and 
+Communications in Medicine (DICOM, a medical 
+image standard, published by ACR-NEMA, a joint 
+committee of the American College of Radiology and 
+the National Electrical Manufacturers Association [11]) 
+provides a solution by mapping the grayscale to an 
+objective 
+quantitative 
+mechanism 
+of 
+a 
+given 
+luminance range. Specifically, the function establishes 
+the relationship between grayscale and brightness, 
+providing a standardized display specification for 
+grayscale images. Existing GSDF in DICOM is 
+currently widely used to calibrate medical image 
+display and printing devices as a display specification 
+[12-13]. Based on the nonlinear perceptual visual 
+characteristics of human eyes, a compromised GSDF 
+with a brightness of 0.05 cd/m2-4000 cd/m2 is given in 
+This work is licensed under a Creative Commons Attribution 4.0 License. For more information, see https://creativecommons.org/licenses/by/4.0/.
+This article has been accepted for publication in a future issue of this journal, but has not been fully edited. Content may change prior to final publication. Citation information: DOI
+10.1109/ACCESS.2019.2942215, IEEE Access
+ 
+VOLUME XX, 2017 
+1 
+the form of a higher-order logarithmic expression, 
+taking the image display characteristics in different 
+luminance ranges into account. 
+The existing GSDF in DICOM is limited for medical 
+image. It is not common for other application[14-16]. Therefore, 
+a common method of GSDF for all optical image is needed. 
+So a backpropagation neural network (BPNN) [17,18]method 
+of GSDF based on a traceable measurement equipment is 
+established for common usage. We experimented on a self-
+assembly grayscale standard display equipment to obtain 
+experimental data of high luminance range as a neural 
+network data set. Then a GSDF neural network model is 
+established by an optimized BP neural network algorithm, of 
+which the luminance range is 0.80 cd/m2-5000 cd/m2 as the 
+calculation mean square error (MSE) of the normalized data 
+is smaller than 10-3. It can provide a standardized display 
+specification for more grayscale images. Especially, the DLP 
+technology is used to established the experiment equipment. 
+As DLP is a digital technology, and GSDF is a  property of 
+grayscale which is a discrete parameter, so a digital 
+technology is very suitable to realize the discrete property. 
+That means the experiment data has the lowest uncertainty. 
+II. METHOD 
+Based on the human eye’s nonlinear perceptual 
+visual characteristics of nonlinear variation of contrast 
+sensitivity in bright and dark fields, the Barten model 
+that achieves linear perception in the overall range 
+was chosen to calculate contrast sensitivity in DICOM 
+3.14. 
+A 
+composite 
+function 
+between 
+contrast 
+sensitivity and luminance L , spatial frequency u , and 
+visual angle is established in the Barten model that 
+can be described as[19]  
+2
+0
+2
+2
+2
+0
+( )
+1
+( )
+2
+1
+1
+1
+(
+( ))(
+(
+) )
+(1
+( ))
+opt
+ext
+E
+E
+M
+u
+T
+S u
+k
+u
+u
+pI
+F u
+X
+X
+N
+
+=
+
++
++ 
++
++
+−
+      (1) 
+where the optical transfer function based on 
+Gaussian point-spread function is defined by[20]   
+               
+2
+2
+2
+( )
+u
+opt
+M
+u
+e 
+−
+=
+                        (2) 
+where σ is the radial standard deviation of the 
+point-spread function. d is the pupil diameter of the 
+human eye, which can be expressed as [21]  
+   
+2
+3
+2
+0
+(
+*
+)
+sph
+C
+d
+
+
+=
++
+                                   (3) 
+10
+4.6
+2.8tanh(0.4log (0.625 ))
+d
+L
+=
+−
+             (4) 
+where L is the luminance of an object. In a state 
+consistent with the nonlinear perception characteristics 
+of human eyes’, it is found that the system 
+characteristic curve shows an obvious logarithmic 
+characteristic for a simple image with a narrow 
+luminance 
+range, 
+as 
+well 
+as 
+a 
+strongly-bent 
+characteristic for a complex image with a wide 
+luminance range. To fit the curves of both features, the 
+high-order logarithmic structure is chosen as the 
+function structure in DICOM. The GSDF with a 
+luminance range of 0.05cd/m2-4000cd/m2 is represented 
+by [4] 
+2
+3
+4
+10
+2
+3
+4
+5
+ln( )
+(ln( ))
+(ln( ))
+(ln( ))
+log
+( )
+1
+ln( )
+(ln( ))
+(ln( ))
+(ln( ))
+(ln( ))
+a
+c
+j
+e
+j
+g
+j
+m
+j
+L j
+b
+j
+d
+j
+f
+j
+h
+j
+k
+j
++
++
++
++
+=
++
++
++
++
++
+      (5) 
+2
+3
+4
+10
+10
+10
+10
+5
+6
+7
+8
+10
+10
+10
+10
+( )
+log ( )
+(log ( ))
+(log ( ))
+(log ( ))
+(log ( ))
+(log ( ))
+(log ( ))
+(log ( ))
+j L
+A B
+L
+C
+L
+D
+L
+E
+L
+F
+L
+G
+L
+H
+L
+I
+L
+=
++
++
++
++
++
++
++
++
+           (6) 
+where j represents the just noticeable difference, 
+while L is the corresponding luminance. Other 
+parameters in Eqs. (5) and (6) are constant coefficients. 
+The GSDF curve in logarithmic coordinates is shown in 
+Fig.1(a). Since the subsequent experimental data is 
+plotted in linear coordinates, we convert it to linear 
+coordinates as shown in Fig.1(b). 
+ 
+(a)  
+(b) 
+FIGURE 1. GSDF curve in DICOM in two coordinates. (a) curve in 
+logarithmic coordinates, (b) curve in linear coordinates. 
+This work is licensed under a Creative Commons Attribution 4.0 License. For more information, see https://creativecommons.org/licenses/by/4.0/.
+This article has been accepted for publication in a future issue of this journal, but has not been fully edited. Content may change prior to final publication. Citation information: DOI
+10.1109/ACCESS.2019.2942215, IEEE Access
+ 
+VOLUME XX, 2017 
+1 
+It is proposed that a GSDF with monotonic 
+continuity and a single expression in the luminance 
+range of 0.05cd/m2-4000cd/m2 in the DICOM standard. 
+It can be seen that there are certain limitations. 1)As the 
+receiving terminal of the image is replaced by the 
+detector, the distinguishable luminance area is greatly 
+increased, which means that the upper limit of the 
+display luminance exceeds 4000cd/m2; 2) there is no 
+traceability analysis on measurement devices and 
+methods; 
+3)It 
+is 
+described 
+by 
+the 
+traditional 
+mathematical expression of a single structure in the 
+whole luminance area, which increases the visual error 
+of nonlinear perception to some extent. 
+To solve these problems, a neural network 
+processing method is established. The key of this 
+method is the training data. A digital grayscale 
+generation equipment named DGGE is established to 
+provide the training data for the BPNN method. 
+DGGE used digital light process (DLP) technology to 
+match the GSDF digital level as shown in Fig.2. Every 
+department of DGGE including light source 、
+detector、DMD(Digital Micromirror Device)controller 
+、optics 
+components 
+can 
+be 
+calibrated 
+by 
+corresponding references in NIM(National Institute of 
+Metrology, China). So the training data from DGGE is 
+precise and common. That means the method is 
+suitable for different image calibration and image 
+display standardization.  
+ 
+FIGURE 2.  Schematic diagram of digital grayscale generation 
+equipment (DGGE) 
+ 
+FIGURE 3. Self-assembly digital grayscale generation equipment 
+(DGGE) 
+Fig.3 is the photograph of DGGE. In the photo, A is a light 
+source module EQ-99XFC LDLS(Laser Driven Light Source) 
+which is made by the ENERGETIC company, with 
+characteristics of high brightness and wide bandwidth is 
+adapted to provide incident light. Its’ output luminance is up 
+to 5000cd/m2 and the laser excitation mode ensures its’ 
+stability as well. B is a digital light processing module 
+including DMD, drive and control circuits, projection lens, 
+etc. As for the DMD, we select model DLP-7000 made from 
+Texas Instruments, which has an output precision of up to 16 
+bits. C is a Luminance screen, a white polyester 
+fluoroethylene-coated whiteboard with a diameter of 100mm 
+and a diffuse reflectance of 97%. D is a DC power supply, 
+and the constant current working model is used in the device. 
+E is a laptop for DLP control and data processing. Besides, 
+we choose Photo Research's PR655 model photometer (not 
+labeled in Fig.3) to measure the luminance value of the 
+terminal output. 
+The high-intensity light enters the digital light processing 
+module through the fiber-coupled output and is displayed 
+with different luminance after being adjusted by the DMD. 
+The light is received by the luminance screen and measured 
+with a photometer. 
+III. ANALYSIS 
+The relative uncertainty of the grayscale change 
+given by DGGE is analyzed. The relevant data results 
+are calculated at 8-bit input accuracy with the 
+luminance range of 0.80 cd/m2-4000 cd/m2.  
+(a).  The uncertainty of the light source stability 
+The uncertainty of the light source stability is the 
+major source. The light source operates in a constant 
+current mode according to the digital control mode of 
+the device. And the grayscale is created by the 
+DDL(Digital Driven Level) of DMD. Three DDLs of 250, 
+160, 64are selected to measure the luminance of the 
+screen in one hour with 5 minutes’ interval. Fig.4 
+shows that the source stability tends to decrease as the 
+DDL 
+(equal 
+gray 
+level) 
+increases. 
+Taking 
+the 
+experimental data at the 250th level, the uncertainty 
+introduced by source stability calculated by the Bessel 
+formula is 
+ 
+  
+     
+2
+1
+(
+)
+(
+)
+0.08%
+1
+n
+i
+i
+s
+L
+L
+u S
+n
+=
+−
+=
+=
+−
+
+                                  (7) 
+where n indicates the number of measurements.  
+ 
+ 
+ 
+ 
+This work is licensed under a Creative Commons Attribution 4.0 License. For more information, see https://creativecommons.org/licenses/by/4.0/.
+This article has been accepted for publication in a future issue of this journal, but has not been fully edited. Content may change prior to final publication. Citation information: DOI
+10.1109/ACCESS.2019.2942215, IEEE Access
+ 
+VOLUME XX, 2017 
+1 
+ 
+FIGURE 4. Experimental data for stability measurement ay 250th, 160th, 
+64th DDLs. 
+(b) The uncertainty introduced by digital control is 
+the other source. DMD is a digital device controlled by 
+Field Programmable Gate Array (FPGA), which 
+indicates that its accuracy and repeatability are not 
+uncertain. We take the uncertainty component as 0.1% 
+for convenience of calculation, that is, there is one 
+exception in the results of 1000 runs. Consequently, the 
+relative uncertainty of the device in the measurement 
+process can be described as 
+2
+2
+(
+) /
+(
+)
+( )
+0.13%
+m
+m
+s
+u L
+L
+u
+S
+u
+e
+=
++
+=
+                            (8) 
+Additionally, the uncertainty of the photometer measurement 
+is given by the calibration certificate of NIM, and the 
+standard uncertainty is 1%. 
+IV. EXPERIMENT 
+Specifically, the experimental process includes the 
+following 3 steps.  
+Firstly, we measured the system characteristic 
+curve over a suitable luminance range of 0.96 cd/m2-
+1003.14 cd/m2, by which a 12.5% attenuator is added to 
+the system. Available data indicates that the maximum 
+and minimum luminance ratio that can be resolved by 
+the human eye is approximately 1000:1 at an 
+environment of usual luminance and that the most 
+perceptually sensitive luminance for human eyes is 
+around 1000 cd/m2 [21].  After warming up the device for 
+about 15 minutes, we enter the DDL in the order of 
+decreasing steps from 255 to 0 with 8-bit precision. The 
+measurement results are shown as in Fig.5. 
+Secondly, we built a look-up table between the 
+theoretical DDL and input DDL with different 
+precision. The Barten model has been proven by 
+existing experiments to achieve good contrast balance 
+and similarity for simple images and most complex 
+images [22]. Under a test condition with a viewing 
+distance of 250 mm, a 2deg x 2deg square sinusoidal 
+raster image has a size of about 8.7mm x 8.7mm, and 
+the spatial frequency equals about 0.92 line pairs per 
+millimeter. Equation (1) can be simplified as  
+              
+1
+2
+3
+2
+( )
+( )
+opt
+q M
+L
+S L
+q
+q
+d L
+=
++
+                                (9) 
+with 
+1
+0.1183
+q =
+,
+5
+2
+3.9628*10
+q
+−
+=
+,
+7
+3
+1.3562*10
+q
+−
+=
+. 
+Just noticeable difference (JND) is defined as the 
+smallest difference in stimuli that can cause differential 
+perception in Psychophysics [23]. As a consequence just 
+noticeable luminance (JNL) can be defined as the 
+minimum amount of luminance difference caused 
+differential perception. The mean luminance of the next 
+higher level is calculated by adding the peak-to-peak 
+modulation to the mean luminance of the previous 
+level: 
+                          
+1
+1
+1
+j
+j
+j
+j
+S
+L
+L
+S
++
++
+=
+−
+                              (10) 
+where 
+j
+S
+indicates 
+the 
+contrast 
+sensitivity 
+calculated from the Barten model. In Fig. 5, 
+sL
+represents the ideal output according to the 
+Equation 
+(10). 
+The 
+experimental 
+data 
+m
+L
+ and 
+calculation data 
+sL corresponding to several typical 
+DDLs are shown in Table 1. Therefore, a look-up table 
+of the standard DDL-input DDL is obtained, that is, 
+when the input is pressed according to the table, it can 
+be considered that the display luminance is in 
+conformity with the visual characteristics of the human 
+eye. Similarly, cubic spline interpolation is used to get a 
+lookup table with 10-bit accuracy. 
+ 
+FIGURE 5.  System characteristic curve obtained by measurement Lm 
+and calculated characteristic curve conforming to human visual 
+characteristics Ls.. 
+TABLE Ⅰ  
+ STANDARD LUMINANCE (LS) AND MEASURED LUMINANCE (LM) 
+CORRESPONDING TO SOME TYPICAL DDLS. 
+DDL 
+24 
+72 
+124 
+152 
+Ls(cd/m2) 
+1.25 
+18.07 
+69.66 
+131.0
+2 
+Lm(cd/m2) 
+31.94 
+285.06 
+502.26 
+598.8 
+  
+DDL 
+184 
+212 
+236 
+255 
+This work is licensed under a Creative Commons Attribution 4.0 License. For more information, see https://creativecommons.org/licenses/by/4.0/.
+This article has been accepted for publication in a future issue of this journal, but has not been fully edited. Content may change prior to final publication. Citation information: DOI
+10.1109/ACCESS.2019.2942215, IEEE Access
+ 
+VOLUME XX, 2017 
+1 
+Ls(cd/m2) 
+258.
+66 
+458.44 
+740.
+81 
+1003.
+14 
+Lm(cd/m2) 
+723.
+96 
+842.41 
+932.
+66 
+1003.
+18 
+ 
+FIGURE 6. A 10-bit precision lookup table for standard DDL (Dstd) - 
+measured DDL (Dmea) by cubic spline interpolation. 
+Lastly, the attenuator is removed from DGGE and new 
+data in high luminance range are measured. Turn off the 
+illumination source to keep the ambient luminance as low as 
+possible. Then input DDL 1023 after preheating the device 
+with 10-bit precision. Accordingly, the lowest and highest 
+luminance measured by the photometer is 0.80 cd/m2, 5000.0 
+cd/m2. We input the DDL in order from highest to lowest 
+according to the look-up table. Thus 1024 sets of data are 
+obtained as a neural network data set. 
+V. RESULT 
+As mentioned above, it is a model of high-order 
+logarithm being used to describe the GSDF in the 
+luminance range of 0.05 cd/m2-4000 cd/m2 in DICOM. 
+And further expansion of the luminance range will 
+increase the computational complexity and reduce 
+data convergence, which makes it difficult to choose a 
+reasonable function structure. That is, it is not feasible 
+to use a traditional expression to describe the 
+nonlinear relationship between the DDL and the 
+luminance over the entire region of interest. 
+The BP neural network algorithm is chosen to 
+solve the GSDF in this paper. BP neural network is a 
+multi-layer intelligent algorithm based on the 
+principle of error back propagation, which can fully 
+approximate arbitrarily complex nonlinear relations 
+[24]. It consists of several neurons with the same 
+nonlinear characteristics, which form the input, 
+hidden and output layers. The neural network model 
+can be trained by given input and output data, and be 
+described as a set of available weights and thresholds 
+after it is parameterized. BP neural network has a 
+high degree of nonlinearity and strong generalization, 
+which solves the problem of poor convergence and 
+low fitting of traditional function expressions. To 
+analyze the GSDF in the luminance range of 
+0.80cd/m2-5000cd/m2, the DDL is used as the input 
+layer, and the corresponding luminance is used as the 
+output 
+layer, 
+according 
+to 
+the 
+1024 
+sets 
+of 
+experimental data obtained above.  
+First of all, a 3-layer network structure is selected 
+to establish an initial hierarchical mapping model. As 
+shown in Fig.7, the number of neurons in the input 
+layer DDL, hidden layer, and output layer L is set to 1, 
+10, and 1, respectively. The weight of information 
+transmitted between neurons is 
+,i j
+N
+
+, indicating the 
+weight information from the thi neuron of the (
+1)th
+N −
+ 
+layer to the 
+thj neuron of the 
+th
+N layer.  
+N
+jb represents 
+the threshold of the 
+thj neuron in the 
+th
+N layer, and 
+the output information of the 
+thj neuron in the Nth 
+layer can be described as 
+      
+1
+,
+(
+)
+N
+N
+N
+N
+j
+i j
+i
+j
+i
+a
+s
+a
+b
+
+−
+=
+−
+
+                           (11) 
+where s is the activiation function to establish a 
+nonlinear map, and the sigmoid function ( )
+1/ (1
+)
+u
+s u
+e
+−
+=
++
+  
+is selected in this paper. 
+For the neural network dataset, 70%, 10% and the 
+remaining 20% of the experimental data are selected 
+as the training, validating and test data sets 
+respectively; So we get an initialized neural network 
+model with the Levenberg-Marquardt algorithm as 
+the training function. 
+DDL
+a1
+1
+a2
+1
+a9
+1
+a10
+1
+L
+Input
+Hidden layer
+Output
+……
+ω1,11
+ω1,21
+ω1,91
+ω1,101
+ω1,12
+ω2,12
+ω9,12
+ω10,12
+ 
+FIGURE 7. 3-layer neural network topology -- input layer with 1 
+neurons (DDL), output layer with 1 neurons (L), and a hidden layer with 
+10 neurons included. 
+This work is licensed under a Creative Commons Attribution 4.0 License. For more information, see https://creativecommons.org/licenses/by/4.0/.
+This article has been accepted for publication in a future issue of this journal, but has not been fully edited. Content may change prior to final publication. Citation information: DOI
+10.1109/ACCESS.2019.2942215, IEEE Access
+ 
+VOLUME XX, 2017 
+1 
+Sometimes BP neural network has disadvantages 
+of falling into local minimum and poor global search 
+ability[25-27]. In this paper, the genetic algorithm is used 
+to optimize it, which is of help to solve the optimal 
+weights and thresholds of the neural network in a 
+global scope. The genetic algorithm searches for 
+global optimal solutions by imitating natural selection 
+and genetic mechanisms [28]. It has good convergence 
+and global search ability with low computation time 
+and high robustness, which makes up for the 
+shortcomings of the BP neural network algorithm. The 
+fitness of the optimization process is set to the 
+absolute deviation of the simulation results of a neural 
+network model from the target. Chromosomes with 
+high fitness (small absolute deviation) are copied, 
+crossed, and variated through multiple iterations until 
+the termination condition is reached, that is, the MSE 
+of the normalized data is less than 10-3. 
+Initialize a 3-layer structure 
+neural network
+Encode the weight and threshold 
+get the initial population
+Decode the weight and 
+threshold
+Assign to a new neural network
+Calculate fitness (data 
+deviation)
+Train the netwok
+Test the network
+Test error
+Copy highly adaptive 
+chromosomes
+Cross
+Variation
+New population
+Termination condition
+（MSE<10-5）
+Get best weight and threshold
+Y
+N
+ 
+FIGURE 8. Flow chart of BP neural network algorithm optimized 
+by genetic algorithm. The condition that the genetic algorithm 
+terminates the iterative operation is that the MSE of the normalized data 
+is less than 10-3, and the weights and thresholds of the neural network 
+are obtained. 
+The optimal weights and thresholds in the global 
+scope are obtained after 9 iterations. We reshaped the 
+neural network model with these parameters. At a 10-
+bit precision, the luminance (Output) corresponding 
+to the DDL of 0-1023 is obtained through the 
+simulation. The calculation error and regression 
+coefficient of the output of the model are shown in the 
+Fig.11 and Fig.12. 
+ 
+FIGURE 9. MSE of 9 iterations. The preset termination condition 
+was met at the 9th time 
+ 
+FIGURE 10.  Output by simulation corresponding to the 0-1023 
+DDLs 
+ 
+FIGURE 11.  Histogram of error (target value minus simulation output) 
+This work is licensed under a Creative Commons Attribution 4.0 License. For more information, see https://creativecommons.org/licenses/by/4.0/.
+This article has been accepted for publication in a future issue of this journal, but has not been fully edited. Content may change prior to final publication. Citation information: DOI
+10.1109/ACCESS.2019.2942215, IEEE Access
+ 
+VOLUME XX, 2017 
+1 
+ 
+FIGURE 12. Regression coefficient of each data set. (a) training dataset, 
+(b) validation dataset, (c) test dataset, (d) all of the data. 
+ 
+TABLE Ⅱ.   
+SIMULATION OUTPUTS AND TARGETS CORRESPONDING TO SOME TYPICAL 
+LEVELS 
+DDL 
+Output(cd/m2） 
+Target(cd/ m2) 
+Error 
+16 
+0.96 
+0.92 
+0.04 
+128 
+17.28 
+15.99 
+1.29 
+236 
+84.09 
+80.51 
+3.58 
+340 
+127.21 
+129.83 
+-2.62 
+452 
+262.43 
+268.76 
+-6.33 
+568 
+532.99 
+528.84 
+4.15 
+672 
+902.82 
+895.31 
+7.51 
+798 
+1692.16 
+1681.48 
+10.68 
+886 
+2561.09 
+2570.05 
+-8.96 
+954 
+3626.38 
+3636.12 
+-9.74 
+1023 
+5011.26 
+4998.59 
+12.67 
+ 
+VI. DISCUSSION 
+In summary, by using an optimized BP neural network 
+algorithm, we established a neural network model of GSDF 
+with a luminance range of 0.80 cd/m2-5000 cd/m2, of which 
+the topology is a 3-layers’ structure and the MSE of the 
+normalized data is less than 10-3. Experiments are conducted 
+on a self-assembly grayscale equipment DGGE with a 
+relative uncertainty of 0.13%, which ensures the reliability of 
+the target data. The DDL is used as input and the output is 
+the corresponding luminance. The standardized display 
+requirements of images with different resolutions can be met 
+by setting different input precisions, and this paper takes 
+10bit as an example.  
+Theoretically, any monotonous continuous function on the 
+region of interest can achieve display standardization. We 
+achieve several extra goals. Firstly, replacing traditional 
+function expressions with neural network models can 
+effectively reduce regression errors. Secondly, the standard 
+data is obtained on self-assembly equipment based on DLP 
+technology, which ensures that such measurement method is 
+traceable. Besides, the human visual property is retained to 
+the utmost in this model. 
+Compared with the existing GSDF in DICOM, it avoids 
+the error introduced by complex mathematical expressions 
+and expands the range of grayscale. Thus, a neural network 
+model of GSDF provides a solution for image normalization 
+with higher resolution and wider grayscale range. 
+ 
+VII. CONCLUSION 
+A neural network processing method for optical image 
+display is described based on the training data deriving from 
+a self- assembly Equipment DGGE in NIM, which is 
+traceable and common. Not only for medical images, but the 
+standardized display of grayscale images is also necessary for 
+remote sensing, security, industrial inspection, and the model 
+can be easily applied to other fields. The luminance range 
+can be further extended by changing the photometer with a 
+wider measuring range. By setting different input precisions 
+for the model, the required luminance output can be obtained, 
+thus achieving the standard display of grayscale images. In 
+addition, for display devices with different luminance ranges, 
+we can also calibrate them based on this method. And it is 
+suitable for standardization because of the traceability. 
+ 
+ACKNOWLEDGMENT 
+This research was funded by the National Natural 
+Science Foundation of China(NSFC) under Grant 61875180, 
+61605012; the National Key R&D Program of China under 
+Grant 
+2017YFF0205103; 
+the 
+Beijing 
+Natural 
+Science 
+Foundation under Grant 2162017; the Beijing Municipal 
+Science 
+and 
+Technology 
+Commission, 
+under 
+Grant 
+Z181100004418004. 
+The authors declare no conflict of interest. 
+ 
+REFERENCES 
+1. National Electrical Manufacturers Association, Digital 
+Imaging and Communications in Medicine ( DICOM)PS3. 3. 
+Information Object Definitions (2009). 
+2.J. Li , et al. "Remote Sensing Image Compression in 
+Visible/Near-Infrared Range Using Heterogeneous 
+Compressive Sensing." IEEE Journal of Selected Topics in 
+Applied Earth Observations and Remote Sensing PP.99(2018).  
+3. Li J , Liu Z . "Optical focal plane based on MEMS light lead-
+in for geometric camera calibration". Microsystems & 
+Nanoengineering,3,(2017). 
+4. J. Li , Z. Liu, F Liu. Using sub-resolution features for self-
+compensation of the modulation transfer function in remote 
+sensing. Optics Express, 25,4,(2017). 
+This work is licensed under a Creative Commons Attribution 4.0 License. For more information, see https://creativecommons.org/licenses/by/4.0/.
+This article has been accepted for publication in a future issue of this journal, but has not been fully edited. Content may change prior to final publication. Citation information: DOI
+10.1109/ACCESS.2019.2942215, IEEE Access
+ 
+VOLUME XX, 2017 
+1 
+5. Seto E , Ursani A , Cafazzo J A , et al. “ Image Quality 
+Assurance of Soft Copy Display Systems, ”  Journal of Digital 
+Imaging, 2005, 18(4):280-286.  
+6. Ly C K. “ SoftCopy Display Quality Assurance Program at 
+Texas Children\"s Hospital ” . Journal of Digital Imaging, 2002, 
+15(s1):33-40. 
+7. Brennan P . “ Ambient lighting : Effect of illumination on 
+soft-copy viewing of radiographs of the wrist, ”Am. J. 
+Roentgenol. 2007, 188. 
+8. Seto E , Ursani A , Cafazzo J A , et al. "Image Quality 
+Assurance of Soft Copy Display Systems ". Journal of Digital 
+Imaging,18,4,( 2005). 
+9. Ly C K . "SoftCopy Display Quality Assurance Program at 
+Texas Children\"s Hospital ". Journal of Digital Imaging, 
+15,s1,(2002). 
+10. Mcentee M F , Ryan J , Evanoff M G , et al. "Ambient 
+lighting: setting international standards for the viewing of 
+softcopy chest images ". Proceedings of SPIE - The 
+International Society for Optical Engineering (2007). 
+11. Rosslyn, "Digital Imaging and Communications in Medicine 
+(DICOM) Part 14: Grayscale Standard Display Function ". 
+National Electrical Manufacturers Association (2009). 
+12. Tanaka N , Naka K , Sueoka M , et al. "Application of the 
+Grayscale Standard Display Function to General Purpose 
+Liquid-crystal Display Monitors for Clinical Use ". Japanese 
+Journal of Radiological Technology, 66,1,(2010). 
+13. Fetterly K A , Blume H R , Flynn M J , et al. "Introduction 
+to Grayscale Calibration and Related Aspects of Medical 
+Imaging Grade Liquid Crystal Displays". Journal of Digital 
+Imaging, 21,2, (2008). 
+14. National Electrical Manufacturers Association, Digital 
+Imaging and Communications in Medicine ( DICOM)PS3. 3. 
+Information Object Definitions , 2009. 
+15. Malka Dror， Vegerhof Adi， Cohen Eyal,’’Improved 
+diagnostic process of multiple sclerosis using automated 
+detection and selected process in Magnetic Resonance 
+Imaging",Applied Sciences, Issue 7(8), 2017, 831. 
+16. Kimpe T , Deroo D , Xthona A . TU‐EE‐A3‐05: Current 
+Challenges in DICOM GSDF Calibration For Medical 
+Displays[J]. Medical Physics, 2006, 33(6):2209-2209.  
+17. Cohen E , Malka D , Shemer A , et al. Neural networks 
+within multi-core optic fibers[J]. Scientific Reports, 2016, 
+6(1):29080. 
+18.  Nadav Shabairou, Cohen Eyal , Malka Dror ,"Color image 
+identification and reconstruction using artificial neural 
+networks on multi-mode fiber images: Towards an all- optical 
+design", Optics Letters, 43(22), 2018 (5603-5606) 
+19. Barten, Peter G. J . "Contrast sensitivity of the human eye 
+and its effects on image quality." Technische 
+Universiteitndhoven (1999). 
+20. Barten P G J . "Physical model for the contrast sensitivity of 
+the human eye". Proc. SPIE, 1666,(1992). 
+21. Oshika T , Okamoto C , Samejima T , et al. "Contrast 
+Sensitivity Function and Ocular Higher-Order Wavefront 
+Aberrations in Normal Human Eyes". Ophthalmology, 
+113,10,(2006). 
+22. Leong D L , Rainford L , Haygood T M , et al. "Verification 
+of DICOM GSDF in Complex Backgrounds". Journal of Digital 
+Imaging, 25,2,(2012). 
+23. Liu A , Lin W , Paul M , et al. "Just Noticeable Difference for 
+Images With Decomposition Model for Separating Edge and 
+Textured Regions". IEEE Transactions on Circuits and 
+Systems for Video Technology,20,11,(2010). 
+24. Yi J , Wang Q , Zhao D , et al. "BP neural network 
+prediction-based variable-period sampling approach for 
+networked control systems[J]. Applied Mathematics and 
+Computation", 185, 2,  (2007). 
+25. Li S , Liu L J , Xie Y L . "Chaotic prediction for short-term 
+traffic flow of optimized BP neural network based on genetic 
+algorithm". Control and Decision(2011).  
+26. Li W , Wang C , Wang Q , et al. "An Edge Detection Method 
+Based on Optimized BP Neural Network " International 
+Symposium on Information Science & Engineering. IEEE 
+(2008). 
+27. Rodger, James A . "A fuzzy nearest neighbor neural 
+network statistical model for predicting demand for natural gas 
+and energy cost savings in public buildings". Expert Systems 
+with Applications, 41,4,(2014). 
+28. Deb K , Pratap A , Agarwal S , et al. "A fast and 
+elitist multiobjective genetic algorithm: NSGA-II". IEEE 
+Transactions on Evolutionary Computation, 6,2,(2002). 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+This work is licensed under a Creative Commons Attribution 4.0 License. For more information, see https://creativecommons.org/licenses/by/4.0/.
+This article has been accepted for publication in a future issue of this journal, but has not been fully edited. Content may change prior to final publication. Citation information: DOI
+10.1109/ACCESS.2019.2942215, IEEE Access
+ 
+VOLUME XX, 2017 
+1 
+ 
+Zilong Liu received the Ph.D. degree from 
+Beijing Institute of Technology, Beijing, China, 
+in 2013. He is currently an Associate Professor 
+with the Optical Division, National Institute of 
+Metrology, China. His research interests include 
+high dynamic optical imaging, optical sensors, 
+and image processing technology.  
+ 
+ 
+ 
+Yiqin Jiang received the bachelor degree from 
+Beijing 
+University 
+of 
+Posts 
+and 
+Telecommunication. She is a master candidate 
+at National Institute of Metrology (NIM), China. 
+Her major is medical image metrology. 
+ 
+ 
+ 
+ 
+ 
+ 
+Yuxiao Li  was born in 1996.He received the 
+bachelor degree from Beijing Institute Of 
+Technology in 2018. He is currently working at 
+the National Institute of Metrology(NIM), 
+China. 
+ 
+ 
+ 
+ 
+ 
+JinLi was born in 1984. He is currently a 
+Postdoctoral Fellow with the Department of 
+Engineering, 
+University 
+of 
+Cambridge,Cambridge, U.K. His research 
+interests 
+include 
+high 
+dynamic 
+optical 
+imaging, 
+optical 
+sensors, 
+and 
+image 
+processing technology.  
+ 
+ 
+ 
+ 
+Zhuoran Li received the bachelor degree 
+from 
+Beijing 
+University 
+of 
+Posts 
+and 
+Telecommunications, Beijing, China, in 2019. 
+He is currently a postgraduate studying at the 
+Optical 
+Division 
+National 
+Institute 
+of 
+Metrology, China. His research interest is 
+image metrology. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Shuguo Zhang received a master’s degree 
+from Northwest University, Xi’an, China. 
+He is currently an Human Resources Manager of 
+State Grid Beijing Training Center. 
+ 
+ 
+ 
+ 
+ 
+Yusheng Lian received the Ph D. degree from 
+Beijing Institute of Technology, Beijing China, 
+in 2014. He is currently an Associate Professor 
+with the School of Printing and Packaging, 
+Beijing Institute of Graphic Communication. His 
+research interests include novel spectral imaging 
+technology, color science and technology, and 
+image processing technology. 
+ 
+ 
+ 
+ 
+ 
+Ruping Liu  received the Ph D. degree from 
+Insititute of Electronics, Chinese Academy of 
+Sciences, in 2010. currently an Associate 
+Professor with Beijing Institute of Graphic 
+Communication. Her research interests include 
+neural micro-electric signal process. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 

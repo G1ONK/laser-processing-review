@@ -1,0 +1,513 @@
+
+View
+Online
+
+Export
+Citation
+RESEARCH ARTICLE | SEPTEMBER 24 2025
+Harnessing high-aspect-ratio dimer metasurface for efficient
+liquid crystal alignment and tunable optical elements 
+Xin Chang 
+ ; He Ma 
+ ; Mike Pivnenko 
+ ; Weijie Wu 
+ ; Yayan Tan 
+ ; Jin Li  
+ ; Daping Chu  
+AIP Advances 15, 095032 (2025)
+https://doi.org/10.1063/5.0287375
+Articles You May Be Interested In
+Modeling of multilayer electrode performance in transverse electro-optic modulators
+AIP Advances (November 2011)
+Hyperspectral imaging with deformable gratings fabricated with metal-elastomer nanocomposites
+Rev. Sci. Instrum. (November 2017)
+Rapid Sampling of Acoustic Holograms by Laser‐Scanning Techniques
+J. Acoust. Soc. Am. (April 1969)
+ 19 August 2026 06:12:32
+AIP Advances
+ARTICLE
+pubs.aip.org/aip/adv
+Harnessing high-aspect-ratio dimer metasurface
+for efficient liquid crystal alignment
+and tunable optical elements
+Cite as: AIP Advances 15, 095032 (2025); doi: 10.1063/5.0287375
+Submitted: 12 July 2025 • Accepted: 8 September 2025 •
+Published Online: 24 September 2025
+Xin Chang,1,2
+He Ma,3
+Mike Pivnenko,1
+Weijie Wu,1
+Yayan Tan,1
+Jin Li,4,a)
+and Daping Chu1,2,a)
+AFFILIATIONS
+1 Centre for Photonic Devices and Sensors, University of Cambridge, 9 JJ Thomson Avenue, Cambridge CB3 0FA,
+United Kingdom
+2Cambridge University Nanjing Centre of Technology and Innovation, Site A, 23 Rongyue Road, Jiangbei New Area,
+Nanjing, China
+3Institute of Information Photonics Technology, School of Physics and Optoelectronic Engineering,
+Beijing University of Technology, Beijing 100124, People’s Republic of China
+4School of Instrumentation and Optoelectronic Engineering, Beihang University, Beijing 100191, China
+a)Authors to whom correspondence should be addressed: 11269@buaa.edu.cn and dpc31@cam.ac.uk
+ABSTRACT
+In this study, we systematically investigate the effect of the aspect ratio (AR) of metasurface features on liquid crystal (LC) alignment. Exper-
+imental results reveal that an AR of at least 5 is necessary for effective alignment. Based on this, we design and fabricate an electrically
+tunable geometric-phase (GP) grating using a dimer metasurface with a maximum AR of 6.5. This configuration offers three key advan-
+tages: (1) the slot between dimers forms a high-AR region that facilitates LC alignment and shields it from external disturbances, (2) the
+enhanced electric field, concentrated near the slot, is parallel to the LC molecular direction, enabling effective resonance modulation, and (3)
+the halfwave condition is simultaneously provided by both the LC and metasurface through light propagation and electromagnetic resonance,
+enabling devices with a thin LC layer and hence fast switching speed. These features enable the realization of geometric-phase optical ele-
+ments (GPOEs) with subwavelength pixel sizes using metasurfaces fabricated by mature and scalable lithographic techniques. The resulting
+device achieves a first-order diffraction efficiency of 83% at 1550 nm, with an amplitude modulation depth of ∼97% upon voltage application.
+Furthermore, a minimum switching frequency of 120 Hz is experimentally demonstrated. These findings present a promising strategy for
+creating high-efficiency and electrically tunable GPOEs with arbitrary spatial orientations—an essential requirement for applications such as
+holography—and advancing the development of next-generation optoelectronic and telecommunication devices.
+© 2025 Author(s). All article content, except where otherwise noted, is licensed under a Creative Commons Attribution (CC BY) license
+(https://creativecommons.org/licenses/by/4.0/). https://doi.org/10.1063/5.0287375
+INTRODUCTION
+Optical metasurfaces have emerged as a powerful platform for
+manipulating light at subwavelength scales, offering unprecedented
+control over amplitude, phase, and polarization. These structures
+have enabled a broad range of applications, including holography,1,2
+imaging,3 and telecommunications.4 Recently, dynamic or reconfig-
+urable metasurfaces have attracted considerable interest, leading to
+the development of various tunable mechanisms based on materials
+such as liquid crystal (LC),5 phase-change material,6,7 conducting
+metal oxide,8 and conductive polymer.9,10 Among these, LC-based
+metasurfaces are particularly promising due to their superior tun-
+ability, well-established fabrication processes, compatibility with
+existing liquid crystal display (LCD) infrastructure, and commercial
+feasibility.
+A major challenge in LC-based metasurface devices is achiev-
+ing reliable and uniform alignment of liquid crystal molecules,
+as misalignment can significantly degrade device performance.
+AIP Advances 15, 095032 (2025); doi: 10.1063/5.0287375
+15, 095032-1
+© Author(s) 2025
+ 19 August 2026 06:12:32
+AIP Advances
+ARTICLE
+pubs.aip.org/aip/adv
+Traditional LC alignment techniques were originally developed
+for flat substrates and do not readily translate to the nanostruc-
+tured surfaces of metasurfaces. Consequently, an effective and
+broadly applicable strategy for LC alignment directly on metasur-
+faces remains elusive. In many cases, LC alignment is achieved
+by treating the opposing (non-metasurface) substrate, which can
+provide sufficient anchoring in thin LC cells even when the meta-
+surface itself is untreated.5,11,12 For instance, Ref. 5 demonstrated
+a phase-modulated device with 36% diffraction efficiency using a
+rubbed polyimide layer on the top glass substrate. Photoalignment
+techniques have also been employed to align the LC on the meta-
+surface substrate.13,14 Reference 13 utilized an azobenzene-based
+photoalignment layer to demonstrate an optically rewritable dis-
+play, achieving a transmission change of 0.5. The same photoalign-
+ment material was also used in Ref. 14 to fabricate an electrically
+tunable display with a modulation depth of 53%. More recently,
+metasurface-induced LC alignment has been demonstrated, offer-
+ing a potentially simpler and more scalable solution.15–18 In Ref. 15,
+rectangular meta-atoms with a maximum aspect ratio (AR) of 1.8
+were shown to induce homogeneous LC alignment along the meta-
+atoms’ long axis. Reference 16 reported uniform LC alignment
+enabled by metasurface gratings, confirmed by a measured trans-
+mission contrast of 25.6 and an amplitude modulation depth of
+94% in the near-infrared region. A plasmonic metasurface based
+on rectangular gold meta-atoms with an aspect ratio (AR) of up
+to 5 was studied in Ref. 17, where a twisted-nematic device with
+sub-2 μm resolution demonstrated enhanced LC alignment with
+increasing AR.
+In this study, we systematically investigate silicon metasurfaces
+with varying in-plane aspect ratios (ARs) to assess their influence
+on LC alignment. Through experimental analysis of optical trans-
+mission and resonance behavior, we identify that the quality of LC
+alignment saturates at an AR of ∼5, establishing a practical design
+guideline for future devices. Building on this insight, we demon-
+strate a hybrid geometric-phase (GP) grating composed of a liquid
+crystal layer integrated with an asymmetric dimer metasurface with
+FIG. 1. Metasurface samples with various ARs. (a) SEM images of metasurface samples with AR = 1, 1.5, 2, and 5. (b) The measured transmission for 8 metasurface
+samples with different ARs. The transmission of the LC-filled cell was measured under 0○and 45○in-plane angles. (c) The measured (red) and simulated (blue) transmission
+spectrum of the metasurface cell when the voltage is on (solid) and off (dashed). (d) The normalized resonance shift δλ = ∣Δλmea −Δλsim∣between the simulation Δλsim
+and experiments Δλmea for different ARs.
+AIP Advances 15, 095032 (2025); doi: 10.1063/5.0287375
+15, 095032-2
+© Author(s) 2025
+ 19 August 2026 06:12:32
+AIP Advances
+ARTICLE
+pubs.aip.org/aip/adv
+a high-AR slot of 6.5. This configuration enables high-resolution LC
+patterning directly guided by the metasurface structure. The results
+offer valuable design insights for LC-based metasurface devices
+and confirm the feasibility of metasurface-induced LC alignment
+as a robust strategy for fabricating high-efficiency, high-resolution
+geometric-phase optical elements (GPOEs).
+RESULTS
+Eight
+metasurface
+samples
+with
+the
+same
+overall
+size
+(1 × 1 mm2) but various ARs were fabricated on a single ITO-coated
+glass substrate, following the nanofabrication procedures introduced
+in Ref. 4. Figure 1(a) shows the scanning electron microscope (SEM)
+images of representative metasurfaces with AR = 1, 1.5, 2, and 5.
+In the case of AR = 1, the width lx and length ly of the meta-
+atom are both 425 nm, while the periods in the X and Y directions
+(px and py) are 800 nm, leaving the gap between adjacent meta-atoms
+being g = 375 nm. These parameters were chosen so that the optical
+resonance occurs around the wavelength of 1550 nm. For metasur-
+faces with AR > 1, the width ly and the period py are maintained at
+425 and 800 nm, respectively. The length lx is varied according to
+the AR, and the gap in the X direction remains g = 375 nm. The
+metasurface substrate was then pressed against an ITO-coated sub-
+strate, with 1.5 μm-diameter glass spacers dispensed between them.
+The cell was filled with nematic LC (GT7-29000, Merck) via capil-
+lary force at 120 ○C. The optical transmission was measured using a
+photodiode between crossed polarizers, and the results are shown in
+Fig. 1(b). The red square represents the transmission when the cell is
+aligned with the polarizer I(0○), while the blue square corresponds
+to the transmission when the cell is rotated 45○relative to the polar-
+izer I(45○). Only the zeroth order transmission was measured. The
+insets in Fig. 1(b) are the captured images of the metasurface when
+AR is 1, 10, and 1882, respectively. It is evident that both I(0○) and
+FIG. 2. Simulation results. (a) Schematic illustration of unit cell (1) and GP grating (2). (b) Simulated field intensity when the unit cell is excited by x- and y-polarized light.
+(c) Simulated complex transmission amplitude Tx = tx exp(iφx) and Ty = ty exp(iφy). (d) Simulated cross-polarization efficiency Pcross at various LC direction angles.
+AIP Advances 15, 095032 (2025); doi: 10.1063/5.0287375
+15, 095032-3
+© Author(s) 2025
+ 19 August 2026 06:12:32
+AIP Advances
+ARTICLE
+pubs.aip.org/aip/adv
+I(45○) decrease as AR increases because of the increasing filling ratio
+of silicon and the associated absorption.
+To quantify the alignment quality, the transmission spectrum
+was measured and compared with simulation results. The simulation
+assumes anisotropic and homogeneous LC alignment along the grat-
+ing ridges and is regarded as the ideal case scenario. The simulated
+spectral shift (Δλsim) after turning on the voltage is compared with
+the measured results (Δλmea). The deviation of the measured spectral
+shift from the simulated spectral shift (δλ = ∣Δλmea −Δλsim∣) pro-
+vides a good indication of the actual inhomogeneity of LCs resulting
+from various ARs. For example, Fig. 1(c) shows the transmission
+spectrum obtained by experiment (red) and simulation (blue) for
+a metasurface with AR = 1882. When the voltage was off (dashed),
+the transmission shows a minimum near 1550 nm. When the volt-
+age was on (solid), the transmission minimum shifted by Δλ toward
+shorter wavelengths. Figure 1(d) depicts the wavelength shift Δλ
+for experiment (Δλmea, filled square) and simulation (Δλsim, open
+square) at different ARs. When the voltage is on, the difference in LC
+distribution between experiment and simulation is trivial. Therefore,
+the difference between measured shift Δλmea and simulated shift
+Δλsim [δλ = ∣Δλmea −Δλsim∣, blue shadow in Fig. 1(d)] can be used to
+gauge overall LC alignment quality in its natural state. It is evident
+that as AR increases, δλ decreases, implying better LC alignment.
+Good alignment can be realized when AR ≥5.
+To validate the alignment effect of high-AR meta-atoms, a
+geometric phase (GP) grating composed of coupled silicon dimer
+metasurfaces was used. Figure 2(a) illustrates the unit cell struc-
+ture (1) and GP grating (2). The dimer has the following dimen-
+sions: widths w1 = 90 nm and w2 = 270 nm, height h = 190 nm,
+length l = 650 nm, gap g = 100 nm, and the periods px
+= py = p = 800 nm. The dimensions were selected so that it behaves as
+a half waveplate for the incident light at the wavelength of 1550 nm.
+The dimer meta-atom provides a high-AR slot (AR = 6.5) between
+dimers, and LC is distributed along the slot. More importantly, the
+slot shields the LC and makes the LC less susceptible to the dis-
+ruption caused by neighboring meta-atoms with different rotation
+angles. Figure 2(b) illustrates the field intensity distribution when
+the dimer is excited by orthogonal linearly polarized light. The dimer
+exhibits strong resonance when the incident light is linearly polar-
+ized along the X direction, whereas Y-polarized incident light has
+a negligible impact. Moreover, the strong resonance also results in
+the enhanced field near the slot with the electric field along the slot
+direction. This makes the LC-mediated tuning highly effective.
+In order to evaluate the performance of the GP grating, the
+Jones matrix for the unit cell was derived through simulation.
+The Jones matrix of the metasurface relates the incident light
+Ei = [Ei
+x Ei
+y]
+T
+with the output light Eo = [Eo
+x Eo
+y]
+T
+through
+[Eo
+x
+Eo
+y
+] = J(φ)[Ei
+x
+Ei
+y
+].
+In addition, the Jones matrix J(φ) should have the following form:
+J(φ) = [Tx
+0
+0
+Ty
+] = [tx exp (iφx)
+0
+0
+ty exp (iφy)].
+The parameters Tx = tx exp(iφx) and Ty = ty exp(iφy) repre-
+sent the complex transmission amplitude for x- and y-polarized
+light. These parameters are shown in Fig. 2(c). The color maps have
+the range of 0–1 and −π to π for tx, ty, and φx, φy, respectively.
+For circular polarized incident light, the relationship becomes
+[Eo
+L
+Eo
+R
+] =
+⎡⎢⎢⎢⎢⎢⎢⎣
+Tx + Ty
+2
+Tx −Ty
+2
+exp (i2θ)
+Tx −Ty
+2
+exp (i2θ)
+Tx + Ty
+2
+⎤⎥⎥⎥⎥⎥⎥⎦
+[Ei
+L
+Ei
+R
+].
+The additional GP = θ is imparted to the crossed polarized
+component and the polarization-conversion efficiency Pcross is
+Pcross = ∣tx −ty exp (iδt)
+2
+∣
+2
+.
+The phase δt = ∣φx −φy∣represents the phase difference. As the
+diffracted beam has an orthogonal polarization state, the diffraction
+efficiency of the GP grating is governed by the Pcross. The value of
+Pcross for different LC director angles (θLC) is shown in Fig. 2(d).
+It is clear that Pcross drops when θLC increases, enabling a voltage
+controlled GP grating.
+The GP grating was fabricated through standard electron beam
+lithography and reactive ion etching processes on an ITO-coated
+glass substrate. The SEM image and the optical image are shown in
+Fig. 3(a). Crossed polarizers were used to obtain the optical image.
+The periodic variation in intensity is due to metasurface-induced
+LC patterning. The intensity I of the diffracted light was also mea-
+sured with a beam profiler, and the diffraction efficiency η of the
++first and zeroth orders is shown in Fig. 3(b). The −first-order light
+was extremely weak and was therefore neglected. The +first-order
+efficiency η+1 was calculated by I+1/(I+1 + I0), and it was deter-
+mined to be >83% when the applied voltage V < 0.8 V. When V
+> 0.8 V, η+1 decreases rapidly while the zeroth-order diffraction
+efficiency η0 increases. As V continues to increase, η+1 saturates
+around 5%. The contrast, defined here as Δη+1 = η+1 (V = 0 V)/η+1
+(V = 10 V), is around 16.6. The modulation depth of the 1st diffrac-
+tion order Δη+1/η+1 (V = 0 V) ≈94%, equivalent to an amplitude
+modulation depth of 97%. The efficiency η+1 (V = 0 V) in this
+study (83%) is significantly higher than that obtained using a sin-
+gle meta-atom in a unit cell (56%).19 This can be attributed to the
+higher effective AR of 6.5 in this case, compared to AR ≈4.7. More
+importantly, the dimer meta-atom provides a channel that protects
+the LC alignment from the disruption by nearby meta-atoms. As
+a comparison, the freeform metagrating reported in Ref. 20 real-
+ized an absolute efficiency of more than 74% at the wavelength of
+1050 nm for the diffraction angle of 75○. The same group also pro-
+posed freeform metagratings optimized with Generative Adversarial
+Networks (GANs),21 and the overall efficiency of >75% was achieved
+for the wavelength range of 800–1000 nm and the diffraction angle
+of 55○–65○. In Ref. 22, the relative efficiency of >90% was recorded
+for a metagrating integrated on a vertical cell surface emitting laser
+(VCSEL) with a diffraction angle of 60○at the wavelength of 984 nm.
+For LC-integrated dynamic metasurface devices, efficiency is gen-
+erally lower. For example, Ref. 12 reported a thermally switchable
+metasurface grating with the efficiency of 50% for a diffraction angle
+of 12○at the wavelength of 800 nm. A tunable metasurface grating
+for the visible light (660–690 nm) was demonstrated in Ref. 23 with
+AIP Advances 15, 095032 (2025); doi: 10.1063/5.0287375
+15, 095032-4
+© Author(s) 2025
+ 19 August 2026 06:12:32
+AIP Advances
+ARTICLE
+pubs.aip.org/aip/adv
+FIG. 3. Characteristics of high-AR GP prism. (a) SEM image and optical image of the GP grating composed of dimer meta-atoms. (b) Electrically controlled diffraction
+efficiency of the GP prism. As the applied voltage increases, the diffraction efficiency η of the +first order η+1 decreases rapidly. The inset shows the captured image of the
++first order and the zeroth order beams.
+a maximum efficiency of 65%. Similar results were also obtained in
+Ref. 5, in which a diffraction efficiency of 36% at the diffraction angle
+of 11○was presented for the wavelength of 660 nm.
+More importantly, it is noted that the half-wave retardation in
+the proposed GP grating is provided by both the metasurface and the
+LC. Compared to conventional LC-based GP gratings, the hybrid
+retardation approach in this study effectively reduces the required
+LC thickness. As a result, the response time can be decreased,
+enabling high-speed GPOEs. In Fig. 3(c), the intensity (blue line)
+and phase (red line) of the transmitted light through a unit cell
+are numerically calculated with (solid line) and without (dashed
+line) the metasurface. It is evident that the metasurface is essential
+for achieving the half-wave condition, although this comes at the
+expense of reduced transmission. The switching response was fur-
+ther characterized using an AC voltage at a frequency of 2 kHz and
+a peak-to-peak amplitude of 10 V at room temperature. The inten-
+sity of the first-order beam was recorded over two switching cycles,
+as shown in Fig. 3(d). The on and off times of the first-order beam
+are 0.067 and 8.15 ms, respectively, corresponding to a minimum
+switching frequency of 120 Hz.
+CONCLUSION
+In this study, we investigated the influence of the in-plane
+aspect ratio (AR) of metasurfaces on liquid crystal (LC) alignment.
+Alignment quality was evaluated by comparing the resonance shift
+between a simulated ideal cell and the measured response of a fab-
+ricated device under applied voltage. Our results indicate that a
+minimum AR of 5 is required to achieve effective LC alignment.
+Based on this finding, we fabricated a geometric-phase (GP) grating
+using an asymmetric dimer metasurface. This dimer configuration
+was chosen not only for its high AR but also because the slot between
+the dimers creates a shielded region that preserves LC alignment
+by minimizing disruptions from neighboring meta-atoms. This
+shielding effect enables arbitrary meta-atom orientations, which are
+AIP Advances 15, 095032 (2025); doi: 10.1063/5.0287375
+15, 095032-5
+© Author(s) 2025
+ 19 August 2026 06:12:32
+AIP Advances
+ARTICLE
+pubs.aip.org/aip/adv
+critical for the realization of complex GP devices such as holograms.
+The fabricated GP grating exhibited a first-order diffraction effi-
+ciency exceeding 83% and an amplitude modulation depth of up
+to 97%. Moreover, a room-temperature switching frequency greater
+than 120 Hz was experimentally verified, demonstrating the benefit
+of hybrid retardation. This study presents a promising strategy for
+developing high-efficiency, electrically tunable GPOEs with strong
+potential for applications in spatial light modulators (SLMs), beam
+steering, and telecommunication systems.
+ACKNOWLEDGMENTS
+This study was financially supported by the Beijing Natural Sci-
+ence Foundation - Non-Consensus Innovation Project (Grant No.
+F251046).
+AUTHOR DECLARATIONS
+Conflict of Interest
+The authors have no conflicts to disclose.
+Author Contributions
+All authors have accepted responsibility for the entire con-
+tent of this paper and consented to its submission to the journal,
+reviewed all the results, and approved the final version of the paper.
+X.C. conceptualized the idea and conducted device design, simu-
+lation, nanofabrication, and characterization. H.M. and M.P. per-
+formed optical measurements of the sample. W.W. and Y.T. carried
+out data analysis. J.L. and D.C. supervised the project.
+Xin Chang: Conceptualization (equal); Data curation (equal); For-
+mal analysis (equal); Investigation (equal); Visualization (equal);
+Writing – original draft (equal). He Ma: Data curation (equal);
+Investigation (equal); Methodology (equal); Validation (equal).
+Mike Pivnenko: Data curation (equal); Formal analysis (equal);
+Investigation (equal); Methodology (equal); Writing – review & edit-
+ing (equal). Weijie Wu: Investigation (equal). Yayan Tan: Investiga-
+tion (equal). Jin Li: Conceptualization (equal); Funding acquisition
+(equal); Project administration (equal); Resources (equal); Supervi-
+sion (equal); Writing – review & editing (equal). Daping Chu: Con-
+ceptualization (equal); Project administration (equal); Resources
+(equal); Software (equal); Supervision (equal); Writing – review &
+editing (equal).
+DATA AVAILABILITY
+The data that support the findings of this study are available
+from the corresponding authors upon reasonable request.
+REFERENCES
+1J. Li, X. Li, X. Huang, R. Kaissner, F. Neubrech, S. Sun, and N. Liu, “High
+space-bandwidth-product (SBP) hologram carriers toward photorealistic 3D
+holography,” Laser Photonics Rev. 18(7), 2301173 (2024).
+2Q. Jiang, G. Jin, and L. Cao, “When metasurface meets hologram: Principle and
+advances,” Adv. Opt. Photonics 11(3), 518–576 (2019).
+3Z. Shen, F. Zhao, C. Jin, S. Wang, L. Cao, and Y. Yang, “Monocular metasurface
+camera for passive single-shot 4D imaging,” Nat. Commun. 14(1), 1035 (2023).
+4X. Chang, M. Pivnenko, W. Wu, and D. Chu, “Electrically tunable fano
+resonances in liquid crystal-based dynamic metasurface at telecommunication
+wavelengths,” Opt. Express 33(4), 8529–8535 (2025).
+5S.-Q. Li, X. Xu, R. Maruthiyodan Veetil, V. Valuckas, R. Paniagua-Domínguez,
+and A. I. Kuznetsov, “Phase-only transmissive spatial light modulator based on
+tunable dielectric metasurface,” Science 364(6445), 1087–1090 (2019).
+6Y. Zhang, C. Fowler, J. Liang, B. Azhar, M. Y. Shalaginov, S. Deckoff-Jones, S.
+An, J. B. Chou, C. M. Roberts, V. Liberman, M. Kang, C. Ríos, K. A. Richard-
+son, C. Rivero-Baleine, T. Gu, H. Zhang, and J. Hu, “Electrically reconfigurable
+non-volatile metasurface using low-loss optical phase-change material,” Nat.
+Nanotechnol. 16(6), 661–666 (2021).
+7Y. Wang, P. Landreman, D. Schoen, K. Okabe, A. Marshall, U. Celano, H.-S. P.
+Wong, J. Park, and M. L. Brongersma, “Electrical tuning of phase-change antennas
+and metasurfaces,” Nat. Nanotechnol. 16(6), 667–672 (2021).
+8Y.-W. Huang, H. W. H. Lee, R. Sokhoyan, R. A. Pala, K. Thyagarajan, S. Han, D.
+P. Tsai, and H. A. Atwater, “Gate-tunable conducting oxide metasurfaces,” Nano
+Lett. 16(9), 5319–5325 (2016).
+9J. Karst, M. Floess, M. Ubl, C. Dingler, C. Malacrida, T. Steinle, S. Lud-
+wigs, M. Hentschel, and H. Giessen, “Electrically switchable metallic polymer
+nanoantennas,” Science 374(6567), 612–616 (2021).
+10S. Doshi, A. Ji, A. I. Mahdi, S. T. Keene, S. P. Selvin, P. Lalanne, E. A. Appel, N.
+A. Melosh, and M. L. Brongersma, “Electrochemically mutable soft metasurfaces,”
+Nat. Mater. 24(2), 205–211 (2025).
+11J. Sautter, I. Staude, M. Decker, E. Rusak, D. N. Neshev, I. Brener, and Y. S.
+Kivshar, “Active tuning of all-dielectric metasurfaces,” ACS Nano 9(4), 4308–4315
+(2015).
+12A. Komar, R. Paniagua-Domínguez, A. Miroshnichenko, Y. F. Yu, Y. S.
+Kivshar, A. I. Kuznetsov, and D. Neshev, “Dynamic beam switching by liq-
+uid crystal tunable dielectric metasurfaces,” ACS Photonics 5(5), 1742–1748
+(2018).
+13M. Beddoe, S. L. Walden, S. Miljevic, D. Pidgayko, C. Zou, A. E. Minovich,
+A. Barreda, T. Pertsch, and I. Staude, “Spatially controlled all-optical switch-
+ing of liquid-crystal-empowered metasurfaces,” ACS Photonics 12(2), 963–970
+(2025).
+14C. Zou, A. Komar, S. Fasold, J. Bohn, A. A. Muravsky, A. A. Murauski, T.
+Pertsch, D. N. Neshev, and I. Staude, “Electrically tunable transparent displays
+for visible light based on dielectric metasurfaces,” ACS Photonics 6(6), 1533
+(2019).
+15R. Maruthiyodan Veetil, X. Xu, J. Dontabhaktuni, X. Liang, A. I. Kuznetsov,
+and R. Paniagua-Dominguez, “Nanoantenna induced liquid crystal align-
+ment for high performance tunable metasurface,” Nanophotonics 13, 2127
+(2023).
+16X. Chang, M. Pivnenko, A. Singh, W. Wu, P. Shrestha, and D. Chu,
+“Dielectric meta-atoms with liquid crystal alignment effect for electrically tunable
+metasurface,” Adv. Devices Instrum. 5, 0040 (2024).
+17J. Wang, K. Li, H. He, W. Cai, J. Liu, Z. Yin, Q. Mu, V. K. S. Hisao, D. Gérard,
+D. Luo, G. Li, and Y. J. Liu, “Metasurface-enabled high-resolution liquid-crystal
+alignment for display and modulator applications,” Laser Photonics Rev. 16(1),
+2100396 (2022).
+18O. Buchnev, N. Podoliak, M. Kaczmarek, N. I. Zheludev, and V. A. Fedo-
+tov, “Electrically controlled nanostructured metasurface loaded with liquid crys-
+tal: Toward multifunctional photonic switch,” Adv. Opt. Mater. 3(5), 674–679
+(2015).
+19X. Chang, M. Pivnenko, W. Wu, Y. Tan, P. Shrestha, and D. Chu, “Electrically
+tunable geometric-phase optical element with hybrid retardation and subwave-
+length pixel size enabled by metasurface-induced liquid crystal patterning,” ACS
+Appl. Opt. Mater. 3(7), 1607–1612 (2025).
+20D. Sell, J. Yang, S. Doshay, R. Yang, and J. A. Fan, “Large-angle, multifunctional
+metagratings based on freeform multimode geometries,” Nano Lett. 17(6), 3752
+(2017).
+21J. Jiang, D. Sell, S. Hoyer, J. Hickey, J. Yang, and J. A. Fan, “Free-form diffractive
+metagrating design based on generative adversarial networks,” ACS Nano 13(8),
+8872 (2019).
+AIP Advances 15, 095032 (2025); doi: 10.1063/5.0287375
+15, 095032-6
+© Author(s) 2025
+ 19 August 2026 06:12:32
+AIP Advances
+ARTICLE
+pubs.aip.org/aip/adv
+22M. Juod˙enas, E. Strandberg, A. Grabowski, J. Gustavsson, H. Šípová-Jungová,
+A. Larsson, and M. Käll, “High-angle deflection of metagrating-integrated
+laser emission for high-contrast microscopy,” Light: Sci. Appl. 12(1), 251
+(2023).
+23M. Sun, X. Xu, X. W. Sun, X. Liang, V. Valuckas, Y. Zheng, R. Paniagua-
+Domínguez, and A. I. Kuznetsov, “Efficient visible light modulation based on
+electrically tunable all dielectric metasurfaces embedded in thin-layer nematic
+liquid crystals,” Sci. Rep. 9(1), 8673 (2019).
+AIP Advances 15, 095032 (2025); doi: 10.1063/5.0287375
+15, 095032-7
+© Author(s) 2025
+ 19 August 2026 06:12:32

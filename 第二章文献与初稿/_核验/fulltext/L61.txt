@@ -1,0 +1,607 @@
+Journal of Manufacturing Processes 81 (2022) 562–570
+Available online 18 July 2022
+1526-6125/© 2022 The Society of Manufacturing Engineers. Published by Elsevier Ltd. All rights reserved.
+Ultrafast pulsed laser stealth dicing of 4H-SiC wafer: Structure evolution 
+and defect generation 
+Lingfeng Wang a, Chen Zhang a,*, Feng Liu b, Huai Zheng b, Gary J. Cheng c,* 
+a The Institute of Technological Sciences, Wuhan University, Wuhan 430072, PR China b School of Power and Mechanical Engineering, Wuhan University, Wuhan 430072, PR China c School of Industrial Engineering, Purdue University, West Lafayette, IN 47906, USA 
+ARTICLE INFO 
+Keywords: 
+Ultrashort pulsed laser 
+4H-SiC 
+Stealth dicing 
+Raman spectroscopy 
+Finite element simulation 
+ABSTRACT 
+Ultrafast pulsed laser for wafer processing has been promising in the semiconductor industry due to its high 
+precision and low thermal effect. The microstructure and defect during the stealth dicing process is critical to 
+controlling the desired quality of the wafer. The structural evolution and defect formation mechanisms during 
+stealth dicing of 4H-SiC with femtosecond and picosecond lasers were investigated. In order to understand the 
+ultrafast pulsed laser interaction with 4H-SiC wafer, we studied the laser intensity dependence of the nonlinear 
+refractive index, the propagation of laser beam focusing in 4H-SiC, the laser absorption, electron concentration 
+evolution and energy deposition. The effect of two significant processing factors was discussed, including laser 
+fluence and laser scribing times. The propagation paths and energy deposition of femtosecond and picosecond 
+lasers in the internal processing of 4H-SiC were calculated by finite element method. The evolution of electrons 
+temperature, lattice temperature and free electron concentration in the material during laser processing was 
+analyzed. Femtosecond laser stealth dicing had higher processing accuracy due to minimal thermal effects. The 
+defect induced by femtosecond laser was dominated by nanovoids and micro-cracks. The defect structure was 
+affected by laser processing parameters such as scanning passes and laser power density. Multi-focusing of ultrafast pulsed lasers in transparent materials was generally considered to be a dynamic balance of nonlinear selffocusing and plasma defocusing. Picosecond laser processing resulted a higher processing efficiency under the 
+same laser energy density comparing with femtosecond laser processing. However, defects during picosecond 
+laser dicing were dominated by thermal ablation, which impaired the processing accuracy. 
+1. Introduction 
+Silicon carbide (SiC) is an attractive third-generation semiconductor 
+material due to its excellent properties such as wide bandgap, chemical 
+inertness, high thermal conductivity, high field breakdown strength and 
+high carrier saturation velocity. It is suitable for electric devices operating under extreme conditions such as high temperature, high frequency, strong radiation and harsh chemical environments [1]. Electric 
+devices with SiC are inseparable from accurate processing. Among over 
+250 crystalline prototypic of SiC, 4H-SiC is the most preferred type due 
+to its availability in various wafer sizes and defect-less single-crystal 
+growth [2]. However, the high hardness and chemical stability of 4H-SiC 
+make it difficult to achieve high-quality wafer dicing by traditional 
+mechanical or chemical methods during the production of 4H-SiC devices [3]. 
+Laser stealth dicing (SD) is a feasible method for dicing wafers [3]. 
+Compared with the mechanical dicing [4] or laser surface scribing [5], 
+the SD can effectively avoid the damage of the wafer working surface 
+and spatter pollution during processing. Since 4H-SiC is transparent for 
+the wavelength range of visible light to near-infrared, the laser can be 
+focused inside it theoretically. It is suitable for dicing by SD. The SD is 
+generally realized by a nanosecond pulsed laser. The high energy of 
+nanosecond pulsed laser induces plasma in the material. The thermal 
+shock wave caused by the plasma will form a high-density dislocation 
+layer. Cracks originating from the dislocations are produced when the 
+thermal shock wave of the next pulse overlaps this part [6,7]. Due to 
+these cracks, the wafers can usually be separated with a small external 
+force. However, the larger heat-affected zone induced by nanosecond 
+pulsed laser often causes unnecessary material damage and uncontrolled 
+crack growth that may deviate from the expected path. it is difficult to 
+* Corresponding authors. 
+E-mail addresses: c.zhang@whu.edu.cn (C. Zhang), gjcheng@purdue.edu (G.J. Cheng). 
+Contents lists available at ScienceDirect 
+Journal of Manufacturing Processes 
+journal homepage: www.elsevier.com/locate/manpro 
+https://doi.org/10.1016/j.jmapro.2022.06.064 
+Received 28 March 2022; Received in revised form 19 June 2022; Accepted 24 June 2022 Journal of Manufacturing Processes 81 (2022) 562–570
+563
+further improve the processing quality of nanosecond pulsed laser SD 
+[8–10]. 
+In recent years, ultrashort pulsed laser processing has been widely 
+used in the processing of semiconductor materials due to its high precision and low thermal effect. There have been many reports on the 
+femtosecond or picosecond lasers surface etching for 4H-SiC materials 
+[11]. It reminds us that the internal ultrashort pulsed laser SD of 4H-SiC 
+may be a viable solution for improving the processing quality of 4H-SiC 
+dicing. The pulse duration will end before the electron and phonon 
+relaxation processes are completed when the laser pulse duration used in 
+SD is shortened to the picosecond or even femtosecond, which avoids the 
+generation of serious thermal shock waves in the material. Gaudiuso 
+et al. conduced femtosecond laser SD of quartz [12]. The tensile stresses 
+generated by the relaxation of the compressive stresses originated in the 
+laser beam focal volume during irradiation in the bulk material were 
+considered to be the main reason for the formation of defects and microcracks in the material. Juodkazis et al. took account of the effect of ultrahigh pressure generated by plasma transformation within the ultrashort 
+pulsed laser SD of sapphire [13]. L´eger et al. pointed out that there was 
+an important influence of the nonlinear propagation of ultrashort pulsed 
+lasers on the light-matter interaction process in laser filamentation inside the glass [14]. However, there are no reports on the formation 
+mechanisms of femtosecond or picosecond laser-induced internal 
+microstructure of modified layers in SD of 4H-SiC, and elucidation of 
+these mechanisms is crucial for establishing more reliable dicing 
+methods for 4H-SiC. 
+In this research, we aimed to understand the mechanisms of femtosecond and picosecond pulsed lasers induced defects and microstructure 
+changes inside 4H-SiC. The effect of two significant processing factors 
+was discussed, including laser fluence and laser scribing times. The 
+propagation paths and energy deposition of femtosecond and picosecond pulsed lasers in the internal processing of 4H-SiC were calculated 
+by the finite element method. The evolution of electrons temperature, 
+lattice temperature and free electron concentration in the material 
+during laser processing was analyzed. Finally, the changes in the crystal 
+microstructure of 4H-SiC before and after femtosecond and pulsed 
+picosecond lasers processing were analyzed by Raman Spectroscopy. 
+2. Experiment and methods 
+2.1. Experimental setup 
+In experiments, N-doped 4H-SiC (0001) wafers with a thickness of 
+320μm (TankeBlue Semiconductor) were used, which was cut in 7 × 4 
+mm. Fig. 1 shows the experimental procedure. A Coherent Monaco laser 
+system with a wavelength of 1035nm was used as the laser source. The 
+laser diameter before focusing was 2.7mm. The range of pulse duration 
+(tp) was 270 fs - 10ps and the repetition rate (ƒ) was 375kHz. Two typical 
+pulse duration of 270fs and 10ps was used to compare the difference in 
+internal processing of femtosecond and picosecond lasers. The laser was 
+focused inside 4H-SiC samples through a 100 × objective (Mitutoyo, M 
+Plan Apo NIR*2, NA 0.70, calibrated spot radius 0.4μm) in the [0001] 
+direction. During stealth dicing process, the ultrafast laser focus enters 
+the 4H-SiC sample from 50μm below the upper surface. The direction of 
+laser polarization is always parallel to the laser scanning direction. The 
+transmittance, surface reflectivity and refractive index (n0) of the sample 
+were about 22.4%, 20.4% (measured by spectrometer AvaSpecULS2048XL-RS-EVO-UA) and 2.593 [15] respectively at a wavelength 
+of 1035nm. Seven groups of laser fluence (98.039 J/mm2
+, 76.812 J/ 
+mm2
+, 46.951 J/mm2, 36.864 J/mm2, 27.116 J/mm2, 18.203 J/mm2, 
+and 10.246 J/mm2 respectively) and scribe times (1 time, 3 times, 5 
+times, 10 times, 15 times, 20 times and 30 times respectively) were used 
+to study the different light-matter interaction mechanisms inside 4H-SiC 
+induced by the femtosecond and picosecond lasers at a speed of 50mm/ 
+s. During multiple laser scribing, no offset is set perpendicular to the 
+machining direction, and the laser always scans the same trajectory for a 
+specified number of times inside the 4H-SiC sample. After laser scribing, 
+samples were fractured in the plane perpendicular (cross-sectional view) 
+and coincident (cleaved-surface view) to the laser scribing tracks. Optical Microscope, TESCAN MIRA3 scanning electron microscope and 
+Zolix RTS2 Raman spectroscopy were used to inspect the microstructures of the modified layers. 
+2.2. Finite element model 
+A finite element model (FEM) was used to analyze the laser propagation and energy deposition in 4H-SiC which help understand the 
+experimental results. This model is mainly used to discuss the evolution 
+of electron temperature, lattice temperature and free electron density 
+caused by 270fs and 10ps lasers focusing in 4H-SiC, as well as laser 
+propagation and energy deposition considering the laser-induced 
+refractive index change. The model realizes the simulation of the 
+ultra-short pulsed lasers energy transfer process by coupling the dual 
+temperature model and the geometrical optics model. The propagation 
+path of the laser beam was traced by the geometrical optics module, and 
+the absorption and deposition of the laser energy by 4H-SiC were 
+Fig. 1. Schematics of the laser internal processing. (a) Experimental setup. (b) Laser-induced defects. 
+L. Wang et al. Journal of Manufacturing Processes 81 (2022) 562–570
+564
+calculated using the dual temperature model. 
+The electron density, electron and lattice temperature can be determined by using the relaxation time obtained from the Boltzmann 
+transport equation. Using the electron motion, electron energy and lattice heat balance equations, the following equations can be derived 
+[16–18], to describe the evolution of electron concentration, electron 
+temperature and lattice temperature: 
+∂N
+∂t = ∇(kBTe∇N) + σ1I
+hv + σ2I2
+hv − Re (1) 
+Ce
+∂Te
+∂t = ∇(ke∇Te)− G(Te − Tl) + S(x, t) (2) 
+C1
+∂T1
+∂t = ∇(kl∇Tl) + G(Te − Tl) (3) 
+S(x, t) = (hv − Eg
+) σ1I
+hv + (
+hv − Eg
+)
++ EgRe − 3
+2
+kBTe
+∂N
+∂t (4) 
+where Egis the Bandgap; h is Planck's constant; v is free-electron drift 
+rate; Re is electron velocity of electrons damaged by Auger recombination effect in conduction charge; σ1 is single-photon absorption coefficient; σ2 is two-photon absorption coefficient; ue is electron transfer rate; 
+ke is electronic thermal conductivity; kl is Lattice Thermal Conductivity; 
+G is Electron-lattice coupling coefficient; Ce is Electronic heat capacity; 
+Cl is Lattice heat capacity; I is Laser energy distribution. According to 
+Lambert's law, the propagation of laser light intensity satisfies: 
+I = I0exp(− αx) (5) 
+where α is absorption coefficient. The complex refractive index of the 
+material is: 
+m = n + κi (6) 
+where n is refractive index of medium; κ is Extinction coefficient. 
+κandαhas the following relationship with: 
+α = 4πκ
+λ (7) 
+whereλ is laser wavelength. The intensity and power of a plane wave in 
+an absorbing medium are expressed as: 
+I = I0exp(
+− 2k0κL
+n
+)
+(8) 
+P = P0exp(
+− 2k0κL
+n
+)
+(9) 
+where k0 is free space wavenumber and L is optical path length in the 
+medium: 
+k0 = 2π
+λ0
+(10) 
+L = ct (11) 
+where c is the speed of light and t is time. Since the beam shape of the 
+pulsed laser obeys a Gaussian distribution in time and space domains, 
+the initial intensity of laser I0 is written as: 
+Gaussian space(r) = exp(
+− 2 r2
+r0
+2
+)
+(12) 
+Gaussian time(t) = exp(
+4ln2
+((
+t − tp
+/
+2
+)2
+(
+tp
+/
+2
+)2
+) )
+(13) 
+Lambert(z) = exp
+⎛
+⎝ −
+∫z
+0
+(σ1 + θN)dz
+⎞
+⎠ (14) 
+I0 = F
+tp
+(1 − R)⋅Gaussian space(r)⋅Gaussian time(t)⋅Lambert(z) (15) 
+where Fis laser fluence, tp is pulse duration and R is the reflectivity. The 
+accumulated ray power deposited inside 4H-SiC is expressed as: 
+∂Qscr
+∂t = − ∑Nt
+j=1
+∂Q
+∂t
+δ
+(
+r− qj
+) (16) 
+where q is Ray position. The cumulative ray power Qscr is written into 
+the equation of the two-temperature model as a heat source term. The 
+main parameters [19] of 4H-SiC used in the model are shown in Table 1: 
+3. Results and discussion 
+3.1. Internal defects induced by single laser scribing 
+3.1.1. Modified layers 
+Modified layers obtained by single laser scribing are shown in Fig. 2. 
+The width of 270fs laser-induced modified layers is slightly narrower 
+than that of 10ps laser under the same laser fluence. The 270fs pulsed 
+laser group appears as discontinuous modified layers with the decrease 
+of laser fluence as shown in Fig. 2a. Fig. 2b-F1 and -F2 show a continuous 
+modified layer induced by 10ps pulsed laser and two discontinuous 
+modified layers induced by 270fs laser, respectively at the same laser 
+fluence of 18.203 J/mm2
+. The discontinuous modified layer can also be 
+observed in the red frame in Fig. 2-b-A1. This indicates that the process 
+of picosecond laser-induced internal modification of 4H-SiC may be 
+more stable than that of the femtosecond condition. When pulse duration is 270fs, the ultra-narrow process for interior structural modification below the time constant of transient absorption (630fs) makes laser 
+pulse cannot sufficiently interact with the trapped electrons during the 
+indirect recombination [20]. However, the 10ps pulse duration greater 
+than the decay time of the inter-band phonon-assisted transition prolongs the light-matter interaction, which makes the laser-induced 
+modification process more continuous and stable [21]. In addition, 
+both 270fs and 10ps pulsed lasers showed multiple refocusing [22] 
+under the laser fluence of 98.039 J/mm2 and the internal modified zone 
+consisted of multiple modified layers as shown in Fig. 2-b-A1 and -A2. 
+Although there is a wider single modified layer induced by 270fs pulsed 
+laser, the 10ps pulsed laser-induced modified region consisting of more 
+modified layers with finer structure covers a significantly larger crosssectional area. 
+The reason for the multi-focusing of femtosecond or picosecond lasers in transparent materials is generally considered to be a dynamic 
+balance of nonlinear self-focusing and plasma defocusing [23,24]. Selffocusing generally occurs when the laser power is greater than a critical 
+power, and it strongly affects the laser intensity inside the material 
+[25,26]. The critical power is given by: 
+Table. 1 
+4H-SiC parameters used in the model. 
+Parameters (unit) Symbol Numerical value 
+Electron specific heat capacity (J⋅m− 3
+⋅K− 1) Ce 78.3 
+Lattice specific heat capacity (J⋅m− 3
+⋅K− 1) Cl 1.659 × 105 
+Electronic thermal conductivity (W⋅m− 1⋅K− 1) ke 27.3 
+Lattice thermal conductivity (W⋅m− 1
+⋅K− 1) kl 1.48 
+Electron-phonon coupling coefficient (W⋅m− 3
+⋅K− 1) G 1.12 × 1017 
+absorption coefficient (m− 1) α 7.3 × 107 
+Reflectivity (%) R 22.4 
+Bandgap (eV) Eg 3.265 
+L. Wang et al. Journal of Manufacturing Processes 81 (2022) 562–570
+565
+Pcr = 3.77λ2
+/
+8πn0n2 (17) 
+where λ is the laser wavelength, n0 is the linear refractive index, n2 is the 
+nonlinear refractive index coefficient. When the intensities of the laser 
+focused on the material is large, the light field perturbs the electron 
+clouds around the nuclei. The refractive index changes depend on the 
+intensities of the laser. The self-focusing refractive index is given by 
+[26]: 
+n = n0 + n2I (18) 
+where n2I is induced refractive index and I is laser intensity. The change 
+in refractive index causes local focusing of the laser beam, while ultrahigh intensity ionizes the material and creates plasma. The plasma 
+would contribute a negative refractive index change and create the 
+defocusing effect on the laser [23]. Proper peak power in the process of 
+laser internal processing can ensure stable and continuous repeated 
+Fig. 2. Modified layers induced by femtosecond\picosecond lasers with different laser fluence. (a) External photos of modified layers, A1\2, B1\2, C1\2, D1\2, E1\2, F1\2 
+and G1\2 correspond to laser fluence of 98.039 J/mm2, 76.812 J/mm2, 46.951 J/mm2, 36.864 J /mm2, 27.116 J/mm2, 18.203 J/mm2 and 10.246 J/mm2, 
+respectively. (b) Cleaved-surface view of modified layers A1\2 and F1\2. The incident direction of the laser beam is indicated by the red mark. (For interpretation of 
+the references to colour in this figure legend, the reader is referred to the web version of this article.) 
+Fig. 3. Photos of modified layers induced by (a) 270fs and (b) 10ps pulsed lasers. Simulation results of energy deposition on the laser incidence axis and transient 
+lattice temperature field under the (c) 270fs and (d) 10ps laser irradiation, the direction of laser propagation is down along the “laser incident depth” axis. Laser 
+fluence is 46.951J/mm2
+. 
+L. Wang et al. Journal of Manufacturing Processes 81 (2022) 562–570
+566
+focusing and form multi-focus or even filament [27]. In contrast, 
+excessive peak power can cause excessive self-focusing of laser propagation and nonlinear ionization of electrons in a small range, which 
+rapidly dissipates the laser pulse energy and fails to induce larger 
+damage in the depth direction. 
+Fig. 3 shows the modified layers obtained by 270fs and 10ps laser 
+scribing at a laser fluence of 46.951J/mm2
+, along with simulation 
+results for laser propagation and energy deposition. The 270fs laser induces only 1 modified layer while there are 4 in 10ps laser under the 
+same energy injection as shown in Fig. 3a and b. The larger refractive 
+index change induced by a femtosecond laser is thought to be responsible for this phenomenon. Simulation models in Fig. 3c and d validate 
+this result. Due to the larger refractive index gradient, the femtosecond 
+laser beam focuses first after entering the material and produces a focus 
+Fig. 4. (a) Defect structures in modified layers. Electron \Lattice Temperature evolutions of (b) 270fs and (c) 10ps laser focus. Free electron density evolutions of (d) 
+270fs and (e) 10ps laser focus. Laser fluence is 46.951J/mm2
+. 
+L. Wang et al. Journal of Manufacturing Processes 81 (2022) 562–570
+567
+close to the top boundary (point A in Fig.3c, laser intensity ~1.7 ×
+1023W/cm3
+). Subsequently, no energy deposits are formed at the same 
+level as point A although the laser continued to propagate downward for 
+a certain distance. For 10ps condition as shown in Fig. 3d, smaller peak 
+power induces a weak refractive index gradient. Laser propagates a 
+longer distance before completing the first focus, and another three 
+focus with similar intensity (~6.3 × 1015W/cm3
+) are formed. The 
+simulation results of laser-induced modified region is consistent with the 
+experimental results as shown in Fig. 3a and b. The error between 
+simulation and experimental results of modified layer spacing is ~7.4%. 
+Considering that the samples used in experiments may contain defects or 
+non-uniform regions, the properties of femtosecond laser-induced larger 
+refractive index gradients may prevent the laser from properly being 
+focused on these regions, which is the reason for discontinuous modified 
+layers as shown in Fig. 2. 
+3.1.2. Defect structure 
+Fig. 4a shows an enlarged partial image of the defect in the modified 
+layers. The defects induced by 10ps laser all show obvious ablation and 
+cladding characteristics, indicating that significant thermal effects were 
+involved in the process of laser-matter interaction. In contrast, the 270fs 
+laser-induced defects appear as nanovoids and micro-cracks, which are 
+more like the result of a phase explosion. 
+To further understand the experimental results, the evolution of 
+electron temperature, lattice temperature and free electron density at 
+the laser action center was calculated. As shown in Fig. 4b, due to the 
+ultra-high power density of the 270fs laser, the electron temperature 
+increases rapidly and reaches a maximum at ~1/2 pulse duration (1.5 ×
+106
+K), followed by a rapid decrease. The lattice temperature rises slowly 
+over the pulse duration until reaches equilibrium in a very short time 
+after the pulse ended (1.4 × 105 K, much higher than the boiling point 
+3773K of 4H-SiC). However, in 10ps condition (Fig.4c), the extension of 
+coupling time makes the temperature rise of the electron and the lattice 
+are almost synchronous during the pulse duration. The electron temperature is always above the lattice before the equilibrium, and reached 
+its peak around ~2/3 pulse duration, followed by a slight decrease. The 
+reason of electron temperature peaks before the pulse end is the 
+Gaussian distribution of pulse energy over time, and the equilibrium 
+temperature (~3.4 × 103
+K) above the 4H-SiC melting point (2973K) 
+indicating that this energy intensity is sufficient to induce ablation 
+damage inside 4H-SiC. 
+For ultrashort pulsed lasers, absorption occurs on a shorter time scale 
+than the energy transfer to the lattice, which decouples the absorption 
+and lattice heating processes. Electrons in the conduction band are 
+heated by the laser pulse, whose process is a lot faster than that they are 
+cooled by phonon emission. The electron density grows through 
+avalanche ionization until the plasma frequency approaches the frequency of the incident laser radiation [28,29]. The critical plasma 
+density can be estimated by the following formula [30]: 
+Ncr = 4π2c2meε0
+λ2e2 (19) 
+where ε0 is free space permittivity and me is electronic quality. 
+Fig. 4d and e show the evolution of free electron density at the focal 
+position. The free electron density at point A as shown in Fig. 4d rises 
+rapidly during pulse duration and reaches a peak of 7.7 × 1022cm− 3 
+around 220 fs, which far exceeds the critical electron density of 1.83 ×
+1021cm− 3 [30]. The electron density then begins to decrease, and above 
+the critical value persists within 2.2 ps. In this process, the solid-plasma 
+phase transition induces the formation of nanovoids, the accompanying 
+shock wave, and plasma expansion can form an ultra-high pressure of 
+~10T pa inside the material [31], which makes the surrounding material crushing and forms micro-cracks as shown in Fig. 4a-a1. However, 
+the free electron density at point B as shown in Fig. 4e reaches its peak of 
+1.3 × 1021 cm− 3 around 8.2 ps and remains below the critical electron 
+density during the whole laser pulse duration. At this moment, the 
+thermalization by electron-electron scattering and the relaxation of the 
+intra-band electron-phonon scattering is the dominant process. The 
+rapid heating of conduction band electrons by a laser pulse with a 
+subsequent transfer of energy to the lattice via electron-phonon coupling 
+induces the destructive thermal effects, resulting in the ablated defect as 
+shown in Fig. 4-a-b1 [32]. 
+3.2. Effects of repeated laser scribing 
+As shown in Fig. 5a and b, the 270fs laser-induced modified layers 
+have smaller sizes under less scribing times, but the modified region 
+grows very rapidly with the increasing scribe times and stabilizes after 
+30 scribes. While the 10ps laser can induce a larger modified region at a 
+fewer scribe times, the growth of the modified region with the increasing 
+scribe times is slow. The dependence of the incubation effect on pulse 
+duration during laser processing is considered to be the main reason for 
+this phenomenon. 
+During repeated laser scribing, the previous laser process may result 
+in the generation of electronic states within the forbidden gap, which 
+enhances light absorption of the sample and thus a decrease in the 
+damage threshold for subsequent laser process [33,34]. However, there 
+is a distinction in the development of damage threshold with laser 
+scribes times for different pulse duration. The decrease in the damage 
+threshold for repeated laser processing becomes more pronounced as 
+pulse duration is reduced. The damage threshold of picosecond pulses 
+reaches a steady value after only 2 or 3 lasers of process whereas the 
+femtosecond pulses continue to show a small incubation effect beyond 
+100 laser process [33,35]. The reason for this difference is the highorder excitation of electrons induced by femtosecond lasers. This highorder excitation of electrons into the conduction band decay on a time 
+scale of 100ps either by radiative recombination or by forming defects. A 
+certain fraction of these will presumably form long-lived Frenkel defects 
+which will survive until the following laser processing. An accumulation 
+of such defects will lead to an increase in the effective absorption coefficient and the corresponding decrease in the damage threshold with 
+increasing laser processing times [33,36]. The continuously decreasing 
+modification threshold enables the 270fs laser-induced modified zone to 
+grow rapidly under repeated processing. 
+As for multiple-pass 10ps laser processing, the extent of the thermally induced modification zone mainly depends on the size of the laser 
+irradiation area and the incident laser intensity. Therefore, it is difficult 
+to obtain a big modified zone growth with repeated processing only by 
+thermal diffusion of the material. Furthermore, the results of Fig. 5c 
+illustrate that 10ps laser-induced defects always maintain typical ablation characteristics as the scribing times increase. The defects induced 
+by 270fs laser showed the increase of nanovoids after 4 scribes and 
+exhibit typical ablation features after 30 scribes. This shows that even 
+femtosecond laser processing known as “cold processing” will inevitably 
+cause thermal damage to materials in repeated processing. It is because 
+the repeated electron thermalization and continuous electron-phonon 
+coupling bring sufficient temperature rise of the lattice. 
+3.3. Raman spectroscopy analysis 
+Fig. 6 shows the major peaks in the Raman spectra from the center of 
+laser-induced defects and defect-free zone. The typical peaks in 4H-SiC 
+Raman spectra are identifiable from previous studies [37] and are 
+organized into Table 2. As shown in Fig. 6a, it is clear that the Raman 
+peaks intensity of defect (270fs) zone decreased and the intensity ratio 
+of E1 (TA) and E2 (TO) mode of defect-free zone changed from 17.5 to 
+7.9, while the Raman peaks of defect zone of 10ps sample are almost 
+disappeared except for peak E2 (TO). The decrease of Raman peak intensity and the intensity ratio in defect zone of 270fs sample means the 
+regularity of 4H-SiC crystals decreases, but the identifiable Raman peaks 
+identical to the defect-free zone indicate that the host of the defect zone 
+L. Wang et al. Journal of Manufacturing Processes 81 (2022) 562–570
+568
+still maintains the crystal structure of 4H-SiC. However, the disappearance of the Raman peak and the appearance of uplift in the original peak 
+position indicates that the 4H-SiC crystal of 10ps laser-induced defect 
+undergoes an amorphous transformation, which is consistent with the 
+characteristics of ablation damage. Besides, Raman peaks of the 270fs 
+sample are all red shifted toward the lower frequency, while the peak E2 
+(TO) of the 10ps sample with no shift is shown in Fig. 6b and Table 2. 
+Red-shifts are always thought to be caused by lattice disorder [38], and 
+it also implies deformation and stress concentration at the test site, 
+which is in line with the hypothesis that 270fs laser-induced defects are 
+formed due to phase explosion and plasma expansion extrusion. As for 
+the 10ps sample with no peak shift, the corresponding explanation is 
+that remelting eliminated the residual stress. 
+As shown in Fig. 6c and d, the scribing times has little effect on 
+Raman spectra of 10ps laser-induced defect. While there was no significant difference between defects from 1 and 4 scribes, the Raman spectra 
+of 270fs sample shows similar amorphization characteristics to the 10ps 
+sample when the scribing times increased to 30. This result supports the 
+Fig. 5. Modified layers induced by femtosecond\picosecond lasers with different scribe times, the laser fluence is 46.951J/mm2. (a) Top view and cross-sectional 
+view of modified layers with 1, 3, 10, and 30 scribes. (b) Evolutions of modified layer size with laser scribing times. (c) Defect induced by different laser 
+scribing times. 
+L. Wang et al. Journal of Manufacturing Processes 81 (2022) 562–570
+569
+hypothesis in Section 3.2. 
+4. Conclusions 
+In summary, this study investigated the structural characteristics and 
+defect formation mechanism during stealth dicing of 4H-SiC wafer with 
+femto- and picosecond lasers systematically. For femtosecond laser with 
+pulse duration of 270fs, the more concentrated pulse energy on spatial 
+and temporal scales enables higher machining accuracy at the same 
+energy density. However, an unstable discontinuous modified layer is 
+formed at a lower energy density during femto-laser SD. The defect 
+formation mechanism is dominated by multiphoton ionization and internal phase explosion, which result in nanovoids and micro-crack defects. With multiple-pass processing, the accumulation of defects can 
+eventually form ablation defects. For 10ps laser, the refocusing process 
+enables a multiple focal point along the laser path and leading to much 
+larger modified zone at the same laser fluence, and thus higher processing efficiency. However, the modification mechanism of large defect 
+regions and induced amorphous ablation defects may be detrimental to 
+the machining accuracy and performance of 4H-SiC-based devices. 
+Declaration of competing interest 
+The authors declare no competing financial interests. 
+Acknowledgments 
+This research is financially supported by National Key Research and 
+Development Program of China (grant no. 2018YFB1107701). G.J.C 
+acknowledge the support from Purdue University Office of Research and 
+Partnerships. 
+References 
+[1] Choyke WJ, Matsunami H, Pensl G. Silicon carbide: a review of fundamental 
+questions and applications to current device technology. In: Silicon carbide: a 
+review of fundamental questions and applications to current device technology; 
+1997. 
+[2] Molian P, Pecholt B, Gupta S. Picosecond pulsed laser ablation and 
+micromachining of 4H-SiC wafers. Appl Surf Sci 2009;255:4515–20. 
+[3] Dohnke KO, Kaspar K, Lewke D. Comparison of different novel chip separation 
+methods for 4H-SiC. Mater Sci Forum 2015;821–823:520–3. 
+[4] In-Ho Cho, Sang-Cheol Jeong, et al. The application of micro-groove machining for 
+the mold of PDP barrier ribs. J Mater Process Technol 2001;113:355–9. 
+[5] Nakajima A, Tateishi Y, Murakami H, Takahashi H, Ota M, Kosugi R, et al. Highspeed dicing of SiC wafers by femtosecond pulsed laser. Mater Sci Forum 2015;821: 
+524–7. 
+[6] Kawahito Yuta , Ohmura Etsuji , Nakano Makoto et alAnalysis of Internal Crack 
+Propagation in Silicon due to Permeable Pulse Laser Irradiation Study on 
+Processing Mechanism of Stealth Dicing. Proceedings of Jspe Semestrial Meeting. 
+[7] Birkholz M, Ehwald KE, Kaynak M, Semperowitsch T, Nordhoff S. Separation of 
+extremely miniaturized medical sensors by IR laser dicing. JOptoelectronAdvMater 
+2010;12:479–83. 
+Fig. 6. (a) Raman spectra of 4H-SiC defect-free zone and the defects zone induced by laser once scribing. (b) Magnified image of the main Raman peak in figure (a). 
+Raman spectra of defect zones induced by repeated scribing of (c) 270fs and (d) 10ps lasers. 
+Table 2 
+Comparison of the Raman shift of 4H-SiC in defect-free (matrix) and once laser 
+scribing induced defect zones. 
+Types E2(TA) E1(TA) A1(LA) E2(TO) E1(TO) 
+No defect 215.2 276.8 622.7 795.2 852.8 
+Defects 
+(270fs-1) 
+212.6 
+(− 2.6) 
+274.3 
+(− 2.5) 
+620.2 
+(− 2.5) 
+792.8 
+(− 2.4) 
+848.0 
+(− 4.8) 
+Defects 
+(10ps-1) 
+/ / / 795.2(0) / 
+L. Wang et al. Journal of Manufacturing Processes 81 (2022) 562–570
+570
+[8] Kling R, Washio K, Klotzbach U, Kiyota H, Nara Y. Stealth dicing technology with 
+SWIR laser realizing high throughput Si wafer dicing. In: Laser-based micro- and 
+nanoprocessing XII; 2018. 
+[9] Shimamura K, Okuma J, Ohmura S, Shimojo F. Molecular-dynamics study of voidformation inside silicon wafers in stealth dicing. JPhys: ConfSer 2012;402. 
+[10] Fukumitsu K. The mechanism of semiconductor wafer dicing by stealth dicing 
+technology. In: Proc of Lamp Kyoto; 2006. 
+[11] Pecholt SG B, Molian P. Review of laser microscale processing of silicon carbide. 
+JLaser Applic 2011;23:012008. 
+[12] Gaudiuso C, Volpe A, Ancona A. One-step femtosecond laser stealth dicing of 
+quartz. Micromachines 2020;11. 
+[13] Juodkazis S, Nishimura K, Tanaka S, Misawa H, Gamaly EG, Luther-Davies B, et al. 
+Laser-induced microexplosion confined in the bulk of a sapphire crystal: evidence 
+of multimegabar pressures. Phys Rev Lett 2006;96:166101. 
+[14] L´eger C, Mishchik K, Dematteo-Caulier O, Skupin S, Kling R. Effects of burst mode 
+on transparent materials processing. Laser-based Micro-and Nanoprocessing IX. 
+SPIE 2015;9351:132–41. 
+[15] Prucha EJ, Palik ED. Handbook of optical constants of solidsvol. 1, 2, and 3; 1998. 
+[16] Driel HV. Kinetics of high-density plasmas generated in Si by 1.06- and 0.53- 
+microm picosecond laser pulses. PhysRevBCondensMatter 1987;35:8166–76. 
+[17] Mao SS, Mao XL, Greif R, Russo RE. Simulation of infrared picosecond laserinduced electron emission from semiconductors. Appl Surf Sci 1998;127–129: 
+206–11. 
+[18] Tsibidis GD, Stratakis E, Aifantis KE. Thermoplastic deformation of silicon surfaces 
+induced by ultrashort pulsed lasers in submelting conditions. J Appl Phys 2012; 
+111. 
+[19] Hohlfeld J, Wellershoff SS, Güdde J, Conrad U, Jahnke ¨ V, Matthias E. Electron and 
+lattice dynamics following optical excitation of metals. ChemPhys 2000;251: 
+237–58. 
+[20] Tomita T, Saito S, Suemoto T, Harima H, Nakashima SI. Structure dependent 
+ultrafast relaxation time of photo-excited carriers in SiC. J PhysSoc Jpn 2004;73: 
+2554–61. 
+[21] Kim E, Shimotsuma Y, Sakakura M, Miura K. 4H-SiC wafer slicing by using 
+femtosecond laser double-pulses. OptMaterExpress 2017;7. 
+[22] Liu W, Lin X, Pang L, Song X. Multiple refocusing in BK9 glass generated by a 
+loosely focused high-intensity femtosecond pulse. OptEng 2012;51. 
+[23] Savriama G. Review of laser technologies for dicing microelectronics chips. 
+Research Gate; 2016. 
+[24] Zhang L, Xi T, Hao Z. Multiple refocusing of femtosecond filamentation in air: 
+experiment and simulation. Optik 2017;144:70–5. 
+[25] Chun-hua Xu, Teng-fei Yan, Gang Wang, et al. Spectral broadening induced by 
+intense ultra-short pulse in 4H–SiC crystals. Chinese Physics B 2016;25(6). 064206. 
+[26] Agrawal GP, Boyd RW. Contemporary nonlinear optics. Academic Press; 1992. 
+[27] Schaffer CB, Brodeur A, Mazur E. Laser-induced breakdown and damage in bulk 
+transparent materials induced by tightly focused femtosecond laser pulses. 
+MeasSciTechnol 2001;12(11):1784–94. 
+[28] Lenzner M, Krüger J, Sartania S, Cheng Z, Krausz F. In: Femtosecond optical 
+breakdown in dielectrics. Phys Rev Lett, 80; 1998. p. 4076–9. 
+[29] Stuart BC, Feit M, Herman S, Rubenchik AM, Shore BW, Perry M. Nanosecond-tofemtosecond laser-induced breakdown in dielectrics. PhysRevB 1996;53:1749–61. 
+[30] Ashcroft NW, Mermin ND. Solid state physics. Dryden Press; 1976. 
+[31] Yadav A, Kbashi H, Kolpakov S, Gordon N, Zhou K, Rafailov EU. Stealth dicing of 
+sapphire wafers with near infra-red femtosecond pulses. ApplPhysA 2017;123:369. 
+[32] Stuart BC, Feit MD, Herman S, Rubenchik AM, Shore BW, Perry M. Optical ablation 
+by high-power short-pulse lasers. JOptSocAmBOptPhys 1996;13(2):459–68. 
+[33] Ashkenasi D, Rosenfeld A, Varel H, Wahmer M, Campbell E. Laser processing of 
+sapphire with picosecond and sub-picosecond pulses. ApplSurfSci 1997;120:65–80. 
+[34] Buerle D. Laser processing and chemistry:laser processing and chemistry. 1996. 
+[35] Rosenfeld A, Lorenz M, Stoian R, Ashkenasi D. Ultrashort-laser-pulse damage 
+threshold of transparent materials and the role of incubation. ApplPhysA 1999;69: 
+S373–6. 
+[36] Petite G, Daguzan P, Guizard S, Martin P. Conduction electrons in wide-bandgap 
+oxides: a subpicosecond time-resolved optical study. Nuclear 
+InstrumMethodsPhysRes 1996;107:97–101. 
+[37] Yang Yin-Tang, Han Ru. Raman analysis of defects in n-type 4H-SiC. ChinPhysB 
+2008;17:3459–63. 
+[38] Dislocation analysis of 4H- and 6H-SiC single crystals using micro-Raman 
+spectroscopy. European conference on silicon carbide and related materials. 
+L. Wang et al. 

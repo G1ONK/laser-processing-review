@@ -1,0 +1,1118 @@
+IEEE TRANSACTIONS ON INSTRUMENTATION AND MEASUREMENT, VOL. 73, 2024
+7002814
+Anti-Noise Light Field Depth Estimation Using
+Inline Occlusion Handling
+Wei Wu , Longxu Jin , Zengming Lv , Guoning Li , and Jin Li
+Abstract— The light field camera records spatial and angular
+information of a scene within one shot, which is a unique
+advantage, especially for depth estimation. Both occlusion and
+noise make it difficult to estimate the depth of the light field.
+To address this problem, we propose a depth estimation method
+using inline occlusion handling, which uses digital refocusing to
+obtain refocused images and define occlusion types in scenes.
+An inline occlusion framework is used to construct the correlation
+cost. In order to remove noise, we use a variety of filtering
+strategies to optimize the cost. The quantitative results show that,
+compared with the best performance constrained angular entropy
+cost (CAE), our method can reduce the mean square error
+(MSE) and bad point rate by 40.68% and 25.76%, respectively,
+in the challenging noise scenes of old Heidelberg Collaboratory
+for Image Processing (HCI) datasets. In new HCI datasets, the
+reduction is 34.98% and 31.26%, respectively. The qualitative
+results show that we can preserve various fine structures of the
+real light field. Therefore, our method has significant advantages
+in high-noise scenes, which can better deal with the occlusion
+problem of depth estimation in noisy scenes.
+Index Terms— Anti-noise, depth estimation, light field, occlu-
+sion handling, occlusion model.
+I. INTRODUCTION
+L
+IGHT field imaging expands the information dimension
+of classical optical imaging, which is a novel image
+acquisition technology. The main difference with conventional
+techniques is that they capture the directional intensity of
+light rather than the cumulative intensity of pixels. Commer-
+cial cameras Lytro [1] and Raytrix [2] outperform camera
+arrays [3] and attract significant attention. Light field imag-
+ing has wider applications than the traditional 2-D imaging,
+including refocusing, significance detection, matting, and edit-
+ing.
+Manuscript received 23 October 2023; revised 17 December 2023;
+accepted 17 January 2024. Date of publication 19 March 2024; date of
+current version 29 March 2024. This work was supported in part by the
+Qianjiang Distinguished Researcher Program, in part by the National Natural
+Science Fund 647 for Excellent Young Scientists Fund Program (Overseas),
+and in part by Beihang University Double First-class Special Project. The
+Associate Editor coordinating the review process was Dr. Zhenbing Zhao.
+(Corresponding authors: Guoning Li; Jin Li.)
+Wei Wu is with Changchun Institute of Optics, Fine Mechanics and Physics,
+Chinese Academy of Sciences, Changchun 130033, China, and also with the
+Daheng College, University of Chinese Academy of Sciences, Beijing 100049,
+China (e-mail: wuwei195@mails.ucas.ac.cn).
+Longxu Jin, Zengming Lv, and Guoning Li are with Changchun Institute
+of Optics, Fine Mechanics and Physics, Chinese Academy of Sciences,
+Changchun 130033, China (e-mail: jinlx@ciomp.ac.cn; lzm232@163.com;
+liguoning@ciomp.ac.cn).
+Jin Li is with the School of Instrumentation and Optoelectronic Engineering,
+Beihang University, Beijing 100191, China, and also with Beihang Hangzhou
+Innovation Institute, Hangzhou 310052, China (e-mail: jl11269@buaa.edu.cn).
+Digital Object Identifier 10.1109/TIM.2024.3378207
+The researchers developed depth estimation algorithms
+using a range of properties of the light field, such as the
+epipolar plane image (EPI), angular patch, and refocus image.
+Wanner and Goldluecke [4] proposed a globally consistent
+framework for analyzing the orientation of 2-D EPI feature
+pixels using structure tensors. Tao et al. [5] first combined
+defocus and corresponding cues and multicue fusion made
+depth maps more accurate. Jeon et al. [6] estimated the
+subpixel displacement of the subaperture image by using
+the phase shift theorem in the Fourier domain. However,
+these algorithms failed in occlusion situations since occlusion
+violated two key assumptions: photoconsistency and focus
+area. Then, Wang et al. [7] used the gradient of the central
+view to divide the angular domain image into occlusion
+and nonocclusion parts, effectively avoiding single occlusion.
+Still, the method was ineffective with irregular boundaries
+of occlusion or multiple occlusions. To solve this problem,
+Sheng et al. [8] used image block guidance to extract more
+detailed occlusion information from the central image, improv-
+ing the depth estimation accuracy of multiple occlusion cases,
+but this way of guidance also had a strong response to the
+plane color texture, which would cause the loss of useful
+information. Zhang et al. [9] extracted occlusion information
+from multiview images, which improved the algorithm’s anti-
+occlusion ability compared with the central image. Yet the
+effect of the algorithm was affected by the disparity of the
+target point. If the disparity was too large or too small, its
+blocking constraint ability would be reduced. Chen et al.
+[10] used the regular term superpixel occlusion perception to
+smooth the depth map while maintaining a sharp occlusion
+edge. However, its regularization ability depended on the
+accuracy of clustering results, and the superpixel with poor
+boundary fitting would aggravate the confusion tendency.
+Guo et al. [11] designed a series of view masks and screened
+the optimal matching cost through minimum pooling. Yet the
+occlusion suppression ability of this method was restricted by
+the fit degree of the mask and the occlusion mode, and too
+many masks would introduce a lot of computational costs. The
+above algorithms mainly deal with the occlusion problem of
+depth estimation of the light field. It is still challenging to
+apply the depth estimation methods to real data because of
+occlusion and noise in real scenes.
+In this article, we propose a robust occlusion depth esti-
+mation algorithm for noisy scenes from coarse to fine and
+from local to global. As shown in Fig. 1, the proposed light
+field depth estimation framework defines occlusion as linear
+occlusion and block occlusion, which construct partial angular
+1557-9662 © 2024 IEEE. Personal use is permitted, but republication/redistribution requires IEEE permission.
+See https://www.ieee.org/publications/rights/index.html for more information.
+Authorized licensed use limited to: BEIHANG UNIVERSITY. Downloaded on August 19,2026 at 05:25:42 UTC from IEEE Xplore.  Restrictions apply. 
+7002814
+IEEE TRANSACTIONS ON INSTRUMENTATION AND MEASUREMENT, VOL. 73, 2024
+Fig. 1.
+Proposed light field depth estimation framework.
+domain cost and adaptive angular domain cost, respectively.
+An inline occlusion processing framework is used to construct
+the cost for different occlusion types, and the initial depth map
+is solved according to the minimum cost criterion. Next, the
+same optimization method is used to compare the proposed
+data cost with the traditional data cost. In order to compare the
+anti-noise performance of the optimization methods, we eval-
+uate different optimization methods for partial data costs.
+The experiment is evaluated based on the synthetic datasets
+provided by Light Field Benchmark [12], [13], Wang et al. [7],
+and the real scene shot by Lytro and Illum cameras [14].
+For quantitative evaluation, mean square error (MSE) and
+percentage of bad pixels (BPs) are measured using all pixels
+of the image and pixels in the occlusion area. Experimental
+results show that the proposed data cost is significantly better
+than other traditional methods, especially for occluded areas
+and noisy scenes.
+The main contributions of this article are as follows:
+1) define different occlusion types and construct the corre-
+sponding cost; 2) use an inline occlusion processing frame-
+work, with the adaptive selection of the best cost, to obtain
+a more accurate local depth map; and 3) select the best
+optimization method for the depth map for different noisy
+scenes.
+The rest of this article is organized as follows. We introduce
+the related work in Section II. Section III describes the
+properties of the light field image, the modeling of the light
+field occlusion, the proposed data cost, and the depth map
+optimization method. The experimental results are described
+in Section IV. Section V discusses our conclusions.
+II. RELATED WORKS
+Over the past decade, light field imaging has grown from
+a niche topic to an active part of the field of computer
+vision. Unlike classic multiview scenes, light field imaging
+has intensive and regular sampling, which enables novel and
+highly accurate depth reconstruction methods to recover fine
+structures. However, when an occlusion exists, most of the
+traditional methods will show poor performance at the occlu-
+sion pixel, resulting in excessive smoothness and anomalies
+in the depth map near the occlusion boundary. This directly
+affects the accuracy of depth inversion and produces ambigu-
+ous shapes in depth maps, which brings great challenges to
+3-D reconstruction [15] and 3-D scene [16], [17], [18], [19]
+understanding. As mentioned in Section I, several light field
+depth estimation algorithms for occlusion [7], [8], [9], [10] are
+all based on a 2-D model of the scene in occlusion processing.
+Nevertheless, occlusion is determined by the 3-D model of the
+scene [11], and a 2-D model cannot guarantee the accuracy of
+occlusion detection. Therefore, the occlusion detection process
+of the algorithm in this article is directly based on the scene
+diorama model, and the occlusion image obtained will be
+closer to the real occlusion mode.
+Light field researchers have investigated a range of depth
+estimation methods, including EPI, angular block, refocusing,
+and deep learning techniques. Still, imaging consistency [4],
+an important prerequisite of depth estimation, cannot be
+strictly satisfied because of the impact of noise. Thus, the
+accuracy of depth estimation decreases. Especially in noisy
+scenes with complex occlusion, the noise will increase the
+difficulty of occlusion detection, while incorrect occlusion
+judgment will further reduce the quality of depth estimation.
+So, it is necessary to improve the adaptive ability of the
+algorithm to both noise and occlusion for depth estimation
+of the light field.
+Some advanced light field depth estimation algorithms
+improve the anti-occlusion performance by designing the cost
+of EPI. Wanner and Goldluecke [20] proposed a variational
+framework that used a first-order structure tensor to calculate
+EPI direction to optimize occlusion constraint results. Yet their
+method was sensitive to noise. Zhang et al. [21] introduced
+a rotating parallelogram operator by measuring the weighted
+histogram distance between two regions of EPI, but their
+method needed to be further optimized to produce the accurate
+results. By limiting the sampling direction of the light field,
+EPI could effectively deal with the occlusion of different
+directions. Nevertheless, EPI only used a small part of the
+light field, resulting in the loss of a large amount of view
+information, which greatly limited the anti-noise performance
+of the algorithm.
+To solve noise and occlusion, Williem and Park [22]
+designed angular entropy and adaptive defocusing cost and
+combined them to improve the adaptability of the algorithm to
+different scenes. The multicue strategy had better performance
+in the scene with only occlusion or noise. Still, when occlusion
+and noise existed at the same time, the performance of both
+cues would be limited, which led to the imprecision of depth
+estimation. If good at dealing with the cost of occlusion would
+be disturbed by noise and good at dealing with the cost of
+noise would be disturbed by occlusion. Williem et al. [23]
+added two kinds of cost constraints to the work [22] to improve
+Authorized licensed use limited to: BEIHANG UNIVERSITY. Downloaded on August 19,2026 at 05:25:42 UTC from IEEE Xplore.  Restrictions apply. 
+WU et al.: ANTI-NOISE LIGHT FIELD DEPTH ESTIMATION
+7002814
+their occlusion and noise resistance but still did not solve the
+main problems of the multicue strategy. Chen et al. [10] used
+superpixel regularization to better solve the problem of occlu-
+sion and noise in the scene. However, the constraint ability
+of the algorithm depended on the precision of the superpixel.
+If the superpixel contained both foreground and background
+pixels, the confusion between front and rear scenes would be
+aggravated.
+In recent years, algorithms with deep learning have shown
+great potential in the 3-D reconstruction of light fields.
+Shin et al. [24] proposed EPINet, which used end-to-end
+CNN to predict the depth of the light field directly from
+the stacking of subaperture images in different directions.
+Tsai et al. [25] used the angle domain information to build a
+view selection module to generate the attention map for CNN.
+Hassan et al. [26] proposed an improved lightweight epinet
+architecture, which greatly improved the speed of disparity cal-
+culation. Wang et al. [27] designed the disentangling light field
+network for super-resolution and disparity estimation. Eight
+spatial residual blocks were used for spatial information fusion
+in subaperture images. Wang et al. [28] further proposed an
+occlusion-aware cost constructor (OACC) that handled occlu-
+sion without performing any shift operations. Wang et al. [29]
+designed a two-stage attention-based occlusion-aware light
+field depth estimation network to construct a four-branch cost
+volume to reduce computational consumption. Li et al. [30]
+proposed the occlusion pattern-aware loss (OPAL), which
+extracted and encoded the general occlusion mode inher-
+ent in the light field and calculated the disparity loss for
+unsupervised. The learning-based methods only estimated the
+depth from partial subaperture images, or EPI, resulting in
+insufficient utilization of the full data of light field images.
+The lack of training data that were captured in the real world
+also limited the generalization ability of the networks for a
+diversity of disparity ranges and camera parameters.
+In this article, an inline occlusion processing frame is used
+to construct the corresponding cost for different occlusion
+types. The local depth map is solved according to the minimum
+cost criterion. A variety of anti-noise strategies are used to
+optimize the matching error of the local depth map while
+taking into account the adaptability of the cost to occlusion
+and noise.
+We note that Wu et al. [31] also utilized an inline occlusion
+handling for light field depth estimation. However, the pro-
+posed method is completely different in three aspects of the
+masks design, the cost construction, and the optimal solution.
+The cost volume in [31] is built based on the focus stacks
+of bidirectional defocusing, and the masks are designed to
+solve the mismatch between the light field focus stacks and the
+synthetic focus stacks, while our cost volume is to construct
+partial angle domain cost and adaptive angle domain cost,
+respectively, for linear and block occlusion. The masks are
+designed according to two types of occlusions. Therefore, the
+two articles are various in the design purpose and design
+scheme of the masks. Finally, Wu et al. [31] designed the
+filtering formula according to the different angle masks and
+used TGV2 [32] to solve the cost volume, while we adopt the
+combined filtering strategy to optimize the depth map.
+Fig. 2.
+Light field parameterization.
+Fig. 3.
+Area of different occlusion types. (a) Papillon. (b) Backgammon.
+(c) Occlusions_27_eslf criterion. A variety of anti-noise strategies are used to
+optimize the matching error of the local depth map while taking into account
+the adaptability of the cost to the occlusion and noise.
+III. DEPTH ESTIMATION OF NOISY LIGHT FIELD WITH
+OCCLUSION
+A. Light Field Image
+As shown in Fig. 2, we utilize L(u, v, s, t) light field
+parameterization. (u, v) is the angular coordinate and (s, t)
+is the spatial coordinate. Each pixel in the input light
+field L0(u, v, s, t) can be remapped to the shear light field
+Lα(u, v, s, t) based on the candidate depth label α, and the
+shearing process is as follows [33]:
+Lα(u, v, s, t) = L0
+ u, v, sref(α), tref(α)
+
+(1)
+sref(α) = s + u
+
+1 −1
+α
+
+(2)
+tref(α) = t + v
+
+1 −1
+α
+
+.
+(3)
+B. Light Field Occlusion Model
+In this section, we discuss the light field occlusion model,
+which is divided into linear occlusion and block occlusion.
+Proposition 1: Linear occlusion refers to the occlusion,
+where only one object blocks the background and the occlu-
+sion boundary is approximately a straight line.
+Proposition 2: Block occlusion refers to the occlusion phe-
+nomenon, in which multiple objects block the background or
+one object has irregular occlusion boundaries.
+As shown in Fig. 3, Papillon [see Fig. 3(a)] [12], Backgam-
+mon [see Fig. 3(b)] [13], and Occlusions_27_eslf [see
+Fig. 3(c)] [34], whose green box areas all meet the imaging
+consistency principle and belong to no occlusion. In Fig. 3(a),
+the occlusion boundary of the red box area is approximately
+Authorized licensed use limited to: BEIHANG UNIVERSITY. Downloaded on August 19,2026 at 05:25:42 UTC from IEEE Xplore.  Restrictions apply. 
+7002814
+IEEE TRANSACTIONS ON INSTRUMENTATION AND MEASUREMENT, VOL. 73, 2024
+a straight linear occlusion with only one occlusion object,
+and the antenna of the butterfly belongs to linear occlusion;
+in Fig. 3(a), the occlusion boundary of the blue box area is
+irregular, and the leaves belong to block occlusion. The red
+and blue areas in Fig. 3(b) are both linear occlusions. In the
+red box area of Fig. 3(c), the fence belongs to linear occlusion;
+The occlusion boundary of the blue box area in Fig. 3(c) is
+composed of a combination of straight lines and curves, and
+there are multiple occlusions. Fences and trees belong to block
+occlusion. Next, we propose different data costs according to
+different models of light field occlusion.
+C. Proposed Data Costs
+In this section, we can construct a partial angular domain
+cost and an adaptive angular domain cost, respectively, for
+linear and block occlusion without knowing prior information,
+such as the edge and direction of occlusion. Similar to most
+depth estimation methods, the proposed algorithm consists of
+two stages: initial depth estimation and depth optimization.
+The data cost proposed in this section belongs to the initial
+depth estimation stage, and the depth optimization stage is
+detailed in the next section.
+1) Partial Angular Domain Cost (LF_MPAC): We select
+angular domain pixels in multiple directions to measure the
+correlation for the linear occlusion scene. Specifically, the
+occluded boundary and unoccluded pixels are extracted to
+construct partial angular domain cost. Variance σ 2 is used
+as the corresponding quantitative evaluation index, and the
+calculation formula is as follows:
+σ 2 =
+P
+u,v
+ L(u, v, s, t) −L(u, v, s, t)
+2
+Nu,v
+(4)
+where the mean value of pixels in all angular domains is
+denoted as L(u, v, s, t). Nu,v is the number of samples taken
+in directions u and v. There are two main problems with
+using the above formula for measurement. First, L(u, v, s, t)
+contains light from a nonimaging target. Second, L(u, v, s, t)
+value tends to be the pixel value that takes up a larger portion.
+If more than half of the whole light is occluded, the depth
+value obtained by the above formula is more inclined to the
+depth of the occlusion, and depth matching error will be
+introduced in this case. If more than half of the whole light
+is occluded, the depth value obtained by the above formula
+is more inclined to the depth of the occlusion, and a depth
+matching error will be introduced in this case.
+In terms of the unique nature of the center view, when the
+angular coordinate satisfies (u, v) = (0, 0), the offset of the
+center view does not change with α changing in the refocusing
+process and always remains 0. In other words, regardless of
+the depth of the object point, the center pixel of all angle
+domain images comes from the target object point. The center
+view I c(s, t) formula for depth label α is as follows:
+I c(s, t) = Lα(0, 0, s, t).
+(5)
+The advantage of using the center view I c(s, t) instead of
+the mean value L(u, v, s, t) in the angular domain is that
+I c(s, t) pixels are all from the unoccluded light of object
+points, which can improve the occlusion processing effect to a
+certain extent. So, (4) can be converted to the following form:
+σ 2 =
+P
+u,v(L(u, v, s, t) −Ic(s, t))2
+Nu,v
+.
+(6)
+It is worth noting that the 4-D light field data are in pixels,
+so we need to remap the light field in pixels as well. In order
+to simplify the shear transformation of the light field, the
+refocusing (1) is rewritten as follows:
+Lα(u, v, s, t) = L(u,v)
+0
+(s + d × u, t + d × v)
+(7)
+where d is the offset of the subaperture. After obtaining the
+light field images of different depths, linear masks are used to
+obtain the desired angular pixels. The correlation measurement
+Cα(s, t) of angular domain pixels for all spatial points in
+different directions is as follows:
+Cα(s, t)
+=
+X
+{(u,v) |Mi(u,v,h)̸= 0}
+(Mi(u, v, h) · Lα(u, v, s, t) −I c(s, t))2
+Nu,v
+(8)
+where Mi(u, v, h) is a 3-D binary mask matrix, which is
+used to define the location of the angular domain pixels
+involved in the operation. i is the subscript of mask matrices,
+representing different types of mask matrices. h controls how
+many layers there are in the third dimension of the matrix.
+Here, three synthetic datasets [7], [12], [13] are taken as
+example, u = 9, v = 9, and i = 6. The forms of six lin-
+ear masks M1(9, 9, 5), M2(9, 9, 7) , M3(9, 9, 7), M4(9, 9, 9),
+M5(9, 9, 13), and M6(9, 9, 9) are shown in Fig. 4. According
+to the analysis in Section II, the advantage of mask is that the
+occlusion image obtained will be closer to the real occlusion
+mode, and the weight in mask can be modified according to
+the angular coordinates of each view.
+In order to further control the robustness to noise, we use
+a Gaussian-like function to get the cost function of the partial
+angular domain. The cost function ϕi(s, t) is as follows:
+ϕi(s, t) = 1 −exp
+
+−Cα(s, t)
+2σ 2
+I
+
+(9)
+where σI controls sensitivity to noise. The pixel in the angular
+domain of object points will show the highest correlation along
+the optimal direction at the depth of its truth value. Videlicet,
+the cost function has the global minimum at the correct depth.
+Thus, the formula of the initial depth map dinit(s, t) of linear
+occlusion scene is as follows:
+dinit(s, t) = arg minα(min(ϕi(s, t))).
+(10)
+As shown in Fig. 5, we take the Backgammon scene as an
+example to show the comparison of the results of the initial
+depth estimation. In the Backgammon scene, three different
+positions—red, green, and blue—were selected. Fig. 5(b)–(d)
+shows the cost curve of different light field depth estimation
+algorithms at three points. The black dotted line is the ground
+truth at that point. Consequently, our proposed LF_mask-
+based partial angular domain cost (MPAC) has a minimal
+cost and successfully produces accurate depth estimates, while
+other methods fail the challenge due to ineffective occlusion
+processing.
+Authorized licensed use limited to: BEIHANG UNIVERSITY. Downloaded on August 19,2026 at 05:25:42 UTC from IEEE Xplore.  Restrictions apply. 
+WU et al.: ANTI-NOISE LIGHT FIELD DEPTH ESTIMATION
+7002814
+Fig. 4.
+Mi(u, v, h) binary mask matrix (the unmarked part of the matrix is 0).
+Fig. 5.
+Comparison of initial depth estimates. (a) Select red, green, and blue in the Backgammon scene. (b)–(d) Algorithm cost volume comparison curve
+under the corresponding depth label of red, green, and blue, respectively (the black dotted line is the ground truth at that point).
+2) Adaptive Angular Domain Cost (LF_MAAC): LF_MPAC
+applied in linear occlusion has a good edge processing effect,
+but its ability to deal with nonlinear occlusion scenes is
+limited. Therefore, we propose a depth estimation method
+based on an adaptive angular domain. In this method, the
+angular domain image is divided into several subregions, the
+correlation coefficients are calculated, and the partial rays
+from nonoccluding objects are selected by an adaptive fusion
+strategy. Compared with the existing advanced occlusion pro-
+cessing algorithms based on multidirectional EPI, multidirec-
+tional refocusing sequence, and angular domain image entropy,
+this method not only integrates the spatial information of the
+occlude but also allows more light field pixels to participate
+in the calculation, which has better robustness for complex
+occlusion edges.
+After obtaining the light field at different depths, block
+masks are used to obtain the required angular pixels. The
+correlation measurement Csub
+α (s, t) of angular domain pixels
+for all spatial points in different subregions is as follows:
+Csub
+α (s, t)
+=
+X
+{(u,v) |Mi(u,v,h)̸= 0}
+ Msub
+i
+(u, v, h) · Lα(u, v, s, t) −I c(s, t)
+2
+Nu,v
+(11)
+where Msub
+i
+(u, v, h) is a 3-D binary mask matrix, which
+is used to define the regions of the angular domain pixels
+involved in the operation. i
+is the subscript of mask
+matrices, representing different types of mask matrices.
+h
+controls
+how
+many
+subregions
+the
+angular
+domain
+image
+is
+divided
+into.
+Through
+experiments,
+we
+have
+found that the effect of eight regions is better than that
+of four regions. Accordingly, we take h = 8. Here, three
+synthetic datasets [7], [12], [13] are taken as examples,
+u = 9, v = 9, and i = 6. The forms of six block masks
+Msub
+1 (9, 9, 8), Msub
+2 (9, 9, 8), Msub
+3 (9, 9, 8), Msub
+4 (9, 9, 8),
+Msub
+5 (9, 9, 8), and Msub
+6 (9, 9, 8) are shown in Fig. 6.
+In order to achieve the weight fusion of the correlation
+coefficient Csub
+α (s, t) of h subregions, we use the weight
+function W sub
+α (s, t) in Gaussian form, and the formula is as
+follows:
+W sub
+α (s, t) = exp
+ 
+−
+ Csub
+α (s, t) −min
+ Csub
+α (s, t)
+2
+2σ 2
+K
+!
+(12)
+W sub
+α (s, t) =
+(
+W sub
+α (s, t),
+W sub
+α (s, t) ≥thre
+0,
+W sub
+α (s, t) < thre
+(13)
+where σK controls the size of the weight coefficient. The larger
+the value, the higher the robustness to the noise, but it will
+Authorized licensed use limited to: BEIHANG UNIVERSITY. Downloaded on August 19,2026 at 05:25:42 UTC from IEEE Xplore.  Restrictions apply. 
+7002814
+IEEE TRANSACTIONS ON INSTRUMENTATION AND MEASUREMENT, VOL. 73, 2024
+Fig. 6.
+Msub
+i
+(u, v, h) binary mask matrix (the unmarked part of the matrix is 0).
+reduce the processing effect of the occlusion. The value of
+σK can be dynamically selected according to different scenes.
+For example, for areas with fewer occlusions or more noise,
+choose a larger σK; for areas with more occlusions or less
+noise, smaller σK will get more detailed results. Here, thre is
+the threshold for the weight of each subregion. For subregions
+with large differences in correlation coefficients, the weight
+function is set to 0. Next, h subregions are fused according to
+the weight function
+Ccom
+α
+(s, t) =
+P8
+sub=1 W sub
+α (s, t) × Csub
+α (s, t)
+P8
+sub=1 W sub
+α (s, t)
+.
+(14)
+The formula of using Gaussian-like function to normalize
+adaptive angular domain cost ϕi(s, t) is as follows:
+ϕi(s, t) = 1 −exp
+
+−Ccom
+α
+(s, t)
+2σ 2
+I
+
+(15)
+where σI controls sensitivity to noise. The angular domain
+pixel of an object point has a global minimum at its truth
+depth. Similarly, in terms of (10), the initial depth dinit(s, t)
+of the complex occlusion scene can be obtained. Meanwhile,
+similar to the operation in Fig. 5, as shown in Fig. 7, the pixel
+is located in the occlusion area near the point in the dots scene.
+Our proposed LF_mask-based adaptive angular domain cost
+(MAAC) has minimal cost and successfully produces accurate
+depth estimates, while other approaches fail the challenge due
+to ineffective occlusion processing.
+D. Depth Optimization Method
+Nevertheless, in the initial depth estimation phase, noise as
+a light field problem has not been well solved. Now, we adopt
+a variety of strategies to optimize occlusion aware of cost
+quantity, such as edge-preserving filter (EPF) [35], graph cut
+(GC) [36], [37], [38], weighted median filter (WMT) [39],
+weight mode filter (WMF) [40], and noise-aware filter (NAF)
+[41], and further improve the accuracy of the depth map.
+Experimental results show that the combination of the
+above filtering strategies is better than either strategy alone.
+Hence, we use the following six optimization methods: EPF,
+Fig. 7.
+Comparison of initial depth estimates (dots scene).
+Fig. 8.
+MSE and BP curves of noise light field images at different noise
+levels. (a) MSE. (b) BadPix0.07.
+EPF+GC, EPF + GC + WMT, EPF + GC + WMT +
+IterRefine [6], EPF + GC + WMF, and EPF + GC + NAF.
+Fig. 8 shows the MSE and BP curves of noisy light field data
+cost for the linear mask adopted by LF_MPAC with variances
+of 0.1, 0.15, 0.3, and 0.6, taking Mona as an example. Here,
+EPF + GC + WMT wins. Of course, the optimal depth
+optimization methods for different light field noise scenes are
+not the same. However, when the noise level is very high,
+the previous methods are not robust, while our method can
+continue to maintain robustness (for details, see Section IV).
+IV. EXPERIMENTAL RESULTS
+The proposed algorithm is implemented on an Intel i7
+8700 at 3.2 GHz with 16-GB RAM. The performance of
+Authorized licensed use limited to: BEIHANG UNIVERSITY. Downloaded on August 19,2026 at 05:25:42 UTC from IEEE Xplore.  Restrictions apply. 
+WU et al.: ANTI-NOISE LIGHT FIELD DEPTH ESTIMATION
+7002814
+TABLE I
+MSE AND BADPIX0.07 ACROSS ALL LIGHT FIELD DATASETS
+Fig. 9.
+Running time of the synthesized datasets.
+the proposed data costs is compared with other conventional
+light field depth estimation data costs. We use the code
+shared by Tao et al. [5] (LF_DC), Jeon et al. [6] (LF),
+Wang et al. [7] (LF_OCC), Zhang et al. [9] [micro-lens-based
+matching (MBM)], and Williem and Park [23] [constrained
+angular entropy cost (CAE), constrained adaptive defocus cost
+(CAD)] and implement the code of other methods that are
+note available [integral guided filter (IGF), LF_partial angular
+coherence (PAC), and spinning parallelogram operator (SPO)]
+[8], [11], [21]. Because traditional depth estimation methods
+adopt diverse optimization methods, it is hard to make a fair
+comparison between them. Above all, we compare the initial
+depth estimation results to determine the discrimination power
+of each data cost. Next, we use a series of challenging scenes
+to compare the depth of global optimization. As described in
+Section III, we use six combinatorial optimization methods.
+The experiment is evaluated based on the synthetic datasets
+provided by Light Field Benchmark [12], [13], Wang et al. [7],
+and the real scene shot by Lytro and Illum cameras [14].
+We use the toolbox provided by Dansereau et al. [14], [42] to
+extract 4-D light field images from real scenes. In quantitative
+evaluation, MSE and percentage of BPs are used, and the
+formula is as follows:
+MSE = 1
+N
+X
+p
+|GT(p) −α(p)|2
+(16)
+BP(δ) = 1
+N
+X
+p
+|GT(p) −α(p)| > δ
+(17)
+where GT(p) and α(p) are the ground truth and computed
+depth label of pixel p, respectively. δ is the threshold for BP,
+δ = 0.07. In this article, the depth resolution of the datasets
+is 75.
+A. Synthetic Light Fields
+First, we evaluate the data cost performance of different
+traditional light field depth estimation methods. Table I shows
+the MSE and BP of different algorithms for three synthetic
+Authorized licensed use limited to: BEIHANG UNIVERSITY. Downloaded on August 19,2026 at 05:25:42 UTC from IEEE Xplore.  Restrictions apply. 
+7002814
+IEEE TRANSACTIONS ON INSTRUMENTATION AND MEASUREMENT, VOL. 73, 2024
+Fig. 10. Initial depth maps of synthetic datasets. (a) Center view. (b) CAE. (c) CAD. (d) SPO. (e) IGF. (f) LF_PAC. (g) MBM. (h) LF. (i) LF_DC. (j) LF_OCC.
+(k) Ours.
+datasets and their average values, while Fig. 9 shows the
+running time and its average values. Except for Markov
+random field (MRF) for the depth optimization of LF_DC
+and LF_OCC, only WTA is used for the depth optimization
+of other algorithms. Fig. 10 corresponds to Table I, showing
+the initial depth maps. The red and green boxes mark the
+Authorized licensed use limited to: BEIHANG UNIVERSITY. Downloaded on August 19,2026 at 05:25:42 UTC from IEEE Xplore.  Restrictions apply. 
+WU et al.: ANTI-NOISE LIGHT FIELD DEPTH ESTIMATION
+7002814
+TABLE II
+MSE AND BADPIX0.07 AFTER OPTIMIZATION OF THE OLD HCI DATASETS (RED = BEST AND BLUE = SECOND BEST)
+Fig. 11.
+Comparison of MSE and BP for different noise levels in old HCI datasets (variance = 0, 0.1, 0.15, 0.2, 0.25, and 0.3). The first row is MSE and
+the second row is BadPix0.07. (a) Horses. (b) Mona. (c) Papillon.
+TABLE III
+MSE AND BADPIX0.07 AFTER OPTIMIZATION OF THE NEW HCI DATASETS (RED = BEST, BLUE = SECOND BEST, AND GREEN = THIRD BEST)
+enlarged local results. The first two rows are the old Heidelberg
+Collaboratory for Image Processing (HCI) datasets [12], the
+third through seventh rows are the new HCI datasets [13], and
+the last two rows are the Wang_2015 international conference
+on computer vision (ICCV) [7] datasets.
+In terms of Table I, in the initial depth estimation of the old
+HCI datasets, the top three algorithms are CAE, the proposed
+algorithm, and IGF. Still, the mean running time of CAE is
+1021 s, much longer than the proposed algorithm’s 254 s,
+as shown in Fig. 9. According to the first two lines of Fig. 10,
+in couple, most algorithms can preserve the shape of the table
+edge in the green frame. However, only IGF and the proposed
+algorithm can effectively preserve the shape of the table leg in
+the red frame and suppress the presence of noise. In Papillon,
+MBM, and the proposed algorithm, the wing shape in the green
+frame and the tentacle shape in the red frame are completely
+preserved, and our method is smaller than the black hole
+in the MBM green frame. It can be seen that in qualitative
+evaluation, the proposed algorithm has a great advantage in
+the comparison of the initial depth maps. In order to further
+compare the anti-noise and anti-occlusion performances, three
+challenging scenes (Horses, Mona, and Papillon) are selected
+to rank our “inline + multistrategy optimization” again with
+the recently proposed approach. Traditional comparison algo-
+rithms include CAE [23], IGF [8], and occlusion-aware vote
+cost (OAVC) [43], while deep learning-based comparison
+algorithms include attention-based view selection networks for
+light-field disparity estimation (LFattNet) [25], OACC [28],
+and OPAL [30]. Except for IGF, the performance results for
+other comparison algorithms on the old HCI datasets are
+all from benchmark websites [44]. The average values of
+MSE and BP are shown in Table II. It can be seen that the
+proposed data cost has certain advantages in comparison with
+the comparison algorithm. Then, we generated the synthetic
+noisy light field images using Gaussian noise with variances
+from 0.1 to 0.3 and an interval of 0.05. The processing results
+Authorized licensed use limited to: BEIHANG UNIVERSITY. Downloaded on August 19,2026 at 05:25:42 UTC from IEEE Xplore.  Restrictions apply. 
+7002814
+IEEE TRANSACTIONS ON INSTRUMENTATION AND MEASUREMENT, VOL. 73, 2024
+Fig. 12.
+Comparison of old HCI datasets after optimization: the first line is Mona and the second line is Papillon. The first three columns are clean and the
+last three are noisy (variance = 0.1). (a) and (d) CAE. (b) and (e) IGF. (c) and (f) Ours.
+Fig. 13.
+Radar chart of algorithms’ scores for different scenarios.
+of three scenes under different noise levels are shown in
+Fig. 11 for details. Fig. 12 shows the comprehensive data cost
+disparity map after optimization for clean and noisy scenes
+(variance = 0.1). The red and green boxes mark the enlarged
+local results. It can be seen that the multistrategy optimization
+cost based on inline occlusion processing can still maintain
+smaller MSE and BP values with an increase in noise level.
+So, the proposed data cost is more robust to occlusion and
+noise than CAE and IGF.
+In terms of the evaluation in Table I, the top four algorithms
+in the initial depth estimation of the new HCI datasets are
+CAE, MBM, IGF, and the proposed algorithm. According to
+the third to seventh lines in Fig. 10, in Dots, the circle in
+the third line of most algorithms will be blurred because the
+scene is set to progressively increase the noise from the upper
+left corner to the lower right corner. Based on the results of
+the full image and the local magnification, it can be seen that
+IGF, LF, and the proposed algorithm can preserve the shape
+of the dots more completely. In Backgammon, LF_PAC and
+the proposed method can preserve the line shape inside the
+green and red frames. In boxes, CAE and the proposed method
+can effectively preserve the corner shape of boxes in green
+and red frames and contain less noise, but the overall picture
+processing effect of CAE is better than that of the proposed
+method. In Dino, some algorithms have a lot of noise in the
+corner, while CAE, IGF, MBM, and the proposed methods
+can effectively avoid this problem, and they can preserve the
+bear’s ear in the green frame and the corner outline of the
+wooden box in the red frame. In Rosemary, most algorithms
+retain the shape of the plant stem in the red frame. However,
+the effect on the fine structure of the blade in the green
+frame is poor, and only LF_OCC and the proposed method are
+slightly better. In order to further compare the anti-noise and
+anti-occlusion performances, three challenging scenes (Dots,
+Backgammon, and Boxes) are selected to rank our “inline +
+multistrategy optimization” again with the recently proposed
+approach. The comparison algorithms include CAE [23],
+IGF [8], MBM [9], OAVC [43], adaptive matching norm
+(AMNorm) [45], LFattNet [25], OACC [28], and OPAL [30].
+Except for IGF and MBM, the performance results for other
+comparison algorithms on the new HCI datasets are all from
+benchmark websites [44]. The average values of MSE and BP
+are shown in Table III. To ensure a thorough and comprehen-
+sive understanding of the algorithm’s performance, we used
+specific and isolated challenges in three scenes. Our method
+is compared with CAE [23], SPO [21], LF [6], LF_DC [5],
+LF_OCC [7], OAVC [43], AMNorm [45], LFattNet [25],
+OACC [28], and OPAL [30]. The evaluation scores are given
+in the radar chart in Fig. 13. The lower the score, the better
+the performance of the algorithm. According to Table III and
+Fig. 13, our method is superior to other traditional methods but
+Authorized licensed use limited to: BEIHANG UNIVERSITY. Downloaded on August 19,2026 at 05:25:42 UTC from IEEE Xplore.  Restrictions apply. 
+WU et al.: ANTI-NOISE LIGHT FIELD DEPTH ESTIMATION
+7002814
+Fig. 14.
+Comparison of MSE and BP for different noise levels in new HCI datasets (variance = 0, 0.1, 0.15, 0.2, 0.25, and 0.3). The first row is MSE and
+the second row is BadPix0.07. (a) Dots. (b) Backgammon. (c) Boxes.
+Fig. 15.
+Comparison of new HCI datasets after optimization. The first line is Dots and the second line is Backgammon. The first three columns are clean
+and the last three are noisy (variance = 0.1). (a) and (e) CAE. (b) and (f) IGF. (c) and (g) MBM. (d) and (h) Ours.
+still has a certain distance from LFattNet and OACC. However,
+the learning-based approach may suffer from generalization
+problems to some extent. For example, LFattNet and OACC
+generalize well on the new HCI datasets but perform badly on
+the old HCI datasets. Then, the processing results of three
+scenes under different noise levels are shown in Fig. 14.
+Fig. 15 shows the comprehensive data cost disparity map after
+optimization for clean and noisy scenes (variance = 0.1).
+The red and green boxes mark the enlarged local results.
+It is obvious that the proposed data cost is more robust to
+occlusion and noise than CAE, IGF, and MBM. In connection
+with Table I, in the initial depth estimation of the Wang_2015
+ICCV [7] datasets, the proposed algorithm ranked first without
+further depth optimization comparison. According to the local
+magnification results of the last two rows in Fig. 10, the
+proposed algorithm has a good processing effect on these
+datasets.
+In the further depth optimization comparison of challenging
+scenes, we can see that the proposed algorithm performs
+particularly well in Dots and Backgammon. Because their
+design purpose is precisely what the proposed algorithm
+focuses on, dots contain a lot of noise, and the noise increases
+from the upper left corner to the lower right corner. The
+proposed algorithm can retain the shape of the third row of
+dots completely in a clean light field. Backgammon consists of
+two parallel slanted background planes and one reverse-slanted
+foreground plane and is used to evaluate the algorithm’s per-
+formance in fine structure and occlusion cases. The proposed
+algorithm has excellent processing effects for linear occlusion
+and takes into account noise resistance. In the estimation of
+Authorized licensed use limited to: BEIHANG UNIVERSITY. Downloaded on August 19,2026 at 05:25:42 UTC from IEEE Xplore.  Restrictions apply. 
+7002814
+IEEE TRANSACTIONS ON INSTRUMENTATION AND MEASUREMENT, VOL. 73, 2024
+Fig. 16.
+Comparison of the real light field. The first three lines are Illum scenes and the last three are Lytro scenes. (a) Center view. (b) CAE. (c) CAD.
+(d) LF_PAC. (e) LF_DC. (f) LF_OCC. (g) LF_MPAC. (h) LF_MAAC.
+Fig. 17.
+Local amplification comparison of Fig. 16. The first line is Illum scenes and the second line is Lytro scenes. (a) Lorikeet. (b) LorikeetHiding.
+(c) Jacaranda. (d) IMG_0002. (e) IMG_0004. (f) IMG_0006 (the center view on the left and LF_MAAC results on the right).
+high-noise backgammon, only the proposed algorithm can
+detect the fine line in the upper left corner. Thus, our anti-
+noise and anti-occlusion performance is far superior to other
+methods.
+B. Real Light Fields
+The real light field is captured by the Lytro and Illum
+cameras, and the scene contains a lot of noise due to the small
+size of the sensors. The “EPF + GC + WMT” optimization
+method, which won the competition for synthetic light field
+anti-noise, is not ideal in the real scene. Instead, EPF +
+NAF wins here. Fig. 16 shows the performance comparison
+of different algorithms in the real light field. Fig. 17 is the
+local amplification comparison between the center view and
+LF_MAAC in Fig. 16. In the Illum scenes, LF_MAAC can
+preserve the outline of the parrot’s breast, the shape of its
+claws, and the fine structure of the branches. In the Lytro
+Authorized licensed use limited to: BEIHANG UNIVERSITY. Downloaded on August 19,2026 at 05:25:42 UTC from IEEE Xplore.  Restrictions apply. 
+WU et al.: ANTI-NOISE LIGHT FIELD DEPTH ESTIMATION
+7002814
+scenes, LF_MAAC is able to preserve the tower, the different
+states of opening and closing the windows, the window frames,
+the parrot’s tail, and the fine structure of pine needles. These
+results show that our proposed cost and multistrategy opti-
+mization methods are robust to occlusion in real-world noisy
+scenes.
+C. Limitations
+The proposed data cost performs well in anti-occlusion and
+anti-noise, but poorly when the scene is non-Lambert reflec-
+tion. In this case, the pixels that are properly refocused are not
+exactly the same as the center view pixels. The proposed data
+cost performs poorly in textureless areas, as well. However,
+the quality of the final result depends on the optimization
+method selected. The multistrategy optimization proposed in
+this article can achieve maximum performance for different
+scenes.
+V. CONCLUSION
+In this article, we propose a method to estimate the depth
+of the noise field in inline occlusion processing. We can use
+a 3-D mask to obtain the partial angular domain cost of
+multiple directions without knowing prior information, such
+as the shielding edge and direction. Because partial angular
+domain cost only uses a few light field pixels and has a poor
+effect on nonlinear occlusion processing. As a consequence,
+we use 3-D masks to obtain the adaptive angular domain
+cost of multiple subregions. We use a variety of filtering
+strategies to improve the accuracy of depth maps, such as
+a cost volume filter, GC optimization, WMT WMF, and an
+NAF. Experimental results show that the proposed method can
+achieve the state-of-the-art performance in depth estimation
+accuracy and computational speed.
+VI. AUTHOR STATEMENT
+Author Contributions: Wei Wu observed the phenomenon
+and carried out experiments; Wei Wu, Longxu Jin, and Zeng-
+ming Lv discussed experiments, analyzed data, and wrote the
+article; Jin Li provided guidance and revision of the article;
+Guoning Li and Jin Li supervised the project and revision of
+the article. All authors revised and reviewed article.
+ACKNOWLEDGMENT
+Jin Li would like to thank the Qianjiang Distinguished
+Researcher Program and the National Natural Science Fund
+for Excellent Young Scientists Fund Program (Overseas).
+REFERENCES
+[1] Lytro. (2014). The Lytro Camera. [Online]. Available: https://www.
+lytro.com
+[2] Raytrix. (2013). 3D Light Field Camera Technology. [Online]. Available:
+https://www.raytrix.de
+[3] B. Wilburn et al., “High performance imaging using large camera
+arrays,” in Proc. ACM SIGGRAPH Papers, Jul. 2005, pp. 765–776.
+[4] S. Wanner and B. Goldluecke, “Globally consistent depth labeling of
+4D light fields,” in Proc. IEEE Conf. Comput. Vis. Pattern Recognit.,
+Jun. 2012, pp. 41–48.
+[5] M. W. Tao, S. Hadap, J. Malik, and R. Ramamoorthi, “Depth from
+combining defocus and correspondence using light-field cameras,” in
+Proc. IEEE Int. Conf. Comput. Vis., Dec. 2013, pp. 673–680.
+[6] H.-G. Jeon et al., “Accurate depth map estimation from a lenslet light
+field camera,” in Proc. IEEE Conf. Comput. Vis. Pattern Recognit.
+(CVPR), Jun. 2015, pp. 1547–1555.
+[7] T.-C. Wang, A. A. Efros, and R. Ramamoorthi, “Occlusion-aware depth
+estimation using light-field cameras,” in Proc. IEEE Int. Conf. Comput.
+Vis. (ICCV), Dec. 2015, pp. 3487–3495.
+[8] H. Sheng, S. Zhang, X. Cao, Y. Fang, and Z. Xiong, “Geometric
+occlusion analysis in depth estimation using integral guided filter
+for light-field image,” IEEE Trans. Image Process., vol. 26, no. 12,
+pp. 5758–5771, Dec. 2017.
+[9] S. Zhang, H. Sheng, D. Yang, J. Zhang, and Z. Xiong, “Micro-lens-
+based matching for scene recovery in lenslet cameras,” IEEE Trans.
+Image Process., vol. 27, no. 3, pp. 1060–1075, Mar. 2018.
+[10] J. Chen, J. Hou, Y. Ni, and L.-P. Chau, “Accurate light field
+depth estimation with superpixel regularization over partially occluded
+regions,” IEEE Trans. Image Process., vol. 27, no. 10, pp. 4889–4900,
+Oct. 2018.
+[11] Z.
+Guo
+et
+al.,
+“Accurate
+light
+field
+depth
+estimation
+using
+multi-orientation partial angular coherence,” IEEE Access, vol. 7,
+pp. 169123–169132, 2019.
+[12] S. Wanner, S. Meister, and B. Goldlucke, “Datasets and benchmarks
+for densely sampled 4D light fields,” in Proc. 18th Int. Workshop
+Vis., Modeling Vis. Lugano, Switzerland: The Eurographics Association,
+2013, pp. 225–226.
+[13] K. Honauer, O. Johannsen, D. Kondermann, and B. Goldluecke,
+“A dataset and evaluation methodology for depth estimation on 4D
+light fields,” in Proc. 13th Asian Conf. Comput. Vis. Taipei, China:
+Springer-Verlag, 2016, pp. 19–34.
+[14] D. G. Dansereau, O. Pizarro, and S. B. Williams, “Decoding, calibration
+and rectification for lenselet-based plenoptic cameras,” in Proc. IEEE
+Conf. Comput. Vis. Pattern Recognit., Jun. 2013, pp. 1027–1034.
+[15] Y. Yang, L. Wu, L. Zeng, T. Yan, and Y. Zhan, “Joint upsampling for
+refocusing light fields derived with hybrid lenses,” IEEE Trans. Instrum.
+Meas., vol. 72, pp. 1–12, 2023.
+[16] J. Li, Q. Smithwick, and D. Chu, “Scalable coarse integral holographic
+video display with integrated spatial image tiling,” Opt. Exp., vol. 28,
+no. 7, pp. 9899–9912, 2020.
+[17] J. Li, Q. Smithwick, and D. Chu, “Holobricks: Modular coarse integral
+holographic displays,” Light, Sci. Appl., vol. 11, no. 1, p. 57, Mar. 2022.
+[18] K. Ning et al., “Deep self-learning enables fast, high-fidelity isotropic
+resolution restoration for volumetric fluorescence microscopy,” Light,
+Sci. Appl., vol. 12, no. 1, p. 204, Aug. 2023.
+[19] D. Wang et al., “Large viewing angle holographic 3D display system
+based on maximum diffraction modulation,” Light, Adv. Manuf., vol. 4,
+no. 3, pp. 1–11, 2023.
+[20] S. Wanner and B. Goldluecke, “Variational light field analysis for
+disparity estimation and super-resolution,” IEEE Trans. Pattern Anal.
+Mach. Intell., vol. 36, no. 3, pp. 606–619, Mar. 2014.
+[21] S. Zhang, H. Sheng, C. Li, J. Zhang, and Z. Xiong, “Robust depth
+estimation for light field via spinning parallelogram operator,” Comput.
+Vis. Image Understand., vol. 145, pp. 148–159, Apr. 2016.
+[22] W. Williem and I. K. Park, “Robust light field depth estimation for
+noisy scene with occlusion,” in Proc. IEEE Conf. Comput. Vis. Pattern
+Recognit. (CVPR), Jun. 2016, pp. 4396–4404.
+[23] W. Williem, I. K. Park, and K. M. Lee, “Robust light field depth
+estimation using occlusion-noise aware data costs,” IEEE Trans. Pattern
+Anal. Mach. Intell., vol. 40, no. 10, pp. 2484–2497, Oct. 2018.
+[24] C. Shin, H.-G. Jeon, Y. Yoon, I. S. Kweon, and S. J. Kim, “EPINET:
+A fully-convolutional neural network using epipolar geometry for depth
+from light field images,” in Proc. IEEE/CVF Conf. Comput. Vis. Pattern
+Recognit., Jun. 2018, pp. 4748–4757.
+[25] Y. -J. Tsai, Y.-L. Liu, M. Ouhyoung, and Y.-Y. Chuang, “Attention-
+based view selection networks for light-field disparity estimation,” in
+Proc. AAAI Conf. Artif. Intell., 2020, vol. 34, no. 7, pp. 12095–12103.
+[26] A. Hassan, M. Sjöström, T. Zhang, and K. Egiazarian, “Light-weight
+EPINET architecture for fast light field disparity estimation,” in
+Proc. IEEE 24th Int. Workshop Multimedia Signal Process. (MMSP),
+Sep. 2022, pp. 1–5.
+[27] Y. Wang et al., “Disentangling light fields for super-resolution and
+disparity estimation,” IEEE Trans. Pattern Anal. Mach. Intell., vol. 45,
+no. 1, pp. 425–443, Jan. 2023.
+Authorized licensed use limited to: BEIHANG UNIVERSITY. Downloaded on August 19,2026 at 05:25:42 UTC from IEEE Xplore.  Restrictions apply. 
+7002814
+IEEE TRANSACTIONS ON INSTRUMENTATION AND MEASUREMENT, VOL. 73, 2024
+[28] Y. Wang, L. Wang, Z. Liang, J. Yang, W. An, and Y. Guo, “Occlusion-
+aware cost constructor for light field depth estimation,” in Proc.
+IEEE/CVF Conf. Comput. Vis. Pattern Recognit. (CVPR), Jun. 2022,
+pp. 19809–19818.
+[29] X. Wang, C. Tao, and Z. Zheng, “Occlusion-aware light field depth
+estimation with view attention,” Opt. Lasers Eng., vol. 160, Jan. 2023,
+Art. no. 107299.
+[30] P. Li et al., “OPAL: Occlusion pattern aware loss for unsupervised
+light field disparity estimation,” IEEE Trans. Pattern Anal. Mach. Intell.,
+vol. 46, no. 2, pp. 681–694, Feb. 2024.
+[31] W. Di, Z. Xudong, F. Zhiguo, and S. Rui, “Depth acquisition of noisy
+scene based on inline occlusion handling of light field,” Opto-Electron.
+Eng., vol. 48, no. 7, 2021, Art. no. 200422.
+[32] M. Strecke and B. Goldluecke, “Sublabel-accurate convex relaxation
+with total generalized variation regularization,” in Proc. German Conf.
+Pattern Recognit. Cham, Switzerland: Springer, 2018, pp. 263–277.
+[33] R. Ng, M. Levoy, M. Brédif, G. Duval, M. Horowitz, and P. Hanrahan,
+“Light field photography with a hand-held plenoptic camera,” Dept.
+Comput. Sci., Stanford Univ., Palo Alto, CA, USA, Tech. Rep., 2005,
+vol. 2, no. 11.
+[34] A. S. Raj, M. Lowney, and R. Shah, “Light-field database creation and
+depth estimation,” Dept. Comput. Sci., Stanford Univ., Palo Alto, CA,
+USA, Tech. Rep., 2016.
+[35] A. Hosni, C. Rhemann, M. Bleyer, C. Rother, and M. Gelautz, “Fast cost-
+volume filtering for visual correspondence and beyond,” IEEE Trans.
+Pattern Anal. Mach. Intell., vol. 35, no. 2, pp. 504–511, Feb. 2013.
+[36] Y. Boykov, O. Veksler, and R. Zabih, “Fast approximate energy min-
+imization via graph cuts,” IEEE Trans. Pattern Anal. Mach. Intell.,
+vol. 23, no. 11, pp. 1222–1239, Nov. 2001.
+[37] V. Kolmogorov and R. Zabih, “What energy functions can be minimized
+via graph cuts?” IEEE Trans. Pattern Anal. Mach. Intell., vol. 26, no. 2,
+pp. 147–159, Feb. 2004.
+[38] Y. Boykov and V. Kolmogorov, “An experimental comparison of min-
+cut/max-flow algorithms for energy minimization in vision,” IEEE Trans.
+Pattern Anal. Mach. Intell., vol. 26, no. 9, pp. 1124–1137, Sep. 2004.
+[39] Z. Ma, K. He, Y. Wei, J. Sun, and E. Wu, “Constant time weighted
+median filtering for stereo matching and beyond,” in Proc. IEEE Int.
+Conf. Comput. Vis., Dec. 2013, pp. 49–56.
+[40] D. Min, J. Lu, and M. N. Do, “Depth video enhancement based on
+weighted mode filtering,” IEEE Trans. Image Process., vol. 21, no. 3,
+pp. 1176–1190, Mar. 2012.
+[41] D. Chan, H. Buisman, C. Theobalt, and S. Thrun, “A noise-aware
+filter for real-time depth upsampling,” in Proc. Workshop Multi-Camera
+Multi-Modal Sensor Fusion Algorithms Appl., Oct. 2008, pp. 1–12.
+[42] D. G. Dansereau, O. Pizarro, and S. B. Williams, “Linear volumetric
+focus for light field cameras,” ACM Trans. Graph., vol. 34, no. 2,
+pp. 1–20, Mar. 2015.
+[43] K. Han, W. Xiang, E. Wang, and T. Huang, “A novel occlusion-aware
+vote cost for light field depth estimation,” IEEE Trans. Pattern Anal.
+Mach. Intell., vol. 44, no. 11, pp. 8022–8035, Nov. 2022.
+[44] (2016).
+HCI
+4D
+Light
+Field
+Benchmark.
+[Online].
+Available:
+https://lightfield-analysis.uni-konstanz.de
+[45] C. Liu, L. Shi, X. Zhao, and J. Qiu, “Adaptive matching norm based
+disparity estimation from light field data,” Signal Process., vol. 209,
+Aug. 2023, Art. no. 109042.
+Wei Wu received the B.S. degree from Northeast
+Normal University, Changchun, China, in 2019.
+She is currently pursuing the Ph.D. degree with
+Changchun Institute of Optics, Fine Mechanics and
+Physics, Chinese Academy of Sciences, Optical
+Engineering Department, Changchun.
+Her current research interests include computer
+vision and computational photography.
+Longxu
+Jin
+received
+the
+B.S.
+degree
+from
+Changchun University of Science and Technology,
+Changchun, China, in 1987, and the M.S. and Ph.D.
+degrees from Changchun Institute of Optics, Fine
+Mechanics and Physics, Chinese Academy of Sci-
+ences, Changchun, in 1993 and 2003, respectively.
+He is currently a Researcher at Changchun Insti-
+tute of Optics, Fine Mechanics and Physics, Chinese
+Academy of Sciences. His current research interests
+include aerospace payload electronic control system,
+computer vision, and computational photography.
+Zengming Lv received the B.S. degree from Jilin
+University, Changchun, China, in 2001.
+He
+is
+currently
+an
+Associate
+Researcher
+at
+Changchun Institute of Optics, Fine Mechanies and
+Physics, Chinese Academy of Sciences, Changchun.
+His current research interests include object recogni-
+tion and image processing based on computer vision.
+Guoning Li received the B.S. and M.S. degrees from
+Changchun University of Science and Technology,
+Changchun, China, in 2002 and 2005, respectively,
+and the Ph.D. degree from Changchun Institute
+of Optics, Fine Mechanics and Physics, Chinese
+Academy of Sciences, Changchun, in 2008.
+He is currently a Researcher at Changchun Insti-
+tute of Optics, Fine Mechanics and Physics, Chinese
+Academy of Sciences. His current research interests
+include computer vision and computational photog-
+raphy.
+Jin Li received the Ph.D. degree in optical engi-
+neering from Changchun Institute of Optics, Fine
+Mechanics and Physics, Changchun, China, in 2013.
+He is currently a Professor with Beihang Univer-
+sity, Beijing, China. His research interests include
+quantum precision measurements, holography, opti-
+cal imaging, image processing, devices, and sensors.
+Authorized licensed use limited to: BEIHANG UNIVERSITY. Downloaded on August 19,2026 at 05:25:42 UTC from IEEE Xplore.  Restrictions apply. 

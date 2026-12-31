@@ -1,0 +1,1015 @@
+OPEN
+ARTICLE
+Optical focal plane based on MEMS light lead-in for geometric
+camera calibration
+Jin Li1 and Zilong Liu1,2
+The focal plane of a collimator used for the geometric calibration of an optical camera is a key element in the calibration process.
+The traditional focal plane of the collimator has only a single aperture light lead-in, resulting in a relatively unreliable calibration
+accuracy. Here we demonstrate a multi-aperture micro-electro-mechanical system (MEMS) light lead-in device that is located at the
+optical focal plane of the collimator used to calibrate the geometric distortion in cameras. Without additional volume or power
+consumption, the random errors of this calibration system are decreased by the multi-image matrix. With this new construction and
+a method for implementing the system, the reliability of high-accuracy calibration of optical cameras is guaranteed.
+Keywords: camera calibration; MEMS light lead-in; robustness
+Microsystems & Nanoengineering (2017) 3, 17058; doi:10.1038/micronano.2017.58; Published online: 6 November 2017
+INTRODUCTION
+High-accuracy determination of the position of features in the ﬁeld of
+view (positioning) is one of the most signiﬁcant functions of a camera
+used on a satellite. Knowledge of the inner orientation parameters
+(IOPs) of an optical camera, such as its principal distance and
+principal point, is a prerequisite of image positioning1–4. The accuracy
+of camera calibration strongly inﬂuences the accuracy in determining
+image position. After developing a camera, calibrations of the camera
+IOPs are necessary.
+Many approaches to calibrating the IOPs of optical cameras
+exist5–14. For a remote sensing camera, the main calibration
+method is based on measuring angles to known points to
+determine the principal distance and the principal point of the
+optics15,16. In this method, an uncalibrated optical camera is
+placed on a precision turntable to capture the parallel rays of light
+of star points emitted by a collimator. The camera can obtain
+multiple positions of the star points and their images in different
+ﬁelds of view (FOVs) as the turntable is rotated. The recorded
+rotation angle and image coordinates are used to construct an
+equation that relates each star point to its corresponding location
+in the image. On the basis of an analysis of camera distortion, the
+optical camera has its minimum distortion at the location of its
+principal plane17–19. A least squares method is used to solve the
+imaging equations to calculate the principal distance and the
+location of the principal point. In this method, a single-hole light
+lead-in (SHLL) is positioned at the focal plane of the collimator.
+The measured results using the SHLL only represent one area of
+the FOV. To acquire imaging information for the entire FOV, a
+turntable is needed to access all the necessary points in the FOV.
+However, multiple sources of error at every rotation angle, such as
+turntable
+vibration,
+angle
+measurement
+errors
+and
+image
+positioning errors, may inﬂuence the measurement result. In
+accessing the full FOV, the accumulated error may inﬂuence the
+calibration results. As a result, the calibration accuracy is relatively
+unreliable.
+In this study, we propose and evaluate a micro-electro-mech-
+anical system light lead-in array device (MEMS-LLAD) composed of
+a porous silicon array; this system is located at the optical focal
+plane of the collimator used to calibrate an optical remote sensing
+camera. The result of using the MEMS-LLAD represents the area of
+one FOV. The rotation time is decreased when acquiring the full
+FOV, enabling a reduction in measurement error. Moreover, the
+accuracy in extracting point positions can also be improved
+because of the multiple aperture structures of the MEMS-LLAD.
+MATERIALS AND METHODS
+The calibration principle of using a light lead-in collimator
+A traditional collimator typically uses a single structure, as shown
+in Figure 1. Calibration is performed by means of a turntable. From
+different turntable rotation angles, the camera obtains multiple
+positions for the star point in different FOVs.
+On the basis of the distortion theory of an optical camera and the
+geometric imaging relationship, a least squares method can be used
+to calculate the principal distance and the principal point, which can
+be expressed as17–20:
+f ¼
+n ´ P
+n
+i¼1
+yi ´ tan oi
+y
+
+
+- P
+n
+i¼1
+tan oi
+y
+P
+n
+i¼1
+yi
+n ´ P
+n
+i¼1
+tan 2oi
+y -
+P
+n
+i¼1
+tan oi
+y
+
+2
+ð1Þ
+x0; y0
+ð
+Þ ¼
+P
+n
+i¼1
+yi -
+P
+n
+i¼1
+tan oi
+y
+
+
+´ f
+
+
+n
+;
+P
+n
+i¼1
+xi -
+P
+n
+i¼1
+tan oi
+x
+
+
+´ f
+
+
+n
+0
+B
+B
+@
+1
+C
+C
+A
+ð2Þ
+where (xi,yi) is the coordinate position of the image of the hole in
+different FOVs in the image space. (x0,y0) is the coordinate of the
+1Department of Precision Instrument, Tsinghua University, Beijing 100084, China and 2Optical Division, National Institute of Metrology, Beijing 100029, China
+Correspondence: Jin Li (hanj_lij@163.com) or Zilong Liu (liuzl@nim.ac.cn)
+Received: 27 August 2016; revised: 5 June 2017; accepted: 11 June 2017
+Microsystems & Nanoengineering (2017) 3, 17058; doi:10.1038/micronano.2017.58
+www.nature.com/micronano
+principal point.
+oi
+x; oi
+y
+
+
+is the angle of the FOV in the x and y
+directions. On the basis of Equations (1) and (2), (xi, yi) is the measured
+position of the image point, and
+oi
+x; oi
+y
+
+
+is determined by the
+turntable.
+The
+error
+of
+the
+turntable
+can
+be
+as
+large
+as
+δo ¼ 0:5ρ=
+ﬃﬃ
+3
+p
+¼ 0:29ρ ¼ 1:405 ´ 10 - 6, where ρ is 1/3600 degrees.
+δo ¼ 0:500=
+ﬃﬃ
+3
+p
+¼ 0:2900 ¼ 1:405 ´ 10 - 6.
+The
+calibration
+accuracy
+depends mainly on the positional accuracy of the measured image
+coordinates (xi,yi). However, the position measurement accuracy when
+using an SHLL is easily inﬂuenced by multiple sources of noise. These
+errors will result in low calibration accuracy. To address this problem, we
+propose using multiple aperture arrays to calibrate remote sensing
+cameras. The structure of the multiple aperture array is shown in
+Figure 2.
+When an MEMS-LLAD is used to perform camera calibration, the
+image acquired at every rotation angle has multiple image points.
+Each image point results in a measured point in the FOV. The
+MEMS-LLAD can cover multiple points in the FOV at every rotation
+angle. In the MEMS-LLAD, each aperture is encoded and
+accurately positioned. On the basis of the camera model and
+the mapping of three-dimensional object coordinates to two-
+dimensional image coordinates, when ideal rays from the MEMS-
+LLAD are projected onto the image plane, the ideal pixel image
+coordinates of the i-th image point are expressed by:
+ui
+vi
+1
+2
+4
+3
+5 ¼
+f
+0
+u0
+0
+f
+v0
+0
+0
+1
+2
+4
+3
+5
+x0
+i
+y0
+i
+1
+2
+4
+3
+5
+ð3Þ
+where
+x0
+i
+y0
+i
+1
+2
+4
+3
+5 ¼
+xi
+f c
+þ tan ot
+x
+yi
+f c
+þ tan ot
+y
+1
+2
+4
+3
+5
+ð4Þ
+and [xi,yi]T are the encoded coordinates of the i-th aperture in the
+MEMS-LLAD, x0
+i; y0
+i
+	
+
+T
+are the ideal normalized image coordinates,
+fc is the focal length of the collimator, f is the principal distance,
+[u0,v0]T is the principal point and
+ot
+x; ot
+y
+
+
+is the rotation angle of
+the turntable in x and y directions at t time. When lens distortion is
+considered, the model can be expanded by inserting a term to
+account for the distortion position error ε,
+^x0 i
+^y0 i
+
+
+¼
+x0
+i
+y0
+i
+
+
+þ ε x0
+i; y0
+
+
+ð5Þ
+where
+ε x0
+i; y0
+
+
+¼
+x0
+i
+y0
+i
+
+
+k1r2 þ k2r4 þ k3r6
+
+
+ð6Þ
+and r2 ¼ x0
+i
+ 2
+þ y0
+ð Þ2. The ﬁnal mapping of ideal points to
+distorted image coordinates ^u; ^v
+½
+T can be expressed as:
+^ui
+^vi
+
+
+¼
+u0
+v0
+
+
+þ f
+x0
+i
+y0
+i
+
+
+k1r2 þ k2r4 þ k3r6
+
+
+ð7Þ
+Using a set of image points and rotation angles, we can solve the
+following cost function to calculate the IOPs:
+min: ^ui - u0
+^vi - v0
+
+
+- f
+xi
+f c
+þ tan ot
+x
+yi
+f c
+þ tan ot
+y
+"
+#
+k1r2 þ k2r4 þ k3r6
+
+
+:
+2
+ð8Þ
+To accurately determine the coordinates ^ui
+^vi
+½
+T in Equation (8),
+we utilized multiple image points, correcting the optical aberra-
+tions caused by vibration, system errors and extraction errors, to
+calibrate the camera. Figure 3 shows the principle of position
+extraction. First, we extracted an array template from the MEMS-
+LLAD image at its original angle. Second, multiple image points at
+every rotated angle were used as sub-resolution features (SRFs) to
+invert the point spread function (PSF) using a sparse total variation
+frame21. The reconstructed PSF was used to reconstruct a high-
+resolution image to correct for optical aberrations22. We used the
+extracted template to perform cross-correlation with the images
+captured at the different rotation angles. The correlation operation
+can be expressed as:
+Cðm; nÞ ¼
+X
+L
+i¼0
+X
+L
+j¼0
+P1ðm þ i; n þ jÞP0ði; jÞ
+ð9Þ
+where P0(i,j) is the extracted template image. We used a centroid
+method to extract the position of each image point from the
+correlation value.
+Light
+lead-in array
+device
+Lens of the
+collimator
+Optical
+system of a
+camera
+Image sensor
+fcamera
+fcollimator
+Single hole
+Figure 1
+Sketch of the single-hole optical focal plane.
+MEMS
+light lead-
+in device
+Aperture
+Lens of the
+collimator
+Optical
+system of a
+camera
+Image sensor
+fcamera
+fcollimator
+Figure 2
+Sketch of multiple hole optical focal plane array.
+Light lead-in micro-plane for camera calibration
+J Li and Z Liu
+2
+Microsystems & Nanoengineering
+doi:10.1038/micronano.2017.58
+The centroid value is calculated by the following equation:
+x ¼
+P
+10
+i¼1
+P
+10
+j¼1
+m ´ Cðm; nÞ
+P
+10
+i¼1
+P
+10
+j¼1
+Cðm; nÞ
+; y ¼
+P
+10
+i¼1
+P
+10
+j¼1
+n ´ Cðm; nÞ
+P
+10
+i¼1
+P
+10
+j¼1
+Cðm; nÞ
+ð10Þ
+Equation (4) can be used to calculate the accurate position at a
+certain FOV angle (FOVA). On the basis of Equations (1) and (2),
+the principal distance and principal point can be calculated.
+Fabrication of MEMS light lead-in array device
+The size of a multi-hole MEMS-LLAD is mainly determined by the
+size and resolution of the image sensor of the camera. In our
+uncalibrated camera, the active area of the image sensor is
+5.42 mm × 6.78 mm. The pixel size is 5.3 μm × 5.3 μm. The focal
+length of the camera and collimator is 2 m and 1.8 m, respectively.
+The active area of the LLAD is 4.878 mm × 6.102 mm. The
+minimum size of each hole is 4.77 μm × 4.77 μm. The LLAD
+pattern we designed is shown in Figure 4.
+Figure 5 shows a schematic of the LLAD structure. The entire
+structure is a stack. Between the surface on which light is incident
+to the exit surface, there is an antireﬂection ﬁlm, neutral-tinted
+glass substrate, mask layers and a secondary anti-reﬂection layer.
+The neutral-tinted glass is used as the coating substrate. Optical
+anti radiation quartz glass is used as the glass substrate. The mask
+layers are composed of gold ﬁlm and tantalum ﬁlm. The
+chromium ﬁlm is used as a secondary antireﬂection layer.
+Using MEMS machining technology, we established a machin-
+ing process to fabricate the LLAD used in this work. The
+fabrication process is shown in Figure 6 and can be summarized
+in two steps: (1) chromium, gold and tantalum materials are plated
+on a speciﬁed glass substrate; and (2) a photoetching process is
+performed on the metal layers to create several small apertures.
+The LLAD includes a glass substrate, a mask layer and an anti-
+reﬂective layer; the mask thickness is 1.6 mm. The etched
+apertures in the mask let light pass through, whereas other parts
+cannot because they are covered by metal layers. First, a layer of
+chromium is plated on the glass substrate. The layer of chromium
+completely attenuates the light with its thickness of 75 nm, which
+effectively determines the transmissivity of the optical system.
+Second, the gold membrane is plated on the chromium layer. The
+gold membrane is a mask layer with a thickness of 200 nm. Third,
+the tantalum membrane is plated on the gold layer and is a
+radiation protection layer; its thickness is 60 nm. Fourth, the
+photoresist is deposited onto the plated substrate by spin coating.
+A polymethylmethacrylate material is used as the photoresist in
+the fabrication process. Fifth, proximity lithography is performed
+to
+expose
+the
+photoresist
+through
+the
+photomask.
+Sixth,
+developer is applied to remove the exposed photoresist to form
+the pattern on the plated substrate. Seventh, a second chromium
+layer is plated on the cut substrate. This layer is used as the
+secondary antireﬂection layer; its thickness is 75 nm. The number
+of holes in the MEMS LLAD inﬂuences system accuracy. On the
+basis of random errors, the precision of a multi-aperture system is
+1=
+ﬃﬃﬃ
+N
+p
+of the single aperture system, when the number of
+apertures is N.
+RESULTS
+A customized camera was developed to verify the proposed
+method, and the MEMS-LLAD was used to set up the experimental
+system. Figure 7 shows the experimental arrangement. The system
+included an optical camera, an MEMS-LLAD, a collimator and a
+high-accuracy turntable. The MEMS-LLAD was installed at the focal
+plane of the collimator. The collimator provided a target at inﬁnity
+for the test system. The remote sensing camera is composed
+of an optical system, an image sensor and a processing circuit. The
+dx
+dx
+dy
+Figure 4
+Encode aperture in light lead-in array device.
+Image
+Reconstructed
+image
+Template image
+Correlation coefficients
+Extracting PSF
+Figure 3
+The position extraction algorithm. PSF: point spread function.
+Light lead-in micro-plane for camera calibration
+J Li and Z Liu
+3
+Microsystems & Nanoengineering
+doi:10.1038/micronano.2017.58
+Light
+Antireflection film
+Glass substrate
+Gold film
+Tantalum film
+Chromium film
+Figure 5
+Schematic of the light lead-in array device structure.
+Glass substrate
+Proximity lithography
+After lithography
+Development
+Etching solutions
+After development
+Coating antireflection film
+Coating chromium film
+Coating gold film
+Coating tantalum film
+Covering photoresist
+Substrate
+Chromium
+Gold
+Tantalum
+Photoresist
+Reflection prevention
+Figure 6
+MEMS process for fabricating a point-source focal plane. MEMS: micro-electro-mechanical system.
+Light lead-in micro-plane for camera calibration
+J Li and Z Liu
+4
+Microsystems & Nanoengineering
+doi:10.1038/micronano.2017.58
+optical system was a co-axial Schmidt–Cassegrain optical system.
+By design, the aperture diameter was 203.2 mm, and the focal
+length was 2032 mm; hence the F/ratio of the optical system was
+10. The image sensor was a CMOS detector with an image
+resolution of 1280 × 1024 pixels. In the process of adjusting the
+system, several pieces of auxiliary equipment, such as an optical
+theodolite and benchmark prisms, were utilized to determine
+the relative positions of the remote sensing camera and the
+MEMS-LLAD.
+The camera controller set the imaging mode. The three-axis
+turntable was adjusted evenly using the optical theodolite. The
+collimator was also adjusted evenly. By adjusting the support
+tooling of the camera and using the benchmark prisms located on
+the camera’s optical axis, the camera’s visual axis and collimator
+were adjusted to share a common axis. The MEMS-LLAD in the
+collimator was imaged onto the target CMOS sensor. Figure 8
+shows the captured images.
+As the turntable was rotated, the rotation angle was recorded
+along with the captured images. The processing circuitry output
+the star coordinates in real time. Figure 9 shows the position
+trajectories of the image points in one period.
+Least squares two-multiplication regression analysis was used to
+obtain the optimal estimated values of the IOPs based on the
+measured centroid positions and the rotation angles. In addition,
+the SHLL was used to calibrate the IOPs of the camera for
+reference. Table 1 shows the results obtained using the two
+methods.
+In our experimental process, the MEMS-LLAD was used to
+calibrate the camera under the same conditions as that for using
+the SHLL method. We used vibration isolation and maintained a
+constant room temperature to suppress any environmental
+inﬂuence and provide a consistent imaging environment for the
+two methods. On the basis of Equation (1), the errors can be
+expressed as:
+δf ¼
+X
+n
+i¼1
+∂f
+∂yi
+
+2
+δ2
+y þ
+X
+n
+i¼1
+∂f
+∂oi
+
+2
+δ2
+o
+ 
+!1
+2
+¼
+Fyδ2
+y þ Foδ2
+o
+
+1
+2
+ð11Þ
+δy0 ¼
+X
+n
+i¼1
+∂y0
+∂yi
+
+2
+δ2
+y þ
+X
+n
+i¼1
+∂y0
+∂oi
+
+2
+δ2
+o þ
+X
+n
+i¼1
+∂y0
+∂f
+
+2
+δ2
+f
+ 
+!1
+2
+¼
+Pyδ2
+y þ Poδ2
+o þ Pfδ2
+f
+
+1
+2
+ð12Þ
+where δy are the position measurement errors, which depend on
+the accuracy of the extraction algorithm, δy are the angle
+measurement errors, Fy are the transfer parameters of the centroid
+displacement errors for the image points and Fω are the transfer
+parameters of the angle measurement errors. In the SHLL
+measurement, the centroid extraction accuracy can reach 1/10
+of a pixel and δy = 5.3 μm/10 = 0.53 μm. When using the MEMS-
+LLAD, we used cross-correlation to extract the point positions.
+Generally, the extraction accuracy when using cross-correlation
+can reach 0.01 – 0.07 pixel23,24. In our method, we utilized the SRF
+inversion method to correct the optical aberrations. The position
+measurement errors using this method are smaller than 0.01 pixel,
+which means δy
+MEMS - LLAD <δy
+SHLL. Because the number of turn-
+table positions when using this method is smaller than when
+using the SHLL, Fω and Fy are smaller than when using the SHLL.
+Therefore, the errors of the IOPs when using this method are
+reduced than when using the SHLL, which is consistent with the
+experimental results seen in Table 1. On the basis of the above-
+mentioned analysis, the MEMS-LLAD method has the merits in the
+position extraction accuracy and the error transfer parameters,
+enabling improved calibration precision.
+DISCUSSION
+In the experimental set-up, the MEMS-LLAD may be affected by
+turntable vibrations, environmental vibrations, temperature and
+airﬂows, leading to errors in calibration. The pattern of the MEMS-
+LLAD itself may inﬂuence the calibration accuracy. The greater the
+number of apertures used, the less the rotation number and the
+higher the calibration accuracy that can be obtained. However, a
+larger
+number
+of
+apertures
+will
+result
+in
+difﬁculties
+with
+fabrication. On the basis of the SRF inversion algorithm, a stable
+PSF can be acquired when the number of apertures is larger than
+20. In our experiment, the number of apertures was set to 33;
+other numbers are also feasible. With the number of apertures set
+at 33, an experiment was performed to test the calibration
+accuracy of our method in a laboratory held at constant
+temperature. In addition, the turntable used in the experiments
+was placed on a gas-ﬂoating vibration isolation platform to avoid
+vibrational disturbances. We tested the calibration accuracy of the
+Light source
+a
+b
+Light lead-in array device
+Collimator
+Collimator
+Optical
+thedolite
+Turntable
+Camera
+Camera
+Figure 7
+Experimental system: (a) the schematic diagram, and (b)
+the actual set-up.
+Light lead-in micro-plane for camera calibration
+J Li and Z Liu
+5
+Microsystems & Nanoengineering
+doi:10.1038/micronano.2017.58
+principal distance and the principal point while making multiple
+measurements. We processed tens of thousands of images to
+determine the calibration accuracy. The variation of the principal
+distance using images collected within a time interval of 2000 s
+was determined. Using the data, the mean square error was
+computed and the variation of the principal distance was
+determined to be as high as 0.017 mm. The variation in the
+coordinates
+of
+the
+principal
+point
+reached
+0.005 mm
+and
+0.0049 mm in the x and y directions, respectively. The camera
+has 5 m image positioning accuracy. It requires less than 50 μm
+calibration accuracy of the principal distance and the principal
+point. The variability was at the micron level and met the camera
+mapping requirements.
+We also compared our method with other calibration methods,
+such as self-calibration25, orientation model26, arbitrary coplanar
+circles27
+and
+angle
+measurement,
+for
+calibration
+accuracy,
+processing speed and maneuverability. We also tested the
+calibration precision of conventional measurement angle-based
+methods using a single point emitted by a collimator. The
+calibration precision of principal calibration methods for remote
+sensing cameras has been reported in Refs. 25, 26. Table 2
+summarizes the comparisons among the proposed method and
+other methods. The calibration precision of this method is seen to
+be better than that of other methods.
+Our method uses 12 images to perform each calibration. The
+bundle adjustment method uses 200 images to perform each
+calibration28. For a complete calibration, the test ﬁeld method and
+the goniometric method need ~20 images29. The angle measure-
+ment method requires more than 100 images. Our method
+requires the smallest number of images, which means that the
+method consumes the smallest amount of time for each
+calibration. In addition, our method can perform a calibration
+without the use of a reference distance. We basically utilized the
+same calibration set-up as the angle measurement method. As
+mentioned earlier, self-calibration methods usually require several
+reference test ﬁelds to be viewed from different angles. Other
+methods, such as the 180° maneuvering method30 and ground
+control
+point
+(GCP)-based
+method31,
+usually
+require
+many
+external reference targets. Therefore, our proposed method
+simpliﬁes the calibration process, is easy to operate and requires
+less auxiliary equipment and computation time for calibrating
+remote sensing cameras.
+CONCLUSIONS
+In this paper, we propose a MEMS-LLAD for use in the collimator
+used for calibrating optical cameras to improve calibration
+accuracy. The traditional optical focal plane of the collimator
+250
+200
+150
+100
+50
+0
+200
+150
+100
+50
+0
+150
+150
+100
+100
+50
+50
+0 0
+Figure 8
+Captured images of micro-electro-mechanical system light lead-in array device.
+1000
+Positions/pixels
+800
+600
+400
+200
+0
+0
+0.04
+0.04
+0
+9
+10
+11
+12
+13
+14
+15 16
+–0.04
+Angle/degrees
+Image point numbers
+Figure 9
+Position trajectory.
+Table 1
+Calculated results for the principal distance and principal point
+using the MEMS-LLAD and the SHLL methods.
+Number
+Elements
+Calibrated value
+Reference value
+1
+f (mm)
+2032.0882
+2032.2812
+2
+U0x (mm)
+–0.5660
+–0.8223
+3
+U0y (mm)
+–0.9528
+–0.9828
+Abbreviations:
+LLAD,
+light
+lead-in
+array device;
+MEMS,
+micro-electro-
+mechanical-system; SHLL, single-hole light lead-in.
+Light lead-in micro-plane for camera calibration
+J Li and Z Liu
+6
+Microsystems & Nanoengineering
+doi:10.1038/micronano.2017.58
+typically uses a single light lead-in array. As a result, calibration
+accuracy is generally unreliable. We prepared an MEMS-LLAD for
+use at the optical focal plane of the collimator. Without additional
+volume or power consumption, the random error of this
+calibration system was decreased using a multi-image matrix.
+ACKNOWLEDGEMENTS
+This work is supported by National Science Foundation of China (no. 61505093,
+61505190) and the National Key Research and Development Plan (2016YFC0103600).
+COMPETING INTERESTS
+The authors declare no conﬂict of interest.
+REFERENCES
+1 Figoski JW. Quickbird telescope: The reality of large high-quality commercial
+space optics. Proceedings of SPIE 1999; 3779: 22–30.
+2 Han C. Recent earth imaging commercial satellites with high resolutions. Chinese
+Journal of Optics and Applied Optics 2010; 3: 202–208 (in Chinese).
+3 Li J, Xing F, Chu D et al. High-accuracy self-calibration for smart, optical orbiting
+payloads integrated with attitude and position determination. Sensors 2016; 16:
+1176.
+4 Li J, Zhang Y, Liu S et al. Self-calibration method based on surface micromaching
+of light transceiver focal plane for optical camera. Remote Sensing 2016; 8: 893.
+5 Heikkila J, Silven O. A four-step camera calibration procedure with implicit image
+correction. Proceedings of the IEEE Computer Society Conference on Computer
+Vision and Pattern Recognition; 17–19 Jun 1997; San Juan, Puerto Rico; 1997:
+1106–1112.
+6 Gonzalez-Aguilera D, Rodriguez-Gonzalvez P, Armesto J et al. Trimble Gx200 and
+Riegl LMS-Z390i sensor self-calibration. Optics Express 2011; 19: 2676–2693.
+7 Lin PD, Sung CK. Comparing two new camera calibration methods with traditional
+pinhole calibrations. Optics Express 2007; 15: 3012–3022.
+8 Wei Z, Liu X. Vanishing feature constraints calibration method for binocular
+vision sensor. Optics Express 2008; 23: 18897–18914.
+9 Bauer M, Grießbach D, Hermerschmidt A et al. Geometrical camera calibration
+with diffractive optical elements. Optics Express 2008; 16: 20241–20248.
+10 Yilmazturk F. Full-automatic self-calibration of color digital cameras using color
+targets. Optics Express 2011; 19: 18164–18174.
+11 Ricolfe-Viala C, Sanchez-Salmeron A. Camera calibration under optimal condi-
+tions. Optics Express 2011; 19: 10769–10775.
+12 Hong Y, Ren G, Liu E. Non-iterative method for camera calibration. Optics Express
+2007; 23: 23992–24003.
+13 Ricolfe-Viala C, Sanchez-Salmeron A, Valera A. Calibration of a trinocular system
+formed with wideangle lens cameras. Optics Express 2012; 20: 27691–27696.
+14 Li J, Liu F, Liu S et al. Optical remote sensor calibration using micromachined
+multiplexing optical focal planes. IEEE Sensors Journal 2017; 17: 1663–1672.
+15 Fu R, Zhang Y, Zhang J. Study on geometric measurement methods for line-array
+stereo mapping camera. Spacecraft Recovery & Remote Sensing 2011; 32: 62–67.
+16 Hieronymus J. Comparaision of methods for geometric camera calibration. Pro-
+ceedings of the XXII ISPRS Congress International Archives of the Photo-
+grammetry, Remote Sensing and Spatial Information Sciences; 25 Aug–1 Sep
+2012; Melbourne, Australia; 2012: 595–599.
+17 Yuan F, Qi WJ, Fang AP. Laboratory geometric calibration of areal digital
+aerial camera. IOP Conference Series: Earth and Environmental Science 2014; 17: 12196.
+18 Chen T, Shibasaki R, Lin Z. A rigorous laboratory calibration method for interior
+orientation of airborne linear push-broom camera. Photogrammetric Engineering &
+Remote Sensing 2007; 4: 369–374.
+19 Wu G, Han B, He X. Calibration of geometric parameters of line array CCD camera
+based on exact measuring angle in lab. Optics and Precision Engineering 2007; 15:
+1628–1632 (in Chinese).
+20 Yuan F, Qi W, Fang A et al. Laboratory geometric calibration of non-metric
+digital camera. Proceedings of SPIE 2013; 8921: 99–103.
+21 Li J, Liu Z, Liu F. Using sub-resolution features for self-compensation of the
+modulation transfer function in remote sensing. Optics Express 2017; 25:
+4018–4037.
+22 Li J, Xing F, Sun T et al. Efﬁcient assessment method of on-board modulation
+transfer function of optical remote sensing sensors. Optics express 2015; 23:
+6187–6208.
+23 Ackermann F. Digital image correlation: Performance and potential application in
+photogrammetry. The Photogrammetric Record 1984; 11: 429–439.
+24 Ackermann F. High precision digital image correlation. Proceedings of the 39th
+Photogrammetric Week; Baden-Württemberg, Germany; 1983: 231–243.
+25 Zhang CS, Fraser CS, Liu SJ. Interior orientation error modeling and correction for
+precise georeferencing of satellite imagery. Proceedings of XXII ISPRS Congress,
+International Archives of the Photogrammetry, Remote Sensing and Spatial
+Information Sciences; 25 Aug–1 Sep 2012; Melbourne, Australia; 2012: 285–290.
+26 Lichti DD, Kim C. A comparison of three geometric self-calibration methods for
+range cameras. Remote Sensing 2011; 3: 1014–1028.
+27 Chen Q, Wu H, Wada T. Camera calibration with two arbitrary coplanar circles.
+European Conference on Computer Vision. 11–14 May, 2004; Prague, Czech
+Republic; vol. 3023: 521–532.
+28 Lipski C, Bose D, Eisemann M et al. Sparse bundle adjustment speedup strategies.
+Paper presented at the 18th International Conference in Central Europe on
+Computer Graphics, Visualization and Computer Vision; 1–4 Feb 2010; Plzen,
+Czech Republic; 2010: 85–88.
+29 Hieronymus J. Comparison of methods for geometric camera calibration. Pro-
+ceedings of XXII ISPRS Congress, Remote Sensing and Spatial Information Sci-
+ences; 25 Aug to 1 Sep 2010; Melbourne, Australia; 2010: 85–88.
+30 Fourest S, Kubik P, Lebègue L et al. Star-based methods for Pleiades HR com-
+missioning. Proceedings of XXII ISPRS Congress, Remote Sensing and Spatial
+Information Sciences; Aug 25–Sep 01, 2012; Melbourne, Australia; 25: 531-536.
+31 Greslou Daniel, de Lussy Françoise, Amberg Virginie et al. Pleiades-HR 1A&1B
+image quality commissioning: Innovative geometric calibration methods and
+results. Proceedings of SPIE 2013; 8866: doi: 10.1117/12.2023877.
+This work is licensed under a Creative Commons Attribution 4.0
+International License. The images or other third party material in this
+article are included in the article’s Creative Commons license, unless indicated
+otherwise in the credit line; if the material is not included under the Creative Commons
+license, users will need to obtain permission from the license holder to reproduce the
+material. To view a copy of this license, visit http://creativecommons.org/licenses/
+by/4.0/
+© The Author(s) 2017
+Table 2
+Comparisons of calibration precision of different methods.
+Methods
+Principal distance
+Principal point
+Self-calibration25
+8.164 mm
+0.0039 mm
+Orientation model 26
+18.9 pixels
+1.3 pixels
+Arbitrary coplanar circles27
+9.21 pixels
+—
+Angle measurement
+0.0189 mm
+(3.47 pixels)
+0.0067 mm
+(0.32 pixels)
+Our method
+0.017 mm
+(3.11 pixels)
+0.005 mm
+(0.28 pixels)
+Light lead-in micro-plane for camera calibration
+J Li and Z Liu
+7
+Microsystems & Nanoengineering
+doi:10.1038/micronano.2017.58

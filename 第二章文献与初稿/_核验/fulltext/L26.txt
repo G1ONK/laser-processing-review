@@ -1,0 +1,977 @@
+Full Length Article
+Laser-driven surface oxidation of 4H-SiC for tailored enhancement 
+of machinability
+Yi Yang a, Shing-Fung Lau a, Hsin-Yi Tsai b, Kuo-Cheng Huang b, Chien-Fang Ding a,*
+a Department of Biomechatronics Engineering, National Taiwan University, Taipei 10617, Taiwan b National Center for Instrumentation Research, National Institutes of Applied Research, Hsinchu 300092, Taiwan
+ARTICLE INFO
+Keywords:
+Silicon carbide (SiC)
+Laser-driven surface oxidation
+Machinability
+Machine learning
+ABSTRACT
+This study investigates the tailored enhancement of 4H-silicon carbide (4H-SiC) machinability via laser-driven 
+surface oxidation. A nanosecond infrared fiber laser is employed to induce localized thermal oxidation, forming a superficial, softened oxide layer (SiO2) that reduces the pristine hardness of the material. This approach 
+presents a substantial economic advantage over ultrashort pulse systems, with equipment and maintenance costs 
+being two to three orders of magnitude lower, thus enhancing industrial scalability. To understand the process, 
+finite element analysis (FEA) was used to model the transient thermal dynamics of the moving laser source on the 
+4H-SiC substrate. Concurrently, machine learning (ML) models established a predictive framework correlating 
+key processing parameters with ablation depth and surface roughness. Empirical results under optimized conditions—a scanning velocity of 1000 mm/s and a track overlap of 44 %—demonstrate the efficacy of the method. 
+The laser treatment induced a profound reduction in surface hardness from 40.17 GPa to 0.77 GPa. This tailored 
+surface modification culminated in a 57 % improvement in subsequent grinding efficiency. In conclusion, this 
+laser-driven oxidation technique significantly enhances processing performance for 4H-SiC while mitigating 
+grinding tool wear, presenting a promising pathway for precision manufacturing.
+1. Introduction
+Conventional semiconductor materials are primarily silicon-based; 
+nevertheless, with the growing demands of emerging applications such 
+as electric vehicles, 5G communications, low Earth orbit satellites, and 
+high-frequency power converters, the performance of silicon has 
+become insufficient to meet the requirements of high-frequency and 
+high-voltage operation. Silicon carbide (SiC) is a key material among 
+third-generation semiconductors. Compared to conventional materials 
+such as silicon and germanium, SiC possesses a wider bandgap, higher 
+thermal conductivity, greater critical electric field strength, and superior 
+thermal stability [1], thus demonstrating significant potential in various 
+emerging application fields. The bandgap width and thermal conductivity of SiC are approximately three times those of silicon, and its 
+critical electric field strength is nearly ten times higher. These characteristics indicate that SiC is less susceptible to leakage current under 
+high-voltage conditions, making it highly suitable for power devices 
+such as high-power converters.
+According to a forecast by the market research and consulting firm 
+Yole D´eveloppement [2], the Silicon Carbide (SiC) device market is 
+projected to expand from USD 1.09 billion in 2021 to USD 6.3 billion by 
+2027, exhibiting a compound annual growth rate (CAGR) of 34 %. 
+Particularly in the electric vehicle sector, Tesla adopted SiC devices in 
+the inverters of several newly launched models in 2020 and 2021. 
+Among them, the integration of 800 V high-voltage technology [3] with 
+SiC MOSFETs can improve efficiency by 5–10 %, enabling reductions in 
+battery size, lowering costs, and extending vehicle driving range. This 
+trend is anticipated to be a key driver for the future development of the 
+electric vehicle industry.
+Before semiconductor fabrication, the manufacturing and processing 
+technologies of SiC wafers are also critical to the quality of the resulting 
+chips. Generally, after crystal growth, SiC materials must undergo 
+slicing, followed by cleaning, grinding, and polishing processes [4,5]. 
+Due to the extreme hardness of SiC wafers, grinding and polishing 
+require substantial processing time, and frequent tool wear during 
+grinding leads to significant consumption of consumables. In addition, 
+because of the inherently slow processing speeds in crystal growth, 
+cutting, grinding, and polishing of SiC wafers, the overall cost of SiC 
+wafers remains high.
+Various techniques have been developed to address surface damage 
+* Corresponding author.
+E-mail address: cfding@ntu.edu.tw (C.-F. Ding). 
+Contents lists available at ScienceDirect
+Applied Surface Science
+journal homepage: www.elsevier.com/locate/apsusc
+https://doi.org/10.1016/j.apsusc.2025.165297
+Received 12 August 2025; Received in revised form 5 November 2025; Accepted 17 November 2025 
+Applied Surface Science 720 (2026) 165297
+Available online 19 November 2025
+0169-4332/© 2025 Elsevier B.V. All rights are reserved, including those for text and data mining, AI training, and similar technologies.issues of silicon carbide. For example, Lu et al. [6] deposited photocatalytic titanium dioxide (TiO2) films on nanodiamond abrasives for 
+polishing single-crystal 6H-SiC wafers. Jia et al. [7] investigated the 
+effect of surface defects on atmospheric pressure plasma polishing of 
+SiC, noting that defect structures exhibit significantly lower stability 
+compared to perfect crystal lattices, thereby enhancing material 
+removal rates. Ma et al. [8] combined plasma electrolytic processing and 
+mechanical polishing, reducing the surface roughness from Sz 607 nm 
+and Ra 64.5 nm to Sz 60.1 nm and Ra 8.1 nm, respectively, while 
+achieving a material removal rate of 21.8 μm/h, ultimately obtaining a 
+smooth, defect-free surface. Aida et al. [9] prepared a slurry using H2O2 
+and colloidal silica as the oxidizer and abrasive for chemical mechanical 
+polishing (CMP). Zhou et al. [10] proposed a polishing process 
+employing colloidal silica slurry, which must be conducted at temperatures above 55 ◦C and pH levels above 10. Under verification by 
+transmission microscopy, this process achieved a smooth surface free of 
+subsurface damage, facilitating the growth of high-integrity epitaxial 
+layers. The catalyst-referred etching (CARE) technique [11–13] utilizes 
+a platinum polishing plate as a catalyst to activate the chemical reaction 
+between hydrofluoric acid solution and the SiC surface, thereby 
+enabling the formation of atomically flat surfaces with well-ordered 
+lattice structures. Watanabe et al. [14] developed a photochemical 
+polishing method that combines ultraviolet light irradiation with chromium oxide abrasives to promote surface oxidation of SiC and effectively reduce subsurface damage. Ishikawa et al. [15] introduced 
+polishing using TiO2 and CeO2 abrasives, with the incorporation of CeO2 
+further improving the material removal rate and surface quality. 
+Although these approaches have achieved certain success in reducing 
+surface roughness, their material removal rates remain relatively low, 
+leaving room for improvement in processing efficiency. In contrast, laser 
+surface modification utilizes localized photothermal or photochemical 
+effects to induce oxidation and softening of the material, which can 
+significantly improve material removal rates while maintaining 
+machining precision, demonstrating greater potential as a pretreatment 
+method.
+To address the limitations of traditional machining, laser ablationassisted grinding (LAAG) has been proposed as a two-step approach 
+with significant potential for improving the machinability of challenging 
+materials such as Cf/SiC ceramic matrix composites (CMCs) [16–18]. 
+The method involves laser ablation of the workpiece surface to create a 
+porous, oxidized sacrificial layer predominantly composed of SiO2. This 
+modified layer enables subsequent material removal with remarkably 
+lower grinding forces and temperatures, which in turn mitigates subsurface damage and reduces abrasive tool wear. This thermal softening 
+mechanism is further substantiated by molecular dynamics simulations, 
+revealing that laser-induced thermal effects can shift the material 
+removal of SiC from a brittle fracture mode to a more plastic deformation regime at the atomic level [19]. While the efficacy of LAAG is wellestablished for CMCs, its comprehensive application and process optimization for high-quality monocrystalline 4H-SiC wafer processing, 
+especially using economical nanosecond lasers, remain largely 
+unexplored.
+Furthermore, Zhai et al. [20] investigated the surface oxidation of 
+silicon carbide fiber-reinforced silicon carbide matrix composites utilizing a femtosecond laser operating at a wavelength of 1030 nm. As the 
+pulse duration of the femtosecond laser is substantially shorter than the 
+lattice relaxation time, the absorption of photons proceeds via a 
+nonlinear multiphoton mechanism, causing the resultant thermal energy 
+to be predominantly confined within the lattice. As a result, the thermal 
+effects on surrounding material are minimal, enabling high-precision 
+processing. Feng et al. [21] investigated the behavior of recast layers 
+during the ablation of 4H-SiC using a 1080 nm Yb:glass fiber laser 
+through experiments and numerical simulations. The results showed 
+that recast humps are primarily formed due to the combined effects of 
+recoil pressure and surface tension. SEM observations revealed microcracks and pores, with recast hump dimensions approximately 1.4–3.3 
+μm in height and 12–22 μm in width. The recast layer mainly consisted 
+of SiC, Si, and SiO2, with an oxygen content of 15.08 wt%. Zhang et al. 
+[22] employed a picosecond laser with a wavelength of 1064 nm and a 
+pulse width of less than 15 ps to modify the surface of 4H-SiC. The results of their investigation indicated that laser-induced thermal effects 
+prompted the decomposition of the material into amorphous silicon, 
+disordered carbon, and graphite, while concurrently promoting the 
+formation of a resolidified surface layer characterized by the presence of 
+Si–O and Si–C–O bonds. While femtosecond and picosecond lasers are 
+widely recognized for their high-precision machining capabilities, 
+commonly associated with cold ablation, and can achieve ablation 
+depths of approximately 12–13 μm, their fundamental mechanism 
+inherently minimizes the heat-affected zone. In contrast, the present 
+study intentionally exploits the pronounced thermal effects of costeffective nanosecond lasers to generate a thick, softened silicon dioxide (SiO2) layer optimized for subsequent grinding, rather than 
+emphasizing single-pass removal depth or minimizing thermal 
+influence.
+In addition to surface modification for subsequent grinding processes, nanosecond lasers are utilized for other high-efficiency applications in SiC processing, such as wafer slicing. This technique relies on the 
+controlled formation and propagation of cracks within a laser-modified 
+layer [23]. The fundamental physical process underpinning these laser 
+modification techniques for applications including machinability 
+enhancement, slicing, and direct graphene synthesis on SiC is the thermal decomposition of the SiC crystal lattice induced by high-energy 
+photons [24].
+Since laser processing requires significant time to investigate the 
+effects of input variables on output responses, conventional trial-anderror approaches often entail numerous repetitive experiments and 
+high costs. To address this issue, various experimental design and 
+modeling methods have been widely applied for parameter optimization. Among them, response surface methodology, the Taguchi method, 
+artificial neural networks, and support vector machines have been 
+extensively studied and proven effective for SiC processing optimization. For example, Torabi et al. [25] applied RSM to examine the effects 
+of laser processing parameters on the ultimate tensile strength of welded 
+joints, achieving a regression model with a coefficient of determination 
+(R2
+) of 97.99 %, indicating strong predictive capability. Rahimi et al. 
+[26] applied response surface methodology and artificial neural network 
+models to the modeling and optimization of qualitative characteristics in 
+laser engraving of Al/SiC composites, with results indicating that artificial neural network (ANN) achieved higher overall accuracy than the 
+response surface methodology (RSM) model. Xinxin et al. [27] 
+employed RSM and ANN to predict microgroove geometries, including 
+depth, width, and surface roughness, of 4H-SiC after femtosecond laser 
+processing, the results also demonstrated that, compared to RSM, ANN 
+exhibited superior predictive capability across all metrics. Sachinkumar 
+et al. [28] also used RSM to analyze the properties of friction stir welded 
+joints, reporting R2 values of 0.91 for ultimate tensile strength (UTS) and 
+0.96 for hardness in their models. Guo et al. [29] combined the Taguchi 
+method and RSM to evaluate the effects of spindle speed, feed rate, 
+cutting depth, and pulse duty cycle on the surface roughness (Ra) in 
+laser-assisted machining of single-crystal silicon, with a maximum deviation of less than 10 % between actual and predicted values. In 
+addition, Zhao et al. [30] accurately predicted groove dimensions in 
+nanosecond laser processing using RSM. This study refers to the work of 
+Ahmet Durap et al. [31], which summarizes and compares various 
+regression models, and adopts mean squared error, root mean squared 
+error, and the coefficient of determination as key evaluation metrics. To 
+enhance experimental efficiency and optimize laser parameter design, 
+the present study compares the performance of three ensemble tree 
+models (Random forest, Gradient boosting, and XGBoost) for predicting 
+surface roughness and ablation depth after laser processing, providing a 
+data-driven foundation for parameter optimization.
+Based on the above considerations, this study employs nanosecond 
+Y. Yang et al. Applied Surface Science 720 (2026) 165297
+2fiber laser surface pretreatment to achieve controllable material removal 
+(on the order of a few to several tens of micrometers) through a pronounced thermal ablation effect. This pretreatment facilitates the subsequent mechanical grinding of SiC wafers, improving the efficiency of 
+the overall machining process.
+2. Experiment details
+2.1. Experimental procedure
+The process encompasses four principal parts: initial specimen 
+preparation involving wafer slicing; subsequent surface modification 
+with a laser; comprehensive material analysis using various instruments; 
+and finally, an evaluation of the resulting machinability. The entire 
+experimental workflow is depicted in Fig. 1. In the present study, the 
+material used was a 4H-SiC wafer with a thickness of 400 μm. The 4-in. 
+4H-SiC wafer was first diced into specimens with dimensions of 10 mm 
+× 10 mm, and laser surface modification was performed on a 2 mm × 2 
+mm area of each specimen. After laser modification under different 
+processing parameters, these specimens were subjected to property analyses, with their results observed and recorded to determine the 
+optimal laser surface modification parameters.
+2.2. Fiber laser system
+This study utilized a nanosecond pulsed ytterbium fiber laser system 
+(Model YLPN-1-1x350-100, IPG Photonics) located at the National 
+Center for Instrumentation Research. The laser operates at a central 
+wavelength of 1064 nm and delivers a maximum output power of 85 W. 
+The optical configuration of the system is depicted in Fig. 2. Upon 
+emission, the laser beam is directed onto a beamsplitter. For the purpose 
+of real-time power monitoring, 1 % of the beam intensity is reflected, 
+whereas the remaining 99 % is transmitted. This transmitted beam is 
+subsequently guided through a beam expander to collimate it before it 
+enters a galvanometer scanner. The scanner, equipped with an f-theta 
+lens (Model TSL-1064-175-500Q-D14, Ronar-Smith), focuses the beam 
+to a final spot size of approximately 90 μm on the sample surface. The 
+integrated apparatus is assembled in a three-tiered modular frame. The 
+uppermost tier houses the optical train. The central tier contains the 
+processing chamber, which is equipped with an XY motorized stage and 
+a vacuum chuck for specimen fixation. The lower tier accommodates all 
+control units, including the host computer, the laser power source, and 
+the motor controllers.
+3. Results and discussion
+3.1. Influence of laser parameters on material ablation and surface 
+quality
+To understand the influence of key laser parameters on material 
+ablation and the resultant surface quality, a systematic investigation was 
+conducted. The initial parameter investigated was the laser adjustable 
+pulse duration (APD). Fig. 3(a) illustrates how different APD modes 
+affect material ablation, quantified by removal depth, and surface 
+quality, assessed via surface roughness. The single-pulse energy for each 
+mode was calculated from its pulse repetition frequency. To achieve an 
+optimal balance between efficient ablation and final surface quality, the 
+APD mode delivering a pulse energy of 865 μJ (at a 100 kHz repetition 
+frequency and 200 ns duration) was identified as optimal and adopted 
+for all subsequent experiments. Next, the influence of another critical 
+laser parameter, the number of passes, was evaluated. The objective was 
+to achieve sufficient material ablation to completely remove the subsurface damage layer (estimated at 15–20 μm) from the preceding wiresawing process. As shown in Fig. 3(b), when the line spacing is fixed at 
+Fig. 1. Experimental flowchart.
+Fig. 2. Schematic diagram of the fiber laser system.
+Y. Yang et al. Applied Surface Science 720 (2026) 165297
+350 μm, both the ablation depth and the surface roughness (the primary 
+indicator of surface quality) show a positive correlation with the number 
+of passes. Based on this trend, a total of six scanning passes was found to 
+be necessary. The full set of selected parameters is summarized in 
+Table 1, with the final surface morphology presented in Fig. 4.
+In laser surface modification processes, the track overlap is a critical 
+parameter that governs the energy distribution in both spatial and 
+temporal dimensions. In this study, a 44 % track overlap rate (corresponding to Structure 2) was selected to transform discrete laser interactions into a large-area, relatively uniform surface pretreatment 
+layer, as compared with Structure 1. This condition is considered one of 
+the key prerequisites for influencing the efficiency and stability of the 
+subsequent grinding process. The energy distribution of the laser spot 
+typically exhibits a Gaussian profile, wherein the energy is concentrated 
+at the spot center and gradually attenuates towards the periphery [32]. 
+When scanning is performed at a lower track overlap rate, the regions 
+between adjacent scan lines receive insufficient energy, potentially 
+leading to a non-uniform distribution of material removal and phase 
+transformation. This effect is observable in the macroscopic 
+morphology, as shown in Fig. 4(a), where distinct textures corresponding to the scanning path emerge on the surface. Such non-uniform 
+surfaces may also exhibit significant variations in physical and chemical 
+properties at the microscopic scale. In contrast, employing an optimized 
+track overlap rate (44 % in this study) effectively mitigates the aforementioned issues. Under this condition, the energy attenuation edge of 
+one scan track is compensated by the energy distribution of the adjacent 
+track. This spatial integration effect of energy facilitates the smoothing 
+of the energy density distribution across the entire processed area, 
+thereby reducing periodic energy fluctuations. The result is the formation of a macroscopically more uniform modified layer, as depicted in 
+Fig. 4(b). Furthermore, the influence of the track overlap rate is not only 
+manifested in the spatial averaging of energy but also has a synergistic 
+effect with the heat accumulation phenomenon. A higher track overlap 
+rate implies a shorter time interval between adjacent scan lines; the heat 
+generated from the previous pass has not fully dissipated before the laser 
+energy of the subsequent pass is superimposed upon it. This phenomenon causes a thermal accumulation effect in the lateral dimension, 
+maintaining the baseline temperature of the processed zone at a higher 
+level [33]. Relevant research has also indicated that controlling the 
+material’s thermal history by manipulating scanning strategies and 
+Fig. 3. Effects of laser parameters on ablation depth and surface roughness: (a) pulse energy; (b) number of passes.
+Table 1 
+Laser processing parameters for each structure.
+Structure Laser 
+power (W)
+Scanning speed 
+(mm/s)
+Line space 
+(μm)
+Repetition Figure
+1 85 5000 120 6 Fig. 4 
+(a)
+2 85 1000 50 6 Fig. 4 
+(b)
+Fig. 4. Confocal microscope images of each structure: (a) structure 1; (b) structure 2.
+Y. Yang et al. Applied Surface Science 720 (2026) 165297
+4overlap rates is a vital approach for optimizing the microstructure and 
+properties of laser-processed materials [34,35].
+3.2. Modeling heat accumulation and temperature evolution
+A transient thermal analysis was performed in ANSYS Workbench 
+R2021 to model the effects of a time-varying Gaussian heat source 
+[36,37]. The computational domain measured 0.2 × 0.2 × 0.04 m3 and 
+was discretized with a mesh element size of 5 μm. The material properties for silicon carbide are enumerated in Table 2. To simulate the 
+moving, Gaussian-distributed laser, a time-dependent cylindrical coordinate system was implemented. Fig. 5 illustrates the transient temperature distribution on the YZ cross-section at the conclusion of passes 
+1, 2, 5, and 6. This progressive heating is a direct result of heat accumulation. The primary cause is that the time interval between successive 
+laser passes is insufficient for the material to dissipate the absorbed 
+thermal energy and cool back to its initial temperature. Consequently, 
+each subsequent pass begins from an elevated thermal baseline, causing 
+the heat-affected zone (HAZ) to expand both in depth and width, as 
+clearly shown by the growing high-temperature regions. This phenomenon is quantitatively depicted in Fig. 6, which shows the temperature 
+evolution over time. The six distinct thermal peaks correspond to the six 
+scanning passes. The characteristic sawtooth profile of each peak reveals 
+the thermal dynamics: a rapid temperature increase occurs as the laser 
+imparts energy, followed by a brief cooling phase due to heat conduction 
+into the bulk material and surface convection after the laser has passed. 
+The step-like increase in the baseline temperature of each successive 
+peak is the temporal signature of the heat accumulation effect shown 
+spatially in Fig. 5. Following the sixth scanning pass, the maximum 
+temperature within the material reached 3643 ◦C. In the region 
+approximately 10− 15 μm beneath the surface, the simulated temperature exceeded the melting point of silicon carbide (2830 ◦C), indicating 
+the potential for material ablation. As this simulation was designed to 
+qualitatively illustrate the principle of heat accumulation rather than to 
+provide a precise quantitative prediction, a discrepancy was expected 
+and observed between the simulated ablation depth (approx. 10− 15 μm) 
+and the experimentally measured ablation depth (15− 20 μm). This 
+variance is primarily attributed to the coarse temporal resolution of the 
+simulation, which utilized a time step of 5 μs. Furthermore, the model 
+assumed a continuous wave (CW) heat source rather than a pulsed laser. 
+Table 2 
+Material properties of silicon carbide. (Data referenced from Ref. [38]).
+Property Value Unit
+Density 3215 kg/m3
+Melting temperature 2830 ℃
+Thermal conductivity, isotropic 180 W/(m ℃)
+Specific heat at constant pressure 526.3 J/(kg K)
+Fig. 5. Cross-sectional temperature distribution after six scanning passes.
+Fig. 6. Temporal variation of maximum temperature.
+Y. Yang et al. Applied Surface Science 720 (2026) 165297
+5Fig. 7. Residual plots of prediction accuracy on the validation set. (a), (c), and (e) correspond to ablation depth, while (b), (d), and (f) correspond to surface 
+roughness, predicted using the Random Forest, Gradient Boosting, and XGBoost models, respectively.
+Y. Yang et al. Applied Surface Science 720 (2026) 165297
+6A more faithful representation of the laser pulse conditions (e.g., a 200 
+ns pulse duration) would necessitate a substantially smaller time step, 
+leading to a prohibitive increase in memory requirements and computational cost. Consequently, a simplified simulation approach was 
+adopted in this study to elucidate the principal thermal phenomena 
+while maintaining computational feasibility.
+3.3. Machine learning-based prediction of laser outcomes
+The dataset was obtained from confocal microscopy, with six laser 
+control variables as inputs and ablation depth and surface roughness as 
+outputs (168 instances, split 8:2 for training and validation). Hyperparameter optimization via random search and K-fold cross-validation 
+were applied to improve model robustness and generalization. 
+Following Durap et al. [31], three algorithms, Random Forest, Gradient 
+Boosting, and XGBoost, were evaluated. Model performance was 
+assessed using MSE and R2
+. XGBoost achieved the highest accuracy, with 
+R2 values of 0.95 for ablation depth and 0.89 for surface roughness, 
+while also demonstrating superior computational efficiency. Residual 
+analysis (Fig. 7) showed heteroscedasticity: predictions were accurate 
+for low-depth/low-roughness samples but less reliable for extreme 
+values, reflecting the dataset’s imbalance. Large residuals in these regions increase MSE despite high overall R2
+. The performance evaluation 
+metrics for each model is summarized in Table 3. XGBoost’s superior 
+performance is attributed to its use of a second-order Taylor expansion 
+for loss optimization, enhancing gradient estimation and convergence. 
+Gradient Boosting achieved reasonable accuracy through sequential 
+learning but without this refinement, while Random Forest, though 
+robust, was less effective due to the limited dataset and its inability to 
+fully capture higher-order nonlinearities. 
+MSE = 1
+N
+∑N
+i=1
+(yi − ̂yi)
+2 (1) 
+MAE = 1
+N
+∑N
+i=1
+|yi − ̂yi)| (2) 
+R2 = 1 −
+∑N
+i=1(yi − ̂yi)
+2
+∑N
+i=1(yi − y)
+2 (3) 
+RMSE =
+̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅ 1
+N
+∑N
+i=1
+(yi − ̂yi)
+2
+√
+(4) 
+The primary metrics for performance evaluation are defined by Eqs. (1)– 
+(4), wherein yi, ̂yi, and y represent the actual value, the predicted value, 
+and the mean of the actual values, respectively, and N denotes the total 
+number of samples.
+The feature importance analysis, detailed in Fig. 8 and Table 4, 
+identified the most influential parameters governing the laser machining 
+outcomes. For the prediction of ablation depth, pulse frequency and the 
+number of scan passes were revealed as the predominant factors. This is 
+attributable to their direct role in modulating the total cumulative energy deposited onto the material surface. Specifically, a higher pulse 
+frequency increases pulse overlap and induces a significant thermal 
+accumulation effect, wherein successive pulses arrive before the heat 
+from preceding pulses can dissipate. This process lowers the ablation 
+Table 3 
+Performance evaluation metrics for each model.
+Prediction Depth Roughness
+MSE RMSE MAE R2 MSE RMSE MAE R2
+Random forest 15.73 3.97 2.61 0.91 0.19 0.43 0.28 0.84
+Gradient boosting tree 9.29 3.05 2.04 0.95 0.15 0.38 0.24 0.88
+XGBoost 9.46 3.08 2.02 0.95 0.13 0.36 0.22 0.89
+Fig. 8. Feature importance of the XGBoost model for predictions of (a) ablation depth, and (b) surface roughness.
+Table 4 
+Feature importance variables.
+Feature variable Definition
+Pulse energy (µJ) Power/pulse frequency
+Energy density (J/µm) Pulse energy/line space
+Pulse frequency (kHz) Number of laser pulses/time
+Linear energy density (J/mm) Power/velocity
+Energy input efficiency Pulse width × pulse frequency/velocity
+Velocity (mm/s) –
+Power (W) –
+Line space (µm) –
+Y. Yang et al. Applied Surface Science 720 (2026) 165297
+7threshold of the material and enhances removal efficiency. The number 
+of passes simply acts as a direct multiplier for the total energy dose.
+Concurrently, pulse width and line space were found to be the primary determinants of the final surface roughness. This finding is deeply 
+rooted in the physical mechanisms of laser-material interaction. Pulse 
+width is paramount because it dictates the heat diffusion time. Longer 
+pulses (e.g., nanoseconds) lead to a melt-dominated regime with a large 
+heat-affected zone (HAZ), causing melt ejection and recast layer formation that significantly increases roughness. In contrast, shorter pulses 
+facilitate cold ablation with minimal thermal damage, resulting in a 
+smoother surface. Parameters like energy density and line space further 
+refine the surface morphology by controlling the spatial overlap and 
+intensity of energy delivery, where improper settings can lead to periodic grooves or violent, uncontrolled material ejection.
+It is noteworthy that derived metrics, such as energy density and 
+input energy efficiency, were not identified as primary predictors in the 
+analysis. This can be attributed to the substantial multicollinearity these 
+composite variables share with their fundamental constituents, such as 
+power, frequency, and velocity. Consequently, the model preferentially 
+selected the more direct, fundamental parameters, which more accurately capture the underlying physical mechanisms. This reliance on 
+basic input variables aligns closely with the established physics of laser 
+thermal ablation, confirming that the machine learning framework 
+employed in this study effectively identifies the key factors governing 
+surface quality and ablation depth.
+The utility of the machine learning (ML) framework extends significantly beyond maximizing the coefficient of determination (R2
+). Its 
+primary contribution is the elucidation of the highly complex, nonlinear, and high-dimensional parameter space governing the nanosecond laser thermal ablation of SiC. This process is characterized by 
+intricate thermal phenomena, including substantial heat accumulation 
+and plasma shielding, which induce non-obvious, coupled relationships 
+between input parameters (e.g., fluence, pulse frequency) and process 
+outcomes (e.g., depth, surface roughness) that are challenging to resolve 
+comprehensively using traditional Design of Experiments (DoE) or 
+Response Surface Methodology (RSM) approaches. The engineering 
+objective of this laser surface modification is not to maximize ablation 
+depth, but rather to achieve a controlled, target depth, for example 
+15–20 μm, sufficient to remove subsurface damage. Simultaneously, the 
+process must generate a sacrificial layer that is chemically and 
+morphologically optimized, specifically being softened via oxidation 
+and possessing a manageable surface roughness, to enhance the efficiency and consistency of subsequent grinding operations. The ML 
+model’s capability is most evident in this multi-objective context, where 
+conventional empirical strategies, such as increasing pulse energy to 
+gain depth, often fail by inducing undesirable concomitant increases in 
+surface roughness. The validated XGBoost model, however, provides a 
+reliable predictive tool that facilitates multi-objective optimization by 
+enabling an inverse design strategy. By defining a target process window 
+or specifying a target ablation depth, the model can rapidly predict the 
+optimal combination of all input parameters required to achieve this 
+specific, multi-faceted state. This capability replaces labor-intensive 
+trial-and-error experimentation and enables precise, reproducible material removal. Therefore, the ML framework functions as an essential 
+methodology for process control, effectively translating the primary 
+engineering objective, which is the creation of an ideal sacrificial layer, 
+Fig. 9. FESEM images of Structure 1 specimen at different magnifications: (a) 300×; (b) 1000×; (c) 10,000×; (d) 100,000×.
+Y. Yang et al. Applied Surface Science 720 (2026) 165297
+8into a precise, actionable set of parameters. This ensures the precise, 
+repeatable, and rapid generation of the optimized oxidized layer, 
+fundamentally transitioning the manufacturing process from one reliant 
+on empirical iteration to a data-driven, predictive paradigm.
+3.4. Characterization of laser-driven surface oxidation of 4H-SiC
+The surface morphology of the laser-modified silicon carbide was 
+initially investigated using field emission scanning electron microscopy 
+(FESEM) at magnifications of 300×, 1000×, 10,000×, and 100,000×. As 
+depicted in the FESEM micrographs for Structure 1 (Fig. 9), the 
+morphology resulting from overlapping laser passes is clearly discernible at lower magnifications. This distinct, scalloped pattern arises from 
+the path of the pulsed laser beam as it moves across the surface. Within 
+the overlapping regions between adjacent spots, small resolidified particles are also evident. This phenomenon is attributed to the fundamental mechanism of laser ablation: the high-intensity laser pulse 
+rapidly heats the silicon carbide (SiC) past its decomposition temperature, causing localized melting and vaporization. This creates a plasma 
+plume of ejected material. As the laser pulse ends or moves away, the 
+area undergoes extremely rapid cooling (quenching), causing the ejected material to condense and redeposit onto the surface as the fine, often 
+nanocrystalline, particles seen in Fig. 9(d).
+To further investigate the physicochemical changes and the potential 
+occurrence of the Marangoni effect during thermal ablation, energydispersive spectroscopy (EDS) mapping analysis was employed to 
+examine the spatial distribution of elements, with the corresponding 
+results presented in Fig. 10. In alignment with the focus of the study on 
+the silicon face of the substrate, the EDS analysis revealed that silicon 
+exhibited the highest mass fraction (66.7 %) and the most extensive 
+spatial distribution. The carbon content was measured at 27.4 %, with 
+its distribution showing a partial correlation with the morphology of the 
+laser-scanned areas.
+Significantly, oxygen, despite comprising the lowest mass fraction at 
+5.9 %, exhibited a distinct accumulation along the peripheries of the 
+laser spots, as clearly shown in Fig. 10(d). This observation provides 
+compelling evidence for the Marangoni effect. This effect is driven by a 
+gradient in surface tension across the molten pool created by the laser. 
+The center of the laser spot is the hottest, resulting in lower surface 
+tension, while the cooler edges have higher surface tension. This 
+gradient induces a convective flow, pulling molten material (primarily 
+silicon, which reacts with atmospheric oxygen to form silicon oxides, 
+SiOx) from the hot center toward the cooler edges. Upon rapid solidification, this transported oxide-rich material accumulates at the peripheries, creating the observed pattern.
+Fig. 11 presents the FESEM micrographs of Structure 2, for which the 
+laser parameters were tuned to a 44 % spot overlap ratio to achieve a 
+uniformly modified specimen surface. The higher overlap ratio ensures 
+that each point on the surface is subjected to multiple laser pulses and 
+thermal cycles. This repeated processing promotes more extensive and 
+uniform oxidation, effectively erasing the distinct scan lines seen in 
+Structure 1. The observations reveal that this modified process induced 
+the formation of prominent submicron, cauliflower-like cluster structures on the silicon carbide substrate, clearly visible in Fig. 11(c) and (d). 
+These features are aggregates of resolidified material, primarily a laserinduced oxide layer, formed through the condensation and agglomeration of nanoparticles from the plasma plume onto the surface. This 
+creates a porous, high-surface-area layer that possesses a less consolidated structure and a mechanically softened character relative to the 
+hard, crystalline pristine surface. Consequently, this modified surface 
+Fig. 10. Elemental distribution on the surface of structure 1 specimen obtained from EDS analysis: (a) 500×; (b) Si Kα1; (c) C Kα1,2; (d) O Kα1.
+Y. Yang et al. Applied Surface Science 720 (2026) 165297
+9Fig. 11. FESEM images of structure 2 specimen at different magnifications: (a) 500×; (b) 5000×; (c) 20,000×; (d) 100,000×.
+Fig. 12. Cross-sectional FESEM images of structure 2 specimen at different magnifications: (a) 1000×; (b) 5000×; (c) 20,000×; (d) 20,000×.
+Y. Yang et al. Applied Surface Science 720 (2026) 165297
+10layer significantly enhances the material removal efficiency during the 
+subsequent CMP process.
+Cross-sectional imaging (Fig. 12) provides a side view of this modified layer and confirmed the absence of any discernible cracks or thermally induced damage in the bulk substrate below. The images clearly 
+show a distinct, porous, resolidified layer with a thickness of approximately 15–20 µm formed on top of the intact SiC. These findings 
+demonstrate that the proposed laser pretreatment technique can create a 
+sacrificial softened layer for efficient polishing without compromising 
+the bulk structural integrity of the underlying material. This capability 
+enhances overall processing efficiency and prospective yield, thereby 
+underscoring the significant potential of the technique for practical 
+implementation. Accordingly, based on these promising results, subsequent investigations will be focused on Structure 2 for more comprehensive characterization and validation.
+EDS compositional analysis (Fig. 13) revealed that the pristine SiC 
+specimen exhibited a nominal oxygen content of 0.8 wt%. This value is 
+attributable to native surface oxidation from ambient exposure. The 
+underlying principle is that the silicon element within silicon carbide 
+(SiC) is inherently oxophilic. Under ambient conditions, it naturally 
+reacts with atmospheric oxygen to form an ultrathin (typically a few 
+nanometers) passivation layer of silicon dioxide (SiO2) on the outermost 
+surface. This layer protects the bulk material from further oxidation and 
+is detected as a minor oxygen signal in the EDS analysis.
+In stark contrast, following the laser treatment, the oxygen content in 
+the Structure 2 specimen increased substantially to 40.3 wt%, as 
+observed in the cross-sectional analysis (Fig. 14). This significant 
+transformation is caused by the intense localized heat generated during 
+laser processing. The immense thermal energy is sufficient to break the 
+highly stable silicon-carbon (Si–C) covalent bonds within the SiC 
+matrix, allowing the activated silicon atoms to undergo vigorous 
+oxidation with ambient oxygen. This chemical process can be generally 
+represented as chemical Eq. (5): 
+SiC (s) + 2O2 (g) → SiO2 (s) + CO2 (g) (5)
+The resultant silicon dioxide (SiO2) forms a layer on the surface, 
+while the carbon is released as gaseous carbon dioxide (or carbon 
+monoxide). This explains the substantial increase in the oxygen (O) 
+fraction and the corresponding decrease in the carbon (C) fraction in the 
+EDS analysis. This finding is consistent with the work of Chen et al. [39], 
+who established a positive correlation between surface oxygen concentration and the material removal rate. Therefore, it is evident that the 
+laser processing parameters employed in this study effectively promote 
+extensive surface oxidation. This transformation is of significant 
+importance in materials processing. Silicon carbide itself is an extremely 
+hard and chemically inert material, making it difficult to remove via 
+conventional mechanical or chemical methods. In contrast, its oxidation 
+product, silicon dioxide (SiO2), has a much lower hardness, a less dense 
+structure, and can be readily dissolved by specific chemical etchants, 
+such as hydrofluoric acid (HF). Thereby, creating conditions conducive 
+to an enhanced material removal efficiency in subsequent processes. In 
+essence, the strategy involves a preliminary laser-induced material 
+modification, converting the difficult-to-machine SiC into a much softer 
+SiO2 layer, which can then be easily removed. This convert-then-remove 
+approach facilitates a highly efficient machining process.
+To elucidate the chemical bonding transformations induced by laser 
+surface modification, particularly concerning oxidation and the formation of silicon dioxide (SiO2), X-ray photoelectron spectroscopy (XPS) 
+was employed to characterize the surface chemistry pre- and posttreatment. The acquired raw data were processed using CasaXPS 
+Fig. 13. EDS compositional analysis of the pristine SiC.
+Fig. 14. EDS compositional analysis of structure 2.
+Y. Yang et al. Applied Surface Science 720 (2026) 165297
+11Fig. 15. XPS survey scans before and after laser surface modification: (a), (c), (e) C1s, O1s, and Si2p spectra of the original specimen; (b), (d), (f) C1s, O1s, and Si2p 
+spectra after laser modification.
+Y. Yang et al. Applied Surface Science 720 (2026) 165297
+12software, with the deconvolution and fitting of spectral peaks performed 
+in accordance with the binding energy values reported by Chen et al. 
+[39]. The results of this analysis, illustrating the comparative surface 
+bonding states, are presented in Fig. 15.
+In the high-resolution C1s spectra (Fig. 15(a, b)), the peaks observed 
+at binding energies of 284.6 eV, 285.4 eV, and 289.1 eV are attributed to 
+C–C, C–O, and C––O bonds, respectively, whereas the peak at 283.2 eV 
+is assigned to the C–Si bond. Subsequent to laser surface modification, 
+the intensities of the characteristic peaks corresponding to both C–C 
+and C–Si bonds diminished significantly. This reduction is attributed to 
+the high thermal energy delivered by the laser, which exceeds the bond 
+energies and causes bond scission. The resulting carbon species are then 
+likely removed from the surface through thermochemical ablation, for 
+instance, by forming volatile compounds like CO or CO2 with atmospheric oxygen. Concurrently, the O1s spectra (Fig. 15(c, d)) exhibited a 
+pronounced increase in the intensity of the Si–O–Si characteristic 
+peak, accompanied by a slight decrease in the O–H peak. The dramatic 
+increase in Si–O–Si provides compelling evidence for a robust thermochemical reaction at the surface. The laser-induced heat breaks the 
+original Si–C bonds of the substrate, exposing highly reactive silicon 
+atoms. These atoms then readily react with atmospheric oxygen at high 
+temperatures to form a stable silicon dioxide (SiO2) layer. This conversion is further corroborated by the Si2p spectra (Fig. 15(e, f)), where the 
+initial Si–C peak diminishes and is replaced by a dominant peak characteristic of Si–O bonding in SiO2 at a higher binding energy. Meanwhile, the decrease in the O–H signal is attributed to the intense heat 
+generated by the laser, which leads to the desorption of physisorbed 
+water and the decomposition of surface hydroxyl groups. These spectral 
+alterations collectively provide compelling evidence for significant 
+surface oxidation, thereby corroborating the formation of a silicon dioxide (SiO2) layer.
+The hardness of 4H-SiC, including both the pristine and lasermodified samples prepared under the Structure 2 parameters, was 
+determined using nanoindentation. The tests were performed with a 
+maximum indentation load of 2000 µN, and the mechanical properties 
+were extracted from the recorded load–displacement data by applying 
+the Oliver–Pharr method [40] to the initial portion of the unloading 
+curve.
+Laser surface modification induced a profound reduction in surface 
+hardness, as illustrated in Fig. 16. The hardness diminished from 40.17 
+± 3.1 GPa for the pristine material to a mere 0.77 ± 0.01 GPa posttreatment, which corresponds to a decrease of approximately 98 %. 
+The primary cause of this significant reduction in hardness is the 
+chemical phase transformation induced on the surface of the material by 
+laser irradiation. The high energy from the laser beam prompted a 
+vigorous oxidation reaction between the silicon carbide (SiC) surface 
+and ambient oxygen, converting it into a new layer composed primarily 
+of amorphous silicon dioxide (SiO2). Whereas the original SiC is a 
+crystalline ceramic with strong atomic bonds and extremely high 
+hardness, the newly formed SiO2 layer is a glassy, amorphous substance 
+that is inherently much softer, thus explaining the precipitous drop in 
+hardness. This resultant hardness is notably lower than that of conventional silicon dioxide, demonstrating the effective transformation of the 
+intrinsically hard SiC surface into a localized, softened layer, thereby 
+significantly enhancing its machinability for subsequent processing. It is 
+important to emphasize that the primary objective of the laser surface 
+modification in this study is to enhance the efficiency of the subsequent 
+grinding process. The main challenge in grinding pristine SiC lies in its 
+extreme hardness. Therefore, the laser process was strategically optimized to maximize the reduction in surface hardness and generate a 
+softened, sacrificial layer. While this modification inevitably increases 
+surface roughness, this effect is considered secondary, as the entire 
+modified layer is subsequently removed during grinding, which ultimately governs the final surface finish.
+Although this study successfully fabricated a modified layer devoid 
+of subsurface cracks on the SiC substrate (as depicted in Fig. 12), this 
+outcome warrants a thorough physical interpretation. This is particularly relevant as nanosecond (ns) laser processing of brittle ceramics is 
+intrinsically associated with fracture phenomena induced by thermal 
+shock. The crack-free characteristic observed in the substrate herein is 
+not attributed to a singular factor but rather results from the synergistic 
+interplay of three critical thermomechanical mechanisms: (1) a 
+controlled heat accumulation effect; (2) the formation of a mechanically 
+compliant, sacrificial oxide layer; and (3) the energy partitioning 
+mechanism during the ablation process. Primarily, the controlled heat 
+accumulation effect is pivotal in suppressing the initial thermal shock. 
+This study employed a strategy involving a high repetition frequency 
+and a total of six scanning passes. This approach was intended not 
+merely for material removal but, more significantly, as a sophisticated 
+thermal management technique. During multi-pulse laser ablation, 
+when the inter-pulse period is shorter than the material’s characteristic 
+thermal diffusion time, the heat generated by a preceding pulse does not 
+fully dissipate before the subsequent pulse arrives. This leads to a progressive elevation of the baseline temperature in the near-surface region, 
+a phenomenon known as the heat accumulation effect [33]. The initial 
+scanning passes effectively serve as a pre-heating treatment for the 
+substrate, causing subsequent laser pulses to interact with a surface 
+already at an elevated temperature. This intervention significantly 
+mitigates the instantaneous temperature differential (ΔT) and thermal 
+gradient (∇T) generated upon each pulse interaction, thereby substantially attenuating the severity of the thermal shock. It effectively 
+transforms a potentially destructive process into a quasi-controlled 
+thermal treatment, analogous to annealing. Secondly, and representing the most central mechanism, is the formation of a mechanically 
+compliant, sacrificial oxide layer. As evidenced by XPS, EDS, and 
+nanoindentation analyses (Figs. 14, 15, and 16), the high-intensity laser 
+energy induced a phase transformation in the surface material. This 
+process converted the original rigid, highly brittle crystalline SiC into a 
+compliant, porous, amorphous SiO2 layer. This oxide layer functions as a 
+sacrificial stress-buffering layer. According to fundamental principles of 
+materials mechanics, thermal stress is directly proportional to the 
+Young’s modulus. The Young’s modulus of amorphous SiO2 (approx. 70 
+GPa) is substantially lower than that of the 4H-SiC substrate (approx. 
+400 GPa). This implies that when subjected to an identical thermal 
+expansion or contraction strain, the stress generated within the SiO2 
+layer is only approximately one-fifth of that which would be induced in 
+the SiC substrate. Furthermore, the porous, cauliflower-like agglomerate 
+structure observed in the FESEM micrographs (Fig. 11) provides additional pathways for stress dissipation. These micro-voids permit local 
+Fig. 16. Nanoindentation hardness measurement of 4H-SiC.
+Y. Yang et al. Applied Surface Science 720 (2026) 165297
+13densification and deformation under stress, thereby absorbing a significant amount of strain energy. This mechanism effectively impedes 
+stress propagation to the vulnerable SiC/SiO2 interface and the pristine 
+substrate beneath. Corroborating this, related studies have confirmed 
+that nanostructured silica layers can be formed on SiC surfaces using nslasers, providing robust evidence for the phase transformation mechanism proposed herein [41]. Finally, the energy partitioning mechanism 
+inherent to the ablation process further mitigates the risk of crack generation. The incident laser energy is not entirely converted into thermal 
+energy and mechanical stress within the substrate. A considerable 
+fraction of the energy is consumed to drive endothermic physicochemical processes, including the decomposition of the SiC lattice, the 
+cleavage of Si–C bonds, and the subsequent oxidation reactions (see Eq. 
+(5)). Moreover, during ablation, a portion of the material is vaporized 
+and ejected in the form of a high-temperature plasma plume, which also 
+carries away a substantial amount of energy. This efficient partitioning 
+of energy, acting as an energy sink, significantly reduces the total 
+thermal energy that could be converted into destructive shockwaves 
+within the substrate. Consequently, the energy is predominantly channeled into phase-change-driven material removal rather than inducing 
+brittle fracture. It is noteworthy that recent research has demonstrated 
+the feasibility of achieving controlled generation and propagation of 
+microcracks within SiC for wafer dicing applications by precisely tuning 
+ns-laser parameters. This finding conversely implies that crack generation operates within a specific, tunable processing regime. It therefore 
+follows that by selecting an alternative, optimized parameter set, crack 
+formation can be entirely suppressed, as has been accomplished in the 
+previous work [23]. In summary, the crack-free outcome observed in 
+this study is the deterministic product of a synergy among multiple 
+mechanisms, enabled by optimized laser parameters: thermal pretreatment via heat accumulation, stress buffering via phase transformation, and efficient energy partitioning during ablation. Although 
+pertinent simulation studies indicate the generation of immense thermal 
+stresses during laser processing of SiC [42], the experimental strategy 
+herein effectively managed and alleviated these stresses. Finally, successful instances of crack-free drilling in SiC using ns-lasers have been 
+reported in the literature [43], providing important precedent and 
+supporting the feasibility of the results achieved in this investigation.
+3.5. Grinding ratio (G ratio) evaluation
+Following the optimization of laser parameters, a standard 4-inch 
+silicon carbide (SiC) wafer underwent surface modification. To facilitate fixturing for the subsequent mechanical grinding process, the 
+modified SiC wafer was bonded to a 6-inch glass substrate utilizing a 
+wafer-level alignment and bonding system. The wafer assembly was 
+subsequently thinned using a wafer-level diamond grinding system 
+(BSG-V Series Grinding Machine, SpeedFam Inc., Taiwan). A #2000 
+diamond grinding wheel (250D-155H-3W-7T, SFvGT-2000ACSC, 
+Japan) was employed, operated at a constant feed rate of 8 μm/min, 
+with the grinding wheel rotating at 700 rpm and the stage holding the 
+SiC wafer rotating at 300 rpm. After each one-minute grinding interval, 
+both the material removal depth (grinding depth) and the grinding 
+wheel wear were measured. The grinding depth was determined using a 
+contact gauge, whose probe continuously tracked the vertical displacement of the workpiece surface as material was progressively removed, 
+providing real-time measurements of thickness reduction. Grinding 
+wheel wear was evaluated by first establishing a baseline measurement 
+of the vertical distance between the lowest point of the wheel teeth and 
+the stage surface prior to grinding. Following each interval, the actual 
+spindle travel was recorded, and the difference relative to the baseline 
+was used to calculate the wheel wear, enabling precise quantification of 
+wheel loss. The grinding depth of the SiC wafer and the wheel wear were 
+quantitatively evaluated. The grinding ratio (G-ratio), defined by Eq. 
+(6), was used to assess the improvement in grinding efficiency resulting 
+from laser modification. 
+Gratio = Grinding depth (μm)
+Grinding wheel wear (μm) (6) 
+Fig. 17 illustrates the trend of the grinding ratio (G ratio) over grinding 
+time (1–3 min) for two types: pristine (unmodified) SiC samples and 
+laser-modified (Structure 2) SiC samples.
+The data indicate that the G ratio of the pristine samples remained 
+highly stable throughout the evaluation interval, with its value consistently maintained between approximately 2.9 and 3.1, demonstrating 
+uniform grinding performance. In contrast, the laser-modified (Structure 
+2) SiC samples exhibited an exceptionally high G ratio of approximately 
+7.6 at the initial grinding stage (1 min), significantly outperforming the 
+unmodified sample. However, as the grinding time extended, the G ratio 
+of the lasered sample showed a rapid downward trend, decreasing to 
+approximately 3.6 at 2 min and further declining slightly to approximately 3.3 at 3 min.
+This temporal evolution of the G-ratio is consistent with established 
+tribological mechanisms associated with laser surface modification. The 
+high initial performance (t = 0–1 min) is attributed to the optimal 
+functioning of the laser-induced structures, which serve as lubricant 
+reservoirs and traps for abrasive debris [44,45]. During this phase, the 
+structures are intact and unfilled, maximizing cooling and debris management. The subsequent, rapid decline in performance (t = 1–2 min) 
+signifies the saturation of these structural traps. As grinding progresses, 
+the hard abrasive particles captured within the saturated structures 
+begin to function as embedded secondary abrasives. Under sustained 
+grinding pressure and shear, these embedded particles accelerate the 
+mechanical wear and flattening of the surface features [46]. This 
+degradation pathway (t = 2–3 min) marks a transition from a tribological regime dominated by the laser-modified structures to one governed by the bulk SiC material. Beyond 3 min, the structures are 
+effectively effaced, resulting in a stabilized G-ratio comparable to that of 
+the pristine samples. Despite this performance decay, the average Gratio of the laser-modified samples over the three-minute duration was 
+approximately 57 % higher than that of the unmodified specimens. 
+These results collectively demonstrate that laser surface modification, 
+while transient in its primary effect, is an effective strategy for substantially enhancing the material removal rate of silicon carbide while 
+simultaneously mitigating grinding wheel wear.
+In addition, Table 5 presents the surface roughness data of the SiC 
+samples before and after grinding. Prior to grinding, the unmodified 
+Fig. 17. Temporal evolution of the grinding ratio (G-ratio) for unmodified and 
+laser-modified (structure 2).
+Y. Yang et al. Applied Surface Science 720 (2026) 165297
+14sample exhibited a surface roughness of 0.235 ± 0.001 μm, whereas the 
+laser-modified (Structure 2) sample showed a substantially rougher 
+surface with a Sa value of 1.669 ± 0.131 μm. After grinding, the surface 
+roughness of the unmodified sample slightly increased to 0.245 ± 0.016 
+μm, while that of the laser-modified sample markedly decreased to 
+0.231 ± 0.019 μm. These results indicate that the grinding process 
+effectively removed the laser-induced modified layer, resulting in 
+comparable final surface roughness for both samples.
+4. Conclusion
+This study investigates the feasibility of employing a cost-effective 
+fiber laser for the surface modification of silicon carbide (SiC) by integrating thermal simulation with experimental validation. Finite element 
+analysis revealed that laser irradiation induces localized temperatures 
+exceeding the melting point of SiC (2830 ◦C) within a surface depth of 
+10− 15 μm, promoting thermal ablation, oxidation, and the formation of 
+a recast layer driven by Marangoni convection. This process effectively 
+removes prior wire-sawing damage and forms a softened oxide layer, 
+with experimental results confirming that both ablation depth and surface roughness (Sa) increase with higher laser power and a greater 
+number of passes. For process modeling, the XGBoost machine learning 
+algorithm demonstrated superior predictive performance (R2 = 0.95, 
+MSE = 9.46, MAE = 2.02). Surface characterization identified a crackfree topography composed of sub-micron clusters (approx. 200 nm), 
+while compositional analyses via EDS and XPS confirmed successful 
+oxidation, evidenced by an increase in oxygen mass fraction from 0.8 % 
+to 40.3 % and the formation of SiO2 through an increase in Si–O–Si 
+bonds. Furthermore, nanoindentation tests quantified a profound 98 % 
+reduction in surface hardness from 40.17 GPa (pristine) to 0.77 GPa 
+(laser-modified). Consequently, this significant softening translated into 
+a tangible improvement in machinability, as subsequent machining tests 
+demonstrated an approximate 57 % enhancement in material removal 
+efficiency while simultaneously reducing consumable grinding wheel 
+wear. These results underscore the significant potential of laser pretreatment to enhance throughput and decrease manufacturing costs 
+for SiC components.
+CRediT authorship contribution statement
+Yi Yang: Writing – original draft, Methodology, Formal analysis, 
+Data curation, Conceptualization. Shing-Fung Lau: Investigation, 
+Validation. Hsin-Yi Tsai: Validation, Resources. Kuo-Cheng Huang: 
+Validation, Resources. Chien-Fang Ding: Writing – review & editing, 
+Supervision, Resources, Methodology, Conceptualization.
+Declaration of competing interest
+The authors declare that they have no known competing financial 
+interests or personal relationships that could have appeared to influence 
+the work reported in this paper.
+Acknowledgment
+This work was financially supported by the National Science and 
+Technology Council in Taiwan (Grant No. NSTC 113-2221-E-002-111- 
+MY2) and National Taiwan University (Grant No. NTU-CC114L895103). The authors gratefully acknowledge the partial support 
+of this study provided through the technical assistance of DEUVtek Co., 
+Ltd., Taiwan. The authors also thank Dr. Yu-Ming Yeh (Taiwan Semiconductor Research Institute, National Institutes of Applied Research, 
+Taiwan) for providing the grinding wheel wear evaluation.
+Data availability
+Data will be made available on request.
+References
+[1] K. Jarrendahl, ¨ R.F. Davis, Materials properties and characterization of SiC, 
+Semicond. Semimet. 52 (1998) 1–20, https://doi.org/10.1016/S0080-8784(08) 
+62843-4.
+[2] A. Bindra, Wide-bandgap power devices: adoption gathers momentum, IEEE Power 
+Electron. Mag. 5 (1) (2018) 22–27, https://doi.org/10.1109/MPEL.2017.2782404.
+[3] I. Aghabali, J. Bauman, P.J. Kollmeyer, Y. Wang, B. Bilgin, A. Emadi, 800-V electric 
+vehicle powertrains: review and analysis of benefits, challenges, and future trends, 
+IEEE Trans. Transp. Electr. 7 (3) (2020) 927–948, https://doi.org/10.1109/ 
+TTE.2020.3044938.
+[4] G. Elssner, H. Hoven, G. Kiessler, P. Wellner. Ceramics and Ceramic Composites: 
+Materialographic Preparation, Elsevier, 1999, https://doi.org/10.1504/ 
+IJMPT.2006.011277.
+[5] H. Lee, H. Kim, H. Jeong, Approaches to sustainability in chemical mechanical 
+polishing (CMP): a review, Int. J. Precis. Eng. Manuf.-Green Technol. 9 (1) (2022) 
+349–367, https://doi.org/10.1007/s40684-021-00406-8.
+[6] J. Lu, Y. Wang, Q. Luo, X. Xu, Photocatalysis assisting the mechanical polishing of a 
+single-crystal SiC wafer utilizing an anatase TiO2-coated diamond abrasive, Precis. 
+Eng. 49 (2017) 235–242, https://doi.org/10.1016/j.precisioneng.2017.02.011.
+[7] G. Jia, B. Li, J. Zhang, Influence of SiC surface defects on materials removal in 
+atmospheric pressure plasma polishing, Comput. Mater. Sci 146 (2018) 26–35, 
+https://doi.org/10.1016/j.commatsci.2018.01.025.
+[8] G. Ma, S. Li, X. Liu, X. Yin, Z. Jia, F. Liu, Combination of plasma electrolytic 
+processing and mechanical polishing for single-crystal 4H-SiC, Micromachines 12 
+(6) (2021) 606, https://doi.org/10.3390/mi12060606.
+[9] H. Aida, T. Doi, H. Takeda, H. Katakura, S.W. Kim, K. Koyama, et al., Ultraprecision 
+CMP for sapphire, GaN, and SiC for advanced optoelectronics materials, Curr. Appl 
+Phys. 12 (2012) S41–S46, https://doi.org/10.1016/j.cap.2012.02.016.
+[10] Y. Zhou, G. Pan, X. Shi, H. Gong, G. Luo, Z. Gu, Chemical mechanical planarization 
+(CMP) of on-axis Si-face SiC wafer using catalyst nanoparticles in slurry, Surf. Coat. 
+Tech. 251 (2014) 48–55, https://doi.org/10.1016/j.surfcoat.2014.03.044.
+[11] K. Yamamura, T. Takiguchi, M. Ueda, H. Deng, A.N. Hattori, N. Zettsu, Plasma 
+assisted polishing of single crystal SiC for obtaining atomically flat strain-free 
+surface, CIRP Ann. 60 (1) (2011) 571–574, https://doi.org/10.1016/j. 
+cirp.2011.03.072.
+[12] H. Deng, K. Yamamura, Atomic-scale flattening mechanism of 4H-SiC (0001) in 
+plasma assisted polishing, CIRP Ann. 62 (1) (2013) 575–578, https://doi.org/ 
+10.1016/j.cirp.2013.03.028.
+[13] H. Hara, Y. Sano, H. Mimura, K. Arima, A. Kubota, K. Yagi, J. Murata, K. Yamauch, 
+Novel abrasive-free planarization of 4H-SiC (0001) using catalyst, J. Electron. 
+Mater. 35 (2006) L11–L14, https://doi.org/10.1007/s11664-006-0218-6.
+[14] J. Watanabe, Effect of TiO2 and CeO2 particles on SiC semiconductor surfaces 
+polished under ultraviolet-ray irradiation, Proc. Adv. Abras. Technol. 91 (2007). 
+https://cir.nii.ac.jp/crid/1573105974825293952.
+[15] Y. Ishikawa, Y. Matsumoto, Y. Nishida, S. Taniguchi, J. Watanabe, Surface 
+treatment of silicon carbide using TiO2 (IV) photocatalyst, J. Am. Chem. Soc. 125 
+(2003) 6558–6562, https://doi.org/10.1021/ja020359i.
+[16] K. Zhou, G. Xiao, Y. Huang, Understanding machinability improvements and 
+removal mechanism of ceramic matrix composites during laser-ablating assisted 
+grinding, Wear 538 (2024) 205199, https://doi.org/10.1016/j.wear.2023.205199.
+[17] K. Zhou, J. Xu, G. Xiao, Y. Huang, A novel low-damage and low-abrasive wear 
+processing method of Cf/SiC ceramic matrix composites: laser-induced ablationassisted grinding, J. Mater. Process. Technol. 302 (2022) 117503, https://doi.org/ 
+10.1016/j.jmatprotec.2022.117503.
+[18] G. Xiao, Z. Yang, K. Zhou, Y. He, X. Li, Significant improvement of machinability of 
+Cf/SiC composites through matching laser scanning spacing and abrasive belt grain 
+size, Chin. J. Aeronaut. 38 (2025) 103017, https://doi.org/10.1016/j. 
+cja.2024.04.003.
+[19] B. Meng, C. Li, Thermal effects on removal mechanism of monocrystal SiC during 
+micro-laser assisted nanogrinding process, Ceram. Int. 49 (2023) 15349–15356, 
+https://doi.org/10.1016/j.ceramint.2023.01.119.
+[20] Z. Zhai, C. Wei, Y. Zhang, Y. Cui, Q. Zeng, Investigations on the oxidation 
+phenomenon of SiC/SiC fabricated by high repetition frequency femtosecond laser, 
+Appl. Surf. Sci. 502 (2020) 144131, https://doi.org/10.1016/j. 
+apsusc.2019.144131.
+[21] S. Feng, R. Zhang, C. Huang, J. Wang, Z. Jia, J. Wang, An investigation of recast 
+behavior in laser ablation of 4H-silicon carbide wafer, Mater. Sci. Semicond. 
+Process. 105 (2020) 104701, https://doi.org/10.1016/j.mssp.2019.104701.
+[22] Q. Zhang, K. Li, X. Zhang, R. Gao, C.F. Cheung, C. Wang, Effects of picosecond laser 
+ablation and surface modification on the surface/interface characteristics and 
+Table 5 
+Surface roughness of SiC samples before and after grinding.
+Before grinding After grinding
+Unmodified Laser-modified 
+(Structure 2)
+Unmodified Laser-modified 
+(Structure 2)
+Surface 
+roughness 
+(μm)
+0.235 ±
+0.001
+1.669 ± 0.131 0.245 ±
+0.016
+0.231 ± 0.019
+Y. Yang et al. Applied Surface Science 720 (2026) 165297
+15removal performance of 4H-SiC, J. Mater. Sci. Technol. 234 (2025) 199–216, 
+https://doi.org/10.1016/j.jmst.2025.01.043.
+[23] X. Yu, W. Wu, B. Li, X. Xiu, Y. Zheng, R. Zhang, Crack control for efficient 
+nanosecond-laser slicing of large-size 4H-SiC crystals, Appl. Surf. Sci. 697 (2025) 
+163014, https://doi.org/10.1016/j.apsusc.2025.163014.
+[24] Z. Lin, L. Ji, Y. Xu, Z. Sun, The atomic arrangement-dependent electrical transport 
+behavior of excimer laser induced graphene ridges on 4H-SiC, Appl. Surf. Sci. 571 
+(2022) 151308, https://doi.org/10.1016/j.apsusc.2021.151308.
+[25] A. Torabi, F. Kolahan, Optimizing pulsed Nd:YAG laser beam welding process 
+parameters to attain maximum ultimate tensile strength for thin AISI316L sheet 
+using response surface methodology and simulated annealing algorithm, Opt. Laser 
+Technol. 103 (2018) 300–310, https://doi.org/10.1016/j.optlastec.2017.12.042.
+[26] M.H. Rahimi, M. Shayganmanesh, R. Noorossana, F. Pazhuheian, Modelling and 
+optimization of laser engraving qualitative characteristics of Al-SiC composite 
+using response surface methodology and artificial neural networks, Opt. Laser 
+Technol. 112 (2019) 65–76, https://doi.org/10.1016/j.optlastec.2018.10.058.
+[27] X. Li, H. Wang, B. Wang, Y. Guan, Machine learning methods for prediction 
+analyses of 4H–SiC microfabrication via femtosecond laser processing, J. Mater. 
+Res. Technol. 18 (2022) 2152–2165, https://doi.org/10.1016/j.jmrt.2022.03.124.
+[28] C.D. Sachinkumar, S. Narendranath, Analysis of the effect of friction stir welding 
+parameters on characteristics of AA6061 composites using response surface 
+methodology, Trans. Indian Inst. Met. 74 (2021) 1303–1319, https://doi.org/ 
+10.1007/s12666-021-02214-9.
+[29] Y. Guo, X. Yang, J. Kang, M. Li, Q. Xie, J. Xiao, W. Zhang, Experimental 
+investigations on the laser-assisted machining of single crystal Si for optima-l 
+machining, Opt. Laser Technol. 141 (2021) 107113, https://doi.org/10.1016/j. 
+optlastec.2021.107113.
+[30] W. Zhao, Q. Cao, J. Hu, Response surface and corrosion behavior analysis of 
+nanosecond laser patterned ZK60A magnesium alloy, Opt. Laser Technol. 145 
+(2022) 107501, https://doi.org/10.1016/j.optlastec.2021.107501.
+[31] A. Durap, A comparative analysis of machine learning algorithms for predicting 
+wave runup, Anthropocene Coasts 6 (1) (2023) 17, https://doi.org/10.1007/ 
+s44218-023-00033-7.
+[32] A.M.K. Hafiz, E.V. Bordatchev, R.O. Tutunea-Fatan, Influence of overlap between 
+the laser beam tracks on surface quality in laser polishing of AISI H13 tool steel, 
+J. Manuf. Process. 14 (4) (2012) 425–434, https://doi.org/10.1016/j. 
+jmapro.2012.09.004.
+[33] A. Temmler, K. Braun, E. Uluz, Heat accumulation and surface roughness evolution 
+in CO2 nanosecond laser ablation of quartz glass, Opt. Laser Technol. 144 (2021) 
+107426, https://doi.org/10.1016/j.optlastec.2021.107426.
+[34] A. Dong, D. Du, M. Toursangsaraki, H. She, L. Lei, B. Sun, Overlap ratio and 
+scanning strategy effects on laser powder bed fusion Ti6Al4V: numerical thermal 
+modeling and experiments, Int. J. Adv. Manuf. Technol. 125 (7) (2023) 
+3053–3067, https://doi.org/10.1007/s00170-023-10900-9.
+[35] M.A. Obeidi, E. McCarthy, B. O’Connell, A.a.I. Ul, D. Brabazon, Laser polishing of 
+additive manufactured 316L stainless steel synthesized by selective laser melting, 
+Materials 12 (6) (2019) 991, https://doi.org/10.3390/ma12060991.
+[36] D. Hu, R. Kovacevic, Modelling and measuring the thermal behaviour of the molten 
+pool in closed-loop controlled laser-based additive manufacturing, Proc. Inst. 
+Mech. Eng. B J. Eng. Manuf. 217 (4) (2003) 441–452, https://doi.org/10.1243/ 
+095440503321628125.
+[37] H. Wessels, T. Bode, C. Weißenfels, P. Wriggers, T. Zohdi, Investigation of heat 
+source modeling for selective laser melting, Comput. Mech. 63 (5) (2019) 949–970, 
+https://doi.org/10.1007/s00466-018-1631-4.
+[38] S. Mackay, Materials: engineering, science, processing and design, Proc. Inst. Civ. 
+Eng. Constr. Mater 164 (4) (2011) 215, https://doi.org/10.1680/coma.1000013.
+[39] G. Chen, J. Li, J. Long, H. Luo, Y. Zhou, X. Xie, G. Pan, Surface modulation to 
+enhance chemical mechanical polishing performance of sliced silicon carbide Siface, Appl. Surf. Sci. 536 (2021) 147963, https://doi.org/10.1016/j. 
+apsusc.2020.147963.
+[40] W.C. Oliver, G.M. Pharr, An improved technique for determining hardness and 
+elastic modulus using load and displacement sensing indentation experiments, 
+J. Mater. Res. 7 (6) (1992) 1564–1583, https://doi.org/10.1557/JMR.1992.1564.
+[41] M. Suess, C. Wilhelmi, M. Salvo, V. Casalegno, P. Tatarko, M. Funke, Effect of 
+pulsed laser irradiation on the SiC surface, Int. J. Appl. Ceram. Technol. 14 (3) 
+(2014) 313–322, https://doi.org/10.1111/ijac.12655.
+[42] B. Adelmann, R. Hellmann, Temperature and stress simulation of 4H-SiC during 
+laser-induced silicidation for ohmic contact generation, Metals 7 (12) (2017) 545, 
+https://doi.org/10.3390/met7120545.
+[43] L. Bustamante, D. Karnam, Y.L. Lo, Novel approach to nanosecond laser drilling of 
+a crack-free through hole on SiC wafer, J. Mater. Res. Technol. 35 (2025) 
+5818–5829, https://doi.org/10.1016/j.jmrt.2025.02.230.
+[44] B. Mao, A. Siddaiah, Y. Liao, P.L. Menezes, Laser surface texturing and related 
+techniques for enhancing tribological performance of engineering materials: a 
+review, J. Manuf. Process. 53 (2020) 153–173, https://doi.org/10.1016/j. 
+jmapro.2020.02.009.
+[45] C. Li, T. Li, X. Zhang, T. He, L. Su, D. Wen, S. Shao, X. Cai, Q. Cao, Investigating the 
+influence of laser-etched straight and wavy textures on grinding efficiency and tool 
+quality of WC–Co carbide cutting tools, Materials 18 (2025) 528, https://doi.org/ 
+10.3390/ma18030528.
+[46] M. Zimmermann, B. Kirsch, Y. Kang, T. Herrmann, J.C. Aurich, Influence of the 
+laser parameters on the cutting edge preparation and the performance of cemented 
+carbide indexable inserts, J. Manuf. Process. 58 (2020) 845–856, https://doi.org/ 
+10.1016/j.jmapro.2020.09.003.
+Y. Yang et al. Applied Surface Science 720 (2026) 165297
+16

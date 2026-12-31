@@ -1,0 +1,604 @@
+Optik - International Journal for Light and Electron Optics 311 (2024) 171936
+Available online 27 June 2024
+0030-4026/© 2024 Elsevier GmbH. All rights are reserved, including those for text and data mining, AI training, and similar technologies.
+Original research article 
+An Improved MonoDepth2 Algorithm for Vehicle Monocular 
+Depth Estimation 
+Chaoqun Li a, Chenxi Yue a,b,c, Yanyan Liu b,*,1, Minglin Bie b, Guoning Li c, 
+Zengming Lv c, Jin Li d,* 
+a Department of Physics, Changchun University of Science and Technology, Jilin 130022, China 
+b Department of Electronics and Information Engineering, Changchun University Science and Technology, Jilin 130022, China 
+c Changchun Institute of Optics, Fine Mechanics and Physics, Chinese Academy of Sciences, Changchun 130033, China 
+d departamento de ´O ptica, Facultad de Física, Universidad Complutense, 28040 Madrid, Spain. Currently, He is with the School of Instrumentation 
+and Optoelectronic Engineering, Beihang University, Beijing 100191, China   
+A R T I C L E I N F O  
+Keywords: 
+Depth estimation 
+Depth map 
+Attention mechanism 
+Feature fusion 
+A B S T R A C T  
+Depth estimation algorithms are of great significance for autonomous vehicle ranging. In order to 
+solve the problems of large errors, fuzzy image generation and detail loss in depth estimation 
+algorithms, this paper proposes an improved algorithm of the MonoDepth2 algorithm. First, the 
+feature extraction network of the original algorithm is changed to the ResNeXt block to improve 
+the running speed and enrich feature information. Secondly, the Convolutional Block Attention 
+Module attention mechanism is added to the depth estimation network to improve the algorithm 
+accuracy and promote detail detection effect. Finally, the Atrous Spatial Pyramid Pooling network 
+structure is added between the encoder and decoder of the depth estimation network to optimize 
+feature fusion at different scales and extract more detailed features. Compared with the original 
+MonoDepth2 algorithm, the improved algorithm reduces the Absolute Relative Error by 0.4 %, 
+the Squared Relative Error by 6.1 %, the Root Mean Square Error by 15 %, and the accuracy 
+(thr=1.25), increased by 0.4 %, The generated depth map recovers deeper image details and a 
+more detailed target contour.   
+1. Introduction 
+Depth estimation is to extract the distance of each pixel according to different pixel values in the image [1,2]. Depth estimation is 
+implemented by an algorithm in several steps, where the algorithm first performs to learn the point cloud data produced by laser radar 
+[3], then judges the depth of each pixel, and finally generates a depth map. At this stage, due to the high price and difficulty in mass 
+production of lidar, depth estimation can be used to replace lidar [4] as an auxiliary means of automatic vehicle ranging [5–7]. 
+Generally, it seems inaccurate to infer the depth value from only one color in an image. But human beings can extract a lot of depth 
+information from the surrounding environment through learning in the real world, so it is feasible to obtain the corresponding depth 
+* Corresponding authors. 
+E-mail addresses: licq9682@163.com (C. Li), liuyy306@163.com (Y. Liu), 18343177797@163.com (M. Bie), liguoning@ciomp.ac.cn (G. Li), 
+lzm232@163.com (Z. Lv), jl11269@buaa.edu.cn (J. Li).   
+1 Yanyan Liu would like to thank the Innovation Foundation of Changchun University of Science 358 and Technology under Grant XJJLG- 
+2018–07). Jin Li would like to thank a JSPS Invitational Fellowship and the Hangzhou Qianjiang Fellowship project. 
+Contents lists available at ScienceDirect 
+Optik 
+journal homepage: www.elsevier.com/locate/ijleo 
+https://doi.org/10.1016/j.ijleo.2024.171936 
+Received 22 November 2023; Received in revised form 5 May 2024; Accepted 26 June 2024   
+Optik 311 (2024) 171936
+2
+from a monocular image. 
+Depth estimation algorithms usually estimate distances by pixels, which can be roughly divided into two types, namely estimation 
+algorithms based on traditional methods and estimation algorithms based on deep learning. Traditional methods include Markov 
+random field estimation algorithm, motion estimation algorithm and shadow estimation algorithm. Markov random field is used to 
+describe the relationship between a pixel depth and the pixel depth adjacent to the pixel depth; Motion estimation algorithm is to 
+recover the three-dimensional position information of the measured object through the camera movement, that is, the change of the 
+position and posture of the video taken by the camera; Shadow estimation algorithm uses the brightness information of the black-and- 
+white picture to solve the surface normal vector of each pixel in the three-dimensional space, and finally obtains the depth information. 
+The methods of depth estimation based on depth learning can be divided into supervised training, unsupervised training, [8] and 
+self-supervised training. Supervised training requires labeled data sets for training. Unsupervised training does not require labeled data 
+sets. Self-supervised training uses the pose changes between different frames of video or geometric constraints relation between 
+cameras for training. 
+At present, the application scenarios of depth estimation methods are mainly divided into two categories. One is indoor scene, and 
+its representative algorithm is indoor scene depth estimation using NYU data set based on DepthNet; The other is traffic scene, whose 
+representative algorithm is Monodepth2 algorithm, which uses KITTI Raw data set to distance road targets. The KITTI dataset is one of 
+the most commonly used datasets for autonomous driving and visual perception research, and contains a wealth of scene data collected 
+from various sensors installed on the car, including images, point clouds, depth maps, and vehicle attitude information. Eigen et al. 
+present a method that addresses depth estimation by employing two deep network stacks [9]: one that makes a coarse global prediction 
+based on the entire image, and another that refines this prediction locally. This method is the most classical method to solve the depth 
+estimation problem. Zhou et al.present an unsupervised learning framework for the task of vehicle depth estimation [10], which is 
+unsupervised, requiring only a sequence of images as input. GeoNetis a jointly unsupervised learning framework for monocular depth, 
+optical flow, and ego-motion estimation from videos [11], which uses image reconstruction loss to achieve vehicle depth estimation. A 
+Monodepth2 algorithm uses a self-supervised learning method to perform vehicle monocular depth estimation. In the field of new 
+energy vehicles, Tesla, as the most representative enterprise, has strong automatic driving technology. In 2021, Tesla released FSD 
+(Full Self-Drive) technology, which is based on full-vision algorithm for automatic driving, abandoning the traditional millimeter wave 
+radar technology and representing the development direction of future mainstream automatic driving. With its mature technology and 
+low price, cameras have gradually become an important part of the field of assisted driving. Through the combination of camera with 
+object detection, ranging algorithms and depth estimation, it can achieve the detection and ranging of vehicles, pedestrians, lane lines, 
+traffic signs and traffic lights, and real-time modeling of the surrounding environment, which greatly facilitates the driver to take into 
+account the blind area of vision, reduces the occurrence of accidents, and effectively ensures people’s travel safety. 
+Compared with stereo depth estimation and mono and stereo depth estimation, mono depth estimation requires less computation, 
+because using stereo depth estimation requires the computation equivalent to two monocular depth estimation, and requires the 
+computation of the intrinsic position parameters between cameras of binocular cameras, which will cause a great amount of 
+computation and a great burden on hardware equipment. Because the monocular algorithm requires a complex deep learning model 
+and a large number of computational resources on the basis of stereo estimation, the computational cost of monocular and stereo depth 
+estimation is greater than that of stereo depth estimation. The use of mono depth estimation can cooperate with the object detection 
+algorithm or the geometric distance measurement algorithm based on monocular vision to complete the recognition of vehicles 
+through the object detection algorithm. The geometric distance measurement model established by monocular vision and the distance 
+measured by monocular depth estimation can be mutually verified to realize the auxiliary driving system of vehicles. Therefore, it is of 
+great research value. However, there are still problems in the practical application of monocular depth estimation algorithm. The 
+Fig. 1. Depth estimation network and pose estimation network structure.  
+C. Li et al.                                                                                                                                                                                                               
+Optik 311 (2024) 171936
+3
+measured results have large errors, the generated depth map is fuzzy, and the depth map details are lost. In order to solve this problem, 
+an improved algorithm based on MonoDepth2 is proposed to replace the feature extraction network as the ResNeXt block, and add the 
+attention mechanism and the Atrous Spatial Pyramid Pooling network structure to achieve small error and high precision. The 
+proposed method will pave a more promising way to the applications of autonomous vehicle ranging. 
+2. The principle of Monodepth2 algorithm 
+MonoDepth2 algorithm mainly uses three methods to perform vehicle depth estimation. The first method is mono depth estimation. 
+Its principle is to use the camera position and attitude changes between different frames of video taken by a monocular camera to 
+achieve depth estimation; The second is stereo depth estimation, which realizes depth estimation according to the geometric con­
+straints between images taken by the binocular camera; The third method is mono and stereo depth estimation, which is the com­
+bination of the previous two methods. Therefore, it is also the best method. In this paper, the mono depth estimation is used, mainly 
+because the monocular camera has low cost, and the range estimation can be done well with the object detection algorithm and 
+ranging algorithm, which can be mutually verified. 
+As shown in Fig. 1, the Monodepth2 algorithm is divided into depth estimation network and pose estimation network. 
+The depth estimation network is based on U-Net architecture [12], including encoder and decoder. ResNet18 [13] is used as the 
+encoder backbone network, which is responsible for feature extraction of input images. The decoder is responsible for decoding the 
+features extracted by the encoder, and decoding the features into depth maps. The depth estimation network is responsible for pre­
+dicting the depth according to the pixels in the image. 
+The Pose estimation network also includes encoder and decoder. The encoder of the pose estimation network and the encoder of the 
+depth estimation network use ResNet18 network together to improve the operation efficiency and shorten the training time. The 
+function of the decoder is the same as that of the decoder in the depth estimation network. The pose estimation network predicts the 
+camera’s pose according to the image changes of continuous video frames. 
+The loss function L of the self-supervised monocular depth estimation network consists of two parts, including the photometric loss 
+function Lp and the smoothing loss function Ls. The objective of unsupervised monocular depth estimation is to predict the depth map 
+from a single RGB image without real value. Specifically, given a single input image It, the depth estimation network predicts its 
+corresponding depth map Dt, and the next frame image of the pose estimation network is used as input to predict the target image It and 
+next frame image It’. Finally, the predicted depth map and the predicted pose are combined as a constraint relationship. On each pixel, 
+the minimum value is used instead of averaging the photometric error of all source images, so: 
+Lp = min
+tʹ pe(It, Itʹ→t)
+(1)  
+Itʹ→t = Itʹ〈proj(Dt, Tt→tʹ, K) 〉
+(2)  
+where pe(⋅) is the photometric error, which is composed of L1 in pixel space and structural similarity (SSIM) [65]. The principle of 
+structural similarity (SSIM) is to measure the similarity of two images. SSIM simulates human perception by focusing on three key 
+features of images: brightness, contrast and structure. Proj() is the depth map Dt in the next frame image It’, 〈⋅〉is the sampling operator. 
+pe(Ia, Ib) = α
+2 (1 −SSIM(Ia, Ib) ) + (1 −α)‖Ia −Ib‖1
+(3)  
+where α Equals 0.85. 
+The loss function uses Structural Similarity (SSIM), [14]. Its principle is to measure the similarity of two images. SSIM imitates 
+human perception by focusing on three key features of the image: brightness, contrast, and structure. 
+Given two images x, z: 
+SSIM(x, z) =
+(2μxμz + c1)(2σxz + c2)
+(
+μ2
+x + μ2
+z + c1
+)(
+σ2
+x + σ2
+z + c2
+)
+(4) 
+Among μx is the average of x, μz is the average of z, σ2
+x is the variance of x, σ2
+z is the variance of z, σxz is the covariance of x and z, and 
+c1 and c2 are constants. 
+The calculation formula of edge perception smoothing Ls is: 
+Ls =⃒⃒∂xd∗
+t⃒⃒e−|∂xIt| +⃒⃒∂yd∗
+t⃒⃒e−|∂yIt|
+(8)  
+where dT* is the average normalized inverse depth to prevent the estimated depth from shrinking. Apply a pixel-by-pixel mask µ to the 
+loss and selectively weight the pixels. When the camera and another object are moving at a similar speed, µ can prevent the pollution 
+loss of still pixels in the image. 
+Therefore, the calculation formula of loss function can be obtained: 
+L = μLp + λLs
+(6) 
+The principle of the monocular depth estimation algorithm is that the depth estimation network predicts the depth of the 
+monocular image, and the pose estimation network predicts the camera pose according to the images from different perspectives to 
+C. Li et al.                                                                                                                                                                                                               
+Optik 311 (2024) 171936
+4
+reconstruct the image. The self-supervised training is realized by calculating the loss function between the reconstructed image and the 
+original image. However, in practical applications, due to the limitations of the monocular depth estimation algorithm, there will be 
+large errors and fuzzy details of the generated depth maps. The main goal of this paper is to replace the original inefficient structure 
+with an improved Monodepth2 to improve the detection details, reduce errors, and improve the accuracy of the generated depth map. 
+At the same time, the depth estimation algorithm is combined with the target detection algorithm, so that the depth estimation al­
+gorithm can not only directly generate the depth map, but also output the ranging results of the vehicle target. 
+3. Algorithm improvement 
+3.1. ResNeXt block 
+Generally, the accuracy of the algorithm can be improved by increasing the depth, width or resolution of the network. However, 
+with the increase of these super parameters, it will bring great calculation of model parameters, and the accuracy will gradually reach 
+saturation. 
+This paper uses ResNeXt block [15] to improve ResNet algorithm in depth estimation network. ResNeXt block combines the ad­
+vantages of ResNet algorithm and Inception algorithm [16–18]. It not only avoids the gradient loss caused by the deep network layers 
+of ResNet algorithm, but also does not need to design a complex Inception structure. As shown in Fig. 2, each branch of ResNeXt has the 
+same topology. ResNeXt block uses parallel stacking of the same topology to replace the three layers convolution of ResNet block. In a 
+ResNet block, the first layer of convolution is usually a 1×1 convolutional layer that is used to reduce the number of channels input, 
+reduce costs, and achieve some degree of feature extraction. The second convolution layer is a 3×3 convolutional layer that captures 
+local and global features in an image. The third layer of convolution is usually also a 1×1 convolutional layer, which is used to 
+compress and dimensionally adjust the extracted features to suit the input requirements of subsequent layers. 
+ResNext block increases the receptive field and effectively extracts the characteristics of the target without using the sampling 
+operation, which improves the accuracy of the algorithm. At the same time, due to the same topology, the computational load is 
+reduced, which improves the operation efficiency of the algorithm. 
+3.2. Convolutional block attention module 
+To estimate the depth of the object, it is necessary to extract the spatial information of the object. Therefore, this paper adds 
+Convolutional Block Attention Module (CBAM) [19] to the depth estimation network. It represents the importance of each channel and 
+spatial feature by learning a group of weight values, rearranges the channel and spatial features according to the size of the weight 
+values, and pays more attention to the channel and spatial features with the largest amount of information. The accuracy of the al­
+gorithm is improved by suppressing unimportant channel and spatial features. 
+As shown in Fig. 3, Convolutional Block Attention Module is divided into Channel Attention Module (CAM) and Spatial Attention 
+Module (SAM). 
+The input feature F in the figure is the image extracted by the feature. The input of the Channel Attention Module is the charac­
+teristic diagram F∈RC×W×H, where C is the number of channels, W is the width, and H is the height. The average pooling and maximum 
+pooling operations are used to aggregate the spatial information of the feature map, and the output feature map is sent to the shared 
+Fig. 2. ResNet block and ResNeXt block.  
+C. Li et al.                                                                                                                                                                                                               
+Optik 311 (2024) 171936
+5
+network multi-layer perceptron (MLP). Then the two features output by the network are added by elements. After being processed by 
+the sigmoid activation function, the attention weight Mc∈RC×1×1 is obtained. 
+The Spatial Attention Module first pooling the feature maps output by the Channel Attention Module, and then maximize pooling to 
+obtain two feature maps. The two generated feature maps are concated on the channel dimension. Then, enter a 7 × 7 convolution, 
+through sigmoid activation function processing, the attention weight Ms∈R1×H×W is obtained. 
+Let set input feature map F∈RC×W×H, it can be obtained from Fig. 3: 
+Fʹ = Mc(F) ⊗F
+(7)  
+Fʹʹ = Ms(Fʹ) ⊗Fʹ
+(8)  
+Mc(F) = σ(MLP(AvgPool(F) ) + MLP(MaxPool(F) ) )
+(9)  
+Ms(F) = σ
+(
+f 7×7([AvgPool(F); MaxPool(F) ] )
+)
+(10)  
+where ⊗denotes element-wise multiplication, F′ is the middle feature, F′′ is the final refined output feature, σ denotes the sigmoid 
+function, MLP represents multi-layer perceptron, f 7×7 represents a convolution operation with the filter size of 7 × 7. 
+The channel attention [20] focuses on the feature information of the object in the input image, and the spatial attention module 
+focuses on the position information of the object in the input image. Convolutional Block Attention Module can effectively extract more 
+important channel and spatial features, so as to improve the accuracy of the algorithm and enhance the effect of detail detection. 
+3.3. Atrous spatial pyramid pooling 
+In order to improve the problem of blurring and loss of details in depth maps, more feature information needs to be obtained. The 
+common method is to use the down sampling operation to increase the acceptance region, but this will lead to the low resolution of the 
+feature map. Even if the original resolution of the feature map is restored by up sampling, a large amount of parameter information will 
+be lost. Therefore, the depth map obtained will still be blurred and lose details. 
+Atrous Spatial Pyramid Pooling [21–22] enriches feature information and improves the feature extraction ability of the algorithm 
+by setting dilated convolutions with different expansion rates. ASPP was originally used for semantic segmentation tasks. The core idea 
+of the ASPP module is to capture spatial information at different scales through multiple parallel convolutions with different expansion 
+rates, and then aggregate this information to obtain global contextual information. Generally speaking, it is impossible to make the 
+features extracted from the image on the basis of maintaining the original resolution of the feature map have a large receptive field. In 
+order to obtain a larger receptive field, it is usually possible to use longer steps or large convolution cores. However, using a longer step 
+size will lead to a smaller resolution of the feature image, and using a larger convolution kernel will result in more complex 
+computation. Dilated convolution solves these problems very well. It can obtain a large receptive field and will not cause too much loss 
+of the resolution of the feature map. Dilated convolution increases the receptive field without changing the resolution of the feature 
+map, avoiding the problem of parameter information loss caused by reducing the resolution of the feature map. 
+In this paper, three convolutional layers with different expansion rates are used to capture the spatial information of different 
+Fig. 3. Convolutional Block Attention Module structure.  
+C. Li et al.                                                                                                                                                                                                               
+Optik 311 (2024) 171936
+6
+scales, and the global average pooling operation is performed on the input feature map to obtain the feature representation of the 
+overall image. After multiple parallel feature maps are convoluted accordingly, they are usually feature fused to integrate information 
+at different scales. In Fig. 4, (b) is the dilated convolution with expansion ratio of 1, which is equivalent to 3 × 3 standard convolution; 
+(c) is the dilated convolution with expansion rate of 2, equivalent to 5 × 5 standard convolution; (d) is the dilated convolution with 
+expansion rate of 3, equivalent to 7 × 7 standard convolution. Atrous Spatial Pyramid Pooling network structure contains four parallel 
+cavity convolutions, with the expansion rates of 1, 6, 12, and 18 respectively. The obtained feature maps are spliced together to get the 
+final output. 
+E = d × (C −1) + 1
+(11)  
+where d represents the expansion rate, C represents the size of the expanded convolution, and E represents the size of the standard 
+convolution. 
+Set RFU represents the receptive field of the upper layer, RFC represents the receptive field of the current layer, SU represents the 
+step product of all layers before this layer, the formula for calculating the receptive field size of the current layer is: 
+RFC = RFU + (E −1) × SU
+(12) 
+The algorithm in this paper inserts an ASPP module between the encoder and decoder in the depth estimation network to avoid the 
+reduction of the resolution of the feature map caused by excessive use of down sampling, so that the algorithm can optimize the feature 
+fusion of different scales and extract more detailed features. 
+4. Results 
+4.1. Data set 
+KITTI raw data set [23] is one of the largest and most diverse traffic scene data sets at present, including driving images of different 
+scenes such as highways and urban roads. KITTI raw data set is widely used in automatic driving object detection research. It includes 
+raw data from two high-resolution color and grayscale video cameras, a laser scanner and a GPS localization system. It can be used for 
+object detection, depth estimation and other computer vision tasks. In this paper, experiments are mainly carried out through different 
+light illumination degrees and different complex scene degrees. 
+4.2. Experimental equipment and evaluating indicator 
+This experiment uses the Ubuntu 18.04 operating system, with Intel Core i7–8700 CPU, 16 G memory, Nvidia GeForce GTX 1070 
+Ti, 8 G video memory, deep learning framework Python 0.4.1, Torchvision 0.2.0, CUDA 10.2, CUDNN 7.5.0, Python 3.6.6. 
+The evaluation indexes in this paper include absolute relative error, square relative error, root mean square error, root mean square 
+logarithm error and precision. The reasons for selection ARE that the relative accuracy of prediction should be paid attention to, and 
+the absolute error size should not affect the evaluation results. SRE gives a higher penalty for large errors and is more sensitive to 
+outliers. RMSE provides an intuitive measure of error. RMSLE is more sensitive to the relative differences between predicted and true 
+values, so it can effectively process data with large variations. Precision is an intuitive indicator of the proportion of samples that a 
+Fig. 4. Atrous Spatial Pyramid Pooling network structure.  
+C. Li et al.                                                                                                                                                                                                               
+Optik 311 (2024) 171936
+7
+model correctly classifies. 
+Absolute Relative Error： 
+AbsRel = 1
+N
+∑
+N
+i=1⃒⃒
+di −d∗
+i⃒⃒
+d∗
+i
+(13) 
+Squared Relative Error： 
+Sq Rel = 1
+N
+∑
+N
+i=1⃒⃒
+di −d∗
+i⃒⃒
+2
+di
+(14) 
+Root Mean Square Error： 
+RMSE =̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅
+1
+N
+∑
+N
+i=1⃒⃒
+di −d∗
+i⃒⃒
+2
+√
+√
+√
+√
+(15) 
+Root Mean Square Logarithmic Error： 
+logRMSE =̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅
+1
+N
+∑
+N
+i=1⃒⃒
+logdi −logd∗
+i⃒⃒
+2
+√
+√
+√
+√
+(16) 
+Precision: the thresholds are 1.25，1.252，1.253. 
+max
+(di
+d∗
+i
+, d∗
+i
+di
+)
+= δ < thr
+(17)  
+where N is the total number of pixels for each depth image. di is a pixel in depth image d, and di* p is a pixel in the predicted depth 
+image d*. Thr is equal to 1.25，1.252，1.253. 
+Fig. 5. Partial images in KITTI raw dataset.  
+Table 1 
+Comparison Of Five Models.  
+Model 
+AbsRel↓ 
+Sq Rel↓ 
+RMSE↓ 
+logRMSE↓ 
+δ1↑ 
+δ2↑ 
+δ3↑ 
+Original  
+11.5 %  
+91.9 %  
+4.935  
+0.206  
+0.875  
+0.959  
+0.981 
+ResNeXt  
+11.4 %  
+90.0 %  
+4.859  
+0.193  
+0.876  
+0.959  
+0.981 
+CBAM  
+11.3 %  
+89.9 %  
+4.858  
+0.193  
+0.878  
+0.960  
+0.982 
+ASPP  
+11.3 %  
+89.6 %  
+4.822  
+0.192  
+0.877  
+0.960  
+0.981 
+Ours  
+11.1 %  
+85.5 %  
+4.785  
+0.191  
+0.879  
+0.962  
+0.983  
+C. Li et al.                                                                                                                                                                                                               
+Optik 311 (2024) 171936
+8
+4.3. Experimental comparison 
+In order to verify the effectiveness of the improved algorithm, ablation experiments were carried out. We use the original algorithm 
+to improve the ResNeXt network structure, add the CBAM attention mechanism, add the ASPP module, and carry out experiments with 
+the methods proposed in this paper. 
+In this experiment, five sets of comparisons were carried out, namely, the original algorithm, the original algorithm plus the 
+ResNeXt network architecture, the CBAM attention mechanism, the ASPP module, and the method used in this paper to evaluate the 
+indicators in a unified manner. 
+The experimental results are shown in the following table (The larger the value of the upward arrow, the better, and the smaller the 
+value of the downward arrow, the better), which shows that the improvement method in this paper is effective, the combination of all 
+the above improvements can minimize the error and greatly improve the accuracy of the algorithm. 
+In order to verify the depth estimation effect of the algorithm in this paper, the algorithm in this paper is compared with the state- 
+of-the-art algorithm. 
+It can be seen from Table 2 that the error of the algorithm in this paper is the smallest of all algorithms, and the accuracy is the 
+highest of all algorithms, which means that the algorithm in this paper is superior to other algorithms. 
+Finally, we randomly select several images and use the original algorithms to perform the experiments. The results are presented in  
+Table 3. 
+It is known from Table that the absolute relative error of the algorithm in this paper is basically close to the stereo depth estimation. 
+The squared relative error, root mean square error and root mean square logarithmic error are all smaller than the stereo and mon­
+o+stereo depth estimation, and the accuracy is higher than the mono, stereo and mono+stereo depth estimation. Compared with the 
+original algorithm (Monodepth-mono), the improved algorithm reduces the Absolute Relative Error by 0.4 %, the Squared Relative 
+Error by 6.1 %, the Root Mean Square Error and the Root Mean Square Logarithmic Error by and the accuracy (thr=1.25) increased by 
+0.4 %, the accuracy (thr=1.252) increased by 0.3 %, the accuracy (thr=1.253) increased by 0.2 %, which shows that the improved 
+method in this paper is effective. 
+4.4. Comparison of detection results 
+We randomly select the same images to compare the depth map effect of this algorithm and the original algorithm, and the results 
+are shown in the following figure.  
+It can be seen from the figure that compared with the depth map generated by monocular depth estimation, the algorithm in this 
+paper does not appear edge blur and details disappear, and is more precise than mono and stereo depth estimation in some image 
+details. It can be seen from the figure that compared with the depth map obtained by the original algorithm, the algorithm in this paper 
+can clearly see the contour of vehicle tires and windows, and can also restore better detail features for some unrelated scenes, such as 
+trees or houses This algorithm can effectively extract target features, and the generated depth image has higher accuracy and is closer 
+to the real depth image. 
+Finally, by combining the depth estimation algorithm with the target detection algorithm, the predicted distance of the required 
+range point can be obtained. The overall steps of the experiment are as follows: input the image to be detected, and simultaneously 
+carry out the algorithm depth estimation while detecting the object. Target detection is mainly to obtain the center coordinates and 
+coordinate frame information of the detected target through Yolo[24–25]. For depth estimation, the MonoDepth2 algorithm is used to 
+obtain the depth map of the current frame image, generate the ranging result file, and finally combine the two results to obtain the final 
+output. 
+5. Conclusion 
+In order to improve the low accuracy of Monodepth2 algorithm and the fuzzy details of the generated depth map, this paper uses 
+ResNeXt block and Convolutional Block Attention Module to improve the accuracy of the algorithm, and uses Atrous Spatial Pyramid 
+Pooling network structure to obtain features of different scales, which improves the fuzzy details of the depth map and the unclear 
+depth features. The experimental results show that the improved algorithm has reduced various errors and improved accuracy, and can 
+achieve the depth estimation detection of vehicle targets. Our main contribution is to use more efficient network structures to improve 
+Table 2 
+Comparison With the Statre-Of-Art Algorithm.  
+Algorithm 
+AbsRel↓ 
+Sq Rel↓ 
+RMSE↓ 
+logRMSE↓ 
+δ1↑ 
+δ2↑ 
+δ3↑ 
+Eigen et al. [9]  
+19.0 %  
+151.5 %  
+7.156 
+0.270  
+0.692  
+0.899  
+0.967 
+Zhou et al. [10]  
+18.3 %  
+159.5 %  
+6.709 
+0.270  
+0.734  
+0.902  
+0.959 
+Yin et al. [11]  
+14.9 %  
+106.0 %  
+5.567 
+0.226  
+0.796  
+0.935  
+0.975 
+Monodepth2-ours  
+11.1 %  
+85.8 %  
+4.785 
+0.191  
+0.879  
+0.962  
+0.983  
+C. Li et al.                                                                                                                                                                                                               
+Optik 311 (2024) 171936
+9
+the feature extraction network of the depth estimation network, to avoid the problem of loss of image details and large algorithm error 
+caused by the down sampling feature extraction, and to use the channel and spatial attention mechanism to enhance the ability of the 
+algorithm to extract the spatial information of objects in the image and improve the accuracy of the algorithm. The limitation of our 
+algorithm lies in the high-performance requirements for hardware devices and the large weight files generated, which are not suitable 
+for vehicle mobile terminal devices. In the future, we will optimize the structure of the algorithm to achieve the lightweight of the 
+algorithm. 
+CRediT authorship contribution statement 
+Yanyan Liu: Conceptualization. Chenxi Yue: Writing – review & editing. Minglin Bie: Investigation. Chaoqun Li: Supervision. 
+Zengming Lv: Validation. Guoning Li: Resources. Jin Li: Conceptualization. 
+Table 3 
+Comparison With Original Algorithm.  
+Algorithm 
+AbsRel↓ 
+Sq Rel↓ 
+RMSE↓ 
+logRMSE↓ 
+δ1↑ 
+δ2↑ 
+δ3↑ 
+Monodepth2-mono  
+0.115  
+0.919  
+4.935  
+0.206  
+0.875  
+0.959  
+0.981 
+Monodepth2-stereo  
+0.110  
+0.900  
+5.014  
+0.209  
+0.866  
+0.948  
+0.975 
+Monodepth2-mono+stereo  
+0.108  
+0.869  
+4.853  
+0.199  
+0.869  
+0.955  
+0.979 
+Monodepth2-ours  
+0.111  
+0.858  
+4.785  
+0.191  
+0.879  
+0.962  
+0.983  
+Fig. 6. Comparison of depth maps: (a) the original images, (b)Monodepth2-mono results, (c)Monodepth2-stereo results, (d)Monodepth2-mono­
++stereo results, (e)the algorithm in this paper results. 
+C. Li et al.                                                                                                                                                                                                               
+Optik 311 (2024) 171936
+10
+Declaration of Competing Interest 
+The authors declare that they have no known competing financial interests or personal relationships that could have appeared to 
+influence the work reported in this paper. 
+Data availability 
+Data will be made available on request. 
+References 
+[1] Godard C., Mac Aodha O., Firman M., et al. Digging into self-supervised monocular depth estimation[C], Proceedings of the IEEE/CVF International Conference 
+on Computer Vision. 2019: 3828-3838. 
+[2] L. Jiatao, Z. Yaping, High quality monocular depth estimation with parallel decoder, J. ]. Sci. Rep. 12 (1) (2022), 16616-16616. 
+[3] V. Guizilini, I. Vasiljevic, R. Ambrus, et al., Full surround monodepth from multiple cameras, IEEE Robot. Autom. Lett. 7 (2) (2022) 5397–5404. 
+[4] Y. Wang, W.L. Chao, D. Garg, et al., Pseudo-lidar from visual depth estimation: bridging the gap in 3d object detection for autonomous driving, Proc. IEEE/CVF 
+Conf. Comput. Vis. Pattern Recognit. (2019) 8445–8453. 
+[5] Y. Khandelwal, S. Pandey, N.M. Nikhil, et al., Automatic braking system for two wheeler with object detection and depth perception. 2020 5th International 
+Conference on Communication and Electronics Systems (ICCES), IEEE, 2020, pp. 1196–1201. 
+[6] B.Z. Shabestari, A. Hosseininaveh, F. Remondino, Motorcycle detection and collision warning using monocular images from a vehicle, Remote Sens. 15 (23) 
+(2023). 
+[7] M.P. Muresan, M. Raul, S. Nedevschi, et al., Stereo and Mono Depth Estimation Fusion for an Improved and Fault Tolerant 3D Reconstruction. 2021 IEEE 17th 
+International Conference on Intelligent Computer Communication and Processing (ICCP), IEEE, 2021, pp. 233–240. 
+[8] W. Xiangtong, L. Binbin, Y. Menglong, et al., What makes the unsupervised monocular depth estimation (UMDE) model training better, Sci. Rep. 12 (1) (2022), 
+21999-21999. 
+[9] T. Yifan, G. Lize, W. Leiting, Deep stacking network for intrusion detection, Sensors 22 (1) (2021), 25-25. 
+[10] D. Yang, X. Zhong, D. Gu, et al., Unsupervised learning of depth estimation, camera motion prediction and dynamic object localization from video, Int. J. Adv. 
+Robot. Syst. 17 (2) (2020), 1729881420909653-1729881420909653. 
+[11] J. Zhang, Q. Su, P. Liu, et al., MuDeepNet: unsupervised learning of dense depth, optical flow and camera pose using multi-view consistency loss, Int. J. Control, 
+Autom. Syst. 17 (10) (2019) 2586–2596. 
+[12] Z. Han, Y. Jianyu, Z. Tingting, et al., EAS-CNN: automatic design of convolutional neural network for remote sensing images semantic segmentation, Int. J. 
+Remote Sens. 44 (13) (2023) 3911–3938. 
+[13] Proceedings - 2020 IEEE/CVF Conference on Computer Vision and Pattern Recognition, CVPR 2020[J].Proceedings of the IEEE Computer Society Conference on 
+Computer Vision and Pattern Recognition,2020. 
+[14] Chang Y., Zhang X., Zhu D.. Structure Similarity for Image Quality Assessment from Isotropic to Anisotropic[C]//APISE.Proceedings of 5th International 
+Conference on Control Engineering and Artificial Intelligence (CCEAI 2021).School of Electronic Information and Artificial Intelligence Shaanxi University of 
+Science and Technology;Saic Motor Corporation Limited Passenger Car Company;,2021:5.DOI:10.26914/c.cnkihy.2021.001572. 
+[15] Y. Liu, G. Zhang, H. Wang, et al., An efficient super-resolution network based on aggregated residual transformations, Electronics 8 (3) (2019) 339. 
+[16] B. Togzhan, M. F D, Fully automatic CNN design with inception and ResNet blocks, Neural Comput. Appl. 35 (2) (2022) 1569–1580. 
+[17] Z. Zhiyu, Y. Xingfan, J. Jiangfei, et al., Classifying fabric defects with evolving Inception v3 by improved Lsub2,1/sub-norm regularized extreme learning 
+machine, Text. Res. J. 93 (3-4) (2023) 936–956. 
+[18] Z. Yi, Pipeline multitype artifact recognition method based on inception_Resnet _V2 structure improving SSD network, Adv. Multimed. 2022 (2022). 
+[19] C. Zhipeng, Y. Ruibo, Real-time detection of mango based on improved YOLOv4, Electronics 11 (23) (2022), 3853-3853. 
+[20] S. Huifeng, W. Xiang, H. Tao, et al., Research on a U-net bridge crack identification and feature-calculation methods based on a CBAM attention mechanism, 
+Buildings 12 (10) (2022), 1561-1561. 
+[21] T. Zhu, Q. Liu, L. Zhang, An adaptive atrous spatial pyramid pooling network for hyperspectral classification, Electronics 12 (24) (2023). 
+Fig. 7. Detection flow chart of combination of depth estimation algorithm and object detection algorithm.  
+C. Li et al.                                                                                                                                                                                                               
+Optik 311 (2024) 171936
+11
+[22] L. Jianyuan, L. Chunna, Y. Zuobin, et al., RA-UNet: an intelligent fish phenotype segmentation method based on ResNet50 and atrous spatial pyramid pooling, 
+Front. Environ. Sci. 11 (2023). 
+[23] O.I.J. Gomez, M.A.L. Hernandez, C.A.I. Albarran, A specialized database for autonomous vehicles based on the KITTI vision benchmark, Electronics 12 (14) 
+(2023). 
+[24] L. Zhongwu, H. Min, Z. Qinghui, Infrared small target detection based on YOLO v4, J. Phys.: Conf. Ser. 2450 (1) (2023). 
+[25] W. Liang, L. Lingmin, W. Hao, et al., Real-time vehicle identification and tracking during agricultural master-slave follow-up operation using improved YOLO v4 
+and binocular positioning, Proc. Inst. Mech. Eng., Part C: J. Mech. Eng. Sci. 237 (6) (2023) 1393–1404. 
+C. Li et al.                                                                                                                                                                                                               

@@ -1,0 +1,665 @@
+Physica Scripta
+ 
+PAPER • OPEN ACCESS
+Ni/4H-SiC ohmic contact formation using UV nanosecond laser
+annealing
+To cite this article: Mathieu Opprecht et al 2025 Phys. Scr. 100 045952
+View the article online for updates and enhancements.
+This content was downloaded from IP address 142.249.39.12 on 17/12/2026 at 08:31Phys. Scr. 100 (2025) 045952 https://doi.org/10.1088/1402-4896/adbd87
+PAPER
+Ni/4H-SiC ohmic contact formation using UV nanosecond laser
+annealing
+Mathieu Opprecht1, Sébastien Kerdilès1, Carl Jung1, Jérôme Biscarrat1, Philippe Godignon1,
+Cédric Masante1
+, Romain Laviéville1 , Adeline Grenier1, Fabien Roze2,3, Zeinab Chehadi2,
+Toshiyuki Tabata2,4 and Louis Thuries2
+1 Université Grenoble Alpes, CEA LETI, Grenoble, France 2 Laser Systems & Solutions of Europe (LASSE), Gennevilliers 92230, France 3 now at CEA LETI 4 now at SCREEN SPE Germany
+E-mail: mathieu.opprecht@cea.fr
+Keywords: ohmic contact, Ni/4H-SiC, laser annealing, multipulse, contact resistance
+Supplementary material for this article is available online
+Abstract
+Today, global electrification requires new materials for power applications. 4H-SiC dominates the
+market due to its excellent energy efficiency and wide operating range. This study explores the
+formation of Ni/4H-SiC backside ohmic contacts using 308 nm nanosecond laser annealing (NLA).
+After depositing an 80 nm layer of Ni onto 4H-SiC wafers through sputtering, different laser annealing
+parameters were tested. The energy densities(ED)ranged from 2.4 to 5.4 J cm−2
+, the number of laser
+pulses applied varied from 1 to 20, and the chuck temperatures from 25 to 400 °C. For all series, a
+common scenario was observed as a function of ED, with initial solid state reactions, then local
+melting, and finally complete melting and dewetting of the top layer at high ED. An in-depth
+understanding of the effect of laser conditions on these stages is proposed based on electrical data,
+Raman spectroscopy, optical microscopy, scanning electron microscopy and transmission electron
+microscopy cross analysis. Increasing the pulse number and using a heated chuck can substantially
+lower the energy density (ED) necessary to achieve low-resistance contacts. In addition, trends in sheet
+resistivity and contact resistivity are related to microstructural evolution during NLA exposure. A
+contact resistivity of around 5 × 10−5 Ω.cm2 is obtained when the wafer is processed at 25 °C. It drops
+to 10−5 Ω.cm2when processed at 400 °C.
+1. Introduction
+Global environment issues and energy problems have fostered the development of novel active electrical devices
+to offset the progressive phasing out of fossil fuels. Semiconductors with large bandgap play a major role for
+power device efficiency improvement in areas such as energy generation, distribution and transport [1–3].
+Silicon carbide, and in particular the 4H-SiC polytype, is one of the best candidates to support such
+specifications. In fact, 4H-SiC has a large band gap (3.26 eV), three times the conduction efficiency of Si and a
+high breakdown electric field [4]. However, Ni ohmic contact formation on the backside of the substrate is still a
+challenge. For classic Ni ohmic contact formation on SiC substrates with contact resistances between 10−6 and
+10−4 Ω.cm2
+, the annealing step is performed at around 950–1100 °C[2, 5–9] by Rapid Thermal Processing
+(RTP) to reduce ρC. Most of today’s 4H-SiC power devices are vertical, with metallisation on both sides of the
+substrate. Once the front side of the wafer is processed, thermal treatments such as RTP to bring the entire wafer
+to peak temperature are no longer possible. Selective heating techniques are therefore required to overcome this
+thermal budget limitation.
+Pulsed nanosecond laser annealing (NLA) produces high quality backside ohmic contact without
+compromising front-side metallisation [10–17]. The laser radiation absorbed at the surface generates heat
+OPEN ACCESS
+RECEIVED
+18 November 2024
+REVISED
+20 February 2025
+ACCEPTED FOR PUBLICATION
+6 March 2025
+PUBLISHED
+25 March 2025
+Original content from this
+work may be used under
+the terms of the Creative
+Commons Attribution 4.0
+licence.
+Any further distribution of
+this work must maintain
+attribution to the
+author(s) and the title of
+the work, journal citation
+and DOI.
+© 2025 The Author(s). Published by IOP Publishing Ltdconfined to the first micrometres thanks to an extremely short pulse [18]. The sub-μs timescale promotes outof-equilibrium thermal conditions, with extremely rapid heating and cooling, and hence solidification, when the
+applied energy leads to melting of the top surface. The pulse duration is typically between 10 to 1000 ns and
+eventually drops in the femtosecond range [19]. Despite the existing literature, the silicidation process resulting
+from the exposure of a Ni-coated 4H-SiC surface to pulsed laser radiation is still poorly understood. Numerous
+morphologies can be obtained, depending on the starting structure and the laser processing regime. Mazzamuto
+et al [15]showed the formation of low resistive nickel silicide contacts using a 100 nm Ni sputtered film on 4HSiC. The uniform layer of carbon clusters resulting from the SiC decomposition that was highlighted in this work
+may be critical to the formation of ohmic contacts. Badalà et al [10] investigated different Ni thicknesses. They
+proposed that the formation of the silicide phase primarily depends on the concentration of available Ni atoms
+and is influenced by the applied energy density, which induces SiC decomposition. A notable enhancement in
+electrical performance (relative to the RTA reference) demonstrated the effectiveness of NLA for ohmic contact
+formation. In a more recent paper, they also investigated the effect of grinding (ultra-fine/fine/rough) on the
+reacted layer[20]. Zhang et al focused on the optimization of the overlap regions created when the laser operates
+as a moving beam [21]. Finally, a recent study compared the behavior of carbon during RTP and pulsed laser
+annealing using Raman analysis[22]. The authors suggested that pulsed laser annealing liberates more carbon
+atoms, increasing carbon vacancies at the interface and inducing the formation of additional carbon clusters.
+They claimed that both factors contribute to the observed decrease in contact resistance. Overall, while the
+proposed models align with experimental results, the fundamental mechanisms underlying ohmic contact
+formation remain somewhat ambiguous. This study aims to deepen understanding through an extensive range
+of laser processing conditions. These conditions encompass both solid-state and melting regimes, including
+various multi-pulse approaches. Additionally, the influence of a heating chuck will be evaluated. Raman
+spectroscopy will further be employed to elucidate the Ni-SiC phase sequence and the gradual decomposition
+of SiC.
+In this manuscript, we investigate the behavior of 80 nm thick Ni layers on 4H-SiC substrates subjected to
+UV nanosecond laser annealing (UV-NLA) using a heating chuck at two distinct processing temperatures:
+Room Temperature (RT) and 400 °C. Both blanket and patterned Ni/4H-SiC stacks were processed at these
+temperatures. Characterization of blanket wafers was conducted through optical microscopy, Scanning Electron
+Microscopy (SEM), Raman spectroscopy, sheet resistance (Rs) measurements, and cross-sectional Transmission
+Electron Microscopy. The patterned samples facilitated the correlation of electrical and microstructural
+properties. Ohmicity and specific contact resistivity were quantified by comparing experimental resistances with
+Finite Element(FE) modeling. Single-pulse and multi-pulse regimes were investigated across a broad energy
+density (ED)range to capture various material transitions. Based on the experimental data, the origins of
+ohmicity will be analyzed and discussed.
+2. Materials and methods
+2.1. Samples preparation
+Four 150 mm diameter 4H-SiC substrates(350 μm thick)without grinding were initially cleaned in a sulfuric
+peroxide mixture at 140 °C for 10 min, followed by a 60 s dip in a 1% HF solution at RT. The n-type wafers had a
+nitrogen doping concentration, Nd, of approximately 6 × 1018cm−3
+. An 80 nm thick Ni layer was then deposited
+within 12 h via Physical Vapor Deposition (PVD) following an in situ precleaning step to achieve an oxide-free
+surface. Subsequently, two wafers were patterned using lithography and etching. All wafers underwent NLA,
+concluding the process for blanket wafers. On patterned surfaces, PVD was employed to deposit a 20 nm
+titanium (Ti) layer followed by a 500 nm aluminum (Al) layer. Further lithography and etching steps ensured
+that Ti/Al metallization remained only on the Ni patterns. Extensive characterization was performed on all four
+wafers.
+2.2. Nanosecond laser annealing (NLA)
+The Ni-coated blanket and patterned SiC wafers(respectively BW and PW)were processed using the SCREEN
+LT-3100 laser tool, equipped with an excimer(XeCl)source (308 nm wavelength), with a 160 ns pulse duration.
+Fields measuring 10 × 10 mm2were irradiated at various energy density (ED) values and pulse numbers, with
+two initial temperatures(RT and 400 °C). The energy density range for each wafer and pulse series was selected
+to achieve the melting of the top layer. For sake of simplicity, table 1 summarizes the process conditions for each
+wafer. The optimization of laser parameters(ED, pulse number, heating chuck temperature)was conducted
+purely through experimental methods, without theoretical modelling.
+The laser beam uniformity within each exposure field was maintained within ± 2%. Additionally, the NLA
+platform incorporates a second laser with a wavelength of 635 nm, positioned at a 45° angle and aimed at the
+2
+Phys. Scr. 100 (2025) 045952 M Opprechtet alsame location as the main laser beam. Coupled with a photodetector, this setup allows forin situ time-resolved
+reflectivity (TRR) measurements, capturing the reflectivity of the sample surface before, during, and after the
+laser pulse, with a sampling period of 2 ns. This capability enables the monitoring of heating, melting, and
+cooling sequences, as well as any potential phase changes or alterations in surface morphology.
+2.3. Characterizations
+Top-view optical microscopy (OM) and scanning electron microscopy (SEM)were employed at various
+magnifications to examine the morphology of both blanket and patterned samples.
+A confocal Raman spectrometer(Renishaw inVia™), equipped with a 473 nm laser and a × 100
+magnification lens, was utilized to analyze the irradiated Ni-SiC top reacted layer. Raman spectra were acquired
+in the range of 100 to 400 cm−1 for silicide detection and from 400 to 1800 cm−1 for carbon (C), silicon (Si), and
+silicon carbide (SiC) detection, with a spectral resolution of approximately 0.9 cm−1
+. Each scan across the full
+Raman shift range lasted 10 s and was repeated 10 times for the C/Si and SiC spectral windows, or 30 times for
+the silicide windows. Measurement locations were accurately selected due to the 1 μm laser spot size in
+conjunction with the optical microscope integrated into the Renishaw inVia™ system. The Raman laser power
+was adjusted to maximize signal intensity while avoiding any impact on the investigated samples.
+High-angle annular dark field (HAADF)scanning transmission electron microscopy (STEM) imaging was
+conducted using a probe-corrected Titan Themis microscope (Thermo Fisher Scientific) operating at 200 kV.
+Corresponding chemical analyses were performed using energy dispersive x-ray (EDX)spectroscopy with a
+Bruker Super-X system, which utilizes four silicon-drift detectors.
+The sheet resistance of blanket annealed samples was measured using a four-point probe NAPSON WS3000
+tool, with a 1 mm spacing between each probe tip. Contact resistivities were derived from lateral I-V
+measurements taken between circular ohmic contacts. Due to the substantial thickness and high conductivity of
+the substrate, the standard Transfer Length Method (TLM) could not be applied. Instead, contact resistivity was
+extracted through Finite Element (FE) modeling, assuming a typical bulk resistivity in the range of 18–22
+mΩ·cm, which has consistently been observed in several wafers from this supplier. The contact resistivity was
+deduced by comparing the measured resistance to the modeled resistance as a function of contact resistivity
+characteristics. This methodology allows for accurate extraction of contact resistivities for ρc> 10−5 Ω⋅cm2, as
+typically measured in this study. However, for ρc< 10−5 Ω⋅cm2
+, the contribution of the contact resistance
+approaches or falls below the uncertainty associated with bulk resistance measurements.
+3. Results
+To better understand the influence of laser parameters used here, the results section starts with the easiest case.
+More specifically, the different top layer states encountered during 80 nm Ni-SiC single pulse annealing at RT
+are detailed for various ED (sample BW-RT).
+3.1. Single pulse series at room temperature
+3.1.1.In-situ TRR and melting detection
+Figure 1(a) presents the 2D TRR map of the single pulse series for ED ranging from 2.4 to 5.4 J cm−2 on a blanket
+wafer. Each horizontal line of this 2D plot refers to a recorded TRR signal as a function of time for a given ED.
+The first comment concerns the reflectivity variations over time. Before roughly 240 ns, only slight
+reflectivity decreases are highlighted. They are likely associated with solid state reactions. We had such a
+behaviour for all EDs, meaning that even for the highest ones, surface reactions occur during the heating
+sequence, before any eventual melting. It seems reasonable to think that NiSix phases start to form from the NiSiC interface. Furthermore, it cannot be excluded that roughness might also be involved in reflectivity changes.
+After t = 240 ns, two behaviours are detected. For low and intermediate EDs ( 4.4 J cm−2
+), surface
+reflectivity keeps slowly decreasing. On the other hand, beyond 4.4 J cm−2
+, reflectivity significantly drops and
+Table 1. Summary of laser conditions used on the four 80 nm Ni-coated SiC wafers.
+Wafer type Chuck temperature ED range (J/cm2
+) Pulse number Wafer labeling
+Blanket RT 2.4 to 5.4 1 BW-RT
+2.4 to 4.4 3/5/10/20
+Patterned RT 2.4 to 5.4 1 PW-RT
+2.4 to 4.4 3/5/10/20
+Blanket 400 °C 1.4 to 4.3 1/5/10 BW-400C
+Patterned 400 °C 1.4 to 4.3 1/5/10 PW-400C
+3
+Phys. Scr. 100 (2025) 045952 M Opprechtet alremains low. For interpretation purposes, the evolution of the final reflectivity with ED is plotted, for the BWRT wafer, in figure 1(b). Subsequent characterizations(figure 2)reveal that the reflectivity drop beyond
+4.4 J cm−2 is caused by the melting of the top layer, which results in the formation of a highly rough surface (see
+figure 2(d)) and significantly increases light absorption and/or scattering. The energy density corresponding to
+this threshold is later on noted EDmelting.
+3.1.2. Sheet resistance evolution with ED : correlation with top surface aspect and Raman signal
+Figure 2 shows the evolution of the sheet resistance, Rs, versus ED for the 1 pulse series, with associated top view
+SEM images for the three different regimes. Right after Ni deposition, the measured Rs value, close to 1.5 ohm/
+sq.(labeled ‘REF. as deposited’ in figure 3), corresponds to the exact value expected for a 80 nm Ni layer
+(ρNi= 13.4 μOhm.cm after PVD) and considering that all current flows through this metal layer and not
+through the substrate.
+The next 3 paragraphs detail the various stages associated with such a Rs evolution, that are solid state
+reaction, local melting and total melting.
+Figure 1. (a) 2D TRR map showing the evolution of surface reflectivity as a function of time and energy density (ED) for the 1 pulse
+series, together with the laser pulse profile (dark curve);(b) Final reflectivity evolution (at t = 600 ns, i.e. after laser pulse and complete
+cooling) as a function of ED for the BW-RT sample.
+Figure 2. (a) Evolution of the sheet resistance as a function of the applied ED using 1 pulse on sample BW-RT, with associated topview SEM top view images in the three different regimes, i.e. (b)solid state reactions, (c) local melting and (d) melting.
+4
+Phys. Scr. 100 (2025) 045952 M Opprechtet al3.1.2.1. Solid state reaction
+A significant Rs increase is detected from the lowest applied ED compared to the reference value (no anneal),
+likely indicating the formation of resistive Ni-rich silicides, at least more than Ni alone, during solid phase
+reactions. Rs gradually increases when ED evolves from 2.4 up to 3.8–4.0 J cm−2
+, reflecting the progressive Ni
+silicidation. SEM micrographs(figure 2(b))reveal that no surface morphology change is detected in this first
+regime.
+Figure 3 displays the evolution of Raman shift for the single pulse series from 3.4 to 4.0 J cm−2
+. Since Raman
+is not sensitive to metals, the reference spectrum is flat. Spectra at 3.4 and 3.6 J cm−2 are close to that of the
+reference, without any specific peak. For EDs equal to 3.8 and 4.0 J cm−2
+, broad peaks appear at 1378 and
+1610 cm−1
+, called D and G bands respectively in the literature. They are attributed to C-clusters or a continuous
+C layer[23, 24]. Their intensity increases with the ED, meaning that either more and more C-clusters are formed
+and/or their size increases, or a thicker C layer is obtained. Also, the increasing deposited energy possibly
+enhances C clusters diffusion towards the surface. Such an evolution is a signature of the progressive SiC
+decomposition during solid state reactions, leading to the release of Si and C atoms rearranging into a graphitic
+phase [25]. Although C peaks appear from 3.8 J cm−2
+, SiC decomposition might start at lower ED. For such low
+ED, it is worth noting that only the C diffusion in the top layer is visible. Neither the SiC substrate nor any Si
+signal is detected likely because the silicide layer is too thick and the ED too low to crystallize the released Si.
+Above ED = 4.0 J cm−2
+,Rs decreases in two steps.
+3.1.2.2. Local melting
+The first step can be associated to local melting, where crater/ring like surface structures appear(figure 2(c)).
+These areas result from the de-wetting of locally melted regions. All around, the top layer did not melt, although,
+as already pointed out, a solid state reaction probably started from the Ni-SiC interface.
+Raman spectra acquired in these two regions confirm the aforementioned assumptions(figure 4).
+Numerous peaks are detected inside circular craters. First, the SiC substrate is evidenced with three
+characteristic peaks(204, 776 and 980 cm−1
+,[26]). In addition, both Si[27] and graphite signals are highlighted
+[23, 24]. The peaks likely attributed to C-clusters are even more defined compared to that in un-melted regions.
+The Si signature might be associated with Si-rich grains as already observed by Rascùna et al through TEM
+investigations[12]. A NiSix phase might also be formed. In un-melted regions(bulk), only not well defined
+C-peaks are detected (figure 4).
+3.1.2.3. Total melting
+Above 4.6 J cm−2
+,Rs further drops and reaches a plateau corresponding to the SiC substrate sheet resistance
+(∼0.6 ohm sq−1
+.). This second Rs fall is due to the complete top layer melting. Such a transition almost fits with
+the melting threshold inferred from TRR. The whole Ni layer likely reacted with available Si atoms coming from
+SiC decomposition. It meant that the liquid state was likely required to form very low NiSix resistive phases.
+Figure 3. Raman spectra for the 1 pulse series on the BW-RT sample for ED  4.0 J cm−2. For the sake of clarity, curves are shifted in
+intensity.
+5
+Phys. Scr. 100 (2025) 045952 M Opprechtet alAs illustrated in figure 3(d), a network of protrusions or filaments appears at the surface, made of up to 1 μmwide filaments(white parts)with flat regions in between (later called cores, dark areas). Filaments likely result
+from the top liquid layer de-wetting.
+Again, thanks to a good spatial resolution of the Raman laser, spectra were locally recorded in these two
+distinct regions. They are shown in figures 5 and 6 for cores and filaments, respectively. For cores, peaks
+associated with the SiC substrate are clearly evidenced just beyond EDmelting (figure 5), similarly to what could be
+recorded within craters in the local melting regime. Their intensity progressively decreases with ED. The SiC
+signal even disappears at 5.2 J cm−2 and above. Almost the same trend is highlighted for the Si peak. However,
+the signal remains present even for high ED (with a smaller intensity, however). On the contrary, graphite peaks
+are more and more defined and intense when ED increases. These evolutions are consistent with an increase of
+the melting depth, releasing more and more C atoms and lowering the spectral contribution of the substrate.
+Even more interestingly, this also hints at a possible continuous C layer formation close to the surface, as
+observed by Rascùna et al [12]. This C-rich layer would become thicker and thicker with ED as the released C
+content increases. Nevertheless, the formation of more and more C-clusters participating to such a trend cannot
+be excluded.
+Figure 4. Raman spectra for the 4.4 J cm−2−1 pulse series for sample BW-RT, inside a crater and in un-melted region (bulk). For sake
+of clarity curves are shifted in intensity.
+Figure 5. Raman spectra for the 1 pulse series(BW-RT sample) beyond the onset of melt, i.e. for ED  4.6 J cm−2, in the core region.
+For the sake of clarity, curves are shifted in intensity.
+6
+Phys. Scr. 100 (2025) 045952 M Opprechtet alRaman spectra associated to filaments, supposed to result from the top-layer de-wetting, turn out to be less
+straightforward. However, one should be aware that the filament height might impact the Raman detection
+‘pear’. First, graphite peaks are more intense and defined until 5.2 J cm−2
+, which is rather consistent with a
+progressive SiC decomposition. D and G band intensities decrease for the sample irradiated at 5.4 J cm−2
+. It also
+seems that more C are present inside the filaments. Second, the SiC substrate is slightly detected for low ED (just
+beyond the onset of melt). Increasing ED could enhance the melting depth and thus de-wetting phenomena,
+which may burry the substrate beyond the maximal Raman detection depth. Finally, a Si peak is also noticed
+with limited intensity.
+With some hindsights, Raman reveals many relevant general material aspects related to the SiC
+decomposition. Raman spectroscopy in the 100–400 cm−1 range with longer acquisition durations will also be
+leveraged to investigate the silicide formation in the next section (3.2.4).
+3.2. Multi-pulse at room temperature
+3.2.1.In-situ TRR and melting detection
+In the case of a single pulse at various ED, a strong drop of the final surface reflectivity (at 635 nm)was observed
+(figure 2) at EDmelting, between 4.4 and 4.6 J cm−2
+. A similar drop is recorded when applying several laser pulses
+at the same location. The EDmelting evolution as a function of the pulse number is plotted in figure 7. EDmelting
+decreases from 4.5 J cm−2 for a single pulse down to 3.5 J cm−2 for 10 and 20 pulses. One possible explanation
+could be the formation of NiSix phases(during solid state reactions) as the number of pulses increases. All of
+them having a lower melting point compared to Ni [28], the top layer finally melts at a lower ED compared to
+that for a single pulse. In addition, these NiSix phases might lower the whole stack reflectivity at 308 nm
+compared to that of the initial stack with pure Ni on top. Surprisingly, the transition occurs at the same ED for
+the 10 and 20 pulses series. It may indicate that the solid phase reaction is complete after 10 pulses.
+TRR is thus a key non-destructive in situway of monitoring top layer state transitions(solid state reactions
+and melting). Further results will confirm some of these statements. The next sections describe the sheet
+resistance and surface morphology evolution with pulse number.
+3.2.2. Sheet resistance
+Figure 8 shows the evolution of the sheet resistance as a function of ED for various pulse numbers. For all series,
+similar trends are observed compared to the already discussed single pulse series(3.1.2). The Rs drop is shifted
+towards lower ED as the number of pulses increases. Again, it is worth noting that the transitions almost fit with
+melting thresholds inferred from TRR analysis, except for the 20 pulses series. For instance, the Rs drop occurs
+around 3.4 J cm−2 for the 10 pulses series, an ED at which the final TRR reflectivity falls, as well.
+After the drops, plateaus are highlightedfor all series, with an equivalent sheet resistance value (around 0.6Ωsq−1
+.
+for 350 μm thick substrate with a resistivity close to 20mOhm.cm)in line with the value expectedfor the sheet
+resistance of the SiC substrate. Therefore,for ED values beyond the Rsdrop, the current crosses the silicide layer and
+flows in the substrate. However, such results not being self-sufficient to assess the ohmicity of contacts, I-V curves will
+be leveraged. Findings are discussed in section 3.4.
+Figure 6. Raman spectra for the 1 pulse series(BW-RT) after complete melting onset, i.e. for ED  4.6 J cm−2, in the filament region.
+For the sake of clarity, curves are shifted in intensity.
+7
+Phys. Scr. 100 (2025) 045952 M Opprechtet al3.2.3. Optical microscope and top view SEM observations
+Figure 9 shows the surface morphology of Ni-SiC top surfaces after NLA irradiation for different ED values and
+pulse numbers(BW-RT sample). Three main reaction stages are highlighted:
+– First, for the lowest ED values(left column), the surface remains as flat as after Ni deposition, except for high
+pulse numbers(5), with cracks, then.
+– Then, for all series, isolated crater-like structures appear, likely associated with local melting. This stage is
+shifted towards lower ED when increasing the pulse number, consistently with figure 7.
+– The last stage corresponds to the full melting regime, in which a continuous top layer transiently reaches the
+liquid state then solidifies, resulting in a rough surface with filaments and cores due to dewetting.
+The top surface morphology in the melting regime for various pulse numbers has also been checked using
+SEM top view observations shown in figure 10. When increasing the pulse number, filaments become larger as
+the pulse number increases. Meanwhile, their density decreases. The multiple top layer melting possibly
+promotes the coalescence of filaments to minimize surface energy.
+Figure 7. Evolution of EDmelting (i.e. final reflectivity drop below 0.2 at 635 nm) as a function of the pulse number on the BW-RT
+sample.
+Figure 8. Sheet resistance as a function of ED for various numbers of pulses(BW-RT sample).
+8
+Phys. Scr. 100 (2025) 045952 M Opprechtet al3.2.4. Raman spectroscopy and silicides
+Similarly to the single pulse series(figures 4–6), Raman spectra were collected after laser annealing with various
+pulse numbers. These Raman spectra (not shown), recorded in Raman wavenumber windows appropriate for
+Si, C and SiC peaks detection, lead to trends very similar to that in the single pulse case. The following assertions
+summarize specifics features for the multipulse regime:
+Figure 9. Optical micrographs(at the same magnification)showing Ni-SiC top surfaces after NLA irradiation with increasing ED and
+pulse numbers(BW-RT sample).
+Figure 10. Top view SEM observations(at the same magnification)showing surface morphology evolution on BW-RT between 1 and
+10 pulses with various ED beyond the melting threshold.
+9
+Phys. Scr. 100 (2025) 045952 M Opprechtet al– First, graphite related peaks appear at lower ED due to pulse accumulation. D and G bands are more and more
+intense and well defined.
+– The SiC substrate is not anymore detected for 10 pulses, which may be linked to a reaction depth increase
+with pulse accumulation.
+– The Si peak is detected from 3.6 J cm−2
+. Its intensity gradually increases in line with a SiC progressive
+decomposition.
+– Last, it should be empathized that there are only graphite peaks on filament spectra, even for low ED.
+Nickel silicide phases have been extensively studied in the literature thanks to XRD. However, there are still
+ambiguities due to silicide peaks overlapping. Raman spectroscopy might eventually help elucidating the phase
+sequence with spectra collected in the 100–400 cm−1 spectral range. Table 2 summarizes the known Raman
+active NiSix phases with associated mains peaks. Except for NiSi2, it should be noted that unmentioned phases
+are not Raman active, or not reported in literature. NiSi2 is a special phase to which many peaks from 220 to 402
+cm−1 can possibly refer to, but with very low intensity. Literature emphasizes that NiSi2 detection by Raman is
+challenging [29–34].
+It should first be first out that, after a RT processing, a weak silicide signal is detected only after laser
+annealing with several pulses, with a chuck at room temperature. The formed silicide phases could not be Raman
+active, their volume might be too small to be detected, or could contain only very small grains not providing
+enough signal. A heating chuck at 400 °C will reveal more interesting features, as we will see in the following.
+3.3. Heating chuck effect
+3.3.1. Sheet resistance
+80 nm Ni/4H-SiC wafers were also laser processed with the heating chuck at 400 °C. Figure 11 presents the
+evolution of the sheet resistance as a function of ED for the 1 and 10 pulses series. As expected, a significant shift
+of the Rs drop towards lower ED is observed. A reduced ED is required to melt the top reacted layer thanks to the
+higher initial temperature yielded by the heating chuck.
+3.3.2. Optical microscope/SEM observations
+Surface morphology for the 400 °C series show a rather similar behaviour, compared to its counterparts at RT.
+This is obvious in figure 12, where the surface morphology is shown for the 1 pulse series. From 3.0 J cm−2
+, first
+craters appear, i.e. 1.4 J cm−2 below what observed at RT for the 1 pulse series(figure 9). At ED = 3.2 J cm−2 and
+above, cores and filaments are highlighted, as before.
+3.3.3. Raman spectroscopy: carbon and silicides
+These new samples have also been characterized by Raman spectroscopy. Figure 13 gathers spectra
+corresponding to samples annealed with 1, 5 and 10 pulses at ED = 3.4 J cm−2 (BW-400C) and with 1 pulse at 4.8
+J cm−2 (BW-RT), all in core regions. Since ED thresholds are dependent of the chuck temperature, series at RT
+and 400 °C cannot be directly compared. The difference of ED chosen to confront the 1 pulse at RT versus
+400 °C is equal to the Rs drop threshold shift between these two series and extracted from figure 11. For 400 °C
+processing, C peak intensities clearly increase with the number of pulses. This is likely due to an enhanced SiC
+decomposition. Again, either more and more C-clusters are formed and grow, and/or a C-rich layer appears and
+becomes thicker. Consistently, the Si signal also increases with the number of pulses. To a certain extent, a
+similar evolution is observed when comparing intensities at RT and 400 °C for 1 pulse at equivalent ED, with C
+peaks somewhat slightly more intense when the region is annealed at 400 °C. Last, it is worth noting that SiC
+peaks are only visible for 1 pulse series. An increase of the reacted thickness using multipulse annealing might
+explain this trend.
+Table 2. Positions of Raman peaks for the known
+Raman-active Ni silicide phases in the literature.
+Phase Wavenumber(cm−1
+) Source
+Ni2Si 100 to 102 [31–33, 35]
+140 [31, 36]
+210 [33, 36]
+NiSi 195 [31–34, 37]
+215 [31–35, 37, 38]
+255 & 288 & 360 [34, 36, 38]
+10
+Phys. Scr. 100 (2025) 045952 M Opprechtet alThe NiSix phase formation sequence can be derived from the Raman spectra shown in figure 14 for the 10
+pulses series(core area)with the heating chuck at 400 °C. At 1.6 J cm−2
+, i.e. right before the Rs drop (cf figure 11),
+slight Ni2Si peaks are detected (102 and 140 cm−1
+). At 2.0 J cm−2, i.e. right after the Rs drop, the Ni2Si
+contribution is no longer present. It is instead replaced by a strong and clear NiSi signature. Similarly, the NiSi
+signal gradually decreases when ED further increases to 2.4 J cm−2
+. At 2.6 J cm−2, no NiSixRaman peaks are
+detected, meaning that NiSi is likely replaced by a Raman inactive Si-richer phase, probably NiSi2 as proposed in
+the literature [29–34].
+Figure 11. Sheet resistance as a function of ED for 4 series: 1 and 10 laser pulses with a chuck at RT (BW-RT sample) and 400 °C(BW400C sample).
+Figure 12. Optical micrographs(at the same magnification) of the 1 pulse serie of BW-400C.
+Figure 13. Raman spectra for 4 different samples in core regions: 1, 5 and 10 pulses at 3.4 J cm−2 (BW-400C) and 1 pulse at 4.8 J cm−2
+(BW-RT). For sake of clarity, curves are shifted in intensity.
+11
+Phys. Scr. 100 (2025) 045952 M Opprechtet al3.4. Ohmic contact measurements
+Patterned wafers have been used for I-V curve measurements and contact resistance calculations. Contacts are
+considered ohmic when the linear regression coefficient is higher than 0.9999. According to this criterion, the
+single pulse series did not yield any ohmic contact for the wafer processed at RT, even for ED > 4.8 J cm−2 (i.e.
+beyond the Rs drop). Figure 15 shows the contact resistivity evolution as a function of applied ED for 3 sample
+series: 10 pulses at RT, 1 and 10 pulses with a chuck at 400 °C. For the series processed at RT, the contact
+resistivity decreases from a few 10−4 Ω.cm2 for ED < 4.2 J cm−2 down to 5 × 10−5 Ω.cm2 at 4.3 J cm−2
+. Such
+value is at the state of the art for this 4H-SiC doping level [39] and approaches RTP [40].
+For 1 and 10 pulses series with a chuck at 400 °C, even better values have been obtained : the contact
+resistance decreases for EDs above 2.9–3.0 J cm−2
+, reaching values close to 1 × 10−5Ω.cm2. Then, it increases
+back to 1 × 10−4 Ω.cm2 for the 10 pulses series. Using a chuck at 400 °C with a single pulse at an ED between 3.1
+and 4.2 J cm−2 yielded ohmic contacts with a minimized contact resistivity and, at the same time, favourable
+processing conditions for industrial use, e.g. lower ED values(that are more easily maintained) and a better
+throughput compared to RT processing with 10 pulses. Such contact resistivity level even overcome RTP [40].
+Zhou et al demonstrated that the improved contact resistance observed with NLA compared to RTP is explained
+by both a higher density of carbon vacancies and carbon clusters[22].
+4. Discussion
+Material features enabling ohmic contact formation and particularly the silicide nature are still debated in the
+literature [41, 42]. The present study further enriches the understanding combining new processing conditions
+and several characterizations.
+4.1. Does the top layer melting control ohmicity?
+In order to intercept melting onsetfor all pulses series, the ED ranges used here have been deliberately wide. Surface
+reflectivity monitoring (solid state reactions and melting detection), sheet resistance measurements and optical
+observations enabled us to monitor the different stages of Ni-SiC silicidation. At low ED, solid state reactions
+consume Ni, but the reacted layer never yield ohmic contacts. Indeed, the Rs drop associated with top layer melting
+is a necessary condition to make the top layer not resistive. Using a heating plate or increasing the number of pulses
+help to reduce EDmelting and therefore this Rs drop. Such a trend might also be true for wafers processed at 400 °C.
+Figure 14. Raman spectra for the 10 pulses series on BW-400C sample around the onset of melt, i.e. for ED > 1.4 J cm−2 in core
+regions. For the sake of clarity, curves are shifted in intensity.
+12
+Phys. Scr. 100 (2025) 045952 M Opprechtet alUnfortunately, some technical issues did not allow us to correctly acquire TRR data during processing. However,
+thisfeature is still not sufficient to access ohmicity (table 3). For instance, for the 5 pulses series at RT, melting is
+detected at 3.7 J cm−2 (figure 7), in good agreement with the Rs drop (figure 8), while ohmic conditions have been
+found for ED=4.1 J cm−2 (figure 15). This trend is also observed for the 1 pulse series with the chuck at 400 °C. Rs
+drops from 2.4–2.5 J cm−2 (figure 11)while ohmicity is detected for ED=2.9 J cm−2 (figure 15). It can even be
+argued that the difference of ED thresholds between melting and ohmicity tends to decrease with pulse number. In
+other words, the contact becomes ohmic right after EDmeltingwhen the pulse number is high (see table 3).
+Top layer melting and dewetting is therefore a mandatory condition for ohmic contacts, but it is not enough
+by itself. To go further, 3 characteristics have to be discussed. Section 4.2 looks at the impact of the silicide
+nature. Then, section 4.3 focuses on specific features near the silicide—SiC interface. Finally, section 4.4 focuses
+on other material features such as C-clusters and silicide grain size.
+4.2. Impact of the silicide nature
+The impact of the silicide nature is hereafter discussed. Data on RTA annealed Ni/SiC stacks show that Ni2Si is
+the targeted phase for backside ohmic contact formation [26, 31, 43, 44]. On the other hand, more recent results
+show that NiSi2 can also yield ohmicity with NLA [10, 11], depending on Ni thickness and processing
+conditions. Current results are in agreement with such a trend for some laser conditions. More specifically, the
+disappearance of the NiSi signal above 2.6 J cm−2 (figure 14)suggests that the NiSi2 phase is formed, in line with
+the literature. In parallel, really good contact resistivities have been obtained for 3.1 J cm−2 (figure 15). On the
+other hand, Raman acquisitions of the 1 pulse series with a chuck at 400 °C showed that the NiSi phase can also
+yield ohmicity. Indeed, a clear NiSi signal is detected at 4.0 and 4.2 J cm−2
+. In figure 15, such laser settings yielded
+perfectly linear I-V curves with really low contact resistances.
+The silicide nature itself is thus not limiting for ohmicity, although it might impact the contact resistivity to a
+certain extent. Therefore, some other key material aspect(s) likely explain why contacts are ohmic. As discussed
+in the following section, a transitional interface layer possibly controls the ohmicity.
+Figure 15.Contact resistivity as a function of the applied laser ED for 3 series: 1 pulse at 400 °C, 10 pulses at RT and 10 pulses at
+400 °C. RTP references with an equivalent doping level are added [40].
+Table 3.Comparison between ED melting threshold and
+ohmicity threshold as a function of pulse number for BW- RT
+sample.
+Pulse number EDmelting (J/cm2
+) EDohmicity (J/cm2)
+1 4.6 —
+5 3.7 4.1
+10 3.5 3.6
+13
+Phys. Scr. 100 (2025) 045952 M Opprechtet al4.3. Interface feature impact
+This aim of this section is to link, as far as possible, Rs and ρC curves. As discussed in section 4.1 and
+independently of the silicide formed, contacts are ohmic beyond the Rs drop and the melting threshold. To
+identify specific features at the substrate/silicide interface in such cases, cross-sectional TEM images together
+with elemental (Si, C, Ni) EDX maps are presented in figures 16 and 17 for two samples from the 10 pulses series
+laser annealed at RT (BW-RT wafer). The first specimen, processed at 3.4 J cm−2
+, did not result in an ohmic
+contact(figure 15). The second, annealed at 4.4 J cm−2well beyond the melting threshold and with an identical
+Rs value, exhibited perfectly linear I-V curves with promising contact resistivity (section 3.4).
+After 10 pulses at RT with an ED of 3.4 J cm−2
+, figure 16TEM image shows a 200–250 nm thick, smooth and
+continuous reacted layer. There is in that case a lack of top layer melting, in line with TRRfindings(figure 7, melting
+Figure 16. HAADF TEM image of the 10 pulses - 3.4 J cm−2 sample laser annealed at RT, with associated STEM-EDX maps showing
+C, Ni, and Si elements.
+Figure 17. HAADF TEM images of the 10 pulses - 4.4 J cm−2 sample laser annealed at RT, with associated STEM-EDX maps showing
+C, Ni, and Si elements for two specific regions: at the top along a filament and at the bottom along the reacted layer.
+14
+Phys. Scr. 100 (2025) 045952 M Opprechtet aldetected at 3.5 J cm−2
+). Based on 2D EDX maps, one can assume that the reacted layer is made of C-clusters
+embedded in a Ni silicide matrix. Regarding the released C, two C-clusters populations are noticed: large spherical
+ones with diameters of a few tens of nm and nano-clusters distributed around. On top, a quasi-continuous C-rich
+layer is clearly evidenced. Finally, the reacted layer exhibits a smooth interface with the 4H-SiC substrate.
+Meanwhile, the sample annealed at 4.4 J cm−2− 10 pulses is shown in figure 17. The presence of a
+protrusion, formerly called a filament, confirms the top layer melting and dewetting. The height of these
+structures can reach 1 μm. They are made of C-clusters with a rather uniform size, embedded in a Ni-Si matrix,
+with all around a continuous C-rich film. Below and in-between filaments, the reacted layer has an unique
+structure, with Si-rich grains a few tens of nanometers wide with Ni-rich grain boundaries, and again C-clusters.
+Areas belowfilaments and regions in-between filaments are different when it comes to the interface with the SiC
+substrate. Below a protrusion, the interface is very similar to that of the 3.4 J cm−2 − 10 pulses sample, that is to
+say rather smooth without specific transition features. The one in-between filaments is gradual, with possibly an
+epitaxial growth of Si grains on the underlying SiC substrate.
+Compared to the sample annealed at 3.4 J cm−2
+, the samples processed at 4.4 J cm−2 exhibits 2 major
+differences: (i)the presence of protrusions(filaments) due to transient melting at the surface and (ii) the
+presence of grains clearly visible along the thickness of the reacted layer down to the SiC substrate. Ohmicity of
+the interface could come from the presence of sufficiently large Si-rich grains with Ni-rich boundaries. Such
+silicon grains have also been evidenced by Raman spectroscopy (figure 8&16). The presence of C-clusters in
+both cases is not supposed to be a critical ingredient regarding the formation of ohmic contact. Such scenario is
+not incompatible with the well accepted explanation of SiC contact ohmicity, in which C-vacancies in the
+substrate region right below the interface control the ohmicity [45, 46].
+4.4. Heating chuck effect
+Laser annealing on a hot chuck at 400 °C is expected to promote the formation of much larger silicide grains, as
+suggested by Raman spectra shown in figure 14. This results both from a longer time spent at elevated temperature
+thanks to the laser pulse, and also from the time spent at 400 °C after the laser pulse. Indeed, the wafer being preheated at 400 °C, the lower temperature gradient between the surface and bulk SiC leads to a lower cooling rate and
+thus an extended time spent at high temperatures, possibly enabling the formation of larger silicide grains more
+easily detected by Raman, and a lower defects density. Besides, after the laser pulse, the annealed region remains at
+400 °C for a few extra seconds during the annealing of other sites. The Ni-silicides phases already present and the
+interface with SiC can still benefit from this thermal budget to rearrange, similarly to what happens in Si devices
+with Ni-based contacts often annealed at 350–400 °C[47]. The formation of larger Ni silicide grains and/or Si
+grains in direct contact with the SiC substrate couldfurther lower the ohmic contact resistivity.
+5. Conclusion
+We have thoroughly explored Ni-SiC ohmic contact formation using Nanosecond Laser Annealing. To this end,
+4H-SiC blanket and patterned wafers with 80 nm of Ni on top were irradiated with various laser Energy Densities
+and numbers of pulses on a chuck at Room Temperature or at 400 °C. This work yielded significant findings that
+complement recent studies. The following conclusions were drawn:
+– When exposing Ni-SiC stacks to NLA, three main stages happen depending on the laser ED. First, solid state
+reactions occur during pulse ramp up starting from the Ni-SiC interface. The second stage encountered at
+intermediate ED, corresponds to local melting. Crater-like structures appear with local de-wetting. The last
+stage is associated with continuous top layer melting and de-wetting, leading to a bi-layer with a reacted layer
+and protrusions above.
+– Rs evolution reflects theses stages. Solid state reactions lead to amorphous or more resistive phases, with Rs
+values higher than that of the as-deposited reference. Then, local melting and melting promote the formation
+of lowly resistive silicides phases, resulting in a Rs drop below the reference value and a reaching of the
+substrate sheet resistance. This Rs drop is necessary but not sufficient for ohmic contact formation. Both the
+use of a hot chuck and higher pulse numbers shift this Rs drop towards lower ED.
+– Raman spectroscopy, as a non-destructive method, enables to monitor the evolution of the top layer with ED,
+pulse number and chuck temperature, from solid state reaction to melting and complete top layer de-wetting.
+More specifically, spectra highlight that C peaks increase with pulse number and the chuck temperature. The
+presence of a Si signal shows a progressive SiC decomposition, with Si and C consumed afterwards by
+silicidation. Raman was shown to be very relevant to follow phase sequence with ED. A classic Ni-rich to Sirich silicide phases evolution was evidenced, close to the standard Ni-Si system.
+15
+Phys. Scr. 100 (2025) 045952 M Opprechtet al– When a 80 nm Ni/4H-SiC stack is processed on a chuck at RT, the microstructure resulting from multipulse
+NLA (in terms of C redistribution and particular reacted layer/4H-SiC interface) yields contacts with a
+specific resistivity at the state of the art. However, the multipulse is mandatory to make the contact ohmic. On
+the contrary, a single shot can lead to ohmicity when the heating chuck is at 400 °C. In addition, the contact
+resistance is lowered down to 10−5 Ω.cm2
+, a value close to the lowest resistivity possible given the initial
+doping level of the SiC substrate.
+– Cross findings with classical means(e.g. SEM-EDX, TEM, Rs and contact resistance) and Raman yield hypothesis
+concerning the origin of ohmicity. First, the criticality of the silicide nature itself has been excluded based on
+contact measurements and Raman analysis. Then, a specific focus on the reacted layer—SiC interface suggests a
+possible key role of the interface microstructure. The presence of large Si and Ni silicide grains in direct contact
+with the SiC substrate could be a key ingredientfor theformation of low resistivity ohmic contacts, in addition to
+the C vacancies in the SiC substrate right belowthe interface usuallyfound in the literature.
+In summary, state-of-the-art Ni-based ohmic contacts have been achieved. The optimization of the laser
+processing parameters for backside ohmic contact formation is critical for both productivity and device
+performance. More broadly, our findings can be applied to other metallization with different thicknesses, as well
+as to frontside contact formation. There are several areas where the work could be further developed. To clarify
+uncertainties arising from peak overlap in the Raman spectra, it would be beneficial to supplement these
+measurements with x-ray diffraction (XRD) analyses. Additionally, reducing the Ni layer thickness and
+optimizing surface preparation may enhance the contact performance. Dopant implantation just below the
+metal layer can help to reduce further the contact resistivity. Laser annealing is particularly effective in this
+context, as it enables both dopant activation and silicide formation, ideally in a single step. Finally, exploring the
+use of longer laser pulses, potentially in the microsecond timescale, could be advantageous, as indicated by
+preliminary trials with multiple nanosecond pulses conducted on a heated chuck.
+Conflict of interest
+Each named author has substantially contributed to conducting the underlying research and drafting this
+manuscript. Additionally, to the best of our knowledge, the named authors have no conflict of interest, financial
+or otherwise.
+Funding statement
+This research received no specific grant from any funding agency in the public, commercial, or not-for-profit
+sectors.
+Data availability statement
+All data that support the findings of this study are included within the article (and any supplementary files).
+ORCID iDs
+Romain Laviéville https://orcid.org/0009-0006-8894-8139
+References
+[1] Kimoto T and Cooper A 2014 Fundamentals of silicon carbide technology: growth, characterization, devices and applications 1
+[2] Roccaforte F, La Via F, Baeri A, Raineri V, Calcagno L and Mangano F 2004 Structural and electrical properties of Ni/Ti Schottky
+contacts on silicon carbide upon thermal annealing J. Appl. Phys. 96 4313–4318
+[3] Baliga B J 1996 Trends in power semiconductor devicesIEEE Trans. Electron Devices 43 1717–1731
+[4] Kuchuk A V, Borowicz P, Wzorek M, Borysiewicz M, Ratajczak R, Golaszewska K, Kaminska E, Kladko V and Piotrowska A 2016 Nibased ohmic contacts to n -type 4H-SiC: the formation mechanism and thermal stability Adv. Condens. Matter Phys. 2016 1–26
+[5] Crofton J, McMullin P G and Williams J R 1995 High-temperature ohmic contact to n-type 6H-SiC using nickel J. Appl. Phys. 77 13–17
+[6] Barda B, Macháč P, Hubičková M and Náhlík J 2008 Comparison of Ni/Ti and Ni ohmic contacts on n-type 6H–SiC J. Mater. Sci.
+Mater. Electron. 19 1039–1044
+[7] Barda B, Machác P, Cichon S, Machovic V, Kudrnová M, Michalcová A and Siegel J 2010 Origin of ohmic behavior in Ni, Ni2Si and Pd
+contacts on n-type SiCAppl. Surf. Sci. 257 414–422
+[8] Jiang S-Y, Li X-Y and Chen Z-Z 2018 Role of W in W/Ni bilayer ohmic contact to n-type 4H-SiC from the perspective of device
+applicationsIEEE Trans. ELECTRON DEVICES 65 7
+16
+Phys. Scr. 100 (2025) 045952 M Opprechtet al[9] Maeda M, Sano M and Takahashi Y 2014 Nickel-titanium-based contact for n-type silicon carbide to combine high ohmic conductivity
+and mechanical properties Mater. Sci. Eng. 61 012–031
+[10] Badalà P et al 2020 Ni/4H-SiC interaction and silicide formation under excimer laser annealing for ohmic contact Materialia 9 100528
+[11] Badalà P et al 2022 Structural and electrical characterization of Ni-based ohmic contacts on 4H-SiC formed by solid-state laser
+annealing Mater. Sci. Forum 1062 417–421
+[12] Rascunà S et al 2019 Morphological and electrical properties of nickel based ohmic contacts formed by laser annealing process on
+n-type 4H-SiC Material Science in Semiconductor Processing 97 62–66
+[13] Ding J, Li X, Yang K, Zhu Y, Chen J, Zhang C and He L 2022 Influence of the absorption layer on the pulsed laser(355 nm) annealing
+thermal budget during formation of Ni-based ohmic contacts on 4H-SiC substrate J. Appl. Phys. 131 065108
+[14] Lewke D, Supplieth F, von Ringleben M and Ransom J 2022 Study of laser backside ohmic contact formation of SiC-Ni interface to
+evaluate the process influence on the electrical characteristics Mater. Sci. Forum 1062 180–184
+[15] Mazzamuto F, Halty S, Tanimura H and Mori Y 2016 Low thermal budget ohmic contact formation by laser anneal Mater. Sci. Forum
+858 565–568
+[16] Rupp R, Kern R and Gerlach R 2013 « Laser backside contact annealing of SiC power devices: a prerequisite for SiC thin wafer
+technology 2013 25th Int. Symp. on Power Semiconductor Devices & IC’s (ISPSD)(IEEE)(https://doi.org/10.1109/
+ISPSD.2013.6694396)
+[17] Sanzaro S et al 2021 Simulations of the ultra-fast kinetics in Ni-Si-C ternary systems under laser irradiation Materials 14 4769
+[18] Cristiano F and Magna A L 2021 Laser annealing processes in semiconductor technology Electronic and Optical Materials (Woodhead
+Publishing Series in Electronic and Optical Materials)
+[19] Kawakami H, Naoi Y and Tomita T 2018 Femtosecond laser–assisted thermal annealing of Ni electrode on SiC substrate AIP Adv. 8
+065204
+[20] Badalà P et al 2024 Electrical and structural properties of ohmic contacts of sic diodes fabricated on thin wafers Solid State Phenom 359
+417–421
+[21] Zhang L, Huang T, Lu S, Yang K, Chen J and Zhou J 2024 Analysis of energy density and scanning speed impacts on Ni/SiC ohmic
+contacts during laser annealing Mater. Sci. Semicond. Process. 184 108760
+[22] Zhou Z, Zhang X and He W 2023 Raman characterization of carbon clusters at the 4H-SiC/Ni interface of SiC power devices against
+different annealing methods 2023 20th China Int. Forum on Solid State Lighting & 2023 9th Int. Forum on Wide Bandgap Semiconductors
+(SSLCHINA: IFWS)(IEEE)(https://doi.org/10.1109/SSLChinaIFWS60785.2023.10399649)
+[23] Kurimoto E, Harima H, Toda T, Sawada M, Iwami M and Nakashima S 2002 Raman study on the Ni/SiC interface reaction J. Appl.
+Phys. 91 10215
+[24] 2000 Raman Scattering in Materials Science vol 42 Weber W H and Merlin R (ed)(Springer)(https://doi.org/10.1007/978-3-662-
+04221-2)
+[25] Pécz B 2001 Contact formation in SiC devices Appl. Surf. Sci. 184 287–294
+[26] Nakashima S and Harima H 1997 Raman investigation of SiC polytypes Phys. Status Solidi A 162 39–64
+[27] Ogura A, Yamasaki K, Kosemura D, Tanaka S, Chiba I and Shimidzu R 2006 UV-Raman spectroscopy system for local and global strain
+measurements in Si Jpn. J. Appl. Phys. 45 3007–3011
+[28] Massalski T B, Subramanian P R, Okamoto H and Kacprzak L Binary Alloy Phase Diagrams (ASM International)
+[29] Xia Z and Huang S 2010 Structure and property of magnetron sputtered ternary cobalt–nickel silicide films Microelectron. Eng. 87
+1828–1833
+[30] Yu X, Wang X, Zhang Q, Li J and Liu J 2014 J. Appl. Phys. 116 073508
+[31] Jung Y and Kim J 2011 Formation of Ni-silicide at the interface of Ni/4H-SiC J. Electrochem. Soc. 158 H551
+[32] Harima H 2006 Raman scattering characterization on SiC Microelectron. Eng. 83 126–129
+[33] Cichoň S, Macháč P, Barda B, MachovičV and Slepička P 2012 Raman study of Ni and Ni silicide contacts on 4H– and 6H–SiCThin
+Solid Films 520 4378–4388
+[34] Zhao F F, Zheng J Z, Shen Z X, Osipowicz T, Gao W Z and Chan L H 2004 Thermal stability study of NiSi and NiSi2 thin films
+Microelectron. Eng. 71 104–111
+[35] Sasaki T, Nishibe S, Harima H, Isshiki T and Yoshimoto M 2006 Raman study of low-temperature formation of nickel silicide layers
+2006 14th IEEE Int. Conf. on Advanced Thermal Processing of Semiconductors (IEEE)(https://doi.org/10.1109/RTP.2006.368003)
+[36] Bhaskaran M, Sriram S, Perova T S, Ermakov V, Thorogood G J, Short K T and Holland A S 2009 In situ micro-Raman analysis and
+x-ray diffraction of nickel silicide thin films on silicon Micron 40 89–93
+[37] Yue X, Zhang L, Gao Y and Jin H 2008 A Hafnium interlayer method to improve the thermal stability of NiSi film Microelectron. Eng. 85
+1723–1727
+[38] Donthu S K, Chi D Z, Tripathy S, Wong A S W and Chua S J 2004 Micro-Raman spectroscopic investigation of NiSi films formed on
+BF2 +−,B+− and non-implanted (100)Si substrates Appl. Phys.A 79 637–642
+[39] Zhou Z, He W, Zhang Z, Sun J, Schöner A and Zheng Z 2021 Characteristics of Ni-based ohmic contacts on n-type 4H-SiC using
+different annealing methods Nanotechnol. Precis. Eng. 4 013006
+[40] Liu S, Cheng X, Pan R, Liu X, Zheng L and Yu Y 2020 A method to improve the specific contact resistance of 4H-SiC Ohmic contact
+through increasing the ratio of sp 2 -carbon Appl. Phys. Lett. 117 023503
+[41] Kim S et al 2019 Ohmic contact mechanism for Ni/C-faced 4H-n-SiC substrate J. Nanomater 2019 5231983
+[42] Kuchuk A V, Gołaszewska K, Kladko V P, Guziewicz M, Wzorek M, Kamińska E and Piotrowska A 2012 The formation mechanism of
+ni-based ohmic contacts to 4H-n-SiC Mater. Sci. Forum 717-720 833–836
+[43] Marinova T, Krastev V, Hallin C, Yakimova R and Janzen E 1996 Interface chemistry and electric characterisation of nickel
+metallisation on 6H-SiC Appl. Surf. Sci. 99 119–25
+[44] Nakamura T and Satoh M 2002 Schottky barrier height of a new ohmic contact NiSi2 to n-type 6H-SiCSolid-State Electron 46
+2063–2067
+[45] Han S Y, Kim K H, Kim J K, Jang H W, Lee K H, Kim N-K, Kim E D and Lee J-L 2001 Ohmic contact formation mechanism of Ni on
+n-type 4H–SiCAppl Phys Lett 79 1496–1500
+[46] Lu W, Mitchel W C, Landis G R, Crenshaw T R and Eugene Collins W 2003 Ohmic contact properties of Ni/Cfilm on 4H-SiC SolidState Electron 47 2001–2010
+[47] Chen L J 2004 Silicide Technology for Integrated Circuits (IET)(https://doi.org/10.1049/PBEP005E)
+17
+Phys. Scr. 100 (2025) 045952 M Opprechtet al

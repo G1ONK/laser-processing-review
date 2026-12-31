@@ -1,0 +1,736 @@
+RESEARCH ARTICLE
+www.advancedscience.com
+Polarization-Improved Bidirectional-Pump Atomic
+Magnetometer Based on Spin-Decoupled Metasurface
+Shuo Sun, Jiahao Zhang, Rongtong Zhu, Huanyu Zhou, Tianshi Cheng, Liang Chen,
+and Jin Li*
+The optically pumped atomic magnetometer (OPAM) has emerged as an
+advanced instrument for magnetic ﬁeld detection. However, the performance
+of conventional OPAMs is constrained by factors such as non-uniform atomic
+polarization and insuﬃcient precision in system polarization control. In this
+study, a bidirectional-pump OPAM based on spin-decoupled metasurface is
+presented and experimentally demonstrated. By designing a metasurface
+structure with a predeﬁned phase distribution, the system generates two
+circularly polarized (CP) lights with distinct chirality and one linearly polarized
+(LP) light. Two beams of the CP light are directed in opposite directions along
+both sides of the cell, which eﬀectively mitigates the polarization gradient
+within the cell and enhances the stability of the system. Additionally, the use
+of zero-order LP light as the probe light for the system enhances energy
+utilization eﬃciency while simplifying the system architecture. The
+experimental results demonstrate that the OPAM based on metasurface
+successfully realizes precise control of atomic spin polarization. The proposed
+OPAM is capable of performing high-precision magnetic ﬁeld measurements,
+and the sensitivity has been improved to 1.85 pT/Hz1/2. This research not
+only advances the application of metasurfaces in quantum precision
+measurement but also oﬀers a novel approach for enhancing the performance
+of atomic magnetometers.
+S. Sun, J. Zhang, R. Zhu, H. Zhou, T. Cheng, J. Li
+School of Instrumentation and Optoelectronic Engineering
+Beihang University
+Beijing 100191, China
+E-mail: 11269@buaa.edu.cn
+S.Sun, L.Chen
+Collegeof Optical andElectronicTechnology
+China Jiliang University
+Hangzhou 310018,China
+S.Sun, J.Zhang, R.Zhu, H.Zhou,T.Cheng,J.Li
+National Instituteof Extremely-Weak MagneticFieldInfrastructure
+Hangzhou 31005, China
+S.Sun, J.Zhang, R.Zhu, H.Zhou,T.Cheng,J.Li
+Beihang Hangzhou Innovation Institute
+Hangzhou 310052,China
+The ORCID identiﬁcation number(s) for the author(s) of this article
+can be found under https://doi.org/10.1002/advs.202509028
+© 2025 The Author(s). Advanced Science published by Wiley-VCH
+GmbH. This is an open access article under the terms of the Creative
+Commons Attribution License, which permits use, distribution and
+reproduction in any medium, provided the original work is properly cited.
+DOI: 10.1002/advs.202509028
+1. Introduction
+The atomic magnetometers, as highly sen-
+sitive magnetic ﬁeld measurement instru-
+ments, hold signiﬁcant application poten-
+tial in geomagnetic ﬁeld detection, medi-
+cal imaging, and quantum information.[1–3]
+Among these, the optically pumped atomic
+magnetometer (OPAM) has emerged as
+one of the current research focal points due
+to its wide dynamic range and non-contact
+measurement characteristics.[4–6] Its oper-
+ating principle is grounded in the Lar-
+mor precession of a polarized ensemble
+of alkali-metal under an external magnetic
+ﬁeld. Precise measurement of the mag-
+netic ﬁeld is accomplished through the
+application of optical pump and optical
+probe techniques.[7,8] The light absorption
+detection method and the optical polar-
+ization rotation angle detection method
+represent two frequently employed tech-
+nical approaches. The optical absorption
+detection method enables the measure-
+ment of magnetic ﬁeld intensity by assess-
+ing the impact of the precession direction
+of polarized atomic spins, induced by an
+external magnetic ﬁeld, on the absorption of pump light. This
+method features a simple system structure and ease of im-
+plementation. However, its sensitivity is constrained by optical
+path noise and detector performance.[9–11] In contrast, the op-
+tical polarization rotation angle detection method relies on the
+Faraday rotation eﬀect of the polarized alkali-metal ensemble,
+which causes linearly polarized (LP) light to generate an op-
+tical rotation angle. By detecting the rotation angle of the po-
+larization plane, the magnetic ﬁeld intensity can be inversely
+calculated. Due to its insensitivity to light intensity jitter and
+the ability to substantially enhance the signal-to-noise ratio via
+polarization modulation technology, this method is regarded
+as having greater sensitivity potential and broader application
+prospects.[12–15] However, in the conventional approach to de-
+tecting optical polarization rotation angle, the pump light is
+subject to atomic absorption, which leads to a reduced over-
+all atomic polarizability and the undesired polarization gradi-
+ent along the direction of the optical pump.[16–18] Additionally,
+this method encounters challenges such as ineﬃcient polariza-
+tion modulation, intricate optical setups, and susceptibility to
+interference from environmental magnetic ﬁelds.[19–21] These
+Adv. Sci. 2025, 12, e09028
+e09028 (1 of 10)
+© 2025 The Author(s). Advanced Science published by Wiley-VCH GmbH
+www.advancedsciencenews.com
+www.advancedscience.com
+limitations, to some extent, constrain its applicability in com-
+plex magnetic ﬁeld scenarios and high-precision measurement
+contexts.
+Metasurface, as a novel 2D structure enabled by advancements
+in artiﬁcial electromagnetic material technology, oﬀers a promis-
+ing method for enhancing the polarization uniformity of OPAMs
+and simplifying system complexity.[22–25] This is attributed to
+its unique capability to manipulate the light ﬁeld with high-
+precision. The metasurface consists of structural units at the sub-
+wavelength scale. By precisely engineering the structural units,
+it is possible to achieve eﬃcient manipulation of the amplitude,
+phase, and polarization state of the optical ﬁeld.[26–29] Speciﬁcally,
+the metasurface is capable of freely customizing and generating
+diﬀerent polarization states. Moreover, it can also be utilized to
+enhance the polarization eﬃciency of atoms during the optical
+pump.[30–32] Meanwhile, this method can also be employed to
+modulate the polarization state of the probe light, thereby en-
+hancing the contrast and signal-to-noise ratio of the optical detec-
+tion signal. Furthermore, the metasurface exhibits the character-
+istics of being lightweight and easily integrable, thereby oﬀering
+promising potential for the miniaturization of OPAMs. However,
+currently, research on OPAMs based on metasurfaces remains
+in the exploratory stage. Metasurface primarily functions to per-
+form polarization modulation of atomic pump light or balanced
+polarimetry.[33,34] The designed metasurfaces usually generate a
+single polarization state and are inﬂuenced by zero-order light,
+thereby leading to suboptimal conversion results.[35–37] More-
+over, it is frequently restricted to use at only one end of the
+pump and probe process, whereas the other end continues to
+rely on conventional optical components. Consequently, the en-
+hancement in both performance and portability of the OPAMs
+remains constrained.[38–42] Therefore, designing a metasurface
+with multi-polarization modulation functionality holds great sig-
+niﬁcance for enhancing atomic polarizability. Moreover, this ap-
+proach can fulﬁll all polarization states required by OPAMs,
+thereby facilitating their integration and high-performance de-
+velopment.
+Here, we proposed the polarization-improved bidirectional-
+pump OPAM based on a spin-decoupled metasurface. Through
+the innovative design and optimization of the metasurface, high-
+quality left circularly polarized (LCP), right circularly polarized
+(RCP), and LP lights for the OPAMs were successfully gener-
+ated. By employing gradient phase technology, the decoupling
+of various polarization states was successfully realized. Speciﬁ-
+cally, LCP and RCP lights were incident from the front and rear
+of the atomic cell, respectively, thereby achieving bidirectional
+pumping with enhanced polarization characteristics. This inci-
+dent mode design eﬀectively mitigates the polarization gradi-
+ent in the cell, thereby achieving an improved signal-to-noise ra-
+tio and detection sensitivity, while also enhancing the stability
+of the system. In addition, the zero-order LP light of the meta-
+surface is innovatively employed as the probe source, thereby
+achieving eﬃcient energy utilization and a compact design while
+enhancing the precision of optical probing. The experimental
+results demonstrate that the OPAM system constructed with
+spin-decoupled metasurface exhibits superior detection perfor-
+mance within the magnetic ﬁeld range up to 20 000 nT and
+shows strong applicability in complex magnetic ﬁeld environ-
+ments. The sensitivity has been enhanced from 4.88 pT/Hz1/2
+with the conventional method to 1.85 pT/Hz1/2 at 10 Hz. Mean-
+while, all polarization modulation functions within the single
+metasurface integrated system have been successfully imple-
+mented. This not only enhances the conversion accuracy but
+also substantially diminishes the system’s complexity. The re-
+search not only oﬀers a novel technique for designing high-
+performance OPAMs but also paves the way for the application
+of metasurfaces in areas such as quantum sensing and precision
+measurement.
+2. Results and Discussion
+2.1. Design OPAM Based on Spin-Decoupled Metasurface
+The response of the spin polarization of alkali-metal ensembles
+to an external magnetic ﬁeld serves as the fundamental principle
+for OPAMs. In the conventional OPAM system employing the
+optical polarization rotation angle detection method, as depicted
+in Figure 1a, LP light produced by Laser 1 is utilized for probing,
+while the combination of Laser 2, a polarizer (P), and a quarter-
+wave plate (QWP) is employed to generate circularly polarized
+light for atomic pumping. However, due to atomic absorption,
+the atoms located at the front of the cell absorb a signiﬁcant por-
+tion of the pump light. Consequently, the atoms at the rear fail to
+acquire suﬃcient energy, leading to reduced polarizability. This
+phenomenon gives rise to an atomic polarization gradient, which
+induces polarization inhomogeneity within the cell. Such inho-
+mogeneity weakens the system response and thereby degrades
+the overall performance and stability of the system. The pro-
+posed bidirectional polarization OPAM, which is based on a spin-
+decoupled metasurface, employs the metasurface as the exclu-
+sive polarization conversion element, as depicted in Figure 1b. LP
+light generated by a laser is directly incident on the metasurface.
+After modulation by the metasurface, LCP and RCP lights are
+produced. Inﬂuenced by the phase gradient, these two circularly
+polarized beams are separated. This approach not only eﬀectively
+maintains the degree of polarization of the circularly polarized
+light, but also enables the light to be directed into the OPAM from
+both the front and rear ends of the cell via reﬂectors. The evolu-
+tion of the atomic spin polarization under the inﬂuence of an
+external magnetic ﬁeld can be described by the following Bloch
+equation:
+dP
+dt = 𝛾B × P + Rop (ŝz −P) −RrelP
+(1)
+Where s represents the spin angular momentum of the z-axis
+pump beam. The spin angular momenta of RCP and LCP lights
+along the positive z-axis are +1 and -1 (𝜎+ and 𝜎−), respectively, in
+units of electron spin angular momentum ℏ. Considering the in-
+teraction of circularly polarized light with opposite rotation direc-
+tions within the system relative to the positive and negative direc-
+tions of the z-axis, we can deﬁne that 𝜎+ corresponds to the pos-
+itive direction of the z-axis while 𝜎−corresponds to the negative
+direction of the z-axis. Consequently, the product of ŝz remains
+consistently positive (The detailed theoretical model can be found
+in Note S1, Supporting Information). Therefore, the pumping po-
+larization eﬀect of the counter-propagating RCP and LCP lights
+on the alkali-metal atomic ensemble is consistent. Meanwhile, it
+Adv. Sci. 2025, 12, e09028
+e09028 (2 of 10)
+© 2025 The Author(s). Advanced Science published by Wiley-VCH GmbH
+ 21983844, 2025, 37, Downloaded from https://advanced.onlinelibrary.wiley.com/doi/10.1002/advs.202509028, Wiley Online Library on [18/08/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+www.advancedsciencenews.com
+www.advancedscience.com
+Figure 1. Comparison between conventional optically pumped atomic magnetometer (OPAM) and the proposed OPAM based on spin-decoupled meta-
+surface. a) Schematic of incomplete atomic polarization causing a weak signal in the conventional OPAM. b) Schematic of the proposed bidirectional-
+pump OPAM based on spin-decoupled metasurface. c) Schematic of converted light and unconverted zero-order light in metasurface optical ﬁeld
+modulation. d) Schematic of the designed metasurface generating left circularly polarized (LCP), right circularly polarized (RCP), and linearly polarized
+(LP) light with full utilization.
+is precisely the bidirectional incidence that enables the optimal
+conﬁguration for the utilization of pump light energy and the
+enhancement of polarization. It ensures that atoms at both the
+front and rear ends of the cell are polarized with uniform energy,
+thereby eﬀectively minimizing the polarization gradient (The nu-
+merical simulation for the spin polarization of atomics is shown
+in Figure S1, Supporting Information). As a result, complete po-
+larization of the alkali-metal ensemble can be achieved, which in
+turn improves the performance and stability of the OPAMs.
+Due to the characteristics of metasurface materials and the
+processing accuracy, metasurfaces frequently exhibit unmodu-
+lated zero-order light. This untransformed portion of the light of-
+ten represents a signiﬁcant challenge that requires suppression
+or ﬁltering in light ﬁeld modulation, as illustrated in Figure 1c.
+However, given that the designed spin-decoupled metasurface is
+capable of deﬂecting the converted circularly polarized light at a
+speciﬁc angle for emission, the zero-order LP light emitting verti-
+cally can serve as the probe light by being incident on the system.
+As depicted in Figure 1d, the metasurface modulation generates
+LCP and RCP lights, which serve as the pump lights for bidi-
+rectional pumping to achieve uniform atomic polarization. The
+emitted zero-order light is utilized as the probe light, enabling
+eﬃcient energy utilization and signiﬁcant simpliﬁcation of the
+system.
+2.2. Design and Optimization for Spin-Decoupled Metasurface
+Design and optimize an eﬃcient spin-decoupled metasurface to
+fulﬁll the requirements of high-performance OPAMs. Based on
+the generalized Snell’s law (Figure 2a), when a beam is incident
+upon the metasurface, the emergent light exhibits an anomalous
+refraction phenomenon caused by the abrupt phase shift at the
+surface. In the case of normal incidence, the refraction angle of
+the emergent light can be expressed as:
+𝜃t = arcsin 𝜆d𝜑
+2𝜋dx
+(2)
+Where 𝜆represents the operational wavelength, and d𝜑denotes
+the phase gradient. The relationship between the rotation step
+size ▵ϑ of the metasurface unit structure and the induced phase
+shift d𝜑can be expressed as follows:
+d𝜑= 2𝜎▵𝜗
+(3)
+The value of 𝜎being ±1 corresponds to RCP and LCP light,
+respectively. Consequently, the decoupling through refraction of
+two circularly polarized lights with opposite chirality can be real-
+ized by designing phase gradients. As depicted in Figure 2b, four
+nanopillars are deﬁned as one period, with a rotation angle dif-
+ference of 45° between adjacent nanopillars. Amorphous silicon
+(𝛼−Si) is employed as the material for the nanopillars, while sil-
+icon dioxide (SiO2) serves as the substrate. The nanopillars are
+arranged periodically along the x-axis and repeated along the y-
+axis, thereby enabling the refraction of circularly polarized light
+in the x-z plane. As depicted in Figure 2c, each nanopillar has a
+height of H, a length of L, and a width of W. The single nanopillar
+periods along both the x-axis and y-axis are X = Y = 300 nm.
+The propagation of light through the nanopillars was sim-
+ulated utilizing the Finite-Diﬀerence Time-Domain (FDTD)
+method, and the cross-polarization transmittance was evaluated
+to determine the optimal size parameters for the nanopillars.
+The nanopillars with varying lengths and widths were selected
+for analysis, and the cross-polarization transmittance distribu-
+tions at the wavelength of 795 nm are presented in Figure 2d.
+Adv. Sci. 2025, 12, e09028
+e09028 (3 of 10)
+© 2025 The Author(s). Advanced Science published by Wiley-VCH GmbH
+ 21983844, 2025, 37, Downloaded from https://advanced.onlinelibrary.wiley.com/doi/10.1002/advs.202509028, Wiley Online Library on [18/08/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+www.advancedsciencenews.com
+www.advancedscience.com
+Figure 2. Design and simulation of spin-decoupled metasurface. a) Schematic of anomalous refraction via abrupt phase modulation in the metasurface.
+b) Schematic of periodic arrangement with the metasurface phase gradient. c) Nanopillars of the metasurface with period (X, Y), height (H), length (L),
+and width (W). d) Cross-polarized transmission of nanopillars with varying lengths and widths at 795 nm wavelength. e) Cross-polarized transmission of
+nanopillars with varying heights across the 700–800 nm wavelength range. f) Phase and cross-polarized transmission of nanopillars at diﬀerent rotation
+angles. g) Left circularly polarized (LCP) intensity distribution of out-of-plane under linearly polarized (LP) incidence. h) Right circularly polarized (RCP)
+intensity distribution of out-of-plane under LP illumination. i) LCP and RCP intensities under incidence with diﬀerent polarization states.
+When L = 220 nm and W = 110 nm, the cross-polarization
+transmittance achieves its maximum value of 91.5%. Based on
+this size parameter, the cross-polarization transmittance of var-
+ious nanopillar heights was simulated within the incident light
+wavelength range from 700 to 800 nm. It was observed that when
+H = 600 nm, the cross-polarization transmittance exceeded 90%
+in this band, as depicted in Figure 2e. This method can be eﬀec-
+tively applied to OPAMs utilizing diﬀerent alkali-metal atomic
+cells. For instance, the working wavelength for the OPAM us-
+ing a potassium (K) atomic cell is 770 nm, while the working
+wavelength for the OPAMs using a rubidium (Rb) atomic cell
+is 795 nm. Rotating the nanopillars with the speciﬁed size pa-
+rameters can induce distinct phases at varying rotation angles,
+as illustrated in Figure 2f. This phenomenon aligns with the the-
+oretical relationship 𝜑= 2▵ϑ and facilitates the generation of
+a gradient phase. Meanwhile, nanopillars with varying rotation
+angles exhibit nearly identical high cross-polarization transmit-
+tance, ensuring the uniform eﬃciency of the metasurface and
+enhancing the eﬀectiveness of polarization modulation. When
+LP light is incident on the periodic structure of the metasurface
+composed of gradient-phase nanopillars, the electric ﬁeld inten-
+sity components of LCP and RCP in the x-y plane of the outgoing
+light are extracted, as depicted in Figure 2g,h. Under the electric
+ﬁeld intensity component of LCP light, a pronounced light spot
+appears on the left side, whereas no corresponding light spot is
+observed for the electric ﬁeld intensity component of RCP light
+Adv. Sci. 2025, 12, e09028
+e09028 (4 of 10)
+© 2025 The Author(s). Advanced Science published by Wiley-VCH GmbH
+ 21983844, 2025, 37, Downloaded from https://advanced.onlinelibrary.wiley.com/doi/10.1002/advs.202509028, Wiley Online Library on [18/08/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+www.advancedsciencenews.com
+www.advancedscience.com
+at the same position. This demonstrates that the beam on the left
+side corresponds to LCP light. Similarly, the light refracted to the
+right exhibits RCP light, thereby demonstrating that the designed
+metasurface can eﬃciently convert LP light into two distinct cir-
+cularly polarized lights of opposite chirality. Altering the polar-
+ization state of the incident light and measuring the outgoing
+intensities of the two circularly polarized lights with opposite ro-
+tation directions, as depicted in Figure 2i. Regardless of whether
+the incident light is LP along the x polarization direction or the
+y polarization direction, the outgoing intensities of the LCP and
+RCP lights are essentially identical. When the polarization state
+of the incident light is either LCP or RCP, the emergent light
+exhibits only the corresponding orthogonal circular polarization
+state, while the circular polarization component with the same
+rotation direction is eﬀectively negligible. In the case of ellipti-
+cally polarized incident light, both LCP and RCP components can
+be emitted; their intensities diﬀer due to the speciﬁc polarization
+composition of the incident elliptical polarization. The metasur-
+face we designed and optimized is capable of eﬀectively generat-
+ing LCP and RCP lights, irrespective of the polarization state of
+the incident light. Furthermore, it employs a gradient phase to
+independently refract the two beams.
+2.3. Fabrication and Experimental Characterization of
+Metasurface
+Based on the results of the design and simulation optimiza-
+tion, we fabricated the metasurface and characterized its opti-
+cal performance. The metasurface was fabricated using lithog-
+raphy and etching techniques, and its morphology was charac-
+terized by SEM. As depicted in Figure 3a, the top-view SEM im-
+age of the metasurface demonstrates that the structure is uni-
+formly arranged with a discernible rotation angle. However, due
+to limitations in processing precision, the edges and corners of
+the nanopillars lack clear boundaries. As depicted in Figure 3b,
+the aerial view of the metasurface reveals that the nanopillars ex-
+hibit non-uniformity, with some regions appearing in an island-
+like state. The fabricated metasurface exhibits a minor deviation
+from the designed metasurface. While this discrepancy does not
+compromise the functionality of the metasurface, it may lead to
+a slight reduction in conversion eﬃciency and an enhancement
+of zero-order light. This represents a prevalent challenge encoun-
+tered during the design and fabrication of most metasurfaces.
+The measured decoupling angles for both LCP and RCP lights
+in the experiment were 41.5°, showing excellent agreement with
+the theoretical values. We measured the intensities of LCP and
+RCP lights on the left and right sides, respectively, under vary-
+ing polarization ellipticities, as depicted in Figure 3c. The in-
+tensities of LCP and RCP lights exhibit a pattern of waxing and
+waning as a result of the diﬀerences in the polarization compo-
+nents of the incident light. The polarization states of the out-
+put light on both sides were characterized under varying ellip-
+ticities. The experimentally measured ellipticity was normalized
+by dividing it by 45° to deﬁne the circular polarization ratio. A
+value closer to −1 indicates a higher degree of LCP, while a value
+closer to 1 signiﬁes a stronger RCP. As depicted in Figure 3d,
+under varying polarization ellipticities of the incident light, both
+LCP and RCP lights exhibit remarkably high circular polariza-
+tion ratios. This demonstrates that the light generated through
+modulation is indeed standard circularly polarized light. As il-
+lustrated in Figure 3e, when the incident light is conﬁgured as
+LP light with varying polarization azimuths, the intensities of
+LCP and RCP lights remain largely consistent, indicating a sta-
+ble modulation performance across diﬀerent LP states. However,
+zero-order light is also present. The intensity of the zero-order
+light is approximately equivalent to that of LCP and RCP lights.
+The optical power meter is employed to measure the intensity
+of LCP and RCP light obtained through conversion in the exit-
+ing light. Subsequently, this intensity is normalized by dividing
+it by the intensity of the incident light, yielding the experimental
+measurement eﬃciency of the metasurface. Due to limitations
+in processing precision, the eﬃciency of the designed metasur-
+face decreases from 91.5% in simulations to 60.1%. While the
+presence of zero-order light does not compromise the polariza-
+tion purity of the converted circularly polarized light, it results
+in signiﬁcant energy loss. We experimentally characterized the
+polarization state of the zero-order light, as depicted in Figure 3f.
+When illuminated with LP light at various polarization azimuths,
+the polarization azimuth of the outgoing light was found to be
+nearly identical to that of the incident light, with the ellipticity re-
+maining very close to zero. Consequently, the polarization state
+of the zero-order light closely matched that of the incident light.
+Therefore, when LP light generated by the laser is incident on the
+metasurface, not only can LCP and RCP be produced, but outgo-
+ing LP light can also exist. Moreover, these three beams of light
+will not overlap, thereby avoiding crosstalk eﬀects. As illustrated
+in Figure 3g,i the beam quality of the three beams is evaluated.
+It was determined that all three beams exhibited high-quality in-
+tensity distributions. The inset depicts the intensity distribution
+along the centerline of the light spot, revealing its conformity to
+the standard Gaussian distribution. Therefore, our experimental
+results have demonstrated that the designed and fabricated meta-
+surface is capable of eﬀectively modulating the polarization state
+of the incident light ﬁeld. Speciﬁcally, it generates three beams
+with distinct polarization states: LCP, RCP, and LP. Additionally,
+the metasurface exhibits excellent spot quality, enabling eﬃcient
+pumping and probing.
+2.4. Construction and Performance Characterization of Designed
+OPAM System Based on Metasurface
+We have developed a bidirectional-pump OPAM system based
+on a spin-decoupled metasurface. As illustrated in Figure 4a, the
+schematic diagram of the system is presented. The cell consists
+of a mixture of 87Rb alkali-metal atoms and N2 gas for quench-
+ing. A 795 nm laser, resonant with the D1 line of 87Rb atoms,
+is employed in this system. The metasurface serves as the sole
+polarization modulation component. Vertically emitted LP light
+functions as the probe beam entering the cell, while the decou-
+pled LCP and RCP lights are directed into the cell via the reﬂec-
+tors to achieve bidirectional atomic polarization. The mirror sur-
+face of the reﬂectors is oriented perpendicular to the horizontal
+plane. Upon reﬂection, the LCP and RCP lights undergo chiral
+inversion. As depicted in Figure 4b, the dimensions of the meta-
+surface substrate are 10 mm × 10 mm, with the eﬀective area
+being the central 3 mm × 3 mm region. As depicted in Figure 4c,
+Adv. Sci. 2025, 12, e09028
+e09028 (5 of 10)
+© 2025 The Author(s). Advanced Science published by Wiley-VCH GmbH
+ 21983844, 2025, 37, Downloaded from https://advanced.onlinelibrary.wiley.com/doi/10.1002/advs.202509028, Wiley Online Library on [18/08/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+www.advancedsciencenews.com
+www.advancedscience.com
+Figure 3. Fabrication and experimental characterization of the metasurface. a) The top-view SEM image of the metasurface. b) The aerial view SEM image
+of the metasurface. c) Experimentally measured left circularly polarized (LCP) and right circularly polarized (RCP) optical power under illumination with
+diﬀerent polarization ellipticities. d) Circular polarization ratio (experimental ellipticity normalized to 45°; −1 indicating pure LCP and 1 indicating
+pure RCP) under diﬀerent incident polarization ellipticities. e) Optical power of output LCP, RCP, and zero-order light under linearly polarized (LP) light
+incidence with varying polarization azimuth. f) Polarization azimuth and ellipticity of output zero-order light under LP incidence with varying polarization
+azimuth. g) Beam quality of modulated LCP (inset: intensity proﬁle along beam centerline). h) Beam quality of modulated zero-order light (inset: intensity
+proﬁle along beam centerline). i) Beam quality of modulated RCP (inset: intensity proﬁle along beam centerline).
+three sets of orthogonal coils are wound on the framework to
+generate a stable and controllable external bias magnetic ﬁeld for
+measurement, as well as an oscillating radio-frequency magnetic
+ﬁeld for exciting transverse polarization. As shown in Figure 4d,
+the oven and heating ﬁlm surrounding the cell are positioned at
+the center of the coil framework. The cell is heated to 100 °C by a
+temperature controller to produce 87Rb alkali-metal atomic vapor.
+The skeleton is positioned within a magnetic shielding cylinder,
+which consists of ﬁve layers of permalloy and serves to shield the
+ambient magnetic ﬁeld. Bidirectional circularly polarized light,
+with enhanced polarization eﬃciency, traverses the cell to achieve
+eﬀective atomic polarization while maintaining a low polariza-
+tion gradient. This conﬁguration enhances the overall stability of
+the system. The vertically emitted LP probe light is orthogonal to
+the direction of the pump light and serves to detect the precessing
+atomic spin polarization vector. This probe light induces a rota-
+tion angle that is proportional to the projection of the polarization
+vector along the direction of the probe light. Orthogonal LP beam
+splitting is accomplished via a polarizing beam splitter, and its in-
+tensity is measured by photodiodes PD1 and PD2. A weak oscil-
+lation signal is subsequently extracted through a diﬀerential am-
+pliﬁer. The oscillation component corresponding to the Larmor
+Adv. Sci. 2025, 12, e09028
+e09028 (6 of 10)
+© 2025 The Author(s). Advanced Science published by Wiley-VCH GmbH
+ 21983844, 2025, 37, Downloaded from https://advanced.onlinelibrary.wiley.com/doi/10.1002/advs.202509028, Wiley Online Library on [18/08/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+www.advancedsciencenews.com
+www.advancedscience.com
+Figure 4. Designed an optically pumped atomic magnetometer (OPAM) system based on a spin-decoupled metasurface. a) Schematic of bidirectional-
+pump OPAM system based on spin-decoupled metasurface. b) Photograph of the fabricated metasurface. c) Photograph of the coil holder with three
+orthogonal winding sets. d) Photograph of the atomic cell integrated with a heating ﬁlm.
+precession frequency is phase-locked by the lock-in ampliﬁer and
+subsequently ampliﬁed, enabling high-precision measurement
+of the magnetic ﬁeld. The developed metasurface-based OPAM
+system employs a single laser and a single metasurface for both
+pump and probe. This design not only reduces the complexity
+of the system but also enhances its portability through chip-scale
+integration.
+The experimental performance of the metasurface-based
+OPAM system was evaluated. An external magnetic ﬁeld of
+≈10 000 nT was applied via the coil, and the optical magnetic
+resonance signal generated by the system’s frequency sweep is
+presented in Figure 5a. Here, R represents the modulus signal,
+X denotes the in-phase signal, and Y corresponds to the quadra-
+ture signal. The high signal intensity demonstrates the stability
+of the system. The peak of the resonant in-phase signal is located
+approximately at 70 kHz. The magnetic ﬁeld magnitude calcu-
+lated based on the Larmor precession frequency aligns well with
+the externally applied magnetic ﬁeld magnitude. Consequently,
+the system is capable of performing accurate magnetic ﬁeld mea-
+surements. Taking 87Rb as an example, in a conventional dual-
+optical-path OPAM, 795 and 780 nm lasers are employed as the
+pump and probe sources, respectively. The 780 nm laser is de-
+tuned by ≈50 GHz to minimize the interference of the probe
+light with atomic polarization and to reduce the absorption of
+the probe light by the atoms, thereby ensuring a robust detection
+signal. As depicted in Figure 5b, we constructed both the con-
+ventional OPAM system with detuning by double lasers and the
+OPAM system with a single pump by a single laser. We compared
+these systems with the one we designed to analyze their respec-
+tive in-phase signals. By regulating the intensity of the incident
+light, the optical power in each system is ensured to be stabilized
+at 1 mW prior to entering the cell. In each system, the cell features
+an outer dimension of 10 mm × 10 mm × 10 mm and an inner di-
+mension of 5 mm × 5 mm × 5 mm. It is evident that the intensity
+of the resonance signal in the OPAM system with a single pump
+is signiﬁcantly lower than that of the OPAM system with detun-
+ing by double lasers due to interference and absorption eﬀects.
+Nevertheless, the system we have developed, despite utilizing a
+single laser, achieves a resonance signal intensity that is nearly
+equivalent to that of the traditional OPAM system with detuning
+by double lasers. This ﬁnding suggests that bidirectional pump
+eﬀectively enhances uniform atomic polarization. Furthermore,
+this single-frequency laser detection approach oﬀers a novel per-
+spective for further advancements in the system. As depicted in
+Figure 5c, an external magnetic ﬁeld was applied within the range
+of 300–20 000 nT. The Larmor precession frequency was detected
+using the system we developed. The measured magnetic ﬁeld val-
+ues were found to be largely consistent with the externally ap-
+plied magnetic ﬁeld, thereby validating the capability of our sys-
+tem to accurately measure magnetic ﬁelds of varying magnitudes
+Adv. Sci. 2025, 12, e09028
+e09028 (7 of 10)
+© 2025 The Author(s). Advanced Science published by Wiley-VCH GmbH
+ 21983844, 2025, 37, Downloaded from https://advanced.onlinelibrary.wiley.com/doi/10.1002/advs.202509028, Wiley Online Library on [18/08/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+www.advancedsciencenews.com
+www.advancedscience.com
+Figure 5. Performance characterization of the designed optically pumped atomic magnetometer (OPAM) system based on spin-decoupled metasurface.
+a) Optical magnetic resonance signal under 10 000 nT external magnetic ﬁeld. b) In-phase signal intensity comparison among: conventional OPAM
+system with detuning by double lasers, OPAM system with single pump by single laser, and the designed OPAM system with double pump by single
+laser. c) Measured Larmor precession frequency and measured magnetic ﬁeld under diﬀerent applied magnetic ﬁeld strengths (300–20000 nT). d)
+Sensitivity comparison between the OPAM system with detuning by double lasers and the designed OPAM system with double pumping by a single
+laser.
+and operate eﬀectively in complex magnetic environments. As
+depicted in Figure 5d, the sensitivity of the measurement sys-
+tem was evaluated to determine the minimum magnetic ﬁeld it
+could resolve. It was found that the sensitivity of the conventional
+OPAM system with detuning by double lasers was 4.88 pT/Hz1/2
+(at 10 Hz) under an external magnetic ﬁeld of 10 000 nT. Un-
+der the same conditions, the sensitivity of the single pump by
+single laser system is 10.56 pT/Hz1/2 (at 10 Hz). In contrast, the
+OPAM system with double pump by single laser developed in
+this study achieved an enhanced sensitivity of 1.85 pT/Hz1/2 (at
+10 Hz). The laser bandwidth adopted was 500 kHz. Given that
+the bandwidth of the pumping laser signiﬁcantly inﬂuences the
+polarization gradient of alkali metal atoms, we subsequently em-
+ployed a laser with a bandwidth of 1 MHz to replicate the ex-
+periments. Our results demonstrated that our method remains
+eﬀective in suppressing the polarization gradient and enhanc-
+ing the sensitivity (Note S2, Supporting Information). To investi-
+gate the inﬂuence of systematic errors on the system’s sensitiv-
+ity, artiﬁcial ﬂuctuations were introduced in the heating tempera-
+ture and the angle of the dual optical path, and the system’s sen-
+sitivity was analyzed under the corresponding conditions. This
+demonstrated that the system exhibits strong stability (Note S3
+and Figure S1, Supporting Information). To verify the univer-
+sal applicability of the bidirectional-pump OPAM based on the
+spin-decoupled metasurface that we have designed, an OPAM
+based on 39K alkali-metal cell was also constructed. The sensitiv-
+ity of the system has been enhanced from 6.07 pT/Hz1/2 to 1.99
+pT/Hz1/2 (Note S4, Supporting Information). We have success-
+fully achieved high-precision polarization conversion to generate
+high-quality pump light by spin-decoupled metasurface. Further-
+more, we realized uniform atomic polarization via bidirectional-
+pump techniques, which enables eﬀective measurement of mag-
+netic ﬁeld strength and enhances detection sensitivity. This ap-
+proach not only integrates the spin-decoupled metasurface into
+atomic magnetometers in a novel application form but also oﬀers
+an innovative solution for improving the performance of atomic
+magnetometers.
+3. Conclusion
+In
+conclusion,
+a
+polarization-improved
+bidirectional-pump
+OPAM based on spin-decoupled metasurface has been experi-
+mentally demonstrated. By optimizing the atomic polarizability,
+the system performance is signiﬁcantly enhanced. The meta-
+surface was designed and optimized to eﬀectively generate
+high-quality LCP and RCP lights. Additionally, beam decoupling
+Adv. Sci. 2025, 12, e09028
+e09028 (8 of 10)
+© 2025 The Author(s). Advanced Science published by Wiley-VCH GmbH
+ 21983844, 2025, 37, Downloaded from https://advanced.onlinelibrary.wiley.com/doi/10.1002/advs.202509028, Wiley Online Library on [18/08/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+www.advancedsciencenews.com
+www.advancedscience.com
+was achieved through the utilization of a gradient phase. The
+designed OPAM system employs transformed LCP and RCP
+lights to achieve bidirectional polarization of the atoms. This ap-
+proach signiﬁcantly suppresses the polarization gradient of the
+alkali-metal atomic ensemble, thereby improving both the signal
+intensity and stability of the system. Meanwhile, employing the
+zero-order LP light generated by the metasurface as the probe
+light enhances the energy utilization eﬃciency and streamlines
+the system conﬁguration. Experimental performance evalua-
+tions demonstrate that the OPAM based on spin-decoupled
+metasurface exhibits a broad measurement range and is capable
+of precisely detecting external magnetic ﬁelds reaching 20 000
+nT. This system is suitable for application in geomagnetic envi-
+ronments, achieving an enhanced sensitivity of 1.85 pT/Hz1/2
+at a frequency of 10 Hz. This groundbreaking solution intro-
+duces a novel technical methodology for ultra-high-sensitivity
+precise magnetic ﬁeld measurement, while highlighting the
+substantial potential of metasurfaces in the domain of quantum
+sensing.
+Supporting Information
+Supporting Information is available from the Wiley Online Library or from
+the author.
+Acknowledgements
+S.S. and J.Z. contributed equally to this work. This work was ﬁnancially sup-
+ported by the National Natural Science Foundation of China (Grant No.
+42388101), Zhejiang Provincial Science and Technology Plan (“Jianbing
+and Lingyan”) project (Grant No. 2024C01099), Beijing Natural Science
+Foundation-Non-Consensus Innovation Project (Grant No. F251046), and
+National Natural Science Fund for Excellent Young Scientists Fund Pro-
+gram (Grant No. KZ37124001).
+Conﬂict of Interest
+The authors declare no conﬂict of interest.
+Data Availability Statement
+The data that support the ﬁndings of this study are available from the cor-
+responding author upon reasonable request.
+Keywords
+atomic
+magnetometer,
+bidirectional
+pump,
+metasurface,
+optically
+pumped, spin-decoupled
+Received: May 19, 2025
+Revised: June 18, 2025
+Published online: July 6, 2025
+[1] X. Meng, Y. Zhang, X. Zhang, S. Jin, T. Wang, L. Jiang, L. Xiao, S. Jia,
+Y. Xiao, Nat. Commun. 2023, 14, 6105.
+[2] X. Li, B. Han, K. Zhang, Z. Liu, S. Wang, Y. Yan, J. Lu, Phys. Rev. Appl.
+2024, 21, 014023.
+[3] J. Kong, R. Jiménez-Martínez, C. Troullinou, V. G. Lucivero, G. Tóth,
+M. W. Mitchell, Nat. Commun. 2020, 11, 2415.
+[4] R. Zhu, Y. Zhang, P. Du, Y. Xuan, F. Yang, Y. Zhou, K. Zhang, X. Li, S.
+Sun, T. Cheng, J. Li, S. Zheng, W. Quan, J. Li, Measurement 2025, 250,
+117099.
+[5] X. Fang, K. Wei, Y. Zhai, T. Zhao, X. Chen, M. Zhou, Y. Liu, D. Ma, Z.
+Xiao, Opt. Express 2022, 30, 3926.
+[6] G. Oelsner, R. IJsselsteijn, T. Scholtes, A. Krüger, V. Schultze, G.
+Seyﬀert, G. Werner, M. Jäger, A. Chwala, R. Stolz, Phys. Rev. Appl.
+2022, 17, 024034.
+[7] Y. Lu, T. Zhao, W. Zhu, L. Liu, X. Zhuang, G. Fang, X. Zhang, Sensors
+2023, 23, 5318.
+[8] B. Zhao, L. Li, Y. Zhang, J. Tang, Y. Liu, Y. Zhai, IEEE Sensors J 2023,
+23, 18949.
+[9] H. Wang, T. Wu, W. Xiao, H. Wang, X. Peng, H. Guo, Phys. Rev. Appl.
+2021, 15, 024033.
+[10] Q.-Q. Yu, S.-Q. Liu, C.-Q. Yuan, D. Sheng, Phys. Rev. Appl. 2022, 18,
+014015.
+[11] P. Zhou, W. Quan, K. Wei, Z. Liang, J. Hu, L. Liu, G. Hu, A. Wang, M.
+Ye, Biosensors 2022, 12, 1098.
+[12] Z. Y. Jiang, X. C. Liu, P. W. Lin, J. F. Qu, H. P. Liu, Opt. Lett. 2020, 45,
+105.
+[13] R. Li, C. Perrella, A. Luiten, Appl. Phys. Lett. 2022, 121, 172402.
+[14] P. Du, J. Yuan, F. Yang, X. Huo, J. Li, Opt. Laser Technol. 2024, 177,
+111078.
+[15] D. Hunter, T. E. Dyer, E. Riis, Opt. Lett. 2022, 47, 1230.
+[16] A.-N. Xu, J. Peng, Y. Yin, B. Liu, IEEE Sensors J 2024, 24, 28704.
+[17] J. Tang, Y. Zhai, L. Cao, Y. Zhang, L. Li, B. Zhao, B. Zhou, B. Han, G.
+Liu, Opt. Express 2021, 29, 15641.
+[18] X. Liu, Y. Li, X. Wu, R. Zhang, M. Chang, X. Zhang, IEEE Sensors J 2022,
+22, 1238.
+[19] D. Sheng, S. Li, N. Dural, M. V. Romalis, Phys. Rev. Lett. 2013, 110,
+160802.
+[20] J. Yuan, P. Du, F. Yang, W. Quan, J. Li, Opt. Lett. 2024, 49, 3858.
+[21] W. Xiao, M. Liu, T. Wu, X. Peng, H. Guo, Phys. Rev. Lett. 2023, 130,
+143201.
+[22] S. Sun, L. Chen, X. Jing, S. Shi, Eur. Phys. J. D 2023, 77, 111.
+[23] A. Arbabi, A. Faraon, Nat. Photon. 2023, 17, 16.
+[24] S. Sun, X. Li, J. Zhang, L. Chen, J. Li, Opt. Lett. 2025, 50, 467.
+[25] S. Sun, J. Li, X. Li, X. Huang, Y. Zhang, L. Chen, APL Photonics 2024,
+9, 086102.
+[26] J. Li, X. Li, X. Huang, R. Kaissner, F. Neubrech, S. Sun, N. Liu, Laser
+Photonics Rev. 2024, 18, 2301173.
+[27] S. Sun, J. Li, X. Li, X. Zhao, K. Li, L. Chen, Microsyst. Nanoeng. 2024,
+10, 203.
+[28] O. Avayu, E. Almeida, Y. Prior, T. Ellenbogen, Nat. Commun. 2017, 8,
+14992.
+[29] S. Sun, J. Li, X. Li, Y. Feng, L. Chen, Laser Photonics Rev. 2025, 19,
+2401417.
+[30] B. Shen, P. Wang, R. Polson, R. Menon, Nat. Photon 2015, 9, 378.
+[31] X. Zhang, S. Yang, W. Yue, Q. Xu, C. Tian, X. Zhang, E. Plum, S. Zhang,
+J. Han, W. Zhang, Optica 2019, 6, 1190.
+[32] J. Li, S. Sun, X. Li, Y. Feng, Y. Zhang, X. Huang, P. Du, J. Zhang, L.
+Chen, Á. S. Sanz, L. L. Sánchez-Soto, ACS Photonics 2025, 12, 348.
+[33] J. Li, J. Zheng, S. Pan, K. Li, H. Yu, W. Zheng, Opt. Express 2024, 32,
+20538.
+[34] X. Yang, M. Benelajla, S. Carpenter, J. T. Choy, Opt. Express 2023, 31,
+13436.
+[35] J. Hu, Z. Liang, P. Zhou, L. Liu, G. Hu, M. Ye, ACS Photonics 2025, 12,
+282.
+[36] Z. Liang, J. Hu, P. Zhou, L. Liu, G. Hu, A. Wang, M. Ye, Microsyst.
+Nanoeng. 2024, 10, 101.
+Adv. Sci. 2025, 12, e09028
+e09028 (9 of 10)
+© 2025 The Author(s). Advanced Science published by Wiley-VCH GmbH
+ 21983844, 2025, 37, Downloaded from https://advanced.onlinelibrary.wiley.com/doi/10.1002/advs.202509028, Wiley Online Library on [18/08/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+www.advancedsciencenews.com
+www.advancedscience.com
+[37] J. Hu, Z. Liang, P. Zhou, L. Liu, G. Hu, M. Ye, Adv. Opt. Mater. 2024,
+12, 2400594.
+[38] Z. Cui, Y. Wang, Y. Liu, M. Jin, J. Sun, Y. Zhai, X. Zhou, Z. Chai,
+Nanophotonics 2024, 13, 4255.
+[39] J. Hu, Z. Liang, P. Zhou, L. Liu, G. Hu, M. Ye, Nanophotonics 2024,
+13, 4231.
+[40] Z. Liang, T. Long, L. Liu, J. Hu, P. Zhou, G. Hu, Y. Wang, M. Ye, ACS
+Photonics 2025, 2522, 4c02535.
+[41] J. Hu, J. Lu, Z. Liang, L. Liu, W. Wang, P. Zhou, M. Ye, Biosensors 2022,
+12, 529.
+[42] Y. Xu, X. Su, Z. Chai, J. Li, Laser Photonics Rev. 2024, 18,
+2300355.
+Adv. Sci. 2025, 12, e09028
+e09028 (10 of 10)
+© 2025 The Author(s). Advanced Science published by Wiley-VCH GmbH
+ 21983844, 2025, 37, Downloaded from https://advanced.onlinelibrary.wiley.com/doi/10.1002/advs.202509028, Wiley Online Library on [18/08/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License

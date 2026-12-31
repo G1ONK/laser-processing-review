@@ -1,0 +1,1962 @@
+Modelling and
+Simulation in Materials
+Science and
+Engineering
+ 
+TOPICAL REVIEW
+Ultrafast laser matter interactions: modeling approaches, challenges,
+and prospects
+To cite this article: Gennady Miloshevsky 2022 Modelling Simul. Mater. Sci. Eng. 30 083001
+View the article online for updates and enhancements.Modelling and Simulation in Materials Science and Engineering
+Modelling Simul. Mater. Sci. Eng. 30 (2022) 083001 (49pp) https://doi.org/10.1088/1361-651X/ac8abc
+Topical Review
+Ultrafast laser matter interactions:
+modeling approaches, challenges,
+and prospects
+Gennady Miloshevsky∗
+Department of Mechanical and Nuclear Engineering, Virginia Commonwealth
+University, Richmond, VA 23284, United States of America
+E-mail: gennady@vcu.edu
+Received 30 January 2022, revised 16 June 2022
+Accepted for publication 18 August 2022
+Published 27 September 2022
+Abstract
+The irradiation of the target surface by an ultrafast femtosecond (fs) laser pulse
+produces the extreme non-equilibrium states of matter and subsequent phase
+transformations. Computational modeling and simulation is a very important
+tool for gaining insight into the physics processes that govern the laser–matter
+interactions, and, specifically, for quantitative understanding the laser light
+absorption, electron–ion energy exchange, spallation, melting, warm dense
+matter regime, vaporization, and expansion of plasma plume. High-fidelity predictive modeling of a variety of these multi-physics processes that take place
+at various time and length scales is extremely difficult, requiring the coupled multi-physics and multi-scale models. This topical review covers progress
+and advances in developing the modeling approaches and performing the
+state-of-the-art simulations of fs laser-pulse interactions with solids and plasmas. A complete kinetic description of a plasma based on the most accurate
+Vlasov–Maxwell set of equations is first presented and discussed in detail. After
+that an exact kinetic model that encompasses the microscopic motions of all
+the individual particles, their charge and current densities, generated electric
+and magnetic fields, and the effects of these fields on the motion of charged
+particles in a plasma is briefly reviewed. The methodology of kinetic particlein-cell (PIC) approach that is well suitable for computational studies of the
+non-linear processes in laser–plasma interactions is then presented. The hydrodynamic models used for the description of plasmas under the assumption of
+a local thermodynamic equilibrium include the two-fluid and two-temperature
+model and its simplifications. The two-temperature model coupled with molecular dynamics (MD) method is finally discussed. Examples are illustrated from
+research areas such as applications of the fully kinetic, PIC, hydrodynamic, and
+∗Author to whom any correspondence should be addressed.
+0965-0393/22/083001+49$33.00 © 2022 IOP Publishing Ltd Printed in the UK 1
+All rights, including for text and data mining, AI training, and similar technologies, are reserved.Modelling Simul. Mater. Sci. Eng. 30 (2022) 083001 Topical Review
+MD models to studies of ultrafast laser–matter interactions. Challenges and
+prospects in the development of computational models and their applications to
+the modeling of ultrafast intense laser–solid and laser–plasma interactions are
+overviewed.
+Keywords: Vlasov–Maxwell equations, particle-in-cell, two-fluid model,
+two-temperature model, molecular dynamics
+(Some figures may appear in colour only in the online journal)
+1. Introduction
+Ultrashort and intense laser pulses can trigger the ultrafast non-equilibrium transformations of
+a solid surface [1–3]. Comprehensive modeling is required in 3D space and in time for understanding the large variety of physical, mechanical, transport, and optical processes [4]. Several
+computational approaches have been developed over years for studies of the laser ablation of
+materials [5]. The mechanisms and physical processes involved in the ultrafast laser–matter
+interactions, the general modeling approach, and the types of computational models are here
+introduced.
+1.1. Ultrafast laser–matter interactions
+Motivation for the development of ultrafast laser systems was the practical need to study the
+fast atomic and electronic processes in physics, chemistry, and biophysics [6–13]. Ultrafast
+lasers emit ultrashort light pulses on the order of femtosecond (fs) duration, well below 50 fs
+[14–17]. The intensity of modern ultrafast lasers lies in a wide range from 1010 W cm−2 to
+1021 W cm−2 [18]. A variety of phenomena occur in a matter irradiated with a fs-laser pulse
+[19–23]. The laser–matter interaction is considered in this review separately as laser–solid and
+laser–plasma interactions. At laser intensity higher than 1018 W cm−2 the motion of electrons
+becomes relativistic and many new physical processes can arise [20, 24]. On the initial stage of
+laser–solid interaction, the electrons absorb the laser light and become highly excited with negligible displacement of atoms from their equilibrium positions [4]. A highly non-equilibrium
+state of solid material is developed on a timescale of tens to hundreds of femtoseconds
+[25, 26]. The duration of fs-laser pulse is shorter than the timescale of the energy exchange
+between electrons and ions, thermal diffusion processes, and hydrodynamic motions. The
+displacement of atoms is still negligible and the lattice structure of solid remains cold and unaffected after the end of ultrashort fs-laser pulse. The subsequent processes shown in figure 1 [27]
+are the transfer of the absorbed laser energy from the hot electrons to the cold lattice atoms,
+non-equilibrium phase transformations from solid to meta-stable solid and liquid-like phases,
+creation of warm dense matter, spallation and ablation of material, melting and vaporization
+on the surface of the material, ejection of molten droplets and nano-clusters, vapor ionization
+and development of an expanding plasma plume into vacuum or ambient gas, plasma radiation, formation of shock waves in ambient, chemical reactions between plasma species and
+ambient reactive gas, and re-condensation of evaporated material and chemical compounds
+[4, 23, 28–48]. The timescales of physical processes involved in the laser excitation of electrons (yellow), phase transformations (green), cooling and solidification (turquoise) are shown
+in figure 1.
+The laser radiation is absorbed directly by degenerate free electrons in metals, while the
+electrons in semiconductors and dielectrics have to be excited across a bandgap before they
+2Modelling Simul. Mater. Sci. Eng. 30 (2022) 083001 Topical Review
+Figure 1. Timescales of physical processes induced by a fs laser pulse in metals,
+dielectrics, and semiconductors. Reproduced from [27], with permission from Springer
+Nature.
+can absorb the laser light [4]. The type of material, intensity and wavelength of laser affect the
+behavior and state of the solid after irradiation.
+The interaction of ultrafast fs-laser pulse with the plasma (considered in this review as
+laser–plasma interactions) reveals a broad range of new phenomena, such as filamentation
+[49–52], generation of pulsed XUV and x-ray radiation [53–56], high-order harmonic generation by a plasma mirror [57–60] due to anharmonic oscillations of the electrons near the
+surface of plasma [61–64], development of various instabilities in a plasma [65–67]. In the
+ultra-high intensity laser–plasma interactions, the quantum electrodynamics (QED) processes
+such as nonlinear Compton emission and electron–positron pair production play a substantial role [68–70]. The interaction physics of a fs laser pulse depends on the state of plasma.
+The laser light does not penetrate deeply into an over-dense plasma with the electron density
+exceeding the critical plasma density (density at which laser frequency is equal to plasma frequency) and absorbed in a thin skin layer (∼15 nm–100 nm [4]). In super-intense laser–solid
+interactions (>1018 W cm−2), the laser pulse can produce the relativistic hot electrons that
+travel and separate from the thin foil target, thus generating a non-equilibrium plasma sheath
+at the solid-vacuum interface [71]. The longitudinal electric field of sheath can drive the acceleration of the light target’s ions to very high energies. Another strategy for increasing both
+number and energy of ions is to use thin foils coated by a near-critical density layer (doublelayer targets) [72]. The plasma is transparent to the laser radiation in the under-dense regime
+when the electron density is lower than the critical density. The generation of hot electrons
+[73, 74], ion acceleration [75], and many other physical phenomena may occur at the interaction of laser pulses with under-dense and over-dense plasmas. Understanding these phenomena
+3Modelling Simul. Mater. Sci. Eng. 30 (2022) 083001 Topical Review
+taking place on various time and space scales [76] requires the application of knowledge
+from the different fields of physics such as the solid state physics, quantum mechanics, optics
+and electromagnetics, thermodynamics, atomic and plasma physics, and hydrodynamics. The
+different computational approaches [4] are required to model the ultrafast laser–solid and
+laser–plasma interactions due to rich physics processes and a large variety of temporal and
+spatial scales.
+1.2. Computational modeling
+Analytical models and experimental approaches were used traditionally to study the physical processes such as the complex behavior of laser-irradiated matter [77, 78]. However,
+the experiments and theoretical analyses become very complicated or even impossible for
+many modern physical problems [79], like ultrafast laser–matter interactions involving nonequilibrium, nonlinear, and complex physics processes [80, 81]. The fundamental equations
+such as the Vlasov–Maxwell equations and physics models governing the behavior of plasmas
+are well known, but for most of realistic problems their solution is very difficult or not possible
+[82]. Over the past decades the computer simulation and modeling have emerged as a third way
+besides the theoretical and experimental approaches to explore the nature of various physical
+and chemical phenomena [83–85]. The computational modeling means the prediction of the
+behavior of matter affected by the absorption of ultrashort laser pulse on modern computers
+using the mathematical models implemented as computer codes.
+The schematic of the main steps involved in the modeling process is shown in figure 2.
+For example, the physical problem constitutes the expansion of laser-produced plasma plume
+into a vacuum [86]. The hydrodynamic equations can be used as a mathematical model. The
+expansion of a plasma can be considered as adiabatic (physics assumption) and modeled
+as semi-infinite layer using the 1D equations of gas dynamics (model approximation) [4].
+The finite-volume or finite-difference algorithms can be used to discretize the hydrodynamic
+equations and implement the resulting algebraic system of equations into a computer code.
+The linear system can be solved using the methods implemented in many numerical libraries.
+The computer code can be run using different laser parameters as well as initial and boundary conditions for pressure, density, and velocity. The results of modeling are then analyzed,
+validated and benchmarked against the experimental, theoretical or other computational data.
+In the case, the agreement is not good, the physics assumptions or numerical algorithms
+implemented in a mathematical model are improved to match the available data. Once the
+computational model is benchmarked it is ready to be applied to the physical problem of the
+expansion of laser-produce plasma plume into a vacuum. This schematic is also applicable to
+many other physical processes involved in laser–matter interactions.
+Nowadays, the numerical simulation supplemented by the theory and experiments is a
+crucial tool for understanding the complex physics processes involved in ultrafast and ultrashort laser–matter interactions [19]. With the emergence of high-performance computational
+resources, an alternative has became the numerical experiments that are grounded on the
+numerical models of physical processes occurring on a fs timescale. The development of
+multi-processor computing systems with high speed, large memory, and great visualization
+capabilities allows the numerical simulations to be much more realistic [87]. Due to the availability of these high-performance parallel computing systems the computer simulations not
+only complement an experiment, but can even substitute it. The physical experiments cannot
+always be conducted over the wide range of time and space scales. Therefore, the simulations
+can provide useful insights into the physical processes taking place on very short (femtosecond or attosecond) timescales that cannot be studied directly through natural experiments
+[88, 89]. This motivates the development of new numerical methods, models, and computer
+4Modelling Simul. Mater. Sci. Eng. 30 (2022) 083001 Topical Review
+Figure 2. The schematic that illustrates the main steps involved in the modeling process.
+If the numerical results agree well with the measured data or other known solution,
+the developed mathematical model is adequate to be used. Otherwise, the model and
+methods need to be improved until the results are found in a good agreement with the
+available data.
+codes since expensive experiments may not be conducted. However, the computational models that describe the physics of laser–matter interactions with great accuracy are often very
+complicated and computationally very expensive. For example, the fully kinetic treatment of
+laser-produced plasma based on the Vlasov–Maxwell equations is not possible to perform
+in the 6D phase space of coordinates and velocities even using modern multi-processor systems [90, 91]. Therefore, simplified kinetic models restricted to lower number of dimensions
+are usually used. Unfortunately, many phenomena cannot be revealed with these simplified
+models. On the other side, the quality of models used for studying the laser–matter interactions can be significantly improved by benchmarking them against the available experimental
+data. The results of a computer simulation can be validated in this way and the used model
+equations and parameters can be improved [4]. A computational model that has been validated
+will not only precisely describe the observed experimental behaviors, but also will predict
+the new results and processes in physically distinct regimes. The development of high-fidelity
+computational tools is required for performing the predictive simulations and interpreting the
+5Modelling Simul. Mater. Sci. Eng. 30 (2022) 083001 Topical Review
+accumulated experimental data on ultrafast laser–matter interactions. Therefore, the computational and experimental approaches are most closely linked. Thus, the computer simulation
+of the interaction of ultrafast and intense laser pulses with matter plays a crucial role in understanding the phenomena not previously accessible in experiments. Modern simulations are
+also able to provide a great detail about the laser-produced plasmas within a large range of
+temperatures and densities.
+1.3. Types of computational models
+Many physics processes related to ultrafast laser–matter interactions and listed in subsection 1.1 cannot be described using a single computational model, but have to be studied with
+a variety of different models. This is because of a wide range of timescales and space scales
+on which different processes take place, thus requiring proper computational approaches for
+their studies. The laser ablation (material removal) starts with the laser energy absorption by
+electrons within a few 100 atomic layers on fs timescale and ends on a space scale of tens
+millimeters with plasma/vapor condensation after several milliseconds [92, 93]. Therefore,
+there are several types of computational models such as thermo-mechanical [94], molecular
+dynamics [95], kinetic [90], fluid models [96–98], and their hybrids [4] that can be used to
+describe the laser ablation process from the smallest to the largest timescales and space scales.
+The two-temperature model (TTM) [99] is used to predict the electron–lattice relaxation on a
+nanometer spatial scale in solids due to the electron–phonon collisions and thermal conduction
+on a timescale of picoseconds. A combination of the TTM and the MD method [100] is used
+to study the structural changes, phase transformations, disintegration, and melting of material on the picosecond timescales and the space scale of hundreds to thousands of nanometers
+[95, 101, 102]. The computational models used to describe the subsequent plasma states can
+be generally categorized as kinetic or hydrodynamic models according to the time and length
+scales. In the kinetic simulation the distribution function of plasma particles based on the
+Vlasov–Maxwell system of equations [103] can be predicted. The kinetic model represents
+a statistical description of the distribution of plasma particles in 6D phase space of coordinates and velocities. Typical timescales involved in the solution of the Vlasov–Maxwell
+equations are on the order of hundreds of laser periods. Solving the Vlasov–Maxwell system for the phase-space distribution function on a discretized grid is limited to one or two
+spatial dimensions due to high computational cost (see sub-section 2.1.3). The length along
+spatial coordinates is on the order of tens of laser wavelengths. The other type of kinetic simulation is based on the particle-in-cell (PIC) method [104] which allows to predict the collective
+behavior of plasma. The PIC method is more efficient to model high dimensional problems.
+The PIC studies of laser–plasma interactions can be extended to hundreds of microseconds
+and micrometers. The macroscopic variables such as density, velocity, pressure, and energy
+are used in the hydrodynamic (fluid) equations [96, 97, 105] supplemented by the Maxwell’s
+equations to account for the effect of electric and magnetic fields on the laser-produced plasma.
+The fluid models allow to investigate the plasma dynamics on the large spatial scales on the
+order of millimeters. Time scales can range from microseconds to milliseconds. On these long
+timescales the plasma particles are assumed to come to the thermodynamic equilibrium due to
+the collisions and have the Gaussian distribution of velocities. The performance of computational approaches is highly dependent on the implementation of algorithms in computer codes,
+optimizations reducing CPU and memory usage, parallelization strategies, vectorization, CPUbased architecture of HPC platform, availability of GPUs, network resources for data transfer
+between CPUs and/or GPUs. Depending on these factors and the specifics of problem to be
+solved, the computational power and time can range from seconds to days.
+6Modelling Simul. Mater. Sci. Eng. 30 (2022) 083001 Topical Review
+The review is structured as follows. In section 2, the fully kinetic Vlasov–Maxwell
+equations and the kinetic PIC model are considered. These kinetic models provide the accurate description of plasma physics by treating both the electrons and ions and their interactions
+with the electromagnetic fields. The distribution function of particle velocities can deviate from
+the Maxwellian distribution corresponding to the thermodynamic equilibrium of a plasma.
+The interconnection between these two kinetic approaches is emphasized. After introducing
+the fully kinetic Vlasov–Maxwell and PIC models, the examples of representative simulations employing these models are given. Section 3 is devoted to the two-fluid hydrodynamic
+models of laser-produced plasmas. The hydrodynamic approximation is based on a local thermodynamic equilibrium (LTE), the equations of state, and the Maxwellian distribution of the
+velocities of plasma species. It is illustrated how the TTM can be derived when the hydrodynamic motion is neglected during a fs-pulse duration. The examples of plasma plume expansion
+are provided. In section 4, the coupling between the TTM and the MD model is presented. TTM
+and MD involve a number of assumptions and approximations such as physics models for free
+electron generation, electron relaxation time, electron–lattice coupling constant, inter-atomic
+interaction potentials, etc. The dynamics of ultrafast phase transformations induced by fs-laser
+pulses is illustrated. Section 5 concludes with an outlook on challenges and future perspectives
+in the computational modeling of ultrafast laser–matter interactions.
+2. Kinetic models
+Many nonlinear processes occur in solid material and plasma during ultrafast, short pulse, and
+high-intensity laser–plasma interactions [81] requiring their kinetic description. It is difficult
+to solve the fully kinetic Vlasov–Maxwell equations describing laser–plasma interactions in
+realistic geometry even using nowadays high-performance supercomputers. As an alternative,
+so-called ‘particle methods’ can be used to predict the collective behavior of plasmas under the
+effect of laser irradiation. Particle methods treat the evolution of a small number of simulation
+particles compared to the number of charged particles in a real plasma. In this section fully
+kinetic models, particle methods, and results of kinetic modeling are presented.
+2.1. Kinetic Vlasov–Maxwell equations
+The Vlasov–Maxwell equations are applicable for the fully kinetic continuum description of
+the evolution of various plasmas of interest in an electromagnetic field. The advantages of
+this approach are (1) smooth results due to smoothly changing distribution function; (2) phase
+space function directly providing information on the distributions of velocities (highly accurate
+representation of velocity space) that can deviate from the Maxwell–Boltzmann distribution
+corresponding to the thermodynamic equilibrium of plasma. Therefore, the Vlasov–Maxwell
+equations can be used for highly accurate modeling of fully kinetic plasmas. However, the
+shortcoming of this approach is that solving the system of Vlasov–Maxwell equations is
+extremely expensive due to the 6D phase space and non-linear coupling between Vlasov and
+Maxwell equations. Applications of this fully kinetic approach to plasma configurations with
+realistic length and time scales that are encountered in practice are not computationally feasible
+or very limited using the reduced kinetic models.
+2.1.1. Boltzmann equation. A statistical approach is usually used to describe a plasma containing many charged particles. In this fully kinetic approach, the state of a plasma composed
+of Ns particles of species s (s = e, p, i states for electrons, protons, ions, etc) is characterized
+by a continuous distribution function fs(x, v, t) in a seven-dimensional phase space (3D coordinate and 3V velocity space plus time). Here x and v are vectors of positions and velocities of
+7Modelling Simul. Mater. Sci. Eng. 30 (2022) 083001 Topical Review
+particles at time t. The phase-space density of the plasma species inside a phase-space volume
+element of size d3x d3v during a time dt at point (x, v, t) is represented by the macroscopic distribution function fs(x, v, t). The integration of fs(x, v, t) over the entire phase-space volume V
+gives the number of particles of species s
+Ns =
+
+V
+fs(x, v, t)d3x d3v. (1)
+The total number of particles is the sum of particle numbers over species N = Ns. The
+time evolution of the distribution function under an external force Fs acting on a particle of
+species s is described by the Boltzmann equation
+∂ fs
+∂t
++ v ·
+∂ fs
+∂x
++
+Fs
+ms
+·
+∂ fs
+∂v =
+∂ fs
+∂t
+
+c
+(2)
+where ms is the mass of particle of species s and the term on the right-hand side (the nonlinear Boltzmann collision operator) represents the effect of collisions between particles on
+the distribution function.
+2.1.2. Vlasov–Maxwell system of equations. A kinetic formulation of laser–plasma interactions is based on the Vlasov theory [103]. In plasmas, the Lorentz force Fs = qs(E + v × B)
+[106] affects the motion of particles with charge qs. Here E(x, t) and B(x, t) are the electric
+and magnetic fields in the position x at time t. The fields E = Ep + El and B = Bp + Bl are
+the sum of the self-consistent fields Ep and Bp created by the charged particles in a plasma
+and the electromagnetic field of a laser wave El and Bl. Indices p and l stand for plasma and
+laser. When the collective interactions between charged particles due to long-range electric
+and magnetic fields are large, the collisions can be neglected. The Vlasov equation called the
+collisionless Boltzmann equation can be then written for non-relativistic particles as
+∂ fs
+∂t
++ v ·
+∂ fs
+∂x
++ qs
+ms
+(E + v × B) ·
+∂ fs
+∂v = 0. (3)
+In general, the Vlasov equation describes the evolution of charged particles in both an electromagnetic field generated by the plasma particles themselves and externally applied laser
+field. In laser–plasma interaction applications the relativistic effects become important and
+should be included at high laser intensities (>1015 W cm−2). In the relativistic case the Vlasov
+equation becomes
+∂ fs
+∂t
++ p
+msγs
+·
+∂ fs
+∂x
++ qs
+
+E + p
+msγs
+× B
+
+·
+∂ fs
+∂p = 0 (4)
+where p = vmsγs is the relativistic relationship between the velocity and momentum of particles and γs =
+
+1 + |p|
+2
+/
+
+m2
+s c2
+ is the Lorentz factor with c is the speed of light. The
+collisions between particles become negligible at high laser intensities in the relativistic regime.
+The electric and magnetic fields can be calculated by coupling the Vlasov equation with
+microscopic Maxwell’s equations expressed in SI units as [107]
+∇× B = μ0J +
+1
+c2
+∂E
+∂t (5)
+∇× E = −∂B
+∂t (6)
+8Modelling Simul. Mater. Sci. Eng. 30 (2022) 083001 Topical Review
+∇· E = ρ
+ε0
+(7)
+∇· B = 0 (8)
+with ε0 and μ0 are the electric permittivity and magnetic permeability of free space. The total
+charge density ρ and total current density J are calculated from the distribution function as the
+zeroth and first moments of fs for all species
+ρ(x, t) = 	
+s
+qs
+
+fs(x, v, t)d3
+v (9)
+J(x, t) = 	
+s
+qs
+
+fs(x, v, t)v d3
+v. (10)
+2.1.3. Numerical techniques for solving Vlasov–Maxwell equations. The numerical solution
+of the full Vlasov–Maxwell system is very challenging due to the 3D–3V (3D–3P in a relativistic case) phase space for the distribution function fs(x, v, t) and the non-linear coupling
+between the Vlasov and Maxwell equations. The full 6D kinetic equations (Vlasov–Maxwell
+with inclusion of Focker–Planck collision operator [108]) cannot be solved numerically for
+realistic geometries. Therefore, the reduced models implementing a lower number of dimensions (1D–1V, 2D–2V or 2D–3V, etc) and specifically developed numerical methods are
+used to solve the Vlasov–Maxwell system. The detailed description of numerical schemes
+used for solving the Vlasov–Maxwell equations can be found in the literature (see references below). A brief overview is only given here. The phase-space distribution function
+fs(x, v, t) can be discretized in the x and v coordinates on an Eulerian grid. The Vlasov
+equation is then solved using the finite-volume or finite-difference (FD) numerical methods.
+The Strang-splitting or time-splitting approaches [109] are used to perform the independent
+solution steps in the coordinate and velocity space, thus reducing a computational load. The
+numerical solution of the Vlasov equation can be also performed in the fully Lagrangian or
+semi-Lagrangian frameworks. The motion of phase-space density samples (macro-particles)
+along the characteristics is tracked in the fully Lagrangian solvers by advancing forward in time
+that results in an updated phase-space distribution function. The semi-Lagrangian simulations
+[64, 110, 111] transport the phase-space samples taken from an Eulerian phase space along the
+characteristics within the time step with the updated phase-space density propagated back into
+an Eulerian grid. The several weighted essentially non-oscillatory (WENO) numerical schemes
+based on the finite-difference, non-conservative and conservative direct semi-Lagrangian, and
+leap-frog approaches for space integration and total-variation-diminishing Runge–Kutta and
+time-splitting (Strang) methods for time integration [112–115] were implemented to solve the
+1D–1V quasi-relativistic Vlasov–Maxwell equations [116]. The conservative WENO schemes
+are found to ideally capture the dynamic of a laser wave, called pump, due to their high accuracy
+and robustness to the steep gradients created by filamentation. The full system of Maxwell’s
+equations is usually solved using the finite difference time-domain (FDTD) approach. The
+finite differences for derivatives in Maxwell’s equations are formulated in such a way that the
+grids for magnetic and electric fields are separated from each other by a half of grid spacing.
+2.2. Results of fully kinetic modeling based on Vlasov–Maxwell equations
+2.2.1. Proton acceleration in an over-dense plasma. The Vlasov–Maxwell solver
+VERITAS (Vlasov EuleRIan Tool for Acceleration Studies) that implements the 1D–1P
+9Modelling Simul. Mater. Sci. Eng. 30 (2022) 083001 Topical Review
+Figure 3. Ion phase-space distribution at times t = 39T, 75T, and 108T for the rectangular plasma density profiles. Reprinted from [90], with the permission of AIP Publishing.
+Vlasov–Maxwell system of equations was developed and used to study a combination of the
+laser-driven collisionless shock and quasi-stationary sheath-field acceleration of protons in
+an over-dense plasma [90]. Proton beams with a narrow energy spectrum can be produced
+due to the electrostatic shock acceleration mechanism [117]. The protons with a broad energy
+spectrum from the rear side of the plasma can be generated due to the target normal sheath
+acceleration (TNSA) mechanism [75, 118–120]. An ultimate goal of this work [90] was to
+investigate how the laser and plasma parameters affect the efficiency of proton acceleration.
+Moderately over-dense plasma with different density profiles (rectangular, exponential, and
+multi-species layered) having peak number densities n0 = 2.5nc was considered in this study.
+Here nc is the critical density at which the laser frequency equals to the electron plasma
+frequency. A linearly polarized laser pulse with the dimensionless laser amplitude a0 = 2.5
+and pulse-length of 50 fs was used. The laser energy is absorbed by the electrons near the
+critical density and the electrons are accelerated to relativistic energies. An electrostatic
+shock-wave is created that travels into the plasma. The ion distribution function for the
+single-species and double-layered plasmas with rectangular density profiles is shown in
+figure 3 at t = 39T, 75T, and 108T (T is the duration of optical cycle of laser).
+A single layer in figures 3(a), (d) and (g) consists of electron–proton plasma with n(x) = n0.
+For a double-layer shown in figures 3(b), (e) and (h), target consists of a layer of protons
+at the front side and heavy (immobile) ions at the back side, both with the density profile
+n(x) = 2.5nc. A double-layer shown in figures 3(c), (f ) and (i) consists of protons at the front
+side with the density profile n(x) = 2.5nc and heavy ions at the back side with the density
+profile n(x) = 25nc. The laser light accelerates the electrons at the front side and generates a
+moving shock-wave with a potential barrier that reflects and accelerates the ions. The ions are
+also accelerated at the back side of plasma layer due to the electrostatic sheath-field mechanism.
+A combination of light and heavy ions in a plasma layer leads to a stronger sheath-field that
+increases the energy of the shock-accelerated ions. The energy spectrum of protons is shown
+in figure 4.
+10Modelling Simul. Mater. Sci. Eng. 30 (2022) 083001 Topical Review
+Figure 4. Proton spectrum at t = 108T for single-species layer (green dash-dotted line),
+double-layer with n(x) = 2.5nc (blue dashed line), and double-layer with high density
+heavy ion n(x) = 25nc (red solid line). Reprinted from [90], with the permission of AIP
+Publishing.
+The energy range of spectrum becomes narrower with the increase of the maximum proton
+energy in the case of the double-layered targets. Adjusting the thickness of a proton layer on
+the front side and selecting a proper density of heavy ion layer, it could be possible to increase
+the number of shock-accelerated ions and produce the high-energy, mono-energetic ion beam.
+The VERITAS computer code was later extended to model the relativistic laser–plasma interactions with implementation of the adaptive mesh refinement [91]. A seven-fold speed-up in
+performance was achieved due to the use of an adaptive mesh.
+2.2.2. Stimulated Raman scattering instability. The kinetic simulations of laser–plasma interactions were performed by the solution of the relativistic Vlasov equation using an 1D–1V
+Eulerian Vlasov code [121]. The stimulated Raman scattering (SRS) instability was investigated. A layer of under-dense plasma with thickness of 73 μm, electron temperature of
+Te = 350 eV, ion temperature of Ti = 100 eV, electron and ion density of ne = ni = 0.032ncr
+was used in the simulations. Here ncr is the critical electron density. The plasma layer was
+irradiated with a laser light of wavelength of 527 nm and intensity of 1016 W cm−2. The laser
+radiation produces small-amplitude fluctuations in a plasma causing the SRS instability to
+grow. The contour plot of the electronic distribution function fe at ωpt = 400 is shown in
+figure 5. Here ωp is the plasma frequency.
+The large vortices are seen with trapping centered at the phase velocity of the SRS electron plasma wave. It was concluded that kinetic effects are important in the saturation of this
+parametric instability.
+2.2.3. Instabilities in laser-produced plasmas. A parallel relativistic 2D–3P Vlasov–
+Maxwell code with the Fokker–Planck collision operator (OSHUN) was developed and applied
+to the study of electron transport and instabilities in laser-produced plasmas [122]. The electron distribution function was approximated using spherical harmonic series. The under-dense
+11Modelling Simul. Mater. Sci. Eng. 30 (2022) 083001 Topical Review
+Figure 5. Contour plot of fe at ωpt = 400. Reprinted from [121], Copyright (2004),
+with permission from Elsevier.
+Figure 6. Plots of the z-component of momentum pz in the (x, y) plane at different times.
+Reprinted from [122], Copyright (2011), with permission from Elsevier.
+to over-dense plasmas with temperatures in the range from a few eV to MeV can be simulated
+using the OSHUN code. The simulation of the current-filamentation instability was also performed earlier [123]. Two laser-heated electron beams counter-streaming perpendicularly to
+the plane (x, y) were used to initiate an instability. The evolution of the current-filamentation
+instability is illustrated in figure 6.
+The development of sinusoidally-shaped instability on the early linear stage (t < 17)
+demonstrates the pinching of counter-streaming electron beams at complementary locations in
+12Modelling Simul. Mater. Sci. Eng. 30 (2022) 083001 Topical Review
+Figure 7. Contour plots of electron phase-space function f(x, px) for (a) laserunperturbed plasma slab at zero time and plasma slabs at dimensionless time of 40
+with (b) no magnetic field applied, (c) magnetic field applied in positive x-direction, and
+(d) magnetic field applied in negative x-direction. Reproduced from [124]. CC BY 4.0.
+momentum configuration-space. In the nonlinear regime (t  17), pinching the electron beams
+becomes difficult due to the large space-charge separation resulting in a flattening of the peaks.
+The filaments develop a hollow shape at t = 20 meaning that the ions start to be involved in
+the motion.
+2.2.4. Wakefield generation and electron acceleration. An ultra-intense (I > 1018 W cm−2)
+and ultra-short (<1 ps) laser pulse that propagates in an under-dense plasma can generate the
+plasma waves (wakefields). The electrons are pushed away from the propagation axis by a laser
+pulse due to the ponderomotive force. Much heavier ions respond slower to this force that leads
+to a charge separation producing large-amplitude longitudinal electric fields during very short
+times. The large electric field accelerates the electrons to high energies over short distances.
+As soon as the period of laser pulse leaves this region, the electrons return to their positions
+due to the electrostatic force and they oscillate with the plasma frequency. A periodic bubblelike structure of electron density is created behind the laser pulse. The generation of wakefield
+by a right and left circularly polarized laser pulse in a slab of unmagnetized and magnetized
+under-dense plasma was investigated using the solution of 1D relativistic Vlasov–Maxwell
+system of equations [124]. The backward semi-Lagrangian method was used for solving the
+Vlasov–Maxwell equations. The amplitudes of electron density steepening and wakefields are
+found to increase in the presence of an applied external magnetic field along and opposite to
+the propagation direction of a right and left circularly polarized laser pulse, respectively. The
+13Modelling Simul. Mater. Sci. Eng. 30 (2022) 083001 Topical Review
+contour plots of electron distribution function f (x, px ) are shown in figure 7 at zero time for a
+plasma unperturbed by a right circularly polarized laser pulse (figure 7(a)) and at time of 40 for
+unmagnetized plasma slab (figure 7(b)), plasma slab with an external magnetic field applied
+in positive x-direction (figure 7(c)), and plasma slab with a magnetic field applied in negative
+x-direction (figure 7(d)). Comparing to the case of unmagnetized plasma slab (figure 7(b)), the
+stronger and weaker wakefields are observed for magnetized plasma slab with positively and
+negatively x-directed magnetic field (figures 7(c) and (d)), respectively.
+It is concluded that the externally applied magnetic field that is parallel to the propagation
+direction of a right circularly polarized laser pulse increases the amplitude and electrostatic
+energy of wakefield, and kinetic energy of electrons. In contrast, the magnetic field that is
+directed against the x-axis attenuates wakefield and kinetic energy. For a left circularly polarized laser pulse, this scenario is found to be reversed with the antiparallel (parallel) orientation
+of magnetic field enhancing (weakening) the amplitude of wakefields.
+2.3. Particle methods
+The microscopic N-body model describing the direct interactions between N individual particles is the most accurate one. However, the disadvantage of this particle–particle (PP) model
+is that the number of arithmetic operations in such an algorithm scales as the square of the
+number of particles O
+
+N2
+
+, thus requiring enormous computer memory, power, and months of
+computing time for a moderate size system of ∼108 particles. Therefore, the N-body model is
+not used in a practice because it is too expensive computationally. In the PIC approach, the spatial coordinate space is discretized into cells and a collection of discrete particles is advanced
+by following the characteristics of the Vlasov equation. The PIC approach has an advantage
+in the greatly reduced computation time compared to the direct solution of Vlasov–Maxwell
+equations for the plasma system of the same size. However, the PIC simulation still remains
+computationally demanding, since the accuracy of PIC results depends on the number of used
+macro-particles. The disadvantages of PIC approach are (1) noisy results due to simulating a
+finite number of macro-particles; (2) non-physical gain or loss of energy due to the numerical
+heating; and (3) poor statistical resolution of tail distributions involving high-energy particles.
+These issues can be mitigated by increasing the number of macro-particles that will increase
+the computational cost (it is proportional to the number of macro-particles). Despite these limitations, the PIC approach is widely used in the laser–plasma simulations due to advances in
+algorithm developments and computer architectures.
+2.3.1. N-body particle–particle method. A so-calledN-body PP algorithm [125] can be implemented to calculate directly the spatial and temporal evolution of the charged particles in
+a plasma. In a plasma, ith charged particle (electron, proton, ion) evolves according to the
+Newton–Lorentz equations of motion
+dγimivi
+dt = 	
+N
+j=1
+j=i
+qi
+
+Ej + vi × Bj
+ (11)
+dxi
+dt = vi (12)
+14Modelling Simul. Mater. Sci. Eng. 30 (2022) 083001 Topical Review
+where mi and qi are the mass and charge of ith particle. The sum includes the electric and magnetic fields generated by each of jth particle as well as the external laser field at the position of
+ith particle. Given that the initial coordinates and velocities as well as the internal and external electromagnetic fields are known, the numerical solution of these equations provides the
+spatio-temporal evolution of the charged particles. There are still some developments relevant
+to the direct PP algorithm. A novel and efficient subdivision method was proposed to port the
+N-body simulation to the graphical processor units (GPUs) [126]. A Coulomb collision model
+suitable for implementation into the PP algorithm was also recently developed [127].
+2.3.2. Particle-in-cell method. The widely used approach to perform the kinetic simulations
+of laser–plasma interactions is the PIC method [128, 129]. The physics fundamentals of the
+PIC method are only described in this section. The technical details on the implementation of
+numerical discretization schemes can be found in the literature [130–132]. The PIC method
+that is based on the Vlasov theory [103] simulates the motion of a large number of charged
+particles Ns in a plasma in a way that the distribution function can be built in time and space
+from the particle statistics as
+fs(x, v, t) = 	
+Ns
+i=1
+wiS(x − xi(t))Sv(v − vi(t)) (13)
+where wi is the weight of ith particle of species s, S(x) and Sv(v) are the particles’ spatial
+and velocity shape functions. Thus, the ‘size’ of particles in the PIC method is represented by
+the shape functions. The velocity shape function is usually approximated by the Dirac’s delta
+function [133] while the b-splines are used for the spatial shape function [134]. The PIC method
+involves only a few approximations and it is well suitable for performing the full kinetic, nonrelativistic or relativistic simulation of laser–plasma interactions. It is not possible to model a
+real number of ions and electrons in a laser-produced plasma on the initial stages with nearly
+solid density. For a typical volume of solid material with density of electrons ∼1030 m−3 and
+a length scale of 10 μm (volume ∼103 μm3 = 10−15 m3), the number of electrons is ∼1015
+that is beyond the memory capacity of many modern computers for storing the coordinates,
+velocities, and other quantities of particles. The plasma is therefore treated as a collection of ion
+and electron macro-particles representing a large number of real particles [21]. Macro-particles
+have the same charge Q to mass M ratio Q/M = qi/mi and move along the same trajectories
+as the real particles following the characteristics of the Vlasov equation. The macro-electrons
+and macro-ions in a plasma interact and move under the force of electromagnetic and laser
+fields. In the fully kinetic PIC modeling both macro-electrons and macro-ions are treated as
+mobile, discrete particles. In the PIC approach like in the Vlasov model, the focus is mainly
+on the collective behavior of the plasma by neglecting the collisions. Therefore, the direct
+short-range interactions between macro-particles are eliminated. Instead, a grid imposed on
+the spatial dimensions of the computational domain is used to represent the electromagnetic
+fields which are approximated at grid nodes. The charged macro-particles interact through the
+electromagnetic fields which are usually evaluated on an Eulerian (stationary) orthogonal grid.
+A schematic of the PIC method is illustrated in figure 8.
+The computational domain is initially filled by macro-particles with their positions and
+velocities sampled from a distribution function. The PIC scheme involves a loop with five
+steps (figure 8). First, the macro-particle positions and velocities are used to determine the
+electric charge and electric current density in the nodes of grid cells. Second, using these
+charges and currents the electric and magnetic fields are calculated at grid nodes by solving the
+15Modelling Simul. Mater. Sci. Eng. 30 (2022) 083001 Topical Review
+Figure 8. Flowchart of the PIC method.
+Maxwell equations (equations (5)–(10)). Third, the values of fields are interpolated at macroparticle positions and forces acting on macro-particles are determined. Fourth, new positions
+and velocities of the macro-particles are calculated according to equations (11) and (12). Fifth,
+the collisions between macro-particles, the absorption of macro-particles on boundaries and
+other surfaces (for example, dust grains), and the production of macro-particles due to the ionization processes are taken into account. This last step is not included in many applications of
+the PIC codes. For example, the collisions become unimportant at high laser intensities and
+the plasma can be treated as collisionless. The procedure is then repeated for each time step. In
+this way, the charged macro-particles move in the computational domain and interact with the
+grid fields. The relationship between the quantities at a grid node and macro-particle locations
+is modeled using high order shape functions [104]. The discretization scheme and solver are
+required for Maxwell’s equations (field solver) to be solved for the electromagnetic fields on
+a spatial mesh using the charges and currents at grid nodes as sources. The other discretization scheme and solver are needed to solve the Newton–Lorentz equations (particle pusher)
+in order to advance the macro-particles in time and space under the effect of the electric and
+magnetic fields and to evaluate the charges and currents at grid nodes that are used then in the
+field solver.
+2.3.3. Numerical algorithms used in the PIC approach. The finite-difference timedomain (FDTD) discretization on a Yee staggered grid is used to solve the Maxwell’s
+equations (5)–(10) using the field solver [135]. The electromagnetic fields are updated at both
+the half and full time-steps. First, the fields are advanced one half time-step from n to n + 1/2
+with the current then updated on full time-step n + 1 by a particle pusher. Second, the fields are
+updated from n + 1/2 to n + 1. The Newton–Lorentz equations (11) and (12) are discretized
+using the finite difference leapfrog scheme [129] that requires a small number of operations
+and insignificant computer memory. The Boris algorithm (the particle pusher) [136] is usually
+implemented to solve equations (11) and (12) separately for the velocity of a particle in the E
+field and the rotation of a particle about the magnetic field B. The E and B fields are used at
+half time-step n + 1/2. The positions of particles are calculated at full time-steps n + 1 and
+velocities at half time-step n + 1/2. The technical details of the Yee and Boris algorithms are
+well described in [104].
+16Modelling Simul. Mater. Sci. Eng. 30 (2022) 083001 Topical Review
+In comparison to the Vlasov–Maxwell models, the PIC algorithm greatly reduces the computing time allowing to complete the most demanding simulation with ∼109–1010 macroparticles in several days. This great speedup is due to the limited spatial resolution imposed
+by a grid, so that the wavelengths in a plasma shorter than the cell size cannot be resolved. It
+should be emphasized that the dominant computational cost of grid-based PIC algorithms is
+roughly proportional to the number of particles in physical volume and simulation time [137].
+The computational performance can be enhanced using parallelization [138]. For example, the
+vectorization strategy implemented in the PIC code Smilei [139] takes advantage from the
+optimization of particle’s projection, push, deposition operators and an efficient sorting of the
+particles [140]. These vectorized operations have accelerated the three-dimensional PIC simulations by a factor of 2 with 256 particles per cell. The PIC simulations produce the numerical
+noise due to the limited number of macro-particles resulting in unphysical heating [141] and
+have the difficulty to resolve the energetic tail of the phase-space distribution function. The
+space grid should also be fine enough to resolve the Debye length in order to avoid artificial
+numerical heating.
+Recent advances in development of PIC algorithms and codes [104] include (1) general
+weighting scheme for computing the exact charge density in cells; (2) Monte Carlo collision (MCC) models; (3) short range Coulomb collision models for macro-particles in cells;
+(4) excitation and ionization; (5) secondary emission due to electron and ion impact; (6) filtering schemes to reduce numerical noise; (7) radiation transport models; and (8) QED radiation
+emission. Some of recent developments in the collision, ionization, and QED models and findings are highlighted below. At high densities and low temperatures, the effect of collisions
+should be included in an PIC algorithm. A binary collision models based on Rutherford scattering of pairs of particles located in the same cell are implemented in the majority of PIC
+codes [104]. In the stochastic MCC model, the colliding particles are selected randomly. The
+event of binary collision is described by the cross section defining the probability of collision,
+velocities of particles, plasma density, and the length of time step. Some modern advances in
+accounting for collisions in PIC algorithms involve (1) implementation of the multi-species,
+non-linear Coulomb collision operator based on the moment approach [142]; (2) null MCC
+approach avoiding the calculation of pairwise collisions and trigonometric functions [143];
+and (3) an efficient, massively parallel GPU implementation of the PIC method with MCC
+algorithm [144]. Ionization of electrons in ultrafast laser–plasma interactions was observed to
+become important in several processes such as defocusing of laser light and plasma mirrors
+[104]. The models of multi-photon, tunneling, potential energy barrier-suppression ionization,
+and electron impact ionization are commonly implemented in computer codes treating how
+electrons ionize in the intense laser field and due to collisions. The transport and energy deposition of an intense proton beam in solid material was investigated using a PIC code with
+the MCC model [145]. This study has included the proton–nucleus, proton-bound-electron,
+and proton-free-electron collisions as well as the collisional ionization, electron–ion recombination, and the depression of the ionization potential. A laser envelope model was recently
+proposed for numerical modeling of laser tunneling ionization in PIC codes that requires significantly reduced computational resources [146]. The effects of ion–ion collisions, ion–electron
+collisions, and electric field charged-particle interactions were taken into account in the recent
+PIC simulation of the formation and structure of a collisional shock wave in a fully ionized
+plasma [147]. Super-intense laser pulses (>5 × 1022 W cm−2) can induce the nonlinear QED
+processes such as emission of gamma-rays and production of electron–positron pairs. The
+change in the absorption of laser energy by electrons that is coincident with the onset of
+QED effects have been predicted and verified using PIC simulations [148]. The Maxwell’s
+equations along with the kinetic equations for electrons, positrons, and gamma photons have
+17Modelling Simul. Mater. Sci. Eng. 30 (2022) 083001 Topical Review
+to be solved numerically using QED-PIC codes [149]. Creation of QED photon jets [150], generation of coherent emission from QED cascades with properties consistent with pulsar radio
+emission [151], and signatures of collective pair plasma effects in QED cascades [152] have
+been predicted. Finally, many parallel schemes are implemented to speed up the PIC simulations on multi-processor computing systems. The high-performancePIC codes such as EPOCH
+[104], LSP [153], Warp-X [154] and Smilei [139] are well developed and can be run on multiprocessor architectures. A comparison of EPOCH, LSP, and WarpX codes in application to the
+problem of laser-driven ion acceleration was recently reported [155].
+2.4. Results of kinetic modeling based on PIC models
+2.4.1. Expansion of plasma plume into a vacuum. The ablation of material from the solid
+surface results in a plasma plume that expands into vacuum or ambient gas [4]. The dynamics
+of plume expansion and physical processes occurring in the expanding plasma are the focus of
+current research [156–158]. The fully kinetic and hybrid PIC simulations of the expansion of
+a plasma plume composed of H+, Ar+, and Xe+ ions and electrons into a vacuum are recently
+performed [159]. The ions were treated using the realistic ion-to-electron mass ratios. The
+electrons were considered as an isothermal fluid in the hybrid PIC model. The unperturbed,
+quasi-steady expansion, self-similar expansion, and electron regions were identified within the
+plume structure. The potential isocontours and the electric field vectors are shown in figure 9
+for already well developed expansion of a plasma plume.
+The electric potential as well as the plasma density are nearly constant in the unperturbed
+region outlined by a black dash line. It was identified as the first Mach line in the expanding
+plume. The quasi-steady expansion region is confined between the first Mach (black dash)
+and white solid lines. It develops due to the interaction between a plasma plume expanding in
+forward direction and a rarefaction wave propagating in backward direction. The quasi-steady
+region ends at a point (white line) where the potential starts to decrease sharply. A self-similar
+expansion region with a linear decrease of the potential is located between the white and green
+lines. In this region a rarefaction wave propagates inward toward the unperturbed plasma. The
+green line delineates the ion front. The region in front of the green line contains the electrons
+of very low density. The electrostatic force created by the electrons at the ion front accelerates
+the propagation of the ions into a vacuum. The electron dynamics in a plasma is found to be
+strongly anisotropic with highly non-equilibrium distribution of temperature in the forward
+and transverse (lateral) direction of an expanding plume.
+2.4.2. Electron acceleration. The electrons in an under-dense plasma can be accelerated by
+an intense fs laser pulse to relativistic energies [104]. The population of fast (hot) electrons
+is created. The physics of laser wake-field acceleration (LWFA) mechanism of electrons has
+been well investigated experimentally and computationally [160–163]. A plasma electron density wave with a phase velocity slightly lower than the speed of light is created in the wake
+of the laser beam. The space charge is formed due to the separation of heavy ions and light
+electrons expelled transversely by the ponderomotive force from regions of high laser intensity. The electrons are then injected back into a plasma bubble due to the developed electric
+field and accelerated to the energies with tens to hundreds of MeV. The other mechanism
+called the direct laser acceleration (DLA) becomes dominant for longer (1 ps) and higher
+intensity (>1018 W cm−2) laser pulses [164]. The laser light directly accelerates the electrons
+within a developed ion channel through the Lorenz force. The effects of transverse electric and
+quasi-static magnetic fields in a plasma channel on the DLA electron acceleration were studied
+experimentally and complemented by the 2D PIC simulations using the EPOCH code [164].
+Figure 10 illustrates 2D color maps of the laser intensity (figures 10(a)–(c)), electron density
+18Modelling Simul. Mater. Sci. Eng. 30 (2022) 083001 Topical Review
+Figure 9. The normalized electric potential isocontours at tωpi = 50 from the full PIC
+simulation for (a) H+, (b) Ar+, (c) Xe+, and hybrid PIC simulation (d). The electric field
+vectors are yellow arrows. Reprinted (figure) with permission from [159], Copyright
+(2018), by the American Physical Society.
+(figures 10(d)–(f )), and phase space density (figures 10(g)–(i)) at time 0.75 ps. The laser pulse
+with wavelength of 1.053 μm, duration of 1.0 ps, linearly polarized in the y-direction and
+propagated along the x-direction in a under-dense hydrocarbon plasma was used in the PIC
+modeling. It is observed that the electrons are pushed along the x-direction of laser pulse propagation forming a plasma channel. The moderate acceleration, moderate filamentation, and
+transverse break-up of channel are illustrated in figures 10(d)–(f ) for the electron densities of
+0.01ncrit,0.02ncrit and 0.1ncrit, respectively. The DLA of electrons has produced a beam with
+energies up to 505 MeV. The accelerated electrons have generated a strong magnetic field that
+is found to play an important role along with the transverse electric field in the confinement
+and acceleration of electrons in a plasma channel.
+19Modelling Simul. Mater. Sci. Eng. 30 (2022) 083001 Topical Review
+Figure 10. PIC snapshots of the laser intensity (a)–(c), electron density (d)–(f ), and
+phase space density (g)–(i) for three different plasma densities at t = 0.75 ps. Reproduced from [164]. CC BY 4.0.
+Figure 11. The propagation of shocks in a plasma slab composed of protons (rows 1, 2)
+compared to that of 0.5ne protons and C6+ ions (rows 3, 4). Reproduced from [165] ©
+IOP Publishing Ltd. All rights reserved.
+2.4.3. Laser-driven collisionless shock. The 2D PIC simulations have been performed for
+exploring the propagation of a laser-driven collisionless shock in a multi-species plasma composed of electrons, protons, and ionized carbon ions [165]. The carbon ionization state, relative
+fraction of ions, and ratio of downstream to upstream plasma density have been varied. The
+comparison of shock propagation in a plasma slab composed of protons to that in a mixture of
+protons and carbon ions with an equal charge density is shown in figure 11. The ion phase-space
+distribution function (figure 11 (rows 1, 3)) and the electric field and ion densities (figure 11
+(rows 2, 4)) are shown at different times as the shocks form and reflect protons or carbon ions.
+Double shocks and several stages of ion acceleration are observed in a plasma slab with
+multiple ion species. It was found that two shocks can propagate simultaneously with different
+20Modelling Simul. Mater. Sci. Eng. 30 (2022) 083001 Topical Review
+Figure 12. The distributions of ion (z < 0) and electron (z > 0) densities at 300 fs.
+Reprinted from [155], with the permission of AIP Publishing.
+velocities. The ions are accelerated, trapped and heated twice by each shock. To account for
+these effects the standard collisionless electrostatic shock theory where ions are treated as a
+single fluid was modified to include a second ion fluid. The ratio of the velocities of two shocks
+is found to be approximately given by the square root of the inverse charge-to-mass ratio of
+the heavy ion. It is concluded that the separation of ion species with steep density profiles are
+needed in a plasma slab in order to form the double shock.
+2.4.4. Ion acceleration. The interaction of fs laser pulse with a thin solid film results in the
+production of energetics ions. The radiation pressure acceleration (RPA) and target normal
+sheath acceleration (TNSA) mechanisms have been extensively investigated [166–172]. In the
+RPA case, the ponderomotive force of circularly polarized laser pulse pushes the electrons into
+an over-dense plasma and the ions are accelerated by an electrostatic field generated at the
+plasma front. In the TNSA case, energetic (hot) electrons produced by a laser pulse penetrate
+on the other side of an over-dense plasma layer and create a sheath layer with a strong electrostatic field that accelerates ions. The ion acceleration induced by a laser pulse with intensity of
+1020 W cm−2 was modeled using three different 2D–3V PIC codes EPOCH, LSP, and WarpX
+[155]. The distributions of electron and ion densities were compared. The used laser parameters
+are wavelength of 800 μm, spot side of 3 μm FWHM, and pulse duration of 30 fs FWHM. The
+linearly polarized laser light in the y-dimension was normally incident along the x-direction
+(from top) on the target that is 1 μm thick in the x-direction and 20 μm long in the z-direction.
+The target film is composed of ionized hydrogen at density of ∼5ncrit. The highest order shape
+functions for macro-particles available in these PIC codes were used for ion acceleration simulations. The 2D electron and ion density distributions at 300 fs are shown in figure 12 using
+the logarithmic color scale.
+The shapes of density distributions are found to be qualitatively similar. However, variations in the shape of high energy tails and some differences in the expanded density can be
+noticed. The total field, electron, and proton energies as a function of time from three codes
+were compared throughout the simulations and found to be in very good agreement. A good
+agreement is also found between the proton energy spectra produced by each of PIC codes at
+300 fs. The maximum proton energy is around ∼21 MeV.
+21Modelling Simul. Mater. Sci. Eng. 30 (2022) 083001 Topical Review
+3. Hydrodynamic models of laser-produced plasmas
+Several hydrodynamic approaches of different level of accuracy have been developed over
+years for predicting the plasma plume expansion under the conditions of ultrafast laser ablation
+of materials [173–175]. Due to the advantage in computational speed the fluid-based models
+are widely used for simulations of laser–plasma interactions. The fluid simulations are suitable at high densities of plasmas produced by ns-laser pulses with relatively low intensities
+(∼1015 W cm−2) when non-local particle kinetics is not important due to the frequent collisions between plasma particles. However, the hydrodynamic approach has some limitations. In
+the process of intense fs-pulse laser–plasma interaction, an assumption of LTE and Maxwellian
+distribution of the velocities can become invalid. Non-local phenomena such as the generation
+of energetic (hot) electrons can occur that cannot be described by fluid equations. Relationship between the kinetic Vlasov equation and the macroscopic hydrodynamics equations,
+two-fluid and two-temperature magnetohydrodynamic Navier–Stokes equations and their simplifications, models of relevant physical processes, and some examples of the hydrodynamic
+modeling of laser-produced plasmas are presented in this section.
+3.1. Two-fluid and two-temperature equations
+3.1.1. Relation to kinetic Vlasov model. In a long time due to the collisions between particles,
+the plasma approaches the thermodynamic equilibrium. In the equilibrium state, the plasma
+can be described by a simplified fluid model. The two-fluid equations can be derived directly
+from the Boltzmann equation (2) by evaluating the first three velocity moments of the distribution function fs(x, v, t). This leads to the macroscopic quantities such as number density,
+mean velocity, and pressure or kinetic energy averaged over the velocity space of sth specie.
+The details of taking the moments of the distribution function in the velocity space by multiplying fs by various powers of v and integrating over velocity are given in [176] and not
+provided in this review. Applying unity, momentum, and kinetic energy multiplayers to the
+Vlasov equation (3) and integrating it in the velocity space with subsequent implementation
+of the moments, the two-fluid continuity, momentum, and energy equations can be derived
+for each specie. The phase-space distribution function fs(x, v, t) that is ‘integrated out’ of the
+velocity dependence becomes a Maxwellian distribution function. The two-fluid model for
+laser-produced plasma involves the coupling of conservation laws of mass, momentum, and
+energy with the Maxwell equations (5)–(10) which describe the evolution of electric and magnetic fields. All the hydrodynamic and magnetic quantities are treated as a continuous functions
+of time and space coordinates.
+3.1.2. Two-fluid and two-temperature magnetohydrodynamic Navier–Stokes equations. The
+plasma is considered as composed of two different fluids, the electrons and the ions. The electron temperature is not equal to the ion temperature on the initial stage after the absorption of
+fs-laser pulse. The two-fluid, two-temperature Navier–Stokes system of the conservation of
+mass density, momentum, and energy for species s (s = e for electrons and s = i for ions) can
+be written in an Eulerian frame of reference as [177, 178]
+∂ρs
+∂t
++ ∇· [ρsus] = 0 (14)
+∂(ρsus)
+∂t
++ ∇· [us(ρsus)] + ∇Ps + ∇· Ts = Rs + Fs (15)
+22Modelling Simul. Mater. Sci. Eng. 30 (2022) 083001 Topical Review
+∂
+∂t
+[ρsEs] + ∇· [us(ρsEs)] + ∇· [usPs] + ∇· [Ts · us]
+= Fs · us −∇· Ks +Ωs + Qs (16)
+where ρs(r, t) and us(r, t) are the mass density and velocity vector of plasma species at position
+r(x, y,z) and time t, Ps(r, t) is the species pressure, Rs is the net frictional drag force due to
+collisions of one type of species s with another type of species s (for example, e–i collisions),
+Fs(r, t) is the volume force acting on the plasma species such as gravity or electromagnetic
+force. For example, the Lorentz force Fs = qsE + Js × B includes the effects of electric field
+E(r, t) and magnetic field B(r, t), where Js(r, t) is the electric current density due to the transport
+of species charges in the plasma and qs is the electric charge density of species. Any other force
+acting on the bulk volume of plasma can be also included into Fs(r, t). The stress tensor Ts(r, t)
+can be represented by Newton’s law as
+Ts = −ηs
+
+
+
+∇us + (∇us)
+T 
+− 2
+3
+(∇· us)I
+
+(17)
+where ηs is the dynamic viscosity of species and I is the identity tensor. The equation of energy
+conservation (16) involves the total energy Es = εs + us
+2/2 that is the sum of the internal and
+kinetic energy of the plasma species εs and us
+2/2 per unit mass, respectively. The rate of work
+done by the pressure forces Psus, volume forces Fs · us, viscous forces ∇· (Ts · us), and heat
+conduction ∇· Ks = −∇ · (κs∇Ts) are taken into account in the energy equation (16). Here
+Ts is temperature and κs is heat conduction coefficient of species. The heat generated due
+to collisions is given by term Ωs. The external source of heat generation Qs due to the laser
+light absorption by the electrons can be also included. Depending on the type of the external energy source Qs, one or both species can absorb the energy and then exchange the heat
+among them. More terms can be incorporated into equations (15) and (16) in order to include
+the additional physics processes. In the case of inviscid and isothermal flows (Ts = 0 and
+Ks = 0), Navier–Stokes equations (14)–(16) simplify by reducing to Euler’s equations. The
+hydrodynamic model assumes the LTE with Maxwellian distribution of the velocities. The
+LTE assumption is violated in the relativistic regime at high laser intensities (>1018 W cm−2)
+when a fraction of hot electrons is generated and the kinetic Vlasov or PIC approaches are
+needed for their description. The equations of state relating ρs, Ps, Ts and εs is needed to close
+the Navier–Stokes system. The knowledge of the temperature dependence of heat conduction
+κs and dynamic viscosity ηs is also required. The geometry of a computational domain with a
+mesh is then set and the initial and boundary values of all hydrodynamic quantities are defined.
+The Navier–Stokes equations (14)–(16) are then discretized on the mesh resulting in the system of algebraic equations and this system of linear equations is solved using the numerical
+methods.
+When the expanding fluid or vapor converts to the plasma state, the hydrodynamic
+equations (14)–(16) should be coupled to the Maxwell equations (5)–(8), since the electromagnetic forces start to influence the plasma flow. Maxwell equations (5)–(8) modified to
+account for the constitutive (macroscopic) properties of a bulk plasma can be written in SI
+system of units as [179]
+∇× E = −∂B
+∂t (18)
+23Modelling Simul. Mater. Sci. Eng. 30 (2022) 083001 Topical Review
+∇× H = J +
+∂D
+∂t (19)
+∇· D = ρc (20)
+∇· B = 0 (21)
+where D is the electric flux density (electric induction or displacement), H is the magnetic field
+strength, J = 
+sJs = sqsus = sesnsus = e(Ziniui − neue) is the total current density and
+ρc = 
+sqs = sesns = e(Zini − ne) is the total charge density calculated by the summation
+over ion (s = i) and electron (s = e) species, ns = ρs/ms is the species number density, ms is
+the mass of particle s, ei = Zie and ee = −e are the ion and electron charges, where Zi is the
+atomic number of species ion and e is the elementary charge. The quantities J and ρc are related
+by the electric charge conservation law
+∂ρc
+∂t
++ ∇· J = 0 (22)
+and considered as the source of E, D, H, and B electromagnetic fields. In order to solve the
+Maxwell equations (18)–(21) in a bulk plasma with charge and current sources, three additional
+equations, known as the constitutive equations, are required
+D = ε0εE (23)
+B = μ0μH (24)
+J = σE (25)
+where ε is the relative permittivity of plasma, μ is the magnetic permeability of plasma. The
+values of ε and μ quantities depend on the composition of plasma and they can be functions
+of time, space, density, temperature, etc. In the case of μ = ε = 1 and using μ0ε0 = 1/c2, the
+macroscopic Maxwell equations (18)–(21) are reduced to a microscopic version of Maxwell
+equations (5)–(8). The electric and magnetic fields E and B generate the electromagnetic force
+Fs on each species that enters into the momentum and energy hydrodynamic equations, thus
+coupling the systems of hydrodynamic and Maxwell equations. The electromagnetic fields
+can be used to calculate the electromagnetic energy density and the flux of the electromagnetic
+energy as
+qEM = 1
+2
+(E · D + H · B) (26)
+ΦEM = E × H. (27)
+The conservation of electromagnetic energy in a medium with continuous distribution of
+charge and current is described by a continuity equation (Poynting theorem)
+∂qEM
+∂t
++ ∇· ΦEM = −J · E. (28)
+The term on the right-hand side of this equation describes the rate of work per unit volume
+done by the electromagnetic fields.
+24Modelling Simul. Mater. Sci. Eng. 30 (2022) 083001 Topical Review
+3.1.3. Simplifying Navier–Stokes equations. The two-fluid, two-temperature equations are
+complicated and difficult to solve numerically. On fs timescale, the ultrashort laser pulse transfers the energy to the electrons, leaving the atoms in their initial positions during a pulse and
+longer times required for the collisional transfer of the energy from the hot electrons to the cold
+atoms. During this time the temperature of electrons Te can be higher by orders of magnitude
+compared to that of ions Ti. This is because the relaxation time for electron–ion collisions is
+much greater (>15 ps [100]) than the duration of fs-laser pulse and the heat capacity of electrons is much lower than that of lattice atoms. The following assumptions are usually used
+to simplify the system of Navier–Stokes equations (14)–(16): (1) the laser energy is only
+absorbed by the electrons meaning that the external source term Qe is non-zero in the electron energy equation, but Qi = 0 in the ion energy equation; (2) the electron–ion collisions
+are described by the term γ(Te − Ti), which is introduced in both the electron and ion energy
+equations. Here γ is the electron–lattice coupling factor. Under these assumptions the twofluid, two-temperature equations (14)–(16) can be written explicitly for electrons and ions as
+follows
+∂mene
+∂t
++ ∇· [meneue] = 0 (29)
+∂mini
+∂t
++ ∇· [miniui] = 0 (30)
+∂(meneue)
+∂t
++ ∇· [ue(meneue)] + ∇Pe + ∇· Te = Rei + Fe (31)
+∂(miniui)
+∂t
++ ∇· [ui(miniui)] + ∇Pi + ∇· Ti = Rie + Fi (32)
+∂
+∂t
+[meneEe] + ∇· [ue(meneEe)] + ∇· [uePe] + ∇· [Te · ue]
+= Fe · ue −∇· Ke + Qe − γ(Te − Ti) (33)
+∂
+∂t
+[miniEi] + ∇· [ui(miniEi)] + ∇· [uiPi] + ∇· [Ti · ui]
+= Fi · ui −∇· Ki + γ(Te − Ti) (34)
+where ρs = msns was used. These two-fluid equations are coupled to the Maxwell equations
+through Fe and Fi Lorentz forces. The expressions for Rei = −Rie can be found in reference
+[180].
+The hydrodynamic motion is insignificant during a fs pulse duration. It is reasonable to
+assume that the solid density of material remains unchanged and the velocity of hydrodynamic flow is negligible. Therefore, during this short period of time the ion–electron system
+is described by the two energy equations (33) and (34). Assuming ue = 0 and ui = 0 in the
+Navier–Stokes equations (29)–(34) the two-temperature equations can be derived
+meneCe
+∂Te
+∂t = ∇· (κe∇Te) + Qe − γ(Te − Ti) (35)
+miniCi
+∂Ti
+∂t = ∇· (κi∇Ti) + γ(Te − Ti) (36)
+25Modelling Simul. Mater. Sci. Eng. 30 (2022) 083001 Topical Review
+where εs = CsTs was used with Ce the specific heat capacity of electrons and Ci the specific
+lattice heat capacity, Qe represents the laser source term, and γ(Te − Ti) describes the energy
+transfer rate from electrons to ions. These two equations form the so-called TTM that is widely
+used for studies of the ultrafast laser–solid interactions [99, 174, 181, 182]. The specific heat
+capacities of species Ce(Te, ne) and Ci(Ti, ni) depend on temperature and number density. Also
+the heat conduction coefficients κe and κi, and electron–lattice coupling factor γ are temperature dependent [36, 81]. The additional terms such as the energy loss due to electron escape
+and the energy loss due to lattice removal (latent and sensible heat) can be included.
+3.1.4. Models of physical processes. The physics models are needed in the Navier–Stokes
+equations to describe the mechanisms of the absorption of laser energy by the electrons and
+the electron-to-lattice energy transfer [183].
+Gaussian distribution in time and 3D space is used to describe the power density of an
+ultrashort laser pulse inside the bulk material [100, 184]
+S(z,r, t) = F
+√2πσ
+1 − R
+α
+exp
+−|z − z0|
+α
+
+exp
+−r2
+r2
+0
+
+exp
+−(t − t0)
+2
+2σ2
+
+(37)
+where F is the laser fluence, σ is the standard deviation of the Gaussian profile, R(t,r) is the
+reflectivity of material, α(t,r,z) is the laser penetration depth,r = (x − x0)
+2 + (y − y0)2
+, x0,
+y0 and z0 are the coordinates of the center of the laser beam on the surface, r0 is the distance
+from the center of laser spot at which the intensity drops to 1/e2 of the maximum intensity, t0
+is the time moment of peak laser intensity. The laser fluence F can be expressed through the
+laser peak intensity as
+I = 2F
+√
+ln 2/
+
+tp
+√π
+ (38)
+where tp is the pulse duration related to σ as tp = 2σ
+√2 ln 2. The time and space dependent
+reflectivity and penetration depth of laser light can be determined using different physics models. The energy source Qe due to laser light absorption by the electrons is then calculated as
+Qe = α(t,r,z)I(t,r,z)
+ne(t,r,z) . (39)
+The electron–lattice coupling factor γ can be expressed as [185–187]
+γ = π2menec2
+6τeTe
+. (40)
+It depends on temperature Te(t,r,z) and number density ne(t,r,z) of electrons which are
+functions of time and space coordinates, free electron relaxation time τe(Te) which is a function
+of Te, and speed of sound c in bulk material. The evolution of number density ne(t,r,z) of
+generated free electrons through the impact ionization and photoionization mechanisms can
+be computed using an expression derived from the Fokker–Planck equation.
+3.2. Examples of hydrodynamic modeling
+3.2.1. Expansion dynamics of plasma plume into an ambient argon gas. The temporal and
+spatial evolution as well as the shockwave structure of laser-produced plasma plumes during
+their expansion into a background gas are of interest in many engineering applications. The
+expansion of an aluminum plasma produced by a fs-laser pulse into a background argon gas
+26Modelling Simul. Mater. Sci. Eng. 30 (2022) 083001 Topical Review
+Figure 13. 2D contour plots of pressure in the fs-pulse produced plasma plume expanding in background argon gas at 1 atmosphere for different time moments. Reprinted from
+[96], with the permission of AIP Publishing.
+at 0.5 and 1 atmosphere was studied experimentally using shadowgraphy and fast-gated imaging techniques as well as hydrodynamic modeling [96]. This early hydrodynamics model was
+based on the Navier–Stokes equations closed by the perfect gas equation of state and describing
+compressible flows. The effect of viscous dissipation and heat transfer are taken into account
+in this fluid model. The position of the shock-wave front measured in shadowgraphy and computed from the hydrodynamic model was compared and found to be in a good agreement.
+The computed 2D distributions of pressure, temperature, density, and velocity fields have provided very useful insights into the expansion dynamics and shockwave structure in fs-pulse
+ablated aluminum plumes. The 2D color maps of the pressure field are shown in figure 13
+for different time moments. A large jump of pressure is seen at the front of expanding plume
+with development of a rarefaction region behind a shock. The pressure becomes lower than
+background argon pressure of 0.1 MPa at time >500 ns. At times <1000 ns, the shock-front
+pressure is significantly higher in the forward direction of plume expansion (y-coordinate).
+However, the pressure is uniformly distributed over the entire shock front at time of 2000 ns.
+The shape of plume becomes nearly spherical at time of 2000 ns due to its interaction with
+a background argon gas. The shockwave structures are not observed inside the fs-generated
+plume during its expansion in contrast to the ns-generated plume where the strong external
+and internal rarefaction shocks as well as many transmitted and reflected shocks were identified
+[188].
+27Modelling Simul. Mater. Sci. Eng. 30 (2022) 083001 Topical Review
+Figure 14. 2D color maps of UO2 number density at different times. Reprinted from
+[105], with the permission of AIP Publishing.
+3.2.2. Dynamics of uranium plasma plume in oxygen atmosphere. The analysis of laserproduced plasma plumes of special nuclear materials in reactive environments is of great
+interest for standoff detection of elemental composition and nuclear forensics. Along with
+the plume expansion, the kinetics and chemical reactions between various species have to be
+considered in the fluid model. The 2D modeling of the early stage expansion of fs-laser pulse
+produced uranium plasma plume into a reactive oxygen atmosphere was performed [105]. This
+2D compressible fluid model included additionally the chemical reactions between uranium
+and oxygen atoms with 172 reaction channels and 30 various species. The mass conservation
+equations for different species characterized by the specific rate of their production in the fluid
+mixture were used. However, the fluids in this hydrodynamic model were treated as inviscid.
+The heat and species mass diffusion was also not taken into account. Both spatio-temporal
+evolution and chemical composition of laser-produced plasma was studied. The fields of temperature and Mach number were analyzed for different time moments. The number density
+of various chemical species such as U, UO, UO2, UO3, O, O2,U+, UO+, UO2
++, UO3
+−, and
+free electrons in a plasma plume was investigated at various times. For example, 2D color map
+of uranium dioxide UO2 concentration in a plasma plume is shown in figure 14 at different
+times. At early times <∼2.5 μs, the number density of UO2 in the core of expanding plume is
+very low due to lack of O2 in this region. The concentration of UO2 is higher by 5 orders of
+magnitude at the front edge of plume in a thin layer that broadens with time. The formation of
+UO2 with higher rate in the core of plume takes place at later times (>∼5 μs) due to the effect
+of turbulent flow that spreads UO2 throughout the plume. The overall dynamics of a uranium
+28Modelling Simul. Mater. Sci. Eng. 30 (2022) 083001 Topical Review
+Figure 15. Schematics of surface topographies and ablation processes upon irradiation
+of the metallic surface by multiple laser pulses of sub-, near-, and above-threshold fluence. Reprinted (figure) with permission from [97], Copyright (2019) by the American
+Physical Society.
+plasma plume generated by fs-laser pulse in a reactive oxygen environment is found to be characterized by the following features: (1) propagation of a strong supersonic shock with complex
+structure of internal shocks inside a plume; (2) production of free electrons due to the U + O
+associative ionization reaction; (3) several layers of uranium oxides with UO and UO2 located
+at the core of atomic and ionic uranium plasma and UO3 confined at the cooler outermost edge
+of expanding plume; (4) turbulent flow of uranium oxide layers near the interface between
+target and plume; (5) development of Richtmyer–Meshkov and Rayleigh–Taylor instabilities
+across both core-oxide layer and oxide-atmosphere interfaces with gradients of mass density.
+3.2.3. Evolution of metallic surfaces irradiated by ultrashort laser pulses. The surface of metals irradiated by fs laser pulses undergoes the topography modifications such as material
+swelling and expansion, formation of nano-cavities, development of ripples, periodic and aperiodic nanostructures. Single-pulse and multi-pulse laser irradiations of metals can fabricate
+nanostructures on the surface with unique physical and mechanical properties. The variety of
+physical phenomena such as material spallation, melting, capillarity or so-called Marangoni
+effects, evaporation, and plasma plume expansion take place depending of the laser fluence.
+The multi-physics model that couples the electromagnetic and hydrodynamic processes was
+developed and applied to study the evolution of the metallic surface irradiated by multiple
+fs laser pulses of sub-, near-, and slightly above-threshold ablation fluence [97]. This model
+combines the compressible Navier–Stokes equations, TTM equations for describing the electron–ion energy exchange, and Maxwell equations. The Maxwell equations are solved first
+29Modelling Simul. Mater. Sci. Eng. 30 (2022) 083001 Topical Review
+using the FDTD method to determine the energy deposition by laser light into a metal target.
+The TTM equations are then solved to evaluate the electron and ion temperature. The compressible Navier–Stokes equations are finally solved in Eulerian frame to predict the hydrodynamic
+evolution of melt and vapor/plasma. The temperature-dependent dynamic viscosity, heat conduction, electronic and ionic pressure contributions are taken into account. The evolution of
+the surface relief under the number of applied laser pulses of sub-, near-, and above-threshold
+fluence is illustrated in figure 15.
+With increasing the laser fluence the subsurface cavitation, formation of a micro-void below
+the surface, or thermal ablation of metal (lattice density snapshots at the bottom) are caused
+by a single (first) pulse. The second pulse of various fluence results in local cavity-induced
+field enhancement, spallation ablation, or thermal ablation (absorbed energy snapshots). The
+surface nano-roughness and ripples are produced by multiple laser pulses. Modification of the
+shape of the ripples due to enhanced absorption, cavitation, and thermal diffusion results in the
+nanostructure regulation of surface topography. The results of this work provide insights into
+the laser ablation of metal targets and fabrication of periodic and aperiodic nanostructures on
+the surface of metals.
+4. Molecular dynamics models
+The microscopic details of the laser-induced non-equilibrium phase transformations can be
+investigated using the atomistic MD modeling [35, 189, 190]. The MD results can provide
+great insights into the mechanisms of atomistic level phenomena taking place during the
+laser–solid interactions. The primary limitations of MD approach are (1) proper choice of the
+inter-atomic potentials; (2) relatively small number of atoms in the MD box that can be simulated; (3) relatively short length (hundreds of nanometers) and time (less than nanosecond)
+scales. The classical MD method, TTM-MD and MSM-MD approaches, and the examples of
+MD simulations of ultrafast laser ablation of materials are presented in this section.
+4.1. Classical molecular dynamics method
+4.1.1. Newton’s equations of atom motion. The MD method predicts how every atom in the
+system moves over time based on the physics model governing the interactions between atoms.
+The classical MD method treats every atom as a discrete entity. The position xk and velocity
+vk of each kth atom of mass mk is changed due the force Fk produced by all of the other atoms
+at the location of kth atom under consideration
+mk
+dvk
+dt = Fk (41)
+dxk
+dt = vk. (42)
+The force Fk on kth atom can be calculated using a model for the pairwise interaction
+potential
+Fk = −
+	
+N
+j=1
+j=i
+∂U
+
+rkj
+∂rkj
+(43)
+30Modelling Simul. Mater. Sci. Eng. 30 (2022) 083001 Topical Review
+where U
+
+rkj
+and rkj = |rk − rj| are the potential and separation distance between atoms k and
+j, and N is the total number of atoms. These Newton’s laws of motion are used to describe the
+evolution of N atoms in space and time by calculating the forces on atoms and then updating
+their position and velocity. The MD accuracy is affected by the accuracy of the interatomic
+potentials and the numerical algorithms used for finite difference approximation of Newton’s
+equations. Very short time steps on the order of a few femtoseconds are used in an MD simulation to ensure numerical stability. A typical MD simulation can involve millions to billions
+of time steps. This causes MD simulations to be computationally very expensive.
+4.1.2. Interatomic potentials. Accurate potential models are needed to describe the interactions between atoms. The choice of the interatomic potentials is a very important issue. The
+derivation of interatomic potentials is usually based on the fit to the data obtained from experiments or ab initio quantum mechanical calculations. The assumption of a two-body interaction (equation (43)) is often used in MD simulations. The available two-body potentials are
+Lennard-Jones, Buckingham, Morse, Born–Mayer–Huggins, Yukawa, etc. Pairwise potentials
+can be reliably used to model rare gas atoms interacting through the van der Waals forces. However, the interactions in solid materials on the atomic scale are fundamentally multi-body in
+nature. The interatomic interactions in metals and semiconductors cannot be described using
+the pairwise forces.
+The concept of atomic coordination number is utilized in the development of many-body
+potentials for metals. It is based on the observation that the cohesive energy of metals decreases
+slowly at high coordination and faster at low coordination. In contrast, the cohesive energy is
+a linearly decreasing function in the atomic systems with pairwise interactions. An example is
+the embedded atom method (EAM) [191] that combines two-body and multi-body interactions.
+It improves pair potentials by accounting for the electron density. Each atom is considered
+embeddedin a background electron gas created by neighboring atoms. The embedding function
+is introduced that is the energy required to insert one atom into the electron gas of a given
+density. The potential energy of kth atom is given by
+Uk = fa
+⎛
+⎝	
+k= j
+ρβ
+
+rkj
+⎞
+⎠ +
+1
+2
+	
+k= j
+φαβ
+rkj, (44)
+where fa is an embedding function that represents the energy required to place atom k of type
+α into the electron gas, ρβ depends on the coordination number and represents the contribution
+to the electron charge density from neighboring atoms j of type β at the location of atom k,
+rkj is the distance between atoms k and j, and φαβ is a pair-wise potential. The first term in
+equation (44), accounting for the compressibility of the electron gas, expands slightly the volume of solid and gives the correct elastic constants. The second term describes pair interactions.
+It can be considered as the geometric mean of the pair interaction for individual species. The
+energy of an atom in the composite and pure material can be calculated with the same embedding function. For a pure material, three functions must be specified: the embedding function, a
+pair-wise interaction, and an electron density function. For a material with two sorts of atoms,
+the EAM potential involves seven functions: three pair-wise interactions (α–α, α–β, β–β),
+two embedding functions, one for each type of atom, and two electron density functions.
+The development of many-body potentials for semiconductors is even more challenging.
+Semiconductor materials may undergo the phase changes that affects an atomic structure and
+coordination number. The three-body Tersoff potential [192–194] that includes an angular contribution was developed and parametrized for semiconductor materials and their compounds.
+It accounts for the effects of angles between bonds on the electron distributions. For example,
+31Modelling Simul. Mater. Sci. Eng. 30 (2022) 083001 Topical Review
+the interaction energy between ith and jth silicon atoms can be represented by the following
+expression [195]
+Uij = fc
+
+rijA e−λ1rij − Bij e−λ2rij, (45)
+where
+Bij = 
+1 + βnςn
+ij−1/2n
+, (46)
+ςij = 	
+k=i, j
+fc(rik)g
+
+θi jk
+eλ3
+2(rij−rik)
+3
+, (47)
+g(θ) = 1 + c2
+/d2 − c2/
+
+d2 + (h − cos θ)
+2
+. (48)
+The angular dependence θi jk between bonds ij and ik is introduced using the function ςij.
+The bond order function Bij represents multibody effects. Function fc
+
+rijis a cut-off radius
+function used to evaluate the cutoff radius for the potential. The parameters A, λ1, λ2, β, n, c,
+d, h used in the above equations can be found in [196].
+4.1.3. Calculation of macroscopic quantities. The system trajectory describes the MD configuration of atoms during the simulated time. The macroscopic physical and thermodynamic
+quantities such as the potential and kinetic energy, temperature, pressure, etc are evaluated
+by taking the time averages over MD configurations. In the case of two-body interactions the
+average potential energy U can be estimated by averaging its values as
+U(t) = 	
+k
+	
+j>k
+U
+
+|rk(t) − rj(t)|
+
+. (49)
+The average kinetic energy can be easily evaluated during the MD run as
+K(t) = 1
+2
+	
+k
+mk[vk(t)]
+2
+. (50)
+The total energy E(t) = U(t) + K(t) is conserved with time, while there is the energy
+exchange between kinetic and potential parts resulting in their fluctuations. During the MD
+simulation, however, there are small fluctuations in the total energy caused by errors in the
+time integration of Newtonian equations of atom motion. An estimate of temperature can be
+obtained from the average kinetic energy as
+T = 2K(t)
+3NkB
+. (51)
+The evaluation of pressure in the MD simulation based on the Clausius virial equation can
+be written as
+P = NkBT
+V +
+1
+d · V
+	
+N
+k=1
+rk(t) · Fk(t)
+
+(52)
+where d is the dimensionality of the system (2 or 3) and V is the volume. This equation reduces
+to the equation of state of the ideal gas when the second term is zero (non-interacting atoms).
+Other physical and thermodynamic properties such as the mean square displacement of atoms,
+phase transition from solid to liquid, melting temperature, pair correlation function, static and
+dynamic structure factors can be also evaluated in the MD simulation.
+32Modelling Simul. Mater. Sci. Eng. 30 (2022) 083001 Topical Review
+4.1.4. Different ensembles used in MD simulations. The number of particles N and volume V
+of the simulation box are usually kept constant in the MD simulations. The average quantities
+computed in the MD simulation at constant number of particles N, volume V, and total energy
+E correspond to the statistical averages in the micro-canonical (NVE) ensemble. Thus, the total
+energy of the atomistic system is conserved in the NVE ensemble. The micro-canonical average of physical quantities is calculated as a time average on the MD trajectory. However, in the
+laboratory experiments the temperature or pressure is usually constant corresponding to the
+canonical (NVT) ensemble or the isothermal-isobaric (NPT) ensemble, respectively. The MD
+simulation can be also performed in these thermodynamic ensembles. In the NVT ensemble,
+the temperature T of the atomistic system is kept constant throughout the MD simulation. To
+keep constant temperature, the MD system is connected to a thermal bath (Andersen [197],
+Berendsen [198], or Nose–Hoover [199] thermostat models can be used) providing or absorbing the heat, thus maintaining the constant temperature. The velocity-scaling method based on
+the linear relationship between the kinetic energy and the temperature is often implemented to
+mimic the effect of a heat bath. In the NPT ensemble, the number of atoms N, pressure P, and
+temperature T of the system remain constant in the MD simulation. A barostat model with a
+piston that provides the volume–pressure relationship is used for controlling pressure of the
+MD system. The change of volume in time results in the change of pressure, so that the average pressure converges to the desired value. Hoover’s and Berendsen’s barostats are usually
+implemented to model the NPT ensemble.
+4.2. TTM-MD and MSM-MD methods
+4.2.1. Coupling TTM and MD approaches. The electrons are not treated explicitly in the classical MD simulations. Without electrons, it is not possible to model the absorption of laser
+energy and heat exchange between the electrons and lattice atoms. To resolve this problem,
+the TTM equation (35) for electrons was coupled with an MD model for ions [100]. In the
+combined TTM-MD method, the term γ(Te − Ti) that describes the energy transfer rate from
+electrons to ions in equation (35) was incorporated into the MD equation that replaced the TTM
+equation (36) for ions. The explicit finite difference method is used to solve equation (35). For
+this purpose, the computational domain is discretized into the finite difference (FD) cells and
+equation (35) is numerically solved for the electron temperature Te in each of FD cells. The
+FD cells correspond to the MD cells with volumes Vc containing the number of atoms Nc. The
+temperature of ions Ti in each MD cell is calculated from the average kinetic energy of thermal
+motion of Nc atoms as
+Ti =
+Nc
+k=1 mk
+
+vT
+k
+2
+3NckB
+(53)
+where vT
+k = vk − vc is the thermal velocity of kth atom, vc is the velocity of the center of mass
+of a cell confining kth atom, and kB is the Boltzmann constant. A damping force term ξmkvT
+k
+accounting for the electron–phonon energy transfer rate in equation (53) was added to the MD
+equation of motion as [100]
+mk
+dvk
+dt = Fk + ξmkvT
+k , (54)
+where the coupling coefficient is
+33Modelling Simul. Mater. Sci. Eng. 30 (2022) 083001 Topical Review
+ξ =
+1
+nVc
+n
+k=1 γ
+
+Tk
+e − Ti
+
+Nc
+l=1 ml
+
+vT
+l
+2 . (55)
+The time step for the FD solution of equation (35) is smaller than the time step used in
+the solution of the MD equations of motion. The MD time step in the TTM-MD algorithm
+is selected to be multiple times of the FD step, ΔtMD = nΔtFD, thus n means the number of
+FD steps in a single MD time step. Therefore, the sum in the numerator of equation (55) runs
+over n steps of the FD solution for equation (35). The electron temperature Tk
+e is obtained from
+the solution of equation (35) at each kth FD step and incorporated into the MD equation (54)
+through the coupling coefficient ξ. It is calculated n times during a single MD time step. The
+sum in the denominator of equation (55) evaluates the kinetic energy of all Nc atoms in a given
+cell.
+The TTM-MD method is an efficient approach for modeling laser-induced high strain rates,
+thermo-mechanical stress, extreme temperatures, spallation, and ablation of materials. At the
+initial stage of laser energy absorption, a population of very energetic electrons arises creating
+a sharp gradient of the electron temperature. The electron blast wave develops and produces the
+mechanical stress in the lattice. The blast force due to the energetic electrons can be included
+in the MD model as an additional damping term [200–202]
+mk
+dvk
+dt = Fk + ξmkvT
+k +
+BNc
+Vc
+, (56)
+where B = 2∇Ce0T2
+e
+
+/3 with the constant Ce0 = π2NakB/(2TF), TF is the Fermi temperature,
+and Na is the number density of atoms.
+4.2.2. Coupling momentum scaling model and MD approaches. In the TTM-MD approach,
+an FD method is implemented to solve the continuum TTM equation (35) for the electron
+temperature. The hundreds of FD iterations are usually required during every small MD time
+step that poses an additional computational cost. A simpler momentum scaling model (MSM)
+can be used to directly account for the heating of the atoms by electrons [184, 203, 204]. In
+the MSM approach the momentum (velocity) of kth atom pk = mkvk is rescaled at every time
+step Δt by a scaling factor βk. This results in the increase of temperature of ions Ti in each MD
+cell due to the relation described by equation (53). In the MSM-MD, the kinetic energy of kth
+atom after each time step Δt is determined as [184]
+Kk(t +Δt) = Kk(t) +ΔtS(zk,rk, t)/Na. (57)
+The laser energy deposition S(zk,rk, t) given by equation (37) is calculated at the location
+of each kth atom. Here Kk(t) and Kk(t +Δt) are the kinetic energy of kth atom at times t and
+t +Δt. The number density is calculated as
+Na = ρNA/W, (58)
+where ρ is the mass density of material, NA is Avogadro number, and W is the molar weight.
+The number density Na can be assumed to be a constant on timescale of laser pulse duration
+<1 ps. Thus, the amount of laser energy
+ΔKk(t) =ΔtS(zk,rk, t)/Na (59)
+that is absorbed by kth atom is calculated as a product of the laser power density S and time
+step Δt divided by the atomic number density Na. This deposited laser energy is transformed
+34Modelling Simul. Mater. Sci. Eng. 30 (2022) 083001 Topical Review
+to the kinetic energy
+ΔKk(t) = Kk(t +Δt) − Kk(t) (60)
+of kth atom. This expression can be rewritten as
+ΔKk(t) + Kk(t) = Kk(t +Δt). (61)
+Dividing both sides of this expression by Kk(t) and equating to β2
+k , one can arrive to
+ΔKk(t)/Kk(t) + 1 = Kk(t +Δt)/Kk(t) = β2
+k . (62)
+Thus, the scaling factor of each kth atom can be expressed through the laser energy deposition ΔKk(t) as
+βk = 1 +ΔKk(t)/Kk(t). (63)
+On the other side, it means that the kinetic energy of kth atom scales as
+Kk(t +Δt) = β2
+kKk(t), or p2k (t +Δt) = β2k p2k (t). (64)
+In terms of velocity, this can be expressed as
+v2
+k (t +Δt) = β2k v2k (t) (65)
+or
+v2
+kx (t +Δt) + v2ky(t +Δt) + v2kz(t +Δt) = β2k
+
+v2
+kx (t) + v2ky(t) + v2kz(t)
+
+. (66)
+From this expression, it follows that the x, y and z components of velocity of kth atom at
+t +Δt are obtained by scaling its velocity components at t by a factor βk as
+vkx (t +Δt) = βkvkx (t), (67)
+vky(t +Δt) = βkvky(t), (68)
+vkz(t +Δt) = βkvkz(t). (69)
+The components of force on kth atom can be then calculated as
+Λkx (t +Δt) = (βk − 1) mkvkx (t)/Δt, (70)
+Λky(t +Δt) = (βk − 1) mkvky(t)/Δt, (71)
+Λkz(t +Δt) = (βk − 1) mkvkz(t)/Δt. (72)
+The TTM-MD equation (54) is modified to the MSM-MD equation as
+mk
+dvk
+dt = Fk + Λk (73)
+where Λk is the force due to laser irradiation with the force components (equations (70)–(72))
+determined from the MSM. The MSM-MD approach is computationally much cheaper compared to the TTM-MD allowing to model very large systems with tens to hundreds of millions
+of atoms.
+35Modelling Simul. Mater. Sci. Eng. 30 (2022) 083001 Topical Review
+Figure 16. Snapshots of nano-crystalline structure near the top surface which is
+impacted by the laser light. Coloring of atoms is according to their potential energy.
+Reprinted (figure) with permission from [205], Copyright (2011) by the American Physical Society.
+4.3. Results of molecular dynamics simulations
+4.3.1. Laser ablation of nano-crystalline aluminum structures. The laser micromachining of
+materials is an important way to enhance their physical and mechanical properties such as hardness, fatigue resistance, and corrosion. However, the use of laser micromachining involves a
+large number of parameters. It also depends on the properties of materials that requires the
+understanding of the physics of many processes. The ablation of three nano-crystalline aluminum structures with different grain size by ultrashort laser pulses with low-fluence was
+investigated using the TTM-MD approach implementing the EAM potential [205]. The ablation of mono-crystalline aluminum was additionally investigated and the results were compared. Snapshots of the evolution of a dense nano-crystalline sample with mean grain size of
+6.2 nm at the threshold fluence of 400 J m−2 are shown in figure 16. The damage initiation and
+36Modelling Simul. Mater. Sci. Eng. 30 (2022) 083001 Topical Review
+Figure 17. Snapshots illustrating the material ejection and structure of laser-ablated
+plume near the surface of the irradiated target at different time moments. The coloring of
+atoms corresponds to their potential energies. Reproduced from [206], with permission
+from Springer Nature.
+ablation are seen as due to the development of nm-size voids which grow and coalesce forming
+a cavity. Therefore, the ablation mechanism of nano-crystalline structures was established as
+due to the cavitation caused by intense pressure waves. The lower ablation and melting thresholds, more intense and steeper pressure waves, and larger melting depth are observed for the
+nano-crystalline films compared to those for mono-crystalline aluminum. At higher laser fluences, the pressures in the different solid samples are found to be similar due to the fast phase
+change with the dominating liquid properties. It is also observed that a nano-crystalline sample
+with the smallest crystallites of 3.1 nm is more resistant to fracture due to less localized plastic
+deformations. No residual stress due to thermal expansion and only limited crystal growth are
+found in nano-crystalline structures.
+The main findings of this study can be summarized as (1) higher strain rate and as a
+consequence slower speed and faster dissipation of pressure waves in nano-crystalline structures; (2) development of spallation and damage at the back surface of films at lower tensions
+in nano-crystalline aluminum due to the growth of voids at the boundaries between grains;
+(3) importance of taking into account of the differences between the solid and liquid phases
+that have different structural and electronic properties.
+4.3.2. Microscopic mechanisms of fs-laser ablation of aluminum. The ultrafast laser energy
+deposition into a material triggersthe electronic excitations, laser-induced mechanical stresses,
+non-equilibrium phase transformations, melting, evaporation, ionization and plasma formation, and plume expansion. Microscopic level computational modeling can provide useful
+37Modelling Simul. Mater. Sci. Eng. 30 (2022) 083001 Topical Review
+insights and understanding of these laser-induced processes. The large-scale massively parallel MD simulations of fs-laser pulse interactions with aluminum target have been performed
+to investigate the microscopic mechanisms of spallation and ablation [206]. The computational
+model combines the classical MD technique with the TTM approach. A large simulation box
+with lateral sizes comparable to the ablation depth and confining more than tens of millions
+of atoms was used. The surface of the target is irradiated uniformly by the laser light (no laser
+spot). The TTM equation for the electron temperature is solved on a 3D grid to account for
+the electronic heat transfer in lateral directions. The study was focuses on the temporal evolution of multiple voids near the target surface at laser fluences below and above the spallation
+threshold corresponding to spallation and phase explosion regimes respectfully. In the spallation regime, the relaxation of laser-induced stresses creates voids within the melted surface
+layer resulting in interconnected liquid droplets. At laser fluences slightly above the spallation
+threshold the processes of nucleation, growth, and coalescence of voids take place leading to
+material spallation and ablation. In the phase explosion regime, the melted layer undergoes
+the decomposition into the mixture of vaporized atoms, small clusters, and droplets of different sizes. Snapshots of plume composition at different times are shown in figure 17 for laser
+ablated aluminum target irradiated by a 100 fs laser pulse at fluence of 2000 J m−2.
+The composition of the ablated plume such as the distribution of cluster sizes, velocities
+and temperatures of plume components were analyzed. The single atoms and small clusters
+are observed in the front region, the medium-size clusters are identified to be localized in
+the middle part, and the large liquid droplets are found to be a part of the extended liquid
+layer at the base of the expanding plume. The distribution of cluster sizes is found to obey
+the power law with power law exponents different for three groups of clusters that correspond
+to the single atoms and cluster with 2–4 atoms, clusters with 5–20 atoms, and larger clusters. The small clusters expand with velocity of up to 8–10 km s−1, followed by medium-size
+clusters (<10 000 atoms) ejected with velocities of less than 4 km s−1, and large droplets
+(>10 000 atoms with diameters >7 nm) move with velocities of less than 3 km s−1. The temperature of the small clusters (<50 atoms) is found to be lower (<3000 K) than the temperature
+(>4000 K) of the larger clusters (>10 000 atoms).
+4.3.3. Generation of nanoclusters by ultrafast laser ablation of aluminum. A distinct feature
+of fs-pulse laser ablation of materials is the generation of nanoclusters. The expanding plume
+can contain up to 80% of the ablated mass as nanoclusters produced by phase explosion and
+fragmentation of a target. The understanding of mechanisms for production of nanoclusters
+with specific morphological and structural properties using fs-pulsed laser ablation is of great
+importance for many engineering fields. The massively parallel large-scale MSM-MD simulations of fs-pulse laser ablation of a 3D aluminum target in vacuum was performed [184]. The
+ultrafast laser-material interactions, highly non-equilibrium states, disintegration of material,
+and generation of nanoclusters are investigated using laser pulses with different fluences. A
+finite-size laser spot on the surface of an aluminum sample with lateral area of the MD box
+taken to be 90 × 90 nm2 was considered. Periodic boundary conditions were imposed in the
+lateral x- and y-directions. The laser pulse intensity with Gaussian temporal and spatial distribution within a laser spot was modeled. The 3D shape of the plasma plume is shown in
+figure 18 for three times.
+The plume is somewhat expanded above the surface at 10 ps with aluminum atoms observed
+around a small solid cone. The spatial distribution of the deposited laser energy with a peak at
+the center of the laser spot defines the shape of this plume. At 20 ps, the plume acquires the
+ellipsoidal shape elongated in the forward direction. The surface of ellipsoid displays holes,
+especially at the front edge of the plume. Single aluminum atoms as well as small nanoclusters
+38Modelling Simul. Mater. Sci. Eng. 30 (2022) 083001 Topical Review
+Figure 18. 3D snapshots of the aluminum plume at 10 ps, 20 ps, and 50 ps for laser
+fluence of 1500 J m−2 Reprinted (figure) with permission from [184], Copyright (2017)
+by the American Physical Society.
+can be seen at the top of the ellipsoid-shaped plume. At 50 ps, the surface of the plume disintegrates into large interconnected fragments near the target surface and expands laterally at
+the top. A large number of single aluminum atoms and some multi-atom nanoclusters can be
+identified. The amount of ablated material and nanoclusters increases with increasing the laser
+fluence. It is observed that the fractional distribution of particles in the plume is dominated by
+single aluminum atoms at the early stage of ablation and then diatomic nanoclusters are prevailed at later stages. The distribution function of nanocluster sizes decreases monotonically
+with the increase of number of atoms in a nanocluster. The fraction of nanoclusters with large
+number of atoms (>50) is found to be very small.
+5. Challenges and prospects
+Although a lot of effort has been done by many researchers to understand the detailed physical mechanisms and processes of the ultrafast laser–solid and laser–plasma interactions, a
+number of enormous challenges remain. The ultrafast laser–matter interactions that involve
+charged particles and electromagnetic fields represent a very complex and highly nonlinear
+problem. Modeling such coupled plasma-field systems represents an outstanding computational challenge related to numerous multi-physics processes and a wide range of temporal
+and spatial scales with several orders of magnitude that need to be resolved. The analytical
+methods are impractical due to the extraordinary complexity of such plasma-field interactions.
+Massively parallel computing with thousands of CPUs is required to perform detailed simulations. Moreover, large memory storage, post-processing, and visualization of large datasets
+are also required. Many practical details cannot be revealed in the experiments due to the need
+to resolve these ultra-short time-scales and space-lengths. Presently, numerical modeling has
+proved to be an essential tool in understanding physical mechanisms and interpreting experimental results. The numerical simulations play a crucial role in providing detailed physics
+information on the ultrafast and ultrashort laser–matter interactions. One of the biggest challenges however lies in the validation and verification of such simulation results in the absence
+of supporting experimental data.
+Novel computational algorithms, methods, and models continue to emerge for performing
+the high-fidelity studies of laser–matter interactions. New developments of computer codes
+are expected in the next years for conducting the exciting research in this field. The capabilities of modeling continue to increase due to increasing performance of multi-processor
+39Modelling Simul. Mater. Sci. Eng. 30 (2022) 083001 Topical Review
+computer systems. Improved computational models are needed for many physical processes
+occurring during laser–matter interactions such as the electron–ion relaxation, excitation and
+ionization of plasma states, radiation transport, energy redistribution, chemical reactions, etc.
+These physical processes are coupled to each other and cannot be modeled using a single
+computational approach. An important direction is the development of an integrated software
+package spanning a large range of spatial and temporal scales and capable to describe different multi-physics regimes modeled using the thermo-mechanical, kinetic, particle, molecular
+dynamics, and hydrodynamic approaches. This kind of integrated scientific software exits in
+the other fields such as computational materials science. For example, packages ABINIT [207],
+VASP [208], and Quantum ESPRESSO [209] combine many computer codes developed by
+different research groups for electronic-structure calculations and materials modeling. The
+integration of hydro and PIC codes was already attempted for fast ignition simulations [210].
+The exchange of information between codes on the electron density during execution was
+implemented. The distributions of reflected laser-light and electron energy have been analyzed.
+These are found to be affected when the realistic plasma profile obtained from a hydro code
+was used in the PIC simulations. An integrated modeling framework that couples together the
+PIC, Vlasov–Fokker–Planck, and radiation hydrodynamic codes was developed and applied
+to study the laser–plasma interaction [211]. The link codes were implemented to use outputs
+on the density and temperature profiles derived from a hydro-code as an input for the PIC
+code and the energetic electron distributions obtained from the PIC code as an input for the
+Vlasov–Fokker–Planck code. The distinct differences in the plasma heating profile obtained
+from the integrated codes and modeling based on a parameterized hot electron energy spectrum are observed. These two examples illustrate the importance of such code integrations for
+predictive modeling of laser–matter interactions.
+To summarize, the future developments and advances in the area of laser–solid and
+laser–plasma models should include (1) improved and more advanced numerical algorithms
+and methods for kinetic Vlasov–Maxwell and PIC models [212, 213]; (2) full phase-space
+PIC and three-dimensional hydrodynamic computer codes and their comparisons [155]; (3)
+linked PIC/hydro models [210, 211, 214]; (4) implementation of computer codes on massively parallel computational resources [215, 216]; and (5) application of machine-learning
+methods to analyze the results of laser–matter simulations [217]. The availability of an integrated open-source software package that can provide a link and overlap between the different
+models would be a very valuable tool for predictive modeling of different aspects of ultrafast
+laser–matter interactions.
+Acknowledgments
+This work was supported by the US Defense Threat Reduction Agency under Grant Nos.
+HDTRA1-19-1-0019 and HDTRA1-20-2–0001.
+Data availability statement
+No new data were created or analysed in this study.
+40Modelling Simul. Mater. Sci. Eng. 30 (2022) 083001 Topical Review
+ORCID iDs
+Gennady Miloshevsky https://orcid.org/0000-0001-6172-2742
+References
+[1] Abere M J, Zhong M, Krüger J and Bonse J 2016 Ultrafast laser-induced morphological transformations MRS Bull. 41 969–74
+[2] Phillips K C, Gandhi H H, Mazur E and Sundaram S 2015 Ultrafast laser processing of materials:
+a review Adv. Opt. Photon. 7 684–712
+[3] Lin Z and Hong M 2021 Femtosecond laser precision engineering: from micron, submicron, to
+nanoscale Ultrafast Sci. 2021 9783514
+[4] Rethfeld B, Ivanov D S, Garcia M E and Anisimov S I 2017 Modelling ultrafast laser ablation J.
+Phys. D: Appl. Phys. 50 193001
+[5] Shugaev M V, He M, Lizunov S A, Levy Y, Derrien T J-Y, Zhukov V P, Bulgakova N M and
+Zhigilei L V 2018 Advances in the Application of Lasers in Materials Science (Berlin: Springer)
+pp 107–48
+[6] Sheetz K E and Squier J 2009 Ultrafast optics: imaging and manipulating biological systems J.
+Appl. Phys. 105 051101
+[7] Kogar A et al 2020 Light-induced charge density wave in LaTe3 Nat. Phys. 16 159–63
+[8] Wollenhaupt M and Baumert T 2011 Ultrafast laser control of electron dynamics in atoms,
+molecules and solids Faraday Discuss. 153 9–26
+[9] Gord J R, Meyer T R and Roy S 2008 Applications of ultrafast lasers for optical measurements in
+combusting flows Annu. Rev. Anal. Chem. 1 663–87
+[10] Xu J and Knutson J R 2008 Ultrafast fluorescence spectroscopy via upconversion applications to
+biophysics Methods Enzymol. 450 159–83
+[11] Stoian R and Colombier J-P 2020 Advances in ultrafast laser structuring of materials at the
+nanoscale Nanophotonics 9 4665–88
+[12] Nuernberger P,Wolpert D, Weiss H and Gerber G 2010 Femtosecond quantum control of molecular
+bond formation Proc. Natl Acad. Sci. USA 107 10366
+[13] Guo B, Sun J, Lu Y and Jiang L 2019 Ultrafast dynamics observation during femtosecond lasermaterial interaction Int. J. Extrem. Manuf. 1 032004
+[14] Backus S C G D III, Murnane M M and Kapteyn H C 1998 High power ultrafast lasers Rev. Sci.
+Instrum. 69 1207–23
+[15] Vázquez de Aldana J R, Moreno P and Roso L 2012 Ultrafast lasers: a new frontier for optical
+materials processing Opt. Mater. 34 572–8
+[16] Eidam T, Breitkopf S, Herrfurth O, Stutzki F, Kienel M, Hädrich S, Gaida C and Limpert J 2021
+High-power ultrafast fiber lasers for materials processing Adv. Opt. Technol. 10 277–83
+[17] Reid D T et al 2016 Roadmap on ultrafast optics J. Opt. 18 093006
+[18] Brocklesby W S 2015 Progress in high average power ultrafast lasers Eur. Phys. J. Spec. Top. 224
+2529–43
+[19] Gamaly E G and Rode A V 2013 Physics of ultra-short laser interaction with matter: from phonon
+excitation to ultimate transformations Prog. Quantum Electron. 37 215–323
+[20] Umstadter D 2003 Relativistic laser–plasma interactions J. Phys. D: Appl. Phys. 36 R151
+[21] Pukhov A 2002 Strong field interaction of laser radiation Rep. Prog. Phys. 66 47–101
+[22] Balling P and Schou J 2013 Femtosecond-laser ablation dynamics of dielectrics: basics and applications for thin films Rep. Prog. Phys. 76 036502
+[23] Gamaly E G, Rode A V, Luther-Davies B and Tikhonchuk V T 2002 Ablation of solids by femtosecond lasers: ablation mechanism and ablation thresholds for metals and dielectrics Phys.
+Plasmas 9 949–57
+[24] Mourou G A, Tajima T and Bulanov S V 2006 Optics in the relativistic regime Rev. Mod. Phys. 78
+309–71
+[25] Chen J and Beraun J 2001 Numerical study of ultrashort laser pulse interactions with metal films
+Numer. Heat Transfer A 40 1–20
+[26] Chen J, Beraun J and Tham C 2003 Investigation of thermal response caused by pulse laser heating
+Numer. Heat Transfer A 44 705–22
+41Modelling Simul. Mater. Sci. Eng. 30 (2022) 083001 Topical Review
+[27] Shugaev M V et al 2016 Fundamentals of ultrafast laser-material interaction MRS Bull. 41 960–8
+[28] Shaheen M E, Gagnon J E and Fryer B J 2014 Femtosecond laser ablation behavior of gold,
+crystalline silicon, and fused silica: a comparative study Laser Phys. 24 106102
+[29] Chen J, Chen W-K, Tang J and Rentzepis P M 2011 Time-resolved structural dynamics of thin
+metal films heated with femtosecond optical pulses Proc. Natl Acad. Sci. USA 108 18887–92
+[30] Lorazo P, Lewis L J and Meunier M 2003 Short-pulse laser ablation of solids: from phase explosion
+to fragmentation Phys. Rev. Lett. 91 225502
+[31] Chan W-L, Averback R S, Cahill D G and Lagoutchev A 2008 Dynamics of femtosecond laserinduced melting of silver Phys. Rev. B 78 214107
+[32] Yang J, Zhao Y, Zhang N, Liang Y and Wang M 2007 Ablation of metallic targets by high-intensity
+ultrashort laser pulses Phys. Rev. B 76 165430
+[33] Plech A, Kotaidis V, Lorenc M and Boneberg J 2006 Femtosecond laser near-field ablation from
+gold nanoparticles Nat. Phys. 2 44–7
+[34] Garner Q and Molian P 2013 Formation of gold microparticles by ablation with surface plasmons
+Nanomaterials 3 592–605
+[35] Nedialkov N, Imamova S and Atanasov P 2004 Ablation of metals by ultrashort laser pulses J.
+Phys. D: Appl. Phys. 37 638
+[36] Inogamov N, Zhakhovskii V, Ashitkov S, Khokhlov V, Petrov Y V, Komarov P, Agranat M,
+Anisimov S and Nishihara K 2009 Two-temperature relaxation and melting after absorption
+of femtosecond laser pulse Appl. Surf. Sci. 255 9712–6
+[37] Anoop K, Fittipaldi R, Rubano A, Wang X, Paparo D, Vecchione A, Marrucci L, Bruzzese R and
+Amoruso S 2014 Direct femtosecond laser ablation of copper with an optical vortex beam J.
+Appl. Phys. 116 113102
+[38] Hopkins P E, Duda J C, Kaehr B, Zhou X W, Yang C-Y P and Jones R E 2013 Ultrafast and steadystate laser heating effects on electron relaxation and phonon coupling mechanisms in thin gold
+films Appl. Phys. Lett. 103 211910
+[39] Donnelly T, Lunney J G, Amoruso S, Bruzzese R, Wang X and Ni X 2010 Dynamics of the plumes
+produced by ultrafast laser ablation of metals J. Appl. Phys. 108 043309
+[40] Mingareev I and Horn A 2009 Melt dynamics of aluminum irradiated with ultrafast laser radiation
+at large intensities J. Appl. Phys. 106 013513
+[41] Li H and Ki H 2006 Effect of ionization on femtosecond laser pulse interaction with silicon J.
+Appl. Phys. 100 104907
+[42] Pimenov S, Zavedeev E, Arutyunyan N, Presniakov M Y, Zilova O, Shupegin M, Jaeggi B and
+Neuenschwander B 2020 Femtosecond-laser-ablation induced transformations in the structure
+and surface properties of diamond-like nanocomposite films Appl. Surf. Sci. 509 144907
+[43] Wang T, Song Y, Liu C, Wang X, Lin L, Liu W and Zhang N 2021 Femtosecond laser ablation of
+metal targets: the physical origin of the power law size distribution of nanoparticles Opt. Laser
+Technol. 134 106651
+[44] Park M, Jeun J, Han G and Grigoropoulos C P 2020 Time-resolved emission and scattering imaging
+of plume dynamics and nanoparticle ejection in femtosecond laser ablation of silver thin films
+Appl. Phys. Lett. 116 234105
+[45] Smirnov N, Kudryashov S, Danilov P, Nastulyavichus A, Rudenko A, Ionin A, Kuchmizhak A and
+Vitrik O 2020 Femtosecond laser ablation of a thin silver film in air and water Opt. Quantum
+Electron. 52 1–8
+[46] Miloshevsky G and Hassanein A 2015 Atomic and optical properties of warm dense copper Phys.
+Rev. E 92 033109
+[47] Miloshevsky G and Hassanein A 2014 Quantum modeling of electronic charge density in warm
+dense matter IEEE Trans. Plasma Sci. 42 2508–9
+[48] Harilal S, Miloshevsky G, Sizyuk T and Hassanein A 2013 Effects of excitation laser wavelength
+on Ly-α and He-α line emission from nitrogen plasmas Phys. Plasmas 20 013105
+[49] Chin S L 2010 Femtosecond Laser Filamentation vol 55 (Berlin: Springer)
+[50] Kandidov V P, Shlenov S A and Kosareva O G 2009 Filamentation of high-power femtosecond
+laser radiation Quantum Electron. 39 205
+[51] Chin S et al 2012 Advances in intense femtosecond laser filamentation in air Laser Phys. 22 1–53
+[52] Feng Z, Li R, Li W, Liu Y, Shu X, Yu C, Li J and Liu X 2022 The propagation of femtosecond
+laser filaments in air with continuously varying pressures Opt. Commun. 502 127404
+[53] Yu J, Jiang Z, Kieffer J and Krol A 1999 Hard x-ray emission in high intensity femtosecond
+laser–target interaction Phys. Plasmas 6 1318–22
+42Modelling Simul. Mater. Sci. Eng. 30 (2022) 083001 Topical Review
+[54] Phuoc K T, Rousse A, Pittman M, Rousseau J-P, Malka V, Fritzler S, Umstadter D and Hulin D
+2003 X-ray radiation from nonlinear Thomson scattering of an intense femtosecond laser on
+relativistic electrons in a helium plasma Phys. Rev. Lett. 91 195001
+[55] Faenov A Y et al 2015 Nonlinear increase of x-ray intensities from thin foils irradiated with a
+200 TW femtosecond laser Sci. Rep. 5 13436
+[56] Alkhimova M, Ryazantsev S, Skobelev I, Boldarev A, Feng J, Lu X, Chen L-M and Pikuz S
+2020 Clean source of soft x-ray radiation formed in supersonic Ar gas jets by high-contrast
+femtosecond laser pulses of relativistic intensity High Power Laser Sci. Eng. 8 e26
+[57] Tosa V, Kim H, Kim I and Nam C H 2005 High-order harmonic generation by chirped and selfguided femtosecond laser pulses: I. Spatial and spectral analysis Phys. Rev. A 71 063807
+[58] Kim S, Jin J, Kim Y-J, Park I-Y, Kim Y and Kim S-W 2008 High-harmonic generation by resonant
+plasmon field enhancement Nature 453 757–60
+[59] Ciriolo A et al 2020 High-order harmonic generation in a microfluidic glass device J. Phys.:
+Photonics 2 024005
+[60] Chopineau L, Denoeud A, Leblanc A, Porat E, Martin P, Vincenti H and Qu´er´e F 2021 Spatiotemporal characterization of attosecond pulses from plasma mirrors Nat. Phys. 17 968–73
+[61] Tsakiris G D, Eidmann K, Meyer-ter-Vehn J and Krausz F 2006 Route to intense single attosecond
+pulses New J. Phys. 8 19
+[62] Teubner U and Gibbon P 2009 High-order harmonics from laser-irradiated plasma surfaces Rev.
+Mod. Phys. 81 445–79
+[63] Rödel C et al 2012 Harmonic generation from relativistic plasma surfaces in ultrasteep plasma
+density gradients Phys. Rev. Lett. 109 125002
+[64] Lehmann G 2016 Efficient semi-Lagrangian Vlasov–Maxwell simulations of high order harmonic
+generation from relativistic laser–plasma interactions Commun. Comput. Phys. 20 583–602
+[65] Tsymbalov I N, Gorlova D A, Bychenkov V Y and Savel’ev A B 2019 Electron parametric instabilities in nonuniform plasma with a strong density gradient excited by femtosecond laser pulses
+of subrelativistic intensity Quantum Electron. 49 386
+[66] Stepanov A, Garasev M, Kocharovsky V V, Korytin A, Murzanev A, Nechaev A, Kartashov D
+and Samsonova Z 2020 Investigation of the instabilities of an expanding plasma created during
+ablation of solid targets by intense femtosecond laser pulses 2020 Int. Conf. Laser Optics (ICLO)
+(IEEE) p 1
+[67] Ngirmang G K, Morrison J T, George K M, Smith J R, Frische K D, Orban C, Chowdhury E
+A and Roquemore W M 2020 Evidence of radial Weibel instability in relativistic intensity
+laser–plasma interactions inside a sub-micron thick liquid target Sci. Rep. 10 9872
+[68] Blackburn T, MacLeod A and King B 2021 From local to nonlocal: higher fidelity simulations of
+photon emission in intense laser pulses New J. Phys. 23 085008
+[69] Fedeli L, Zaïm N, Sainte-Marie A, Th´evenet M, Huebl A, Myers A, Vay J-L and Vincenti H 2022
+PICSAR-QED: a Monte Carlo module to simulate strong-field quantum electrodynamics in
+particle-in-cell codes for exascale architectures New J. Phys. 24 025009
+[70] Martinez B, Lobet M, Duclous R, d’Humières E and Gremillet L 2019 High-energy radiation and
+pair production by coulomb processes in particle-in-cell simulations Phys. Plasmas 26 103109
+[71] Formenti A, Maffini A and Passoni M 2020 Non-equilibrium effects in a relativistic plasma sheath
+model New J. Phys. 22 053020
+[72] Pazzaglia A, Fedeli L, Formenti A, Maffini A and Passoni M 2020 A theoretical model of laserdriven ion acceleration from near-critical double-layer targets Commun. Phys. 3 133
+[73] Mondal A et al 2021 Laser structured micro-targets generate MeV electron temperature at 4 ×
+1016 W cm−2 (arXiv:2107.03866)
+[74] Pisarczyk T et al 2020 Hot electron retention in laser plasma created under terawatt subnanosecond
+irradiation of Cu targets Plasma Phys. Control. Fusion 62 115020
+[75] Badziak J 2018 Laser-driven ion acceleration: methods, challenges and prospects J. Phys.: Conf.
+Ser. 959 012001
+[76] Rethfeld B, Sokolowski-Tinten K, von der Linde D and Anisimov S I 2004 Timescales in the
+response of materials to femtosecond laser excitation Appl. Phys. A 79 767–9
+[77] Zhang X, Yocom C J, Mao B and Liao Y 2019 Microstructure evolution during selective laser
+melting of metallic materials: a review J. Laser Appl. 31 031201
+[78] Guan X and Zhao Y F 2020 Modeling of the laser powder—based directed energy deposition
+process for additive manufacturing: a review Int. J. Adv. Manuf. Technol. 107 1959–82
+43Modelling Simul. Mater. Sci. Eng. 30 (2022) 083001 Topical Review
+[79] Gatsos T, Elsayed K A, Zhai Y and Lados D A 2020 Review on computational modeling of process–microstructure–property relationships in metal additive manufacturing JOM 72 403–19
+[80] Alomar Z and Concli F 2021 Numerical modeling of selective laser melting lattice structures: a
+review of approaches IOP Conf. Ser.: Mater. Sci. Eng. 1038 012002
+[81] Shugaev M V, He M, Levy Y, Mazzi A, Miotello A, Bulgakova N M and Zhigilei L V 2020
+Laser-induced thermal processes: heat transfer, generation of stresses, melting and solidification, vaporization, and phase explosion Handbook of Laser Micro-and Nano-Engineering
+(Cham: Springer) pp 1–81
+[82] Palmroth M et al 2018 Vlasov methods in space physics and astrophysics Living Rev. Comput.
+Astrophys. 4 1
+[83] Taber C S, Timpone R J and Timpone R J 1996 Computational Modeling vol 113 (London: SAGE
+Publications)
+[84] Panchal J H, Kalidindi S R and McDowell D L 2013 Key computational modeling issues in
+integrated computational materials engineering Comput.-Aided Des. 45 4–25
+[85] Regli W, Rossignac J, Shapiro V and Srinivasan V 2016 The new Frontiers in computational
+modeling of material structures Comput.-Aided Des. 77 73–85
+[86] Ellegaard O, Nedelea T, Schou J and Urbassek H M 2002 Plume expansion of a laser-induced
+plasma studied with the particle-in-cell method Appl. Surf. Sci. 197–198 229–38
+[87] Rajasekaran S and Reif J 2007 Handbook of Parallel Computing: Models, Algorithms and Applications (Boca Raton, FL: CRC Press)
+[88] Kling M F and Vrakking M J 2008 Attosecond electron dynamics Annu. Rev. Phys. Chem. 59
+463–92
+[89] Gallmann L, Cirelli C and Keller U 2012 Attosecond science: recent highlights and future trends
+Annu. Rev. Phys. Chem. 63 447–69
+[90] Wettervik B S, DuBois T C and Fülöp T 2016 Vlasov modelling of laser-driven collisionless shock
+acceleration of protons Phys. Plasmas 23 053103
+[91] Wettervik B S, DuBois T C, Siminos E and Fülöp T 2017 Relativistic Vlasov–Maxwell modelling
+using finite volumes and adaptive mesh refinement Eur. Phys. J. D 71 157
+[92] Harilal S S, Brumfield B E, LaHaye N L, Hartig K C and Phillips M C 2018 Optical spectroscopy
+of laser-produced plasmas for standoff isotopic analysis Appl. Phys. Rev. 5 021301
+[93] Harilal S, Diwakar P and Miloshevsky G 2020 Laser-Induced Breakdown Spectroscopy
+(Amsterdam: Elsevier) pp 139–66
+[94] Dal M and Fabbro R 2016 [INVITED] An overview of the state of art in laser welding simulation
+Opt. Laser Technol. 78 2–14
+[95] Shih C-Y, Shugaev M V, Wu C and Zhigilei L V 2017 Generation of subsurface voids, incubation
+effect, and formation of nanoparticles in short pulse laser interactions with bulk metal targets in
+liquid: molecular dynamics study J. Phys. Chem. C 121 16549–67
+[96] Miloshevsky A, Harilal S S, Miloshevsky G and Hassanein A 2014 Dynamics of plasma expansion and shockwave formation in femtosecond laser-ablated aluminum plumes in argon gas at
+atmospheric pressures Phys. Plasmas 21 043111
+[97] Rudenko A, Mauclair C, Garrelie F, Stoian R and Colombier J-P 2019 Amplification and regulation of periodic nanostructures in multipulse ultrashort laser-induced surface evolution by
+electromagnetic-hydrodynamic simulations Phys. Rev. B 99 235412
+[98] Harilal S, Skrodzki P, Miloshevsky A, Brumfield B, Phillips M and Miloshevsky G 2017 On- and
+off-axis spectral emission features from laser-produced gas breakdown plasmas Phys. Plasmas
+24 063304
+[99] Dasallas L L and Garcia W O 2018 Numerical simulation of femtosecond pulsed laser ablation
+of copper for oblique angle of incidence through two-temperature model Mater. Res. Express 5
+016518
+[100] Ivanov D S and Zhigilei L V 2003 Combined atomistic-continuum modeling of short-pulse laser
+melting and disintegration of metal films Phys. Rev. B 68 064114
+[101] Roth J, Krauß A, Lotze J and Trebin H-R 2014 Simulation of laser ablation in aluminum: the
+effectivity of double pulses Appl. Phys. A 117 2207–16
+[102] Shih C-Y, Wu C, Shugaev M V and Zhigilei L V 2017 Atomistic modeling of nanoparticle generation in short pulse laser ablation of thin metal films in water J. Colloid Interface Sci. 489
+3–17
+[103] Vlasov A A 1961 Many-Particle Theory and its Application to Plasma (London: Gordon and
+Breach)
+44Modelling Simul. Mater. Sci. Eng. 30 (2022) 083001 Topical Review
+[104] Arber T D et al 2015 Contemporary particle-in-cell approach to laser–plasma modelling Plasma
+Phys. Control. Fusion 57 113001
+[105] Finko M S and Curreli D 2018 Simulation of uranium plasma plume dynamics in atmospheric
+oxygen produced via femtosecond laser ablation Phys. Plasmas 25 083112
+[106] Sarachik E S and Schappert G T 1970 Classical theory of the scattering of intense laser radiation
+by free electrons Phys. Rev. D 1 2738–53
+[107] Griffiths D J 2017 Introduction to Electrodynamics (Cambridge: Cambridge University Press)
+[108] Thomas A, Tzoufras M, Robinson A, Kingham R J, Ridgers C, Sherlock M and Bell A 2012 A
+review of Vlasov–Fokker–Planck numerical modeling of inertial confinement fusion plasma J.
+Comput. Phys. 231 1051–79
+[109] Strang G 1968 On the construction and comparison of difference schemes SIAM J. Numer. Anal.
+5 506–17
+[110] Ghizzo A, Bertrand P, Shoucri M M, Johnston T W, Fualkow E and Feix M R 1990 A Vlasov code
+for the numerical simulation of stimulated Raman scattering J. Comput. Phys. 90 431–57
+[111] Huot F, Ghizzo A, Bertrand P, Sonnendrücker E and Coulaud O 2003 Instability of the time splitting scheme for the one-dimensional and relativistic Vlasov–Maxwell system J. Comput. Phys.
+185 512–31
+[112] Carrillo J A and Vecil F 2007 Nonoscillatory interpolation methods applied to Vlasov-based
+models SIAM J. Sci. Comput. 29 1179–206
+[113] Caceres M, Carrillo J, Gamba I, Majorana A and Shu C-W 2007 Transport Phenomena and Kinetic
+Theory (Berlin: Springer) pp 151–71
+[114] Ar`andiga F, Baeza A, Belda A M and Mulet P 2011 Analysis of WENO schemes for full and global
+accuracy SIAM J. Numer. Anal. 49 893–915
+[115] Filbet F, Sonnendrücker E and Bertrand P 2001 Conservative numerical schemes for the Vlasov
+equation J. Comput. Phys. 172 166–87
+[116] Vecil F, Mulet P and Labrunie S 2014 WENO schemes applied to the quasi-relativistic
+Vlasov–Maxwell model for laser–plasma interaction C. R. Mec. 342 583–94
+[117] Silva L O, Marti M, Davies J R, Fonseca R A, Ren C, Tsung F S and Mori W B 2004 Proton shock
+acceleration in laser–plasma interactions Phys. Rev. Lett. 92 015002
+[118] Haberberger D, Tochitsky S, Fiuza F, Gong C, Fonseca R A, Silva L O, Mori W B and Joshi C
+2012 Collisionless shocks in laser-produced plasma generate monoenergetic high-energy proton
+beams Nat. Phys. 8 95–9
+[119] Hatchett S P et al 2000 Electron, photon, and ion beams from the relativistic interaction of petawatt
+laser pulses with solid targets Phys. Plasmas 7 2076–82
+[120] Cantono G, Permogorov A, Ferri J, Smetanina E, Dmitriev A, Persson A, Fülöp T and Wahlström
+C-G 2021 Laser-driven proton acceleration from ultrathin foils with nanoholes Sci. Rep. 11
+11366
+[121] Strozzi D J, Shoucri M M and Bers A 2004 Study of laser plasma interactions using an Eulerian
+Vlasov code Comput. Phys. Commun. 164 156–9
+[122] Tzoufras M, Bell A R, Norreys P A and Tsung F S 2011 A Vlasov–Fokker–Planck code for high
+energy density physics J. Comput. Phys. 230 6475–94
+[123] Lee R and Lampe M 1973 Electromagnetic instabilities, filamentation, and focusing of relativistic
+electron beams Phys. Rev. Lett. 31 1390–3
+[124] Razavinia S and Ghorbanalilu M 2019 Effect of external magnetic field on wakefield generation in
+underdense plasma slab using backward semi-Lagrangian Vlasov code Phys. Rev. Accel. Beams
+22 111305
+[125] Hockney R W and Eastwood J W 2021 Computer Simulation Using Particles (Boca Raton, FL:
+CRC Press)
+[126] Madeira D, Ricardo J, Stalder D H, Rocha L, Rosa R, Filho O T S and Clua E 2014 A Strategy
+to Workload Division for Massively Particle–Particle N-Body Simulations on GPUs (Berlin:
+Springer) pp 455–65
+[127] Chap A M and Sedwick R J 2017 Coulomb collision model for use in nonthermal plasma simulation Phys. Rev. E 95 063209
+[128] Harlow F H, Evans M and Richtmyer R D 1955 A Machine Calculation Method for Hydrodynamic Problems(Los Alamos: Los Alamos Scientific Laboratory of the University of California)
+Technical Report LAMS-1956
+[129] Birdsall C K and Langdon A B 2018 Plasma Physics Via Computer Simulation (Boca Raton, FL:
+CRC Press)
+45Modelling Simul. Mater. Sci. Eng. 30 (2022) 083001 Topical Review
+[130] Pukhov A 2015 Particle-in-cell codes for plasma-based particle acceleration (arXiv:1510.01071)
+[131] Gonoskov A et al 2015 Extended particle-in-cell schemes for physics in ultrastrong laser fields:
+review and developments Phys. Rev. E 92 023305
+[132] Verboncoeur J P 2005 Particle simulation of plasmas: review and advances Plasma Phys. Control.
+Fusion 47 A231–60
+[133] Lapenta G 2015 Kinetic plasma simulation: particle in cell method 12th Carolus Magnus Summer
+School on Plasma and Fusion Energy Physics pp 76–85
+[134] Cormier-Michel E, Shadwick B A, Geddes C G R, Esarey E, Schroeder C B and Leemans W
+P 2008 Unphysical kinetic effects in particle-in-cell modeling of laser wakefield accelerators
+Phys. Rev. E 78 016404
+[135] Yee K 1966 Numerical solution of initial boundary value problems involving Maxwell’s equations
+in isotropic media IEEE Trans. Antennas Propagat. 14 302–7
+[136] Boris J P 1970 Relativistic plasma simulation-optimization of a hybrid code Proc. 4th Conf. Num.
+Sim. Plasmas pp 3–67
+[137] Adams M F, Ethier S and Wichmann N 2007 Performance of particle in cell methods on highly
+concurrent computational architectures J. Phys.: Conf. Ser. 78 012001
+[138] Gallo G, Isoldi A, Del Gatto D, Savino R, Capozzoli A, Curcio C and Liseno A 2021 Numerical aspects of particle-in-cell simulations for plasma-motion modeling of electric thrusters
+Aerospace 8 138
+[139] Derouillat J et al 2018 Smilei: a collaborative, open-source, multi-purpose particle-in-cell code for
+plasma simulation Comput. Phys. Commun. 222 351–73
+[140] Beck A, D´erouillat J, Lobet M, Farjallah A, Massimo F, Zemzemi I, Perez F, Vinci T and Grech
+M 2019 Adaptive SIMD optimizations in particle-in-cell codes with fine-grain particle sorting
+Comput. Phys. Commun. 244 246–63
+[141] Shadwick B A and Schroeder C B 2009 Physical fidelity in particle-in-cell modeling of small
+Debye-length plasmas AIP Conf. Proc. 1086 321–7
+[142] Donnel P, Gheller C, Brunner S, Villard L, Lanti E, Ohana N and Murugappan M 2020 Moment
+approach of the multi-species non-linear Coulomb collision operator adapted to particle-in-cell
+codes Plasma Phys. Control. Fusion 63 025006
+[143] Vshivkov V, Soloviev A, Chernoshtanov I and Efimova A 2021 Null collision Monte Carlo simulation model for particle-in-cell method J. Phys.: Conf. Ser. 2028 012005
+[144] Juhasz Z, Durian J, Derzsi A, Matej ˇ ˇcík S, Donk ˇ ´o Z and Hartmann P 2021 Efficient GPU implementation of the particle-in-cell/Monte-Carlo collisions method for 1D simulation of low-pressure
+capacitively coupled plasmas Comput. Phys. Commun. 263 107913
+[145] Wu D, Yu W, Zhao Y, Hoffmann D, Fritzsche S and He X 2019 Particle-in-cell simulation of
+transport and energy deposition of intense proton beams in solid-state materials Phys. Rev. E
+100 013208
+[146] Massimo F, Beck A, D´erouillat J, Zemzemi I and Specka A 2020 Numerical modeling of laser
+tunneling ionization in particle-in-cell codes with a laser envelope model Phys. Rev. E 102
+033204
+[147] Zhang W-s, Cai H-b, Du B, Kang D-g, Zou S-y and Zhu S-p 2021 Full particle-in-cell simulation
+of the formation and structure of a collisional plasma shock wave Phys. Rev. E 103 023213
+[148] Savin A F, Ross A J, Aboushelbaya R, Mayr M W, Spiers B, Wang R H-W and Norreys P A 2019
+Energy absorption in the laser-QED regime Sci. Rep. 9 8956
+[149] Samsonov A, Kostyukov I Y and Nerush E 2021 Hydrodynamical model of QED cascade expansion in an extremely strong laser pulse Matter Radiat. Extremes 6 034401
+[150] Luedtke S V, Yin L, Labun L A, Labun O Z, Albright B, Bird R F, Nystrom W and Hegelich B M
+2021 Creating QED photon jets with present-day lasers Phys. Rev. Res. 3 L032061
+[151] Cruz F, Grismayer T, Chen A Y, Spitkovsky A and Silva L O 2021 Coherent emission from QED
+cascades in pulsar polar caps Astrophys. J. Lett. 919 L4
+[152] Qu K, Meuren S and Fisch N J 2021 Signature of collective plasma effects in beam-driven QED
+cascades Phys. Rev. Lett. 127 095001
+[153] Welch D R, Rose D V, Clark R E, Genoni T C and Hughes T P 2004 Implementation of an
+non-iterative implicit electromagnetic field solver for dense plasma simulation Comput. Phys.
+Commun. 164 183–8
+[154] Vay J L et al 2018 Warp-X: a new exascale computing platform for beam-plasma simulations Nucl.
+Instrum. Methods Phys. Res. A 909 476–9
+46Modelling Simul. Mater. Sci. Eng. 30 (2022) 083001 Topical Review
+[155] Smith J R, Orban C, Rahman N, McHugh B, Oropeza R and Chowdhury E A 2021 A particle-in-cell
+code comparison for ion acceleration: EPOCH, LSP, and WarpX Phys. Plasmas 28 074505
+[156] Itina T E, Hermann J, Delaporte P and Sentis M 2002 Laser-generated plasma plume expansion:
+combined continuous-microscopic modeling Phys. Rev. E 66 066406
+[157] Cirisan M, Jouvard J, Lavisse L, Hallo L and Oltra R 2011 Laser plasma plume structure and
+dynamics in the ambient air: the early stage of expansion J. Appl. Phys. 109 103301
+[158] Petrov V A, Ranjbar O A, Zhilyaev P A and Volkov A N 2020 Kinetic simulations of laser-induced
+plume expansion from a copper target into a vacuum or argon background gas based on ab initio
+calculation of Cu–Cu, Ar–Ar, and Ar–Cu interactions Phys. Fluids 32 102010
+[159] Hu Y and Wang J 2018 Expansion of a collisionless hypersonic plasma plume into a vacuum Phys.
+Rev. E 98 023204
+[160] Pukhov A and Meyer-ter-Vehn J 1998 Relativistic laser–plasma interaction by multi-dimensional
+particle-in-cell simulations Phys. Plasmas 5 1880–6
+[161] Lifschitz A F, Davoine X, Lefebvre E, Faure J, Rechatin C and Malka V 2009 Particle-in-cell modelling of laser–plasma interaction using Fourier decomposition J. Comput. Phys. 228 1803–14
+[162] Mangles S P et al 2006 Laser-wakefield acceleration of monoenergetic electron beams in the first
+plasma-wave period Phys. Rev. Lett. 96 215001
+[163] Ngirmang G K, Orban C, Feister S, Morrison J T, Chowdhury E A and Roquemore W 2017
+Particle-in-cell simulations of electron acceleration from relativistic interaction of mid-infrared
+laser interactions with near solid density matter Phys. Plasmas 24 103112
+[164] Hussein A E et al 2021 Towards the optimisation of direct laser acceleration New J. Phys. 23
+023031
+[165] Russell B K, Campbell P T, Thomas A G R and Willingale L 2021 Multiple species laser-driven
+ion-shock acceleration Plasma Phys. Control. Fusion 63 095012
+[166] Henig A et al 2009 Radiation-pressure acceleration of ion beams driven by circularly polarized
+laser pulses Phys. Rev. Lett. 103 245003
+[167] Kar S et al 2012 Ion acceleration in multispecies targets driven by intense laser radiation pressure
+Phys. Rev. Lett. 109 185006
+[168] Wan Y, Andriyash I, Lu W, Mori W and Malka V 2020 Effects of the transverse instability and
+wave breaking on the laser-driven thin foil acceleration Phys. Rev. Lett. 125 104801
+[169] Passoni M, Bertagna L and Zani A 2010 Target normal sheath acceleration: theory, comparison
+with experiments and future perspectives New J. Phys. 12 045012
+[170] Passoni M, Perego C, Sgattoni A and Batani D 2013 Advances in target normal sheath acceleration
+theory Phys. Plasmas 20 060701
+[171] Qiao B, Shen X, He H, Xie Y, Zhang H, Zhou C, Zhu S and He X 2018 Revisit on ion acceleration
+mechanisms in solid targets driven by intense laser pulses Plasma Phys. Control. Fusion 61
+014039
+[172] Torrisi L and Costa G 2020 Ion acceleration by fs laser in target-normal-sheath-acceleration regime
+and comparison of time-of-flight spectra with particle-in-cell simulations Phys. Rev. Accel.
+Beams 23 011304
+[173] Colombier J-P, Audouard E, Combis P, Bonneau F and Le Harzic R 2004 Hydrodynamic Simulation of the Ablation of Metals by Femtosecond Laser Pulses vol 5448 (Taos, New Mexico:
+SPIE)
+[174] Jiang L and Tsai H-L 2008 A plasma model combined with an improved two-temperature equation
+for ultrafast laser ablation of dielectrics J. Appl. Phys. 104 093101
+[175] Olbrich M, Pflug T, Wüstefeld C, Motylenko M, Sandfeld S, Rafaja D and Horn A 2020 Hydrodynamic modeling and time-resolved imaging reflectometry of the ultrafast laser-induced ablation
+of a thin gold film Opt. Lasers Eng. 129 106067
+[176] Bellan P M 2008 Fundamentals of Plasma Physics (Cambridge: Cambridge University Press)
+[177] Bobrova N and Sasorov P 1993 MHD-equations for completely ionized plasma of complex composition Fiz. Plazmy 19 789–95
+[178] Kulsrud R M 2020 Plasma Physics for Astrophysics (Princeton, NJ: Princeton University Press)
+pp 197–244
+[179] Russakoff G 1970 A derivation of the macroscopic Maxwell equations Am. J. Phys. 38 1188–95
+[180] Bobrova N, Lazzaro E and Sasorov P 2005 Magnetohydrodynamic two-temperature equations for
+multicomponent plasma Phys. Plasmas 12 022105
+47Modelling Simul. Mater. Sci. Eng. 30 (2022) 083001 Topical Review
+[181] Kirkwood S E, Tsui Y Y, Fedosejevs R, Brantov A V and Bychenkov V Y 2009 Experimental
+and theoretical study of absorption of femtosecond laser pulses in interaction with solid copper
+targets Phys. Rev. B 79 144120
+[182] Loboda P A, Smirnov N A, Shadrin A A and Karlykhanov N G 2011 Simulation of absorption of
+femtosecond laser pulses in solid-density copper High Energy Density Phys. 7 361–70
+[183] Gamaly E G 2011 The physics of ultra-short laser interaction with solids at non-relativistic intensities Phys. Rep. 508 91–243
+[184] Miloshevsky A, Phillips M C, Harilal S S, Dressman P and Miloshevsky G 2017 Generation of
+nanoclusters by ultrafast laser ablation of Al: molecular dynamics study Phys. Rev. Mater. 1
+063602
+[185] Kagnov M, Lifshitz I and Tanatarov M 1957 Relaxation between electrons and crystalline lattices
+Sov. Phys - JETP 4 173–8
+[186] Fujimoto J, Liu J, Ippen E and Bloembergen N 1984 Femtosecond laser interaction with metallic
+tungsten and nonequilibrium electron and lattice temperatures Phys. Rev. Lett. 53 1837
+[187] Cheng J, Liu C-s, Shang S, Liu D, Perrie W, Dearden G and Watkins K 2013 A review of ultrafast
+laser materials micromachining Opt. Laser Technol. 46 88–102
+[188] Harilal S S, Miloshevsky G V, Diwakar P K, LaHaye N L and Hassanein A 2012 Experimental
+and computational study of complex shockwave dynamics in laser ablation plumes in argon
+atmosphere Phys. Plasmas 19 083504
+[189] Poulikakos D, Arcidiacono S and Maruyama S 2003 Molecular dynamics simulation in nanoscale
+heat transfer: a review Microscale Thermophys. Eng. 7 181–206
+[190] Wu J, Yang L, Li Y, Sultan M, Geng D and Chen L 2020 Microscopic mechanisms of femtosecond
+laser ablation of HMX from reactive molecular dynamics simulations J. Phys. Chem. C 124
+11681–93
+[191] Daw M S and Baskes M I 1984 Embedded-atom method: derivation and application to impurities,
+surfaces, and other defects in metals Phys. Rev. B 29 6443–53
+[192] Tersoff J 1988 New empirical approach for the structure and energy of covalent systems Phys. Rev.
+B 37 6991
+[193] Tersoff J 1988 Empirical interatomic potential for silicon with improved elastic properties Phys.
+Rev. B 38 9902
+[194] Tersoff J 1989 Modeling solid-state chemistry: interatomic potentials for multicomponent systems
+Phys. Rev. B 39 5566
+[195] Brenner D W 1990 Empirical potential for hydrocarbons for use in simulating the chemical vapor
+deposition of diamond films Phys. Rev. B 42 9458
+[196] Tersoff J 1986 New empirical model for the structural properties of silicon Phys. Rev. Lett. 56 632
+[197] Andersen H C 1980 Molecular dynamics simulations at constant pressure and/or temperature J.
+Chem. Phys. 72 2384–93
+[198] Berendsen H J, Postma J P M, van Gunsteren W F, DiNola A and Haak J R 1984 Molecular
+dynamics with coupling to an external bath J. Chem. Phys. 81 3684–90
+[199] Hoover W G 2012 Computational Statistical Mechanics (Amsterdam: Elsevier)
+[200] Falkovsky L A and Mishchenko E G 1999 Electron–lattice kinetics of metals heated by ultrashort
+laser pulses J. Exp. Theor. Phys. 88 84–8
+[201] Chen J K, Tzou D Y and Beraun J E 2006 A semiclassical two-temperature model for ultrafast
+laser heating Int. J. Heat Mass Transfer 49 307–16
+[202] Gan Y and Chen J K 2010 Thermomechanical wave propagation in gold films induced by ultrashort
+laser pulses Mech. Mater. 42 491–501
+[203] Sonntag S, Trichet Paredes C, Roth J and Trebin H R 2011 Molecular dynamics simulations of
+cluster distribution from femtosecond laser ablation in aluminum Appl. Phys. A 104 559–65
+[204] Roth J, Sonntag S, Karlin J, Paredes C T, Sartison M, Krauß A and Trebin H-R 2012 Molecular
+dynamics simulations studies of laser ablation in metals AIP Conf. Proc. 1464 504–23
+[205] Gill-Comeau M and Lewis L J 2011 Ultrashort-pulse laser ablation of nanocrystalline aluminum
+Phys. Rev. B 84 224110
+[206] Wu C and Zhigilei L V 2014 Microscopic mechanisms of laser spallation and ablation of metal
+targets from large-scale molecular dynamics simulations Appl. Phys. A 114 11–32
+[207] Gonze X et al 2020 The Abinitproject: impact, environment and recent developments Comput.
+Phys. Commun. 248 107042
+[208] Kresse G and Furthmüller J 1996 Efficient iterative schemes for ab initio total-energy calculations
+using a plane-wave basis set Phys. Rev. B 54 11169–86
+48Modelling Simul. Mater. Sci. Eng. 30 (2022) 083001 Topical Review
+[209] Giannozzi P et al 2020 Quantum ESPRESSO toward the exascale J. Chem. Phys. 152 154105
+[210] Sakagami H and Mima K 2004 Interconnection between hydro and PIC codes for fast ignition
+simulations Laser Part. Beams 22 41
+[211] Sircombe N, Hughes S and Ramsay M 2013 Integrated calculations of short-pulse laser interactions
+with matter New J. Phys. 15 025025
+[212] Tangtartharakul K, Chen G and Arefiev A 2021 Particle integrator for particle-in-cell simulations
+of ultra-high intensity laser–plasma interactions J. Comput. Phys. 434 110233
+[213] Miller K G, May J, Fiuza F and Mori W B 2021 Extended particle absorber for efficient modeling
+of intense laser–solid interactions Phys. Plasmas 28 112702
+[214] Thoma C, Welch D R, Clark R E, Rose D V and Golovkin I E 2017 Hybrid-PIC modeling of
+laser–plasma interactions and hot electron generation in gold Hohlraum walls Phys. Plasmas
+24 062707
+[215] Bird R, Tan N, Luedtke S V, Harrell S L, Taufer M and Albright B 2022 VPIC 2.0: next generation
+particle-in-cell simulations IEEE Trans. Parallel Distrib. Syst. 33 952–63
+[216] Tazes I, Ong J, Tesileanu O, Tanaka K, Papadogiannis N, Tatarakis M and Dimitriou V 2020
+Target normal sheath acceleration and laser wakefield acceleration particle-in-cell simulations
+performance on CPU & GPU architectures for high-power laser systems Plasma Phys. Control.
+Fusion 62 094005
+[217] Volkova T M, Nerush E N and Kostyukov I Y 2021 Using machine-learning methods for analysing
+the results of numerical simulation of laser–plasma acceleration of electrons Quantum Electron.
+51 854–60
+49

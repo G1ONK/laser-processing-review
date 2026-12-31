@@ -1,0 +1,1599 @@
+Signal Processing 159 (2019) 72–88 
+Contents lists available at ScienceDirect 
+Signal Processing 
+journal homepage: www.elsevier.com/locate/sigpro 
+Panchromatic image compression based on improved post-transform 
+for space optical remote sensors 
+Jin Li a , Bo Fu b , c , ∗, Zilong Liu d , ∗
+a Electrical Engineering Division, Department of Engineering, University of Cambridge, Cambridge, United Kingdom 
+b Beijing Advanced Innovation Center for Big Data-Based Precision Medicine, Interdisciplinary Innovation Institute of Medicine and Engineering, Beihang 
+University, Beijing 100191, China 
+c School of Instrumentation and Optoelectronic Engineering, Beihang University, Beijing 100191, China 
+d Optical Division, National Institute of Metrology, Beijing 10 0 029, China 
+a r t i c l e 
+i n f o 
+Article history: 
+Received 24 July 2018 
+Revised 28 January 2019 
+Accepted 31 January 2019 
+Available online 1 February 2019 
+Keywords: 
+Post-transform 
+Remote sensing 
+Imaging systems 
+a b s t r a c t 
+Panchromatic images of space optical remote sensors effectively demonstrate the shape, structure, and 
+texture of landscape objects. Conventional compressors, such as JPEG20 0 0 and Consultative Committee 
+for Space Data Systems-Image Data Compression (CCSDS-IDC), widely use discrete wavelet transforms 
+(DWTs) as sparse multiresolution representations of remote sensing panchromatic images (RSPIs). How- 
+ever, many large amplitude and high-frequency coeﬃcients can be produced when RSPIs project onto 
+a DWT basis, which are detrimental to the subsequent encoding process. Therefore, using only DWT to 
+perform sparse representation is not an optimal solution for RSPIs. In this study, we propose a low- 
+complexity compression approach based on a dual-loop, double-bases post-transform combined with bit- 
+plane encoding (BPE) for RSPIs. First, a DWT is applied to RSPIs to perform the transform operations. 
+Then, from the computed DWT coeﬃcients a post-transform with a double base (discrete cosine trans- 
+form and Hadamard transform) is performed. One of the double bases can be used for the high bit rate 
+and the other can be used for the low bit rate. The best post-transform is selected based on a p -norms 
+approach. The post-transformed coeﬃcients are reorganized into tree structures to perform encoding us- 
+ing BPE. We use dual loop (basis loop and rate loop) to control the coding process. BPE results are fed 
+back to select the basis used by post-transform. The best post-transform results are fed forward to al- 
+locate the bit rate for each coding segment. The experimental results of on-board RSPIs show that the 
+proposed approach improves the PSNR by 0.6 dB to 1.1 dB compared to that of the CCSDS-IDC method 
+with a small increase in complexity. The compression performance of the proposed method obtains sim- 
+ilar results, but lower complexity to that of JPEG20 0 0-based coders. 
+© 2019 Elsevier B.V. All rights reserved. 
+1. Introduction 
+Currently, high-resolution optical remote sensors are widely 
+used as powerful tools to achieve remote sensing imaging on a 
+satellite platform [1–3] . High-spatial resolution, high-radiometric 
+resolution, large ﬁeld of view, and wide coverage are desirable fea- 
+tures in a space optical remote sensor. All of these features neces- 
+sitate increasing the number of image sensors, the read-out rate, 
+the dynamic range of analog-to-digital converters, and the average 
+exposure time, thereby dramatically increasing the amount of digi- 
+tized image data. However, the data transmission rates of on-board 
+downlink channels as well as the amount of ﬂash-based memory 
+∗Corresponding authors. 
+E-mail addresses: jl918@cam.ac.uk (J. Li), fubo10@buaa.edu.cn (B. Fu), 
+liuzl@nim.ac.cn (Z. Liu). 
+used in satellites are limited. Thus, it is helpful if on-board remote 
+sensing panchromatic images (RSPIs) are compressed without com- 
+promising the quality. 
+In recent years, many discrete wavelet transform (DWT)-based 
+compression approaches, such as embedded zero-tree wavelets [4] , 
+set partitioning in hierarchical trees (SPIHT) [5] , and set parti- 
+tioned embedded block coders [6] , have been proposed. The two 
+most common DWT-based algorithms are JPEG20 0 0 [7,8] and Con- 
+sultative Committee for Space Data Systems-Image Data Compres- 
+sion (CCSDS-IDC) [9] . In the JPEG20 0 0 algorithm [10,11] , embedded 
+block coding with optimization truncation is eﬃcient in remov- 
+ing the redundancy among wavelet transform coeﬃcients; thus, 
+JPEG20 0 0 is the best-performing compression encoder among the 
+existing image compression algorithms. However, JPEG20 0 0 cannot 
+be implemented easily in space missions due to its high complex- 
+ity. In contrast, the CCSDS-IDC algorithm is composed of DWT and 
+https://doi.org/10.1016/j.sigpro.2019.01.024 
+0165-1684/© 2019 Elsevier B.V. All rights reserved. 
+J. Li, B. Fu and Z. Liu / Signal Processing 159 (2019) 72–88 
+73 
+bit-plane encoding (BPE). BPE is a zero-tree encoder [12–14] , which 
+makes full use of the structures of spatiotemporal orientation trees 
+(SOTs) on a bit plane. On a given bit-plane of a SOT, grandchil- 
+dren coeﬃcients also become non-signiﬁcant when children coeﬃ- 
+cients are non-signiﬁcant. The bit planes in SOT include large zero 
+areas, which can be utilized to improve coding eﬃciency. More- 
+over, CCSDS-IDC has progressive coding and fault-tolerant capabil- 
+ity. BPE has low complexity, and it occupies minimal storage ca- 
+pacity. These features are suitable for on-board cameras in satellite. 
+However, the BPE of CCSDS decreases the average peak signal-to- 
+noise ratio (PSNR) by 2 dB compared to JPEG20 0 0. 
+DWT is not an optimal sparse representation method for re- 
+mote sensing images with abundant texture and edge features 
+as it generates many large-amplitude and high-frequency coef- 
+ﬁcients. However, the large-amplitude coeﬃcients are detrimen- 
+tal to the subsequent coeﬃcient coding. In [15,16] , Peyré et al. 
+proposed a new low-complexity compression approach based on 
+post-transform (PT) to overcome the aforementioned disadvantage 
+of DWT. PT is a transform to wavelet coeﬃcient block that can 
+remove redundancies among wavelet coeﬃcients, thereby possi- 
+bly improving the compression performance. In addition, PT does 
+not require a large amount of memory because it processes a 
+16-coeﬃcient block and only performs the dot product opera- 
+tion. PT can also be simply implemented with hardware. PTs de- 
+stroy a zero-tree structure; thus, post-transformed coeﬃcients are 
+only encoded using entropy coding approaches, such as arith- 
+metic coding and Huffman coding, instead of zero-tree coding ap- 
+proaches, such as BPE and SPIHT. However, on-board compression 
+approaches require embedded and progressive coding characteris- 
+tics. Delaunay et al. in [17–19] proposed a compression scheme us- 
+ing BPE recommended in relation to CCSDS to adapt an on-board 
+application by coding post-transformed coeﬃcients. Delaunay et al. 
+only applied PT to the grandchildren coeﬃcients; thus, the com- 
+pression performance was not signiﬁcantly improved. 
+In this study, we propose a low-complexity dual loop, double- 
+base PT combined with the BPE compression approach for RSPIs. 
+First, DWT is applied to a RSPI. Then a discrete cosine transform 
+(DCT) and Hadamard basis are used at high and low bit rates, re- 
+spectively. PT is applied to the DWT coeﬃcients, and the best PT is 
+selected using the l p norm-based approach. The post-transformed 
+coeﬃcients are reorganized into a wavelet-like tree structure and 
+encoded using BPE. We use a dual loop, basis loop, and rate loop 
+to control the coding process. The BPE results are fed back to select 
+the basis used by PT for the current block, and the best PT results 
+are fed forward to allocate the bit rate for each coding segment. 
+In this paper, Section 2 introduces the analysis of DWT sparse 
+representation for RSPIs, Section 3 presents the architecture of 
+the method, Section 4 discusses the experimental results, and 
+Section 5 concludes the study. 
+2. Analysis of DWT sparse representation for RSPIs 
+Remote sensing optical images can be classiﬁed into: panchro- 
+matic, multispectral, hyper-spectral, and infrared images. Accord- 
+ing to the features of an image itself, each type of remote sensing 
+image has a corresponding compression scheme. Usually, RSPIs in- 
+clude rich edge information. Although DWT is currently the most 
+common sparse representation method, it is not effective when the 
+remote sensing content contains edge images because the DWT 
+representation of an edge is redundant. We analyze DWT sparse 
+representation properties from three aspects: the wavelet ba- 
+sis performance, wavelet coeﬃcients statistical dependency model 
+analysis, and wavelet coeﬃcient correlation. 
+2.1. Wavelet basis performance analysis 
+Image sparse approximations can be obtained by decomposing 
+images in an orthonormal basis. Let B = { g m } m ∈ N denote an or- 
+thonormal basis, where g m is a basis vector. An image f can be 
+approximated by the partial sum: 
+f M = 
+ 
+m ∈ I M 
+⟨ f, g m ⟩ g m , 
+(1) 
+where I M is an index set of M elements and ⟨·⟩ is an inner prod- 
+uct operation. The set I M corresponds to M non-zero coeﬃcients 
+by adjusting a threshold T M . For compression applications, the in- 
+ner product operation is a quantization and coding process. At high 
+compression rates, the quadratic distortion D is proportional to 
+|| f - f M || 2 and the total bit budget R is proportional to M . The dis- 
+tortion rate D ( R ) thus has an asymptotic decay that is the same as 
+the approximation error || f - f M || 2 as a function of M . When some 
+prior information on the properties of f is given, a good basis 
+B = { g m } m ∈ N can ensure that ɛ = || f - f M || 2 can converge to zero at 
+a faster speed than a poorly selected basis when the number of M 
+non-zero transformed coeﬃcients increases. Here ɛ is the error be- 
+tween the original image and sparsely represented image. This is 
+equivalent to Eq. (2) if constant C has a small value and α has a 
+large value [20,21] . 
+ε[ M] = ∥ f −f M ∥ 2 ≤C M −α, 
+(2) 
+In Eqs. (1) and ( 2 ), the inner product operation is a quantization 
+and coding process. Hence for the same quantizer and coder, the 
+smaller the ɛ [ M ], the better the performance of the transform will 
+be. Furthermore, the greater the sparsity of transform coeﬃcients, 
+the better the compression performance becomes. For an edge im- 
+age, the decay rate exponent of a wavelet transform is only α = 1. 
+This means that the wavelet basis is not optimal, since, the opti- 
+mal basis should satisfy α ≥2 [20] . Since the DWT representation 
+of the edge is not optimal, the wavelet coeﬃcients have high mag- 
+nitude around the edges and the correlations between these co- 
+eﬃcients remain. In morphological coding schemes [22,23] , it has 
+been proven that the wavelet subbands of edge images include 
+high magnitudes around the edge. Moreover, the energy is bound 
+to spread across subbands when edges or textures do not vertically 
+or horizontally align due to the implementation property of DWT 
+[24] . This indicates that the DWT representation of edges is not 
+sparse. 
+2.2. Wavelet coeﬃcients statistical dependency model analysis 
+Recent studies have considered the property features of DWT 
+coeﬃcients and have demonstrated that all the details of the sub- 
+bands conform approximately to the distribution function [25–27] , 
+which can be expressed as 
+P (x ) = 
+νb 
+2(1 /ν) 
+exp (−| bx | ν) , 
+(3) 
+with 
+b = 
+1 
+δ × (3 /ν) 1 / 2 
+(1 /ν) 1 / 2 
+(4) 
+where P ( ·) is a distribution function of wavelet coeﬃcients; x is the 
+wavelet coeﬃcient magnitude; δ denotes the subband standard de- 
+viation, which is determined by the subband direction and the de- 
+composition level; ( ·) denotes the gamma function; and ν is a 
+shape parameter. Based on Eqs. (3) and (4) , the probability distri- 
+bution function of the wavelet coeﬃcients in the subbands is sharp 
+when the variance is small. This means that only very few wavelet 
+coeﬃcients have large amplitude. From the image spatial domain 
+perspective, very few local areas in the current image block exhibit 
+74 
+J. Li, B. Fu and Z. Liu / Signal Processing 159 (2019) 72–88 
+Fig. 1. Features of wavelet coeﬃcients of remote sensing image: (a) remote sensing image and its wavelet coeﬃcients; (b) energy distribution of different subbands. 
+strong texture features, and most areas possess relatively weak tex- 
+ture features. Moreover, the majority of the small coeﬃcient areas 
+conform approximately to the general Gaussian distribution func- 
+tion. Statistical dependencies between wavelet coeﬃcients of re- 
+mote sensing cameras have also been studied [28,29] . The statis- 
+tical dependency model of wavelets can be divided into two cate- 
+gories: 
+1) intraband dependencies; 
+2) intraband and interband dependencies, which can be further di- 
+vided into three types: 
+2a) unconditioned intraband and interband dependencies, 
+2b) intraband and interband dependencies conditioned to the 
+class of the block, and 
+2c) intraband and interband dependencies conditioned to the 
+class of the coeﬃcient [28] . 
+Category 1 is suitable for lossy compression of remote sensing. 
+The second category is suitable for lossless compression of remote 
+sensing multispectral images. The intraband dependency model 
+demonstrates that dependencies remain between local neighboring 
+DWT coeﬃcients [30,31] . 
+2.3. Wavelet coeﬃcient correlation analysis 
+We use a Pearson statistical computation expression as follows 
+to analyze the correlation between the scale coeﬃcients and the 
+wavelet coeﬃcients of RSPIs: 
+ρx,y = δxy /( δx δy ) , 
+(5) 
+where δx,y denotes the covariance between the variables X and 
+Y, and δx and δy denote the standard deviations of X and Y , re- 
+spectively. If ρx,y = 0 , X and Y are not related and if ρx, y > 0, X 
+and Y are related. We use Eq. (5) to analyze the correlation of the 
+aforementioned wavelet coeﬃcients. The test RSPI is decomposed 
+into LL, LH l , HL l , and HH l ( l = 1, 2, 3) using a three-level 9/7 DWT. 
+Fig. 1 (a) shows the wavelet subbands of a remote sensing image 
+(Akashi-Kaikyo Bridge) from Aster’s satellite image gallery. LL is a 
+low-frequency subband, and its coeﬃcients are called scale coeﬃ- 
+cients. LH l , HL l , and HH l ( l = 1, 2, 3) are high-frequency subbands, 
+and their coeﬃcients are called wavelet coeﬃcients. 
+We use 120 remote sensing images in Aster’s satellite im- 
+age gallery to calculate the correlation of the wavelet coeﬃ- 
+cients using Eq. (5) . Each image is 1024 ×1024 pixels and the av- 
+erage ρx, y on the test data is used as the ﬁnal test result. In 
+the low-frequency subbands, the correlation coeﬃcients of 1 pixel 
+and approximately 8 pixels (the distance is equal to 1 pixel) 
+are represented by ρx, y (| x | ≤1, | y | ≤1) > 0.8, and in the high- 
+frequency subbands, the correlation coeﬃcients are represented by 
+ρx, y (| x | ≤1, | y | ≤1) > 0.6. The results indicate that the depen- 
+dencies between wavelet coeﬃcients remain relatively large within 
+an eight-pixel neighborhood area. When the distance considered is 
+1 ≤x ≤2, 1 ≤y ≤2, signiﬁcant correlation still exists. Based on 
+this analysis, it can be seen that some redundant information still 
+exists in the scale and wavelet coeﬃcients. These large dependen- 
+cies between wavelet coeﬃcients occupy necessary bit rates, which 
+results in low-compression performance. 
+3. Proposed algorithm 
+We present the proposed method from the overall structure, the 
+previous works, the improved Post-transformed coeﬃcient BPE al- 
+gorithm, and bit rate control algorithm based on a dual loop. 
+3.1. The architecture of the proposed compression scheme 
+By weighing the complexity and performance of compression 
+methods, we propose an improved PT-based compression method 
+for remote sensing images. We use a dual-loop, double-base PT 
+combined with BPE to compress RSPIs. The overall architecture of 
+the proposed approach is shown in Fig. 2 . The proposed whole 
+algorithm includes three parts: image sparse representation, bit- 
+plane entropy encoding, and rate control. The image sparse rep- 
+resentation unit initially performs a three-level 9/7 wavelet trans- 
+form to generate one low-frequency subband and nine high- 
+frequency subbands. All wavelet subbands perform PT using double 
+bases shown in the marked box (post-transform unit) of Fig. 2 . The 
+post-transformed coeﬃcients are encoded via BPE in the bit-plane 
+entropy encoding unit shown in the marked box (improved BPE 
+unit) of Fig. 2 , and the subsequent BPE results exhibit the entropy 
+coding. In the rate control unit shown in the marked box (rate con- 
+trol unit) of Fig. 2 , we use a dual loop (base loop and rate loop) to 
+control the coding process. The dual-loop control strategy is used 
+to select the PT basis and to control the BPE. 
+3.2. Previous work 
+The PT compression concept requires that each block with 4 × 4 
+wavelet coeﬃcients is further transformed using a basis (such 
+as bandelet, DWT, and principal component analysis (PCA)) in a 
+dictionary to remove the redundancy among wavelet coeﬃcients. 
+When ࢞
+x > 2 and ࢞
+y > 2, the correlation of the wavelet coeﬃ- 
+cients is weak; hence, the size of each block is limited to 4 × 4. 
+Each high-frequency subband, such as LH i , HL i , and HH i , where 
+i = 1, 2, . . . , L , is organized into several blocks to implement PT. Each 
+wavelet coeﬃcient block, f, can be considered as vector composed 
+of M ( M = 16) elements in R M . The PT base dictionary is denoted 
+J. Li, B. Fu and Z. Liu / Signal Processing 159 (2019) 72–88 
+75 
+Fig. 2. Overall architecture of the proposed compression scheme. 
+by D , in which an orthonormal base is denoted by B b , that is, 
+D = { B b }, where b is the basis number and N b is the number of 
+bases in D . Thus, b ∈ [1, N b ]. An orthonormal base is composed 
+of M base vectors, which are denoted by φb 
+m , m ∈ [1, M ]. Thus, 
+B b = { φb 
+m } M 
+m =1 . The post-transformed coeﬃcient block of one block 
+of wavelet coeﬃcients is denoted by f b . The PT of one 4 × 4 wavelet 
+coeﬃcient block can be expressed as follows: 
+f b = 
+16 
+ 
+m =1 
+
+f, φb 
+m 
+
+· φb 
+m . 
+(6) 
+Given a PT dictionary with N b bases, each block is projected on N b 
+bases, and the post-transformed N b blocks can thus be obtained. 
+The best post-transformed coeﬃcient block needs to be selected 
+by minimizing the Lagrangian rate-distortion cost, which can be 
+expressed as follows: 
+L ( f b 
+q ) = D ( f b 
+q ) + λ · R ( f b 
+q ) , 
+(7) 
+where λ is a Lagrangian multiplier [17] and can be determined by 
+λ = 
+3 q 2 
+4 γ0 
+, with γ0 = 7 . 
+(8) 
+D ( f b 
+q ) is the square error between the post-transformed coeﬃ- 
+cients f b and f b 
+q , where f q b is quantized at a quantization step q , 
+D ( f b 
+q ) = 
+ f b −f b 
+q 
+2 
+= 
+ M 
+m =1 | a b [ m ] −Q q ( a b [ m ]) | 2 . 
+(9) 
+where a b [ m ] is a post-transformed coeﬃcient. R ( f b 
+q ) is the required 
+bit rate to encode f b 
+q and can be expressed as 
+R ( f b 
+q ) = R C ( f b 
+q ) + R b , 
+(10) 
+where R C ( f q b ) is the required bit rate to encode f b 
+q , and R b is the 
+required bit rate to encode the best basis index # b , which can be 
+expressed as [26] 
+R b = −1 o g 2 Pr (b) , Pr (b) = 
+
+0 
+b = 0 
+0 . 5 / N b 
+b ∈ [1 , N b ] 
+. 
+(11) 
+The PT algorithm, as given below, is used to process the wavelet 
+coeﬃcient block ( Algorithm 1 ). 
+The existing PT basis dictionary includes a multiple-bases dic- 
+tionary and a single-basis dictionary. The multiple-bases dictio- 
+nary can be formed by grouping 12 Bandelet directional bases, a 
+DCT basis, and two Haar bases or grouping 12 PCA bases [18,19] . 
+In the PT with a multiple-bases dictionary, all bases in the dic- 
+tionary are applied to each wavelet block. Furthermore, the com- 
+plexity of the rate-distortion criterion derivation is increased with 
+the number of bases. But considering the requirements of low- 
+complexity on-board satellites, PT with a single-basis dictionary 
+only uses one standard basis, such as a standard PCA, DCT or 
+Hadamard basis. The existing PT with a single-basis dictionary only 
+uses a Hadamard basis because this basis can include simple addi- 
+tions and subtractions of wavelet coeﬃcients without any multi- 
+plication [32] . However, the Hadamard basis exhibits a lower per- 
+formance of sparse representation compared to the PCA and DCT 
+bases [19] . Unfortunately, the PCA basis has a high calculation com- 
+plexity [33] . 
+Our previous works [34–36] used PT with a pair-bases dictio- 
+nary to avoid the shortcoming of expensive computing related to 
+PT using a multi-bases dictionary. We used a simple dictionary, 
+which was composed of the Hadamard and DCT basis, i.e., N b = 2 . 
+The pair bases were not required as they worked either at a low 
+or high bit rate. The basis used by PT was determined by a feed- 
+back loop. In the original PT, the best PT was selected based on the 
+minimization of the Lagrangian rate-distortion cost function. Con- 
+sidering the implementation complexity of the best PT selection, 
+we proposed an l p norm-based approach to select the best base 
+[34–36] . For a low bit rate, the bit rate R was expressed as [37] 
+R ≈γ0 G, γ0 = 7 , 
+(12) 
+where G was the number of nonzero post-transformed coeﬃcients 
+quantized using uniform quantization of step q . From Eq. (12) , R 
+was calculated; thus, the wavelet coeﬃcients were sparsely rep- 
+resented by a few nonzero post-transformed coeﬃcients, where 
+these nonzero post-transformed coeﬃcients were quantized. 
+Selecting the best PT is actually an evaluation function of the 
+sparsity. According to the signal sparse representation theory, the 
+given signal representation approach often uses the sparse degree 
+of its representation coeﬃcients to weigh its advantages and dis- 
+advantages. Thus, the sparse degree is deﬁned as the proportion of 
+zero samples of every component in the post-transformed blocks F 
+for a given post-transformed block F = ( f 1 , f Nb ). The higher the num- 
+ber of zero samples, the stronger the signal sparse representation 
+becomes. According to this deﬁnition, we use an l -0 norm approach 
+under a low bit rate to select the best PT, which can be expressed 
+as 
+f b∗= arg min 
+f b ,b∈ [0 , N b ] 
+ f b 
+0 s.t. 
+ f b 
+0 = 
+16 
+ 
+m =1 
+I m , I m = 
+
+1 , ⌊ | a b [ m ] | ⌋ ̸ = 0 
+0 , ⌊ | a b [ m ] | ⌋ = 0 
+, 
+(13) 
+76 
+J. Li, B. Fu and Z. Liu / Signal Processing 159 (2019) 72–88 
+Algorithm 1 PT algorithm for one block. 
+Input: 4 × 4 wavelet coeﬃcient block, denoted by f i , i = 1, 2,…, N ; 
+Output: Compressed bit stream 
+For each block f i do 
+{ 
+For each base B b in the dictionary D do 
+{ 
+Block f i is projected on base B b to generate the post-transformed coeﬃcients f b : 
+f b = 
+M 
+ 
+m =1 
+⟨ f, φb,m ⟩ φb,m 
+The quantizer Q q quantizes the coeﬃcients f b : f b = Q ( f b ) ; 
+Compute for the Lagrangian rate-distortion cost function: 
+L ( f b) = D ( f b) + λR ( f b) ; 
+} 
+End 
+Save f b∗
+q , which minimizes the Lagrangian rate-distortion cost function L ( f b 
+q ) : 
+f b∗
+q = arg 
+{ f 
+b} 
+N 
+B 
+b=0 
+L ( f b) ; 
+Save identiﬁcation base index b ∗, 
+} 
+End 
+where a b [ m ] is a post-transformed coeﬃcient. Eq. (13) shows that 
+the operation only involves addition and comparison, not quanti- 
+zation. 
+From the rate-distortion perspective, the criterion denotes that 
+f b has many low-amplitude coeﬃcients to minimize the number 
+of nonzero coeﬃcients in the post-transformed blocks. Thus, the 
+approach encodes f b to minimize the bit rate R ( f b q ). PT is an or- 
+thogonal transform; thus, the energy of f is the same as the en- 
+ergy of f b . The use of the minimized l -0 norm approach to search 
+f b is equivalent to the searched f b with the largest amplitude co- 
+eﬃcient. Most energy is concentrated into several amplitude coef- 
+ﬁcients. The quantization operation is mainly applied to the large 
+amplitude coeﬃcients. The use of quantization operation resources 
+is relatively low because the number of large amplitude coeﬃ- 
+cients is very small, and therefore the energy loss due to quan- 
+tization operations is low; thus, the rate distortion D ( f b q ) is also at 
+its lowest. 
+At a high bit rate, R can be expressed as 
+R ≈h (x ) −log 2 q, h (x ) = −
+ N 
+i =1 p i log 2 p i , 
+(14) 
+where h ( x ) is the entropy of image x , and q is a quantization step. 
+According to Eq. (14) , we propose a new approach based on l 1 norm 
+for the best PT basis selection. 
+f b∗= arg min 
+f b ,b∈ [0 , N b ] 
+ f b 
+p s.t. 
+ f b 
+p = 
+ 
+15 
+ 
+m =0 
+| a b [ m ] | p 
+	 1 
+p 
+| p=1 
+(15) 
+The preceding discussion indicates that at low bit rates, we use 
+l p = 0 norm to select the best PT and Hadamard basis as the PT ba- 
+sis. Under a high bit rate, we use l p = 1 norm to select the best PT 
+and DCT basis as the PT basis. The threshold of the low and high 
+bit rates is deﬁned by users. 
+3.3. Post-transformed coeﬃcient for BPE 
+In the proposed method, the post-transformed coeﬃcients are 
+encoded via BPE, which is a zero-tree encoder. However, PT de- 
+stroys the zero structure of wavelet coeﬃcients, which in turn lim- 
+its the improvement of the compression performance using BPE. 
+It is possible to use an ordered DCT basis to keep the spatial ori- 
+entation tree features for post-transformed coeﬃcients in a block. 
+However, a lot of training is needed to obtain an ordered DCT ba- 
+sis. In addition, this method is only used in the post-transformed 
+coeﬃcients within the grandchildren subbands. When BPE coding 
+is only applied to the grandchildren coeﬃcients, the performance 
+is low because the correlation between the parents, children and 
+grandchildren is not used. When the post-transform is applied to 
+the parents, children and grandchildren sub-bands, the zero tree 
+structure of wavelet sub-bands with different scales is destroyed. 
+To address this issue, we propose an improved combination mode 
+of BPE family blocks. 
+The BPE takes advantage of zeros areas in the bit plane by 
+using transition words. The transition word is a set in which all 
+wavelet coeﬃcients are not signiﬁcant at the bit plane. During the 
+coding of a bit plane, after coding the parents, transition words 
+are used to signal zero areas. In the scanning coding process of 
+the BPE, the coding parent coeﬃcients do not use the transition 
+words. Thus, the post-transform inﬂuences children and grandchil- 
+dren coeﬃcients without inﬂuencing parent coeﬃcients. First, we 
+analyze the post-transform to know how to inﬂuence the children 
+and grandchildren coeﬃcients. Each wavelet subband is processed 
+using a 4 × 4 PT, thus, the post-transformed block is 4 × 4. How- 
+ever, in a BPE block, the structural relationship between grand- 
+children and children coeﬃcients has the size ratio of 2:1. For ex- 
+ample, the 2 × 2 children coeﬃcients relate to 4 × 4 grandchildren 
+coeﬃcients in the orientation tree. When the BPE stage uses the 
+original forming method of coeﬃcient blocks, the block structure 
+is built as conventional wavelet spatiotemporal orientation trees. In 
+this case, the 4 × 4 post-transformed block of HL2, LH2, and HH2 
+contains the children coeﬃcients in four orientation trees, and the 
+4 × 4 post-transformed block of HL3, LH3, and HH3 contains the 
+grandchildren coeﬃcients in four orientation trees. The four orien- 
+tation trees can be expressed as 
+SO T a = { C a 
+0 , C a 
+1 , C a 
+2 , G a 
+0 , G a 
+1 , G a 
+2 } , 
+(16) 
+SO T b = { C b 
+0 , C b 
+1 , C b 
+2 , G b 
+0 , G b 
+1 , G b 
+2 } , 
+(17) 
+SO T c = { C c 
+0 , C c 
+1 , C c 
+2 , G c 
+0 , G c 
+1 , G c 
+2 } , 
+(18) 
+SO T d = { C d 
+0 , C d 
+1 , C d 
+2 , G d 
+0 , G d 
+1 , G d 
+2 } . 
+(19) 
+In BPE encoding, the four orientation trees are located in four sep- 
+arate encoding blocks of BPE. Grandchildren coeﬃcients in each 
+orientation tree correspond to exactly one post-transformed block. 
+However, children coeﬃcients are part of one post-transformed 
+block. This analysis reveals that scenario changes in the original 
+zero-tree relationship between grandchildren and children coeﬃ- 
+cients, and hence diminishes the advantage of BPE. 
+J. Li, B. Fu and Z. Liu / Signal Processing 159 (2019) 72–88 
+77 
+Fig. 3. Structure modiﬁcation. 
+We can modify the structure of the conventional block 
+of four orientation trees [38] to one to achieve the struc- 
+tures of a spatiotemporal orientation tree, as illustrated in 
+Fig. 3 . 
+First, the HL2, HH2, LH2 perform a 4 × 4 post-transform. The 
+HL1, HH1, LH1 also perform a 4 × 4 post-transform, and then each 
+of the eight post-transformed coeﬃcients reorders to achieve en- 
+ergy aggregation. In Fig. 3 , the reordering unit is denoted by H ij . 
+The structure of the improved block includes three families. In 
+each family, the father coeﬃcients are 2 × 2 coeﬃcients in HL1, the 
+children coeﬃcients are 4 × 4 coeﬃcients in HL2, and the grand- 
+children coeﬃcients are 8 × 8 coeﬃcients in HL3. The grandchil- 
+dren coeﬃcients are 4 × 4 post-transformed blocks, and the new 
+family block is 8 × 8; thus, the four post-transformed coeﬃcients 
+of HL3, LH3, and HH3 in Fig. 3 are reordered. The energy of the 
+reconstructed post-transformed block can be concentrated in the 
+top left corner, and low coeﬃcients are concentrated elsewhere. 
+This scenario ensures the structure of the spatial orientation trees 
+of BPE is achieved, which are beneﬁcial when encoded by tran B , 
+tran D , tran G , and tra n H i,j , where tran B is the BPE transition word 
+for all descendants in a block, tran G is the BPE transition word 
+for all grandchildren coeﬃcients in a block, and tra n H i,j is the 
+BPE transition word for one group of grandchild coeﬃcients in a 
+block. Finally, the four orientation trees are separated into four 
+blocks, which are encoded by conventional BPE. In addition, the 
+side information indicating the basis of best post-transform is in- 
+serted into the embedded bit stream to implement the progressing 
+coding. 
+Based on the modiﬁed BPE block structure, we improve the 
+BPE by embedded side information. Improved BPE algorithm, as 
+given below, is used to process the post-transformed coeﬃcient 
+block. PT_G i denotes the post-transformed coeﬃcients of grand- 
+children coeﬃcients in LH3, HH3, HL3 in each family. S_G i denotes 
+the post-transform side information, which indicates the best post- 
+transform selection. The DCT or Hardmard basis is used only when 
+S_G i = 1. Ex_arrange expresses the reordering of H ij of grandchild 
+coeﬃcients in each family. PT_C i denotes the post-transformed co- 
+eﬃcients of child coeﬃcient in LH2, HH2, HL2 in each family. B 
+denotes the list of all descendants in a block and is deﬁned by 
+B = { D 0 , D 1 , D 2 }. D i denotes the list of descendants of a parent co- 
+eﬃcient and is deﬁned by D i = { C i , G i }. Each set G i is partitioned 
+into four groups of four coeﬃcients denoted by H ij , j = 1,2,3. The 
+detailed deﬁnition of other physical parameters, are described in 
+[39] ( Algorithm 2 ). 
+Algorithm 2 Improved BPE algorithm for one block. 
+Stage 1 (Children) : 
+1. If S_G i = 1, PT_C i 
+2. tran B ; 
+3. if t max ( D i ) ̸ = 0, −1, S_G i ; 
+4. if tran B ̸ = 0 , tran D ; 
+5. if t max ( D i ) ̸ = 0, −1, types b [ C i ] and signs b [ C i ]. 
+Stage 2 (Grandchildren) if tran B ̸= 0: 
+1. if t max ( G i ) ̸ = 0, −1, PT_G i ; 
+2. If S_G i = 1, Ex_arrange; 
+3. tran G , update t max ( G i ); 
+4. if t max ( G i ) ̸ = 0, −1, S_G i ; 
+5. if t max ( G i ) ̸ = 0, −1, tran Hi ; 
+6. if t max ( G i ) ̸ = 0, −1 and t max ( H ij ) ̸ = 0, −1, types b [ H ij ] and signs b [ H ij ]. 
+Stage 3 (Parents): 
+types b [P] and signs b [P]. 
+3.4. Bit rate control based on dual loop 
+We propose a bit rate control based on a dual loop to eﬃciently 
+manage the whole encoding process by selecting the basis and p 
+used by PT. Each encoding segment is assigned with a bit rate and 
+encoding stop. Fig. 4 shows the proposed dual-loop strategy. 
+We deﬁne the dual loop as the feedback base loop (FBBL) and 
+the feedforward rate loop (FFRL). The FFRL includes segment infor- 
+mation estimation and weight calculation (SIECW), a bit rate as- 
+signment controller (BRAC), and a bit-plane deep controller of BPE 
+(BPDC-BPE). The FBBL is used to control the bit-plane depth of BPE. 
+The FFRL includes a bit rate evaluation (BRE) and a basis select 
+controller (BSC). The FFRL is used to control the selection of the 
+base used in PT processing. The FFRL controls the BPE encoding 
+process, whereas the FBBL controls the PT process. 
+BPE rate control includes the bit rate limit and quality limit, 
+which are shown in Fig. 5 (a). The parameter SegByteLimit deter- 
+mines the byte limit and limits the maximal byte number of each 
+compressed segment. DCStop, BitPlaneStop, and StageStop deter- 
+mine the quality limit. We use the SIECW and BRAC to assign 
+the bit rate of each segment by considering a one frame im- 
+age including multisegments. In each encoding segment, we use 
+the BPDC-BPE to control the stop bit plane. Then, DCStop = 0 and 
+StageStop = 11. The proposed pre-assigning bit rate for each seg- 
+ment is shown in Fig. 5 (b). The input of FBBL is the PT representa- 
+tion f b ∗. 
+The pre-assigning bit rate approach for each segment can be 
+expressed by the following process: 
+78 
+J. Li, B. Fu and Z. Liu / Signal Processing 159 (2019) 72–88 
+Fig. 4. Proposed dual-loop algorithm. 
+Step 1: The information for the children and grandchildren co- 
+eﬃcients of AC coeﬃcients in D1 segment is computed. The best 
+PT base selection function is an evaluation information approach; 
+thus, we use it to compute the information of children and grand- 
+children coeﬃcients. J -level DWT can generate 3 J high subbands, 
+which are shown in Fig. 6 . The children coeﬃcient block of PT is 
+2 × 2, and the grandchildren coeﬃcient block is 4 × 4; thus, each 
+block in each segment includes one grandchildren coeﬃcient block 
+and a children post-transformed block in three families, which are 
+shown as S1, S2, and S3 in Fig. 6 . One segment includes an S 
+Fig. 5. Rate controlling method: (a) BPE rate control includes the bit rate limit and quality limit; (b) proposed pre-assigning bit rate. 
+J. Li, B. Fu and Z. Liu / Signal Processing 159 (2019) 72–88 
+79 
+Fig. 6. Post-transformed subbands: (a) 3 J high subbands, where J is the decomposition level; (b) wavelet coeﬃcient block of vertical subband; (c) wavelet coeﬃcient block 
+of diagonal subband; (d) wavelet coeﬃcient block of horizontal subband. 
+Fig. 7. Post-transformed wavelet block and post-transformed coeﬃcient recombination. 
+block, denoting the grandchildren and children post-transformed 
+blocks as g ( i,j ), where i denotes that the post-transformed block 
+belongs to the i -th block in the segment, i ∈ [1, S ], and j denotes that 
+the post-transformed block belongs to the j -th subband in the i -th 
+block, j ∈ [1,6]. Each post-transformed block has a corresponding f b ∗, 
+denoted by f i , j . The total amount of information of the grandchil- 
+dren and children coeﬃcients can be expressed as 
+r = 
+S 
+ 
+i =1 
+6 
+ 
+j=1 
+f i,j . 
+(20) 
+We consider a post-transformed block (i.e. g ( i,j )) as a pixel to cal- 
+culate the total amount of information of the grandchildren and 
+children coeﬃcients and use a prediction approach to avoid over- 
+ﬂow in the calculation. 
+In the segment, all post-transformed blocks of children and 
+grandchildren coeﬃcient subbands are organized into a new im- 
+age, which is shown in Fig. 7 (e). In the new image, each pixel is a 
+post-transformed block (like S1, S2, and S3 in Fig. 7 ), and its pixel 
+value is the best PT-selected function f i,j obtained by Eqs. (13) and 
+(15) . In the new image, each pixel is denoted by f i,j ( k, q ), where 
+k and q denote the coordinates of the new image. To achieve low 
+arithmetic complexity, we use the prediction algorithm in JPEG- 
+LS to calculate the amount of information of the new image. The 
+JPEG-LS prediction template is shown in Fig. 7 (f), where x is the 
+prediction value according to a, b, c , and d . When k ≥1 and q ≥1, 
+the prediction equation can be expressed as 
+f ′ 
+i,j (k, q ) = 
+⎧ 
+⎪ 
+⎪ 
+⎪ 
+⎪ 
+⎪ 
+⎪ 
+⎪ 
+⎪ 
+⎨ 
+⎪ 
+⎪ 
+⎪ 
+⎪ 
+⎪ 
+⎪ 
+⎪ 
+⎪ 
+⎩ 
+min ( f i,j (k, q −1) , f i,j (k −1 , q )) , f i,j (k −1 , q −1) 
+≥max ( f i,j ( k, q −1) , f i,j (k −1 , q )) 
+max ( f i,j ( k, q −1) , f i,j (k −1 , q )) , f i,j (k −1 , q −1) 
+≤min ( f i,j ( k, q −1) , f i,j (k −1 , q )) 
+f i,j ( k, q −1) + f i,j ( k −1 , q )) −f i,j ( k −1 , q −1) , 
+others 
+. 
+(21) 
+When k = 0 and q = 0, f ′ 
+i, j (k, q ) = f i, j (0 , 0) . When k = 0 and q = 1, 
+f ′ 
+i, j (k, q ) = f i, j (0 , q −1) . When k = 1 and q = 0, f ′ 
+i, j (k, q ) = f i, j (k −
+1 , 0) . The prediction error is i, j (k, q ) = | f i, j (k, q ) −f ′ 
+i, j (k, q ) | , 
+where k and q are not equal to 0. Thus, the amount of information 
+80 
+J. Li, B. Fu and Z. Liu / Signal Processing 159 (2019) 72–88 
+of children and grandchildren coeﬃcients can be expressed as 
+I CG 
+D 1 = f i,j (0 , 0) + 
+K 
+ 
+k =1 
+Q 
+ 
+q =1 
+i,j (k, q ) , K × Q = 6 S, j ∈ [1 , 6] , i ∈ [1 , S] . 
+(22) 
+Step 2 : The information of father coeﬃcients of AC coeﬃ- 
+cients in the D 1 segment is computed. For the father coeﬃcients 
+in the segment, each block only includes three father coeﬃcients, 
+which do not belong to the same post-transformed block. We 
+use the differential pulse code modulation (DPCM) prediction ap- 
+proach for the computation. In the segment, the 3S father coeﬃ- 
+cients perform the DPCM for prediction. The father coeﬃcients are 
+{ t m : m = 0, 1, …, 3 S −1}, and the prediction results using DPCM can 
+be expressed as t m = | t m −t m -1 |, where m ̸ = 0. Thus, the amount 
+of information of father coeﬃcients in the D 1 segment can be ex- 
+pressed as 
+I F 
+D 1 = t 0 + 
+3 S−1 
+ 
+m =0 
+t m , m ̸ = 0 . 
+(23) 
+Step 3 : The amount of information in all DC coeﬃcients is also 
+computed by using the DPCM method. The amount of information 
+can be expressed as 
+I D 
+D 1 = δ0 + 
+S−1 
+ 
+m =0 
+δm , m ̸ = 0 . 
+(24) 
+Step 4 : The total amount of information in D 1 segment is com- 
+puted as 
+I D 1 = I D 
+D 1 + I F 
+D 1 + I CG 
+D 1 . 
+(25) 
+Step 5 : Steps 1 to 4 are repeated until no segment exists. 
+Step 6 : The bit rate of each segment is computed. The total 
+amount of information of the i -th segment is denoted by I i . Each 
+frame image includes R segments. The proportion of each segment 
+can be expressed as 
+r i = 
+I i 
+ R 
+i =1 I i 
+. 
+(26) 
+In the FFRL, the total bit rate computed by BRE is R S (the unit of R S 
+is in bits). The assigned bit rate of each segment is r i,s = r i × R S . The 
+corresponding bytes of each segment are P S = M × N × R S / B , where 
+N × M represents the size of each frame image, and B is the bit 
+depth of each pixel. 
+Step 7: The BPE is stopped when the bit rate reaches r i to en- 
+code each segment. 
+The FFRL is used in computing the total bit rate to select the 
+base and p used by PT. Each frame image includes R segments; 
+thus, the total bit rate can be expressed as 
+R T = 
+R 
+ 
+r=1 
+M 
+ 
+i =1 
+log 2 
+1 
+p(g r 
+i ) 
+, 
+(27) 
+where the probability p ( g i r ) can be obtained by computing the his- 
+togram of each segment. 
+4. Experiments 
+We ﬁrstly introduce our experimental setup. Secondly, we use 
+the experimental setup to test and analyze our proposed ap- 
+proach from the following different experiments. Section 4.2 and 
+Section 4.3 exhibits the compression experiments of the proposed 
+method using the self-check images and remote sensing images. 
+Section 4.4 shows the qualitative comparisons of compression re- 
+sults using different methods. Section 4.5 presents the quantitative 
+compression performance experiments of the proposed method. 
+Section 4.6 shows the quantitative comparisons of different meth- 
+ods. Sections 4.7 –4.9 discuss the texture structure and visual in- 
+formation ﬁdelity performance, the computation complexity, and 
+hardware resource utilization, respectively. 
+4.1. Experimental setup 
+We test and analyze our proposed approach on a self-developed 
+compression testing platform to verify its performance and fea- 
+sibility. As shown in Fig. 8 , the testing platform includes a cam- 
+era imaging unit (CIU), an image simulation source, a compression 
+system, a compression and storage server (CSS), a decoding unit, 
+and a display system. In the CIU, an image sensor obtains remote 
+sensing panchromatic images. In our experiments, the image sen- 
+sor is a time-delay integration charge coupled device (TDI-CCD). 
+TDI-CCD is widely used as an RSPI sensor in satellite. The CSS can 
+produce and store simulated RSPIs, which are transmitted to the 
+image simulation source unit. The image simulation source unit 
+adjusts the output line frequency, image size, and output time to 
+simulate the image-sensor output. The compression system com- 
+presses the received panchromatic image or simulated image. The 
+compression system uses a processor with the Virtex-PRO Xilinx 
+ﬁeld-programmable gate array (FPGA) including a 32-bit MicroB- 
+laze. The compressed streams are received and decoded by the de- 
+coding unit. The reconstructed image is transmitted to the com- 
+pression and storage server. The proposed compression algorithm 
+is implemented on the FPGA using the MicroBlaze processor. 
+The following experiments compare the proposed method with 
+the JPEG20 0 0 algorithm, CCSDS-IDC, and conventional PT. The 
+JPEG20 0 0 method is implemented in this experiment using an 
+ADV212 [40] . The ADV212 is a JPEG20 0 0 codec and is set to a 
+custom-speciﬁc mode and a maximal sampling of 1.048 Msamples 
+per frame. The code block size is set to 128 ×32. We also apply the 
+CCSDS-IDC algorithm based on the CCSDS-IDC compression stan- 
+dard on the same FPGA processor. The block size in a segment is 
+set to 256. The conventional PT algorithm only uses a Hadamard 
+basis as the PT basis (Hadamard-PT) [17–19] , on this FPGA plat- 
+form. 
+4.2. Compression results of the proposed method using self-check 
+images 
+First, we use the image simulation source unit to produce a 
+self-check image that is transmitted to the compression system to 
+verify the feasibility of the proposed approach. The size of the self- 
+checking image is 3072 × 1024 pixels and the depth of each pixel 
+is 8 bit/pixel. Our compression algorithm is implemented on the 
+compression system, where the compression experiment is per- 
+formed. The compressed bit streams are decoded in the decoding 
+unit at a code rate of 2.0 bpp. Fig. 9 (a) and (b) shows the original 
+and reconstructed self-checking images at PSNR of 49.84 dB. The 
+results indicate that the reconstructed image can preserve the edge 
+and texture information. Fig. 9 (c) shows a localized area of the re- 
+constructed image. It can be seen that the self-checking image has 
+slanted gray gradient strips and vertical strips with variable black 
+and white space (the minimal space could be set to one pixel). 
+These strips with different gray gradients in the horizontal and 
+vertical direction produce rich image details, which simulate the 
+edges and textures of remote sensing images. We also use the CIU 
+imaging unit to perform compression experiments. We use a dy- 
+namic target, which is prepared using a standard resolution ﬁgure 
+attached to a cylinder, as the testing object. The rotating speed of 
+the cylinder, which should match the line frequency of the image 
+sensor, is controlled by a motor. The captured image is compressed 
+using our method, and Fig. 9 (d) and (e) shows the reconstructed 
+target image at PSNR of 44.67 dB. The results indicate that the re- 
+constructed image can preserve the edge and texture information. 
+J. Li, B. Fu and Z. Liu / Signal Processing 159 (2019) 72–88 
+81 
+Fig. 8. Compression testing platform. 
+4.3. Compression results of the proposed method using remote 
+sensing images 
+Second, we also use an RSPI of IKONOS Earth observation satel- 
+lite to test our method. The CSS injects the RSPI. The compression 
+ratio (CR) is set to 4:1, 8:1, 16:1, and 32:1. Fig. 10 shows the re- 
+constructed results at different CRs. The image size is 30 0 0 × 2560 
+pixels, and the bit depth is 8 bits. The localized area is 500 × 500 
+pixels. As shown in the results, this method preserves the edge and 
+texture information of the RSPI at 4:1 to 32:1. 
+4.4. Qualitative comparisons of compression results 
+We compare the compression results using the CCSDS-based 
+method and our method. We use two remote sensing images from 
+the USC-SIPI image database as the test images. The tested images 
+are shown in Fig. 11 (a) and (d). The image size is 1024 × 1024 pix- 
+els, and the bit depth is 8 bits. In the CCSDS method, the wavelet 
+transform is 9/7, and the decomposition level is 3. The bit rate is 
+set to 0.5 bpp. Figs. 11 (b),(c) and (e),(f) show a localized area of 
+reconstructed images. The local image size is 100 × 100 pixels. In 
+local images in Fig. 11 , the edges in the marked boxes exhibit dif- 
+ferent degrees of sharpness using the different methods. We also 
+measure the PSNR of two reconstruction images. For the ﬁrst im- 
+age, the average PSNR for the whole area was found to be 38.55 dB 
+(CCSDS-based method) and 39.71 dB (proposed method). Similarly, 
+for the localized area, the average PSNRs were 38.79 dB (CCSDS- 
+based method) and 39.98 dB (proposed method). For the second 
+image, the average PSNR for the whole area was found to be 
+39.12 dB (CCSDS-based method) and 40.38 dB (proposed method). 
+Similarly, for the localized area, the average PSNRs were 39.19 dB 
+(CCSDS-based method) and 40.52 dB (proposed method). The com- 
+parison of the results indicates that our method can preserve the 
+edge and detail information of the reconstructed images, whereas 
+the CCSDS method yields a number of clearly blurred edges be- 
+cause of visible ringing effects. 
+4.5. Quantitative compression performance results of the proposed 
+method 
+We also test the compression performance of the proposed 
+method. The CSS injects four Quickbird panchromatic remote- 
+sensing images into the image simulation source. These four re- 
+mote sensing images are of the Pyramids, HKCEC, Boulder, and 
+Izmir. PSNR is used as the performance factor. Table 1 provides 
+the test results, which show that the PSNR is greater than 30 dB 
+at 0.25–3 bpp. The reconstructed image is of an acceptable qual- 
+ity when PSNR is greater than 30 dB [41] . Table 1 also provides the 
+Table 1 
+PSNR results of the three different methods. 
+Proposed method (dB) 
+Bit rate 
+Pyramids 
+HKCEC 
+Boulder 
+˙Izmir, Turkey 
+Average 
+4 bpp 
+59.68 
+63.38 
+61.81 
+54.97 
+59.96 
+2 bpp 
+49.75 
+54.55 
+51.66 
+43.93 
+49.97 
+1 bpp 
+43.48 
+45.06 
+45.32 
+38.13 
+43.00 
+0.75 bpp 
+41.48 
+42.22 
+43.14 
+36.31 
+40.79 
+0.5 bpp 
+39.01 
+39.00 
+40.74 
+34.61 
+38.34 
+0.25 bpp 
+35.74 
+35.35 
+37.27 
+31.97 
+35.08 
+JPEG20 0 0 method (dB) 
+Bit rate 
+Pyramids 
+HKCEC 
+Boulder 
+˙Izmir, Turkey 
+Average 
+4 bpp 
+60.20 
+63.92 
+62.24 
+55.41 
+60.44 
+2 bpp 
+50.26 
+55.07 
+52.18 
+4 4.4 4 
+50.45 
+1 bpp 
+43.97 
+45.56 
+45.82 
+38.63 
+43.40 
+0.75 bpp 
+41.99 
+42.73 
+43.65 
+36.82 
+41.30 
+0.5 bpp 
+39.51 
+39.50 
+41.24 
+35.10 
+38.84 
+0.25 bpp 
+36.25 
+35.87 
+37.79 
+32.49 
+35.60 
+CCSDS-IDC method (dB) 
+Bit rate 
+Pyramids 
+HKCEC 
+Boulder 
+˙Izmir, Turkey 
+Average 
+4 bpp 
+58.97 
+62.57 
+60.29 
+54.10 
+58.98 
+2 bpp 
+49.01 
+53.99 
+50.97 
+42.95 
+49.23 
+1 bpp 
+42.42 
+44.39 
+44.39 
+37.42 
+42.16 
+0.75 bpp 
+40.04 
+41.10 
+42.44 
+35.24 
+39.71 
+0.5 bpp 
+38.64 
+38.59 
+39.61 
+33.74 
+37.65 
+0.25 bpp 
+34.81 
+34.77 
+36.71 
+31.53 
+34.46 
+test results of other compression methods, which show that the 
+JPEG20 0 0 algorithm has the highest PSNR of all the methods. Our 
+method improves the PSNR by 0.63 dB to 1.02 dB compared with 
+the CCSDS-IDC method. 
+4.6. Quantitative comparisons of different methods 
+We also compare the compression performance of different 
+methods. The CSS injects remote sensing images with different 
+texture information into the image simulation sources to test the 
+compression performance of the proposed approach. The CSS uses 
+the RSPIs in the Quickbird image gallery, and the compression 
+system performs the tests. We use JPEG20 0 0, CCSDS-IDC, and 
+Hadamard-PT as the reference methods. Each method is applied 
+to 100 panchromatic images, and each image size is 2048 × 512 
+pixels. We use PSNR as the performance factor, and the average 
+PSNR over all used panchromatic images is used as the ﬁnal test 
+result. Fig. 12 shows the test results of PSNR using the different 
+methods, where the PSNR is the average PSNR of the 100 panchro- 
+matic images. The JPEG20 0 0 algorithm has the best compression 
+82 
+J. Li, B. Fu and Z. Liu / Signal Processing 159 (2019) 72–88 
+Fig. 9. Compression testing of self-checking image and target image: (a) original image; (b) reconstructed image; (c) a localized area of the reconstructed image; (d) imaging 
+object; (e) reconstructed image. 
+performance among all the methods. The results indicate that our 
+method improves the PSNR by 0.6 dB to 1.1 dB compared with 
+the CCSDS-IDC method. Moreover, the results demonstrate that 
+our method improves the PSNR by 0.4–0.6 dB compared with the 
+Hadamard-PT method. 
+4.7. The texture structure and visual information ﬁdelity analysis 
+To objectively analyze the texture preserved by this method, we 
+use the mean measure of structural similarity (MSSIM) [42] and vi- 
+sual information ﬁdelity (VIF) [43] . The MSSIM and VIF are based 
+J. Li, B. Fu and Z. Liu / Signal Processing 159 (2019) 72–88 
+83 
+Fig. 10. Reconstructed results of an RSPI: (a) original image; (b) CR = 4:1; (c) CR = 8:1; (d) CR = 16:1; (e) CR = 32:1. 
+on the hypothesis that the human visual system (HVS) is highly 
+adapted to extract structure information. All tests are performed 
+on 100 Quickbird panchromatic images that consist of a vari- 
+ety of urban buildings and each image has a size of 2048 ×512 
+pixels. The average MSSIM and VIF are used as the ﬁnal tested 
+values. The MSSIM and VIF values at different compression ra- 
+tios are shown in Fig. 13 . As we use several key technologies, 
+such as the double-base and dual-loop post-transform methods, 
+our approach outperforms the conventional methods in terms of 
+texture. 
+4.8. The complexity analysis 
+Finally, we compare the complexity of the proposed method 
+with the Hadamard-PT and the CCSDS-IDC method. Table 2 shows 
+the complexity comparison of these three compression algorithms. 
+84 
+J. Li, B. Fu and Z. Liu / Signal Processing 159 (2019) 72–88 
+Fig. 11. Compression results of two different methods: (a) original image #1; (b) part of the reconstructed image #1 using CCSDS method; (c) part of the reconstructed 
+image #1 using our method; (d) original image #2; (e) part of the reconstructed image #2 using CCSDS method; (f) part of the reconstructed image #2 using our method. 
+Fig. 12. PSNR performance comparison: proposed method vs JPEG20 0 0 and Hadamard methods. 
+Table 2 
+Complexity comparsion of different compression algorithms. 
+Compression sub-parts 
+Hadamard-PT 
+CCSDS-IDC 
+Our method 
+DWT stage 
+Three-level 2D-DWT 
+Three-level 2D-DWT 
+Three-level 2D-DWT 
+Post-transform stage 
+Hadmard basis: O(MlogM) The best 
+post-transform determination: 
+2(M-1) adding operations and one 
+comparison operator 
+none 
+Hadmard basis at a low bit rate DCT at 
+a high bit rate: a 2D 4 × 4 DCT 
+requires only 27 multiplication and 
+231 additions 
+BPE stage 
+BPE is applied to grandchildren 
+coeﬃcients 
+BPE is applied to parents, children, and 
+grandchildren coeﬃcients 
+BPE is applied to parents, children, and 
+grandchildren coeﬃcients. 
+Dual-loop rate control: (16S + R + 4) 
+additions, 2 multiplications and 3 
+comparison operators 
+Entropy encoding 
+Entropy encoder in CCSDS-IDC 
+Entropy encoder in CCSDS-IDC 
+Entropy encoder in CCSDS-IDC 
+J. Li, B. Fu and Z. Liu / Signal Processing 159 (2019) 72–88 
+85 
+Fig. 13. (a) MSSIM and (b) VIF values at different compression ratios. 
+The three methods use the same wavelet transform, i.e., 9/7 2D- 
+DWT, where the computation complexity of three-level 2D-DWT is 
+O(9 I 1 I 2 /7) when the image size is I 1 ×I 2 . In the Hadamard-PT, the 
+Hadmard basis is used as the post-transform basis, which is com- 
+posed of two simple elements, “1” and “−1”. The Hadmard post- 
+transform needs O( M log M ) additions or subtractions, where M is 
+the post-transform block size. Two-bit shifts are also required for 
+normalization. In addition, the best post-transform selection uses 
+an l 1 -norm method, which needs only 2( M -1) adding operations 
+and one comparison operator. The Hadamard-PT only uses the BPE 
+to encode the grandchildren coeﬃcients, while other coeﬃcients 
+use the same entropy encoding method as the CCSDS-IDC. In ad- 
+dition, the grandchildren coeﬃcients encoded by BPE are also pro- 
+cessed by the entropy encoding method. In the CCSDS-IDC method, 
+the parents, children, and grandchildren coeﬃcients are encoded 
+by the BPE, and then processed by the entropy encoding method. 
+The proposed method uses the Hadmard post-transform at a 
+low bit rate and the DCT post-transform at a high bit rate. Usually, 
+each point of 2D-DCT needs only 0.84 multiplication operators and 
+7.22 adding operations. Thus, a 2D 4 × 4 DCT requires only 27 mul- 
+tiplication and 231 additions. The proposed method uses the same 
+BPE method and entropy encoding method as CCSDS-IDC to code 
+the parent coeﬃcients, child coeﬃcients and ground coeﬃcients. 
+In addition, the dual-loop rate control uses (16 S + R + 4) additions, 
+2 multiplications and 3 comparison operators, where S is the block 
+number and R is the segment number. By modifying the BPE block, 
+comparison operators are used without additions and multiplica- 
+tions. 
+Based on the aforementioned analysis and Table 2, the com- 
+plexity of the coding coeﬃcient of Hadamard-PT is slightly lower 
+than that of CCSDS-IDC. Compared with CCSDS-IDC, the increased 
+complexity of the Hadamard-PT method mainly results from the 
+Hadmard post-transform and the best post-transform selection. 
+Compared with CCSDS-IDC, the increased complexity of the pro- 
+posed method mainly stems from the DCT post-transform, the best 
+post-transform selection and dual-loop rate control. With this in- 
+creased complexity, only the DCT post-transform involves fewer 
+multiplications, while the best post-transform selection and dual- 
+loop rate control involve small additions, subtractions, bit shifts, 
+and comparisons, which is particularly interesting for hardware 
+implementations where multiplications are more costly than ad- 
+dition and it shift operations. 
+We use the camera imaging mode to test the compression 
+time of our method. The line frequency of the image sensor is 
+7.2376 kHz. We use the experimental setup to implement our algo- 
+rithm, Hadamard-PT, and CCSDS-IDC for the evaluation of compres- 
+sion time. These evaluations are based on the lossy compression of 
+remote sensing panchromatic images. The image size is 3072 × 128 
+pixels. We compare the compression time of our algorithm with 
+that of other algorithms. This is only for evaluation, as different 
+methods have different optimized techniques and our hardware 
+implementation is not optimized. Table 3 compares the results of 
+the compression time for different compression algorithms. The 
+processing time for our algorithm is 0.021 μs/sample when the bit 
+rate is less than or equal to 1.0 bpp and 0.030 μs/sample at bit 
+rates larger than 1.0 bpp. The test results indicate that less time is 
+spent using our method than with CCSDS-IDC, JPEG20 0 0, the bi- 
+mode method, and pass-pipelined VLSI. The compression time of 
+our method is greater than that of the line-based lifting wavelet 
+transform (LWT) method at high bit rates because of the faster 
+LWT algorithm. Moreover, the compression time of our method is 
+slightly greater than that of Hadamard-PT because our dual-loop 
+algorithm and DCT calculation consume more time. 
+The time consumed can be attributed to the requirements of 
+our cameras. The compression time of 3072 × 128 pixels requires 
+only 8.25 ms and 11.79 ms at a bit rate of 1.0 bpp and 2.0 bpp, re- 
+spectively. The total imaging time of 3072 × 128 pixels is 17.69 ms 
+at the line frequency of 7.2376 kHz. Therefore, real compression can 
+be achieved because the compression time is less than the imag- 
+ing time, which means the proposed method slightly increases the 
+complexity accepted by the hardware platform. The increased com- 
+plexity does not inﬂuence the real compression requirements. Ac- 
+cording to the different principles of camera imaging, our com- 
+pression algorithm has the potential to be optimized on an FPGA 
+to achieve the lowest compression time. In overall, this proposed 
+method makes a tradeoff between compression performance and 
+algorithmic speed. 
+4.9. The hardware resource utilization analysis 
+The three methods utilization of hardware resources in the 
+experiment is also compared. The same FPGA platform is use 
+in all three methods. Table 4 shows the utilization of hard- 
+ware resources of the three different compression algorithms. The 
+JPEG20 0 0 method uses a compression codec (ADV212), where 
+FPGA is only used for controlling the ADV212; thus, it has the least 
+utilization of hardware resources. The proposed method slightly in- 
+creases some hardware resources compared with the CCSDS-IDC 
+method. Since it does not achieve the 100% use of the available 
+hardware resources, the proposed method is accepted by the hard- 
+86 
+J. Li, B. Fu and Z. Liu / Signal Processing 159 (2019) 72–88 
+Table 3 
+Compression time of different compression algorithms. 
+Method 
+Compression time 
+Working parameters 
+The proposed method on our setup 
+0.021 μs/sample (bit rate ≤1.0 bpp) 
+Frequency of the system of 10 0.0 0 MHz 
+0.030 μs/sample (bit rate > 1.0 bpp) 
+CCSDS-IDC on our setup 
+0.016 μs/sample 
+Frequency of the system of 10 0.0 0 MHz 
+Hadamard-PT on our setup 
+0.017 μs/sample 
+Frequency of the system of 10 0.0 0 MHz 
+Parallel BPE-based method [44] 
+0.008 μs/sample 
+Frequency of the system of 120.21 MHz 
+Bi-mode method [45] 
+0.080 μs/sample 
+Frequency of the system of 50.00 MHz 
+CCSDS-IDC [46] 
+0.050 μs/sample 
+Frequency of the system of 45.00 MHz 
+Line-based LWT method [47] 
+0.025 μs/sample 
+Frequency of the system of 115.00 MHz 
+JPEG20 0 0 [48] 
+0.040 μs/sample 
+Frequency of the system of 10 0.0 0 MHz 
+Pass-pipelined VLSI method [49] 
+0.110 μs/sample 
+Frequency of the system of 110.46 MHz 
+Table 4 
+Hardware resources of different compression methods. 
+Methods 
+Slices 
+4 Input LUTs 
+BRAM 
+Ours 
+23,702/33,792(70%) 
+45,328/67,584(67%) 
+115/144(80%) 
+Hadamard-PT 
+23,321/33,792(69%) 
+43,931/67,584(65%) 
+110/144(76%) 
+JPEG20 0 0 
+5416/33,792(16%) 
+9465/67,584(14%) 
+49/144(34%) 
+(ADV212) 
+CCSDS-IDC 
+22,979/33,792(68%) 
+41,516/67,584(61%) 
+104/144(72%) 
+ware platform. Table 2 reﬂects that the JPEG20 0 0 has the high- 
+est complexity in relation to the other methods to some extent, 
+though the proposed method cannot be compared with other im- 
+plementations of JPEG20 0 0 and CCDSD-IDC algorithms due to their 
+different hardware platform. 
+Based on the above experimental results and analyses, the pro- 
+posed method sacriﬁces the small complexity accepted by the 
+hardware platform and obtains the high compression performance, 
+which is particularly appropriate for remote sensing RSPIs. In fu- 
+ture, we will use some advanced hardware technologies to de- 
+crease the current complexity while maintaining compression per- 
+formance. 
+5. Discussion 
+We discuss the proposed method in conjunction with experi- 
+mental results from the following three aspects: the compression 
+performance; the setting of a block size, and the quality and posi- 
+tion scalability. 
+5.1. Compression performances 
+From Figs. 12 –13 and Table 1 , it can be seen that the proposed 
+method improves the PSNR by 0.6 dB to 1.1 dB compared to that 
+of the CCSDS-IDC method implemented by our evaluation setup. 
+Based on the complexity analysis, the proposed method increases 
+the small complexity, including small operations (additions, sub- 
+tractions, bit shifts, and comparisons) and fewer multiplications. 
+The evaluation of the proposed method in Table 2 depicts a 
+slight increase in the compression time. Table 3 shows a small 
+increase in the hardware resources. Therefore, the proposed 
+method demonstrates a small increase in complexity because of 
+the introduction of PT. The increased complexity of the proposed 
+method is accepted by the current on-orbit compression hardware 
+platform. By including the compression performance and complex- 
+ity experiments, the proposed method achieves a tradeoff between 
+the compression performance and the complexity. The increase in 
+compression performance is obtained with the small increase in 
+complexity satisﬁed by the on-orbit application requirements of 
+the current hardware platform. 
+5.2. The setting of block size 
+The proposed method adopts the same encoding method as 
+the BPE, where the post-transformed coeﬃcients are processed 
+segment by segment and each segment is coded independently. 
+Each segment is composed of S consecutive blocks. S can be as- 
+signed to any value between 16 ≤S ≤2 20 . The value can be chosen 
+based on the memory available to store the segment. The value 
+is set by the user. The smaller the S , the smaller the correspond- 
+ing segment is. When a smaller S is used, the scalability is better 
+because the image quality reduction due to loss of data can be de- 
+creased, as along with memory resource utilization. However, the 
+small segment will decrease the compression performance because 
+the ratio of the segment information in compressed stream is in- 
+creased. In contrast, the larger the S , the more the error tolerant 
+performance is decreased, as along with the memory utilization. S 
+is set based on the actual application with enough reconstructed 
+quality and high compression performance. Based on our satellite 
+conditions and abundance of measurements, we set the S to 256. 
+In the above experiments, we use the same S value ( S = 256) to 
+perform the compression experiments with different methods. 
+5.3. Quality and position scalability 
+The proposed method uses an improved BPE to encode the 
+posttransformed coeﬃcients. In the BPE, a segment is the encode 
+unit and wavelet coeﬃcients are divided into multiple segments 
+and processed segment by segment; each segment is coded inde- 
+pendently. Therefore, the BPE is a progressive coding approach and 
+the compressed stream has scalability features because the image 
+is still reconstructed when the compressed stream of some seg- 
+ments is lost. The scalability of compression algorithms, including 
+the quality and position scalability methods, can be achieved by 
+the coded bit truncation approach in the rate control stage in en- 
+coding a segment. The quality scalability method is that the coded 
+bits are truncated based on the speciﬁed quality level for each seg- 
+ment. The position scalability method is that the coded bits are 
+truncated based on the speciﬁed data volume for each segment. 
+The BPE uses a rate control of the bit-rate limit or quality limit. 
+The bit-rate limit speciﬁes the maximum number of bytes in each 
+compressed segment when considering the volume of compressed 
+data. The quality limit constrains the amount of transformed coef- 
+ﬁcient information to be encoded and speciﬁed as a bit plane in- 
+dex and a stopping point within the bit plane when consigning the 
+quality of the reconstructed image. Therefore, the BPE has a com- 
+pressed stream with quality or position scalability. We modiﬁed 
+the combination mode of post-transformed coeﬃcients in a block 
+to improve the BPE performance. The proposed method used the 
+segment structure and segment-by-segment encoding in the same 
+way to BPE. In addition, the post-transform side information is em- 
+bedded into the each segment. Therefore, the proposed method is 
+J. Li, B. Fu and Z. Liu / Signal Processing 159 (2019) 72–88 
+87 
+also a progressive coding and the compressed stream is also scal- 
+able. 
+However, the BPE compressed stream cannot obtain the trade- 
+off between reconstructed image quality and compressed data vol- 
+ume. Since the bit-rate limit allocates bit-rates evenly for each 
+segment, and different segments have different amounts of image 
+information, which results in low reconstructed quality. The quality 
+limit focuses the reconstructed quality, but the compression per- 
+formance remains relatively low. In contrast, the proposed method 
+uses the dual-loop rate control method to obtain the tradeoff be- 
+tween reconstructed image quality and compressed data volume. 
+The compressed stream has quality and position scalability, which 
+is very suitable for the on-orbit application of a compressor. 
+6. Conclusion 
+In this study, we propose an improved PT compression method 
+towards RSPIs that combines dual-loop (basis loop and rate 
+loop) and double-bases PT with BPE. This double-base, DCT and 
+Hadamard basis, is attached to the DWT coeﬃcients using a p - 
+norms approach. In the dual loop, The BPE results are fed back to 
+select the basis used by PT, and the best PT results are fed forward 
+to allocate the bit rate for each coding segment. Our method im- 
+proves the PSNR by 0.6 dB to 1.1 dB compared to that of the CCSDS- 
+IDC method. The proposed method has a potential use in other 
+cameras, such as star trackers [50,51] . Our future research process 
+has four research directions: (1) the comparsion with some adap- 
+tive DWT methods which aims to remove redundancies in the high 
+frequency band; (2) the use of a dictionary with a higher num- 
+ber of bases and a tradeoff between the compression performance 
+and complexity; (3) modiﬁcation of more wavelet coeﬃcients in 
+the tree; (4) optimization of our method for hardware design us- 
+ing the number of operations per block. 
+Acknowledgment 
+This work is supported by National Natural Science Foundation 
+of China (NSFC) (Grant No. 61875180 ); National Key Research and 
+Development Plan of China (Grant No. 2017YFF0205103); The fund- 
+ing from Beijing Advanced Innovation Center for Big Data-Based 
+Precision Medicine, and Beihang University. The authors would like 
+to express their sincere thanks to Dr. Ning Zhang, Dr. Shunfeng 
+Ma, Mrs Nicola Cavaleri for the suggestions of experiments and 
+manuscripts. 
+Conﬂict of interest 
+The authors declare that they have no known competing ﬁnan- 
+cial interests or personal relationships that could have appeared to 
+inﬂuence the work reported in this paper. 
+References 
+[1] H.A.N. Chang-yuan , Recent earth imaging commercial satellites with high res- 
+olutions, Chin. J. Opt. Appl. Opt. 3 (3) (2010) 201–208 . 
+[2] J. Li , F. Xing , Z. You , Space high-accuracy intelligence payload system with in- 
+tegrated attitude and position determination, Instrument 2 (1) (2015) 3–16 . 
+[3] J. Li , et al. , Eﬃcient assessment method of on-board modulation transfer func- 
+tion of optical remote sensing sensors, Opt. Express 23 (5) (2015) 6187–6208 . 
+[4] J.M. Shapiro , An embedded wavelet hierarchical image coder, Acoustics, 
+Speech, and Signal Processing, 1992. ICASSP-92., 1992 IEEE International Con- 
+ference on. Vol. 4, IEEE, 1992 . 
+[5] K. Xie , Z. Bai , W. Yu , "Fast seismic data compression based on high-eﬃciency 
+SPIHT, Electron. Lett. 50 (5) (2014) 365–367 . 
+[6] Y. Yue , et al. , A PCA-FVQ and 3D-SPECK combined hierarchical coding method 
+for spectral imagery, Signal Processing (ICSP), 2012 IEEE 11th International 
+Conference on. Vol. 2, IEEE, 2012 . 
+[7] A .S. Dawood , J.A . Williams , S.J. Visser , On-board satellite image compression 
+using reconﬁgurable FPGAs, in: Field-Programmable Technology, 2002.(FPT). 
+Proceedings. 2002 IEEE International Conference on, IEEE, 2002 . 
+[8] G. Yu , T. Vladimirova , N.S. Martin , Image compression systems on board satel- 
+lites, Acta Astronaut. 64 (9) (2009) 988–1005 . 
+[9] P.-S. Yeh , et al. , The new CCSDS image compression recommendation, 
+Aerospace Conference, 20 05 IEEE, IEEE, 20 05 . 
+[10] D. Taubman , "High performance scalable image compression with EBCOT, IEEE 
+Trans. Image Process. 9 (7) (20 0 0) 1158–1170 . 
+[11] T. Acharya , P.-S. Tsai , JPEG20 0 0 standard for image compression: Concepts, al- 
+gorithms and VLSI architectures, John Wiley & Sons, Inc., Hoboken, New Jersey, 
+2005 . 
+[12] J.M. Shapiro , Embedded image coding using zerotrees of wavelet coeﬃcients, 
+IEEE Trans. Signal Process. 41 (12) (1993) 3445–3462 . 
+[13] A . Said , A .P. William , A new, fast, and eﬃcient image codec based on set par- 
+titioning in hierarchical trees, IEEE Trans. Circuits Syst. Video Technol. 6 (3) 
+(1996) 243–250 . 
+[14] A . Islam , A .P. William , Embedded and eﬃcient low-complexity hierarchical im- 
+age coder, Electronic Imaging’99. International Society for Optics and Photon- 
+ics, 1998 . 
+[15] G. Peyré, Géométrie multi-échelles pour les images et les textures, Diss. Ecole 
+Polytechnique X (2005) . 
+[16] G. Peyré, S. Mallat , Discrete bandelets with geometric orthogonal ﬁlters, IEEE 
+International Conference on Image Processing, 2005.(ICIP 2005), 1, IEEE, 2005 . 
+[17] X. Delaunay , et al. , Best post-transforms selection in a rate-distortion sense, 
+Image Processing, 20 08. ICIP 20 08. 15th IEEE International Conference on, IEEE, 
+2008 . 
+[18] X. Delaunay , et al. , Satellite image compression by directional decorrelation 
+of wavelet coeﬃcients, Acoustics, Speech and Signal Processing, 2008. ICASSP 
+2008. IEEE International Conference on, IEEE, 2008 . 
+[19] X. Delaunay , et al. , Satellite image compression by post-transforms in the 
+wavelet domain, Signal Process. 90 (2) (2010) 599–610 . 
+[20] E. Le Pennec , S. Mallat , Geometrical image compression with bandelets, in: 
+VCIP, 2003, pp. 1273–1286 . 
+[21] E. Le Pennec , S. Mallat , Bandelet image approximation and compression, Mul- 
+tiscale Model. Simul. 4 (3) (2005) 992–1039 . 
+[22] S.D. Servetto , K. Ramchandran , M.T. Orchard , Image coding based on a morpho- 
+logical representation of wavelet data, IEEE Trans. Image Process. 8 (9) (1999) 
+1161–1174 . 
+[23] B.B. Chai , J. Vass , X. Zhuang , Signiﬁcance-linked connected component analysis 
+for wavelet image coding, IEEE Trans. Image Process. 8 (6) (1999) 774–784 . 
+[24] B. Li , R. Yang , H. Jiang , Remote-sensing image compression using two-dimen- 
+sional oriented wavelet transform, IEEE Trans. Geosci. Remote Sens. 49 (1) 
+(2011) 236–250 . 
+[25] S.M. LoPresto , K. Ramchandran , M.T. Orchard , Image coding based on mixture 
+modeling of wavelet coeﬃcients and a fast estimation-quantization frame- 
+work, in: Data Compression Conference, 1997. DCC’97. Proceedings, IEEE, 1997 . 
+[26] A. Kaarna , Zero-order entropy in estimating bit allocation for eigenimages 
+in PCA/wavelet compression of spectral images, in: Geoscience and Remote 
+Sensing Symposium, 2004. IGARSS’04. Proceedings. 2004 IEEE International, 4, 
+IEEE, 2004 . 
+[27] R.L. Joshi , V.J. Crump , T.R. Fischer , Image subband coding using arithmetic 
+coded trellis coded quantization, IEEE Trans. Circuits Syst. Video Technol. 5 (6) 
+(1995) 515–523 . 
+[28] A. Ruedin , D. Acevedo , A class-conditioned lossless wavelet-based predictive 
+multispectral image compressor, IEEE Geosci. Remote Sens. Lett. 7 (1) (2010) 
+166–170 . 
+[29] A. Munteanu , J. Cornelis , G. Van der Auwera , et al. , Wavelet image compres- 
+sion-the quadtree coding approach, IEEE Trans. Inf. Technol. Biomed. 3 (3) 
+(1999) 176–185 . 
+[30] J. Liu , P. Moulin , Information-theoretic analysis of interscale and intrascale de- 
+pendencies between image wavelet coeﬃcients, IEEE Trans. Image Process. 10 
+(11) (2001) 1647–1658 . 
+[31] R.W. Buccigrossi , E.P. Simoncelli , Image compression via joint statistical char- 
+acterization in the wavelet domain, IEEE Trans. Image Process. 8 (12) (1999) 
+1688–1701 . 
+[32] X. Delaunay , C. Thiebaut , E. Christophe , R. Ruiloba , M. Chabert , V. Charvillat , 
+G. Morin , Lossy compression by post-transforms in the wavelet domain, in: 
+On-Board Payload Data Compression Workshop, 2008, p. 13 . 
+[33] J. Li , F. Liu , Z. Liu , Eﬃcient multi-bands image compression method for remote 
+cameras, Chin. Opt. Lett. 15 (2) (2017) 022801 . 
+[34] J. Li , et al. , Multiband CCD image compression for space camera with large 
+ﬁeld of view, J. Appl. Math. (2014) 2014 . 
+[35] J. Li , F. Xing , Z. You , An eﬃcient image compressor for charge coupled devices 
+camera, Sci. World J. (2014) 2014 . 
+[36] J. Li , et al. , Multispectral image compression based on DSC combined with CCS- 
+DS-IDC, Sci. World J. (2014) 2014 . 
+[37] S. Mallat , F. Falzon , Analysis of low bit rate image transform coding, IEEE Trans. 
+Signal Process. 46 (4) (1998) 1027–1042 . 
+[38] Yeh, Pen-Shu, & Venbrux, Jack (2003). A high performance image data com- 
+pression technique for space applications. 
+[39] CCSDS, 2005. Image data compression recommended standard—CCSDS 122.0- 
+B-1 Blue Book http://public.ccsds.org/publications/archive/122x0b1c2.pdf . 
+[40] J. Li , Z.H.A.NG. Ke , Application of ADV212 to the large ﬁeld of view multi-spec- 
+tral TDICCD space camera, Spectros. Spect. Anal. 32 (6) (2012) 1700–1707 . 
+[41] S. Nichols , et al. , A performance evaluation on DCT and wavelet-based com- 
+pression methods for remote sensing images based on image content, Geoin- 
+formatics, 2009 17th International Conference on, IEEE, 2009 . 
+88 
+J. Li, B. Fu and Z. Liu / Signal Processing 159 (2019) 72–88 
+[42] Z. Wang , et al. , Image quality assessment: from error visibility to structural 
+similarity, IEEE Trans. Image Process. 13 (4) (2004) 600–612 . 
+[43] H.R. Sheikh , A.C. Bovik , Image information and visual quality, IEEE Trans. Image 
+Process. 15 (2) (2006) 430–4 4 4 . 
+[44] Y. Lu , J. Lei , Y. Li , An eﬃcient VLSI architecture of parallel bit plane encoder 
+based on CCSDS IDC, Signal & Information Processing Association Annual Sum- 
+mit and Conference (APSIPA ASC), 2012 Asia-Paciﬁc, IEEE, 2012 . 
+[45] H. Wang , et al. , High speed and bi-mode image compression core for onboard 
+space application, International Conference on Space Information Technology 
+2009. International Society for Optics and Photonics, 2009 . 
+[46] A. Lin , et al. , High-performance computing in remote sensing image compres- 
+sion, SPIE Remote Sensing. International Society for Optics and Photonics, 2011 . 
+[47] Y.-H. Seo , D.-W. Kim , VLSI architecture of line-based lifting wavelet transform 
+for motion JPEG20 0 0, IEEE J. Solid-State Circuits 42 (2) (2007) 431–440 . 
+[48] L. Liu , et al. , A VLSI architecture of JPEG20 0 0 encoder, IEEE J. Solid-State Cir- 
+cuits 39 (11) (2004) 2032–2040 . 
+[49] K. Mathiang , O. Chitsobhuk , Eﬃcient pass-pipelined VLSI architecture for con- 
+text modeling of JPEG20 0 0, Communications, 20 07. APCC 20 07. Asia-Paciﬁc 
+Conference on, IEEE, 2007 . 
+[50] M. Wei , et al. , A real-time detection and positioning method for small and 
+weak targets using a 1D morphology-based approach in 2D images, Light Sci. 
+Appl. (2018) . 
+[51] S. Zhang , et al. , Novel approach to improve the attitude update rate of a star 
+tracker, Opt. Express 26 (5) (2018) 5164–5181 . 

@@ -1,0 +1,739 @@
+
+View
+Online
+
+Export
+Citation
+RESEARCH ARTICLE | DECEMBER 22 2025
+Femtosecond laser ablation mechanism of 4H-SiC by twotemperature model, molecular dynamic simulations, and
+pump–probe experiments
+Chenning Han; Liwei Han; Shuhong Dong  ; Feifei Wang  ; Junhua Zhao 
+J. Appl. Phys. 138, 243102 (2025)
+https://doi.org/10.1063/5.0300926
+Articles You May Be Interested In
+Laser damage in silicon: Energy absorption, relaxation, and transport
+J. Appl. Phys. (August 2014)
+Analysis of carrier recombination coefficients of 3C- and 6H-SiC: Insights into recombination mechanisms
+in stacking faults of 4H-SiC
+AIP Advances (August 2023)
+Tuning of localized plasmon resonance in colloidal gold nano-particles by ultrafast interband photoinjection
+of free carriers: Superplasmonic states?
+Appl. Phys. Lett. (October 2019)
+ 26 November 2026 12:09:50Femtosecond laser ablation mechanism of 4H-SiC
+by two-temperature model, molecular dynamic
+simulations, and pump–probe experiments
+Cite as: J. Appl. Phys. 138, 243102 (2025); doi: 10.1063/5.0300926
+View Online Export Citation CrossMark Submitted: 4 September 2025 · Accepted: 5 December 2025 ·
+Published Online: 22 December 2025
+Chenning Han,1,2 Liwei Han,2 Shuhong Dong,1,2,a) Feifei Wang,3,a) and Junhua Zhao1,2,a)
+AFFILIATIONS
+1
+Jiangsu Key Laboratory of Advanced Food Manufacturing Equipment and Technology, Jiangnan University, 214122 Wuxi,
+People’s Republic of China
+2
+School of Mechanical Engineering, Institute of Strength and Multi-scale Mechanics of Mechanical Structures,
+Jiangnan University, 214122 Wuxi, People’s Republic of China
+3
+College of Control Science and Engineering, China University of Petroleum (East China), 266580 Qingdao,
+People’s Republic of China
+a)Authors to whom correspondence should be addressed: dsh@jiangnan.edu.cn; wangfeifei@upc.edu.cn; and junhua.zhao@163.com
+ABSTRACT
+Femtosecond laser has been extensively employed in the processing of silicon carbide (SiC) due to its ultrahigh peak power and ultra-short
+pulse duration. However, the interaction between femtosecond laser and 4H-SiC is an extremely complex process and the material removal
+mechanism is still controversial. Here, the femtosecond laser ablation of 4H-SiC is investigated by combining our extended non-equilibrium
+two-temperature model (nTTM), molecular dynamics (MD) simulations, and pump–probe experiments. The temporal and energetic distributions of thermal and non-thermal ablation for 4H-SiC are predicted by employing an improved nTTM. In particular, the non-thermal
+ablation is observed to present throughout the whole ablation process, which is not highlighted in previous studies. A distinct threshold gap
+of 0.17 J/cm2 between thermal and non-thermal ablation obtained by the theoretical model is consistent with the pump–probe measurements. Moreover, good agreement between the results by our extended nTTM with experiment in comparison with those of the traditional
+TTM is obtained. Finally, the microscopic atomic configurations of thermal ablation are compared and analyzed by MD simulations and
+pump–probe images. This work provides a better understanding of the ablation mechanism and promotes the femtosecond laser processing
+technology in fields of wide-bandgap semiconductors.
+© 2025 Author(s). All article content, except where otherwise noted, is licensed under a Creative Commons Attribution (CC BY) license
+(https://creativecommons.org/licenses/by/4.0/). https://doi.org/10.1063/5.0300926
+I. INTRODUCTION
+Silicon carbide (SiC) has been widely used in the fields of
+chips and solar cells. However, SiC is too hard to be prepared,
+which greatly limits their applications.1–3 Femtosecond laser can
+effectively avoid the shielding phenomenon of plasma and achieve
+good surface quality due to its ultrahigh peak power and extremely
+short pulse duration.4–6 Yang et al.7 drilled holes with a diameter
+of 500 μm in 3 mm thick SiCf/SiC composites using the femtosecond laser rotary drilling method. The aspect ratio hole greater than
+6, taper angle less than 0.2°, and no significant thermal damage in
+these holes were realized. Zhang et al.8 used the femtosecond laser
+to prepare large periodic structures on single-crystal SiC and
+focused on analyzing the atomic bonds and residual stresses of the
+arrays. Their structures showed that nanoparticle structures significantly affect the degree of lattice disorder.
+To deeply understand the potential mechanism of ultrashort
+pulse laser–material interaction, several theoretical models, especially the two-temperature model (TTM), are receiving extensive
+attention.9–11 The model takes into account the dynamic changes
+in temperature fields and energies between electron and lattice
+systems, so it is uniquely positioned to analyze the interaction of
+ultrafast laser with semiconductors.12,13 Bulgakov et al.14 proposed
+Journal of
+Applied Physics ARTICLE pubs.aip.org/aip/jap
+J. Appl. Phys. 138, 243102 (2025); doi: 10.1063/5.0300926 138, 243102-1
+© Author(s) 2025
+ 26 November 2026 12:09:50a dual-wavelength femtosecond laser ablation model for silicon
+based on the TTM, incorporating dynamic optical properties and
+electron–hole plasma dynamics. The results demonstrated that the
+visible pulse preferentially generates seed carriers, while the delayed
+infrared pulse enhances energy absorption via inverse bremsstrahlung. Zhang et al.15 proposed a TTM considering the latent heat of
+phase transition for the femtosecond laser ablation of SiC. The
+results showed that the main absorption mechanism was multiphoton absorption, and both thermal ablation and non-thermal ablation were important factors affecting the quality of ablated surfaces.
+Wang et al.16 developed a TTM with temperature and multiple
+phase transition mechanisms to simulate the interaction between
+femtosecond laser and copper. In particular, melting and phase
+explosion were described to highlight the real-time material
+removal processes. In addition, the response of transient optoelectronic properties on surfaces of excited materials is also a key factor
+in studying the material removal mechanism during femtosecond
+laser processing.17–19 By considering the Auger recombination coefficient of 4H-SiC, Tanaka et al.20 modified the decay rate of electron density in theoretical models to accurately describe the
+free-electron composite mechanism. Abdelmalek et al.21 employed
+a TTM combined with the carrier density rate equation and Drude
+model to calculate the optical response of germanium under femtosecond laser. They attributed the surface modification to impact
+ionization, and this effect became obvious with increasing laser
+fluence. However, most of the previously reported TTMs neglect
+the experimental validation and lack of accurate description of nonthermal ablation.
+To simulate the motion of excited atoms under femtosecond
+laser, molecular dynamics (MD) simulation is also widely applied
+to characterize ultrafast laser ablation by combining with
+TTM.22–24 Liu et al.25 established the TTM-MD model to investigate the effect of plasma shielding and surface reflectivity on laser
+irradiation. The MD model was used to simulate the melting,
+bubble nucleation, and phase explosion of silicon under irradiation.
+Wang et al.26 proposed a simplified TTM coupling MD simulations
+to analyze the femtosecond laser ablation of metals. This model
+could simulate micrometer-sized laser spot irradiations with
+atomic-level calculation accuracy. Zhou et al.27 also studied the
+interaction process between femtosecond laser and metals by the
+same approach. They analyzed the thermal ablation mechanisms
+for metals under the action of femtosecond laser. Although many
+researchers employed MD simulations to investigate the interaction
+between femtosecond laser and various materials, available MD
+models did not reveal the formation mechanisms of various
+thermal ablation types in detail.
+Time-resolved pump–probe systems are important techniques
+for characterizing changes in the optoelectronic properties of material surfaces.28 Winter et al.29 visualized the process of femtosecond
+laser interaction with aluminum and stainless steel by pump–probe
+microscopy. They observed surface expansion, propagation, and
+disintegration of material bulk layers and revealed the primary
+mechanism of laser ablation of these metal materials. Wang et al.30
+investigated the photon–electron interaction between femtosecond
+laser and GaN using a time-resolved pump–probe technique, where
+the formation mechanism of micro-/nanostructures formation
+was highlighted. Lian et al.31 used the time-resolved reflective
+pump–probe imaging system and MD simulations to investigate
+the ultrafast dynamics and ablation mechanism of metal. They
+described the material removal mechanism in the Au/Ti bilayer
+system under the action of femtosecond laser.
+The material removal mechanism of femtosecond laser ablation of 4H-SiC is still controversial. Meanwhile, the ablation types
+for different fluences cannot be directly analyzed by the TTM.
+Therefore, we adopt an extended non-equilibrium two-temperature
+model (nTTM) combined with MD simulations to characterize the
+interaction between femtosecond laser and 4H-SiC at femtosecond–picosecond scales. Pump–probe experiments are also performed to validate the feasibility of the model with multiple
+fluences. The distribution of thermal and non-thermal ablation by
+spatial and temporal characteristics of photoelectric properties is
+described. In addition, different dominant ablation mechanisms
+with low and high fluences are investigated.
+II. THEORETICAL MODELS, SIMULATIONS, AND
+EXPERIMENTS
+The interaction between laser and 4H-SiC can be roughly
+divided into three steps. Laser photons first transfer energies to
+electrons. Then, the excited electrons transfer these energies to the
+lattice. Finally, breaking of chemical bonds results in the thermal
+ablation of the material when the energy absorbed by the lattice
+becomes large.15,32 In addition, electrostatic ablation occurs when
+the Coulomb force is greater than the intermolecular interaction
+force of the material.33–35
+A. Extended nTTM
+Previous research studies mainly focus on the calculations of
+carrier temperature and lattice temperature by the traditional TTM.
+In this paper, we adopted an extended nTTM for characterizing the
+interaction between femtosecond laser and 4H-SiC based on the
+carrier excitation mechanism. We incorporate the evolution equation of carrier density into the traditional TTM. By quantitatively
+modeling multiphoton absorption, impact ionization, and Auger
+recombination, the quantum kinetic processes of non-thermal ablation are comprehensively characterized. Furthermore, different
+from the assumption of a fixed parameter in the traditional TTM,
+the Auger recombination here is defined as a function of carrier
+density and given as (7:4  1037  ne)
+0:68. This modification significantly improves the accuracy in predictions of reflectivity. In
+addition, the variation in laser-induced dielectric function can be
+analyzed in real-time calculation by combining with the Drude
+model. This method can dynamically characterize the changes in
+surface reflectivity and overcome the constraint of conventional
+fixed-reflectivity assumption. The expressions of the nTTM considering the carrier density are given as15
+@ne
+@t ¼ α1I
+hv þ α2I2
+2hv þ α3I33hv þ βne  γne, (1)
+Ce
+@
+@t
+Te ¼ Ke
+@2Te
+@z2  g(Te  Tl) þ α1I þ α2I
+2 þ α3I3 þ neθI, (2)
+Journal of
+Applied Physics ARTICLE pubs.aip.org/aip/jap
+J. Appl. Phys. 138, 243102 (2025); doi: 10.1063/5.0300926 138, 243102-2
+© Author(s) 2025
+ 26 November 2026 12:09:50Cl
+@
+@t
+Tl ¼ Kl
+@2Te
+@z2 þ g(Te  Tl), (3)
+where ne, Te, and Tl are the carrier density, electron temperature,
+and lattice temperature, respectively. α1, α2, α3, and θ are the
+single-photon, two-photon, and three-photon absorption, and freeelectron absorption coefficients, respectively. h, v, β, and γare the
+Planck constant, laser frequency, impact ionization coefficient, and
+Auger recombination coefficient, respectively. Ce and Cl are the
+electron and lattice heat capacity, respectively. Ke and Kl are the
+electron and lattice thermal conductivity, respectively. g is the electron–lattice coupling coefficient.
+The normal distribution function is adopted here to calculate
+the temporal distribution of laser intensity. The laser focus is
+assumed to be located at z ¼ 0 on the material surface. The laser
+intensity I absorbed by the material is given by the following
+equation as15
+I ¼ 2F
+ffiffiffiffiffiffiffi
+π
+ln2 r
+τp
+(1 R) exp 4ln2
+t 1:3τp
+τp
+2 "#exp 
+ðz
+0
+(α1 þ θne)z
+,
+(4)
+where F is the laser fluence, τp is the pulse width, and R is the
+surface reflectivity.
+The Drude model is further introduced into the nTTM to
+discuss the variation in surface reflectivity. The dielectric function
+of 4H-SiC is written as36
+ε ¼ Re(ε) þ iIm(ε) ¼ εsic  ω2
+p
+ω2
+1
+1 þ i
+1
+ωτD
+, (5)
+where Re(ε) and Im(ε) are the real part and imaginary part, respectively. εsic is the initial dielectric function of 4H-SiC. τD is the reciprocal of collision frequency.36 In addition, ωp ¼ ffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffi
+nee2/(m
+e ε0) p and
+ω ¼ 2πcv/λ are the plasma frequency and laser frequency, respectively. cv is the speed of light. Other parameters required for the
+calculation of the nTTM are shown in Table I.
+B. MD simulations
+Simulations of ablation processes of 4H-SiC by femtosecond
+laser are performed by introducing the nTTM in the Large-scale
+Atomic/Molecular Massively Parallel Simulator (LAMMPS). To
+reduce computational time, a one-dimensional TTM-MD model is
+chosen for the simulation. MD simulations perform only 50 ps,
+which is smaller than the real time (500 ps) in pump–probe experiments, which is mainly due to the fact that the limitation of computing ability is presented for MD simulation. In addition, another
+main reason is that there is almost no change for the simulation
+phenomena after 50 ps. Therefore, MD simulation is adopted here
+to capture early ablation mechanisms. As shown in Fig. 1(a), the
+model constructed as 5 × 5 × 100 nm3 consists of a vacuum layer,
+heat absorption layer, heat transfer layer, and fixed boundary layer.
+A vacuum zone with a thickness of 100 nm is considered to characterize the phenomena of gasification and phase explosion that may
+occur on the 4H-SiC surface. In addition, the vacuum layer allows
+free expansion of 4H-SiC surface atoms, and clusters from ablation
+can also enter the vacuum layer. The absorption depth of 4H-SiC is
+chosen as 30 nm and divided into ten sub-regions along the depth
+direction. The heat transfer layer helps to dissipate heat downwards.
+The upper surface of the laser ablation region is set as a free boundary condition, and the lower surface is set as a periodic boundary
+condition. The entire simulation domain is characterized by the
+TABLE I. nTTM parameters of the 4H-SiC system.
+Coefficient Symbol Value
+Single-photon absorption coefficient37 α1 (m−1
+) 5000
+Two-photon absorption coefficient38 α2 (m/W) 4 × 10−12
+Three-photon absorption coefficient39 α3 (cm−3W−2) α2/I
+Auger recombination coefficient20 γ (m6/s) (7.4 × 10−37ne)
+−0.68
+Impact ionization coefficient40 β (s−1) 8 × 106
+Lattice thermal conductivity41 Kl (W cm−1 K−1) 611/(Tl  115)
+Lattice heat capacity41 Cl (J kg−3 K−1
+)1:987  106 þ 354  Tl  3:68  106  T2
+l
+Electron thermal conductivity15 Ke (W m−1 K−1) π2/3  ne  K2
+B  T0:0158e
+Electron heat capacity15 Ce (J kg−3 K−1)3 ⋅ ne ⋅ KB
+Electron–lattice coupling coefficient15 g (J kg−3 K−1) Ce/τe
+Electron–lattice coupling time41 τe (fs) 500
+Boltzmann’s constant42 KB (J/K) 1.380 649 × 10−23
+Vacuum dielectric constant43 ε0 (F/m) 8.854 × 10−12
+Effective mass of electron44 m
+e (kg) 0.68 × 9.1 × 10−31
+Free-electron absorption coefficient45 θ 5  1022  Tl/300
+Journal of
+Applied Physics ARTICLE pubs.aip.org/aip/jap
+J. Appl. Phys. 138, 243102 (2025); doi: 10.1063/5.0300926 138, 243102-3
+© Author(s) 2025
+ 26 November 2026 12:09:50canonical ensemble (NVT). Before the laser energy is applied, the
+entire system must be energetically balanced to eliminate the irrationality of the structure. The system first undergoes a relaxation
+process of 50 ps at 300 K. Then, a non-equilibrium process of
+femtosecond-pulsed laser irradiation is applied. The OVITO is used
+to visualize and analyze the interaction obtained by MD simulations.
+The traditional MD model lacks the description of electron
+behaviors and, thus, cannot accurately reflect the changes in optoelectronic properties during the laser ablation. To deal with the
+problem, the equilibrium lattice temperature achieved from the
+nTTM is taken as the input temperature in MD simulations.
+Figure 1(b) shows the time-dependent lattice temperatures obtained
+by the nTTM and MD simulations. To verify the accuracy of the
+nTTM-MD model, ablation experiments are performed with the
+same laser parameters in MD simulations.
+C. Experiments
+The time-resolved pump–probe imaging system is used to
+record the transient reflectivity evolution after femtosecond laser
+hits the 4H-SiC surface.46 Morphologies of ablation craters are
+observed using a scanning electron microscope (SEM). 4H-SiC
+chips (Hefei Kejing Materials Technology Co., Ltd., Hefei, China)
+of 〈0001〉 are two-side polished with a surface roughness of about
+1.5 nm, and the size of the wafer is 10 × 10 × 0.35 mm3
+. The femtosecond laser equipment (LT-10233, Light Conversion, Lithuania)
+with a wavelength of 1030 nm, pulse width of 190 fs, maximum
+repetition frequency of 82 MHz, and maximum power of 10 W is
+utilized.
+The working principle and optical path diagram of the pump–
+probe imaging system is shown in Fig. 1(c). In our experimental
+setup, both the pump light and probe light employ linear
+P-polarization. Compared to the S-polarized light, the electric field
+component of P-polarized light is parallel to the incident plane.
+Under the condition with an incidence of 45°, reduced reflection at
+the air–SiC interface maximizes the detected absorption and signal
+intensity. The pump laser is focused on the 4H-SiC surface at an
+angle of 45° through a 150 mm focal length lens. The probe pulse
+passes through a barium borate crystal and a 515 nm filter to
+produce a femtosecond pulse with a wavelength of 515 nm. The
+FIG. 1. (a) Geometric characteristics of femtosecond laser-SiC interaction in MD simulations; (b) lattice temperatures obtained by nTTM and MD simulations; (c) schematic
+diagram of reflective pump–probe imaging system.
+Journal of
+Applied Physics ARTICLE pubs.aip.org/aip/jap
+J. Appl. Phys. 138, 243102 (2025); doi: 10.1063/5.0300926 138, 243102-4
+© Author(s) 2025
+ 26 November 2026 12:09:50probe pulse is captured through a 20× objective and then filtered
+through a 1030 nm filter before the probe pulse enters the charge
+coupled device (CCD) camera. When the CCD camera and the
+laser are activated simultaneously, a transient image is obtained.
+First, the pump laser is switched off to start the background image
+acquisition system. The pump laser is then activated and a probe
+pulse is used to capture the transient state of optical properties.
+Finally, the relative reflectivity is determined by image processing.
+III. RESULTS AND DISCUSSION
+A. Optical and thermal properties of 4H-SiC
+The type of ablation during ultrafast laser processing is a key
+factor affecting the quality of ablation surfaces. When the surface
+temperature is heated to the thermal ablation threshold, the material is expelled from the surface through processes, such as vaporization and phase explosion. In non-thermal ablation, the material
+removal process primarily is driven by the transient excitation of
+the electronic system rather than thermal accumulation within the
+crystal lattice. Thermal ablation exhibits high removal efficiency
+but low surface quality, while low material removal efficiency but
+high surface quality is presented for non-thermal ablation.
+Elucidating the relationship between thermal and non-thermal
+ablation is of significance for improving machining efficiency and
+precision of femtosecond laser. In non-thermal ablation, the evolution of optical properties of material surfaces is a focus of research,
+in which the reflectivity is widely employed to accurately predict
+non-thermal ablation. After modifying the reflectivity using the
+Drude model, we can analyze the optical properties of 4H-SiC, as
+shown in Fig. 2. In Fig. 2(a), when the electron density of the
+4H-SiC increases from 1 × 1024 to 1.2 × 1028, the surface reflectivity
+decreases from 0.195 to the minimum value of 0.11. That is attributed to the fact that the absorption of laser photons for 4H-SiC
+continuously enhances and more electrons are excited by photons
+during the laser process. Figure 2(b) exhibits the relation between
+laser frequency and plasma frequency. The plasma oscillation frequency is observed to close to the laser frequency around 110 fs,
+indicating that the laser can directly enter the surface layer of
+4H-SiC at this time. In this case, the surface of 4H-SiC is equivalent
+to an optically transparent medium. The reflectivity reaches the
+minimum value when 4H-SiC strongly absorbs laser photons.
+However, the plasma frequency gradually deviates from the laser
+frequency after 110 fs. The formation of free-electron plasma leads
+to a sharp increase in reflectivity, and the laser photons are
+reflected by the plasma.
+To further clarify the reason for the change in the electron
+density, the contribution of each type of absorption is examined. It
+can be seen from Fig. 2(c) that the increase in the electron density
+mainly depends on two-photon absorption, followed by
+three-photon and single-photon absorption. Impact ionization
+makes almost no contribution to the electron density. On one
+hand, impact ionization is strongly suppressed due to the discontinuity in the conduction band of 4H-SiC. On the other hand, the
+electric field requiring for impact ionization is not able to exert its
+full effect in driving the electrons due to the shortening of the
+pulse duration. The effect of Auger recombination begins to
+sharply increase after 190 fs, suggesting that Auger recombination
+is the main reason for the decrease in the electron density.
+Electron density and lattice temperature are considered to be
+important judgment factors in determining the beginning of
+thermal or non-thermal ablation. First, we analyze the changes in
+the electron density and lattice temperature with time for different
+fluences, as shown in Figs. 3(a) and 3(b). In Fig. 3(a), electron densities quickly reach the critical electron density (7.2 × 1026/m3
+),
+which is the non-thermal ablation threshold and determined by the
+expression of ω ¼ ωp. Meanwhile, the increase in the lattice temperature in Fig. 3(b) is small and not enough to generate the
+thermal ablation. Therefore, the non-thermal ablation occurs first
+in the early stage of laser ablation. The higher the fluence, the
+earlier the non-thermal ablation starts. In Fig. 3(b), the lattice temperature rises above the thermal ablation threshold of 3100 K at
+around 1 ps8
+. However, the electron density does not drop as
+quickly as those in the previously reported work and remains above
+the critical electron density in Fig. 3(a). Therefore, a conclusion can
+be derived that non-thermal ablation may be considered to present
+throughout the whole ablation process.
+FIG. 2. (a) Variation in the reflectivity of 4H-SiC with carrier density; (b) relation between laser frequency and plasma frequency; (c) contributions of different absorption
+types to the variation in the electron density, in which 1PA is the single-photon absorption, 2PA is the two-photon absorption, 3PA is the three-photon absorption, EII is the
+impact ionization, and AR is the Auger recombination, respectively.
+Journal of
+Applied Physics ARTICLE pubs.aip.org/aip/jap
+J. Appl. Phys. 138, 243102 (2025); doi: 10.1063/5.0300926 138, 243102-5
+© Author(s) 2025
+ 26 November 2026 12:09:50FIG. 3. (a) Carrier density temporal profiles for different fluences; (b) lattice temperature temporal profiles for different fluences; (c) the distribution of thermal and nonthermal ablation defined by lattice temperature and electron density; (d) pump–probe images for laser fluences of 0.43 and 0.6 J/cm2
+.
+Journal of
+Applied Physics ARTICLE pubs.aip.org/aip/jap
+J. Appl. Phys. 138, 243102 (2025); doi: 10.1063/5.0300926 138, 243102-6
+© Author(s) 2025
+ 26 November 2026 12:09:50Figure 3(c) exhibits the variation in equilibrium temperature
+and saturation electron density with laser fluence by the nTTM.
+The threshold of non-thermal ablation is calculated as 0.43 J/cm2
+,
+and the threshold of thermal ablation is given as 0.6 J/cm2
+.
+Therefore, there is an ablation window of 0.17 J/cm2 between
+thermal and non-thermal ablation. Only non-thermal ablation
+occurs in the pre-ablation stage with the laser fluence between 0.43
+and 0.6 J/cm2
+. Thermal ablation and non-thermal ablation coexist
+in the later stage with the laser fluence larger than 0.6 J/cm2
+.
+Figure 3(d) shows the evolution of transient reflectivity by the
+pump–probe experiments at two fluences of 0.43 and 0.6 J/cm2
+.
+The 4H-SiC surface under the fluence of 0.43 J/cm2 shows a bright
+elliptical spot growing from small to large. Based on the Drude
+model, the higher reflectivity represents a higher electron density.
+This phenomenon originates from a change in the refractive index
+caused by the surface smoothing or densification of the material
+due to electrostatic ablation. This leads to disruption of the lattice
+structure, which is the non-thermal ablation process dominated by
+electronic heating.35 In the fluence of 0.6 J/cm2 before 10 ps, only
+non-thermal ablation occurs, the phenomenon of material removal
+on the 4H-SiC surface is not obvious. Then, a progressively larger
+circular dark area appears at the edge of ablation pits. At this time,
+the decline in reflectivity is related to the superheated state of the
+4H-SiC surface.36 In addition, some alternating bright and dark
+rings are observed around ablation pits, which are Newton rings
+caused by spot interference. The appearance of Newton rings is
+generally considered to represent the occurrence of non-thermal
+ablation.37 The phenomenon is the same to the results obtained by
+the nTTM in Fig. 3(c), where only non-thermal ablation occurs
+with little material removal under smaller laser fluences.
+To further investigate the ultrafast damage dynamics of 4H-SiC
+under the action of femtosecond laser, comparisons of the relative
+reflectivity between the nTTM and experiments are performed and
+given in Fig. 4. The bright spots in the center of the ablation region
+in Fig. 4(a) appear earlier than those at low fluences in Fig. 3(d).
+After the delay of 1 ps, the brightness of the ablation region reaches
+FIG. 4. (a) Pump–probe images for laser fluences of 1.85, 2, and 2.3 J/cm2; (b) comparisons of relative reflectivity for different fluences by nTTM and experiments;
+(c) spatial distribution of relative reflectivity for different fluences at 500 ps.
+Journal of
+Applied Physics ARTICLE pubs.aip.org/aip/jap
+J. Appl. Phys. 138, 243102 (2025); doi: 10.1063/5.0300926 138, 243102-7
+© Author(s) 2025
+ 26 November 2026 12:09:50the peak, forming a clear and ellipsoidal region at the periphery of
+ablation craters. This phenomenon is closely related to the formation
+of the metal-like layer in the molten state of the material. At 10 ps,
+the reflectivity of the central region begins to decrease due to the
+lattice heating and phase transition caused by the transfer of freeelectron energy to the lattice, as well as strong light absorption by the
+superheated liquid phase. At 100 ps, the central region obviously
+darkens, accompanied by the appearance of Newton’s rings. As the
+delay time increases to 200 ps, the ablation region expands outward
+and generates a series of ring-like interference fringes. The number
+of fringes increases while the spacing between them decreases with
+increasing the delay time. Figure 4(b) shows the comparisons
+between the reflectivity of the central region of ablation pits by
+nTTM and pump–probe experiments. Good agreements between the
+experiments and theoretical model demonstrate that the proposed
+nTTM has high predictive accuracy for reflectivity. Figure 4(c) presents the spatial variation of relative reflectivity along the major axis
+of ablation craters at 500 ps under different fluences. These results
+provide a more intuitive demonstration of the morphological evolution of Newton rings, where higher fluences exhibit progressively
+attenuated reflectivity gradients at the center of craters. This phenomenon is attributed to the suppression of non-thermal ablation
+mechanisms by extreme superheating in central regions.
+To clearly demonstrate the improvement of the extended
+TTM, comparisons of relative reflectivity by the traditional TTM
+and extended nTTM with experiments are performed and illustrated in Fig. 5. As shown in Fig. 5(a), good agreement between the
+results by our extended nTTM with experiment in comparison
+with those of the traditional TTM is obtained. In addition,
+Fig. 5(b) depicts the variation in the ablation diameter with
+laser fluence. Here, the ablation threshold can be determined as
+0.46 J/cm2
+, which is consistent with the prediction value of
+0.43 J/cm2 by the extended nTTM in Fig. 3(c).
+To deeply explain the metallized process and understand the
+non-thermal ablation mechanism, the evolutions of real and
+imaginary parts of the dielectric function with time for different laser
+fluences are analyzed. It is well known that the real part of the dielectric function is an important physical quantity for describing the
+barrier effect of 4H-SiC on the electric field. While the imaginary
+part of the dielectric function expresses the degree of polarization of
+the material under the action of an electric field. Figure 6 depicts the
+variation in real and imaginary parts of the dielectric function for
+various laser fluences. In Fig. 6(a), the real part of dielectric function
+decreases and then increases during the plasma excitation process. In
+the initial stage, the decrease in the real part represents the gradual
+tendency of surface photoelectric properties of 4H-SiC to the metal.
+The degree of electron polarization of 4H-SiC gradually becomes
+lower and the hindering effect of electrons becomes weaker with
+decreasing the real part of dielectric function. Then, 4H-SiC begins
+to exhibit the photoelectric properties of metals. Moreover, 4H-SiC is
+almost completely metallized when the real part of dielectric function
+is smaller than 0. The degree of metallized is more obvious with
+increasing laser fluences. The imaginary part of dielectric function
+shows an increasing and then decreasing trend, which corresponds
+to the change in the carrier density, in which the increasing section
+is attributed to the increasing energy absorption by 4H-SiC. The
+imaginary part of the dielectric function decreases with decreasing
+laser fluence due to the effect of Auger recombination as well as the
+energy exchange between electrons and lattices.
+B. MD simulations of ablation of 4H-SiC
+In this section, the microscopic removal mechanism of femtosecond laser interaction with 4H-SiC at a wavelength of 1030 nm is
+investigated using the established nTTM-MD model. A series of
+thermal modification processes on the surface of 4H-SiC under
+various laser fluences are simulated. In particular, the material
+removal mechanism of femtosecond laser irradiated 4H-SiC is analyzed in detail. Figure 7 depicts the snapshots of atomic configurations and stress distribution before and after irreversible thermal
+FIG. 5. (a) Comparisons of relative reflectivity by traditional TTM and extended nTTM with experiments and (b) the variation in the ablation diameter with laser fluence.
+Journal of
+Applied Physics ARTICLE pubs.aip.org/aip/jap
+J. Appl. Phys. 138, 243102 (2025); doi: 10.1063/5.0300926 138, 243102-8
+© Author(s) 2025
+ 26 November 2026 12:09:50FIG. 6. Variation in the (a) real and (b) imaginary parts of the dielectric function for various laser fluences.
+FIG. 7. Snapshots of atomic configurations and stress distribution (a), (b) before and (c), (d) after irreversible thermal damage on 4H-SiC surfaces.
+Journal of
+Applied Physics ARTICLE pubs.aip.org/aip/jap
+J. Appl. Phys. 138, 243102 (2025); doi: 10.1063/5.0300926 138, 243102-9
+© Author(s) 2025
+ 26 November 2026 12:09:50FIG. 8. Snapshots of atomic configurations of 4H-SiC for different thermal ablation types by MD simulations for the fluences of (a) 0.8, (b) 1.8, and (c) 3.0 J/cm2
+.
+FIG. 9. Surface morphologies of 4H-SiC for the fluences of (a) 0.8, (b) 1.8, and (c) 3.0 J/cm2 by experiments.
+Journal of
+Applied Physics ARTICLE pubs.aip.org/aip/jap
+J. Appl. Phys. 138, 243102 (2025); doi: 10.1063/5.0300926 138, 243102-10
+© Author(s) 2025
+ 26 November 2026 12:09:50damage on 4H-SiC surfaces. It should be noted that 4H-SiC in MD
+simulations must be heated to about 30% above the actual melting
+point before ablation takes place. The literature reports a thermal
+removal temperature of 3100 K for 4H-SiC,8 while MD simulations
+indicate that material removal first occurs at approximately 4000 K.
+This is mainly due to the large superheat in MD simulations,
+leading to the discrepancy between the results by simulations
+and experiments. The superheat ratio is calculated
+asTMD/Tequilibrium ¼ 4000/3100  1:29. Therefore, different from
+the thermal ablation threshold of 0.6 J/cm2 by nTTM and experiments in Fig. 3, material removal occurs only when the fluence
+reaches 0.71 J/cm2 in MD simulations.
+Figures 7(a) and 7(c) show the atomic configurations of
+4H-SiC for different laser fluences. At a fluence of 0.7 J/cm2
+, the
+holes appear around 20 ps, and then, the holes evolve for tens of
+picoseconds but eventually disappear due to heat dissipation.
+However, the formation of holes is more drastic and eventually
+leads to the fracture of the material at an energy of 0.71 J/cm2
+.
+Figure 7(b) exhibits compressive stresses suppressing void formation at the depth of 20 nm. The instantaneous pores disappear
+after thermal diffusion, thus preventing damage to the material.
+Figure 7(d) reveals the critical transition to the irreversible
+damage of 4H-SiC. From 20 to 50 ps, the stress at a depth of
+20 nm approaches 0 GPa, signifying void nucleation and stress
+relaxation.
+To further exploit the microscopic removal mechanism and
+thermal ablation phenomena of femtosecond laser, MD simulations combining with pump–probe experiments are employed.
+Figure 8 displays the atomic configuration of 4H-SiC for different laser fluences by the nTTM-MD model. Different laser
+influences lead to different forms of material removal. In addition, surface morphologies of 4H-SiC for corresponding laser
+fluences by SEM are exhibited in Fig. 9. Figure 8(a) shows
+the evolution of the microscopic morphology at the fluence of
+0.8 J/cm2
+. 4H-SiC directly fractures with voids and expands over
+several picoseconds. The fractured liquid phase flies outward
+and a small number of clusters and molecules near the port
+move outward. Large droplets fall back into the ablation pit to
+form larger recasts, as same to the phenomenon shown in
+Fig. 9(a). When the lattice temperature of the material is higher
+than the melting point but smaller than that of violent vaporization, the overall fracture is defined as critical point phase separation. In Fig. 8(b), the fluence reaches 1.8 J/cm2
+, and the
+atoms or clusters are flown out from 4H-SiC surface. The
+surface temperature quickly reaches the vaporization temperature. Then, the surface atoms vaporize and deeper materials
+become loose with multiple cavities. These cavities expand,
+interconnect, and eventually contribute to the dispersion of
+liquid phase fraction. When the simulation time arrives at 50 ps,
+the deep material divides into larger clusters, while the surface
+material is still presented as droplets. The resulting surface morphology of the ablation pits is manifested as recasts of various
+sizes and shapes, and the recast morphology is shown in
+Fig. 9(b). As shown in Fig. 8(c), when the fluence is sufficiently
+high, the superheated liquid phase region breaks up into a large
+mixture of vaporized atoms and droplets in a very short time.
+The mixture of vaporized atoms, clusters, and droplets is
+ejected at a very high rate under the combined effect of high
+temperature and high pressure, resulting in violent material
+removal. The phenomena are in consistent with those given in
+Fig. 9(c) that the number of surface recasts becomes larger with
+smaller volumes with increasing fluence.
+IV. CONCLUSIONS
+In summary, extended nTTM, MD simulations combined
+with pump–probe experiments are applied to analyze the femtosecond laser ablation of 4H-SiC. The predictions of the whole process
+of thermal and non-thermal ablation are carried out. First, the
+lattice temperature and electron density evaluated by the nTTM
+determine laser fluence-dependent thermal and non-thermal ablation regions, and a window of 0.17 J/cm2 is determined. The results
+are validated by the pump–probe experiment. Then, good agreements of relative reflectivity between nTTM and experiments
+further verify the distribution of thermal and non-thermal ablation.
+In particular, it is found that non-thermal ablation exists throughout the material removal process. Finally, the thermal ablation with
+low and high fluences is further predicted by MD simulations.
+Critical point phase separation mainly occurs at lower fluences,
+while phase explosion is observed at higher fluences. The phenomena are consistent with the surface morphologies of 4H-SiC
+obtained by experiments. We expect that the systematic investigation may shed light on the application of femtosecond laser ablation of semiconductor materials.
+ACKNOWLEDGMENTS
+The authors acknowledge the support from the National Key
+R&D Program of China (Grant No. 2023YFB4605101), the
+National Natural Science Foundation of China (NSFC) (Grant Nos.
+12372109, 12372110 and 52305595), the Open Fund of Key
+Laboratory for Intelligent Nano Materials and Devices of the
+Ministry of Education (Grant No. NJ2020003), and the State Key
+Laboratory of Mechanics and Control for Aerospace Structures
+(Nanjing University of Aeronautics and astronautics) (Grant No.
+MCMS-E-0123Y03).
+AUTHOR DECLARATIONS
+Conflict of Interest
+The authors have no conflicts to disclose.
+Author Contributions
+Chenning Han: Formal analysis (equal); Investigation (equal);
+Software (lead); Visualization (equal); Writing – original draft
+(equal). Liwei Han: Data curation (lead); Formal analysis (equal);
+Resources (equal). Shuhong Dong: Conceptualization (equal);
+Funding acquisition (equal); Resources (equal); Supervision
+(equal); Writing – original draft (equal); Writing – review &
+editing (equal). Feifei Wang: Funding acquisition (equal);
+Resources (equal); Validation (equal); Writing – original draft
+(equal). Junhua Zhao: Conceptualization (equal); Funding acquisition (equal); Methodology (lead); Project administration (lead);
+Journal of
+Applied Physics ARTICLE pubs.aip.org/aip/jap
+J. Appl. Phys. 138, 243102 (2025); doi: 10.1063/5.0300926 138, 243102-11
+© Author(s) 2025
+ 26 November 2026 12:09:50Supervision (equal); Writing – original draft (equal); Writing –
+review & editing (equal).
+DATA AVAILABILITY
+The data that support the findings of this study are available
+from the corresponding authors upon reasonable request.
+REFERENCES
+1
+C. Wang, A. Ali, and K. J. Karki, “Multiphoton photocurrent in wide bandgap
+semiconductors for nonlinear optoelectronics: Comparison of GaP, GaN/InGaN,
+and SiC,” Appl. Phys. Lett. 124, 062101 (2024). 2
+J. Cai, X. Guo, and D. Gao, “Probing the surface/subsurface damage mechanism
+of laser assisted single-grain scratching of 4H-SiC based on molecular dynamics,”
+Appl. Surf. Sci. 689, 162421 (2025). 3
+S. Gao, H. Wang, H. Huang, and R. Kang, “Molecular simulation of the plastic
+deformation and crack formation in single grit grinding of 4H-SiC single
+crystal,” Int. J. Mech. Sci. 247, 108147 (2023). 4
+M. Uehlein, H. T. Snowden, C. Seibel, T. Held, S. T. Weber, R. J. Maurer, and
+B. Rethfeld, “Capturing non-equilibrium electron dynamics in metals accurately
+and efficiently,” J. Appl. Phys. 138, 063103 (2025). 5
+X. Hai, Y.-R. Yin, Y.-J. Tong, X.-F. Zhang, H. Wang, F.-F. Zhang, A. L. Wen,
+C.-L. Ren, and P. Huai, “An atomic-scale investigation of structural transitions in
+ruthenium induced by x-ray free-electron lasers,” J. Appl. Phys. 137, 205103
+(2025).
+6
+Y. Abouhussien and G. Miloshevsky, “Two-temperature model for predicting
+heating and melting in metallic and semiconductor materials irradiated by x-ray
+pulses,” J. Appl. Phys. 137, 105901 (2025). 7
+F. Yang, Z. Dong, R. Kang, H. Ma, G. Ma, and Y. Bao, “Femtosecond
+laser rotary drilling for SiCf/SiC composites,” Chin. J. Aeronaut. 38, 103056
+(2025).
+8
+R. Zhang, C. Huang, J. Wang, Q. Wang, S. Feng, W. Zhao, and A. Tang,
+“Analysis of the microscopic characteristics of periodic structure arrays on
+silicon carbide fabricated by femtosecond laser,” Ceram. Int. 50, 1193 (2024). 9
+S. Watanabe, R. Akashi, T. Ishikawa, Y. Tanaka, and S. Tsuneyuki,
+“Hydrodynamic simulation of laser ablation with electronic entropy effects
+included,” J. Appl. Phys. 136, 133104 (2024). 10E. Abram, N. Orlov, E. C. Garnett, and P. Planken, “Sub-ablation-threshold
+light-induced modification of thin ruthenium layers detected using optical reflectance,” J. Appl. Phys. 136, 245305 (2024). 11N. Medvedev, A. E. Volkov, R. Rymzhanov, F. Akhmetov, S. Gorbunov,
+R. Voronkov, and P. Babaev, “Frontiers, challenges, and solutions in modeling of
+swift heavy ion effects in materials,” J. Appl. Phys. 133, 100701 (2023). 12X. Jia and X. Zhao, “Thermal accumulation at kilohertz repetition rates inside
+fused silica under ultrafast laser irradiation,” Opt. Lett. 45, 3390 (2020). 13V. E. Alexopoulou and A. P. Markopoulos, “A critical assessment regarding
+two-temperature models: An investigation of the different forms of twotemperature models, the various ultrashort pulsed laser models and computational methods,” Arch. Comput. Methods Eng. 31, 93 (2024). 14A. V. Bulgakov, J. Sládek, J. Hrabovský, I. Mirza, W. Marine, and
+N. M. Bulgakova, “Dual-wavelength femtosecond laser-induced single-shot
+damage and ablation of silicon,” Appl. Surf. Sci. 643, 158626 (2024). 15R. Zhang, Q. Wang, C. Huang, J. Wang, A. Tang, and W. Zhao,
+“Energy transfer between femtosecond laser and silicon carbide,” JOM 75, 4047
+(2023).
+16C. Wang, Y. Cai, J. Li, K. Tang, Q. Song, B. Wang, and Z. Liu, “Numerical
+simulation and experimental study of femtosecond laser ablation of copper: A
+two-temperature model with temperature-dependent properties and multiple
+phase transitions,” Opt. Laser Technol. 171, 110335 (2024). 17A. A. Bushunov, A. A. Teslenko, M. K. Tarabrin, V. A. Lazarev, L. I. Isaenko,
+A. P. Eliseev, and S. I. Lobanov, “Fabrication of antireflection microstructures on
+the surface of GaSe crystal by single-pulse femtosecond laser ablation,” Opt. Lett.
+45, 5994 (2020). 18J. Dong, R. Liu, F. Meng, D. Luo, L. Perfetti, and Z. Chen, “Femtosecond laserinduced ultrafast electron dynamics and band gap renormalization in InSb,”
+Appl. Surf. Sci. 682, 161697 (2025). 19K. T. Paula, N. S. Dutta, J. M. P. Almeida, L. K. Nolasco, M. B. Andrade,
+C. B. Arnold, and C. R. Mendonça, “Femtosecond laser induced damage threshold incubation and oxidation in AS2S3 and AS2Se3 thin films,” Appl. Surf. Sci.
+654, 159449 (2024). 20K. Tanaka, K. Nagaya, and M. Kato, “4H-SiC auger recombination
+coefficient under the high injection condition,” Jpn. J. Appl. Phys. 62, SC1017
+(2023).
+21A. Abdelmalek, L. Kotsedi, Z. Bedrane, E.-H. Amara, M. Girolami, and
+M. Maaza, “Optical and thermal behavior of germanium thin films under femtosecond laser irradiation,” Nanomaterials 12, 3786 (2022). 22H. Huang, Y. Xu, G. Luo, Z. Xie, and W. Ming, “Molecular dynamics study of
+laser interaction with nanoparticles in liquids and its potential application,”
+Nanomaterials 12, 1524 (2022). 23W. Yuxiang, K. Lingchao, C. Yongxiong, T. Yonggang, and
+L. Xiubing, “Femtosecond laser melting NbMoTaW refractory high entropy
+alloy: A micro-scale thermodynamic simulation,” Appl. Surf. Sci. 613, 155997
+(2023).
+24Y. Huang, Y. Zhou, J. Li, and F. Zhu, “Femtosecond laser surface modification
+of 4H-SiC improves machinability,” Appl. Surf. Sci. 615, 156436 (2023). 25J. Liu, M. Wu, Z. Sun, Q. Zhang, Y. Zhu, and Y. Fu, “The picosecond
+laser ablation mechanism of monocrystalline silicon by coupling twotemperature model (TTM)-molecular dynamic (MD),” Appl. Surf. Sci. 661,
+160022 (2024).
+26X. Wang, X. Ye, H. Yao, P. Wei, F. Yin, J. Cong, Y. Tong, L. Zhang, and
+W. Zhu, “Simulation of femtosecond laser ablation and spallation of titanium
+film based on two-temperature model and molecular dynamics,” J. Laser Appl.
+33, 012047 (2021). 27Y. Zhou, D. Wu, G. Luo, Y. Hu, and Y. Qin, “Efficient modeling of metal ablation irradiated by femtosecond laser via simplified two-temperature model coupling molecular dynamics,” J. Manuf. Process. 77, 783 (2022). 28A. Kanitz, D. J. Förster, J. S. Hoppius, R. Weber, A. Ostendorf, and
+E. L. Gurevich, “Pump-probe microscopy of femtosecond laser ablation in air
+and liquids,” Appl. Surf. Sci. 475, 204 (2019). 29J. Winter, S. Rapp, M. Spellauge, C. Eulenkamp, M. Schmidt, and H. P. Huber,
+“Ultrafast pump-probe ellipsometry and microscopy reveal the surface dynamics
+of femtosecond laser ablation of aluminium and stainless steel,” Appl. Surf. Sci.
+511, 145514 (2020). 30F. Wang, L. Jiang, J. Sun, C. Pan, Y. Lian, J. Sun, K. Wang, Q. Wang, J. Wang,
+and Y. Lu, “One-step fabrication method of GaN films for internal quantum efficiency enhancement and their ultrafast mechanism investigation,” ACS Appl.
+Mater. Interfaces 13, 7688 (2021). 31Y. Lian, L. Jiang, J. Sun, W. Tao, Z. Chen, G. Lin, Z. Ning, and M. Ye,
+“Ultrafast dynamics and ablation mechanism in femtosecond laser irradiated
+Au/Ti bilayer systems,” Nanophotonics 12, 4461 (2023). 32Y. Levy, T. J. Y. Derrien, N. M. Bulgakova, E. L. Gurevich, and T. Mocek,
+“Relaxation dynamics of femtosecond-laser-induced temperature modulation on
+the surfaces of metals and semiconductors,” Appl. Surf. Sci. 374, 157 (2016). 33X. Zhao and Y. C. Shin, “Coulomb explosion and early plasma generation
+during femtosecond laser ablation of silicon at high laser fluence,” J. Phys. D:
+Appl. Phys. 46, 335501 (2013). 34L. Jiang and H. L. Tsai, “Energy transport and material removal in wide
+bandgap materials by a femtosecond laser pulse,” Int. J. Heat Mass Transfer 48,
+487 (2005).
+35S. Li, S. Li, F. Zhang, D. Tian, H. Li, D. Liu, Y. Jiang, A. Chen, and M. Jin,
+“Possible evidence of Coulomb explosion in the femtosecond laser ablation of
+metal at low laser fluence,” Appl. Surf. Sci. 355, 681 (2015). 36Y. Gan and J. K. Chen, “Thermomechanical wave propagation in gold films
+induced by ultrashort laser pulses,” Mech. Mater. 42, 491 (2010).
+Journal of
+Applied Physics ARTICLE pubs.aip.org/aip/jap
+J. Appl. Phys. 138, 243102 (2025); doi: 10.1063/5.0300926 138, 243102-12
+© Author(s) 2025
+ 26 November 2026 12:09:5037P. Molian, B. Pecholt, and S. Gupta, “Picosecond pulsed laser
+ablation and micromachining of 4H-SiC wafers,” Appl. Surf. Sci. 255,
+4515 (2009).
+38N. A. Mahadik, R. E. Stahlbush, P. B. Klein, A. Khachatrian, S. Buchner, and
+S. G. Block, “Carrier lifetime variation in thick 4H-SiC epilayers using twophoton absorption,” Appl. Phys. Lett. 111, 221904 (2017). 39S. Pearl, N. Rotenberg, and H. M. van Driel, “Three photon absorption in
+silicon for 2300–3300 nm,” Appl. Phys. Lett. 93, 131102 (2008). 40T. Hatakeyama, T. Watanabe, T. Shinohe, K. Kojima, K. Arai, and N. Sano,
+“Impact ionization coefficients of 4H silicon carbide,” Appl. Phys. Lett. 85, 1380
+(2004).
+41G. D. Tsibidis, L. Mouchliadis, M. Pedio, and E. Stratakis, “Modeling ultrafast
+out-of-equilibrium carrier dynamics and relaxation processes upon irradiation of
+hexagonal silicon carbide with femtosecond laser pulses,” Phys. Rev. B 101,
+075207 (2020).
+42L. Storm, “Precision measurements of the Boltzmann constant,” Metrologia
+22, 229 (1986). 43H. Taya and C. Ironside, “Kramers–Krönig approach to the electric permittivity of the vacuum in a strong constant electric field,” Phys. Rev. D 108, 112482
+(2023).
+44R. Ishikawa, H. Tanaka, M. Kaneko, and T. Kimoto, “Experimental and theoretical study on anisotropic electron mobility in 4H-SiC,” Phys. Status Solidi B
+260, 2300275 (2023). 45R. Zhang, C. Huang, J. Wang, S. Feng, and H. Zhu, “Evolution of micro-/
+nano-structural arrays on crystalline silicon carbide by femtosecond laser ablation,” Mater. Sci. Semicond. Process. 121, 105299 (2021). 46D. Satoh, T. Shibuya, E. Terasawa, Y. Moriai, H. Ogawa, M. Tanaka,
+Y. Kobayashi, and R. Kuroda, “Ultrafast pump-probe microscopic imaging of
+femtosecond laser-induced melting and ablation in single-crystalline silicon
+carbide,” Appl. Phys. A 126, 795 (2020).
+Journal of
+Applied Physics ARTICLE pubs.aip.org/aip/jap
+J. Appl. Phys. 138, 243102 (2025); doi: 10.1063/5.0300926 138, 243102-13
+© Author(s) 2025
+ 26 November 2026 12:09:50

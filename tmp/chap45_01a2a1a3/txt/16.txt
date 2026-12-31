@@ -1,0 +1,1610 @@
+Optics and Lasers in Engineering 175 (2024) 108030
+Available online 9 January 2024
+0143-8166/© 2024 Elsevier Ltd. All rights reserved.
+Supervised-unsupervised combined transformer for spectral compressive 
+imaging reconstruction 
+Han Zhou a, Yusheng Lian a,*, Jin Li b,**, Zilong Liu c, Xuheng Cao d, Chao Ma a 
+a School of Printing and Packaging Engineering, Beijing Institute of Graphic Communication, Beijing 102600, China 
+b School of Instrumentation and Optoelectronic Engineering, Beihang University, Beijing 100191, China 
+c Data Centre, National Institute of Metrology, Beijing 100029, China 
+d School of Physics Science and Engineering, Tongji University, Shanghai 200092 China   
+A R T I C L E I N F O  
+Keywords: 
+Compressive hyperspectral reconstruction 
+Image priors learning 
+Computational imaging 
+A B S T R A C T  
+To solve the low spatial and/or temporal resolution problem which the conventional hyperspectral cameras often 
+suffer from, spectral compressive imaging systems (SCI) have attracted more attention recently. Recovering a 
+hyperspectral image (HSI) from its corresponding 2D coded image is an ill-posed inverse problem, and learning 
+accurate prior from HSI and 2D coded image is essential to solve this inverse problem. Existing methods only use 
+supervised networks that focus on learning generalized prior from training datasets, or only use unsupervised 
+networks that focus on learning specific prior from 2D coded image, resulting in the inability to learn both 
+generalized and specific priors. Also, when learning the priors, existing methods cannot simultaneously give 
+consideration to both global and local scales, as well as both spatial and spectral dimensions. To cope with this 
+problem, in this paper, we propose a Supervised-Unsupervised Combined Transformer Network (SUCTNet) 
+composed by a supervised Spatio-spectral Transformer network (SSTNet) and an Unsupervised Multi-level 
+Feature Refinement network (UMFRNet). Specifically, we first develop the SSTNet to learn generalized prior 
+and obtain a preliminary HSI. In SSTNet, the proposed spatial encoding and spectral decoding network archi­
+tecture enables it to simultaneously consider both spatial and spectral dimensions, and a proposed Global and 
+Local Multi head Self Attention block (GL-MSA) enables it simultaneously to consider both global and local 
+scales. Then, the preliminary HSI is fed into the proposed UMFRNet to learn specific prior and obtain the target 
+HSI. In UMFRNet, a proposed multi-level feature refinement mechanism and the physical imaging model of SCI 
+are used to improve reconstruction accuracy and generalization performance. Extensive experiments show that 
+our method significantly outperforms state-of-the-art (SOTA) methods on simulated and real datasets. Codes will 
+be available at https://github.com/Vzhouhan/SUCTNet.   
+1. Introduction 
+Hyperspectral imaging has demonstrated promising performance in 
+various fields, including augmented reality applied to Metaverse [1], 
+computer vision [2], and object detection [3]. The Metaverse in­
+corporates various technologies, and HSI plays a pivotal role in 
+numerous Metaverse applications [4,5]. The existing hyperspectral im­
+aging systems have long imaging times and high hardware costs, greatly 
+limiting their applications. The combination of hyperspectral imaging 
+and compressed sensing technology in snapshot compressed spectral 
+imaging (SCI) [6,7] can greatly alleviate these problems. Compared with 
+traditional HSI systems, SCI has advantages such as fast imaging, low 
+cost, and high luminous flux. As an advanced imaging system, the SCI 
+system directly captures a compressed 2D coded measurement image 
+that contains the information of HSI. By employing recovery algorithms, 
+the desired 3D hyperspectral image can be reconstructed from the 2D 
+coded image. Among the SCI hardware systems, the coded aperture 
+snapshot spectral imaging (CASSI) [8] optical system is the most 
+representative. 
+Now the bottleneck of CASSI lies in how to reconstruct the target HSI 
+from its corresponding 2D coded image. This problem is under­
+determined, and the key to solving it is how to fully utilize prior from 
+HSI and 2D coded image, that is, generalized prior and specific prior. 
+Generalized prior is the universal data distribution characteristic in 
+* Corresponding author at: School of Printing and Packaging Engineering, Beijing Institute of Graphic Communication, Beijing 102600, China. 
+** Corresponding author at: School of Instrumentation and Optoelectronic Engineering, Beihang University, Beijing 100191, China. 
+E-mail addresses: lianyusheng@126.com (Y. Lian), jl11265@buaa.edu.cn (J. Li).  
+Contents lists available at ScienceDirect 
+Optics and Lasers in Engineering 
+journal homepage: www.elsevier.com/locate/optlaseng 
+https://doi.org/10.1016/j.optlaseng.2024.108030 
+Received 16 October 2023; Received in revised form 23 December 2023; Accepted 5 January 2024   
+Optics and Lasers in Engineering 175 (2024) 108030
+2
+hyperspectral images. The specific prior refers to the unique data dis­
+tribution of target HSI, such as texture details, semantic content, feature 
+information, and structural variability [9]. 
+To solve this problem, many methods have been proposed, mainly 
+divided into model-based methods and learning-based methods. In 
+model-based methods, various hand-crafted priors such as total varia­
+tion [10,11,12], sparsity [13–16], and low-rankness prior [17–20] were 
+designed as generalized prior to regularize the target HSI. These 
+hand-crafted priors are insufficient to represent the variety of the 
+real-world HSI, which seriously affects the accuracy and practicality. 
+Different from the model-based methods that rely on carefully 
+designed priors, the learning-based methods can implicitly learn 
+different priors for reconstructing HSI. According to their training 
+methodologies, existing learning-based methods can be categorized into 
+supervised and unsupervised methods. The supervised methods can 
+implicitly learn generalized prior from training datasets. They learn the 
+end-to-end mapping from the 2D measurement image to 3D HSI cube in 
+a supervised manner. Although impressive results have been achieved 
+by using supervised CNNs (convolutional neural networks) [8,21-28], 
+they show limitations in learning the priors on global scales. 
+Transformer can address the limited ability of CNN in modeling 
+global information and has been used in spectral compressive imaging 
+reconstruction [29–32]. The Transformer-based supervised methods 
+utilize Transformer self-attention mechanisms to model spatial or 
+spectral dependency priors on global scales. For instance, using a 
+Transformer-based network, MST [29] computed the global correlation 
+of HSI, but it neglected the exploration of local correlation, which leads 
+to poor local detail reconstruction. In order to simultaneously consider 
+both global and local scales, GAP-CS-CoT [32] constructed a hybrid 
+network that combines convolution and spectral-wise Transformer. 
+However, its convolutional network structure is relatively simple and 
+cannot 
+effectively 
+reconstruct 
+local 
+details. 
+Moreover, 
+these 
+Transformer-based methods only utilize attention mechanisms along the 
+spectral dimension, neglecting the spatial dimension, which leads to 
+insufficient spatial detail reconstruction ability. 
+Existing methods are almost trained in a supervised manner, 
+assuming there is a strong similarity between the training and testing 
+data, which cannot be fully satisfied. They often fail to work for un­
+known testing data. Therefore, the supervised training methods usually 
+suffer from the problem of over-fitting and lacking generalization abil­
+ity. By learning specific prior from coded 2D measurement image, un­
+supervised methods can overcome this problem. 
+Recently, there have been few studies on unsupervised deep learning 
+for SCI reconstruction. Sun et al. [33] adopted residual blocks and 
+CNN-based attention module to form an unsupervised reconstruction 
+network, learning specific prior. Xie et al. [34] designed a multi-scale 
+parallel CNN to adequately model spectral correlation of HSI. In Meng 
+et al. [35] and Quan et al. [36] works, CNN-based networks used to 
+explore specific prior were incorporated into unrolled optimization 
+process, achieving unsupervised deep unfolding SCI reconstruction. Due 
+to the lack of Transformer attention mechanism in these unsupervised 
+methods, they cannot fully explore global information, resulting in un­
+satisfactory reconstruction quality. Moreover, these unsupervised 
+methods only learn specific prior from 2D measurement images, without 
+learning generalized prior from the training dataset, which would affect 
+their reconstruction accuracy. 
+In terms of training methodologies, supervised methods can learn the 
+generalized prior from training datasets, but lacks the generalization 
+ability obtained by learning specific prior, while unsupervised methods 
+are just the opposite. From the perspective of network architecture, CNN 
+can model the local feature information very well, but lacks global 
+perception ability, while Transformer is just the opposite. Also, the 
+Transformer-based attention mechanism of existing methods is only 
+used in spectral dimension, ignoring the spatial dimension. That is to 
+say, existing methods cannot simultaneously consider both generalized 
+and specific priors, global and local scales, spatial and spectral 
+dimensions. 
+Against the above problems, this paper proposes a Transformer- 
+based network SUCTNet, which can simultaneously learn both gener­
+alized and specific prior at both global and local scales, as well as in both 
+spatial and spectral dimensions. 
+To summarize, our main contributions are: 
+1) A novel supervised-unsupervised combined Transformer SUCTNet 
+is proposed, which combines a supervised subnetwork SSTNet to 
+learn generalized prior from training datasets and an unsupervised 
+subnetwork UMFRNet to learn specific prior from encoded 2D 
+measurement image, effectively improving reconstruction accuracy 
+and generalization performance. 
+2) The proposed supervised subnetwork SSTNet is designed as a 
+spatial Transformer-based encoding and spectral Transformer-based 
+decoding structure, which can learn the generalized prior from 
+training data in both spatial and spectral dimensions. 
+3) A dual transformer-based module GL-MSA is proposed, which can 
+simultaneously exploit interaction and details of HSI at both global 
+and local scales, efficiently reducing detail distortion. 
+4) By utilizing the multi-level feature refinement mechanism and the 
+physical imaging model of SCI, the unsupervised subnetwork 
+UMFRNet is proposed to learn specific prior, and it further improves 
+reconstruction accuracy and generalization ability. 
+2. Related work 
+In this section, some classical reconstruction methods are briefly 
+reviewed. They are roughly divided into two categories: model-based 
+methods and learning-based methods. 
+2.1. Model-based methods 
+Model-based methods for coded Hyperspectral Imaging (HSI) 
+reconstruction typically frame the problem as a maximum posterior 
+estimation. These methods investigate various hand-craft priors to 
+regularize the HSI during optimization. For instance, in [10,11,12], the 
+total variation (TV) prior, as a commonly used hand-craft prior, was 
+applied to suppress noise and artifacts. However, since TV regularization 
+assumes that the target image has piecewise smooth structures, some 
+details are inevitably lost. Sparsity prior regularizes HSI from the 
+perspective of data distribution, effectively avoiding spatial distortion 
+caused by the unsuitability of shallow prior, which has shown promising 
+results compared to the total variation prior [13–16]. Wagadarikar et al. 
+[13] applied the gradient projection for sparse reconstruction algorithm. 
+Xu et al. [14] used group sparsity prior, which exploits the local sparsity 
+prior and the non-local self-similarity prior simultaneously. Wang et al. 
+[15] employed an adaptive dictionary-based algorithm, where the 
+sparse basis was learned from a panchromatic image. Wang et al. [16] 
+further enhanced performance by incorporating non-local similarity 
+with sparse representation. Additionally, another data assumption prior, 
+low-rankness prior has drawn great attention in coded HSI reconstruc­
+tion tasks. Liu et al. [17] and Fu et al. [18] explored spatial-spectral 
+correlation with low-rank approximation and non-local similarity 
+prior. Zhang et al. [19] introduced a dimension-discriminative low-rank 
+tensor recovery method to characterize the structural prior. Jiang et al. 
+[20] proposed spatial structural sparsity and spectral low-rank prior to 
+exploit the prior hidden in the underlying structure of HSIs. 
+In summary, model-based methods for SCI reconstruction employ 
+various hand-craft priors such as total variation, sparsity, and low- 
+rankness to regularize the HSI during optimization. However, due to 
+real HSIs often contain abundant complex structures and the true prior 
+can be extremely complicated, these hand-craft priors are not applicable 
+to real-world HSIs, which seriously affects the accuracy and practicality. 
+H. Zhou et al.                                                                                                                                                                                                                                    
+Optics and Lasers in Engineering 175 (2024) 108030
+3
+2.2. Learning-based methods 
+Inspired by the great success of deep learning for inverse problems, 
+deep learning has become an efficient tool in spectral compressive im­
+aging reconstruction. Different with model-based methods that rely on 
+carefully designed handcraft priors, deep learning-based methods learn 
+the priors on training datasets or test image. According to the training 
+methodologies, they can be categorized into supervised and unsuper­
+vised methods. 
+The supervised methods can implicitly learn generalized priors from 
+training datasets. They learn the end-to-end mapping from the 2D 
+measurement image to 3D HSI cube. By using CNN-based supervised 
+networks, the impressive results have been achieved. Xiong et al. [27] 
+constructed supervised CNN to further improve the accuracy of its 
+model-based results. Choi et al. [28] combined the total variation prior 
+with the nonlinear spectral representation prior learned by a constructed 
+CNN-based encoder, and took them as regularizers in the optimization 
+process. Wang et al. [25] employed an end-to-end CNN-based method to 
+model the spatial-spectral correlation prior of HSI. By integrating 
+self-attention U-net into a Generative Adversarial Net framework, Miao 
+et al. [21] incorporated the nonlocal similarity prior of HSI into recon­
+struction network. Meng et al. [8] introduced a spatial-spectral self-­
+attention CNN that can learn spatio-spectral correlation prior. Zhou 
+et al. [23] proposed an unfold method that learns the sparsity prior of 
+local features through CNN-based networks. Due to the limitations of 
+convolutional networks in modeling global information, these 
+CNN-based methods show limitations in learning the prior on global 
+scale. 
+Recently, Transformer [37] has driven great attention because of its 
+superior 
+performance 
+in 
+modeling 
+global 
+information. 
+The 
+Transformer-based methods can overcome the lack of modeling global 
+correlation in CNN-based methods. Cai et al. [29] introduced a 
+spectral-wise self-attention Transformer MST to modulate HSI feature 
+representations. But they neglect spatial dimension and local scale, 
+which leading to insufficient texture detail reconstruction. Huang et al. 
+[30] used LeWin Transformer block to captures the spatial correlation 
+prior of each pixel within a local window. However, they did not model 
+the pixel correlations along the spectral dimension and long-range cor­
+relations between spatial windows, which affected reconstruction ac­
+curacy. Wang et al. [32] proposed a novel convolution and contextual 
+Transformer (CCoT) block, and integrate it into the generalized alter­
+nating projection (GAP) algorithm, achieving comparable results with 
+MST [29]. However, this method solely on a single layer of convolution 
+to model spatial information, which is insufficient for reconstructing 
+spatial details with high-quality. Moreover, the above-mentioned 
+methods all learn generalization prior from the training dataset in a 
+supervised training manner, ignoring specific prior from 2D measure­
+ment images, which leads to their lack of generalization and practicality. 
+These above supervised methods can learn generalized prior from 
+training dataset, neglecting specific prior from testing image, which lead 
+to the problem of over-fitting and lacking generalization ability. By 
+learning specific prior from testing image, unsupervised methods can 
+overcome this problem. 
+Recently, there have been few studies on unsupervised deep learning 
+for SCI reconstruction. Sun et al. [33] proposed a CNN-based unsuper­
+vised network composed of residual blocks and a spatial-spectral 
+attention block. The residual blocks can extract features from 2D ob­
+servations. The spatial-spectral attention block model spatial-spectral 
+correlation, and ultimately reconstruct the target HSI form the extrac­
+ted features. Xie et al. [34] designed a multi-scale parallel CNN to 
+adequately learn spectral correlation prior of HSI. Recently, leveraging 
+the idea of deep unrolling, the unrolling-based neural networks have 
+been proposed, which integrate CNNs into the unrolled optimization 
+process. Meng et al. [35] proposed an unfolding GAP-Net algorithm. At 
+each stage of the unfolding algorithm, GAP-net passes its current esti­
+mate of the desired signal through a trained CNN. Quan et al. [36] 
+proposed an enhanced U-net architecture, and integrate it into the 
+unrolled optimization process. Due to the lack of Transformer attention 
+mechanism, these unsupervised methods are unable to fully model 
+global information, resulting in unsatisfactory reconstruction quality. 
+Moreover, these unsupervised methods only learn specific prior from 2D 
+measurement images, without learning generalized prior from the 
+training dataset, which would affect their reconstruction accuracy. 
+Overall, existing methods only use supervised networks that focus on 
+learning generalized prior from training datasets, or only use unsuper­
+vised networks that focus on learning specific prior from 2D measure­
+ment images, resulting in the inability to learn both generalized and 
+specific priors. Also, when learning the priors, existing methods cannot 
+simultaneously consider both global and local scales, as well as both 
+spatial and spectral dimension. 
+3. Methodology 
+In this section, we first revisit the typical CASSI observation model, 
+then introduce the proposed supervised SSTNet, and finally introduce 
+the proposed unsupervised UMFRNet. 
+3.1. CASSI observation model 
+The CASSI system is a typical SCI system that modulates a hyper­
+spectral image through a coded aperture (Mask) and shifts it across the 
+spectral dimension via a disperser. The encoded and shifted spectral 
+bands are integrated into single-channel snapshot measurement image 
+on the 2D sensor. As shown in Fig. 1, the 3D spectral data cube is first 
+modulated spatially by a coded aperture. Then, the following dispersive 
+prism disperses each wavelength band of the modulated data. A 2D 
+imaging sensor captures the dispersed data and outputs a 2D measure­
+ment image which mixes the information of all wavelengths. 
+Given a 3D HSI cube, denoted by X ∈RH×W×C, where H, W, C 
+represent the HSI’s height, width, and number of wavelengths, respec­
+tively. X is firstly modulated by the Mask M ∈RH×W as: 
+X′(:, :, l) = X( :, :, l) ⊙M,
+(1)  
+where X′ denotes the modulated HSIs, l ∈[1, 2…, C] indexes the spectral 
+channels, and ⊙denotes the element- wise multiplication. After passing 
+through the disperser, X′ becomes tilted and is sheared along the y-axis. 
+We use X″ ∈RH× (W+s(C−1)) ×C to denote the tilted HSI cube, where s 
+represents the shifting step. Each wavelength of HSI cube will be shifted 
+spatially. Then we have 
+X″(u, v, lc) = X′(x, y + s(lc −ln), l),
+(2)  
+where (u, v) denotes the coordinate system on the detector plane, lc 
+represents the wavelength of c-th channel and s(lc −ln) indicates the 
+spatial shifting for l-th channel on X″. Finally, the captured 2D mea­
+surement image Y ∈RH×(W+s(C−1)) can be obtained by: 
+Y =
+∑
+C
+l=1
+X″(:, :, l) + N,
+(3)  
+where N ∈RH×(W+s(C−1)) is the imaging noise on the measurement 
+Fig. 1. The imaging schematic of CASSI system.  
+H. Zhou et al.                                                                                                                                                                                                                                    
+Optics and Lasers in Engineering 175 (2024) 108030
+4
+generated by the measurement sensor. 
+Then reconstruction algorithm aims to recover the 3D HSI cube X ∈
+RH×W×C 
+from 
+its 
+corresponding 
+2D 
+measurement 
+image 
+Y ∈RH×(W+s(C−1)). 
+3.2. The overall network architecture 
+The overall framework of SUCTNet is shown in Fig. 2. The SUCTNet 
+combines a supervised subnetwork SSTNet and a subnetwork unsuper­
+vised UMFRNet. The supervised SSTNet can learn the generalized prior 
+from training datasets, and the unsupervised UMFRNet can learn spe­
+cific prior from 2D measurement image. By utilizing the proposed su­
+pervised -unsupervised combined architecture, the SUCTNet can 
+simultaneously learn both generalized and specific priors, effectively 
+improving reconstruction accuracy and generalization performance. 
+Specifically, first, using the known 2D observed images (Measure­
+ments) and its corresponding HSIs in the training datasets as inputs and 
+outputs respectively, the supervised SSTNet is trained in a supervised 
+manner. That is, the SSTNet achieves the end-to-end mapping from the 
+Measurement to preliminary HSI. The real Measurement Y is fed into the 
+well-trained SSTNet, and output its corresponding preliminary HSI H1. 
+Sequentially, the preliminary HSI H1 is input into the unsupervised 
+UMFRNet, and output a refined HSI. The refined HSI is input into the 
+physical imaging model of CASSI to obtain the predicted 2D measure­
+ment image. Taking the consistency between the predicted 2D mea­
+surement image ̂Y and the real Measurement Y as objective, UMFRNet is 
+trained in an unsupervised manner and ultimately outputs the target HSI 
+H. 
+3.3. Generalized prior learning 
+The architecture of SSTNet is shown in Fig. 3. To exploit the global 
+and local interactions of HSI in both spatial and spectral dimensions, the 
+SSTNet adopts a U-shaped structure with a spatial Transformer encoder 
+(SpaT blocks) and a spectral Transformer decoder (SpeT blocks). The 
+SpaT encodes hierarchical feature of HSI in spatial dimension. Inspired 
+by the superior performance of Swin Transformer [38] in exploring 
+spatial information, the SpaT adopts the Swin Transformer block to 
+model the spatial interaction of HSI. We propose a novel spectral 
+Transformer SpeT for decoding the hierarchical feature in spectral 
+dimension. The architecture of the spatial SpaT encoding and spectral 
+SpeT decoding enable SSTNet to simultaneously explore the interactions 
+of HSI in both spatial and spectral dimensions. 
+Specifically, first, an initial HSI H0 ∈RH×W×C is obtained by shifting 
+back the 2D measurement Y ∈RH× (W+d(C−1)), and a Patch-Embed layer 
+transforms the H0 into sequence embeddings X0 ∈R
+H
+2×W
+2× 4C. Secondly, 
+to perform feature encoding on X0 at different scales, the X0 passes 
+through three SpaTs, with each SpaT followed by a patch merging layer 
+(Down). The Down is 2 × downsampling on spatial dimension and 2 ×
+upsampling on spectral dimension. The i th stage feature of the encoder 
+is denoted as Xi ∈R
+H
+2i+1× W
+2i+1×(2i+2C). Thirdly, the feature X3 undergoes the 
+bottleneck consists of a SpaT, a Up module, and a SpeT module. Sub­
+sequently, four SpeT blocks, each followed by an Up module, are used as 
+decoder. The Up module is pixel shuffle with 2 × upsampling on spatial 
+dimension and 2 × downsampling on spectral dimension. The skip 
+connections are used for feature aggregation between the encoder and 
+decoder to alleviate the information loss caused by downsample. The i th 
+stage feature of decoder is denoted asX
+′
+i ∈R
+H
+2i×W
+2i×2iC. Finally, the hier­
+archical feature X
+′
+0passes through the proposed Spectral Channel Fusion 
+(SCF) module which consists of 1 × 1 convolution, ELU and 3 × 3 
+convolution to obtain a preliminary HSI H1. 
+SpeT: The proposed SpeT is used for decoding hierarchical feature of 
+HSI along spectral dimension. As shown in Fig. 3(b), it consists of a 
+Global and Local Multi-head Self-Attention block (GL-MSA) and a 
+Convolution Attention Feedforward Network (CA-FFN). 
+To overcome the weakness of traditional Transformer in local in­
+formation exploration, we propose a Local Multi head Self Attention 
+block (L-MSA) and design it in parallel with the traditional Global Multi 
+head Self Attention block (G-MSA), forming the dual path structure of 
+GL-MSA. The GL-MSA with dual path structure can explore the internal 
+correlation and details of HSI at both global and local scales, effectively 
+reducing detail distortion. 
+As shown in Fig. 3(c), the proposed GL-MSA is a Transformer-based 
+module with dual path structure. It can jointly mode the global long- 
+range dependencies through the G-MSA and capture local contextual 
+information through the l-MSA, which is beneficial for the reconstruc­
+tion accuracy. 
+The G-MSA focuses on the global correlation between spectral 
+channels. It treats each feature map as a token and calculates the 
+interaction along the spectral dimension. The input Xin ∈RH×W×C is 
+projected into query Q ∈RH×W×C, key K ∈RH×W×C, value V ∈RH×W×C: 
+Q = WQ
+1 WQ
+2 Xin, K = WK
+1 WK
+2 Xin, V = WV
+1 WV
+2 Xin,
+(4)  
+where W(⋅)
+1 is the 1 × 1 point-wise convolution to aggregate pixel-wise 
+Fig. 2. Overall framework of the proposed SUCTNet.  
+Fig. 3. Architecture of the proposed SSTNet. (a) SSTNet adopts a U-shaped structure. (b) SpeT is composed of a GL-MSA, a CA-FFN, and two layer-normalizations. (c) 
+The GL-MSA is a dual Transformer-based network composed of G-MSA and l-MSA. (d) The components of CA-FFN. 
+H. Zhou et al.                                                                                                                                                                                                                                    
+Optics and Lasers in Engineering 175 (2024) 108030
+5
+cross spectral-channel context, W(⋅)
+2 is the 3 × 3 depth-wise convolution 
+to aggregate spectral channel-wise local spatial context. Different from 
+traditional Transformer that directly use learnable parameter matrices 
+to generate Q, K, V, we use 1 × 1 point-wise convolution and 3 × 3 
+depth-wise convolution to enrich the spatially local context in both 
+pixel-wise and spectral channel-wise. The global contextual correlation 
+between spectral channels is modeled in the subsequent computing of 
+attention map. The G-MSA process is designed as: 
+XG = Reshape(Attention(̂Q,̂ K,̂ V)),
+Attention(̂Q,̂ K,̂ V) = V
+(
+softmax
+(̂
+K
+T̂
+Q
+))
+,
+(5)  
+where XG ∈RH×W×C is the output feature map; ̂Q ∈RHW×C, ̂K ∈RHW×C, ̂
+V ∈RHW×C are obtained by reshaping tensors from the original 
+size RH×W×C; ̂ K
+T 
+denotes the transposed matrix of ̂ K. Similar to the 
+conventional multi-head self-attention mechanism [29], we divide the 
+number of channels into ‘heads’ and learn separate attention maps in 
+parallel. 
+The l-MSA focuses on the exploration of spectral correlation within 
+the spatially local window, in which the Q, K, V are split into non- 
+overlapping windows with the size of 16 × 16. In each local window, 
+like G-MSA, l-MSA performs Transformer-based feature reconstruction 
+on the split Q, K, V, and outputs the local feature map XL ∈RH×W×C. The 
+XL undergoes a Zero Mean Batch Normalization (ZM-BN) module to 
+generate the residual feature map R ∈RH×W×C. Finally, the feature with 
+global and local interactions Xout ∈RH×W×C is obtained by the sum of R 
+and XG. 
+In the traditional Transformer model, the feature Xout output from 
+GL-MSA should be normalized and then input into feed-forward network 
+(FFN) for feature transformation, further enhancing and enriching 
+feature representation. The traditional FFN [29] is a building block of 
+Transformer model, which consists of a 1 × 1convolution to expand the 
+feature channels, a 3 × 3 depthwise separable convolution to reduce 
+channels back to the original input dimension, a GELU activation to 
+enhance nonlinear representation ability. 
+In order to emphasize and refine useful feature details, we designed a 
+convolutional-attention-based FFN with dual path architecture, called 
+CA-FFN. In one path of CA-FFN, the traditional FFN architecture is 
+adopted. In another path, the Convolutional Bottleneck Attention 
+Module (CBAM) [39] is used to emphasize and refine useful features. 
+That is, CA-FFN can suppress less informative useless features, emphasis 
+and refine useful detail features, which is beneficial for further 
+improving reconstruction accuracy. 
+Loss Function of SSTNet: The Perceptual Loss [40] is added in the 
+loss function of SSTNet to improve the feature learning ability, which 
+encourages the features of target HSI to match the features of ground 
+truth (GT). Their features are extracted by the well-trained VGG19 
+network [41]. The Perceptual Loss is defined as: 
+LP =
+∑
+i
+‖ VGGi(GT) −VGGi(SSTNet(H0)) ‖1,
+i = 2, 7, 14.
+(6)  
+where VGGi(⋅) denotes the ith layer’s output of the well-trained VGG-19. 
+The training objective is minimizing the Root Mean Square Error 
+(RMSE) and Perceptual Loss between the target HSI and GT. The total 
+loss function is: 
+min
+ω1
+(
+‖ SSTNet(H0) −GT ‖2 + αLP
+)
+,
+(7)  
+where ω1 denotes the parameters of SSTNet, and α is set as 0.5. The 
+ablation study of the α can be found in Section 4.5. 
+3.4. Specific prior learning 
+An unsupervised network UMFRNet is proposed to learn specific 
+prior and obtain the target HSI. UMFRNet is designed around three 
+points: (1) Our supervised SSTNet learns the generalized prior from 
+labeled training datasets. The supervised SSTNet cannot learn the spe­
+cific prior that is the unique data distribution of target HSIs, such as 
+texture details, semantic content, feature information, and structural 
+variability. The specific prior needs to be implicitly learned from the 2D 
+coded image corresponding to the target HSI. Therefore, we proposed 
+the UMFRNet to learn the specific prior, which can effectively improve 
+the reconstruction accuracy and generalization performance. (2) The 
+supervised network SSTNet attempts to fit a brute-force mapping be­
+tween the 2D coded image and the target HSI, which ignores the phys­
+ical imaging model. The learned mapping would be ineffective even if 
+the real observation model deviates very slightly from the simulated one 
+used to synthesize the training data. Therefore, the UMFRNet that can 
+fully utilize physical imaging models is proposed. It further improves 
+reconstruction accuracy. (3) Diverse information in the multi-level 
+features can effectively improve the feature exploration ability of the 
+network, achieving signifiable gain in many tasks [42,43]. Inspired by 
+this, we propose a multi-level feature refinement mechanism in 
+UMFRNet, which can fully utilize the diverse information in multi-level 
+features from specific prior and enrich the details of the target HSI. 
+In order to learn detailed features from specific prior and enrich the 
+details of the target HSI, we propose a multi-level feature refinement 
+mechanism. Motivated by the excellent feature extraction performance 
+of VGG-Net [41,44], in UMFRNet, we adopt a VGG-like network as the 
+feature extractor to extract the multi-level features of preliminary HSI. 
+In the feature extraction, the outputs in front of each MaxPool layer are 
+used as multi-level features. As a result, the feature extractor is divided 
+Fig. 4. The overall architecture of UMFRNet.  
+H. Zhou et al.                                                                                                                                                                                                                                    
+Optics and Lasers in Engineering 175 (2024) 108030
+6
+into five levels. As shown in Fig. 4, by using a trainable VGG-like feature 
+extractor, the multi-level features of the preliminary HSI H1 are 
+extracted, and refined by the proposed SpeT in a level by level manner. 
+from the and fuses them to obtain the target HSI H. The multi-level 
+feature Fi is extracted: 
+Fi = VGGi(H1), i = 1, 2, 3, 4, 5.
+(8)  
+where VGGi(⋅) denotes the i th layer’s output of the feature extractor. 
+The extracted i th level feature Fi is refined by SpeT to obtain the refined 
+feature ̂Fi. The ̂Fi undergoes a 1 × 1 convolutional layer and a upsam­
+pling module, making its spatial and spectral dimensions the same as the 
+i-1 feature, and is then concatenated with the i-1 feature ̂Fi−1, which 
+achieves the fusion of these two level features. By fusing the multi-level 
+refined features, level-by-level, in a high to low scheme, the refined HSI 
+can be obtained. 
+The refined HSI is input into the physical imaging model Equations 
+(1) - (3) to obtain the predicted 2D measurement image. Taking the 
+consistency between the predicted 2D measurement image ̂Y. and the 
+real Measurement Y as objective, UMFRNet is trained in an unsuper­
+vised manner and ultimately outputs the target HSI. 
+Loss Function of UMFRNet: The training objective is minimizing 
+the loss between the real measurement Y and the predicted measure­
+ment ̂Y. We take MAE loss [45] as the main loss function, and set its 
+coefficient to 1. In addition to the MAE loss, the structural similarity 
+SSIM loss [46] and Gradient loss [47] are used. The SSIM among Y and ̂
+Y is calculated as: 
+Loss1 = SSIM(Y,̂ Y) =
+(
+2w2
+Yw2
+ˆY + C1
+)
+(2σwY wˆY + C2)
+( w2
+Y + w2
+ˆY + C1)
+(
+σ2
+wY + σ2
+wˆY
++ C2
+),
+(9)  
+where C1, C1 are constants set as 1 × 10−4 and 9 × 10−4, wY is the 
+region of image Y within window w = 11, and wY is the mean of wY. The 
+variable σ2
+wY and σwYwˆY are variance of wY and the covariance of wY and 
+wˆY, respectively. 
+The Gradient Loss among Y and ̂Y is calculated as: 
+Loss2 = ‖ M(Y) −M(̂Y) ‖1,
+(10)  
+where M(⋅) stands for the operation to extract gradient map. 
+So, the total loss function is: 
+min
+ω2
+‖ Y −ΦH1 ‖1 + λ1Loss1 + λ2Loss2,
+(11)  
+where ω2 is the parameters of UMFRNet, Φ is the physical imaging 
+model of CASSI system, min
+ω2
+‖ Y −ΦH1‖1represents the MAE loss, λ1 and 
+λ2 is the coefficient of Loss1 and Loss2, respectively. After ablation ex­
+periments, it is verified that the reconstruction results were the best 
+when λ1 and λ2 are taken as 0.1 and 0.4, respectively. Therefore, in this 
+paper, we set λ1 and λ2 to 0.1 and 0.4, respectively. The details can be 
+found in Section 4.5. 
+4. Experimental results 
+In this section, we conduct sufficient experiments on simulated and 
+real-world datasets to verify the effectiveness of the proposed SUCTNet. 
+4.1. Experimental setup 
+The proposed supervised network SSTNet is trained with Adam [49] 
+optimizer (β1 = 0.9, β2 = 0.99) for 300 epochs. The learning rate is set 
+Table 1 
+The results of 10 scenes on simulated experiment.  
+Methods  
+Scene1 
+Scene2 
+Scene3 
+Scene4 
+Scene5 
+Scene6 
+Scene7 
+Scene8 
+Scene9 
+Scene10 
+Average 
+TwIST 
+PSNR 
+25.16 
+23.02 
+21.40 
+30.19 
+21.41 
+20.95 
+22.20 
+21.82 
+22.42 
+22.67 
+23.12 
+SSIM 
+0.700 
+0.604 
+0.711 
+0.851 
+0.635 
+0.644 
+0.643 
+0.650 
+0.690 
+0.569 
+0.669 
+SAM 
+17.41 
+20.36 
+19.56 
+27.42 
+20.12 
+29.36 
+18.31 
+31.24 
+19.86 
+31.08 
+23.47 
+GAP-TV 
+PSNR 
+26.82 
+22.89 
+26.31 
+30.65 
+23.64 
+21.85 
+23.76 
+21.98 
+22.63 
+23.10 
+24.36 
+SSIM 
+0.754 
+0.610 
+0.802 
+0.852 
+0.703 
+0.663 
+0.688 
+0.655 
+0.682 
+0.584 
+0.669 
+SAM 
+16.26 
+21.22 
+16.87 
+27.49 
+19.82 
+29.12 
+16.92 
+30.98 
+18.32 
+29.98 
+22.70 
+DeSCI 
+PSNR 
+27.13 
+23.04 
+26.62 
+34.96 
+23.94 
+22.38 
+24.45 
+22.03 
+24.56 
+23.59 
+25.27 
+SSIM 
+0.748 
+0.620 
+0.818 
+0.897 
+0.706 
+0.683 
+0.743 
+0.673 
+0.732 
+0.587 
+0.721 
+SAM 
+15.54 
+20.06 
+16.12 
+25.58 
+19.54 
+28.86 
+16.12 
+29.36 
+17.68 
+28.49 
+21.74 
+λ-Net 
+PSNR 
+30.10 
+28.49 
+27.73 
+37.01 
+26.19 
+28.64 
+26.47 
+26.09 
+27.50 
+27.13 
+28.53 
+SSIM 
+0.849 
+0.805 
+0.870 
+0.934 
+0.817 
+0.853 
+0.806 
+0.831 
+0.826 
+0.816 
+0.841 
+SAM 
+14.13 
+17.41 
+15.60 
+24.04 
+16.35 
+26.04 
+14.08 
+27.57 
+15.86 
+26.02 
+19.71 
+TSA-Net 
+PSNR 
+31.26 
+26.88 
+30.03 
+39.90 
+28.89 
+31.30 
+25.16 
+29.69 
+30.03 
+28.32 
+30.15 
+SSIM 
+0.887 
+0.855 
+0.921 
+0.964 
+0.878 
+0.895 
+0.887 
+0.887 
+0.903 
+0.848 
+0.893 
+SAM 
+9.60 
+11.06 
+6.71 
+9.37 
+7.21 
+11.27 
+7.88 
+12.35 
+7.81 
+10.19 
+9.34 
+GAP-Net 
+PSNR 
+32.68 
+29.52 
+33.04 
+41.59 
+30.95 
+32.88 
+27.60 
+30.17 
+32.74 
+29.73 
+32.13 
+SSIM 
+0.890 
+0.903 
+0.940 
+0.972 
+0.924 
+0.927 
+0.921 
+0.904 
+0.927 
+0.901 
+0.924 
+SAM 
+9.11 
+13.07 
+8.60 
+9.55 
+7.87 
+12.61 
+8.40 
+16.08 
+8.76 
+13.23 
+10.73 
+DGSMP 
+PSNR 
+33.26 
+32.09 
+33.06 
+40.54 
+28.86 
+33.08 
+30.74 
+31.55 
+31.66 
+31.44 
+32.63 
+SSIM 
+0.915 
+0.898 
+0.925 
+0.964 
+0.882 
+0.937 
+0.886 
+0.923 
+0.911 
+0.925 
+0.917 
+SAM 
+9.22 
+11.92 
+7.74 
+7.74 
+9.88 
+8.28 
+8.08 
+10.91 
+8.34 
+7.37 
+8.95 
+RDFNet 
+PSNR 
+33.40 
+32.38 
+34.47 
+37.70 
+32.67 
+35.80 
+27.67 
+33.09 
+34.66 
+31.54 
+33.34 
+SSIM 
+0.950 
+0.954 
+0.961 
+0.976 
+0.957 
+0.963 
+0.939 
+0.956 
+0.958 
+0.949 
+0.956 
+SAM 
+9.27 
+10.44 
+9.54 
+8.49 
+9.15 
+8.84 
+11.21 
+9.21 
+9.15 
+9.48 
+9.48 
+MST 
+PSNR 
+35.40 
+35.87 
+36.51 
+42.27 
+32.77 
+34.80 
+33.66 
+32.67 
+35.39 
+32.50 
+35.18 
+SSIM 
+0.941 
+0.944 
+0.953 
+0.973 
+0.947 
+0.955 
+0.925 
+0.948 
+0.949 
+0.949 
+0.948 
+SAM 
+7.03 
+8.12 
+6.09 
+7.42 
+5.80 
+7.85 
+6.27 
+10.34 
+7.47 
+8.36 
+7.48 
+GAP-CSCoT 
+PSNR 
+35.68 
+36.48 
+38.62 
+43.97 
+33.67 
+34.14 
+34.78 
+32.23 
+36.85 
+31.86 
+35.83 
+SSIM 
+0.942 
+0.948 
+0.966 
+0.981 
+0.954 
+0.955 
+0.941 
+0.946 
+0.953 
+0.929 
+0.951 
+SAM 
+7.00 
+8.19 
+5.13 
+6.17 
+4.97 
+6.56 
+6.78 
+8.48 
+5.76 
+6.80 
+6.58 
+SSTNet 
+PSNR 
+35.51 
+36.26 
+37.30 
+43.45 
+33.76 
+35.43 
+34.58 
+33.69 
+35.93 
+32.92 
+35.88 
+SSIM 
+0.946 
+0.951 
+0.959 
+0.983 
+0.957 
+0.964 
+0.945 
+0.963 
+0.956 
+0.949 
+0.957 
+SAM 
+6.68 
+6.64 
+4.23 
+5.37 
+3.92 
+5.85 
+5.22 
+5.81 
+5.04 
+5.22 
+5.40 
+SUCTNet 
+PSNR 
+37.60 
+38.39 
+40.72 
+47.41 
+37.12 
+35.7 
+38.6 
+34.95 
+41.73 
+34.18 
+38.64 
+SSIM 
+0.961 
+0.963 
+0.974 
+0.991 
+0.975 
+0.976 
+0.971 
+0.965 
+0.981 
+0.956 
+0.971 
+SAM 
+4.09 
+4.14 
+3.00 
+2.50 
+2.51 
+4.34 
+3.93 
+5.38 
+3.41 
+3.26 
+3.66  
+H. Zhou et al.                                                                                                                                                                                                                                    
+Optics and Lasers in Engineering 175 (2024) 108030
+7
+to 4 × 10−4 in the beginning 50 epochs and is subsequently halved 
+every 50 epochs during training. For the proposed unsupervised network 
+UMFRNet, we employ an AdamW [50] optimizer with an initial learning 
+rate of 0.001 and decay the learning rate with gamma 0.95 every 500 
+epochs. The max iteral epoch is set as 3000. We train all the methods in 
+the same way as MST on a computer with an Nvidia RTX 3090 GPU and 
+an Intel Xeon Platinum 8168 CPU. 
+Three image-quality metrics are calculated to evaluate the quality of 
+target HSI, i.e., peak signal-to-noise ratio (PSNR), structural similarity 
+index (SSIM) [51] and spectral angle mapper [52] (SAM). The PSNR and 
+SSIM show the spatial fidelity, and are calculated on each 2D spatial 
+image and averaged over all spectral bands, while SAM shows the 
+spectral fidelity which is calculated on each 1D spectral vector and 
+averaged over all spatial points. Larger values of PSNR and SSIM suggest 
+better performance, while smaller value of SAM imply better 
+reconstruction. 
+4.2. Results on simulated data 
+1) Data and Setups: Following the settings of TSA-Net [8], we adopt 
+28 wavelengths from 450 nm to 650 nm derived by spectral interpola­
+tion manipulation for HSIs. We perform experiments on both simulation 
+and real HSI datasets. Two simulation HSI datasets, namely CAVE [48] 
+and KAIST [28] are used as the simulated datasets. In simulation 
+experiment, we adopt CAVE as training dataset and select 10 scenes 
+from KAIST for testing. The CAVE dataset is composed of 32 HSIs at a 
+spatial size of 512 × 512. The KAIST dataset consists of 30 HSIs with a 
+spatial resolution of 2704 × 3376. Following TSA-Net [8], we use the 
+mask at a size of 256 × 256 in the simulated experiment. We randomly 
+crop patches with the spatial size of 256 × 256 from the CAVE HSIs as 
+training samples. The shifting step in dispersion is set to 2. Thus, the size 
+of 2D measurement image is 256 × 310 on simulation datasets. 
+2) Comparisons With SOTAs: The proposed SSTNet and SUCTNet are 
+compared with ten SOTA methods, including three model-based 
+methods (GAP-TV [15], TwIST [16], and DeSCI [17]) and seven 
+learning-based methods (λ-Net [20], TSA-Net [8], GAP-Net [24], 
+DGSMP [22], RDFNet [23], MST-L [29] and GAP-CSCoT [32]). For fair 
+comparisons, all methods are tested with the same setting as MST [29]. 
+The PSNR, SSIM and SAM results of different methods on 10 testing 
+scenes in the simulation datasets are listed in Table 1. The bold values 
+denote the best result, and the underlined values denote the second. As 
+shown in Table 1, our SUCTNet significantly surpasses previous methods 
+by a large margin on the testing scenes, which is a striking breakthrough. 
+More specifically, SUCTNet achieves the average PSNR value of 38.64 
+Fig. 5. Results produced by different methods in Scene 5 on simulated experiment. The spectral curves corresponding to the selected red boxes of RGB image is 
+plotted. Zoom in for a better view. 
+Fig. 6. Results produced by different methods in Scene 10 on simulated experiment. The spectral curves corresponding to the selected red boxes of RGB image is 
+plotted. Zoom in for a better view. 
+H. Zhou et al.                                                                                                                                                                                                                                    
+Optics and Lasers in Engineering 175 (2024) 108030
+8
+dB, improving by 2.81 dB than the current best algorithm GAP-CSCoT, 
+while the SSIM value is improved by 0.20, and the SAM is reduced by 
+2.92. These results efficiently indicate that our SUCTNet exhibit the 
+highest spatial-spectral fidelity. Also, due to the strong local and global 
+exploration ability in both spatial and spectral dimensions, our super­
+vised subnetwork SSTNet itself outperforms other methods in terms of 
+three quantitative metrics. Moreover, the SUCTNet performs better 
+metrics than the SSTNet, which verifies the effectiveness of our unsu­
+pervised subnetwork UMRFNet. The proposed UMRFNet refines the 
+output of SUCTNet by exploring specific prior, demonstrating that the 
+generalize prior are not suitable for each testing HSI, thus, learning both 
+the generalize and specific prior is important for HSI reconstruction. 
+The test results of two simulated scenes with two spectral channels 
+are shown in Fig. 5 and Fig. 6. Clearly, the SUCTNet contain the most 
+details than the other methods, which indicates that it has better spatial 
+fidelity and spectral quality. In the Fig. 5, from the result of the alphabet 
+on the cup, our SUCTNet produces the image with more details contents 
+and fewer artifacts on the four spectral bands. In contrast, the alphabet 
+’I’ produced by GAP-CS-CoT, RDFNet and MST_L are notclearly recon­
+structed. The λ-Net, TSA-Net, GAP-Net and DGSMP yield severely dis­
+torted results with many blurs and artifacts. In the Fig. 6, from the result 
+of the yellow boxes, only our SUCTNet with clearest textures, which is 
+the closest to the ground truth. 
+To further visualize the performance, we plot the spectral density 
+curves corresponding to the randomly selected pixel in these two im­
+ages, and calculate the correlation coefficients between each method 
+and the reference truth. As shown in Fig. 5 and Fig. 6, SUCTNet is the 
+closest to the ground truth, meanwhile, produces the highest correlation 
+coefficients, which further indicates its superior. 
+These results on simulated experiment, convincingly indicate the 
+SUCTNet generates the clearest details and the best spectral quality. 
+Other methods cannot learn both generalized and specific prior. Also, 
+when learning the priors, existing methods cannot simultaneously 
+consider the global and local information in both spatial and spectral 
+dimensions. Therefore, they show the significant spatial and spectral 
+distortion. In contrast, SUCTNet simultaneously learns two kinds of 
+priors with consideration of both global and local information in the 
+spatial and spectral dimensions. Obviously, ours combining SSTNet and 
+UMFRNet effectively improves the reconstruction accuracy. 
+4.3. Results on real data 
+In real experiments, following MST, we retrain the SSTNet on all 
+scenes of CAVE and KAIST and use a real dataset developed in TSA-Net 
+[8] as test data. The mask at a size of 660 × 660 is used in the real 
+experiment. During training, 11-bit shot noise is injected into 2D mea­
+surement images to simulate real imaging situations. For training data 
+process, we randomly crop patches with the spatial size of 660 × 660 
+from the training HSI cubes as training samples, respectively. The 
+shifting step in dispersion is set to 2. Thus, the size of 2D measurement 
+image is 660 × 714 on real datasets. 
+Fig. 7 shows the reconstructed HSI band produced by testing 
+methods. Our SUCTNet reconstructs more detailed contents while sup­
+pressing more noise. Especially at the 536.5 nm of Plant, our SUCTNet 
+reconstructs the leaf with the clearest texture details; the λ-Net, TSA-Net, 
+GAP-Net and GAP-CS-CoT produce the results with blurs; and the 
+incorrect artifacts are shown in MST-L, RDFNet and DGSMP. At 636.5.0 
+nm, our SUCTNet obtains the most stereo pentagram with the most 
+regular central circular hole and clearest edges, which is the closest to 
+the reference RGB image. In contrast, the λ-Net, TSA-Net and GAP-CS- 
+CoT lack texture and detail edges, and the DGSMP, RDFNet, MST_L 
+introduce the incorrect blotchy textures and noises. Meanwhile, at 
+471.5 nm of Legoman, only our SUCTNet reconstructs more details, 
+especially the luster of eyeball. For other methods, GAP-CS-CoT lacks 
+fine-grained information, MST_L, RDFNet, DGSMP introduce the unde­
+sirable blotchy textures, and the λ-Net, TSA-Net, GAP-Net produce the 
+severely distorted results. These results on real experiment convincingly 
+demonstrate that SUCTNet is the best in recovering more structures and 
+detail textures, and have more robust to the noise distortion in real HSI 
+reconstruction. 
+4.4. Computational cost 
+To analyze the computational cost of all the compared methods, the 
+Fig. 7. Results produced by different methods in three scenes on real experiment. Ours reconstructs more detailed contents and suppresses more noise. Zoom in a 
+better view. 
+Table 2 
+The model size, computation and performance comparison on the 10 testing scenes in the simulation datasets.   
+λ-Net 
+TSA-Net 
+GAP-Net 
+DGSMP 
+RDFNet 
+MST-L 
+GAP-CS-CoT 
+SUCTNet 
+FLOPs 
+117.98 G 
+110.06 G 
+86.46 G 
+646.65 G 
+604.88 G 
+28.15 G 
+86.46 G 
+25.17G 
+Param 
+62.64M 
+44.25M 
+8.04 M 
+3.76 M 
+1.29 M 
+2.03 M 
+30.67 M 
+8.12M 
+PSNR 
+28.53 
+31.46 
+32.13 
+32.63 
+33.34 
+35.18 
+35.25 
+38.64 
+SSIM 
+0.841 
+0.894 
+0.924 
+0.917 
+0.956 
+0.948 
+0.951 
+0.971 
+SAM 
+19.71 
+9.34 
+10.73 
+8.95 
+9.48 
+7.48 
+6.58 
+3.66  
+H. Zhou et al.                                                                                                                                                                                                                                    
+Optics and Lasers in Engineering 175 (2024) 108030
+9
+number of the floating-point operations per second (FLOPs), the train­
+able params and the average metric of 10 test images in the simulation 
+datasets are listed in Table 2. Obviously, ours have fewer parameters and 
+better results than λ-net, TSA-Net and GAP-CS-CoT. Compared to other 
+methods, ours achieves the best reconstruction results with the lowest 
+FLOP and appropriate trainable params. 
+4.5. Ablation study 
+Break-down ablation study towards higher performance: We 
+conduct a break-down ablation experiment to investigate the effect of 
+each component towards higher performance. The results are listed in 
+Table 3. 
+Method A uses only a G-MSA and a traditional FFN in each attention 
+module, and its encoding and decoding sections are achieved by spectral 
+attention module. It means that Method A only considers the global scale 
+in the spectral dimension. We use the method A as a baseline. Method B 
+is built on Method A. The spectral attention module in Method B adds a 
+parallel l-MSA branch that can model local information. It means that 
+Method B can model the global and local information in the spectral 
+dimension. Method C is constructed Method B by replacing the FFN of 
+spectral attention module with the proposed novel CA-FFN. It means 
+that Method C can emphasize and refine useful feature details. Method D 
+is built on Method C. Method D is a spatial SpaT encoding and spectral 
+SpeT decoding structure, which considers both global and local scales, as 
+well as spatial and spectral dimensions. 
+As can be seen from Table 3, Method D achieves the highest PSNR 
+and SSIM values and the lowest SAM value, indicating its superior 
+performance. This is due to its integration of all innovations that we 
+have carefully designed. Method A only considers the global scale in 
+spectral dimension, achieving PSNR of 34.84 dB, SSIM of 0.943, and 
+SAM of 8.48. In Method B, the PSNR has improved by 0.43 dB, SSIM by 
+0.05, and SAM by 2.27, indicating that our proposed GL-MSA is effec­
+tive. Similarly, compared with method B, the PSNR of method C has 
+improved by 0.11 dB, SSIM by 0.02, and SAM by 0.16, providing 
+convincing evidence for the effectiveness of CA-FFN. Finally, on the 
+basis of Method C, Method D improved PSNR by 0.50 dB, SSIM by 0.07, 
+and SAM by 0.65, indicating the effectiveness of our proposed spatial 
+encoding and spectral and decoding structure, which clearly demon­
+strates the effectiveness of simultaneously considering both spatial and 
+spectral dimensions. 
+The weight factor of Perceptual loss: We analyze how the SSTNet 
+performance changes with the weight factor of Perceptual Loss α, and 
+report the corresponding results in Table 4. α = 0 means that the model 
+only minimizes the RMSE loss, and its results that need improvement 
+indicate that Perceptual Loss is necessary. It can be seen that as the 
+proportion of Perceptual Loss increases, the model performance also 
+increases. When α = 0.5, the model performance reaches the highest 
+PSNR and SSIM performance. The performance degradation caused by 
+the continued increase of α. 
+The weight factor of SSIM loss and Gradient Loss: We take MAE 
+loss [47] as the main loss function, and set its coefficient to 1. We 
+conducted ablation studies on the coefficients λ1 and λ2 of the SSIM loss 
+function and the Gradient loss function, respectively. To discuss the 
+influence of the parameters λ1 and λ2, we plotted the average PSNR, 
+SSIM, and SAM points of all test images in simulated datasets. As shown 
+in Fig. 8, when both coefficients are set to 0, the PSNR is 38.42 dB, the 
+SSIM is 0.969, and the SAM is 3.94. When we set λ1 and λ2 to 0.1 and 0.4, 
+respectively, the PSNR, SSIM, and SAM are the best, reaching 38.64 dB, 
+0.971, and 3.66, respectively. This indicates that the SSIM loss and 
+gradient loss are effective. 
+5. Conclusion 
+In this paper, we have proposed a novel supervised-unsupervised 
+combined Transformer SUCTNet for spectral compressive imaging 
+reconstruction. It combines a supervised subnetwork SSTNet and an 
+unsupervised subnetwork UMFRNet. The proposed supervised SSTNet 
+first learn generalized prior and obtain preliminary HSI. In SSTNet, the 
+spatial encoding-spectral decoding structure and GL-MSA enables it to 
+simultaneously consider both global and local scales, as well as spatial 
+and spectral dimensions when learning priors. The output form trained 
+SSTNet is fed into the proposed UMFRNet to learn specific prior and 
+obtain the target HSI. In UMFRNet, a proposed multi-level feature 
+refinement mechanism and the physical imaging model of SCI are used 
+to improve reconstruction accuracy and generalization. Extensive ex­
+periments show that our method achieves state-of-the-art performance 
+on simulated and real datasets. 
+In future works, the proposed SUCTNet can be extended in two di­
+rections. In the proposed SSTNet, we adopt a U-Net architecture with 
+Table 3 
+Ablation analysis of key components.  
+Methods 
+GL-MSA 
+CA-FFN 
+SpaT 
+PSNR 
+SSIM 
+SAM 
+A 
+£
+£
+£
+3 4.84 
+0.943 
+8.48 
+B 
+√ 
+£
+£
+35.27 
+0.948 
+6.21 
+C 
+√ 
+√ 
+£
+3 5.38 
+0.950 
+6.05 
+D 
+√ 
+√ 
+√ 
+35.88 
+0.957 
+5.40  
+Table 4 
+Ablation analysis of key components.  
+α 
+0 
+0.1 
+0.3 
+0.5 
+0.7 
+0.9 
+PSNR 
+35.76 
+35.79 
+35.83 
+35.88 
+35.75 
+35.01 
+SSIM 
+0.953 
+0.954 
+0.955 
+0.957 
+0.955 
+0.949 
+SAM 
+5.92 
+5.70 
+5.54 
+5.40 
+5.59 
+6.76  
+Fig. 8. PSNR, SSIM and SAM values produced by different combinations of λ1 and λ2.  
+H. Zhou et al.                                                                                                                                                                                                                                    
+Optics and Lasers in Engineering 175 (2024) 108030
+10
+skip connections to exploit the interactions of HSI in both spatial and 
+spectral dimensions The performance may be further improved by 
+designing a network with different architectures. In the proposed 
+UMFRNet, we just utilize VGG-like networks to extract the multi-level 
+features of preliminary HSI. It is necessary to discover a feature 
+extraction network that can extract the feature more efficiently, which 
+may improve the performance. 
+The author’s statement is the following 
+Han Zhou and Yusheng Lian have carried out experiments, data 
+analysis, and manuscript writing. Yusheng Lian proposed the original 
+idea and experimental scheme. Xuheng Cao and Chao Ma have done a 
+simulation and part of the theoretical analysis. Jin Li and Zilong Liu 
+performed the data analysis, and reviewed and revised the manuscript. 
+Yusheng Lian and Jin Li supervised/managed the project. All authors 
+checked the manuscript. 
+CRediT authorship contribution statement 
+Han Zhou: Investigation, Methodology. Yusheng Lian: Conceptu­
+alization, Supervision. Jin Li: Conceptualization, Supervision. Zilong 
+Liu: Formal analysis, Writing – review & editing. Xuheng Cao: Re­
+sources. Chao Ma: Validation. 
+Declaration of competing interest 
+The authors declare that they have no known competing financial 
+interests or personal relationships that could have appeared to influence 
+the work reported in this paper. 
+Data availability 
+Data will be made available on request. 
+Acknowledgments 
+This work was supported by National Natural Science Foundation of 
+China (Grant No. 62275025) and Marie Sklodowska Curie Fellowship 
+(H2020-MSCA-IF-2020-101022219). 
+References 
+[1] Sancho J, Villa M, Chavarrías M, et al. SLIMBRAIN: augmented reality real-time 
+acquisition and processing system for hyperspectral classification mapping with 
+depth information for in-vivo surgical procedures. J Syst Architect 2023;140: 
+102893. https://doi.org/10.1016/j.sysarc.2023.102893. 
+[2] Hong D, Gao L, Yao J, Zhang B, Plaza A, Chanussot J. Graph convolutional 
+networks for hyperspectral image classification. IEEE Trans. Geosci. Remote 2021; 
+59:0196–2892. https://doi.org/10.1109/TGRS.2020.3015157. 
+[3] Xie W, Jiang T, Li Y, Jia X, Lei J. Structure tensor and guided filtering-based 
+algorithm for hyperspectral anomaly detection. IEEE Trans Geosci Remote Sens 
+2019;57:0196–2892. https://doi.org/10.1109/TGRS.2018.2890212. 
+[4] Hu ZY, Han FJ, Yu L, Jiang Y, Cai G. AI-link omnipotent pathological robot: 
+bridging medical meta-universe to real-world diagnosis and therapy. The 
+Innovation 2023;4:100494. https://doi.org/10.1016/j.xinn.2023.100494. 
+[5] Njoku JN, Amaizu GC, Lee JM, Kim DS. Real-time deeplearning-based scene 
+recognition model for metaverse applications. In: 2022 Proceedings of the KICS 
+Winter Conference; 2022. p. 195–8. 
+[6] Cao X, et al. Computational Snapshot Multispectral cameras: toward dynamic 
+capture of the spectral world. IEEE Signal Process Magazine 2016;33:1053–5888. 
+https://doi.org/10.1109/MSP.2016.2582378. 
+[7] Llull Patrick, Liao Xuejun, Yuan Xin, Yang Jianbo, Kittle David, Carin Lawrence, 
+Sapiro Guillermo, Brady David J. Coded aperture compressive temporal imaging. 
+Opt. Express 2013;21. https://doi.org/10.1364/OE.21.010526. 
+[8] Meng Z, Ma J, Yuan X. End-to-End low cost compressive spectral imaging with 
+spatial-spectral self-attention. In: 2016 European Conference on Computer Vision; 
+2020. p. 187–204. https://doi.org/10.1007/978-3-030-58592-1_12. 
+[9] Lempitsky V, Vedaldi A, Ulyanov D. Deep image prior. In: 2018 IEEE/CVF 
+Conference on Computer Vision and Pattern Recognition; 2018. p. 9446–54. 
+https://doi.org/10.1109/CVPR.2018.00984. 
+[10] Wang L, Xiong Z, Gao D, Shi G, Wu F. Dual-camera design for coded aperture 
+snapshot spectral imaging. Appl Opt 2015;54(4):848–58. 
+[11] Yuan X. Generalized alternating projection based total variation minimization for 
+compressive sensing. In: 2016 IEEE international conference on image processing; 
+2016. p. 2539–43. https://doi.org/10.1109/ICIP.2016.75328 17. 
+[12] Bioucas-Dias JM, M´aAT Figueiredo. A new TwIST: two-step iterative shrinkage/ 
+thresholding algorithms for image restoration. IEEE Trans Image Process 2007;16: 
+2992–3004. https://doi.org/10.1109/TIP.2007.909319. 
+[13] Wagadarikar Ashwin, John Renu, Willett Rebecca, Brady David. Single disperser 
+design for coded aperture snapshot spectral imaging. Appl. Opt 2008;47:B44–51. 
+https://doi.org/10.1364/AO.47.000B44. 
+[14] Xu J, Fu Z, Zhu X. Image compressive sensing recovery via group residual based 
+nonlocal low-rank regularization. Neurocomputing 2021:449. https://doi.org/ 
+10.1016/j.neucom.2021.03.101. 
+[15] Wang L, Xiong Z, Gao D, Shi G, Zeng Wenjun, Wu F. High-speed hyperspectral 
+video acquisition with a dual-camera architecture. In: 2015 IEEE Conference on 
+Computer Vision and Pattern Recognition; 2015. p. 4942–50. https://doi.org/ 
+10.1109/CVPR.2015.7299128. 
+[16] Wang L, Xiong Z, Shi G, Wu F, Zeng W. Adaptive nonlocal sparse representation for 
+dual-camera compressive hyperspectral imaging. IEEE Trans Pattern Anal Mach 
+Intell 2017;39:2104–11. https://doi.org/10.1109/TPA MI.2016.2621050. 
+[17] Liu Y, Yuan X, Suo J, Brady DJ, Dai Q. Rank minimization for snapshot 
+compressive imaging. IEEE Trans Pattern Anal Mach Intell 2019;41:2990–3006. 
+https://doi.org/10.1109/TPAMI.2018.2873587. 
+[18] Fu Y, Zheng Y, Sato I, Sato Y. Exploiting spectral-spatial correlation for coded 
+hyperspectral ima- ge restoration. In: 2016 IEEE conference on computer vision 
+and pattern recognition; 2016. p. 3727–36. https://doi.org/10.1109/ 
+CVPR.2016.405. 
+[19] Zhang S, Wang L, Fu Y, Zhong X, Huang H. Computational hyperspectral imaging 
+based on dimension-discriminative low-rank tensor recovery. In: 2019 IEEE 
+International Conference on Computer Vision; 2019. p. 10182–91. https://doi.org/ 
+10.1109/ICCV.2019.01028. 
+[20] Jiang Heng, Xu Chen, Liu Lilin. Joint spatial structural sparsity constraint and 
+spectral low-rank approximation for snapshot compressive spectral imaging 
+reconstruction. Opt Lasers Eng 2023;162:107413. https://doi.org/10.1016/j. 
+optlaseng.2022.107413. 
+[21] Miao X, Yuan X, Pu Y, Athitsos V. lambda-Net: reconstruct hyperspectral images 
+from a snapshot measurement. In: 2019 IEEE International Conference on 
+Computer Vision; 2019. p. 4058–68. https://doi.org/10.1109/ICCV.2019.00416. 
+[22] Huang T, Dong W, Yuan X, Wu J, Shi G. Deep gaussian scale mixture prior for 
+spectral compressive imaging. In: 2021 IEEE Conference on Computer Vision and 
+Pattern Recognition; 2021. p. 16211–20. https://doi.org/10.1109/ 
+CVPR46437.2021.01595. 
+[23] Zhou S, Xu T, Dong S, Li J. RDFNet: regional dynamic FISTA-Net for spectral 
+snapshot Compressiv- e imaging. IEEE Trans Comput Imag ing 2023;9:2573. 
+https://doi.org/10.1109/TCI.2023.3237 175. -0436. 
+[24] Ziyi Meng, Shirin Jalali, and Xin Yuan. Gap-net for snapshotcompressive imaging. 
+arXiv preprint arXiv:2012.08364,2020, 10.48550/arXiv.2012.08364. 
+[25] Wang L, Sun C, Fu Y, Kim MH, Huang H. Hyperspectral image reconstruction using 
+a deep spatial-spectral prior. In: 2019 IEEE Conference on Computer Vision and 
+Pattern Recognition; 2019. p. 8032–41. 978-1-7281-3294-5. 
+[26] Wang L, Sun C, Zhang M, Fu Y, Huang H. DNU: deep non-local unrolling for 
+computational spectral imaging. In: 2020 IEEE Conference on Computer Vision and 
+Pattern Recognition; 2020. p. 1658–68. https://doi.org/10.1109/ 
+CVPR42600.2020.00173. 
+[27] Xiong Z, Shi Z, Li H, Wang L, Liu D, Wu F. HSCNN:cNN-based hyperspectral image 
+recovery from spectrally undersampled projections. In: 2017 Proc. IEEE Int. Conf. 
+Comput. Vis. Workshops; 2017. p. 518–25. https://doi.org/10.1109/ 
+ICCVW.2017.68. 
+[28] Choi I, Jeon DS, Nam G, Gutierrez D, Kim MH. Highquality hyperspectral 
+reconstruction using a spectral prior. ACM Trans. Graph 2017;36:0730. https:// 
+doi.org/10.1145/3130800.3130810. -0301. 
+[29] Cai Y, et al. Mask-guided spectral-wise transformer for efficient hyperspectral 
+image reconstruction. In: 2022 IEEE Conference on Computer Vision and Pattern 
+Recognition; 2022. p. 17481–90. https://doi.org/10.1109/ 
+CVPR52688.2022.01698. 
+[30] Huang J, Sun Y, Wen J, Liu Q. Transformer-based residual network for 
+hyperspectral snapshot compressive Reconstruction. In: 2022 26th International 
+Conference on Pattern Recognition; 2022. p. 5075–81. https://doi.org/10.1109/ 
+ICPR56361.2022.9956178. 
+[31] Huang T, Yuan X, Dong W, Wu J, Shi G. Deep gaussian scale mixture prior for 
+image reconstruction. IEEE Trans Pattern Anal Mach Intell 2023;45:0162–8828. 
+https://doi.org/10.1109/TPAMI.2023.3265103. 
+[32] Wang Lishun, Wu Zongliang, Zhong Yong, Yuan Xin. Snapshot spectral 
+compressive imaging reconstruction using convolution and contextual 
+Transformer. Photon. Res 2022;10(8). https://doi.org/10.1364/PRJ.458231. 
+[33] Sun Y, Yang Y, Liu Q, Kankanhalli M. Unsupervised Spatial–Spectral network 
+learning for hyperspectral compressive snapshot reconstruction. IEEE Trans Geosci 
+Remote Sens 2022;60:0196–2892. https://doi.org/10.1109/TGRS.2021.3100393. 
+[34] Xie Hui, Zhao Zhuang, Han Jing, Zhang Yi, Bai Lianfa, Lu Jun. Dual camera 
+snapshot hyperspectral imaging system via physics-informed learning. Opt Lasers 
+Eng 2022;154:107023. https://doi.org/10.1016/j.optlaseng.2022.107023. 
+[35] Meng Z, Yuan X, Jalali S. Deep unfolding for snapshot compressive imaging. Int J 
+Comput Vis 2023:131. https://doi.org/10.1007/s11263-023-01844-4. 
+[36] Quan Y, Qin X, Chen M, Huang Y. High-quality self-supervised snapshot 
+hyperspectral imaging. In: 2022 IEEE International Conference on Acoustics, 
+Speech and Signal Processing; 2022. p. 1526–30. https://doi.org/10.1109/ 
+ICASSP43922.2022.9747257. 
+H. Zhou et al.                                                                                                                                                                                                                                    
+Optics and Lasers in Engineering 175 (2024) 108030
+11
+[37] Ashish V aswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan 
+N Gomez, Łukasz Kaiser, and Illia Polosukhin. Attention is all you need. arXiv 
+preprint arXiv:1706.03762. https://doi.org/10.48550/arXiv.1706.03762. 
+[38] Liu Z, et al. Swin transformer: hierarchical vision transformer using shifted 
+windows. In: 2021 IEEE International Conference on Computer Vision; 2021. 
+p. 9992–10002. https://doi.org/10.1109/ICCV48922.2021.00986. 
+[39] Woo Sanghyun, Park Jongchan, Lee Joon-Young. So Kweon. CBAM: convolutional 
+block attention module. In: 2018 European Conference on Computer Vision; 2018. 
+p. 3–9. https://doi.org/10.1007/978-3-030-01234-2_1. 
+[40] Johnson J, Alahi A, Fei-Fei L. Perceptual losses for real-time style transfer and 
+super-resolution. In: 2016 European Conference on Computer Vision; 2016. 
+p. 694–711. https://doi.org/10.1007/978-3-319-46475-6_43. 
+[41] K. Simonyan and A. Zisserman. Very deep convolutional networks for large-scale 
+image recognition. arXiv: 1409.1556. https://arxiv.org/abs/1409.1556. 
+[42] J. Zhang, X. Liu, M. Chen, Q. Ye, and Z. Wang. Image sentiment classification via 
+multi-level sentiment region correlation analysis. Neurocomputing, 469, p. 
+221–23. 10.1016/j.neucom.2021.10062. 
+[43] D. Wang, B. Du, L. Zhang, and Y. Xu. Adaptive spectral–spatial multiscale 
+contextual feature extraction for hyperspectral image classification. IEEE Trans. 
+Geosci. Remote Sens., 59, p. 2461–2477. https://doi.org/10.1109/TGRS.2020.2 
+999957. 
+[44] Cao Xuheng, Lian Yusheng, Liu Zilong, Zhou Han, Hu Xiangmei, Huang Beiqing, 
+Zhang Wan. Hyperspectral image super-resolution based on the transfer of both 
+spectra and multi-level features. Opt. Lett 2022;47(14). https://doi.org/10.1364/ 
+OL.463160. 
+[45] Ren S, He K, Girshick R, Sun J. Faster R-CNN: towards real-time object detection 
+with region proposal networks. IEEE Trans Pattern Anal Mach Intell 2017;39: 
+0162–8828. https://doi.org/10.1109/TPAMI.2016 2577031. 
+[46] Zhang Junchao, Zhao Dangjun, Chen Jianlai, Sun Yuanyuan, Yang Degui, 
+Liang Rongguang. Unsupervised learning for hyperspectral recovery based on a 
+single RGB image. Opt. Lett. 2021;46(16). https://doi.org/10.1364/OL.428798. 
+[47] Ma C, Rao Y, Cheng Y, Chen C, Lu J, Zhou J. Structure-preserving super resolution 
+with gradient guidance. In: 2020 IEEE Conference on Computer Vision and Pattern 
+Recognition; 2020. p. 7766–75. https://doi.org/10.1109/ 
+CVPR42600.2020.00779. 
+[48] Yasuma F, Mitsunaga T, Iso D, Nayar SK. Generalized assorted pixel camera: 
+postcapture control of resolution, dynamic range, and spectrum. IEEE Trans Image 
+Process 2010;19:1057–7149. https://doi.org/10.1109/TIP.2010.2046811. 
+[49] D.P. Kingma and J. Ba. Adam: a method for stochastic optimization. arXiv: 
+1412.6980. https://doi.org/10.48550/arXiv.1412.6980. 
+[50] I. Loshchilov and F. Hutter. Fixing weight decay regularization in adam. arXiv: 
+1711.05101. https://doi.org/10.48550/arXiv.1711.05101. 
+[51] Wang Zhou, Bovik AC, Sheikh HR, Simoncelli EP. Image quality assessment: from 
+error visibility to structural similarity. IEEE Trans Image Process 2004;13: 
+1057–7149. https://doi.org/10.1109/TIP.2003.819861. 
+[52] Yang J, Fu X, Hu Y, Huang Y, Ding X, Paisley J. PanNet: a deep network 
+architecture for pan-sharpening. In: 2017 IEEE International Conference on 
+Computer Vision; 2017. p. 1753–61. https://doi.org/10.1109/ICCV.2017.193. 
+H. Zhou et al.                                                                                                                                                                                                                                    

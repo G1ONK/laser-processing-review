@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>引文修订与内部核对 · 第 1–6 章</title>
+<style>
+:root{--ink:#172e3b;--blue:#124664;--teal:#086956;--muted:#516875;--rule:#d8e2e7;--paper:#fff;--faint:#f1f5f6}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:15px/1.65 "Segoe UI","Microsoft YaHei",sans-serif;background:var(--faint);font-variant-numeric:tabular-nums}
+main,header>div{max-width:1170px;margin:auto;padding:0 36px}
+header{background:#11354b;color:white;border-top:5px solid #61baa6}
+header>div{padding-top:27px;padding-bottom:24px}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:1.6px;color:#bceee4}
+h1{font-size:30px;font-weight:600;line-height:1.4;margin:8px 0 4px}
+h2{font-size:19px;color:var(--blue)}
+h4{margin:18px 0 8px;font-size:15px;color:var(--blue)}
+p{margin:5px 0;white-space:pre-line}
+header p{font-size:15px;color:#e3edf3}
+a{color:#065c82;text-underline-offset:3px;text-decoration-thickness:1px;overflow-wrap:anywhere}
+a:hover{color:#027655}
+.toplinks,.links,.downloads{display:flex;flex-wrap:wrap;gap:12px}
+.toplinks{margin-top:15px}
+.toplink,.jump{padding:4px 11px;text-decoration:none;background:#20485d;border:1px solid #5b7d8f;border-radius:4px;color:#f2fbff;font-size:13px}
+.toplink:hover{background:#f0fffa;color:#0b483b}
+.jump{border-color:var(--rule);background:white;color:var(--blue)}
+.summary{background:white;border:1px solid var(--rule);margin:18px 0 16px;padding:15px 20px}
+.st{display:grid;grid-template-columns:repeat(4,1fr);margin:0 0 12px;border-bottom:1px solid var(--rule);padding:0 0 12px;gap:12px}
+.st span{color:var(--muted);font-size:14px}
+.st b{color:var(--blue);font-size:26px;margin-right:8px;font-weight:600}
+.st span:first-child b{color:var(--teal)}
+.summary p{font-size:14px}.summary .warn{color:#785117;font-weight:600}
+#controls{position:sticky;top:0;z-index:5;padding:7px 0 10px;background:var(--faint)}
+nav,.filter{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,input,select{font:inherit;font-size:14px;min-height:40px;border:1px solid #bdcdd5;border-radius:4px;background:white;color:#1b4056;padding:7px 12px}
+button{cursor:pointer}
+button:hover{background:#e2eeef}button[aria-pressed=true]{background:var(--blue);color:white;border-color:var(--blue)}
+nav{gap:4px}nav button{font-weight:600;flex:1}
+.filter{margin:10px 0 0}
+input{flex:1;min-width:220px}
+select{max-width:220px}
+:focus-visible{outline:3px solid #d27d24;outline-offset:3px}
+#counts{font-size:13px;color:var(--muted);padding:9px 0 0}
+#container{border:1px solid var(--rule);background:white}
+details{border-bottom:1px solid var(--rule);scroll-margin-top:185px;overflow-wrap:anywhere}
+details:last-of-type{border-bottom:none}
+summary{cursor:pointer;list-style:none;padding:17px 19px;display:grid;grid-template-columns:95px minmax(0,1fr) 20px;gap:12px;align-items:start}
+summary::-webkit-details-marker{display:none}
+summary:hover{background:#f9fbfc}
+summary strong{color:#132e41;font-size:16px;font-weight:600;line-height:1.5}
+summary p{font-size:14px;color:#284755;margin-bottom:0}
+[lang=en]{font-family:Georgia,"Times New Roman",serif;font-size:17px}
+.arrow{border-right:2px solid #658092;border-bottom:2px solid #658092;transform:rotate(45deg);width:10px;height:10px;margin:6px 0}
+[open] .arrow{transform:rotate(225deg);margin-top:12px}
+[open] summary{background:#f5fafb}
+.side{display:flex;flex-direction:column;align-items:flex-start;color:var(--blue);gap:5px}
+.side b{font-size:16px;font-weight:600}
+.badge{font-size:12px;font-weight:600;background:#e8eef2;color:#435e70;border-radius:3px;padding:2px 6px}
+.team{background:#d7f0e5;color:#085943}.alt{background:#fff0cb;color:#765007}.new{background:#d9ecf9;color:#184f77}
+.line,.pgn{font-size:13px;color:var(--muted);display:block;margin:4px 0;line-height:1.6}
+.detail{margin:0 19px 16px 126px;border-top:1px solid var(--rule);font-size:14px}
+.orig{margin:10px 0;color:#3e5868}
+.links{margin:10px 0;gap:6px}.links a{padding:3px 8px}
+.pgn{display:inline-block;margin:4px 15px 4px 0}.pg{font-weight:600}
+.pages{font-size:13px;margin:5px 0}
+.case{padding:9px 0;line-height:1.75}.case+.case{border-top:1px dashed #cbd9df}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.pair div{padding:12px;background:#f3f5f6;min-width:0}.pair div+div{background:#ebf6f1}
+.pair b{font-size:13px;color:var(--muted)}.pair div+div b{color:#065a47}
+.relate{display:flex;flex-direction:column;gap:5px}.relate a{font-size:14px}
+#nothing{padding:30px;text-align:center}
+.foot{padding:10px 0 36px;font-size:14px;color:var(--muted)}
+.downloads{margin-bottom:20px;gap:7px 22px}
+[hidden]{display:none!important}
+@media(max-width:750px){main,header>div{padding-left:14px;padding-right:14px}.st,.pair{grid-template-columns:1fr 1fr}.st{gap:3px}.st b{font-size:21px}.st span{font-size:12px}nav button{flex:1 1 43%}nav{gap:3px}.pair{grid-template-columns:1fr}.summary{padding:13px}summary{grid-template-columns:69px 1fr 13px;padding:14px 10px;gap:8px}.detail{margin:0 13px 15px}#controls{position:static}details{scroll-margin-top:15px}h1{font-size:25px}input{min-width:100%}select,button{padding:6px 9px}}
+@media print{body{background:white}header{color:var(--ink);background:white;border:none}header p,.eyebrow{color:var(--blue)}#controls,.toplinks,.links,.downloads,.arrow{display:none}main,header>div{padding:0}summary{break-after:avoid}.detail{margin-left:10px}.pair{grid-template-columns:1fr}a{color:#132e41;text-decoration:none}details{break-inside:avoid}}
+</style></head>
+<body><header><div><div class="eyebrow">作者内部核对　 /　 第 1–6 章　 /　 2026.12.28</div><h1>引文修订与来源核对</h1><p>@@TITLE@@</p><div class="toplinks">@@LINKS@@</div></div></header>
+<main><section class="summary">
+<div class="st"><span><b>224</b>篇（条）英文来源</span><span><b>23</b>项本组与项目来源</span><span><b>14</b>项其他非英文来源</span><span><b>28</b>处待补或待核</span></div>
+<p>原稿 251 条，保留 214 条，撤下 37 条，启用 4 篇备选文献，新增 6 篇。修订稿共 304 处引文，涉及 216 篇期刊论文、2 篇会议论文和 6 条机构或产品网页资料。点击条目可查看新旧段落、文内位置和原文链接。</p>
+<p>本组的 12 篇论文含 1 篇中文论文。另有 11 份项目材料、13 篇其他中文论文和 1 篇日文论文。以上来源仅在这里留档。本组数据在稿内直接说明归属。第 5 章另有 12 个绿色标记。</p>
+<p class="warn">此页含内部材料路径及原始数字，请勿随稿外发。涉及本组已发表结果时，投稿前应按目标期刊要求核对披露、引用与复用权限。</p>
+</section>
+<div id="controls"><nav aria-label="核对范围">
+<button data-show="project" aria-pressed="true">本组与项目　23</button><button data-show="alt" aria-pressed="false">其他撤换　14</button><button data-show="refs" aria-pressed="false">正式引文　224</button><button data-show="marks" aria-pressed="false">批注与证据　45</button><button data-show="all" aria-pressed="false">全部</button></nav>
+<div class="filter"><input type="search" id="search" aria-label="检索全部条目" placeholder="查题名、作者、DOI、P01、原72 或 新73"><select id="type" aria-label="筛选类别"><option value="">全部类别</option></select>
+<select id="chapter" aria-label="筛选章"><option value="">全部章节</option><option value="1">第 1 章</option><option value="2">第 2 章</option><option value="3">第 3 章</option><option value="4">第 4 章</option><option value="5">第 5 章</option><option value="6">第 6 章</option></select>
+<button id="reset">清除筛选</button><button id="fold">展开所选</button>
+</div><div id="counts" aria-live="polite">点击条目查看详情。原编号指上一版合稿，方括号中的新编号按正文首次出现顺序排列。</div></div>
+<noscript><p>筛选功能需要 JavaScript。全部条目仍可展开和查阅。</p></noscript>
+<section id="container">@@ROWS@@<p id="nothing" hidden>没有匹配条目。请清除筛选或切换至“全部”。</p></section>
+<section class="foot"><h2>可另存的核对表</h2><div class="downloads">@@CSV@@</div>
+<p>Word 和 LaTeX 的页码分别对应本目录的 Word 排版 PDF 与主 PDF。点击页码可打开相应文件。链接中的原件位置以本机当前路径为准。段落计数含原文档的标题和空段，表格从表头起计行。</p>
+<p>在 218 条带 DOI 的题录中，171 条依据 Crossref 的英文语种字段，另 47 条用 OpenAlex 补查。原第 47 条虽有英文标题，J-STAGE 标记原文为日文，故撤下。第 224 条仅查到在线发表信息，定稿前复核卷号与文章号。语种与题录核验不能替代逐篇全文复核。</p>
+<p>当前 Word 使用内嵌 EndNote 引文域，暂挂起即时格式化，避免改动现有的顺序编码和版式。新库与原库独立。复制文库时请保留 LaserReview.enl 和同目录 LaserReview.Data。记录号与文内编号可能不同。若运行 EndNote 更新文献，插件会按选定样式重新排版。审阅版目录另有可跳转的固定引文稿。</p>
+</section></main>
+<script>
+'use strict';
+const one=id=>document.getElementById(id);
+const list=Array.from(document.querySelectorAll('details')), buttons=Array.from(document.querySelectorAll('[data-show]'));
+const search=one('search'),cat=one('type'),ch=one('chapter'),counter=one('counts'),fold=one('fold');
+let kind='project', expanded=false;
+const tidy=t=>(t||'').normalize('NFKC').toLowerCase().replace(/\s+/g,'');
+const cache=list.map(el=>({el,hay:tidy(el.dataset.key+' '+el.textContent),cat:el.dataset.cat,ch:el.dataset.ch.split('、'),kind:el.dataset.kind}));
+const types={project:['本组论文','项目材料'],alt:['其他中文','日文文献'],refs:['新增英文','启用备选','沿用'],marks:['待补','待核','本组数据','合稿批注']};
+function update(){
+ const s=tidy(search.value),num=/^(新|原)\[?(\d+)\]?$/.exec(s);let n=0;
+ for(const z of cache){
+  const valid=!s||(num?z.el.dataset.key.split(' ').includes(num[1]+Number(num[2])):z.hay.includes(s));
+  z.el.hidden=!((kind==='all'||z.kind===kind)&&(!cat.value||cat.value===z.cat)&&(!ch.value||z.ch.includes(ch.value))&&valid);
+  if(!z.el.hidden)n++;
+ }
+ counter.textContent='显示 '+n+' 条　·　原编号对应上版合稿，记录号对应 EndNote。选“全部”可跨类别查找。';
+ one('nothing').hidden=n!==0;fold.disabled=n===0;
+}
+function choose(next,reset=true){
+ kind=next;
+ for(const b of buttons)b.setAttribute('aria-pressed',String(b.dataset.show===kind));
+ cat.replaceChildren(new Option('全部类别',''));
+ for(const t of kind==='all'?Object.values(types).flat():types[kind])cat.add(new Option(t,t));
+ if(reset){search.value='';ch.value=''}
+ expanded=false;fold.textContent='展开所选';for(const z of list)z.open=false;
+ update();
+}
+for(const b of buttons)b.addEventListener('click',()=>{choose(b.dataset.show);one('controls').scrollIntoView({block:'start'})});
+search.addEventListener('input',()=>{if(kind!=='all'&&!cat.value&&!ch.value&&search.value)choose('all',false);else update()});
+for(const el of [cat,ch])el.addEventListener('change',update);
+one('reset').addEventListener('click',()=>{choose(kind);search.focus()});
+fold.addEventListener('click',()=>{expanded=!expanded;for(const z of list)if(!z.hidden)z.open=expanded;fold.textContent=expanded?'收起所选':'展开所选'});
+function jump(){
+ const id=location.hash.slice(1);if(!/^(?:r\d+|x\d+|m[MPQG]\d\d)$/.test(id))return;
+ const dest=one(id);if(!dest)return;
+ choose(dest.dataset.kind);dest.open=true;dest.scrollIntoView({block:'start'});
+}
+window.addEventListener('hashchange',jump);
+choose(kind);jump();
+</script></body></html>

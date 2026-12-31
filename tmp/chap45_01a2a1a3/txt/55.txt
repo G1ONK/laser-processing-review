@@ -1,0 +1,1273 @@
+2550
+IEEE TRANSACTIONS ON CIRCUITS AND SYSTEMS FOR VIDEO TECHNOLOGY, VOL. 30, NO. 8, AUGUST 2020
+Camera Geometric Calibration Using Dynamic
+Single-Pixel Illumination With
+Deep Learning Networks
+Jin Li
+and Zilong Liu
+Abstract—Traditional methods of geometric camera calibra-
+tion (GCC) are based on angle measurements (AM) or diffractive
+optical elements (DOE). However, the AM-based approach has
+the low accuracy and reliability because the vibration of rotating
+mechanisms, i.e., turntables and angle measuring accuracy easily
+inﬂuence the calibration accuracy. The DOE failure easily occurs
+in the calibration process when some micro-apertures are blocked
+by dust particles. In this paper, a new method for the GCC
+by means of single pixel illumination in a deep neural network
+(DNN) is presented. A closed-loop calibration link is composed of
+a single stimulus input produced by a single pixel generator and
+a collimator, an uncalibrated camera, and a DNN. The dynamic
+single-pixel illumination forms the different stimulus input of the
+DNN at different stimulus time. The synaptic weights (the camera
+interior parameters) of multilayer perceptron are adjusted until
+the cost function is minimized. This method is able to avoid the
+aforementioned shortcoming of conventional calibration methods.
+This method can be especially used for on-ground calibration of
+remote sensing cameras but in principle also suitable for on-orbit
+GCC and other cameras.
+Index Terms—Camera geometric calibration, deep learning,
+single pixel.
+I. INTRODUCTION
+R
+EMOTE sensing photogrammetry is able to determinate
+the position of an object on the Earth by means of
+the images obtained by an optical camera on a spacecraft in
+conjunction with a coordinate equation (established by attitude
+and orbit parameters) of the object [1]–[3]. The geometric
+parameters (i.e. intrinsic parameters) of the camera are the
+key to connect the images and coordinate equation [4]–[7].
+Therefore, the high-accuracy geometric calibration of cameras
+is the prerequisite of the successful implementation of camera-
+based measurements in remote sensing photogrammetry.
+Geometric calibration methods of optical cameras have
+been reported in different application [8]–[20]. In computer
+Manuscript received March 24, 2019; revised May 29, 2019; accepted
+July 4, 2019. Date of publication July 9, 2019; date of current version
+August 4, 2020. This work was supported in part by the National Natural
+Science Foundation of China (NSFC) under Grant 61875180 and in part
+by the National Key Research and Development Plan of China under Grant
+2017YFF0205103. This paper was recommended by Associate Editor X. Li.
+(Corresponding author: Zilong Liu.)
+J. Li was with the Electrical Engineering Division, Department of
+Engineering, University of Cambridge, Cambridge CB3 0FA, U.K. (e-mail:
+jl918@cam.ac.uk).
+Z. Liu was with the Division of Optics, National Institute of Metrology,
+Beijing 100029, China (e-mail: liuzl@nim.ac.cn).
+Color versions of one or more of the ﬁgures in this article are available
+online at http://ieeexplore.ieee.org.
+Digital Object Identiﬁer 10.1109/TCSVT.2019.2927550
+vision, camera calibration methods mainly include Zhang’s
+calibration
+method,
+fast
+two-step
+geometric
+calibration
+method, self-calibration, a one-dimensional or 2D predeﬁned
+object method, and active vision method [21]–[30]. In remote
+sensing photogrammetry, optical camera calibrations are
+necessarily
+performed
+when
+the
+camera
+works
+at
+the
+on-ground
+and
+on-orbit
+conditions.
+Therefore,
+existing
+calibration methods of remote sensing optical cameras can
+also be summarized into two categories. The ﬁrst kind of
+calibration methods is on-orbit calibration method, which
+is used after a spacecraft is launched. The second kind of
+calibration methods is used in on-ground or lab research,
+which is performed before a spacecraft is launched. Different
+geometric calibration methods have been developed either on
+the ground or on-orbit imaging conditions of cameras. The
+on-orbit geometric calibration methods can be summarized
+into two categories: self-calibration bundle adjustment, ground
+control point, 180-degree satellite maneuvers, and point-source
+focal plane self-calibration [31]–[42]. The previous three
+calibration methods are achieved by means of the external
+parameters of cameras, while the last methods need to modify
+the camera design. Each on-orbit calibration method has the
+corresponding advantages in the different application cases.
+Currently, on-ground calibration methods for a remote sens-
+ing camera are very few, but it is very important to the
+successful development of the remote sensing camera. The
+on-ground camera calibration in the laboratory widely uses an
+angle measurement (AM) method, where a two-dimensional
+turntable and a collimator are used [43]–[46]. The collimator
+would produce a parallel beam, which simulates the radiation
+and reﬂection lights from the inﬁnite objects. The uncalibrated
+camera is fastened to the turntable and placed in the front
+of the collimator. When the turntable is rotated, the point
+image is moved. The camera can obtain point images with
+different spatial position. Based on the rotation angle and the
+moving position, the internal parameters are calculated using
+the imaging relationship. However, the AM-based calibration
+approach has a very stringent requirement for the turntable and
+angle measurement accuracy because the camera geometric
+calibration accuracy is easily inﬂuenced by the turntable vibra-
+tion and rotation angle measurement errors. High-vibration
+noises and a low accuracy angle measurement of the turntable
+would result in low accuracy and low reliability of the camera
+calibration.
+1051-8215 © 2019 IEEE. Personal use is permitted, but republication/redistribution requires IEEE permission.
+See https://www.ieee.org/publications/rights/index.html for more information.
+Authorized licensed use limited to: BEIHANG UNIVERSITY. Downloaded on August 19,2026 at 05:42:26 UTC from IEEE Xplore.  Restrictions apply. 
+LI AND LIU: CAMERA GEOMETRIC CALIBRATION USING DYNAMIC SINGLE-PIXEL ILLUMINATION
+2551
+DMD 
+(Stimulus input)  
+Deep learning 
+network
+Stimulus time: 
+N=N+1
+Camera
+Position 
+information
+Laser
+Expander
+Collimator
+Collimator
+Centroid extraction
+Image
+Single pixel
+Learning machine
+Fig. 1.
+A single pixel with deep learning network to calibrate a camera.
+Another on-ground calibration method is based on dif-
+fractive optical elements (DOE) [47], [48]. When a laser
+beam illuminates the DOE, multiple two dimensional (2D)
+diffractive grids are generated. These diffractive grids have
+known diffractive direction angle, which is very suitable for
+the use of the calibration target grids. However, the DOE-
+based calibration approach is liable to become disabled in the
+calibration process when some micro-apertures are blocked by
+dust particles. Moreover, the calibration techniques in com-
+puter vision can also be used to calibrate camera when they
+are properly modiﬁed. In our previous works, we use a multi-
+aperture focal plane to improve the calibration accuracy of the
+AM-based method [49]. However, the calibration accuracy of
+this method is still inﬂuenced by the turntable vibrations and
+angle measurement accuracy.
+In this paper, we propose a novel GCC method using single
+pixel illumination in a deep neural network (DNN). A closed-
+loop calibration link is composed of a single stimulus input
+produced by a single pixel dynamic generator and a collimator,
+a camera, and a DNN. By applying different stimulus input
+to the DNN at different stimulus time, the synaptic weights
+(the camera interior parameters) of multilayer perceptron are
+adjusted until the cost function is minimized. This method has
+the merits of high accuracy, easy operation, and less required
+computations and fewer pieces of auxiliary equipment.
+II. PROPOSED METHOD
+A. Closed-Loop Calibration Link
+We use an un-calibrated camera, a single pixel illuminator,
+and a neural network to form a closed-loop calibration link to
+measure the camera geometric parameters. Fig. 1 sketches the
+principle of the closed-loop calibration link using single pixel
+illumination in conjunction with a deep learning network to
+calibrate a camera. A laser, a collimator, and an expander are
+used to produce the collimated beam. A MEMS micro-mirror
+device (DMD) is used to dynamically generate single grids
+Fig. 2.
+Imaging optical path, the actual optical path (a), the imaging model
+using the pinhole camera model (b).
+with different spatial positions. The MEMS-DMD is placed in
+the optical focal plane of the collimator. When the expanded
+and collimated laser beam illuminates the single-aperture grid
+formed by the MEMS-DMD, a diffractive point is obtained by
+the camera.
+Each frame image of DMD just includes a single diffractive
+grid, which can be regarded as one stimulus of the deep learn-
+ing network. When a stimulus is presented on the deep learn-
+ing network, the network parameters, i.e. weights, is updated.
+Thus, the deep learning network is an on-line learning net-
+work. When a learning task of the deep learning network is
+ﬁnished, the DMD produces the next stimulus. Each updated
+single-aperture grid on the DMD has a different position which
+represents the different knowing directions of the collimated
+light. Therefore, the DMD actually produce learning input
+training set of the DNN. A deep learning network performs the
+supervised learning, where synaptic weights, i.e. the camera
+interior parameters are adjusted. The learning of the synaptic
+weights is stopped when the cost function is minimized. Thus,
+the optimized interior parameters are obtained by the DNN.
+B. Imaging Model for Calibrations
+The closed-loop calibration link involves four coordinate
+systems: a DMD coordinate system (DCS), DMD collimator
+coordinate system (DCCS), a camera coordinate system
+(CCS), and an image sensor coordinate system (ISCS). The
+DCS is located on the focal plane of the collimator. The origin
+of the DCS is the center of the collimator. The ISCS is located
+on the focal plane of the camera. The origin of the CCS is
+the center of the optical system of the camera. Fig. 2 (a)
+shows the actual optical path. The light from the DCCS is
+parallel and passes through the CSS to converge to the ISCS.
+To use the pinhole camera model in calibrations, we introduce
+an equivalent object plane (EOP) which is located between the
+DCCS and CCS. Since the light from the DCCS is parallel,
+the position of EOP can be set to different value. Here, we put
+the EOP at the central position (between the DCCS and CCS).
+The imaging model of the closed-loop calibration link can be
+expressed by Fig.2 (b).
+Authorized licensed use limited to: BEIHANG UNIVERSITY. Downloaded on August 19,2026 at 05:42:26 UTC from IEEE Xplore.  Restrictions apply. 
+2552
+IEEE TRANSACTIONS ON CIRCUITS AND SYSTEMS FOR VIDEO TECHNOLOGY, VOL. 30, NO. 8, AUGUST 2020
+Let a single pixel point be P, which is composed of
+single or several micro-mirrors. In the DCS, P has a coor-
+dinate (X, Y, 0). In the DCCS, P has a coordinate (X, Y, Z),
+where Z be the focal length of the collimator. In the equivalent
+objective plane, the coordinate of P is (-X, -Y, -Z). In an
+ideal case, the principal distance of the camera is the focal
+length. Let the principal distance of the camera be expressed
+by f. In the DCS, let an image point related to P be p with a
+coordinate (x, y, f ). The geometric relationship between object
+point position and image point position can be expressed as:
+Z
+f = X
+x = Y
+y .
+(1)
+Based on Eq.1, the image point position in the ISCS can be
+expressed as:
+x = f X
+Z ,
+y = f Y
+Z .
+(2)
+The image point position can be expressed by a homogeneous
+coordinate form as:
+⎡
+⎣
+x
+y
+1
+⎤
+⎦=
+⎡
+⎣
+f
+0
+0
+0
+f
+0
+0
+0
+1
+⎤
+⎦
+ X
+Z
+Y
+Z
+1
+T
+.
+(3)
+In an actual camera system, there are many errors in the
+design, manufacturing, and assembly process. The origin of
+the ISCS usually deviates from the intersection point between
+the optical axis (Z-axis) and the ISCS. In the camera imaging
+process, the intersection point between the optical axis (Z-axis)
+and the ISCS is the desired to implement the photogrammetry.
+Here, the origin of the ISCS is called as the principal point.
+We need to know the coordinate position of the ISCS origin in
+the CCS to implement the transform from the ISCS origin to
+the desired origin (the intersection point). In the CCS, let the
+position coordinate of the principal point be (x0, y0). Eq.2 can
+be rewritten by
+x = f X
+Z
++ x0,
+y = f Y
+Z + y0.
+(4)
+Accordingly, Eq.3 can also be rewritten as:
+⎡
+⎣
+x
+y
+1
+⎤
+⎦=
+⎡
+⎣
+f
+0
+x0
+0
+f
+y0
+0
+0
+1
+⎤
+⎦
+ X
+Z
+Y
+Z
+1
+T
+.
+(5)
+In Eq.5, the (x, y) is expressed in millimeters. In the ISCS,
+let the resolutions of a pixel are (mx, my) pixels/millimeters
+in x and y directions respectively. The image point position
+can be expressed in pixels as
+⎡
+⎣
+x
+y
+1
+⎤
+⎦=
+⎡
+⎣
+mx f
+0
+mxx0
+0
+my f
+my y0
+0
+0
+1
+⎤
+⎦
+ X
+Z
+Y
+Z
+1
+T
+.
+(6)
+Let αx = mx f , αy = my f , mxx0 = u0, myy0 = v0, X/Z = α,
+Y/Z = β. Eq.6 can be expressed as
+⎡
+⎣
+x
+y
+1
+⎤
+⎦=
+⎡
+⎣
+αx
+0
+u0
+0
+αy
+v0
+0
+0
+1
+⎤
+⎦P = K P.
+(7)
+Here, the matrix P = [α, β, 1]T can be regarded as the
+directional vector of the objective point, which is determined
+by the position of the DMD’s pixels illuminated by the laser
+beam. K = [αx 0 u0; 0αyv0; 0 0 1] can be considered as
+a geometrical transfer matrix (GTM) of the camera imaging.
+The use premise of Eq.7 for transform between the objective
+point and the image point is that the optical system of the
+camera does not have the distortions. When the optical system
+distortions of the camera are considered, the actual position
+coordinate of the image point does not coincide with the
+desired coordinated transformed by the GTM. We need to
+transform the actual image point position to the desired posi-
+tion. Let the actual coordinates of the image point be [x p, yp]
+⎡
+⎣
+x p
+yp
+1
+⎤
+⎦=
+⎡
+⎣
+x
+y
+1
+⎤
+⎦+ K (α, β) = K P + K (α, β) ,
+(8)
+where (α, β) is the position shift due to the distortions of the
+camera. The most common distortion model of the camera is
+the radial distortion. The radial distortion can be expressed by
+ (α, β) =  α
+β
+0 	T 
+k1r2 + k2r4 + . . . .
+
+,
+(9)
+where r2 = α2 + β2. Combining Eq.7-Eq.9, the ﬁnal imaging
+equation can be expressed as:
+⎡
+⎣
+x p
+yp
+1
+⎤
+⎦= K
+⎡
+⎣
+η
+0
+0
+0
+η
+0
+0
+0
+1
+⎤
+⎦P = K H P,
+(10)
+where η = 1 + k1r2 + k2r4 + . . . H = [η 0 0; 0 η 0; 0 0 1].
+C. Calibration Network Modeling
+Based on the imaging equation of Eq.10, we use a deep
+learning network to measure the GTM of cameras. In the deep
+learning network, the DMD dynamically produces the training
+set P = {P1, P2, . . . , Pn, . . . , PN }, where Pn, n∈[1,N], is a
+grid (single pixel) consisting of single or several micromirrors.
+Here, n ∈[1, N] is called the stimulus time index of the
+DMD in the DNN. N is the total stimulus time, which is
+also the training set size. In the calibration process using
+DNN, the DMD only produces a grid at each stimulus time.
+The grid also calls a stimulus which is applied to the DNN
+at the instant of time n. At each stimulus time, the camera
+would sense the lights from the illuminated single pixel to
+obtain an image point, denoted by pn. When a stimulus is
+applied to the deep learning network, the network includes
+two known nodes, which are an input layer and an output
+layer (pn). The Pn presents on the input layer and the pn
+presents on the output layer. Based on Eq.7, the Pn can be
+represented by a paired directional angle, (αn, βn). The pn
+can be extracted from the images captured by the camera. The
+position of pn (measured by the camera) and the stimulus input
+Pn (generated by the DMD) satisfy the imaging relationship of
+Eq.10. In the input layer, we introduce three new directional
+angles to characterize the paired original directional angle,
+(αn, βn). The three new directional angles are deﬁned as
+(αn1, βn1), (αn2, βn2), (αn3, βn3), where αn1 = αn, βn1 = βn,
+αn2 = αnr2
+n, βn2 = βnr2
+n, αn3 = αnr4
+n, βn3 = βnr4
+n, and r2
+n =
+α2
+n + β2
+n. To simplify the input representations, we use a new
+Authorized licensed use limited to: BEIHANG UNIVERSITY. Downloaded on August 19,2026 at 05:42:26 UTC from IEEE Xplore.  Restrictions apply. 
+LI AND LIU: CAMERA GEOMETRIC CALIBRATION USING DYNAMIC SINGLE-PIXEL ILLUMINATION
+2553
+paired variable, (x1(n), x2(n)), to express the three new direc-
+tional angles of the (αn, βn), where x1(n) = (αn1, αn2, αn3),
+y1(n) = (βn1, βn2, βn3).
+In the output layer, pn can be represented by a paired
+output response (d1(n), d2(n)), where d1 (n) = un, d2(n)= vn.
+In addition, we deﬁne three intermediate parameters related to
+the three directional angles (x1(i), x2(i)) of input represents
+with ϕ1, ϕ2, and ϕ3, where ϕ1 = f , ϕ2 = f ×k1, ϕ3 = f ×k2.
+In the learning network, we use a paired variable (w1, w2)
+to express the weight parameters. We use four components
+to express each weight parameters as w1 = w0
+1, w1
+1, w2
+1, w3
+1
+,
+w2 =
+
+w0
+2, w1
+2, w2
+2, w3
+2
+
+. The components of weight parameters
+can be expressed by the three intermediate parameters (ϕ1, ϕ2,
+and ϕ3) as w0
+1 = x0,w0
+2 = y0, w1
+1 = w1
+2 = ϕ1, w2
+1 = w2
+2 = ϕ2,
+w3
+1 = w3
+2 = ϕ3. The learning network can be considered as
+a predictor. Let the output predicted values be (v1(i), v2(i))
+related to the input stimulus (x1(i), x2(i)) when a stimulus
+input is applied to the learning network. The paired predicted
+values can be expressed as
+
+v1(i) = w0
+1 + w1
+1x1
+1(i) + w2
+1x2
+1(i) + w3
+1x3
+1(i)
+v2(i) = w0
+2 + w1
+2x1
+2(i) + w2
+2x2
+2(i) + w3
+2x3
+2(i),
+(11)
+where (x j
+1, x
+j
+2) are the j−th elements of (x1(i), x2(i)).
+When a stimulus (a single pixel grid) is applied to the
+learning network at the instant of time i, the learning network
+produces a corresponding predicted value and the synaptic
+weights are adjusted. After the whole learning operation,
+the minimized error between the predicted value and the output
+measurement can be achieved with the optimized weights as:
+min
+(w1,w2)
+
+
+w0
+1 + w1
+1x1
+1 + w2
+1x2
+1 + w3
+1x3
+1 −d1
+w0
+2 + w1
+2x1
+2 + w2
+2x2
+2 + w3
+2x3
+2 −d2
+
+2
+.
+(12)
+When a regularization term is added to Eq.12, the ﬁnal the
+loss function of the learning is
+min
+(w1,w2)
+ ∥L(w1; x1) −d1∥2 + λ1 ∥w1∥2
+∥L(w2; x2) −d2∥2 + λ2 ∥w2∥2
+
+,
+(13)
+where
+L(w1; x1) = w0
+1 + w1
+1x1
+1 + w2
+1x2
+1 + w3
+1x3
+1,
+(14)
+L(w2; x2) = w0
+2 + w1
+2x1
+2 + w2
+2x2
+2 + w3
+2x3
+2,
+(15)
+where w1 = w0
+1, w1
+1, w2
+1, w3
+1
+, w2
+= w0
+2, w1
+2, w2
+2, w3
+2
+,
+x1 =
+
+x1
+1, x2
+1, x3
+1
+
+, x2 =
+
+x1
+2, x2
+2, x3
+2
+
+, λ1, λ2 are regularization
+parameters. Here, the predicted error function of Eq.13 is
+also called the cost function of the learning network, which
+is the total instantaneous error energy between the predicted
+values and the output responses. Base on the optical imaging
+distortion theory of cameras, the distortions at the principal
+point and principal distance position are minimized. Based on
+Eq.13, the optimized weight parameters make the minimized
+prediction error (i.e. minimized distortions) after the whole
+learning processing. In other words, each image point position
+measured by the camera is closest to the predicted position
+using Eq.11 with the camera internal parameters ( f , u0, v0)
+through the learning network with the N dynamic stimulus by
+the DMD. Therefore, the optimized weight parameters are the
+internal parameters of the camera.
+Fig. 3.
+Calibration learning network structure.
+III. NETWORK STRUCTURES FOR LEARNING
+INTERNAL PARAMETERS
+A. Overall Structure of Calibration Networks
+Based on the calibration network modeling, this section will
+show how to construct a calibrating learning network. In the
+calibration network, the input layer has four paired represents.
+The output layer has a paired output response. A learning
+network with multiple layer structure is constructed, which is
+shown in Fig. 3. The network includes an input layer, multiple
+hidden layers, and an output layer. The input layer includes
+four nodes and the output layer has a node.
+The training example set of the network is composed of
+the input set and output set. Let the training example set
+be  = {(x1(n), x2(n)), (d1(n), d2(n))}, n = 1, 2, . . . , N.
+When the training examples present on the input layer and
+output layer, the network is performed using the forward
+and backward channels. The backward channel is achieved
+by a back-propagation algorithm [50]–[55]. First, the ﬁrst
+training example, (1) = {(x1(1), x2(1)), (d1(1), d2(1))},
+appears on the network. The (x1(1), x2(1)) is applied to
+the input layer and (d1(1), d2(1)) is attached to the output
+layer. The network is performed two-channel processing and
+the corresponding weights are adjusted. Second, the second
+training example, (2) = {(x1(2), x2(2)), (d1(2), d2(2))},
+appears on the network. The network also performs two-
+channel processing and the corresponding weights are further
+adjusted. The rest is processed using the same rule. In each
+learning process, the predicted value of the network is (v1(n),
+v2(n)), n = 1, 2, . . . , 3. Based on Eq.13, the total instanta-
+neous error energy with regularization constrains is used as
+the cost function of the network.
+B. Nodes of Calibration Networks
+Each node of the calibration network is processed by
+the forward channel and backward channel. The calibration
+network includes three types of nodes: input nodes, output
+nodes, and hidden nodes. In the input, hidden, and output
+layer, nodes are called the output nodes, hidden nodes, and
+output nodes respectively. The hidden nodes are processed by
+Authorized licensed use limited to: BEIHANG UNIVERSITY. Downloaded on August 19,2026 at 05:42:26 UTC from IEEE Xplore.  Restrictions apply. 
+2554
+IEEE TRANSACTIONS ON CIRCUITS AND SYSTEMS FOR VIDEO TECHNOLOGY, VOL. 30, NO. 8, AUGUST 2020
+Fig. 4.
+The node j is of the output node of the network.
+Fig. 5.
+The node j is of the hidden node of the network.
+two signals: induced local ﬁeld signals (ILFS) and function
+signals (FS). The connection between two nodes is the weight.
+In the forward channel, the weight is unchanged and the
+induced local ﬁeld signals and function signals are changed.
+Fig. 4 shows a node example, where node j is located on the
+output layer. The node j is connected to the function signal
+of nodes of the previous layer. Fig. 5 shows a node example,
+where node j is located on the hidden layer.
+In the layer l, the ILFS of node j is expressed by the product
+of the weights and the FS of nodes in the layer l-1. At the
+stimulus time n, let the FS of nodes (connected to node j) the
+layer l-1 be (y(l−1)
+1i
+(n), y(l−1)
+2i
+(n)). We use (w(l)
+1 jl(n), w(l)
+2 jl(n))
+to express the weights connected to the node j in the layer l.
+Fig. 6.
+The back-propagation of error signals of different nodes, (a) the
+node j in output layer (a), the node j in hidden layer.
+The ILFS of node j can be calculated as:
+
+ν(l)
+1 j , ν(l)
+2 j
+
+=
+ mL
+
+i=1
+w(l)
+1 ji y(l−1)
+1i
+,
+mL
+
+i=1
+w(l)
+2 ji y(l−1)
+2i
+
+,
+(16)
+where mL is the total number of input signals connected to
+node j. When i = 0, y(l−1)
+10
+= y(l−1)
+20
+= +1. In the node j,
+the ILFS of node j appears at the input of an activation
+function ϕ j (·) and the FS is at the output of the activation
+function. Accordingly, in layer l at the stimulus time n, the FS
+of node j is expressed by
+
+y(l)
+1 j , y(l)
+j2
+
+=
+
+ϕ j
+
+ν(l)
+1 j
+
+, ϕ j
+
+ν(l)
+2 j
+
+.
+(17)
+Here, if l = 1, y(0)
+1 j (n) = x1 j(n), y(0)
+2 j (n) = x2 j(n). If l = L,
+y(L)
+1 j (n) = o1 j(n), y(L)
+2 j (n) = o2 j(n). In the output layer,
+let (e1 (n) , e2 (n)) be the TIEE of the whole network, where
+e1 (n) = v1 (n)−d1 (n), e2 (n) = v2 (n)−d2 (n). The TIEE of
+the whole net is E (n) = 0.5 (e1 (n))2+0.5 (e2 (n))2. In output
+layer, the error signal is expressed as:
+
+e1 j (n) , e2 j (n)
+
+=
+ d1 j (n) −o1 j(n),
+d2 j (n) −o2 j(n)
+
+.
+(18)
+C. Backward Pass of Calibration Networks
+The layer order of the backward channel is just opposite
+to the forward channel, i.e. an output layer, hidden layers,
+Authorized licensed use limited to: BEIHANG UNIVERSITY. Downloaded on August 19,2026 at 05:42:26 UTC from IEEE Xplore.  Restrictions apply. 
+LI AND LIU: CAMERA GEOMETRIC CALIBRATION USING DYNAMIC SINGLE-PIXEL ILLUMINATION
+2555
+and an input layer. The input signal of the backward channel
+is the error signals (in Eq.13). In the backward channel, each
+node has a local gradient signal. The local gradient signal is
+used to calculate the weights of the node. When the error
+signals are recursively passed from the output layer to the
+input layer, the local gradient signal of each node is calculated.
+Fig.6 shows the back-propagation of error signals when nodes
+are located on the output layer and the hidden layer. Let the
+node j be located in hidden layer L, where L is the depth
+of the network. The local gradient signal of output node j is
+deﬁned as the product of the derivative (ϕ′(·)) of the activation
+function ϕ(·) and the corresponding error signal of the node j.
+The local gradient signal of output node j can be expressed
+as
+⎧
+⎨
+⎩
+δ(l)
+1 j (n) = e(L)
+1 j (n)ϕ′
+1 j(ν(L)
+1 j (n))
+δ(l)
+2 j (n) = e(L)
+2 j (n)ϕ′
+2 j(ν(L)
+2 j (n)).
+(19)
+When the node j is located in hidden layer l, the local gradient
+signal of hidden node j is deﬁned as the product of the
+derivative of the activation function ϕ(·) and the weighted sum.
+The local gradient signal of hidden node j can be expressed as:
+⎧
+⎪⎪⎪⎨
+⎪⎪⎪⎩
+δ(l)
+1 j (n) = ϕ′
+1 j(ν(l)
+1 j (n))
+
+k
+δ(l+1)
+1k
+(n) w(l+1)
+1kj
+(n)
+δ(l)
+2 j (n) = ϕ′
+2 j(ν(l)
+2 j (n))
+
+k
+δ(l+1)
+2k
+(n) w(l+1)
+2kj
+(n) .
+(20)
+where δ(l)
+1 j , δ(l)
+2 j is the local gradient of the nodes in the next
+hidden or output layer l that is adjacent to node j, w(l+1)
+1kj
+is
+the connected synaptic weights. The derivative (ϕ′(·)) of the
+activation function is expressed as
+ϕ′
+1 j(ν(l)
+1 j (n)) =
+∂y(l)
+1 j (n)
+∂ν(l)
+1 j (n)
+,
+(21)
+ϕ′
+2 j(ν(l)
+2 j (n)) =
+∂y(l)
+2 j (n)
+∂ν(l)
+2 j (n)
+,
+(22)
+In the backward channel, the correction weights between
+the
+node
+i
+to
+the
+node
+j
+in
+layer
+l
+are
+denoted
+by (w(l)
+1 ji(n), w(l)
+2 ji(n)). The correction weights can be
+expressed as
+w(l)
+1 ji = ηδ(l)
+1 j (n) y(l−1)
+1i
+(n) ,
+(23)
+w(l)
+2 ji = ηδ(l)
+2 j (n) y(l−1)
+2i
+(n) ,
+(24)
+where η is the learning rate of the network. The local gradient
+signal (δ(l)
+1 j , δ(l)
+2 j ) is calculated based on output nodes or hidden
+nodes. When the node j is an output node, (δ(l)
+1 j , δ(l)
+2 j ) is
+computed by Eq. 14. When the node j is a hidden node,
+(δ(l)
+1 j , δ(l)
+2 j ) is calculated by Eq. 15. The synaptic weights
+(w(l)
+1 ji(n),w(l)
+2 ji(n)) between node i and node j in layer l are
+adjusted using the correction weights (w(l)
+1 ji(n), w(l)
+2 ji(n)).
+In layer l, the synaptic weights between node i and node j
+Fig. 7.
+Experimental arrangement of calibrating a camera with the proposed
+method, where DMD is a spatial light modulator used as the DNN stimulus
+generator.
+can be expressed as
+w(l)
+1 ji(n + 1) = w(l)
+1 ji(n) + θ
+
+w(l)
+1 ji(n −1)
+
++ ηδ(l)
+1 j (n) y(l−1)
+1i
+(n) ,
+(25)
+w(l)
+2 ji(n + 1) = w(l)
+2 ji(n) + θ
+
+w(l)
+2 ji(n −1)
+
++ ηδ(l)
+2 j (n) y(l−1)
+2i
+(n) ,
+(26)
+where θ is the learning constant. After the DMD displays
+a single-aperture image, the forward channel and backward
+channel of the network are performed. The DMD dynamically
+displays single-aperture images. The network alternately per-
+forms the forward channel and backward channel processing.
+The optimized weights are obtained when the chosen stopping
+criterion is met.
+IV. RESULTS
+A. Experimental Setup
+We experimentally demonstrate the proposed method to
+calibrate one camera with a laser, a DMD, and several optical
+conﬁgurations. A sketch of the calibration setup is shown
+in Fig. 7. A coherent high-performance diode laser (OBIS)
+is used as the light generator. The laser has the output power
+of 100mW1and the wavelength of 660 nm. The laser is ﬁltered
+by a spatial ﬁlter (AA1). A neutral optical attenuator (NOA)
+is used to reduce transmission to adjust the beam intensity.
+To ensure the beam to cover the whole DMD, the laser
+beam is collimated and expanded by two lenses (L1 and L2).
+The collimated beam is reﬂected by a mirror (M1) and then
+passes through a linear polarizer (POL) to set the appropriate
+polarization. When the beam illuminates a DMD, the single
+aperture light is diffracted by the DMD. Here, the DMD is
+the product of ViALUX GmbH V-7000 VIS. The DMD has
+1024×768 micromirrors. Each micromirror has the pitch of
+13.7μm. The whole active mirror array area is 14× 10.5 mm2.
+The DMD has very high switching rate and the maximum
+global switching rate is 22,272 Hz, which means that for it has
+the bandwidth capability of 17.5 Gbit/s. The modulated beam
+of the single diffractive grid is collimated by a lens (L3) and
+passes through a linear polarization analyzer. An adjustable
+aperture (AA2) is placed in front of the camera to remove the
+noisy outer portion of the expanded beam.
+The DMD is used as the stimulus input of the deep learning
+network to dynamically generate a single diffractive grid with
+a different position at different stimulus time. At a stimulus
+time, the camera senses the lights from a single diffractive grid
+on the DMD and obtains a single point image. After images
+Authorized licensed use limited to: BEIHANG UNIVERSITY. Downloaded on August 19,2026 at 05:42:26 UTC from IEEE Xplore.  Restrictions apply. 
+2556
+IEEE TRANSACTIONS ON CIRCUITS AND SYSTEMS FOR VIDEO TECHNOLOGY, VOL. 30, NO. 8, AUGUST 2020
+Fig. 8.
+Observed shape proﬁles at the different micro-mirror binning.
+are collected by the camera are processed, neural network
+computations are performed on an Intel i7 CPU and an
+update of synaptic weights are performed. Based on a learning
+command, the DMD displays a new single grid for the next
+learning training. The learning network continues to perform
+an update of synaptic weights. The learning process is repeat-
+edly performed until the whole learning task is ﬁnished. The
+controlling of the DMD is implemented in a Labview platform
+in conjunction with a multi-function DAQ card. The DMD
+works at slave mode in an inﬁnite loop for the single-pixel
+grid image sequence. After each learning in the deep learning
+network, the DMD display new image frame with a new
+single-pixel grid. In the whole learning process, the single-
+pixel grid is illumined in sequence based on the Hadamard
+basis vector composing of two elements (‘1’ and ‘−1’), which
+is able to access the whole area of the DMD.
+B. Calibrations Results
+To investigate the performance of this new approach,
+the camera is a high-resolution aerial camera with the focal
+length of 55mm, a maximum aperture of f /5.6, and pixel size
+of 4.77um. After aligning the DMD to the collimated laser
+beam, a single point image is captured by the camera. A cen-
+troid extraction algorithm is used to extract the center with a
+sub-pixel accuracy of 1/20 pixel. A single diffractive grid can
+be implemented by single micro-mirror (single pixel) or mul-
+tiple micro-mirror binning (multiple pixels). The micro-mirror
+binning can form a square aperture. When the diffraction effect
+exit, the image may be a round shape. Fig. 8 shows the
+imaging results of the different micro-mirror binning ways.
+We found that the proﬁle size is decreased with decreasing
+micro-mirror number because the diffraction effect gradually
+declines. We also found the diffraction effect will arise when
+the micromirror is less than 7×7. The single micromirror has
+the minimum proﬁle, which can be used as the single grid
+illumination.
+Based on Fig.8’s results, the single-pixel illuminations can
+be used in the deep learning network to calibrate the camera.
+First, we use the proposed method to perform the calibration
+process. We use 786432 point images to train the model for the
+proposed method. We use 12288 point images to perform the
+calibration experiment using the proposed method. The camera
+captures a frame image using a standard video frame 24Hz.
+Therefore, the image capture process takes 512 seconds. The
+calibration process using the trained model takes 30 minutes.
+Using the proposed method, we found that the camera has a
+focal length of 54. 5992 mm and a principal point position
+is (0.8991, 0.7469) mm. Second, we also use the angle
+measurement method [43]–[46] to calibrate the camera. Using
+the angle measurement method, we found that the camera has
+a focal length of 54.5806 mm and a principal point position is
+(0.9029, 0.7508) mm. These two calibration methods obtain
+the nearly same results of the focal length and principal point.
+The calibration deviations of two methods have less than a
+20-μm error and 3.9-μm error, respectively.
+Authorized licensed use limited to: BEIHANG UNIVERSITY. Downloaded on August 19,2026 at 05:42:26 UTC from IEEE Xplore.  Restrictions apply. 
+LI AND LIU: CAMERA GEOMETRIC CALIBRATION USING DYNAMIC SINGLE-PIXEL ILLUMINATION
+2557
+Fig. 9. The measurement error of the principal distance with the deep learning
+network.
+C. Calibration Accuracy Analysis
+We perform multiple measurements to evaluate the cal-
+ibration accuracy of the two methods. We use statistical
+analysis to assess the calibration accuracy of the two methods.
+Fig. 9 shows the calibration difference of two methods through
+processing ten thousands of images. In Fig. 9, the calibration
+error is the difference value between the measured principal
+distance value and the reference value. The statistical standard
+deviation (mean square error formula) is used as the calibration
+accuracy. We found that the angle measurement has the
+accuracy of 0.0184 mm, while the deep learning method has
+0.0072 mm. Thus, the gain of about 60% is achieved. The
+maximum error of the angle measurement is 0.0899 mm, while
+the proposed method is reduced to 0.0363 mm, which is a gain
+of 59%. We also use the same method to evaluate the accuracy
+of the principal point. We calculated the standard deviation of
+the principal point as about 0.19 pixels (0.9063 um) with the
+proposed method. The standard deviation of the principal point
+is 0.32 pixels (1.52 um) with the angle measurement method.
+There is a gain of about 40% because the proposed method
+isn’t inﬂuenced by vibration noise and angle measurement
+errors. Based on the statistical theory, we established the error
+evaluation equations and analyzed the calibration accuracy.
+We found that the principle distance accuracy of the two
+methods is 0.016um and 0.0061um, respectively; the principle
+point accuracy is 0.28 pixels and 0.15 pixels, respectively. This
+indicates the actual test is basically the same as the theoretical
+analysis.
+V. CONCLUSION
+We reported for the ﬁrst time, to the best our knowledge,
+the use of a single-pixel illumination with deep learning
+network to geometrically calibrate cameras in this paper. The
+new approach uses a DMD to dynamically produce single-
+pixel grids ad as the stimulus input for the training learning
+set. The calibration neural network is established based on a
+back-propagation algorithm. With veriﬁed experimental results
+from several observations of a camera, the proposed method is
+proved to be effective and easy to implement. With the merits
+of high accuracy, easy operation, and less required computa-
+tions and fewer pieces of auxiliary equipment, we believe that
+this proposed concept can be used in the on-ground calibration
+applications for remote sensing cameras. In principle, this
+method can also be used in on-orbit calibration by integrating
+this method into the inside of a remote sensing camera system.
+This method has a potential use of the camera calibrations in
+computer vision.
+REFERENCES
+[1] I. Colomina and P. Molina, “Unmanned aerial systems for photogramme-
+try and remote sensing: A review,” ISPRS J. Photogram. Remote Sens.,
+vol. 92, pp. 79–97, Jun. 2014.
+[2] T. Blaschke, “Object based image analysis for remote sensing,” ISPRS
+J. Photogram. Remote Sens., vol. 65, no. 1, pp. 2–16, Jan. 2010.
+[3] C. Pohl and J. L. Van Genderen, “Review article multisensor image
+fusion in remote sensing: Concepts, methods and applications,” Int. J.
+Remote Sens., vol. 19, no. 5, pp. 823–854, 1998.
+[4] M. Rieke, T. Foerster, J. Geipel, and P. Prinz, “High-precision posi-
+tioning and real-time data processing of UAV systems,” Int. Arch. Pho-
+togramm. Remote Sens. Spatial Inf. Sci., vol. 38, no. 1/C22, pp. 119–124,
+Sep. 2011.
+[5] N. Haala and J. Böhm, “A multi-sensor system for positioning in urban
+environments,” ISPRS J. Photogramm. Remote Sens., vol. 58, nos. 1–2,
+pp. 31–42, Jun. 2003.
+[6] M. M. Mostafa and K. P. Schwarz, “A multi-sensor system for airborne
+image capture and georeferencing,” Photogramm. Eng. Remote Sens.,
+vol. 66, no. 12, pp. 1417–1424, Dec. 2000.
+[7] J. Skaloud, M. Cramer, and K. P. Schwarz, “Exterior orientation by direct
+measurement of camera position and attitude,” Int. Arch. Photogramm.
+Remote Sens., vol. 31, pp. 125–130, Jul. 1996.
+[8] X. Liu, Z. Liu, G. Duan, J. Cheng, X. Jiang, and J. Tan, “Precise and
+robust binocular camera calibration based on multiple constraints,” Appl.
+Opt., vol. 57, no. 18, pp. 5130–5140, 2018.
+[9] F. Remondino and C. Fraser, “Digital camera calibration methods:
+Considerations and comparisons,” Int. Arch. Photogramm., Remote Sens.
+Spatial Inf. Sci., vol. 36, no. 5, pp. 266–272, Sep. 2006.
+[10] L. Song, W. Wu, J. Guo, and X. Li, “Survey on camera calibration
+technique,” in Proc. 5th Int. Conf. Intell. Hum. Mach. Syst. Cybern.,
+vol. 2, Aug. 2013, pp. 389–392.
+[11] E. E. Hemayed, “A survey of camera self-calibration,” in Proc. IEEE
+Conf. Adv. Video Signal Based Surveill., Jul. 2003, pp. 351–357.
+[12] J. Weng, P. Cohen, and M. Herniou, “Camera calibration with distortion
+models and accuracy evaluation,” IEEE Trans. Pattern Anal. Mach.
+Intell., vol. 14, no. 10, pp. 965–980, Oct. 1992.
+[13] J. Li and Y. Zhang, “Micro coded-aperture lead-in of light for calibrating
+remote sensing cameras,” IEEE Photon. Technol. Lett., vol. 29, no. 22,
+pp. 1939–1942, Nov. 15, 2017.
+[14] J. Li and Z. Liu, “On-orbit calibration using a micro-scaleplate of
+light for remote sensing cameras,” Sens. Actuators A, Phys., vol. 273,
+pp. 98–106, Apr. 2018.
+[15] D. C. Brown, “Close-range camera calibration,” Photogramm. Eng.,
+vol. 37, no. 8, pp. 855–866, 1971.
+[16] J. Heikkila, “Geometric camera calibration using circular control points,”
+IEEE Trans. Pattern Anal. Mach. Intell., vol. 22, no. 10, pp. 1066–1077,
+Oct. 2000.
+[17] T. A. Clarke and J. G. Fryer, “The development of camera calibration
+methods and models,” Photogramm. Rec., vol. 16, no. 91, pp. 51–66,
+Apr. 1998.
+[18] J. Kannala and S. S. Brandt, “A generic camera model and calibration
+method for conventional, wide-angle, and ﬁsh-eye lenses,” IEEE Trans.
+Pattern Anal. Mach. Intell., vol. 28, no. 8, pp. 1335–1340, Aug. 2006.
+[19] C. Geyer and K. Daniilidis, “Catadioptric camera calibration,” in Proc.
+7th IEEE Int. Conf. Comput. Vis., vol. 1, Sep. 1999, pp. 398–404.
+[20] F. M. Mirzaei and S. I. Roumeliotis, “A Kalman ﬁlter-based algo-
+rithm for IMU-camera calibration: Observability analysis and perfor-
+mance evaluation,” IEEE Trans. Robot., vol. 24, no. 5, pp. 1143–1156,
+Oct. 2008.
+[21] Z. Zhang, “Camera calibration with one-dimensional objects,” IEEE
+Trans. Pattern Anal. Mach. Intell., vol. 26, no. 7, pp. 892–899,
+Jul. 2004.
+[22] Z. Zhang, “A ﬂexible new technique for camera calibration,” IEEE
+Trans. Pattern Anal. Mach. Intell., vol. 22, no. 11, pp. 1330–1334,
+Nov. 2000.
+[23] Z. Zhang, “Camera calibration,” in Computer Vision: A Reference Guide.
+New York, NY, USA: Springer, 2014, pp. 76–77.
+Authorized licensed use limited to: BEIHANG UNIVERSITY. Downloaded on August 19,2026 at 05:42:26 UTC from IEEE Xplore.  Restrictions apply. 
+2558
+IEEE TRANSACTIONS ON CIRCUITS AND SYSTEMS FOR VIDEO TECHNOLOGY, VOL. 30, NO. 8, AUGUST 2020
+[24] C. Zhang and Z. Zhang, “Calibration between depth and color sensors
+for commodity depth cameras,” in Computer Vision and Machine Learn-
+ing With RGB-D Sensors. Cham, Switzerland: Springer, 2014, pp. 47–64.
+[25] Z. Zhao, Y. Liu, and Z. Zhang, “Camera calibration with three non-
+collinear points under special motions,” IEEE Trans. Image Process.,
+vol. 17, no. 12, pp. 2393–2402, Dec. 2008.
+[26] Z. Zhang, Q.-T. Luong, and O. Faugeras, “Motion of an uncalibrated
+stereo rig: Self-calibration and metric reconstruction,” IEEE Trans.
+Robot. Autom., vol. 12, no. 1, pp. 103–113, Feb. 1996.
+[27] R. Fu, R. Zhang, and J. Zhang, “Study on geometric measurement
+methods for line-array stereo mapping camera,” Spacecraft Recovery
+Remote Sens., vol. 32, pp. 62–67, Oct. 2011.
+[28] C. Ricolfe-Viala, A.-J. Sanchez-Salmeron, and A. Valera, “Calibration of
+a trinocular system formed with wide angle lens cameras,” Opt. Express,
+vol. 20, no. 25, pp. 27691–27696, 2012.
+[29] P. D. Lin and C. K. Sung, “Comparing two new camera calibration
+methods with traditional pinhole calibrations,” Opt. Express, vol. 15,
+no. 6, pp. 3012–3022, 2007.
+[30] Y. Hong, G. Ren, and E. Liu, “Non-iterative method for camera
+calibration,” Opt. Express, vol. 23, no. 18, pp. 23992–24003, 2007.
+[31] A. F. Habib, M. Morgan, and Y.-R. Lee, “Bundle adjustment with self-
+calibration using straight lines,” Photogramm. Rec., vol. 17, no. 100,
+pp. 635–650, Oct. 2002.
+[32] D. D. Lichti and C. Kim, “A comparison of three geometric self-
+calibration methods for range cameras,” Remote Sens., vol. 3, no. 5,
+pp. 1014–1028, 2011.
+[33] C. Lipski, D. Bose, M. Eisemann, K. Berger, and M. Magnor, “Sparse
+bundle adjustment speedup strategies,” in Proc. WSCG Short Papers
+Post Conf., Plzen, Czech Republic, Feb. 2010, pp. 85–88.
+[34] L. F. De et al., “Pleiades HR in ﬂight geometrical calibration: Location
+and mapping of the focal plane,” ISPRS Int. Arch. Photogramm. Remote
+Sens. Spatial Inf. Sci., vol. 39, pp. 519–523, Sep. 2012.
+[35] S. Fourest, P. Kubik, L. Lebégue, C. Déchoz, S. Lacherade, and
+B. Blanchet, “Star-based methods for Pleiades HR commissioning,”
+Int. Arch. Photogramm. Remote Sens. Spatial Inf. Sci, vol. 39,
+pp. 39513–39518, Aug. 2012.
+[36] V. Martin et al., “PLEIADES-HR 1A&1B image quality commissioning:
+Innovative radiometric calibration methods and results,” Proc. SPIE,
+vol. 8866, pp. 886610-1–886610-11, Sep. 2013.
+[37] J. M. Delvit et al., “Attitude assessment using Pleiades-HR capabili-
+ties,” Int. Arch. Photogramm. Remote Sens. Spatial Inf. Sci., vol. 39,
+pp. 525–530, Aug. 2012.
+[38] J. Li, F. Xing, D. Chu, and Z. Liu, “High-accuracy self-calibration for
+smart, optical orbiting payloads integrated with attitude and position
+determination,” Sensors, vol. 16, no. 8, 1176, Aug. 2016.
+[39] J. Li, Y. Zhang, S. Liu, and Z. Wang, “Self-calibration method based
+on surface micromaching of light transceiver focal plane for optical
+camera,” Remote Sens., vol. 8, no. 11, p. 893, Oct. 2016.
+[40] J. Li and Z. Liu, “Efﬁcient camera self-calibration
+method for
+remote sensing photogrammetry,” Opt. Express, vol. 26, no. 11,
+pp. 14213–14231, 2018.
+[41] J. Li and S.-F. Tian, “An efﬁcient method for measuring the internal
+parameters of optical cameras based on optical ﬁbres,” Sci. Rep., vol. 7,
+no. 1, Sep. 2017, Art. no. 12479.
+[42] J. Li, F. Liu, S. Liu, and Z. Wang, “Optical remote sensor calibration
+using micromachined multiplexing optical focal planes,” IEEE Sensors
+J., vol. 17, no. 6, pp. 1663–1672, Mar. 2017.
+[43] J. Hieronymus, “Comparison of methods for geometric camera calibra-
+tion,” Int. Arch. Photogramm. Remote Sens. Spatial Inf. Sci., vol. 39,
+pp. 595–599, Aug. 2012.
+[44] F. Yuan, W. J. Qi, and A. P. Fang, “Laboratory geometric calibration
+of areal digital aerial camera,” IOP Conf. Series Earth Environ. Sci.,
+vol. 17, no. 1, 2014, Art. no. 012196.
+[45] T. Chen, R. Shibasaki, and Z. Lin, “A rigorous laboratory calibration
+method for interior orientation of an airborne linear push-broom cam-
+era,” Photogramm. Eng. Remote Sens., vol. 73, no. 4, pp. 369–374,
+Apr. 2007.
+[46] F. Yuan, W. Qi, A. Fang, P. Ding, and X. Yu, “Laboratory geomet-
+ric calibration of non-metric digital camera,” Proc. SPIE, vol. 8921,
+pp. 99–103, Oct. 2013.
+[47] M. Bauer, D. Grießbach, A. Hermerschmidt, S. Krüger, M. Scheele,
+and A. Schischmanow, “Geometrical camera calibration with diffractive
+optical elements,” Opt. Express, vol. 16, no. 25, pp. 20241–20248,
+2008.
+[48] S. Thibault, A. Arfaoui, and P. Desaulniers, “Cross-diffractive optical
+elements for wide angle geometric camera calibration,” Opt. Lett.,
+vol. 36, no. 24, pp. 4770–4772, 2011.
+[49] J. Li and Z. Liu, “Optical focal plane based on MEMS light lead-in for
+geometric camera calibration,” Microsyst. Nanoeng., vol. 3, Nov. 2017,
+Art. no. 17058.
+[50] S. S. Haykin, Neural Networks and Learning Machines, vol. 3. Upper
+Saddle River, NJ, USA: Pearson, 2009.
+[51] J. Schmidhuber, “Deep learning in neural networks: An overview,”
+Neural Netw., vol. 61, pp. 85–117, Jan. 2015.
+[52] Y. LeCun, Y. Bengio, and G. Hinton, “Deep learning,” Nature, vol. 521,
+pp. 436–444, May 2015.
+[53] C. F. Higham, R. Murray-Smith, M. J. Padgett, and M. P. Edgar,
+“Deep learning for real-time single-pixel video,” Sci. Rep., vol. 8, no. 1,
+Feb. 2018, Art. no. 2369.
+[54] S.-I. Horikawa, T. Furuhashi, and Y. Uchikawa, “On fuzzy mod-
+eling using fuzzy neural networks with the back-propagation algo-
+rithm,” IEEE Trans. Neural Netw., vol. 3, no. 5, pp. 801–806,
+Sep. 1992.
+[55] R. Hecht-Nielsen, “Theory of the backpropagation neural network,” in
+Neural Networks for Perception. New York, NY, USA: Academic, 1992,
+pp. 65–93.
+Jin Li was born in 1984. He received the Ph.D.
+degree from the University of Chinese Academy of
+Sciences in 2013. He is currently a Post-Doctoral
+Fellow with the Department of Engineering, Uni-
+versity of Cambridge. His research interests include
+optical cameras, optical sensors, optical measure-
+ments, image processing, holography, and 3D dis-
+play.
+Zilong Liu received the Ph.D. degree from the
+Beijing Institute of Technology in 2013. He is cur-
+rently an Associate Professor with the Division of
+Optics, National Institute of Metrology, China. His
+major interests include optical measurements, optical
+cameras, and optical metrology.
+Authorized licensed use limited to: BEIHANG UNIVERSITY. Downloaded on August 19,2026 at 05:42:26 UTC from IEEE Xplore.  Restrictions apply. 

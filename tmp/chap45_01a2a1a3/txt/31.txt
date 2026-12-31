@@ -1,0 +1,1034 @@
+An effective detection algorithm for small UAV based on lightweight 
+You-Only-Look-Once (YOLOv4-L) approach
+Guoning Li a, Jianghao Cheng b
+, Yanyan Liu b, Jin Li c,*, Zengming Lv a, Qiang Li a
+a Chinese Academy of Sciences, Changchun Institute of Optics, Fine Mechanics and Physics, Chinese Academy of Sciences, Changchun 130033, China
+b Changchun University Science and Technology, Department of Electronics and Information Engineering, Changchun University Science and Technology, Jilin 130022, 
+China
+c Beihang University, School of Instrumentation and Optoelectronic Engineering, Beihang University, Beijing 100191, China
+H I G H L I G H T S
+• Ghost-Yolov4 algorithm is utilized to improve the detection of UAVs in multiple scenarios.
+• Squeeze-excitation attention mechanism enhances the features of the texture feature.
+• Ghost module is used to replace the common convolution in CSPdarknet53.
+A R T I C L E I N F O
+Keywords:
+Small UAV
+Ghost module
+Redundant feature map
+Attention mechanism
+Virtual-Real combination
+Transfer learning
+A B S T R A C T
+The control and monitoring of small Unmanned Aerial Vehicles (UAV) plays a crucial role in national defense and 
+security. However, due to their compact size and high mobility, the detection of small UAV across diverse 
+scenarios remains a significant challenge. To address this issue, this study proposes an improved detection al­
+gorithm tailored for small UAV. The model is initially trained on a virtual dataset, and the learned parameters are 
+transferred to real-world data through a transfer learning framework. To optimize anchor box generation, 
+clustering analysis is performed on bounding box dimensions, resulting in anchor boxes with appropriate scales 
+and aspect ratios. Furthermore, the Ghost module is introduced to replace conventional convolutions in 
+CSPDarknet53, enhancing feature extraction efficiency. An Efficient Channel Attention (ECA) mechanism is also 
+incorporated to strengthen output feature representations and improve the capture of texture details critical for 
+small target detection. Through experiments, the proposed algorithm can achieve the mAP0.5 of 82.2 %. 
+Experimental results demonstrate the effectiveness of the proposed small UAV detection method.
+1. Introduction
+With the rapid advancement of science and technology, the un­
+manned aerial vehicle (UAV) industry has experienced significant 
+growth in both technological maturity and production scale [1]. The 
+reduction in manufacturing costs and the expansion of application do­
+mains have facilitated the widespread deployment of UAVs in various 
+fields, including agricultural spraying, aerial photography, civil sur­
+veillance, and environmental monitoring. Despite these benefits, the 
+increasing prevalence of UAVs has also introduced considerable security 
+concerns. Unauthorized flights, illegal transport, and reconnaissance 
+missions conducted by UAVs pose substantial threats to public safety 
+and national security.
+However, detecting small UAVs remains a technically demanding 
+task due to their compact size, high mobility, and complex flight dy­
+namics. These characteristics make them difficult to distinguish from 
+background clutter, especially in diverse and cluttered environments. 
+Therefore, developing robust, efficient, and real-time UAV detection 
+algorithms is crucial for addressing these challenges and enabling 
+effective UAV monitoring and response systems.
+At present, detection algorithms represented by deep learning [2–4]
+have a large market share, which can be divided into two main cate­
+gories. One type is the one-stage algorithm YOLO series [5] and Single 
+Shot MultiBox Detector (SSD) [6], whose idea is based on target 
+* Corresponding author.
+E-mail addresses: liguoning@ciomp.ac.cn (G. Li), 2020100813@mails.cust.edu.cn (J. Cheng), liuyy306@163.com (Y. Liu), jl11269@buaa.edu.cn (J. Li), lzm232@ 
+163.com (Z. Lv), qiang.10.li@ciomp.ac.cn (Q. Li). 
+Contents lists available at ScienceDirect
+Applied Soft Computing
+journal homepage: www.elsevier.com/locate/asoc
+https://doi.org/10.1016/j.asoc.2025.113841
+Received 12 October 2023; Received in revised form 30 July 2025; Accepted 22 August 2025  
+Applied Soft Computing Journal 184 (2025) 113841 
+Available online 2 September 2025 
+1568-4946/© 2025 Elsevier B.V. All rights are reserved, including those for text and data mining, AI training, and similar technologies. 
+regression detection and can directly predict the category and location 
+information of different detection objects. The other type is the 
+two-stage detection algorithm Faster R-CNN series [7,8], which is based 
+on regional regression detection. Many candidate boxes are generated, 
+and the candidate boxes are classified and returned. Although the 
+two-stage detection result is pleasing, the detection speed is very slow.
+Given the rapid progress in computer vision, extensive research has 
+been conducted on UAV detection algorithms. Hu et al. [9] introduced 
+the YOLOv3-based algorithm into UAV target detection. They used the 
+last four scale feature maps to predict object bounding boxes and 
+calculated the UAV size on these feature maps based on input data, 
+adjusting the number of anchor frames accordingly. This method ach­
+ieves higher detection accuracy and obtains a more accurate UAV 
+bounding box. Zhai et al. [10] enhanced the detection of small targets by 
+adding multi-scale prediction. Dadrass Javan, F et al. [11] improved the 
+YOLOv4 network by altering the number of convolution layers, 
+extracting more accurate and detailed semantic features, and achieving 
+better performance on the same drone dataset compared to the baseline 
+model. For the detection of small UAVs, Delleji et al. [12] proposed an 
+instance enhancement strategy, added a shallow layer, performed 
+hyperparameter tuning operations on YOLOv5, and established the 
+corresponding UAV data set to verify the improved algorithm’s effec­
+tiveness. Zhu et al. [13] proposed an enhanced YOLOv5 UAV aerial 
+image detection model by adding a detection head, incorporating a 
+transformer detection head instead of the original, and integrating a 
+convolutional block attention model to identify attention areas in dense 
+scenes. To intuitively compare the characteristics and differences of 
+existing UAV detection methods, Table 1 summarizes the core infor­
+mation of relevant studies.
+In current research, many researchers prioritize either high accuracy 
+or small model size, neglecting the importance of maintaining a high 
+frame rate (FPS) while balancing both model size and accuracy. And 
+algorithm deployment [14] faces considerable challenges. Hence, this 
+study aims to develop a model that balances high accuracy, compact 
+size, and FPS performance.
+This study adopts YOLOv4 [15] algorithm as the theme for 
+Table 1 
+Comparison and analysis of existing UAV detection methods.
+Authors
+Detection 
+Approach
+Objectives
+Advantages
+Limitations
+Hu et al. 
+[9]
+Based on 
+YOLOv3, multi- 
+scale feature map 
+prediction
+Improve UAV 
+detection 
+accuracy and 
+optimize 
+bounding box 
+prediction
+High 
+detection 
+accuracy with 
+more precise 
+bounding 
+boxes
+Did not focus 
+on optimizing 
+small target 
+detection; 
+model 
+complexity 
+not reduced
+Zhai 
+et al. 
+[10]
+Improved 
+algorithm with 
+added multi-scale 
+prediction
+Enhance 
+small target 
+detection 
+capabili
+Improved 
+performance 
+in small target 
+detection
+No mention of 
+optimization 
+for model 
+speed or 
+parameters
+Dadrass 
+et al. 
+[11]
+Improved 
+YOLOv4 with 
+adjusted number 
+of convolutional 
+layers
+Extract more 
+accurate 
+semantic 
+features and 
+enhance 
+detection 
+performance
+Better 
+semantic 
+feature 
+extraction; 
+good 
+performance 
+on specific 
+datasets
+Failed to 
+address data 
+scarcity; 
+limited 
+applicability 
+in scenarios
+Delleji 
+et al. 
+[12]
+Based on 
+YOLOv5, with 
+instance 
+enhancement and 
+hyperparameter 
+tuning
+Optimize 
+small UAV 
+detection and 
+verify 
+algorithm 
+effectiveness
+Designed for 
+small UAVs 
+with 
+dedicated 
+dataset 
+validation
+Only 
+improved 
+based on 
+YOLOv5; no 
+integration of 
+lightweight 
+modules
+Zhu et al. 
+[13]
+Enhanced 
+YOLOv5 with 
+added detection 
+head and 
+attention 
+mechanism
+Improve UAV 
+detection 
+capability in 
+dense scenes
+Excels in 
+dense scenes; 
+attention 
+mechanism 
+focuses on key 
+regions
+Potential 
+increase in 
+model 
+complexity; 
+unclear real- 
+time 
+performance
+Fig. 1. YOLOv4 Network structure diagram.
+G. Li et al.                                                                                                                                                                                                                                        
+Applied Soft Computing 184 (2025) 113841 
+2 
+improvement to achieve effective detection of UAV. The model weights 
+are significantly reduced, which also lays a foundation for subsequent 
+model deployment. Compared with existing methods, this study inno­
+vatively integrates the Ghost module [16] with the ECA attention 
+mechanism. This integration reduces model complexity while ensuring 
+the ability to extract features of small objects, thus breaking the 
+contradiction between lightweighting and high performance. This study 
+proposes a two-stage framework for UAV detection, which involves 
+pre-training with a virtual dataset and transfer learning in real-world 
+scenarios. This approach effectively addresses the challenge of scarce 
+UAV data and provides a new paradigm for object detection in 
+low-resource settings.
+This paper’s key contributions can be summarized as follows: 
+●The development of the YOLOv4-L architecture introduces a dy­
+namic feature reuse mechanism through Ghost module integration, 
+which effectively reduces convolutional parameters and preserves 
+multi-scale feature extraction capabilities.
+● The study employs attention mechanism to extract features of UAVs 
+in different scenarios and use the transfer learning method 
+combining virtual-real for training.
+● The proposed model achieves a 50 % reduction in training duration 
+with 58.25 % fewer model parameters, while attaining 4.8 % higher 
+detection accuracy and real-time inference speed of 50 FPS.
+2. Materials and methods
+2.1. YOLOv4
+The YOLOv1 demonstrates notable speed advantages but lacks pre­
+cision. YOLOv2 introduces anchor box mechanisms and adopts the 
+Darknet19 network, enabling preliminary multi-scale detection. 
+YOLOv3 [17] incorporates residual structures inspired by ResNet to 
+construct the Darknet53 network, markedly improving small object 
+detection. Subsequent YOLOv4 optimizes the network architecture by 
+introducing the Cross Stage Partial Network (CSP) module, refining it 
+into CSPDarknet53, effectively reducing model complexity while 
+maintaining accuracy.
+The features of YOLOv4 include Mosaic data enhancement, Cross 
+mini-Batch Normalization (CmBN) and Self-Adversarial Training (SAT) 
+in the input part. After adding CSP structure to the backbone feature 
+extraction network, the problem of information duplication in the 
+backbone network can be solved, especially in the gradient optimization 
+process of some large neural networks, which can greatly reduce the 
+parameter number of the model. Moreover, Spatial Pyramid Pooling 
+(SPP) [18] structure is added to expand the acceptance domain, realize 
+local and global feature fusion, and enrich the feature information. 
+Feature Pyramid Network (FPN) [19] and Pyramid Attention Network 
+(PAN) [20] structure are added to the Neck part of YOLOv4, and its 
+specific structure is shown in Fig. 1.
+This study selects the YOLOv4 algorithm as the baseline for 
+enhancement. An effective dataset specifically targeting small UAVs is 
+constructed to support the training process. An improved transfer 
+learning approach is adopted, wherein the model undergoes pre-training 
+using virtual data. To determine optimal anchor box types and sizes for 
+the real dataset, k-means clustering is applied to the annotation data. 
+The pretrained weights derived from virtual data are subsequently fine- 
+tuned using the real dataset. To reduce the generation of redundant 
+feature maps and improve computational efficiency, the Ghost module is 
+employed in place of the original 3 × 3 convolutional kernels in the 
+CSPDarknet53 backbone. Furthermore, the ECA mechanism is inte­
+grated to strengthen the representation of salient target features.
+2.2. Virtual-reality UAV dataset
+The flight environment of UAV is very variable and complex, 
+moreover, common datasets such as MS COCO, PASCAL VOC [21], and 
+ImageNet [22] rarely contain small UAV targets. The study adopts the 
+virtual dataset organized in the paper [23]. The dataset is Sim DRONE, a 
+massive realistic simulation dataset generated by AirSim, which can 
+simulate many complex scenes very conveniently. It contains 29,568 
+images. The resolution is uniformly 1280 × 720 pixels. The size range of 
+UAV targets is 10–50 pixels. The annotation format is YOLO format.
+The study incorporates real-world drone data into training datasets 
+to ensure the detection capability of the model in real-world scenarios. 
+In the real-world dataset, the public Kaggle dataset contains 4236 im­
+ages with a resolution ranging from 800 × 600–1920 × 1080. The 
+target sizes range from 20 to 80 pixels, and the annotation format is 
+YOLO. The self-collected dataset includes 1452 images with a resolution 
+ranging from 1024 × 768–1920 × 1080. The target sizes range from 15 
+to 60 pixels, with annotations in YOLO format. Given that this study 
+adopts a virtual-real fusion dataset construction strategy, to facilitate the 
+Table 2 
+Attributes of virtual and real UAV datasets.
+Dataset Type
+Number of Images
+Resolution Range
+Target Size (pixels)
+Annotation Format
+Data Source
+Virtual Dataset
+29,568
+1280 × 720
+10–50
+YOLO format
+Sim DRONE [23]
+Real Dataset
+4236
+800 × 600–1920 × 1080
+20–80
+YOLO format
+Kaggle Public Dataset
+Real Dataset
+1452
+1024 × 768–1920 × 1080
+15–60
+YOLO format
+Self-collected
+Total Dataset
+35,256
+640 × 640
+10–80
+YOLO format
+-
+Fig. 2. Virtual and Real datasets.
+G. Li et al.                                                                                                                                                                                                                                        
+Applied Soft Computing 184 (2025) 113841 
+3 
+comparison of the characteristics of data from different sources, Table 2
+details the various attribute parameters of the virtual dataset, real sub- 
+datasets, and the fused total dataset.
+To enhance model training stability, preprocessing operations were 
+performed on the fused dataset. All images were uniformly scaled to 
+640 × 640 pixels using the bilinear interpolation method to avoid target 
+deformation. Data augmentation was conducted, including geometric 
+transformations such as random horizontal flipping, random rotation, 
+and random cropping; random adjustments of brightness, contrast, and 
+saturation to simulate different lighting conditions; and addition of 
+Gaussian noise and random blurring to improve the model’s anti- 
+interference ability. The dataset was randomly divided into training 
+set, validation set, and test set in a ratio of 7:2:1, ensuring that the scene 
+distribution and target size ratio of each subset are consistent and 
+avoiding overlap between training and test samples. The specific image 
+is shown at Fig. 2.
+2.3. Transfer learning methods improvement
+UAVs vary greatly in appearance, size, and color. Moreover, during 
+the flight, their postures are constantly changing. This requires the 
+detection model to have strong robustness, enabling it to adapt to 
+diverse appearance and posture changes of UAVs and accurately identify 
+the targets. To enhance the robustness of the model, a large-scale and 
+high-quality UAV detection dataset is required. However, such datasets 
+are extremely scarce. Under such circumstances, the application of 
+transfer learning can alleviate this problem.
+In the field of UAV detection, the "virtual-real combination" 
+approach in transfer learning has demonstrated unique advantages. 
+Traditional data augmentation techniques can only increase data 
+diversity through sample perturbation but are unable to generate real­
+istic motion trajectories. Meanwhile, domain adaptation methods rely 
+on large amounts of unlabeled data, which can easily introduce feature 
+noise. In contrast, the virtual-to-real strategy constructs high-fidelity 
+synthetic datasets using virtual engines to accurately simulate the 
+texture features of UAVs. This addresses the challenge of high real-data 
+acquisition costs and difficult labeling.
+Transfer learning refers to applying the knowledge or models learned 
+from one task to another related but different task, thus accelerating the 
+learning process of the new task and reducing the dependence on large- 
+scale data. In the field of deep learning, there are certain commonalities 
+among many tasks. Transfer learning precisely makes use of these 
+commonalities to enhance the performance and efficiency of models.
+The data used in training (assuming distribution P) and the data used 
+in verification (assuming distribution Q) have similar distributions (that 
+is, P = Q), but it is difficult to satisfy this assumption in practice, that is, 
+the data has different distributions (P ∕= Q). The emergence of transfer 
+learning alleviates this dilemma. In general, the data of the source 
+domain is easily accessible, and the attributes are subject to human 
+intervention. By contrast, data on target domains is scarce, especially on 
+small targets associated with drones. Therefore, transfer learning can 
+effectively make use of the rich data in the source domain to make up for 
+the sparse data in the target domain, to train the model suitable for the 
+target domain. At present, transfer learning has been applied to activity 
+recognition [24], visual classification [25] and other fields. For target 
+detection, Zhong et al. [26] use transfer learning method to train deep 
+convolutional neural network for aircraft detection on limited samples. 
+M.Nalamati et al. [27] and D.T. Wei Xun et al. [28] also use transfer 
+learning to reduce the demand for real-world data.
+Transfer learning is introduced in this paper to improve the detection 
+performance of UAVs in the real dataset by transferring the basic fea­
+tures of UAVs learned from the simulated dataset. At the same time, the 
+convergence rate of the model can be accelerated. As shown in Fig. 3, the 
+specific method is to conduct training on the virtual dataset. The model 
+uses the weights obtained from the training on the virtual dataset as the 
+pre-training weights of the real dataset. In this way, the learning part of 
+the basic features of the UAV can be directly skipped on the real dataset, 
+and more time can be spent on learning the responsible features in the 
+real scene. This can effectively accelerate the convergence rate of the 
+model, improve the generalization ability.
+2.4. Cluster analysis improvement
+Considering the complex characteristics of the targets in drone 
+detection, the difficulties in data acquisition, and the background 
+interference, clustering analysis [29], by clustering the features of drone 
+image data, can discover the potential patterns in the data and divide the 
+Fig. 3. Transfer learning model combining virtuality and reality.
+Fig. 4. k-means Clustering scatter plot.
+G. Li et al.                                                                                                                                                                                                                                        
+Applied Soft Computing 184 (2025) 113841 
+4 
+sets of similar data points, providing the model with a more targeted 
+initial anchor box setting, thus improving the detection accuracy of the 
+model.
+The k-means method divides data points into different clusters, 
+maximizing the similarity of data points within a cluster and minimizing 
+the similarity between clusters. Traditional anchor box settings are fixed 
+values based on experience. This approach can‘t adapt to the small target 
+size distribution. However, the k-means method can cluster the sizes of 
+the real bounding boxes of many targets in the dataset and obtain a set of 
+Table 3 
+Data processing of anchor box.
+Small
+Medium
+Large
+X
+Y
+X
+Y
+X
+Y
+Theoretical anchor box
+14.3
+4.55
+18.85
+5.85
+19.5
+9.1
+14.95
+5.85
+16.9
+7.8
+18.2
+11.7
+13.65
+7.8
+20.8
+7.15
+20.8
+14.3
+Fig. 5. Valid anchor frame and true receptive field.
+Fig. 6. An illustration of the convolutional layer and the proposed Ghost module for outputting the same number of feature maps. Φ represents the cheap operation.
+Fig. 7. Ghost Bottleneck Schematic diagram.
+Fig. 8. ECA attention mechanism structure diagram.
+Table 4 
+Experimental configuration.
+Component
+Model
+operating system
+Ubuntu 20.04
+CPU
+Intel Core i5-12400f, 16G DDR4 memory
+GPU
+Nvidia GeForce GTX 3060, 12G display memories
+Deep learning 
+framework
+Pytorch 1.9.0, Torchvision0.10.0，CUDA 11.1, and 
+CUDNN 8.0.5.
+G. Li et al.                                                                                                                                                                                                                                        
+Applied Soft Computing 184 (2025) 113841 
+5 
+anchor boxes that are more in line with the target size distribution in the 
+dataset.
+Accurate anchor boxes are critical for small target detection because 
+they directly influence the model’s ability to localize and recognize 
+small objects. If the scale or aspect ratio of the anchor boxes does not 
+match the targets, deviations in Intersection over Union (IoU) calcula­
+tions will occur, leading to missed detections or false positives. The 
+study uses the height and width of the target truth box in the dataset as 
+inputs for the k-means clustering model. After k-means, some cluster 
+centers are obtained. The coordinates of each cluster center are the 
+width and height of a prior box. By analyzing the width and height 
+distribution of ground truth bounding boxes (as shown in Fig. 4), the 
+nine anchor boxes encompass most target instances. Therefore, the study 
+adopts nine anchor boxes. Anchor boxes are detection boxes set for the 
+target before model training.
+The study calculates the mean value of nine anchor boxes for the 
+dataset. Its size is as shown in Table 3.
+By conducting clustering analysis on the dataset label files, the model 
+can better predict the targets during the training process. Because the 
+UAV target is very small, if calculated according to the theoretical 
+method, the delineation range of its anchor frame will be much larger 
+than its real delineation range. This delineation range applies to the 
+receptive field of the target. The influence of target characteristic in­
+formation within the receptive field on the output demonstrates 
+Gaussian distribution characteristics in theoretical analysis. Therefore, 
+cluster analysis is used to analyze the appropriate size of the anchor 
+frame. It can promote the model to control the effective features in 
+receptive field (Fig. 5).
+2.5. Ghost module improvement
+The feature mappings of many feature channels in standard convo­
+lution are very similar. The features extracted from the standard 
+convolution are somewhat repetitive. Therefore, a complete convolution 
+operation is not required to obtain the desired eigenmap. The Ghost 
+module (see Fig. 6) uses standard convolution to obtain a partial feature 
+map and generates more feature maps through linear operations. The 
+two groups of feature maps are combined according to the specified size 
+to obtain more feature maps with fewer parameters and calculations.
+Traditional CNN structures usually use many floating-point opera­
+tions to achieve ideal accuracy. For example, MobileNet [30-33] and 
+ShuffleNet [34,35] and other lightweight models have reduced the 
+floating point computation, but the redundant feature graphs generated 
+by convolution have not been effectively processed. Ghost convolutional 
+module passes through a 1 × 1 convolution operation to generate some 
+basic original feature graph, and feature maps undergo those linear 
+transformation (Φ1, Φ2, …, Φk), to get another part of the redundant 
+feature map. The original and transformed features are concatenated 
+through channel dimension fusion, thereby achieving efficient channel 
+expansion. This method of obtaining redundant feature graphs by linear 
+operation can generate those redundant feature graphs with less cost 
+than ordinary convolution. In this way, the total number of parameters 
+Table 5 
+Results of the ablation experiment.
+Algorithm
+TR 
+(Transfer 
+learning)
+K(k- 
+means)
+Ghost
+ECA
+mAP@0.5 
+(↑)
+Weight 
+(↓)
+YOLOv4
+x
+x
+x
+x
+0.774
+101.8
+YOLOv4- 
+TR
+√
+x
+x
+x
+0.785
+127
+YOLOv4- 
+TR-K
+√
+√
+x
+x
+0.794
+127
+YOLOv4- 
+TR-K- 
+Ghost
+√
+√
+√
+x
+0.808
+42.4
+YOLOv4-L
+√
+√
+√
+√
+0.822
+42.5
+Table 6 
+Results of comparative experiments.
+Algorithm
+P
+R
+mAP@0.5(↑)
+RT-DETR-L [37]
+0.717
+0.927
+0.785
+YOLOv11n [38]
+0.70
+0.928
+0.793
+Faster R-CNN [8]
+0.842
+0.814
+0.764
+FCOS [39]
+0.831
+0.794
+0.777
+YOLOv5n [40]
+0.85
+0.812
+0.789
+YOLOv4 [15]
+0.826
+0.757
+0.774
+YOLOv4-L
+0.861
+0.843
+0.822
+Fig. 9. Comparison of the detection results of each model: Comparison of detection results. (a) the original images (b) the YOLOv4 detection results (c) the YOLOv4- 
+TR-K detection results (d) the YOLOv4-TR-K-Ghost detection results (e) the YOLOv4-L detection results.
+G. Li et al.                                                                                                                                                                                                                                        
+Applied Soft Computing 184 (2025) 113841 
+6 
+is reduced to simplify the model.
+The operation of Ghost module is divided into three parts. The first 
+part is an ordinary convolution operation, but we do not set large 
+channels. The number of output channels after passing through the first 
+layer is m (m < n), n is the number of final output feature channels.
+The second part is a group convolution operation, but if viewed from 
+the whole, Ghost module is a depth separable convolution operation, 
+because the depth of the separable convolution is a two-step operation, 
+and the group convolution is a convolution, and the group convolution 
+results are spliced. Through the operation of the second part, the 
+following half of the Output feature diagram can be obtained.
+The third part of identity is to superposition the feature graph with 
+the number of channels n
+s obtained by the convolution of the first part 
+and the feature graph with the number of channels m × (s −1) obtained 
+by the group convolution of the second part.
+The principle is the number of output channels is n, and the number 
+of channels after convolution through the first part is m, 
+m = n
+s.
+(1) 
+The exit channel obtained from the second part is m × (s −1). 
+Through the third step Identity, add the feature graphs obtained from 
+the previous two parts according to the number of channels (dim=1), so 
+that the Output feature graph is getted and the number of channels is 
+Fig. 10. Training curve comparison diagram.
+G. Li et al.                                                                                                                                                                                                                                        
+Applied Soft Computing 184 (2025) 113841 
+7 
+channel = m + m × (s −1) = n
+s + m × (s −1) = n
+s + n
+s × s −n
+s = n.
+(2) 
+By calculating the number of output channels or n, the Ghost module 
+has a good acceleration effect compared to traditional convolutional 
+kernels. The specific acceleration ratio is calculated as follows: 
+rs =
+n × hʹ × wʹ × c × r × r
+n
+s × hʹ × wʹ × c × r × r + (s −1) × n
+s × hʹ × wʹ × d × d
+(3) 
+=
+c × r × r
+1
+s × c × r × r + s −1
+s
+d × d
+≈
+s × c
+s + c −1 ≈s,
+(4) 
+where the number of output feature graphs is n, c represents the number 
+of input channels, h and w represent the height and width of input 
+feature graphs respectively, and the size of ordinary convolution kernel 
+is r × r, the size of the convolution kernel for performing a linear 
+transformation is d × d, rs is the theoretical acceleration ratio, rc is the 
+parameter compression ratio, assuming r = d, s≪c.
+At the same time, the Ghost Bottleneck module does feature 
+extraction in two situations. For example, when the Bottleneck of Ghost 
+Bottleneck is 1, expansion layer will be specified as the first Ghost 
+module. The second Ghost module reduces the number of channels that 
+match the shortcut branch. In the second case, when the Ghost Bottle­
+neck step is 2, a deep convolution layer of step 2 is added between the 
+two Ghost modules. The model integrates two Ghost convolutional 
+modules to achieve spatial compression along both width and height 
+dimensions. CSPGhost module is a bottleneck formed by combining 
+Ghost Bottleneck with the CSP module, as shown in Fig. 7. Using 
+CSPGhost module to replace the CSP module in the network, in the 
+realization of lightweight network at the same time, reduce the model 
+parameters, to ensure the detection accuracy of the network.
+2.6. ECA attention mechanism improvement
+Attention mechanism [36] is a derivative mechanism based on 
+human vision. Its purpose is to enable neural networks to focus on 
+critical features and suppress irrelevant interference through dynamic 
+weight allocation when processing sequential or spatial data. For 
+example, there is a big difference between the real receptive field and 
+the theoretical receptive field in the target receptive field area, but only 
+the theoretical receptive field is the most important part, so using 
+attention mechanism can effectively reallocate resources reasonably. At 
+the same time, the attention mechanism has the feature of plug and play, 
+which will not damage the integrity of the network structure.
+The Squeeze-and-Excitation (SE) attention mechanism enhances 
+feature representation by adaptively recalibrating channel-wise feature 
+responses through learnable weight matrices. Compared with SE 
+attention, the enhanced Efficient Channel Attention (ECA) can reduce 
+the complexity of the model to some extent and reduce some unnec­
+essary computing resource expenses. Moreover, its internal convolution 
+operation can dynamically adjust the required convolution kernel size 
+according to the number of input channels, so that the model can process 
+the target features more efficiently. Building upon this foundation, the 
+study implements ECA module for UAV small target detection. Fig. 8
+shows the ECA attention mechanism. Specifically, global average pool­
+ing (GAP) is performed on the input feature map, and 1 × 1 × C is ob­
+tained by using 1 × 1 convolution kernel for feature learning on the 
+compressed channel. After learning channel attention, the original 
+feature map is fused with feature map 1 × 1 × C to output a feature map 
+with channel attention.
+3. Experimental results
+3.1. Experimental preparation
+This experiment uses the Ubuntu 20.04 operating system; CPU is 
+Intel Core i5–12400f, 16G DDR4 memory; GPU is Nvidia GeForce GTX 
+3060, 12G display memories; Deep learning framework is Pytorch 1.9.0, 
+Torchvision0.10.0, CUDA 11.1, and CUDNN 8.0.5. The detailed exper­
+imental configuration is presented in Table 4.
+3.2. Ablation experiment
+Since the improved pre-training method is adopted in this experi­
+ment, the basic features are learned on the virtual dataset. Therefore, 
+only a few training times are required when training on the real dataset. 
+Therefore, 600 rounds of training on the virtual dataset and 300 rounds 
+of training on the real dataset are required in this paper.
+To verify the accuracy of the improved algorithm in this paper, 
+several models of YOLOv4-TR, YOLOv4-TR-K, YOLOv4-TR-K-Ghost and 
+YOLOv4-L need to be constructed for experiments. Among them, 
+YOLOv4-TR, based on YOLOv4, uses the improved transfer learning 
+method and adds the weight of virtual dataset for training. YOLOv4-TR- 
+K added cluster analysis method to YOLOv4-TR. YOLOv4-TR-K-Ghost 
+improves the CSP module in the feature network to CSPGhost module 
+based on YOLOv4-TR-K. Based on YOLOv4-TR-K, YOLOv4-L adds ECA 
+attention mechanism. This paper adopts the evaluation index system of 
+coco. The paper uses the mean Average Precision at a 0.5 IoU threshold 
+(mAP@0.5) as the evaluation metric. The specific training results are 
+shown in Table 5.
+From Table 5, the detection accuracy is improved. From the evalu­
+ation indicators, when using transfer learning, the algorithm’s perfor­
+mance shows a 1.1 % improvement on mAP@0.5, reaching 78.5 %. But 
+the model parameters also increase by 25.2 M. After adding the k-means 
+method, the algorithm’s performance shows a 1.1 % improvement on 
+mAP@0.5. The increased number of model parameters can be ignored. 
+After joining the ECA attention mechanism, the algorithm’s perfor­
+mance reaches 79.4 % on mAP@0.5, reflecting the ability of attention to 
+extract drone targets. After joining the Ghost module, the algorithm’s 
+performance shows a 1.1 % improvement on mAP@0.5. The model 
+parameters are reduced by 84.6 M.
+By analyzing the experimental results, the study concludes that 
+transfer learning enables the model to pre-train on simulated datasets to 
+extract foundational UAV features, followed by fine-tuning on real- 
+world data to adapt to target distributions. This approach increases 
+detection accuracy, albeit with an increase in model size. The k-means 
+clustering optimizes anchor box dimensions to better align with real- 
+world target distributions, improving IoU matching between anchor 
+boxes and ground-truth targets. The ECA attention mechanism employs 
+lightweight 1D convolution to dynamically emphasize UAV-related 
+feature channels and suppress complex background interference. The 
+Ghost module reduces computational complexity by generating partial 
+feature maps through standard convolutions and expanding them via 
+linear transformations.
+3.3. Comparative experiment
+To verify the advantages of the improved YOLOv4 algorithm 
+compared to other algorithms mAP@0.5 In terms of model volume, a 
+comparison was made with the common one-stage algorithm YOLOv5n 
+and YOLOv11n, two-stage algorithm Faster R-CNN, anchor free box 
+algorithm FCOS, and RT-DETR-L. The results are listed in Table 6. In 
+terms of mAP@0.5, YOLOv4-L is best among all algorithms. The pro­
+posed model demonstrates a 5.8 % mAP@0.5 improvement over Faster 
+R-CNN. At the same time, the model establishes a 2.9 mAP@0.5 
+advantage over the second-best competitor. This reflects excellent 
+detection capabilities of YOLOv4-L.
+G. Li et al.                                                                                                                                                                                                                                        
+Applied Soft Computing 184 (2025) 113841 
+8 
+3.4. Visual analysis
+In order to systematically evaluate the robustness of the algorithm in 
+complex environments, typical scenes in sunny, sandy, cloudy, and 
+dense buildings are selected in this study, and the original data is 
+visualized as shown in Fig. 9(a).YOLOv4 detects the objects in all the 
+scenarios except for the missed detection in cloudy scenarios, but the 
+target confidence level is generally lower than 0.65, as shown in Fig. 9
+(b).With the gradual improvement of YOLOv4, the detection effect of the 
+algorithm is gradually improved. The confidence level reaches 0.75, but 
+there are false detections, as shown in Fig. 9(c) and (d). When using the 
+algorithm proposed in this study for detection, all targets are detected 
+and no false detection occurs, as shown in Fig. 9(e). Experiments 
+demonstrate that the algorithm has excellent robustness in complex 
+environments.
+The training curve is shown in Fig. 10, showing the comparison 
+between the training process of the YOLOv4 model and the improved 
+YOLOv4-L model. From Fig. 10, the improved model trained for 300 
+rounds has better detection performance than the original model trained 
+for 600 rounds. The training effect of most of them is better than that of 
+YOLOv4 model, which is due to the "virtual-real combination" training 
+method, so that the model can still get good training effect in the 
+premise of the lack of real dataset.
+4. Conclusions
+The study proposes an improved YOLOv4-L algorithm to address the 
+issues of high threat, difficult detection, and lack of excellent drone 
+datasets for small targets in UAVs. Experimental results show that the 
+average accuracy of the improved algorithm on the real dataset is 
+4.76 % higher than that of the YOLOv4 algorithm, and the model size is 
+58.25 % lower. Under the premise that the weight of the model is less 
+than half of the original algorithm, it can effectively detect the small 
+target of the UAVs in different complex scenes, and the detection speed 
+can reach a maximum of 50FPS. But there is still room for improvement 
+of detection accuracy.
+The main contribution of the study is to adopt the "virtual and real 
+combination" transfer learning method, reduce the generation propor­
+tion of repeated feature maps in the network and reduce model pa­
+rameters by improving YOLOv4 algorithm. Because UAVs are small 
+targets, it is necessary to analyze and process anchor boxes. Through 
+cluster analysis, the type and size of the anchor box of small UAV targets 
+are customized. The attention mechanism is added to further improve 
+the detection ability of the model.
+The study still has several limitations. In environments with dense 
+building structures, the model is susceptible to interference from com­
+plex backgrounds, leading to reduced detection accuracy. Additionally, 
+the real-world dataset exhibits limited scenario coverage and lacks di­
+versity (e.g., variations in lighting, weather, and terrain), restricting the 
+model’s generalization capability. Meanwhile, equipment with higher 
+computing power is also conducive to the improvement of the model.
+Future research will focus on constructing UAV detection datasets 
+encompassing diverse geographic environments to enhance model 
+robustness in complex scenarios through multimodal data fusion. 
+Concurrently, adaptive detection modules tailored for dense urban en­
+vironments could be developed by integrating attention mechanisms 
+with noise filtering algorithms, effectively reducing false positive and 
+missed detection rates.
+CRediT authorship contribution statement
+Jin Li: Writing – review & editing, Supervision. Yanyan Liu: 
+Investigation, Data curation. Qiang Li: Software. Lv zengming: Re­
+sources. Guoning Li: Investigation, Conceptualization. Jianghao 
+Cheng: Writing – review & editing, Validation, Investigation.
+Funding
+Beijing Natural Science Foundation-Non-Consensus Innovation 
+Project (F251046); National Natural Science Fund for Excellent Young 
+Scientists Fund Program (KZ37124001).
+Declaration of Competing Interest
+The authors declare that they have no known competing financial 
+interests or personal relationships that could have appeared to influence 
+the work reported in this paper.
+Appendix
+Acronym list
+UAV
+Unmanned Aerial Vehicle
+YOLO
+You Only Look Once Detector
+SSD
+Single Shot MultiBox Detector
+CNN
+Convolutional Neural Network
+FPS
+Frames Per Second
+SE
+Squeeze-excitation attention mechanism
+ECA
+Efficient Channel Attention
+R-CNN
+Region-based Convolutional Neural Networks
+FPN
+Feature Pyramid Network
+PAN
+Pyramid Attention Network
+CmBN
+Cross mini-Batch Normalization
+SAT
+Self-Adversarial Training
+SPP
+Spatial Pyramid Pooling
+CSP
+Cross Stage Partial Network
+Data availability
+Data will be made available on request.
+References
+[1] Y. Kondratenko, I. Atamanyuk, I. Sidenko, G. Kondratenko, S. Sichevskyi, Machine 
+learning techniques for increasing efficiency of the robot’s sensor and control 
+information processing, Sensors 22 (3) (2022) 1062, https://doi.org/10.3390/ 
+s22031062.
+[2] Z. Zhang, Y. Cao, M. Ding, L. Zhuang, Z. Wang, Spatial and temporal context 
+information fusion based flying objects detection for autonomous sense and avoid. 
+2018 International Conference on Unmanned Aircraft Systems (ICUAS), IEEE, 
+2018, pp. 569–578, https://doi.org/10.1109/ICUAS.2018.8453295.
+[3] Z. Tong, L. Jieyu, D. Zhiqiang, UAV target detection based on RetinaNet. 2019 
+Chinese Control And Decision Conference (CCDC), IEEE, 2019, pp. 3342–3346, 
+https://doi.org/10.1109/CCDC.2019.8832517.
+[4] W. Zhao, Q. Zhang, H. Li, B. Li, J. Zhang, Low-altitude UAV detection method 
+based on one-staged detection framework. 2020 2nd International Conference on 
+Advances in Computer Technology, Information Science and Communications 
+(CTISC), IEEE, 2020, pp. 112–117, https://doi.org/10.1109/ 
+CTISC49998.2020.00026.
+[5] J. Redmon, S. Divvala, R. Girshick, A. Farhadi, You only look once: unified, real- 
+time object detection, Proceedings of the IEEE conference on computer vision and 
+pattern recognition (2016) 779–788, https://doi.org/10.1109/CVPR.2016.91.
+[6] Liu W., Anguelov D., Erhan D., Szegedy C., Reed S., Fu C.Y., Berg A.C.. Ssd: Single 
+shot multibox detector. InComputer Vision–ECCV 2016: 14th European 
+Conference, Amsterdam, The Netherlands, October 11–14, 2016, Proceedings, Part 
+I 14 2016 (pp. 21-37). Springer International Publishing. doi:10.1007/978-3-319- 
+46448-0_2.
+[7] R. Girshick, Fast r-cnn, Proceedings of the IEEE international conference on 
+computer vision (2015) 1440–1448.
+[8] S. Ren, K. He, R. Girshick, J. Sun, Faster r-cnn: towards real-time object detection 
+with region proposal networks, Adv. Neural Inf. Process. Syst. 28 (2015), https:// 
+doi.org/10.1109/TPAMI.2016.2577031.
+[9] Hu, Y.; Wu, X.; Zheng, G.; Liu, X. Object detection of UAV for anti-UAV based on 
+improved YOLO v3. In Proceedings of the 2019 Chinese Control Conference (CCC), 
+Guangzhou, China, 27–30 July 2019; pp. 8386–8390.
+[10] H. Zhai, Y. Zhang, Target detection of low-altitude uav based on improved yolov3 
+network, J. Robot 2022 (2022) 4065734.
+[11] F. Dadrass Javan, F. Samadzadegan, M. Gholamshahi, F. Ashatari Mahini, 
+A modified YOLOv4 deep learning network for vision-based UAV recognition, 
+Drones 6 (2022) 160.
+[12] T. Delleji, F. Slimeni, H. Fekih, A. Jarray, W. Boughanmi, A. Kallel, Z. Chtourou, An 
+upgraded-YOLO with object augmentation: mini-UAV detection under low- 
+G. Li et al.                                                                                                                                                                                                                                        
+Applied Soft Computing 184 (2025) 113841 
+9 
+visibility conditions by improving deep neural networks, Oper. Res. Forum 3 
+(2022) 60.
+[13] X. Zhu, S. Lyu, X. Wang, Q. Zhao, TPH-YOLOv5: improved YOLOv5 based on 
+transformer prediction head for object detection on drone-captured scenarios. 
+Proceedings of the IEEE/CVF International Conference on Computer Vision, 
+Montreal, BC, Canada, 2021, pp. 11–17, 2778–2788.
+[14] A.H. Ali, M.A. Mohammed, M.A. Ahmed, Character recognition by implementing 
+FPGA-based artificial neural network, Mesop. J. Comput. Sci. 2021 (2021) 13–17.
+[15] Bochkovskiy A., Wang C.Y., Liao H.Y. YOLOv4: Optimal speed and accuracy of 
+object detection. arxiv preprint arxiv:2004.10934. 2020 Apr 23. doi:10.48550/ 
+arXiv.2004.10934.
+[16] K. Han, Y. Wang, Q. Tian, J. Guo, C. Xu, C. Xu, Ghostnet: more features from cheap 
+operations, Proceedings of the IEEE/CVF conference on computer vision and 
+pattern recognition (2020) 1580–1589, https://doi.org/10.48550/ 
+arXiv.1911.11907.
+[17] Redmon J., Farhadi A. YOLOv3: An incremental improvement. arxiv preprint arxiv: 
+1804.02767. 2018 Apr 8. doi:10.48550/arXiv.1804.02767.
+[18] Z. Huang, J. Wang, X. Fu, T. Yu, Y. Guo, R. Wang, DC-SPP-YOLO: dense connection 
+and spatial pyramid pooling based YOLO for object detection, Inf. Sci. 522 (2020) 
+241–258, https://doi.org/10.1016/j.ins.2020.02.067.
+[19] T.Y. Lin, P. Doll´ar, R. Girshick, K. He, B. Hariharan, S. Belongie, Feature pyramid 
+networks for object detection, Proceedings of the IEEE conference on computer 
+vision and pattern recognition (2017) 2117–2125, https://doi.org/10.48550/ 
+arXiv.1612.03144.
+[20] S. Liu, L. Qi, H. Qin, J. Shi, J. Jia, Path aggregation network for instance 
+segmentation, Proceedings of the IEEE conference on computer vision and pattern 
+recognition (2018) 8759–8768, https://doi.org/10.48550/arXiv.1803.01534.
+[21] M. Everingham, S.A. Eslami, L. Van Gool, C.K. Williams, J. Winn, A. Zisserman, The 
+pascal visual object classes challenge: a retrospective, Int. J. Comput. Vis. 111 
+(2015) 98–136, https://doi.org/10.1007/s11263-014-0733-5.
+[22] J. Deng, W. Dong, R. Socher, L.J. Li, K. Li, L. Fei-Fei, Imagenet: a large-scale 
+hierarchical image database, 2009 IEEE conference on computer vision and pattern 
+recognition (2009) 248–255, https://doi.org/10.1109/CVPR.2009.5206848.
+[23] Rui C., Youwei G., Huafei Z., Hongyu J.. A comprehensive approach for UAV small 
+object detection with simulation-based transfer learning and adaptive fusion. 
+arXiv:2109.01800. 2021 Sep 4. doi:10.48550/arXiv.2109.01800.
+[24] D. Cook, K.D. Feuz, N.C. Krishnan, Transfer learning for activity recognition: a 
+survey, Knowl. Inf. Syst. 36 (2013) 537–556, https://doi.org/10.1007/s10115- 
+013-0665-3.
+[25] L. Shao, F. Zhu, X. Li, Transfer learning for visual categorization: a survey, IEEE 
+Trans. Neural Netw. Learn. Syst. 26 (5) (2014) 1019–1034, https://doi.org/ 
+10.1109/TNNLS.2014.2330900.
+[26] Z. Chen, T. Zhang, C. Ouyang, End-to-end airplane detection using transfer 
+learning in remote sensing images, Remote Sens. 10 (1) (2018) 139, https://doi. 
+org/10.3390/rs10010139.
+[27] M. Nalamati, A. Kapoor, M. Saqib, N. Sharma, M. Blumenstein, Drone detection in 
+long-range surveillance videos. 2019 16th IEEE International Conference on 
+Advanced Video and Signal Based Surveillance (AVSS), IEEE, 2019, pp. 1–6, 
+https://doi.org/10.1109/AVSS.2019.8909830.
+[28] D.T. Xun, Y.L. Lim, S. Srigrarom, Drone detection using YOLOv3 with transfer 
+learning on NVIDIA jetson TX2. 2021 Second International Symposium on 
+Instrumentation, Control, Artificial Intelligence, and Robotics (ICA-SYMP), IEEE, 
+2021, pp. 1–6, https://doi.org/10.1109/ICA-SYMP50206.2021.9358449.
+[29] J. Cheng, Y. Liu, G. Li, J. Li, J. Peng, J. Hong, An efficient detection approach for 
+unmanned aerial vehicle (UAV) small targets based on group convolution, Appl. 
+Sci. 12 (11) (2022) 5402, https://doi.org/10.3390/app12115402.
+[30] Howard A.G., Zhu M., Chen B., Kalenichenko D., Wang W., Weyand T., Andreetto 
+M., Adam H. Mobilenets: Efficient convolutional neural networks for mobile vision 
+applications. arxiv preprint arxiv:1704.04861. 2017 Apr 17. doi:10.48550/ 
+arXiv.1704.04861.
+[31] R. Liu, Y. Shi, C. Ji, M. Jia, A survey of sentiment analysis based on transfer 
+learning, IEEE Access 7 (2019) 85401–85412, https://doi.org/10.1109/ 
+ACCESS.2019.2925059.
+[32] M. Sandler, A. Howard, M. Zhu, A. Zhmoginov, L.C. Chen, Mobilenetv2: inverted 
+residuals and linear bottlenecks, Proceedings of the IEEE conference on computer 
+vision and pattern recognition (2018) 4510–4520, https://doi.org/10.48550/ 
+arXiv.1801.04381.
+[33] A. Howard, M. Sandler, G. Chu, L.C. Chen, B. Chen, M. Tan, W. Wang, Y. Zhu, 
+R. Pang, V. Vasudevan, Q.V. Le, Searching for mobilenetv3, Proceedings of the 
+IEEE/CVF international conference on computer vision (2019) 1314–1324, 
+https://doi.org/10.48550/arXiv.1905.02244.
+[34] X. Zhang, X. Zhou, M. Lin, J. Sun, Shufflenet: an extremely efficient convolutional 
+neural network for mobile devices, Proceedings of the IEEE conference on 
+computer vision and pattern recognition (2018) 6848–6856, https://doi.org/ 
+10.48550/arXiv.1707.01083.
+[35] N. Ma, X. Zhang, H.T. Zheng, J. Sun, Shufflenet v2: practical guidelines for efficient 
+cnn architecture design, Proceedings of the European conference on computer 
+vision (ECCV) (2018) 116–131, https://doi.org/10.48550/arXiv.1807.11164.
+[36] J. Hu, L. Shen, G. Sun, Squeeze-and-excitation networks, Proceedings of the IEEE 
+conference on computer vision and pattern recognition (2018) 7132–7141, 
+https://doi.org/10.48550/arXiv.1709.01507.
+[37] Y. Zhao, W. Lv, S. Xu, J. Wei, Q. Wang, Y. Liu, J. Chen, Detrs beat yolos on real- 
+time object detection, Proceedings of the IEEE/CVF conference on computer vision 
+and pattern recognition (2024) 16965–16974.
+[38] Khanam R., Hussain M. Yolov11: An overview of the key architectural 
+enhancements. arxiv preprint arxiv:2410.17725, 2024.
+[39] Z. Tian, C. Shen, H. Chen, T. He, Fcos: fully convolutional one-stage object 
+detection, Proceedings of the IEEE/CVF international conference on computer 
+vision (2019) 9627–9636.
+[40] G. Jocher, A. Stoken, J. Borovec, A. Chaurasia, L. Changyu, A. Hogan, J. Hajek, L. 
+Diaconu, Y. Kwon, Y. Defretinultralytics/yolov5: v5. 0-YOLOv5-P6 1280 models, 
+AWS, Supervise. ly and YouTube integrations. Zenodo. Zenodo. 2021.
+G. Li et al.                                                                                                                                                                                                                                        
+Applied Soft Computing 184 (2025) 113841 
+10 

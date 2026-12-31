@@ -1,0 +1,579 @@
+1
+Vol.:(0123456789)
+Scientific Reports | (2021) 11:13321 | https://doi.org/10.1038/s41598-021-92645-7
+www.nature.com/scientificreports
+Laser ablation of silicon withTHz 
+bursts of femtosecond pulses
+CaterinaGaudiuso1,2,6*, Pavel N.Terekhin3,6*, AnnalisaVolpe1,2, Stefan Nolte4,5, 
+Bärbel Rethfeld3 & AntonioAncona1,2
+In this work, we performed an experimental investigation supported by a theoretical analysis, to 
+improve knowledge on the laser ablation of silicon with THz bursts of femtosecond laser pulses. Laser 
+ablated craters have been created using 200 fs pulses at a wavelength of 1030 nm on silicon samples 
+systematically varying the burst features and comparing to the normal pulse mode (NPM). Using 
+bursts in general allowed reducing the thermal load to the material, however, at the expense of the 
+ablation rate. The higher the number of pulses in the bursts and the lower the intra-burst frequency, 
+the lower is the specific ablation rate. However, bursts at 2 THz led to a higher specific ablation 
+rate compared to NPM, in a narrow window of parameters. Theoretical investigations based on the 
+numerical solution of the density-dependent two temperature model revealed that lower lattice 
+temperatures are reached with more pulses and lower intra-burst frequencies, thus supporting the 
+experimental evidence of the lower thermal load in burst mode (BM). This is ascribed to the weaker 
+transient drop of reflectivity, which suggests that with bursts less energy is transferred from the laser 
+to the material. This also explains the trends of the specific ablation rates. Moreover, we found that 
+two-photon absorption plays a fundamental role during BM processing in the THz frequency range.
+Ultrafast laser micromachining is typically characterized by superior quality and control1–6
+, however, at the 
+expense of limited processing speed. In contrast, when fully exploiting the high repetition rates, pulse energies 
+and average powers available today from many commercial femtosecond or picosecond laser sources, micromachining is often characterized by poor quality of the machined parts. This is attributed to the creation of heat 
+cumulative effects that produce micro-cracks during the processing of brittle dielectric materials, like e.g. crystals 
+or ceramics, or resolidified melt layers and large heat affected zones in the case of metals or semiconductors. Burst 
+mode (BM) processing, i.e. using packets of laser pulses, has been proposed as a possible solution to reduce such 
+thermal side effects. In the last years, several research studies have investigated ultrafast laser ablation using bursts 
+with very different intra-burst pulse-to-pulse delays, from a few picoseconds7,8
+ to some microseconds9–12. BM 
+processing has been found to be beneficial for many applications like e.g. surface structuring13–16, multi-photon 
+absorption enhancement17, and laser milling9,10,18. Despite the recent advances, there are still open questions on 
+the physical mechanisms that come into play and influence the laser–matter interaction, when bursts of ultrashort 
+pulses are used instead of single pulses, the latter known as normal pulse mode (NPM) irradiation.
+Silicon has been one of the first and most investigated materials for BM processing19–22. Recently, it has been 
+shown that when laser milling silicon using bursts of 28 pulses at the intra-burst frequency of 154 MHz, a 2.1 
+times higher ablation efficiency can be achieved compared to the NPM case11. The authors ascribed this result 
+to the establishment of a thermal ablation regime, similarly to what happens when using nanosecond pulse 
+durations. However, their hypothesis has not been supported by any theoretical model. The same intra-burst 
+time delay range was experimentally investigated by Neuenschwander et al.23. They also reported on a general 
+enhancement of the maximum specific removal rate in BM processing, especially with a number of pulses in the 
+burst up to 8 at the intra-burst frequency of 84 MHz. Moreover, it was found that reducing the number of pulses 
+in the bursts to 2 and the intra-burst frequency down to 12 MHz the maximum specific removal rate decreases, 
+as well. The authors supported this result with calorimetric measurements that showed that the samples micromilled with a higher number of pulses in the bursts have better absorbance to laser radiation. However, a physical model explaining how the optical properties of a material may change upon irradiation with bursts of laser 
+OPEN
+1
+Department of Physics, University of Bari “Aldo Moro”, 70126 Bari, Italy. 2CNR-IFN UOS BARI, Via 
+Amendola 173, Bari, Italy. 3
+Department of Physics and Research Center OPTIMAS, Technische Universität 
+Kaiserslautern, Erwin‑Schrödinger‑Strasse 46, 67663 Kaiserslautern, Germany. 4
+Institute of Applied Physics, 
+Abbe Center of Photonics, Friedrich-Schiller-Universität Jena, Albert‑Einstein‑Strasse 15, 07745 Jena, 
+Germany. 5
+Fraunhofer Institute for Applied Optics and Precision Engineering IOF, Center of Excellence in 
+Photonics, Albert‑Einstein‑Strasse 7, 07745 Jena, Germany. 6These authors contributed equally: Caterina Gaudiuso 
+and Pavel N. Terekhin. *email: caterina.gaudiuso@uniba.it; terekhin@physik.uni-kl.de2
+Vol:.(1234567890)
+Scientific Reports | (2021) 11:13321 | https://doi.org/10.1038/s41598-021-92645-7
+www.nature.com/scientificreports/
+pulses is still lacking. Metzner et al.24 investigated the laser ablation of craters on silicon and cemented tungsten 
+carbide substrates using bursts of a variable number of pulses and intra-burst repetition rate of 80 MHz. An 
+enhancement of the ablated volume per pulse in the single burst, when the number of pulses was increased up 
+to 5 was found. Nonetheless, a further raise of the number of pulses caused the ablated volume to decrease at an 
+even number of pulses, differently from what was observed by Neuenschwander et al.23. Two effects were supposed to be responsible for such trend, namely plasma shielding and redeposition of ablated particles. Numerical 
+simulations based on the solution of the classical heat conduction equation in case of a thermal point source, 
+enabled to predict the ablation depth as a function of the number of pulses in the bursts. These results found 
+a good agreement with the experimentally observed increase of the ablated volume up to 5 pulses, due to heat 
+accumulation. However, such numerical model failed to describe the decrease of the ablated volume when an 
+even number of pulses above 4 was exploited.
+The beneficial effect of BM processing in terms of higher material removal rate has been also observed by 
+Kerse et al.25. In particular, they investigated the role of the time delay between consecutive pulses, finding that 
+a significant increase in the ablated volume of craters generated on silicon with bursts of 25 pulses was achieved, 
+when the intra-burst repetition rate was increased from 1 MHz up to 108 MHz, at fixed pulse energy. However, 
+a saturation of the material removal rate was observed by further increasing the intra-burst repetition rate probably due to plasma and particle shielding. The proposed solution to prevent such shielding effects and restore a 
+high ablation rate was to decrease the pulse energy thereby increasing the number of pulses and the intra-burst 
+repetition rate so that the total incident energy and duration of the burst would not change. An example is the 
+use of a bust of 800 pulses at 3456 MHz instead of a burst of 25 pulses at 108 MHz with 32 times higher pulse 
+energy. In that work, the role of the so-called ablation-cooling, namely the process of extracting thermal energy 
+from the irradiated target by physically carrying away material through ablation, was highlighted. Typically, 
+ablation-cooling occurs when the intra-burst delay ∆t is shorter than the time needed for heat to diffuse out the 
+irradiated area, so that the ablation-induced heat extraction is comparable or higher than the thermal diffusion. 
+When such condition was met, the ablated volume was shown to increase with the number of pulses. In support 
+of the experimental results, the authors developed a toy model that takes into account the repetitive heating 
+and cooling cycles experienced by the material during the irradiation with bursts, which confirmed that the 
+temperature reached inside the target was lower for higher repetition rates. Moreover, the model well fitted the 
+experimental data of the ablated volume as a function of the total incident energy for all the investigated repetition rates up to the maximum one, i.e. 3456 MHz, but did not explicitly address the dependence of the ablated 
+volume on the number of pulses.
+All the previously mentioned studies dealt with bursts with repetition rates of a few GHz at most. So far very 
+few works have investigated bursts in the THz frequency domain8,21,22,26, where the temporal separation between 
+the pulses is of the order of the electron–phonon coupling time. The aim of this work is to fill this gap and study 
+the laser ablation process of silicon using bursts of pulses with such an almost unexplored intra-burst frequency 
+range. A recently developed method based on an array of birefringent crystals7,8,21,22,27,28 was used to generate 
+ultrashort bursts of up to 16 pulses having an intra-burst repetition rate ranging from 250 GHz to 2 THz. Any 
+potential reduction of the thermal load to the substrate and/or variations of the material removal rate was studied. 
+The influence of the number of pulses within the bursts and their time delay on the specific ablation rate has 
+been systematically investigated. The experimental results were supported by theoretical investigations of the 
+evolution of the silicon sample properties during irradiation with a burst of ultrashort laser pulses through the 
+numerical solution of the density-dependent two temperature model. Simulation results allowed understanding 
+how the thermo-optical properties of silicon change during irradiation with bursts of pulses with THz frequencies providing useful indications to interpret the experimental data.
+Materials and methods
+Experimental set‑up. An ultrafast laser source Pharos-SP from Light Conversion Ltd. delivering a linearly 
+polarized beam at a wavelength of 1030 nm and a pulse duration of 200 fs has been used for the ablation experiments. The maximum available average power and pulse energy were 6 W and 1.5 mJ, respectively, while the 
+repetition rate could be tuned between 1 kHz and 1 MHz. Moreover, a pulse picker allowed to select the number 
+of pulses exiting the laser source.
+A calcite birefringent crystals-based burst generator27,28 enabled to create bursts of up to 64 sub-pulses, with 
+intra-burst delay time ranging from 0.5 to 4 ps, corresponding to intra-burst repetition rates from 2 THz down 
+to 250 GHz. To this aim, the first crystal had a thickness of 0.9 mm. The thicknesses of the other four crystals 
+were chosen to be multiples of 0.9 mm to be able to generate bursts of pulses with constant intra-burst frequency.
+The laser beam from the burst generator had a diameter of around 4 mm. It was directed towards a focusing lens (focal length 100 mm), mounted on a computer controlled motorized axis (Aerotech, ANT130) which 
+allowed the precise positioning of the beam focus on the targets, placed on a XY motorized translation stage 
+(Aerotech ANT130). Crystalline p-doped silicon wafers with resistivity of 3–10 Ω cm and crystal orientation 
+of [100] were used.
+The ablation experiments were performed using a fixed number of 75 consecutive bursts at the laser repetition 
+rate of 60 kHz. The total burst energy was varied between 2 and 40 µJ. Each burst was composed of a number n
+of 200-fs sub-pulses, which was varied between 2 and 16. The intra-burst frequency f was varied from 250 GHz 
+up to 2 THz. For comparison, analogous experiments were carried out in normal pulse mode, i.e. not splitting 
+the pristine pulses coming from the laser source, also referred to in the following as the n=1 case. Table 1 summarizes the parameters used for ablation tests.
+For each combination of parameters, five craters were created on the sample surfaces, in order to determine 
+average values and variances of the crater diameters and depths. An optical microscope Nikon Eclipse ME600 3
+Vol.:(0123456789)
+Scientific Reports | (2021) 11:13321 | https://doi.org/10.1038/s41598-021-92645-7
+www.nature.com/scientificreports/
+and an optical ContourGT InMotion profilometer were exploited for measuring the craters’ diameters and 
+depths, respectively.
+The density‑dependent two temperature model applied to burst mode processing. Theoretical investigations of the evolution of the silicon sample irradiated by an ultrashort laser pulse in BM were performed within the framework of the density-dependent Two Temperature Model (nTTM) described in detail in 
+Refs.29–31. This model was applied for the first time by van Driel32 and extended to account for transient optical 
+parameters in Ref.29. The main difference between the well-known TTM33,34, usually used for the description 
+of laser-metal interaction, and nTTM is that for laser-excited semiconductors the free carrier density has to 
+be evaluated in an explicit way, because its value can be increased by orders of magnitude during irradiation. 
+Therefore, the nTTM describes the evolution of free carrier density, carrier and lattice temperatures, particle and 
+energy transport under the condition of transient optical properties.
+In the framework of the nTTM the evolution of the carrier density is affected by the interplay of different 
+processes during and after laser irradiation. It can be written as.
+where on the right-hand side the first two terms are responsible for single and two photon absorption, the third 
+term describes impact ionization, while the fourth one is an Auger recombination, and, finally, the last term 
+stands for carrier transport with J being the electron–hole current density. The value Iabs describes an absorbed 
+laser pulse intensity at the photon energy ωL, whereas αSPA and βTPA are the single and two photon absorption 
+coefficients, respectively, δ and γ are the coefficients for impact ionization and Auger recombination. We note 
+that we neglect other possible recombination effects within the silicon sample. All the parameters used in the 
+current work are taken from Ref.29, except optical properties at 1030 nm laser wavelength presented in Table 2.
+Modification of the electron–hole energy density is ruled by carrier transport, carrier–phonon coupling and 
+laser energy absorption:
+G is the carrier–phonon coupling factor often described as G = Ce−h/τ relax
+e−ph29, where the carrier heat capacity 
+Ce−h depends on the carrier temperature and density, whereas the carrier–phonon energy-relaxation time τ relax
+e−ph is 
+taken as 0.5 ps29,37,38. Te is the electron temperature and Tph is the phonon temperature. A more detailed description of the heat current density W and the electron–hole current density J is given in Ref.29. The third and fourth 
+terms in Eq. (2) describe laser energy absorption, where the coefficient αFCA stands for the free carrier absorption.
+The evolution of the lattice energy density can be represented as
+where the first term describes the energy transport with κph being the lattice thermal conductivity29 and the 
+second one stands for the carrier–phonon energy exchange. The lattice and electron–hole energy densities can 
+be expressed through phonon and electron temperatures, respectively. While the lattice energy density depends 
+only on the lattice temperature, the electron–hole energy density depends also on the carrier density and band 
+gap energy, apart from the electron temperature29.
+The attenuation of the laser pulse inside the sample is described as29:
+(1) ∂ne
+∂t = αSPAIabsωL
++ βTPAI2
+abs
+2ωL
++ δne − γ n3
+e −∇· J,
+(2)
+∂Ue−h
+∂t
+= −∇ · W − G
+
+Te − Tph+ (αSPA + αFCA)Iabs + βTPAI
+2
+abs.
+(3)
+∂Uph
+∂t
+=∇· κph∇Tph+ G
+
+Te − Tph
+,
+Table 1.Summary of experimental parameters.
+Number of bursts, N 75
+Number of sub-pulses within the bursts, n 2 4 8 16
+Intra-burst repetition rate, f (THz) 0.25–0.5–2 0.25–0.5–2 0.25–0.5–2 0.5–2
+Burst energy, Eb (µJ) 2–3–4–5–6–8–10–16–20–32–40
+Table 2.Model optical parameters for silicon at 1030 nm laser wavelength.
+Quantity Symbol Value References
+Single photon absorption coefficient αSPA f
+
+ωL; Tph 35
+Two photon absorption coefficient βTPA 2 cm/GW 32
+Intrinsic dielectric constant εr 12.709 + 0.0017146 · i 364
+Vol:.(1234567890)
+Scientific Reports | (2021) 11:13321 | https://doi.org/10.1038/s41598-021-92645-7
+www.nature.com/scientificreports/
+with the initial condition in a burst mode
+where R denotes the reflectivity, F0 is the peak laser fluence defined as a function of the burst pulse energy Eburst
+and the laser spot radius w on the sample surface
+with τ being the duration of the laser pulse that is centered around t0 = 2.5τ and t the time delay between 
+sub-pulses. We take into account only the depth dependence of the absorbed fluence focusing our attention on 
+the center of the laser spot.
+Drastic changes of a carrier density during and after irradiation crucially influence the material optical properties such as αFCA and reflectivity. Analogously to Ref.29, we apply a Drude model for the complex dielectric 
+function29,39,40:
+with εr being the intrinsic dielectric constant, e is the electron charge, ε0 is the permittivity in vacuum, m∗
+e,cond and 
+m∗
+h,cond are effective masses, ve and vh are collision frequencies. All details about the construction of the dielectric 
+function are given in Ref.29. By knowing the dielectric function, we can calculate the complex refractive index ∼
+n= nind + ikind, and, therefore, the reflectivity and the FCA coefficient under normal incident irradiation as
+where c denotes the speed of light in vacuum.
+Results
+Numerical solution of the nTTM. The nTTM, Eqs. (1)–(3), have been solved numerically with initial 
+conditions of room-temperature (300 K) for electrons as well as phonons, a free-carrier density of 1012 cm−3
+and vanishing boundary conditions Jz (z,0) = 0, Wz (z,0) = 0 and κph∂Tph/∂z = 0 at the surface z = 0µm
+and at z = 10µm, assumed as the thickness of the material. The detailed description of the simulation scheme 
+is given in Ref.29. We have applied a 200 fs laser pulse with the burst energy Eburst = 0.84 µJ, the laser spot 
+radius w = 18µm at 1030 nm wavelength. It should be mentioned that the nTTM model is valid in a low-fluence 
+regime, when Tph does not overcome the melting threshold.
+Figure 1a–c represent the temporal evolution of the electron and phonon temperatures at the surface of the 
+laser-irradiated silicon with different numbers of sub-pulses and intra-burst frequency. The electron temperatures 
+start to increase early during the action of the laser pulse until they reach the “plateau” region at about 0.1 ps. 
+This first increase is related to the linear absorption processes29. The second rise is partially due to the activation of nonlinear absorption, namely the two-photon absorption. Additionally, the importance of free carrier 
+absorption is increasing, due to the increasing free carrier density. The electron temperatures approach their 
+maxima slightly after the maxima of the laser pulse and then they decrease due to lattice heating. If the number 
+of sub-pulses n>1, then additional rises of electron temperatures are observed.
+It can be seen from Fig. 1a that with increasing number of sub-pulses:
+• the initial increase of the electron temperature is slower (the electron sub-system is heated slower);
+• the maximum electron temperature Te reached is decreasing;
+• the final value of the phonon temperature Tph is decreasing.
+The trends of Te and Tph at intra-burst frequencies of 0.5 THz (Fig. 1b) and 0.25 THz (Fig. 1c) are similar to 
+2 THz. In Fig. 1d, we explicitly show the dependence of the lattice temperature on the number of sub-pulses 
+at 200 ps after the first pulse, which is sufficient to ensure thermalization between electrons and phonons for 
+each burst configuration. The most obvious trend is that the lattice temperature is decreasing with increasing 
+number of sub-pulses. We observe this behavior for each investigated intra-burst frequency. Further, it can be 
+noticed that the lattice temperature is decreasing with decreasing the intra-burst frequency. Note that this is not 
+an effect of the temporal distance to the last pulse in the sequence. Both observations support the experimental 
+findings, which are shown in Fig. 6.
+(4)
+dIabs
+dz =−(αSPA + αFCA)Iabs − βTPAI
+2
+abs
+Iabs(z = 0, t) = (5) �4ln(2)
+π (1 − R)
+F0
+τ
+1
+n
+�n−1
+j=0
+exp
+
+
+−4ln(2)
+�
+t − �j�t + t0
+�
+τ
+�2
+
+
+,
+F0 = (6)
+2Eburst
+πw2
+ε(ωL) = εr(ωL) − (7) nee2
+ε0ωL
+
+1
+m∗
+e,cond(ωL + ive) +
+1
+m∗
+h,cond(ωL + ivh)
+
+R = (8) (nind − 1)
+2 + k2
+ind
+(nind + 1)
+2 + k2
+ind
+,
+αFCA = (9)
+2ωLkind
+c ,5
+Vol.:(0123456789)
+Scientific Reports | (2021) 11:13321 | https://doi.org/10.1038/s41598-021-92645-7
+www.nature.com/scientificreports/
+To gain a deeper insight into the laser-matter interaction with irradiation in BM, we investigated the evolution of the reflectivity. In Fig. 2a–c, we present the dependence of the reflectivity on the number of sub-pulses 
+for different intra-burst frequencies. The reflectivity for each configuration falls down during acting of the laser 
+pulses because of the increase of the free carrier density, which influences the dielectric function (see Eqs. (7) 
+and (8)). The number of the drops and time delays depend on the corresponding burst configuration. The drop 
+Figure 1.Electron and phonon temperatures at the surface of laser-irradiated silicon obtained with the nTTM 
+with intra-burst frequencies (a) 2 THz, (b) 0.5 THz, (c) 0.25 THz. (d) Temperature at the surface z=0 nm at 
+200 ps (when thermalization between the electron and phonon system was reached) as a function of the number 
+of sub-pulses within the burst for different intra-burst frequencies.
+Figure 2.Reflectivity at the surface z=0 nm as a function of time for intra-burst frequencies (a) 2THz, (b) 0.5 
+THz, (c) 0.25 THz. Comparison of reflectivity at the surface z=0 nm as a function of time for different intraburst repetition rates with (d) n=2 and (e) n=4 sub-pulses.6
+Vol:.(1234567890)
+Scientific Reports | (2021) 11:13321 | https://doi.org/10.1038/s41598-021-92645-7
+www.nature.com/scientificreports/
+experienced by the reflectivity is smaller, when increasing the number of pulses in the bursts, because we generate less free carriers. After the burst laser pulse is gone, the reflectivity increases again due to the decay of free 
+carriers. These statements hold for each considered number of sub-pulses and intra-burst frequency.
+In Fig. 2d,e, we compare the temporal evolution of the reflectivity for different intra-burst frequencies with 
+a fixed number of sub-pulses, namely n=2 and n=4 sub-pulses. The number of drops for each reflectivity and 
+time delays between them are in accordance with the burst-pulse configuration. We can observe that the depths 
+of the reflectivity drops are approximately the same for the three examined frequencies for a fixed number of 
+sub-pulses, whereas the minimum of reflectivity shifts towards later times, where the maximum of the electron 
+temperature is located. Moreover, it should be mentioned that with decreasing intra-burst frequency, the value 
+of the reflectivity stays higher for longer time.
+It is important to note that Eq. (4) for the attenuation of the laser pulse is strongly nonlinear. To visualize the 
+influence of this nonlinearity, we have set βTPA = 0. The results are presented in Fig. 3 for an intra-burst frequency of 2 THz, where we show the free carrier densities as a function of time at the surface of laser-irradiated 
+silicon. The dynamics of the free carrier evolution is fully governed by the burst-pulse configuration. The rises 
+of the carrier densities are mainly due to one and two photon absorption processes, while they decay because of 
+Auger recombination and carrier transport towards the depth of the sample.
+It is seen from Fig. 3a that with increasing number of sub-pulses and βTPA = 0:
+• the maximum ne decreases significantly;
+• the maximum ne shifts towards longer times;
+• Even at t=200 ps, ne with n=16 is lower than ne with n=1.
+The results from Fig. 3b for βTPA = 0 indicate clearly that there are almost no differences in the maximum 
+for ne as n increases. Therefore, the reason for different burst features leading to very different carrier densities, 
+lies in the significant influence of the two photon absorption process. Thus, the response of the material to the 
+laser radiation is changing drastically depending on βTPA.
+Experimental evaluation of BM processing. For the experimental investigation of the burst processing 
+we first plot the square of the mean value of the crater diameters measured for each irradiation condition as a 
+function of the burst energy. This way of representing the experimental results is often used to derive the material laser damage threshold through the linear interpolation of the data and hence study how such physical quantity changes depending on the irradiation conditions7,41. Also, this type of plot is useful to distinguish between 
+different ablation regimes since a change of the slope of the data is expected when a transition towards thermal 
+ablation occurs at higher pulse energies21,42,43. In Fig. 4, results obtained with bursts with n=2 sub-pulses and 
+different intra-burst frequencies are shown and compared to the NPM case.
+It can be noticed that, as expected, the crater diameters increase with the burst energy, regardless of the number of sub-pulses within the bursts. Compared to NPM, the craters produced by bursts of equivalent energy are 
+always smaller. However, what is more interesting to note is that while in the case of NPM a change of the slope 
+is clearly visible at a pulse energy around 20 µJ, this change cannot be seen for the data relating to BM. Although 
+Figure 3.Carrier density at the surface of laser-irradiated silicon obtained in the framework of the nTTM with 
+(a) βTPA = 0 and (b) βTPA = 0.7
+Vol.:(0123456789)
+Scientific Reports | (2021) 11:13321 | https://doi.org/10.1038/s41598-021-92645-7
+www.nature.com/scientificreports/
+Fig. 4 refers just to the case of n=2, however the same behavior, i.e. no change of the slope, was found for the 
+other investigated burst features. Therefore, it is plausible that splitting the pristine pulse energy into sub-pulses, 
+i.e. BM processing, might be beneficial to prevent thermal side effects and reduce heating of the substrate at 
+higher pulse/burst energies, thus inhibiting the ignition of strong ablation regime43, as also suggested by the 
+simulation results presented in Fig. 1. However, it is worth noticing that in recent works44,45 Kudryashov et al. 
+have suggested that the origin of such change of in the slope of the craters size versus the applied energy could 
+also be due to a transition towards 3D ablation process. In this case, the lower slope was attributed to non-linear 
+absorption, i.e. wavelength-dependent multiphoton absorption, while the higher slope was ascribed to the linear 
+absorption of the near-critical electron–hole plasma which instead is independent of the wavelength.
+In order to investigate whether BM processing with such high intra-burst frequencies enables higher ablation rates than NPM, the specific ablation rate, defined as the volume of the craters divided by the burst energy 
+and the number of bursts, has been plotted in Fig. 5 as a function of the burst energy, for the three intra-burst 
+repetition rates.
+Here, it is visible that when a high number of sub-pulses and lower intra-burst frequencies are used, after 
+reaching a peak at burst energy lower than 5 μJ, the specific ablation rate decreased, in good agreement with 
+Neuenschwander et al.9
+ However, for lower number of sub-pulses, after reaching a plateau, a new increase of 
+the specific ablation rate can be seen (see for example n=2 and n=4 at 2 THz and n=2 at 0.5 THz), until it also 
+exceeds the value found in NPM.
+In fact, it can be noticed that with intra-burst frequencies equal to or lower than 0.5 THz, the specific ablation rate found in NPM is generally higher than in BM, at equal total energy. However, at the highest intra-burst 
+frequency of 2 THz, there are suitable combinations of burst parameters, i.e. n=2 and n=4 sub-pulses and a total 
+burst energy above 10 µJ, that produce a higher specific ablation rate than NPM. For n=2 and a burst energy of 
+16 µJ, the ablation rate is almost 3 times higher than in NPM.
+However, the specific ablation rate decreases as the number of pulses within the burst increases, as it is better visible in Fig. 6 for two different values of the burst energy. When changing the number of pulses from 2 to 
+16 at 2 THz, the reduction of the specific ablation rate is around 50% at a burst energy of 6 µJ and higher than 
+Figure 4.Squared diameters of the ablated craters performed on Si [100] samples versus burst energy, for 
+bursts with 2 sub-pulses at three different intra-burst repetition rates. Results obtained in case of NPM are 
+reported for comparison and indicated by the asterisk.
+Figure 5.Specific ablation rate as a function of the burst energy, in case of bursts of 2, 4, 8, and 16 pulses at (a) 
+2 THz, (b) 0.5 THz and (c) 0.25 THz. NPM is shown for comparison.8
+Vol:.(1234567890)
+Scientific Reports | (2021) 11:13321 | https://doi.org/10.1038/s41598-021-92645-7
+www.nature.com/scientificreports/
+85% at 16 µJ. It can be also noticed that a similar decreasing trend was found for all the investigated intra-burst 
+repetition rates.
+Moreover, for a given number of pulses, the specific ablation rate decreases, when the intra-burst frequency 
+decreases. Indeed, for n=2 and a burst energy of 6 µJ, a reduction of the specific removal rate around 40% has 
+been registered, when the frequency was decreased from 2 to 0.25 THz. At 16 µJ, the reduction observed going 
+from 2 to 0.25 THz was even more than 80%.
+Discussion. The experimental results of laser ablation of silicon with bursts of femtosecond pulses with 
+frequencies in the THz range find sound physical explanations from the numerical solutions of the nTTM. In 
+particular, it is shown in Fig. 1 that the final temperature reached after thermalization of the electron and the 
+phonon subsystems is lower as n increases, which can explain the experimental results reported in Fig. 4. Here, 
+no change of the slope of the plotted data is seen in case of BM processing thus indicating that the thermal ablation regime established in NPM above a certain laser fluence does not occur in BM (at least for the parameter 
+regime investigated). Therefore, a lower thermal load to the material and, thus, lower phonon temperature is 
+expected. This is also confirmed by the simulated temporal evolution of the phonon temperature as shown in 
+Figure S1 of the Supplementary Information, where it is clearly visible that the phonon temperature, at the time 
+when thermalization is reached, is lower for higher number of pulses (see also Fig. 1d).
+Except for a narrow process window at 2 THz of intra-burst frequency and n=2 or n=4 pulses, the specific 
+ablation rate achieved in BM processing was generally lower than in NPM with equivalent energy (see Fig. 5a). 
+This can be ascribed to the dynamic changes of the optical properties of silicon during irradiation with bursts at 
+such extremely high repetition rates. The reflectivity drop of the material is, indeed, lower in BM than in NPM 
+processing, as shown in Fig. 2. This indicates a weaker absorption of the incident laser energy explaining the 
+lower ablation rate generally found in BM compared to NPM.
+Comparing the results with different burst features in Fig. 6, it can be observed that the specific ablation 
+rate decreases with the number of sub-pulses in the burst. Moreover, a significant reduction was also found at 
+a given number of pulses, when the intra-burst frequency was decreased, especially for a small number of subpulses. Both trends find explanations from the simulations of phonon temperature and reflectivity. In fact, the 
+final temperature reached by the lattice is lower as n increases (see Fig. 1d) as well as the drop experienced by 
+the reflectivity is smaller, when increasing n, as shown in Fig. 2. Therefore, for a higher number of sub-pulses 
+more laser energy is reflected on the surface and less laser energy is absorbed and transferred to the material. 
+Regarding the influence of the intra-burst frequency, from Figures S1 and Fig. 1d it can be noticed that the 
+maximum phonon temperature is higher for higher intra-burst repetition rates for each investigated number of 
+sub-pulses. In addition, it should be mentioned that with increasing time delay the value of the reflectivity stays 
+higher for longer time. In general, higher reflectivity does not necessarily lead to weaker absorption. However, 
+both trends indicate a weaker transfer of the laser energy to the irradiated material, when a longer time delay 
+between sub-pulses (i.e. lower intra-burst frequency) is used, as shown in Figure S2, which is consistent with 
+the experimental trend of the burst specific ablation rate depending on the intra-burst frequency. This behavior 
+can be ascribed to nonlinear absorption processes. In Fig. 3, it was shown that different bursts configurations 
+lead to significantly distinct carrier densities, when the two photon absorption process is considered. Whereas 
+almost no differences can be noticed when it is neglected. Therefore, a key role in changing the optical transient 
+properties of the material and, therefore, its response to irradiation, is played by nonlinear processes. In fact, 
+the final temperature reached by the lattice is lower as n increases (see Fig. 1d) as well as the drop experienced 
+by the reflectivity is smaller, when increasing n, as shown in Fig. 2. Therefore, for a higher number of sub-pulses 
+more laser energy is reflected on the surface and less laser energy is absorbed and transferred to the material. 
+Regarding the influence of the intra-burst frequency, from Figures S1 and Fig. 1d it can be noticed that the 
+maximum phonon temperature is higher for higher intra-burst repetition rates for each investigated number of 
+sub-pulses. In addition, it should be mentioned that with increasing time delay the value of the reflectivity stays 
+Figure 6.Specific ablation rate versus the number of pulses within the burst, at a burst energy of 6 µJ (left) and 
+16 µJ (right). The specific ablation rate obtained in NPM is shown by the dashed line.9
+Vol.:(0123456789)
+Scientific Reports | (2021) 11:13321 | https://doi.org/10.1038/s41598-021-92645-7
+www.nature.com/scientificreports/
+higher for longer time. Both trends indicate a weaker transfer of the laser energy to the irradiated material, when 
+a longer time delay between sub-pulses (i.e. lower intra-burst frequency) is used, as shown in Figure S2, which is 
+consistent with the experimental trend of the burst specific ablation rate depending on the intra-burst frequency.
+Conclusion
+A theoretical and experimental study on the laser ablation of crystalline silicon with bursts of femtosecond 
+pulses with THz intra-burst repetition rates has been carried out. The ultrashort pulsed laser–matter interaction 
+phenomena occurring at such extreme and almost unexplored burst frequencies, i.e. where the temporal separation between the pulses is of the order of the electron–phonon coupling time, have been investigated. Craters 
+were ablated on silicon samples using fixed numbers of bursts of 200-fs pulses, where the total burst energy, 
+the number of sub-pulses in the burst and the intra-burst frequency were systematically varied. Based on the 
+measurements of the crater depths and diameters it was possible to estimate the specific ablation rate for each 
+irradiation condition. It was found that, compared to normal pulse mode (NPM), burst mode (BM) processing 
+allows reducing the thermal load on the substrate. This experimental result has found confirmation from the 
+simulations of the temporal evolution of the lattice temperature calculated on the basis of the numerical solution of the density-dependent two temperature model, where it was shown that the temperature reached by the 
+substrate decreases with the pulse splitting in the burst. It was further observed that the specific ablation rate 
+reduced as the number of sub-pulses increased. This trend was explained in terms of the change of reflectivity 
+of the material depending on the irradiation conditions. According to the simulations, samples irradiated with 
+a burst with higher number of sub-pulses experienced a weaker reflectivity drop, which means that less energy 
+was transferred from the laser to the material. Although less pronounced, the same happened when the time 
+delay between sub-pulses in the burst was longer, i.e. the intra-burst frequency was lower. Correspondingly, the 
+highest values of the experimentally measured specific ablation rate were observed, when bursts with 2 THz 
+frequency and low number of sub-pulses (n=2) were used.
+Generally, NPM performed better than BM in terms of specific ablation rate and energy transfer efficiency. 
+However, a narrow experimental process parameter window (i.e. n=2 or 4 and 2-THz intra-burst frequency, total 
+burst energy above 10 µJ) has been found, where BM processing ablates more efficiently compared to NPM. This 
+result does not find explanation from the numerical simulations. In order to explain this theoretically, further 
+investigations including the description of phase transitions are needed. In addition, at high laser fluences the 
+reflectivity dynamics can experience more complex behavior46,47, for example, initial rise followed by a decay in 
+contrast with the initial decrease accompanied by the rising observed in our work. Moreover, simulation results 
+definitely suggest that non-linear processes play a fundamental role during laser irradiation of silicon with bursts 
+of ultrashort pulses in the THz frequency range. In particular, the two photon absorption process has been found 
+to have significant influence on the carrier density temporal evolution. Thus, the response of the material to the 
+laser radiation is changing drastically depending on its two-photon absorption coefficient value. This would 
+imply a significant wavelength dependence, which is worth being investigated in the future.
+Data availability
+The datasets generated during and/or analyzed during the current study are available from the corresponding 
+authors on reasonable request.
+Received: 1 April 2021; Accepted: 2 June 2021
+References
+1. Putignano, C. et al. Laser microtextured surfaces for friction reduction: Does the pattern matter?. Materials 13, 4915 (2020).
+2. Volpe, A., Gaudiuso, C. & Ancona, A. Laser fabrication of anti-icing surfaces: A review. Materials 13, 5692 (2020).
+3. Volpe, A. et al. Direct femtosecond laser fabrication of superhydrophobic aluminum alloy surfaces with anti-icing properties. 
+Coatings 10, 1–9 (2020).
+4. Aguilar-Morales, A. I., Alamri, S. & Lasagni, A. F. Micro-fabrication of high aspect ratio periodic structures on stainless steel by 
+picosecond direct laser interference patterning. J. Mater. Process. Technol. 252, 313–321 (2018).
+5. Putignano, C. et al. Soft matter laser micro-texturing for friction reduction: An experimental investigation. Tribol. Int. 136, 82–86 
+(2019).
+6. Fraggelakis, F., Mincuzzi, G., Lopez, J., Manek-Hönninger, I. & Kling, R. Texturing metal surface with MHz ultra-short laser pulses. 
+Opt. Express 25, 18131 (2017).
+7. Gaudiuso, C. et al. Incubation during laser ablation with bursts of femtosecond pulses with picosecond delays. Opt. Express 26, 
+3801 (2018).
+8. Mur, J. & Petkovšek, R. Near-THz bursts of pulses—governing surface ablation mechanisms for laser material processing. Appl. 
+Surf. Sci. 478, 355–360 (2019).
+9. Neuenschwander, B., Kramer, T., Lauer, B. & Jaeggi, B. Burst mode with ps- and fs-pulses: Influence on the removal rate, surface 
+quality, and heat accumulation. Laser Appl. Microelectron. Optoelectron. Manuf. XX 9350, 93500U (2015).
+10. Metzner, D., Lickschat, P. & Weißmantel, S. High-quality surface treatment using GHz burst mode with tunable ultrashort pulses. 
+Appl. Surf. Sci. 531, 147270 (2020).
+11. Domke, M., Matylitsky, V. & Stroj, S. Surface ablation efficiency and quality of fs lasers in single-pulse mode, fs lasers in burst 
+mode, and ns lasers. Appl. Surf. Sci. 505, 144594 (2020).
+12. Gattass, R. R., Cerami, L. R. & Mazur, E. Micromachining of bulk glass with bursts of femtosecond laser pulses at variable repetition rates. Opt. Express 14, 5279 (2006).
+13. Fraggelakis, F. et al. Double- and multi-femtosecond pulses produced by birefringent crystals for the generation of 2D laser-induced 
+structures on a stainless steel surface. Materials (Basel) 12, 1257 (2019).
+14. Giannuzzi, G. et al. 1-D and 2-D surface structuring of steel by bursts of femtosecond laser pulses. Laser Based Micro-Nanoprocess. 
+XII 10906, 109060O (2019).10
+Vol:.(1234567890)
+Scientific Reports | (2021) 11:13321 | https://doi.org/10.1038/s41598-021-92645-7
+www.nature.com/scientificreports/
+15. Giannuzzi, G. et al. Large area laser-induced periodic surface structures on steel by bursts of femtosecond pulses with picosecond 
+delays. Opt. Lasers Eng. 114, 15–21 (2019).
+16. Giannuzzi, G. et al. Short and long term surface chemistry and wetting behaviour of stainless steel with 1D and 2D periodic 
+structures induced by bursts of femtosecond laser pulses. Appl. Surf. Sci. 494, 1055–1065 (2019).
+17. Gedvilas, M., Mikšys, J., Berzinš, J., Stankevič, V. & Račiukaitis, G. Multi-photon absorption enhancement by dual-wavelength 
+double-pulse laser irradiation for efficient dicing of sapphire wafers. Sci. Rep. 7, 1–10 (2017).
+18. Bonamis, G. et al. Systematic study of laser ablation with GHz bursts of femtosecond pulses. Opt. Express 28, 27702 (2020).
+19. Deladurantaye, P. et al. Material micromachining using bursts of high repetition rate picosecond pulses from a fiber laser source. 
+Proc. Spie 7914 (2011).
+20. Knappe, R., Haloui, H., Seifert, A., Weis, A. & Nebel, A. Scaling ablation rates for picosecond lasers using burst micromachining.  
+P Soc Photo-Opt Ins 75850H (2010).
+21. Gaudiuso, C. et al. Ablation of silicon with bursts of femtosecond laser pulses. Front. Ultrafast Opt. Biomed. Sci. Ind. Appl. XVI
+9740, 974017 (2016).
+22. Kämmer, H., Dreisow, F., Tünnermann, A. & Nolte, S. Analysis of the hole shape evolution in fs-pulse percussion drilling with 
+bursts. Front. Ultrafast Opt. Biomed. Sci. Ind. Appl. 9740, 974012 (2016).
+23. Neuenschwander, B., Jaeggi, B., Foerster, D. J., Kramer, T. & Remund, S. Influence of the burst mode onto the specific removal rate 
+for metals and semiconductors. J. Laser Appl. 31, 022203 (2019).
+24. Metzner, D., Lickschat, P. & Weißmantel, S. Laser micromachining of silicon and cemented tungsten carbide using picosecond 
+laser pulses in burst mode: Ablation mechanisms and heat accumulation. Appl. Phys. A Mater. Sci. Process. 125, 1–8 (2019).
+25. Kerse, C. et al. Ablation-cooled material removal with ultrafast bursts of pulses. Nature 537, 84–88 (2016).
+26. Wang, A., Das, A. & Grojo, D. Ultrafast laser writing deep inside silicon with THz-repetition-rate trains of pulses. Research 2020, 
+1–11 (2020).
+27. Dromey, B. et al. Generation of a train of ultrashort pulses from a compact birefringent crystal array. Appl. Opt. 46, 5142–5146 
+(2007).
+28. Zhou, S. et al. Efficient temporal shaping of ultrashort pulses with birefringent crystals. Appl. Opt. 46, 8488–8492 (2007).
+29. Rämer, A., Osmani, O. & Rethfeld, B. Laser damage in silicon: Energy absorption, relaxation, and transport. J. Appl. Phys. 116, 20 
+(2014).
+30. Lipp, V. P., Rethfeld, B., Garcia, M. E. & Ivanov, D. S. Atomistic-continuum modeling of short laser pulse melting of Si targets. 
+Phys. Rev. B Condens. Matter Mater. Phys. 90, 1–17 (2014).
+31. Lipp, V., Rethfeld, B., Garcia, M. & Ivanov, D. Solving a system of differential equations containing a diffusion equation with 
+nonlinear terms on the example of laser heating in silicon. Appl. Sci. 10, 20 (2020).
+32. Van Driel, H. M. Kinetics of high-density plasmas generated in Si by 1.06- and 0.53- m picosecond laser pulses. Phys. Rev. B 35, 
+8166–8176 (1987).
+33. Anisimov, S., Kapeliovich, B. & Perel’Man, T. Electron emission from metal surfaces exposed to ultrashort laser pulses. Sov. J. Exp. 
+Theor. Phys. 39, 776–781 (1974).
+34. Rethfeld, B., Ivanov, D. S., Garcia, M. E. & Anisimov, S. I. Modelling ultrafast laser ablation. J. Phys. D. Appl. Phys. 50, 2 (2017).
+35. Jellison, G. E. & Joshi, P. C. Crystalline silicon solar cells. In Spectroscopic Ellipsometry for Photovoltaics: Volume 1: Fundamental 
+Principles and Solar Cell Characterization (eds Fujiwara, H. & Collins, R. W.) 201–225 (Springer, 2018). https://doi.org/10.1007/
+978-3-319-75377-5_8.
+36. Schinke, C. et al. Uncertainty analysis for the coefficient of band-to-band absorption of crystalline silicon. AIP Adv. 5, 1–22 (2015).
+37. Chen, J. K., Tzou, D. Y. & Beraun, J. E. Numerical investigation of ultrashort laser damage in semiconductors. Int. J. Heat Mass 
+Transf. 48, 501–509 (2005).
+38. Gan, Y. & Chen, J. K. A hybrid method for integrated atomistic-continuum simulation of ultrashort-pulsed laser interaction with 
+semiconductors. Comput. Phys. Commun. 183, 278–284 (2012).
+39. Gallant, M. I. & van Driel, H. M. Infrared reflectivity probing of thermal and spatial properties of laser-generated carriers in 
+germaniun. Phys. Rev. B 26, 2133–2146 (1982).
+40. Callan, J. P., Kim, A. M. T., Huang, L. & Mazur, E. Ultrafast electron and lattice dynamics in semiconductors at high excited carrier 
+densities. Chem. Phys. 251, 167–179 (2000).
+41. Liu, J. M. Simple technique for measurements of pulsed Gaussian-beam spot sizes. Opt. Lett. 7, 196 (1982).
+42. Nolte, S. et al. Ablation of metals by ultrashort laser pulses. J. Opt. Soc. Am. B 14, 2716–2722 (1997).
+43. Di Niso, F. et al. Role of heat accumulation on the incubation effect in multi-shot laser ablation of stainless steel at high repetition 
+rates. Opt. Express 22, 12200 (2014).
+44. Kudryashov, S. I., Danilov, P. A., Startseva, E. D. & Ionin, A. A. Multi-zone single-shot femtosecond laser ablation of silica glass at 
+variable multi-photon ionization paths. J. Opt. Soc. Am. B 35, B38 (2018).
+45. Kudryashov, S. et al. Energy deposition parameters revealed in the transition from 3D to 1D femtosecond laser ablation of fluorite 
+at high-NA focusing. Opt. Mater. Express 10, 3291 (2020).
+46. Sokolowski-Tinten, K., Bialkowski, J. & Von Der Linde, D. Ultrafast laser-induced order–disorder transitions in semiconductors. 
+Phys. Rev. B 51, 14186–14198 (1995).
+47. Garcia-Lechuga, M., Puerto, D., Fuentes-Edfuf, Y., Solis, J. & Siegel, J. Ultrafast moving-spot microscopy: Birth and growth of 
+laser-induced periodic surface structures. ACS Photon. 3, 1961–1967 (2016).
+Acknowledgements
+C. G. would like to kindly acknowledge Dr. Felix Dreisow (SCHOTT Technical Glass Solutions GmbH, Jena, 
+Germany) and Helena Kämmer (Institute of Applied Physics, Friedrich-Schiller-Universität Jena, Germany) for 
+the conceptualization and the design of the burst generator. The support to this work by the Apulian Region 
+(Project FEB1B50F), the Italian Ministry of Education, University and Research (MIUR) within the Project PON 
+AIM184902B-1-ATT1 and Project EXTREME (Project number ARS01_00849), the Bundesministerium für Bildung und Forschung (BMBF) through the projects NUCLEUS (Grant no. 03IHS107A) and "AssistAb" (Grant no. 
+FKZ 13N14868) and by the Deutsche Forschungsgemeinschaft project RE1141/14-2 is gratefully acknowledged. 
+P.N.T. and B.R. kindly acknowledge Dr. Anika Rämer and Regionales Hochschulrechenzentrum Kaiserslautern 
+for numerical support. The simulations were executed on the high performance cluster “Elwetritsch” through 
+the projects TopNano and Mulan at the TU Kaiserslautern, which is a part of the “Alliance of High Performance 
+Computing Rheinland-Pfalz”.
+Author contributions
+C.G.A.A. and S.N. designed the original idea for the research; C.G. performed the experiments and the corresponding analysis; P.N.T. performed numerical simulations; C.G., P.N.T., A.A. and S.N. discussed on the results; 11
+Vol.:(0123456789)
+Scientific Reports | (2021) 11:13321 | https://doi.org/10.1038/s41598-021-92645-7
+www.nature.com/scientificreports/
+C.G. and P.N.T. co-wrote the original draft; A.A., B.R. and S.N. led the projects and supervised the work; all the 
+authors commented and revised the manuscript.
+Competing interests
+The authors declare no competing interests.
+Additional information
+Supplementary Information The online version contains supplementary material available at https://doi.org/
+10.1038/s41598-021-92645-7.
+Correspondence and requests for materials should be addressed to C.G. or P.N.T.
+Reprints and permissions information is available at www.nature.com/reprints.
+Publisher’s note Springer Nature remains neutral with regard to jurisdictional claims in published maps and 
+institutional affiliations.
+Open Access This article is licensed under a Creative Commons Attribution 4.0 International 
+License, which permits use, sharing, adaptation, distribution and reproduction in any medium or 
+format, as long as you give appropriate credit to the original author(s) and the source, provide a link to the 
+Creative Commons licence, and indicate if changes were made. The images or other third party material in this 
+article are included in the article’s Creative Commons licence, unless indicated otherwise in a credit line to the 
+material. If material is not included in the article’s Creative Commons licence and your intended use is not 
+permitted by statutory regulation or exceeds the permitted use, you will need to obtain permission directly from 
+the copyright holder. To view a copy of this licence, visit http://creativecommons.org/licenses/by/4.0/.
+© The Author(s) 2021

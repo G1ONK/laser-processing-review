@@ -1,0 +1,1282 @@
+Bose et al. Light: Science & Applications (2024) 13:156 Official journal of the CIOMP 2047-7538
+https://doi.org/10.1038/s41377-024-01503-4 www.nature.com/lsa
+ARTICLE Open Access
+Anneal-free ultra-low loss silicon nitride integrated
+photonics
+Debapam Bose 1, Mark W. Harrington1, Andrei Isichenko 1, Kaikai Liu 1, Jiawei Wang 1, Nitesh Chauhan 1,
+Zachary L. Newman2 and Daniel J. Blumenthal 1✉
+Abstract
+Heterogeneous and monolithic integration of the versatile low-loss silicon nitride platform with low-temperature
+materials such as silicon electronics and photonics, III–V compound semiconductors, lithium niobate, organics, and
+glasses has been inhibited by the need for high-temperature annealing as well as the need for different process flows
+for thin and thick waveguides. New techniques are needed to maintain the state-of-the-art losses, nonlinear properties,
+and CMOS-compatible processes while enabling this next generation of 3D silicon nitride integration. We report a
+significant advance in silicon nitride integrated photonics, demonstrating the lowest losses to date for an anneal-free
+process at a maximum temperature 250 °C, with the same deuterated silane based fabrication flow, for nitride and
+oxide, for an order of magnitude range in nitride thickness without requiring stress mitigation or polishing. We report
+record low anneal-free losses for both nitride core and oxide cladding, enabling 1.77 dB m-1 loss and 14.9 million Q for
+80 nm nitride core waveguides, more than half an order magnitude lower loss than previously reported sub 300 °C
+process. For 800 nm-thick nitride, we achieve as good as 8.66 dB m−1 loss and 4.03 million Q, the highest reported Q
+for a low temperature processed resonator with equivalent device area, with a median of loss and Q of 13.9 dB m−1
+and 2.59 million each respectively. We demonstrate laser stabilization with over 4 orders of magnitude frequency noise
+reduction using a thin nitride reference cavity, and using a thick nitride micro-resonator we demonstrate OPO, over
+two octave supercontinuum generation, and four-wave mixing and parametric gain with the lowest reported optical
+parametric oscillation threshold per unit resonator length. These results represent a significant step towards a uniform
+ultra-low loss silicon nitride homogeneous and heterogeneous platform for both thin and thick waveguides capable
+of linear and nonlinear photonic circuits and integration with low-temperature materials and processes.
+Introduction
+Ultra-low loss silicon nitride photonic integrated
+circuits1 (PICs) have the potential to reduce the size,
+weight, and cost, and improve the reliability of a wide
+range of applications spanning the visible to infrared.
+These applications include quantum computing and
+sensing2–5
+, atomic clocks6,7, atomic navigation8, metrology9
+, and fiber optic communications10, as well as new
+portable applications11. In addition to replacing costly
+systems such as lasers and optical frequency combs that
+are relegated to bulky table-top systems, there is the
+potential to improve the performance of precision
+sciences, such as reducing laser frequency noise, which is
+important for the manipulation and interrogation of atom,
+ions, and qubits12,13. The silicon nitride integration
+platform has enabled a wide range of waveguide and
+device designs, from thin nitride waveguides that support
+ultra-low loss dilute optical modes to thick nitride
+waveguides that are strongly confining and enhance
+optical nonlinearities. By varying waveguide parameters,
+such as nitride core thickness and width, it is possible to
+design characteristics such as loss, dispersion,
+nonlinearity, and device footprint14–16. Leveraging the
+properties of both thin weakly confining and thick
+strongly confining waveguides, this platform enables the
+designer to realize a wide range of components
+and functions, including ultra-low linewidth lasers17–21,
+optical frequency combs22, optical modulators23,24,
+© The Author(s) 2024
+Open Access This article is licensed under a Creative Commons Attribution 4.0 International License, which permits use, sharing, adaptation, distribution and reproduction
+in any medium or format, as long as you give appropriate credit to the original author(s) and the source, provide a link to the Creative Commons licence, and indicate if
+changes were made. The images or other third party material in this article are included in the article’s Creative Commons licence, unless indicated otherwise in a credit line to the material. If
+material is not included in the article’s Creative Commons licence and your intended use is not permitted by statutory regulation or exceeds the permitted use, you will need to obtain
+permission directly from the copyright holder. To view a copy of this licence, visit http://creativecommons.org/licenses/by/4.0/.
+Correspondence: Daniel J Blumenthal (danb@ucsb.edu) 1
+Department of Electrical and Computer Engineering, University of California
+Santa Barbara, Santa Barbara, CA 93106, USA
+2
+Octave Photonics, Louisville, CO 80027, USA
+1234567890():,; 1234567890():,;1234567890():,;1234567890():,;tunable lasers and filters25,26, and atom and ion beam
+emitters2,27–29.
+Yet, a major transformation in silicon nitride photonics
+is needed, where the ultra-low loss and wafer-scale CMOS
+foundry compatible processes of thin nitride structures
+and nonlinear properties of thick waveguide structures are
+maintained while adding the heterogeneous functionality
+of optical gain, high-speed modulation, electronics, and
+engineered thermal properties. At the same time, a uniform anneal-free waveguide fabrication process for both
+thin and thick structures is required. Heterogeneous and
+monolithic integration of thin and thick nitride photonics
+with materials that cannot withstand high annealing
+temperatures is inhibited by incompatibility with the
+high-temperature nitride growth and high-temperature
+post-oxide cladding annealing process used to achieve
+today’s low losses. Heterogeneous and monolithic integration material platforms of interest include silicon
+photonic circuits30, GaAs and InP semiconductor circuits31,32, and nonlinear materials such as lithium niobate33 and tantalum pentoxide (tantala)34 as well as
+materials for thermal engineering such as quartz substrates35. For example, efforts to limit the process temperature to under 400 °C can prevent crystallization in
+nonlinear tantala waveguides34 and enable processing
+waveguides directly on silicon electronics, silicon photonic circuits30,36, thin film lithium niobate33, and III–V
+semiconductors31,32,37. Further limiting processing temperatures to 250 °C enables a much broader class of heterogeneous and monolithic cointegration with organic
+electronics38, polymers like polyimide (Kapton)39, prepackaged electronics40, and substrates that are damaged
+under thermal stress like quartz35,41.
+Therefore, heterogeneous and monolithic integration
+requires a uniform anneal-free silicon nitride fabrication
+process that can produce a wide range of nitride core
+thickness waveguides, of over an order of magnitude
+range, all while maintaining the loss and other planar and
+high-performance platform properties without additional
+process complexities such as stress mitigation and chemical mechanical polishing (CMP). State-of-the-art thin
+(<100 nm) waveguide silicon nitride photonics are
+essential to achieve the lowest losses that today reach
+0.034 dB m−1 in the infrared42,43 and sub-dB m−1 losses in
+the visible44. These dilute mode ultra-low loss thin
+waveguides are required for precision applications, such
+as laser frequency stabilization and noise reduction, for
+example, integrated waveguide reference cavities yielding
+36 Hz integral linewidth45 and stimulated Brillouin lasers
+(SBLs) with sub-100 mHz fundamental linewidth21. This
+level of performance is achieved by reducing the overlap
+of the optical mode with the etched nitride sidewalls and
+employing low-pressure chemical vapor deposited
+(LPCVD) silicon nitride waveguides patterned on top of a
+thermal silicon dioxide lower cladding and a tetraethyl
+orthosilicate-plasma enhanced chemical vapor deposited
+(TEOS-PECVD) upper cladding42,43. Yet, these processes
+require nitride growth temperatures as high as 850 °C46
+and annealing temperatures of 1150 °C1,42,47. Recent
+efforts to reduce the process temperatures of these dilute
+waveguides employed an unannealed deuterated upper
+cladding oxide, however, still required 1050 °C annealing
+of the LPCVD nitride core in order to yield losses of
+1 dB m−148.
+For high optical confinement thick nitride devices, the
+mainstay of nonlinear optical photonics, losses
+are determined primarily by sidewall scattering and nitride
+absorption. Thick core nitride waveguide designs utilize
+strong confinement to achieve efficient optical nonlinearities15,49–51, achieving losses as low as 0.4 dB m−1
+and resonator Q as high as 67 million52. However, these
+typically require annealing temperatures of 1050 °C and
+structures for stress mitigation as well as CMP53. Research
+to reduce the processing temperature of thick nitride
+waveguides has focused on deuterated silicon nitride to
+lower losses in the nitride core only and has not addressed
+lowering the deuterated oxide cladding losses54–59.
+Therefore, these processes are not capable of realizing
+ultra-low loss and high resonator Q thin core (<100 nm)
+waveguides and devices. Examples of low-temperature
+thick nitride waveguides include 270 °C deuterated nitride
+with losses down to 22 dB m−1 and quality factors of 1.6
+million for partially etched 920 nm thick waveguides56,60.
+More recently, 270 °C deuterated nitride yielded 6 dB m−1
+loss and 5.3 million intrinsic Q in 850 nm-thick waveguides for 480 μm radius resonators and 11.9 dB m−1 loss
+and 2.9 million intrinsic Q for 150 μm radius resonators
+(see Supplementary Section S6)58. The first Si-rich deuterated thick nitride waveguides demonstrated losses of
+150 dB m−1 and resonator intrinsic Q of 1.32 × 105 with a
+350 °C process54,55,61. Hydrogen-free low-temperature
+sputtering has also been employed, combined with 300 °C
+deposited upper cladding, to achieve 32 dB m−1 losses and
+1.1 million intrinsic Q in 750 nm core waveguides62. After
+400 °C annealing these achieved 5.4 dB m−1 loss and
+6.2 million intrinsic Q. These low-temperature processes
+were used to demonstrate efficient optical nonlinearities,
+including Kerr microcombs56,57, octave-spanning supercontinuum generation56, and nonlinear frequency
+generation with optical parametric oscillation (OPO)
+thresholds of 13.5 mW57 and OPO threshold per unit
+resonator lengths down to 23.6 mW mm−158. Si-rich
+deuterated nitrides have a high nonlinear index yielding
+efficient nonlinearities such as an OPO threshold as low as
+10 mW and 31.8 mW mm−1 threshold per unit resonator
+length61. To date, there has not been a demonstration of
+anneal-free silicon nitride waveguide fabrication that
+lowers loss for both the nitride core and oxide cladding to
+Bose et al. Light: Science & Applications (2024) 13:156 Page 2 of 13enable an order of magnitude range of ultra-low loss thin
+and thick waveguides, with a maximum temperature
+of 250 °C for flexible heterogeneous and monolithic
+integration.
+In this work, we report a significant advance in silicon
+nitride integrated photonics, achieving the lowest loss to
+date for an anneal-free silicon nitride waveguide. Additionally, using a maximum oxide and nitride temperature
+of 250 °C, we demonstrate the dual-use capability for
+ultra-low loss linear and nonlinear waveguides, using the
+exact same fabrication process for waveguides with an
+order of magnitude variation in thickness (80–800 nm).
+Stress mitigation and CMP are not needed either. We
+confirm the shifted absorption peaks of our 250 °C-grown
+deuterated Si3N4 by using Fourier transform infrared
+(FTIR) spectroscopy (Supplementary Section S2). The
+250 °C maximum temperature is compatible with a wide
+range of materials, including organics38,39. We report
+1.77 dB m−1 loss and a ~15 million intrinsic Q for a thin
+80 nm core waveguide, over half an order of magnitude
+lower loss than previous low-temperature nitride processes58,63, and 85 times lower loss than deuterated Si-rich
+nitrides54. For thick 800 nm waveguides, we report comparable to record-low 8.66 dB m−1 loss and 4.03 million
+intrinsic Q, which is 39% higher than low temperature
+deposited thick nitride devices with similar area, as well as
+resonators that are 7.5 times smaller in area than the
+equivalent record-high Q low temperature fabricated
+device58. Our thick nitride devices measure 17 times
+lower loss54 and 30 times higher Q than low-temperature
+deuterated Si-rich nitrides61. To demonstrate the quality
+of our anneal-free fabrication process, we report record
+performance linear and nonlinear applications for both
+ultra-low loss thin and thick nitride waveguides. For thin
+waveguides, we demonstrate a ring resonator optical
+reference cavity that reduces laser frequency noise by over
+four orders of magnitude using a Pound–Drever–Hall
+(PDH) lock. We measure 20 Hz2 Hz−1 at a 10 kHz frequency offset from carrier and reduction in the integral
+linewidth to under 1 kHz, a factor of over 20 times
+reduction over the free running linewidth. This is the first
+demonstration of laser stabilization using an anneal-free,
+low-temperature waveguide reference cavity, to the best
+of our knowledge. This performance is only possible by
+realizing low loss and high Q for a 5.36 cm long cavity,
+which was 20× longer than the longest low-temperature
+processed waveguide reported to date58. This made for a
+thermorefractive noise (TRN) floor45 that was 103 times
+less than that of a typical thick nitride resonator because
+of the larger modal area of thin waveguides. We also
+confirm the quality of our 800 nm-thick nitride waveguides and resonators with demonstrations of (1) Resonant optical parametric oscillation (OPO) and Kerr-comb
+formation and (2) non-resonant supercontinuum
+generation. Anomalous dispersion is measured as well as
+four-wave mixing parametric gain, with a near-lowest
+reported threshold of 16.7 mW for silicon nitride waveguides made with a low temperature process. We also
+measure over 2-octave supercontinuum generation from
+650 nm to 2.7 μm, which is similar to the record for
+annealed LPCVD nitride64. We report an OPO threshold
+per unit resonator length of 15.2 mW mm−1
+, lower than
+reported for low-temperature deposited thick waveguides58 and twice as low as deuterated Si-rich thick
+nitrides (see Supplementary S11 Table TS7)61,65. Significantly, our thin waveguide losses are comparable with
+that of unannealed LPCVD nitride thin core waveguides
+of the same geometry (Supplementary Section S9). This
+dual-use capability of our anneal-free process for both
+thin and thick-core linear and nonlinear devices, with
+high-performance loss, demonstrates the versatility of this
+platform and its application to future heterogeneous and
+monolithic photonic integration.
+We illustrate examples of possible heterogeneous and
+monolithic integration (Fig. 1) enabled by our anneal-free
+process. These include the deposition of ultra-low loss
+waveguides on III–V semiconductors (Fig. 1a) for highperformance lasers and compound semiconductor photonic integrated circuits66,67, preprocessed electronic circuits, and silicon photonics23,36 (Fig. 1b), organic material
+based integrated circuits68 for cointegration with silicon
+nitride PICs and biophotonics69 (Fig. 1c), thin film lithium
+niobate33 (Fig. 1d), and materials like quartz for athermalization of resonators and reference cavities35 (Fig. 1e).
+Additionally, this process can be used to realize sophisticated multi-level silicon nitride photonic circuits70,
+homogeneously and monolithically integrated with other
+materials, to combine high-performance thin-waveguide
+components like spectrally-pure Brillouin lasers17 and
+thick waveguide nonlinear components including optical
+frequency combs56,58 (Fig. 1f).
+Results
+Anneal-free fabrication process and waveguide design
+In this work, we demonstrate that the same process can
+be used to fabricate oxide-clad silicon nitride waveguides
+that have an order of magnitude variation in nitride core
+thickness, using the process flow shown in Fig. 2a, realizing the lowest anneal-free silicon nitride waveguide
+losses to date. This process is used for both thin and thick
+waveguides, and the wide range of core thickness enables
+device designs and functions that require different loss
+regimes and other optical characteristics, such as dispersion, to realize applications as shown in Fig. 2b, c. For
+example, thin ultra-low loss waveguides are required
+(Fig. 2b) for stimulated Brillouin lasers17, spiral resonator
+optical reference cavities45, and grating beam emitters for
+creating cold atoms29,71. Meanwhile, thick nitride
+Bose et al. Light: Science & Applications (2024) 13:156 Page 3 of 13waveguides (Fig. 2c) are required for OPO and microcombs such as in this work, supercontinuum generation56, and mid-IR photonics and gas sensing72. The
+process independence with respect to waveguide thickness, as well as anneal-free maximum temperatures of
+250 °C, demonstrates the potential for co-integration of
+thin to thick nitride core devices and 3D monolithic and
+homogeneous integration14,70 as well as monolithic and
+heterogeneous integration on a variety of other material
+platforms.
+The anneal-free process (Fig. 2a and described in further detail in the “Materials and methods” section) starts
+with a 1 mm-thick silicon wafer substrate with preprocessed 15 μm-thick thermal oxide lower cladding. A
+uniform silicon nitride layer (e.g. 80 or 800 nm) is then
+deposited using a deuterated silane precursor inductively
+coupled plasma–plasma enhanced chemical vapor
+deposition (ICP-PECVD) process at 250 °C. The nitride
+layer is patterned and etched at 50 °C using an inductively
+coupled plasma reactive ion etcher (ICP-RIE) etch. A final
+silicon dioxide cladding layer is deposited using the same
+deuterated silane precursor ICP-PECVD process at
+250 °C. In the future, the lower cladding can also be
+deposited using our 250 °C process for co-integration with
+other materials and platforms. The different thicknesses
+of nitride devices correspond to variations in optical mode
+confinement from dilute modes for thin to strongly
+confining for thick. The thin waveguide losses are primarily dominated by absorption since nitride sidewall
+scattering is minimized due to low mode overlap with the
+core43, whereas the thick waveguide losses are dominated
+by sidewall scattering14. We can define “thin” waveguides
+as where the cladding absorption contributes 50% or more
+to the overall waveguide loss. The optical mode for thin
+nitride waveguides exists predominantly in the oxide
+cladding, therefore it is essential that the anneal-free
+fabrication process results in low losses for both the
+deposited nitride and oxide materials.
+We characterize the absorption and composition of our
+anneal-free deposited nitride using FTIR47,57 (see Supplementary Section S2) and X-ray photoelectron spectroscopy (XPS)73. XPS measurements (Fig. 3a) show a
+16 ± 1% nitrogen deficiency compared to commercial
+stoichiometric silicon nitride (see Supplementary Section
+S2 for more details), which can help increase the nonlinear index and reduce thresholds for nonlinear effects61.
+We use a silicon nitride bus-coupled ring resonator
+configuration to access the anneal-free thin nitride losses
+and compare it to devices made with an unannealed
+LPCVD silicon nitride process (see Supplementary Section S9). The thin nitride waveguide design is a 6 μm wide,
+80 nm-thick Si3N4 waveguide core with a 15 μm-thick
+thermal oxide SiO2 lower cladding layer and 5 μm-thick
+oxide upper cladding layer (Fig. 3b) for both the ring and
+c Organic electronics/photonics
+cointegration
+e Substrate and thermal
+engineering
+b SiPh and CMOS compatible
+integration 
+f Linear and nonlinear
+photonics
+d LiNbO3 integration
+LiNbO3
+Polymer
+substrate
+Waveguide
+area 
+Silicon substrate
+Upper
+cladding 
+Lower cladding
+Substrate
+a Compound semiconductors
+Gain III-V
+Quartz
+SiN
+Substrate
+SiO2
+cladding
+Fig. 1 Examples of different applications of the anneal-free silicon nitride process. Cointegration with a compound semiconductors for highperformance lasers, b preprocessed silicon circuits and silicon photonics, c organic electronics/photonics, and d thin film lithium niobate. e Thermal
+and substrate engineering, such as with quartz substrates. f Homogenous integration of thick (>650 nm) and thin nitride core devices, each used for
+different applications
+Bose et al. Light: Science & Applications (2024) 13:156 Page 4 of 13bus waveguides. The ring radius is 8530.8 μm for the thin
+nitride chip, as shown in the example reference resonator
+photograph in Fig. 3c, and the ring-bus coupling gap is
+3.45 μm as measured with scanning electron microscopy
+(SEM) prior to upper cladding deposition (Fig. 3d). The
+thin core waveguide is designed to support one quasitransverse electric (TE) and one quasi-transverse magnetic (TM) mode irrespective of process parameter variations (see Supplementary Section S4). The waveguide
+design used for our anneal-free process is the same as that
+used in our standard fully annealed LPCVD nitride and
+TEOS-PECVD SiO2 process74. The thick nitride devices
+have an 800 nm-thick nitride core, a 15 μm-thick thermal
+oxide SiO2 lower cladding layer, and a 4 μm-thick oxide
+upper cladding layer (Fig. 3e). Design splits of the thick
+nitride devices include ring resonators with waveguide
+widths varying from 1.4 to 2.4 μm for both ring resonator
+and bus waveguides, ring radii varying from 165 to
+177 μm, and ring-bus coupling gaps varying from 200 to
+600 nm. Spiral waveguides were also fabricated with
+lengths of up to 35 cm, with a sample chip shown in the
+photograph in Fig. 3f. An example top-down SEM image
+of a ring resonator with a designed 2 μm waveguide width
+and 300 nm ring-to-bus waveguide gap is shown in
+Fig. 3g, indicating high-quality thick nitride deposition.
+Cross-sectional SEM images of the thick nitride core are
+also provided in Supplementary S2 Fig. S4.
+Thin nitride loss/Q and laser reference cavity application
+The waveguide losses and resonator Q are measured
+and calculated for the fundamental TM mode only, using
+a calibrated Mach Zehnder interferometer (MZI) technique17,19,43, and are described in further detail in the
+“Materials and methods” section. The group index used
+for this loss calculation was obtained from free spectral
+range (FSR) measurements of these devices63 and is
+1.4642. For each thin-nitride resonator design, we characterize three different devices (Devices 1–3) and measure
+TM loss and Q for each device from 1520 to 1630 nm in
+steps of 10 nm (Fig. 4a). The minimum loss of
+1.77 dB m−1 and maximum intrinsic Q of 14.9 million are
+measured at 1550 nm. The fabricated devices are overcoupled at wavelengths above 1540 nm, and the maximum Q corresponds to a 4.0 million loaded Q with
+49.1 MHz FWHM resonance width (Fig. 4b). The median
+of the intrinsic Q and loss throughout the above wavelength ranges is 7.77 million and 3.26 dB m−1
+, respectively, while the average intrinsic Q and loss are
+7.55 million and 4.31 dB m−1 respectively. Our lowest
+losses were over half an order of magnitude improvement
+compared to previous low-temperature deuterated
+devices58 and over 85 times better than existing deuterated Si-rich devices61.
+Next, we report on a laser stabilization demonstration
+using PDH locking of a laser to the resonator device 3 at
+1550 nm. The laser frequency noise is measured before and
+after locking using a calibrated MZI frequency noise
+discriminator45 (Fig. 4c, d). The measurement does not use
+vibration isolation, acoustic shielding, or temperature
+control of the resonator reference cavity. Hence lowfrequency noise is dominated by environmental effects.
+The free-running laser 1/π-integral linewidth75 is 21.3 kHz,
+and the β-separation linewidth75 is 195 kHz. After PDH
+locking to the thin nitride resonator, the 1/π-integral
+linewidth is reduced to 0.976 kHz, a reduction factor of 22,
+and the β-separation integral linewidth is reduced to
+6.94 kHz, a reduction factor of 28. Under PDH locking, the
+frequency noise is reduced by over 4 orders of magnitude
+at 0.67 and 1.4 kHz frequency offsets and as low as
+20 Hz2 Hz−1 at 10 kHz frequency offset from the carrier.
+Further details of the setup and linewidth calculations can
+be found in Supplementary Section S8.
+a
+Limited by
+absorption
+Modal
+confinement
+Identical process flow
+Waveguide reference cavities
+2 mm
+Stimulated
+Brillouin lasers
+Cold atom
+beam delivery
+b Thin nitride
+Si Thermal oxide SiN Deposited SiO2
+< 250 °C < 50 °C < 250 °C 
+Mid-IR photonics
+& gas sensing
+c
+Microcombs & OPO
+Supercontinuum generation
+Thick nitride
+350 m
+Fig. 2 Anneal-free silicon nitride photonics integration process,
+thin and thick waveguides, and applications of each. a Annealfree fabrication flow. The loss regimes vary between thin to thick
+waveguides in (b) and (c) respectively. b Example applications that
+require the performance of dilute mode thin nitride waveguides, with
+absorption-dominated losses, include stimulated Brillouin lasers17, coil
+resonator reference cavities45, and cold atom trap beam delivery29,71.
+c Examples of applications that require the characteristics of strongly
+confining thick nitride waveguides, with higher scattering dominated
+losses, include microcombs and optical parametric oscillators (OPO)
+(this work), mid-IR photonics and gas sensing72, and supercontinuum
+generation56
+Bose et al. Light: Science & Applications (2024) 13:156 Page 5 of 13Thick nitride loss/Q and OPO, FWM, and SHG nonlinear
+photonics applications
+Nonlinear photonic waveguides with a wavelength-scale
+core thickness (~1 μm) offer the high optical confinement
+and waveguide dispersion needed for effective nonlinearities15,50,52. Our 800 nm-thick devices are fabricated
+using exactly the same process flow as described earlier
+for the thin nitrides, and the waveguide loss and Q
+measurements are performed as described in the previous
+section. We demonstrate that these anneal-free 800 nm
+nitride waveguides and resonators can achieve: (1) resonant OPO and Kerr-comb formation and (2) nonresonant supercontinuum generation. We simulate and
+measure the dispersion (see Supplementary S4 Figs. S6,
+S11 Fig. S17) and the losses of the different geometry
+variations in our devices, and based on these results, set
+the waveguide geometry to be 2 μm wide with a 300 nm
+bus to ring coupling gap, and the resonator radius to
+175 μm.
+The loss and Q values are measured for a wavelength
+range of 1550–1630 nm (Fig. 5a), using group indices of
+2.025 and 2.053 for the TE and TM modes, respectively,
+which are obtained from measuring their respective FSRs.
+Example calibrated MZI resonance measurements for the
+lowest losses are shown in Fig. 5b, c for the TE and TM
+modes. These measurements yield losses as low as 8.66
+b
+SiO2
+Si3N4
+Si3N4
+SiO2
+SiO2
+Gap
+6.01 m
+3.44 m
+5.96 m
+1 m
+X 4,000 4.0 kV LEI SEM WD
+UCSB
+6.4 mm
+Gap
+e
+4 m 
+1 mm Si
+ICP-PECVD
+SiO2 
+Si3N4
+~ 2 m
+800 nm
+Thermal SiO2
+1 mm Si
+Thermal SiO2
+6 m
+ICPPECVD
+SiO2
+80 nm
+15 m
+15 m
+6 m 
+d
+g
+a
+0 200 400 600 800 1000 1200
+Etch time (s)
+44
+46
+48
+50
+52
+54
+56
+Relative concentration (%)
+N-1s
+Si-2p
+c
+f SiO2
+SiO2
+SiO2
+Si3N4
+Si3N4
+1.27 m
+0.44 m
+1.32 m
+1 m
+X 22,000 4.0 kV LEI SEM WD
+UCSB
+6.6 mm
+Si3N4
+1 mm
+1 mm
+Fig. 3 Material and device characterization and geometries for thin and thick nitride anneal-free devices. a SiN X-ray photoelectron
+spectroscopy (XPS) measurement showing a Si:N ratio of about 0.89:1. b Thin nitride waveguide geometry. c Thin nitride chip showing ring
+resonators, ring-bus coupling, and other test structures. d Top-down Scanning Electron Microscopy (SEM) image of the thin nitride waveguide with a
+width of 6 μm and gap of 3.5 μm on the mask. Measured gap is 3.44 μm, and waveguide widths are 6.01 and 5.96 μm, respectively. e Thick nitride
+waveguide geometry. f A thick nitride chip showing a bend loss spiral, ring-bus coupling, and other test structures. g Top-down SEM image of an
+800 nm-thick nitride waveguide ring resonator, with a waveguide width of 1.4 μm and gap of 400 nm on the mask. The measured gap is 0.44 μm, and
+the measured waveguide widths are 1.32 and 1.27 μm, respectively. This confirms the high quality of our thick nitride waveguides
+Bose et al. Light: Science & Applications (2024) 13:156 Page 6 of 13and 16.4 dB m−1 and intrinsic Q as high as 4.03 million
+and 2.19 million, for the TE and TM modes, respectively.
+The loaded Q is measured to be 2.30 million and 1.11 with
+FWHMs of 82.5 and 172 MHz for the TE and TM modes,
+respectively. The median and average intrinsic Q, as well
+as loss for both polarization modes over the measurement
+wavelength range, are given in Table TS3 in Supplementary Section S6. Additional Q measurements for the
+TE mode around the wavelengths where the Q is maximum confirm that the same data points are not due to
+measurement error (see Supplementary S10 Fig. S13). In
+fact, these “outlier” wavelengths occur partially because
+higher-order modes do not interact with the fundamental
+modes65. We further perform measurements for the TE
+mode on three different devices with 165 μm radii with
+the same waveguide width and gap, which confirm that
+the loss and intrinsic Q measurements are repeatable
+from device to device (see Supplementary S10 Fig. S14).
+These losses are also confirmed in a longer spiral waveguide of length 0.35 m with Optical Backscatter Reflectometer measurements (Supplementary Section S10
+Fig. S15), although the losses in the same are a few dB/m
+more due to waveguide defects that accumulate due to the
+long length76.
+For nonlinear applications of the thick nitride, we first
+demonstrate OPO and Kerr-comb formation in a 175 μm
+radius microring resonator. The resonator has a
+cross-sectional waveguide of dimensions 800 × 2000 nm
+(Fig. 6a, b), and we pump a resonance at 1566.7 nm, which
+has a measured QL ~ 1.6 million and Qi ~ 2.0 million.
+Figure 6b shows an optical micrograph of one device.
+Figure 6c shows OPO at an on-chip pump power of
+25 mW. As the pump power is increased, Turing pattern
+formation modulation-instability comb states22 are also
+observed (see supplementary section S11). We measure a
+threshold power, Pth, for OPO of ~16.7 mW corresponding
+to an effective nonlinear index, n2 ~ 1.5 × 10−19 m2 W−1
+(see “Materials and methods” section for more details),
+which is only slightly lower than typical measurements of
+n2 for stoichiometric nitride devices77,78. This corresponds
+to the lowest threshold power per unit length of
+15.2 mW mm−1 for any low-temperature silicon nitride
+1520 1540 1560 1580 1600 1620 1640
+Wavelength (nm)
+0
+2
+4
+6
+8
+10
+Loss (dB m–1)
+0
+5
+10
+15
+Qi (millions)
+Highest Q =
+14.9 million 
+Lowest loss =
+1.77 dB m–1
+Thermal SiO2 - 15 m
+Si
+Si3N4 - 80 nm
+SiO2 Upper cladding - 5 m
+6 m
+a
+TM Mode
+Loss - 1
+Loss - 2
+Loss - 3
+Qi - 1
+Qi - 2
+Qi - 3 –100 0 100
+Frequency detuning (MHz)
+0
+0.5
+1
+Transmission (a.u.)
+QL= 4 × 106
+FWHM
+= 49.1 MHz
+MZI fringe
+width = 18 MHz 
+b
+c
+Laser
+PDH lock
+80 nm
+reference cavity 
+Current
+servo 
+Optical frequency discriminator (OFD)
+Laser
+controller 
+Error signal
+30 MHz
+PC
+Mixer
+BPD
+PD
+OSC
+107
+105
+103
+101
+103 104 105 106 102
+1/-ILW = 21.3 kHz
+-SLW = 195 kHz
+1/-ILW = 0.976 kHz
+-SLW = 6.94 kHz
+Frequency (Hz)
+d Frequency noise (Hz2Hz–1)
+Free-running laser
+Locked to 80 nm ring cavity
+Fig. 4 Thin nitride Q and loss measurements. a The loss and intrinsic Q variation of the transverse magnetic (TM) mode vs. wavelength for three
+different devices. b Q measurement of the TM mode resonance in device 3 at 1550 nm that yields the lowest loss and highest Q of 1.77 dB m−1 and
+14.9 million, respectively. The loaded Q and full-width max (FWHM) are 4.0 million and 49.1 MHz, respectively. c The setup for the laser to resonator
+Pound–Drever–Hall (PDH) locking and frequency noise measurements with an optical frequency discriminator; PD photodetector, BPD balanced
+photodetector, PC polarization controller, OSC oscilloscope. d Frequency noise measurements at 1550 nm of the laser free-running vs. when PDH
+locked to the ring resonator cavity. The 1/π-integral linewidth (1/π-ILW) and β -separation linewidth (β-SLW) of the laser were reduced by factors of
+22 and 28, respectively, upon locking. The frequency noise was as low as 20 Hz2 Hz−1 at 10 kHz frequency offset from the carrier, then
+Bose et al. Light: Science & Applications (2024) 13:156 Page 7 of 13a
+1550 1560 1570 1580 1590 1600 1610 1620 1630
+Wavelength (nm)
+0
+10
+20
+30
+40
+50
+60
+Loss (dB m–1)
+0
+2
+4
+Qi (millions)
+Thermal SiO2 - 15 m
+Si
+Si3N4 - 800 nm
+SiO2 Upper Cladding - 4 m 
+8.66 dB m–1 lowest loss
+4.03 million highest Qi
+TE loss
+TM loss
+TE Qi
+TM Qi
+b
+–200 0 200
+0
+0.5
+1
+FWHM =
+82.5 MHz 
+200 MHz
+TE mode
+Frequency detuning (MHz)
+Transmission (a.u.)
+–500 0 500
+0
+0.5
+1
+FWHM =
+172 MHz
+QL = 1.11
+million 
+200 MHz
+TM mode
+Ring transmission(TE)
+Ring transmission (TM)
+Lorentzian fit
+uMZI (200 MHz)
+Frequency detuning (MHz)
+Transmission (a.u.)
+c
+QL = 2.30
+million 
+Fig. 5 Thick nitride Q and loss measurements. a Loss and intrinsic Q variation vs. wavelength for the transverse electric (TE) and transverse
+magnetic (TM) modes from 1550 to 1630 nm wavelengths. b The TE mode resonance Q measurement at 1581 nm yielded the lowest loss of
+8.66 dB m−1 and the highest intrinsic Q of 4.03 million. The loaded Q and full-width max (FWHM) are 2.3 million and 49.1 MHz, respectively. c The
+lowest loss TM mode resonance Q measurement at 1560 nm. All measurements shown here are for 175 μm radius ring resonators with 2 μm wide
+waveguides
+350 m
+b
+4.2 mm
+a
+d
+1520 1540 1560 1580 1600
+Wavelength (nm)
+–80
+–60
+–40
+Power (dBm)
+c
+Pump
+w = 1.6 m
+w = 1.8 m
+w = 2.0 m
+w = 2.2 m
+w = 2.4 m
+Amplitude (dB) 50
+0
+–50
+750 1000 1250 1500 1750 2000 2250 2500 2750
+Wavelength (nm) straight, width=1.6–0.2–2.4
++++ R=173 g=300 w=2.4
++++ R=173 g=200 w=2.4
+R=177 g=200 w=2.4
+R=177 g=200 w=2.2
+R=177 g=200 w=2
+R=177 g=200 w=1.8
+R=175 g=600 w=2.4
+R=175 g=600 w=2.2
+R=175 g=600 w=2
+R=175 g=600 w=1.8
+R=175 g=600 w=1.6
+R=175 g=500 w=2.4
+R=175 g=500 w=2.2
+R=175 g=500 w=2
+R=175 g=500 w=1.8
+R=175 g=500 w=1.6
+R=175 g=400 w=2.4
+R=175 g=400 w=2.2
+R=175 g=400 w=2
+R=175 g=400 w=1.8
+R=175 g=400 w=1.6
+R=175 g=300 w=2.4
+R=175 g=300 w=2.2
+R=175 g=300 w=2
+R=175 g=300 w=1.8
+R=175 g=300 w=1.6
+R=175 g=200 w=2.4
+R=175 g=200 w=2.2
+R=175 g=200 w=2
+R=175 g=200 w=1.8
+R=173 g=600 w=2.2
+R=173 g=600 w=2
+R=173 g=600 w=1.8
+R=173 g=600 w=1.6
+R=173 g=600 w=1.4
+R=173 g=500 w=2.2
+$$$ R=175 g=200 w=1.6
+$$$ R=177 g=200 w=1.6
+Fig. 6 Nonlinear application demonstrations for anneal-free thick 800 nm waveguides and resonators. a Large field of view image of a thick
+nitride chip with a broad scan of ring resonator designs and straight waveguides. The green and blue highlighted regions correspond to devices
+tested in (c) and (d). b Dark-field optical micrograph of the ring resonator device used for Kerr-comb measurement. c Optical spectrum of the ring
+resonator output showing the onset of optical parametric oscillation. d Broadband supercontinuum spectra from the different width waveguides
+circled in light blue in (a)
+Bose et al. Light: Science & Applications (2024) 13:156 Page 8 of 13process, as well as for any previously reported Si-rich
+deuterated silicon nitride waveguide61 (see Table TS7 in
+Supplementary Section S11).
+Next, we demonstrate broadband supercontinuum
+generation in 4 mm long, 800 nm-thick straight waveguides (Fig. 6d) with widths ranging from 1.6 to 2.4 μm.
+Figure 6d shows supercontinuum spectra measured by
+coupling light from a 1550 nm, 100 MHz repetition rate
+mode-locked laser with 100 fs pulse duration and on-chip
+pulse energies of ~200–400 pJ into the waveguides. The
+resulting supercontinuum emission covers two octaves,
+from ~650 to ~2.7 µm. CO2 absorption lines in the
+spectrum analyzer are evident at the long wave side of the
+spectrum. While the dispersion of these initial devices is
+not favorable for mid-infrared supercontinuum generation, we have measured absorption spectra of our deuterated nitride (Supplementary Section S2) and oxide
+layers48 and, in principle, our films should support
+waveguiding and supercontinuum generation out to 4 µm.
+Discussion
+We report the lowest loss waveguides and highest Q
+integrated ring resonators, 1.77 dB m−1 loss and 15 million Q, fabricated with an anneal-free silicon nitride
+photonic low-temperature process with a maximum
+processing temperature of 250 °C for all steps. We
+demonstrate that this anneal-free process can be used for
+both thin and thick nitride waveguides, spanning a 10×
+thickness range, without requiring stress mitigation
+techniques or chemical mechanical polishing. Using the
+exact same process as record-low loss thin nitride waveguides, we achieve 8.66 dB m−1 loss and 4.03 million Q for
+800 nm-thick nitride waveguides, the highest reported Q
+for a low-temperature processed resonator with equivalent device area (see Supplementary Section S6). We
+report both linear and nonlinear applications using thin
+and thick core resonators, demonstrating record performance for both types of applications and an anneal-free
+fabrication process. Laser noise reduction is demonstrated
+by PDH locking a laser to an ultra-low loss 80 nm thin
+nitride resonator employed as an optical reference cavity,
+achieving four orders of magnitude reduction in laser
+frequency noise. This was possible due to the more than
+order of magnitude larger modal area of thin nitrides
+compared to the thick and the long resonator length
+resulting in a TRN floor that was 103 times smaller than a
+typical thick nitride resonator (see Supplementary Section
+S8). A high-Q 800 nm-thick nitride resonator is used to
+achieve resonant OPO with a 16.7 mW threshold corresponding to an OPO threshold per unit resonator length
+of 15.2 mW mm−1 and Kerr-comb formation, and over
+2-octave non-resonant supercontinuum generation. The
+low 250 °C temperature and uniformity of this process
+across waveguide thickness and design, will enable a wide
+range of systems-on-chip applications and novel integration approaches. These include direct processing on
+organics, circuit cards, silicon photonic and III–V compound semiconductors, and lithium niobate, as well as
+enabling 3D integration stacking geometries that combine
+circuits with different nitride core thicknesses14,70.
+The thin and thick nitride devices cover two different
+loss regimes, the thin dominated by absorption loss of the
+cladding material, and the thick by scattering loss and
+core absorption (Fig. 2b, c). We confirm this for our thin
+nitride devices at 1550 nm by measuring the thermal
+bistability for different on-chip powers giving us an
+absorption loss fraction of 59% corresponding to an
+absorption limited loss of 1 dB m−1 (Supplementary Section S7), comparable with 90 nm annealed LPCVD nitride
+cores with a deuterated oxide cladding48. We see that this
+satisfies the >50% cladding absorption definition of thin
+waveguides that we introduce in the section “Anneal-free
+fabrication process and waveguide design”. Previously
+reported work on thick core low-temperature nitrides
+using deuterated processes56,58,61 as well as sputtering62
+did not demonstrate low absorption loss for their upper
+claddings and hence ultra-low loss thin nitride devices
+were not achieved. We note that we could reduce the
+nitride core thickness further to achieve losses closer to
+the cladding absorption limit; however, this would come
+at the expense of increased critical bend radius and device
+area. The absorption losses in our thin nitride devices
+are thought to be partially from the unannealed thermal
+oxide lower cladding, which can be further improved by
+depositing deuterated SiO2 for the lower cladding, a
+subject of future work. The small amount of hydrogen
+present in the deuterated silane precursor also increases
+the absorption loss, as evidenced by the increase in
+waveguide loss towards 1520 nm (Fig. 4a), which is near
+the 1st overtone of the SiN–H bond absorption. Towards
+1630 nm, the loss increase is most likely due to overtones
+of the SiO–D bond in the upper cladding48. We additionally see that the thin losses are comparable to devices
+of the same geometry made with unannealed LPCVD
+nitride (Supplementary Section S9), confirming that our
+losses are competitive with respect to process temperature. The more tightly confined modes in the 800 nmthick devices have higher sidewall scattering losses than
+their thin nitride counterparts and could be improved by
+using a hard mask with smaller grain size, such as those
+made with atomic layer deposition79,80 or RF sputtering81.
+The losses we achieve can be interpreted to be better than
+previous works54,56,61 that used ICP-PECVD grown
+nitride as our waveguide cores are smoother or closer to
+an ideal shape (Fig. 3g, Supplementary Fig. S4). The TM
+mode loss for the thick nitride is very different compared
+to the loss for the TE mode, as the top surface roughness
+of the nitride core is much lower than the etched sidewall
+Bose et al. Light: Science & Applications (2024) 13:156 Page 9 of 13roughness, and the two modes are significantly different
+in shape (see Supplementary Section S4). It should also be
+noted that our highest intrinsic Q thick nitride resonances
+exhibit resonance splitting (see Supplementary Section
+S6), which is believed to be due to the scattering loss
+fraction being higher at those resonance wavelengths43. In
+this process, we utilized ICP-PECVD with deuterated
+silane and nitrogen precursors for silicon nitride deposition, avoiding ammonia due to the concentrated inductively coupled plasma (ICP) induced dissociation of N2
+that cannot be achieved with conventional parallel plate
+PECVD82, and eliminated hydrogen absorption losses47,56,58,61. Alternative low-temperature processes to
+ours include sputtering and conventional plasmaenhanced chemical vapor deposition (PECVD)83,84, but
+both suffer from high particle count-related scattering
+losses, and conventional PECVD-grown silicon nitride
+suffers from high hydrogen-related absorption losses due
+to using ammonia and silane precursors84,85. Our nitride
+is slightly silicon-rich, as seen in XPS measurements, but
+both the linear and nonlinear refractive indices (see
+Supplementary section S3) are closer to that measured for
+stoichiometric silicon nitride84. This behavior is typical
+for ICP-PECVD-grown silicon nitride84,86. Additionally,
+the Si-rich nature of our current nitride causes high
+absorption losses at visible wavelengths (see Supplementary Section S2); however, this could be rectified by
+introducing more N2 during nitride deposition.
+A summary of published losses and intrinsic Q near the
+C-band of ring resonators made with different processes
+as a function of maximum processing temperature and
+their nitride processing methods is given in Fig. 7, and
+compared to this work. Our reported lowest losses fall in
+an “optimum” region between loss and process temperature. It should be noted also that the record low-loss thick
+nitride devices had a width of 10 µm52. The full details of
+all the previous works compared in Fig. 7 can be found in
+Supplementary Section S12. Our anneal-free process, with
+a maximum processing temperature of 250 °C, and uniformity for core thickness spanning an order of magnitude, is fully CMOS-compatible and will pave the way to
+monolithic and heterogeneous integration of ultra-low
+loss silicon nitride photonics with material systems not
+possible before such as III–V semiconductors31,37, lithium
+niobate33, preprocessed silicon circuits and photonics40,
+and organic electronic materials39. This will allow for
+applications in metrology9
+, navigation8, telecommunications10, quantum information sciences2–4
+, and consumer
+electronics where organic electronics is widely used87.
+This process could also be used to monolithically and
+homogeneously integrate both thin low-confinement and
+thick high-confinement silicon nitride waveguides,
+enabling 3D integration with optimized device footprint
+and linear and nonlinear performance. In the future, the
+temperature of our process has the potential to be modified for as low as 50 °C using further process development
+on our ICP-PECVD tool88 (which supports 50 °C processes), enabling the monolithic integration of ultra-low
+loss photonic integrated circuits on most organic electronic materials.
+Materials and methods
+Fabrication process
+The thick and thin SiN core and SiO2 upper cladding
+depositions are performed using an Unaxis VLR ICPPECVD tool with the same processes used for all core
+thicknesses and devices. Further details on the nitride
+deposition and oxide deposition processes can be found in
+Supplementary Section S1. Before any deposition on a
+device wafer, we run a deposition on a test 100 mm silicon
+wafer and measure the particle counts with a KLA/Tencor
+Surfscan, as well as the film thickness and refractive index
+with a Woollam ellipsometer. The deposition on the
+device wafer is performed only if the particle counts
+increase by <300. The fabrication starts with the 250 °C
+silicon nitride deposition on Si wafers with 15 μm of
+thermal oxide, with the thick nitride depositions merely
+being done for longer than the thin nitride deposition, in a
+single step. After the nitride deposition step the thick
+nitride wafers only, get 40 nm of Ruthenium DC sputtered
+in an AJA ATC 2200-V sputter system. Both the thick and
+thin nitride wafers are then patterned in a 248 nm ASML
+PAS 5500/300 DUV stepper, using the same lithography
+parameters. The thin nitride is then etched in a Panasonic
+E640 ICP-RIE using a CF4/CHF3/O2 chemistry, after
+which it is ashed in an O2 plasma in a Panasonic E626I
+ICP tool to remove etch byproducts. Any remaining
+photoresist is stripped by sonicating in a hot N-methyl-2-
+pyrrolidone (NMP) solution and rinsing in isopropanol.
+We additionally perform a standard piranha clean at
+100 °C followed by a base piranha (5:1:2 solution of
+H2O:NH4OH:H2O2) clean at 70 °C, both in freshly prepared solutions, making the thin nitride wafers ready for
+upper cladding deposition. For the thick nitride fabrication, the Ru on the thick nitride is etched in a Panasonic
+E640 ICP-RIE, too, to create a hard mask, using a Cl2/O2
+chemistry. The thick nitride wafer is then stripped of
+photoresist the same way as the thin one, using a hot
+NMP solution and isopropanol. It is then etched in a
+Plasma-Therm 770 SLR, an ICP-RIE using CF4 only, after
+which the same O2 plasma ashing as the thin nitrides is
+done. Any remaining Ru is stripped in a wet etch using
+Transene RU-44 etchant, and then the same piranha
+cleans done for the thin nitrides are performed. The
+requisite amount of ICP-PECVD SiO2 upper cladding is
+then deposited at 250 °C on both the thin and thick nitride
+wafers. The flow diagrams of these fabrication processes
+can be found in Supplementary Section S5.
+Bose et al. Light: Science & Applications (2024) 13:156 Page 10 of 13Quality factor measurements and calculation
+The loaded quality factors of the ring resonators are
+measured using three different calibrated unbalanced
+fiber MZIs with MZI fringe widths of 5.87, 18, and
+200 MHz. We have seen in our previous works that Q
+values measured with this method match well with cavity
+ring-down measurements89. Two Newport Velocity TLB6700 tunable lasers are used, one with a tuning range of
+1520–1570 nm, and another one with a tuning range from
+1550 to 1630 nm. These lasers are tuned in wavelength
+with piezo actuators, by applying a ramp signal to the
+same. A polarization controller is present before the input
+to the thin nitride devices, which is edge-coupled to a
+single-mode cleaved fiber, while there is a polarization
+beam splitter present before the input to the thick nitride
+devices. The full setup for the thin nitride Q/loss measurements is shown in Supplementary Section S6 Fig. S9.
+Loaded and intrinsic quality factors are extracted by
+fitting the resonance transmission to a Lorentzian (thin
+nitride) or coupled-Lorentzian (thick nitride) curves.
+Coupling and loss parameters are determined by
+measuring the ring-to-bus couplings on independent
+ring-bus coupling structures as well as simulating the
+same35. Additional details can be found in Supplementary
+Section S6, and plots of all resonance measurements in
+part 2 of the supplementary—Resonance Measurement
+Summary section.
+Threshold power for optical parametric oscillation
+We determine the effective nonlinear index for our
+deuterated nitride by measuring the threshold power for
+OPO, Pth, according to the following15:
+n2 ¼ πnv0 Aeff
+8 Pth vFSR Q2
+i
+ð1 þ KÞ
+3
+K
+200 400 800 1600
+Maximum process temperature (°C) 
+Maximum process temperature (°C) 
+102
+103
+101
+100
+10–1
+102
+101
+100
+10–1
+Intrinsic quality factor (in millions)
+200 400 800 1600
+Waveguide loss (dB m–1)
+a
+C
+b
+C
+Z. Ye et al (2023)
+X. Ji et al (2017)
+ICP-PECVD : (I) This work
+ICP-PECVD : (II)
+ICP-PECVD : (III)
+ICP-PECVD : (IV)
+Y. Xie et al (2022), 
+C – calculated record
+for device with similar
+area 
+J. Chiles et al (2018)
+X.X. Chia et al (2023)
+Sputtering : (V)
+Sputtering : (VI)
+A. Frigg et al (2020)
+S. Zhang et al (2023)
+PECVD + CMP : (VII) X. Ji et al (2023)
+Pulsed laser deposition : (VIII) N. Golshani et al (2021)
+Legend
+K. Liu et al (2022)
+LPCVD annealed : (XI)
+LPCVD annealed : (XI)
+LPCVD annealed : (X)
+LPCVD annealed : (IX)
+J. Liu et al (2021)
+LPCVD annealed: (XIII) W. Sun et al (2024)
+Fig. 7 Q and loss vs. temperature near the C-band for different published works based on their silicon nitride growth methods and
+processing compared to this work. Our lowest losses (thin nitride) are near an “optimum”, denoted by the oval, between low loss and
+temperature, the current record low loss also being a thin nitride device42. Our thick nitride structures have double the Q of the current record
+calculated for low-temperature fabricated devices with similar areas58 as marked with the C, and very similar loss overall to the absolute record while
+having an area 7.5 times smaller. The different works compared include inductively coupled plasma-plasma enhanced chemical vapor deposition
+(ICP-PECVD) processes using deuterated silane precursors like (I) This work, (II) Y. Xie et al. 58, (III) J. Chiles et al. 56, and (IV) X.X. Chia et al. 61—which also
+uses Si-rich SiN; Sputtering such as (V) A. Frigg et al. 83, (VI) S. Zhang et al. 62; plasma enhanced chemical vapor deposition (PECVD) in conjunction with
+chemical–mechanical polishing (CMP) (VII) X. Ji et al. 90; pulsed laser deposition—(VIII) N. Golshani et al. 91; And low-pressure chemical vapor
+deposition (LPCVD) together with annealing, such as (IX) Z. Ye et al. 92, (X) X. Ji et al. 52, (XI) K. Liu et al. 42, (XII) J. Liu et al. 76— which uses a Damascene
+process too, and (XIII) W. Sun et al. 93
+Bose et al. Light: Science & Applications (2024) 13:156 Page 11 of 13where n is the effective refractive index, Aeff is the
+effective mode area, νFSR = 133.5 GHz is the resonatorfree spectral range, vo is the pump frequency, Qi is the
+resonator intrinsic Q, and K is a resonator coupling
+constant K = Qi/Qc, where Qc is the resonator coupling
+Q. We extract values of Qi and Qc through the
+Lorentzian curve fitting method described above. We
+then use the software Lumerical MODE to calculate Aeff
+and n as a function of wavelength (in this case, 1.35 µm2
+and 1.85, respectively). Based on our analysis, we
+determine n2 ~ 1.5 ± 0.2 × 10−19 m2 W−1
+. Measurement
+uncertainty is propagated from the measurement resolution of the threshold power and the one standard
+deviation error of the curve fitting parameters, which
+determine Q values.
+Acknowledgements
+This work was supported by DARPA GRYPHON contract number HR0011-22-2-
+0008 and ARL Award W911NF-22-2-0056. The views, opinions, and/or findings
+expressed are those of the authors and should not be interpreted as
+representing the official views or policies of the Department of Defense or the
+U.S. Government. The authors would like to thank Larry Heki of the Jon
+Schuller lab at UCSB for performing the FTIR measurements, Tom Mates and
+Anna Kallistova of the UCSB Materials Department’s Microscopy and
+Microanalysis Facility for assisting with the XPS measurements, Bill Mitchell of
+the UCSB Nanofabrication Facility for providing helpful discussions about
+fabrication plans for etching thick nitride, Tony Bosch of the UCSB
+Nanofabrication Facility for maintaining the ICP-PECVD tool used, Demis John
+and Brian Thibeault of the UCSB Nanofabrication facility for helpful discussions
+related to fabrication and material analysis, and X. Yi of the University of
+Virginia for the photo of our waveguide reference cavity chip. A portion of this
+work was performed in the UCSB Nanofabrication Facility, an open-access
+laboratory.
+Author contributions
+D.B., M.W.H., K.L., A.I., J.W., N.C., Z.L.N., and D.J.B. prepared the manuscript. D.B.
+and D.J.B. conceptualized the low-temperature work. D.B. and J.W. did
+process development, mask design, and fabrication. M.W.H., Z.L.N., D.B., and
+A.I. did simulations and Q and loss measurements. Z.L.N. and M.W.H.
+performed nonlinear supercontinuum and OPO measurements, simulations,
+and calculations. D.B. and N.C. did simulations and mask design for testing at
+visible wavelengths. All authors contributed to analyzing simulated and
+experimental results. D.J.B. supervised and led the scientific collaboration.
+Data availability
+The data that support the plots within the paper and other findings of this
+study are available from the corresponding author upon reasonable request.
+Conflict of interest
+The authors declare no competing interests.
+Supplementary information The online version contains supplementary
+material available at https://doi.org/10.1038/s41377-024-01503-4.
+Received: 15 February 2024 Revised: 1 June 2024 Accepted: 10 June 2024
+References
+1. Blumenthal, D. J. et al. Silicon nitride in silicon photonics. Proc. IEEE 106,
+2209–2231 (2018).
+2. Niffenegger, R. J. et al. Integrated multi-wavelength control of an ion qubit.
+Nature 586, 538–542 (2020).
+3. Elshaari, A. W. et al. Hybrid integrated quantum photonic circuits. Nat. Photonics 14, 285–298 (2020).
+4. Wang, J. et al. Integrated photonic quantum technologies. Nat. Photonics 14,
+273–284 (2020).
+5. Meyer, D. H. et al. Assessment of Rydberg atoms for wideband electric field
+sensing. J. Phys. B 53, 034001 (2020).
+6. Bloom, B. J. et al. An optical lattice clock with accuracy and stability at the
+10−18 level. Nature 506, 71–75 (2014).
+7. Newman, Z. L. et al. Architecture for the photonic integration of an optical
+atomic clock. Optica 6, 680–685 (2019).
+8. Petrov, A. A. et al. Features of magnetic field stabilization in caesium atomic
+clock for satellite navigation system. J. Phys.: Conf. Ser. 1038, 012032 (2018).
+9. Ye, J., Kimble, H. J. & Katori, H. Quantum state engineering and precision
+metrology using state-insensitive light traps. Science 320, 1734–1738 (2008).
+10. Brodnik, G. M. et al. Optically synchronized fibre links using spectrally pure
+chip-scale lasers. Nat. Photonics 15, 588–593 (2021).
+11. Ely, T. A. et al. Using the deep space atomic clock for navigation and science.
+IEEE Trans. Ultrason. Ferroelectr. Freq. Control 65, 950–961 (2018).
+12. Dick, G. J. Local oscillator induced instabilities in trapped ion frequency
+standards. In Proc. 19th Annual Precise Time and Time Interval Systems and
+Applications Meeting. ION, Redondo Beach 133–147 (1987).
+13. Audoin, C., Candelier, V. & Diamarcq, N. A limit to the frequency stability of
+passive frequency standards due to an intermodulation effect. IEEE Trans.
+Instrum. Meas. 40, 121–125 (1991).
+14. Huffman, T. A. Integrated Si3N4 Waveguide Circuits for Single- and Multi-layer A.
+PhD thesis, University of California, Santa Barbara (2018).
+15. Briles, T. C. et al. Generating octave-bandwidth soliton frequency combs with
+compact low-power semiconductor lasers. Phys. Rev. Appl. 14, 014006 (2020).
+16. Corato-Zanarella, M. et al. Widely tunable and narrow-linewidth chip-scale
+lasers from near-ultraviolet to near-infrared wavelengths. Nat. Photonics 17,
+157–164 (2023).
+17. Gundavarapu, S. et al. Sub-hertz fundamental linewidth photonic integrated
+Brillouin laser. Nat. Photonics 13, 60–67 (2019).
+18. Jin, W. et al. Hertz-linewidth semiconductor lasers using CMOS-ready ultrahigh-Q microresonators. Nat. Photonics 15, 346–353 (2021).
+19. Chauhan, N. et al. Visible light photonic integrated Brillouin laser. Nat. Commun. 12, 4685 (2021).
+20. Isichenko, A. et al. Chip-scale, sub-Hz fundamental sub-kHz integral linewidth
+780 nm laser through self-injection-locking a Fabry–Perot laser to an ultra-high
+Q integrated resonator. Preprint at https://doi.org/10.48550/arXiv.2307.04947
+(2023).
+21. Liu, K. et al. Integrated photonic molecule Brillouin laser with a high-power
+sub-100-mHz fundamental linewidth. Opt. Lett. 49, 45–48 (2024).
+22. Kippenberg, T. J. et al. Dissipative Kerr solitons in optical microresonators.
+Science 361, eaan8083 (2018).
+23. Alexander, K. et al. Nanophotonic Pockels modulators on a silicon nitride
+platform. Nat. Commun. 9, 3444 (2018).
+24. Wang, J. et al. Silicon nitride stress-optic microresonator modulator for optical
+control applications. Opt. Express 30, 31816–31827 (2022).
+25. Alkhazraji, E. et al. Linewidth narrowing in self-injection-locked on-chip lasers.
+Light Sci. Appl. 12, 162 (2023).
+26. Huffman, T. A. et al. Integrated resonators in an ultralow loss Si3N4/SiO2
+platform for multifunction applications. IEEE J. Sel. Top. Quantum Electron. 24,
+5900209 (2018).
+27. Hummon, M. T. et al. Photonic chip for laser stabilization to an atomic vapor
+with 10−11 instability. Optica 5, 443–449 (2018).
+28. Spektor, G. et al. Universal visible emitters in nanoscale integrated photonics.
+Optica 10, 871–879 (2023).
+29. Isichenko, A. et al. Photonic integrated beam delivery for a rubidium 3D
+magneto-optical trap. Nat. Commun. 14, 3080 (2023).
+30. Tran, M. A. et al. Ring-resonator based widely-tunable narrow-linewidth Si/InP
+integrated lasers. IEEE J. Sel. Top. Quantum Electron. 26, 1500514 (2020).
+31. Verrinder, P. A. et al. Gallium arsenide photonic integrated circuit platform for
+tunable laser applications. IEEE J. Sel. Top. Quantum Electron. 28, 6100109
+(2022).
+32. Nicholes, S. C. et al. An 8 × 8 InP monolithic tunable optical router (MOTOR)
+packet forwarding chip. J. Lightwave Technol. 28, 641–650 (2010).
+33. Shams-Ansari, A. et al. Reduced material loss in thin-film lithium niobate
+waveguides. APL Photonics 7, 081301 (2022).
+34. Jung, H. et al. Tantala Kerr nonlinear integrated photonics. Optica 8, 811–817
+(2021).
+Bose et al. Light: Science & Applications (2024) 13:156 Page 12 of 1335. Zhao, Q. et al. Low-loss low thermo-optic coefficient Ta2O5 on crystal quartz
+planar optical waveguides. APL Photonics 5, 116103 (2020).
+36. Xiang, C. et al. High-performance silicon photonics using heterogeneous
+integration. IEEE J. Sel. Top. Quantum Electron. 28, 8200515 (2022).
+37. Wong, M. S., Nakamura, S. & DenBaars, S. P. Review—progress in high performance III-nitride micro-light-emitting diodes. ECS J. Solid State Sci. Technol.
+9, 015012 (2020).
+38. Gumyusenge, A. & Mei, J. High temperature organic electronics. MRS Adv. 5,
+505–513 (2020).
+39. DuPont. DuPontTM Kapton® Summary of Properties https://www.dupont.com/
+content/dam/dupont/amer/us/en/ei-transformation/public/documents/en/EI10142_Kapton-Summary-of-Properties.pdf (2022).
+40. Mahajan, R. et al. Co-packaged photonics for high performance
+computing: status, challenges and opportunities. J. Lightwave Technol.
+40, 379–392 (2022).
+41. He, L. et al. Broadband athermal waveguides and resonators for datacom and
+telecom applications. Photonics Res. 6, 987–990 (2018).
+42. Liu, K. et al. Ultralow 0.034 dB/m loss wafer-scale integrated photonics realizing
+720 million Q and 380 μW threshold Brillouin lasing. Opt. Lett. 47,
+1855–1858 (2022).
+43. Puckett, M. W. et al. 422 Million intrinsic quality factor planar integrated all-waveguide resonator with sub-MHz linewidth. Nat. Commun. 12, 934 (2021).
+44. Chauhan, N. et al. Ultra-low loss visible light waveguides for integrated atomic,
+molecular, and quantum photonics. Opt. Express 30, 6960–6969 (2022).
+45. Liu, K. et al. 36 Hz integral linewidth laser based on a photonic integrated
+4.0 m coil resonator. Optica 9, 770–775 (2022).
+46. Sharma, N., Hooda, M. & Sharma, S. K. Synthesis and characterization of LPCVD
+polysilicon and silicon nitride thin films for MEMS applications. J. Mater. 2014,
+954618 (2014).
+47. Osinsky, A. V. et al. Optical loss mechanisms in GeSiON planar waveguides.
+Appl. Phys. Lett. 81, 2002–2004 (2002).
+48. Jin, W. et al. Deuterated silicon dioxide for heterogeneous integration of ultralow-loss waveguides. Opt. Lett. 45, 3340–3343 (2020).
+49. Okawachi, Y. et al. Chip-scale frequency combs for data communications in
+computing systems. Optica 10, 977–995 (2023).
+50. Perez, E. F. et al. High-performance Kerr microresonator optical parametric
+oscillator on a silicon chip. Nat. Commun. 14, 242 (2023).
+51. Yang, K. Y. et al. Bridging ultrahigh-Q devices and photonic circuits. Nat.
+Photonics 12, 297–302 (2018).
+52. Ji, X. et al. Ultra-low-loss on-chip resonators with sub-milliwatt parametric
+oscillation threshold. Optica 4, 619–624 (2017).
+53. Pfeiffer, M. H. P. et al. Photonic damascene process for low-loss, highconfinement silicon nitride waveguides. IEEE J. Sel. Top. Quantum Electron. 24,
+6101411 (2018).
+54. Chia, X. X. et al. Optical characterization of deuterated silicon-rich nitride
+waveguides. Sci. Rep. 12, 12697 (2022).
+55. Chia, X. X. & Tan, D. T. H. Deuterated SiNx: a low-loss, back-end CMOS-compatible platform for nonlinear integrated optics. Nanophotonics 12, 1613–1631
+(2023).
+56. Chiles, J. et al. Deuterated silicon nitride photonic devices for broadband
+optical frequency comb generation. Opt. Lett. 43, 1527–1530 (2018).
+57. Wu, Z. et al. Low-noise Kerr frequency comb generation with low temperature
+deuterated silicon nitride waveguides. Opt. Express 29, 29557–29566
+(2021).
+58. Xie, Y. et al. Soliton frequency comb generation in CMOS-compatible silicon
+nitride microresonators. Photonics Res. 10, 1290–1296 (2022).
+59. Aihara, T. et al. Single soliton generation with deuterated SiN ring resonator
+fabricated at low temperature. In Proc. 2022 Conference on Lasers and ElectroOptics Pacific Rim. (CLEOPR, Sapporo, 2022).
+60. Chiles, J. et al. CMOS-compatible, low-loss deuterated silicon nitride photonic
+devices for optical frequency combs. In Proc. Conference on Lasers and ElectroOptics (CLEO, San Jose, 2018).
+61. Chia, X. X. et al. Low-power four-wave mixing in deuterated silicon-rich nitride
+ring resonators. J. Lightwave Technol. 41, 3115–3130 (2023).
+62. Zhang, S. et al. Low-temperature sputtered ultralow-loss silicon nitride for
+hybrid photonic integration. Laser Photonics Reviews, 18, 2300642
+(2024).
+63. Bose, D., Wang, J. & Blumenthal, D. J. 250C Process for <2 dB/m ultra-low loss
+silicon nitride integrated photonic waveguides. In Proc. Conference on Lasers
+and Electro-Optics (CLEO, San Jose, 2022).
+64. Porcel, M. A. G. et al. Two-octave spanning supercontinuum generation in
+stoichiometric silicon nitride waveguides pumped at telecom wavelengths.
+Opt. Express 25, 1542–1554 (2017).
+65. Ye, Z. et al. Low-loss high-Q silicon-rich silicon nitride microresonators for Kerr
+nonlinear optics. Opt. Lett. 44, 3326–3329 (2019).
+66. Blumenthal, D. J. et al. Integrated photonics for low-power packet networking.
+IEEE J. Sel. Top. Quantum Electron. 17, 458–471 (2011).
+67. Smit, M. et al. An introduction to InP-based generic integration technology.
+Semicond. Sci. Technol. 29, 083001 (2014).
+68. Koos, C. et al. Silicon-organic hybrid (SOH) and plasmonic-organic hybrid
+(POH) integration. J. Lightwave Technol. 34, 256–268 (2016).
+69. Kohler, D. et al. Biophotonic sensors with integrated Si3N4-organic hybrid
+(SiNOH) lasers for point-of-care diagnostics. Light Sci. Appl. 10, 64 (2021).
+70. Moreira, R. et al. Optical interconnect for 3D integration of ultra-low loss
+planar lightwave circuits. In Proc. Advanced Photonics 2013 (IPRSN, Rio
+Grande, 2013).
+71. Chauhan, N. et al. Photonic integrated Si3N4 ultra-large-area grating waveguide MOT interface for 3D atomic clock laser cooling. In Proc. 2019 Conference
+on Lasers and Electro-Optics (CLEO, San Jose, 2019).
+72. Zhou, J. et al. Detection of volatile organic compounds using mid-infrared
+silicon nitride waveguide sensors. Sci. Rep. 12, 5572 (2022).
+73. Fadley, C. S. X-ray photoelectron spectroscopy: progress and perspectives. J.
+Electron Spectrosc. Relat. Phenom. 178-179,2–32 (2010).
+74. Zhao, Q. et al. Integrated reference cavity with dual-mode optical thermometry for frequency correction. Optica 8, 1481–1487 (2021).
+75. Di Domenico, G., Schilt, S. & Thomann, P. Simple approach to the relation
+between laser frequency noise and laser line shape. Appl. Opt. 49, 4801–4807
+(2010).
+76. Liu, J. et al. High-yield, wafer-scale fabrication of ultralow-loss, dispersionengineered silicon nitride photonic circuits. Nat. Commun. 12, 2236 (2021).
+77. Gaeta, A. L., Lipson, M. & Kippenberg, T. J. Photonic-chip-based frequency
+combs. Nat. Photonics 13, 158–169 (2019).
+78. Ikeda, K. et al. Thermal and Kerr nonlinear properties of plasma-deposited
+silicon nitride/silicon dioxide waveguides. Opt. Express 16, 12987–12994 (2008).
+79. Aaltonen, T. et al. Ruthenium thin films grown by atomic layer deposition.
+Chem. Vapor Depos. 9, 45–49 (2003).
+80. Mitchell, W. J. et al. Highly selective and vertical etch of silicon dioxide using
+ruthenium films as an etch mask. J. Vacuum Sci. Technol. A 39, 043204 (2021).
+81. Maurya, D. K., Sardarinejad, A. & Alameh, K. Recent developments in R.F.
+magnetron sputtered thin films for pH sensing applications—an overview.
+Coatings 4, 756–771 (2014).
+82. John, D. D. Etchless Core-definition Process for the Realization of Low Loss Glass
+Waveguides. PhD thesis, University of California, Santa Barbara (2012).
+83. Frigg, A. et al. Optical frequency comb generation using low stress CMOS
+compatible reactive sputtered silicon nitride waveguides. In Proc. SPIE 11364,
+Integrated Photonics Platforms: Fundamental Research, Manufacturing and
+Applications 113640N (SPIE, 2020).
+84. Yang, C. & Pham, J. Characteristic study of silicon nitride films deposited by
+LPCVD and PECVD. Silicon 10, 2561–2567 (2018).
+85. Hainberger, R. et al. PECVD silicon nitride optical waveguide devices for sensing applications in the visible and <1 µm near infrared wavelength region. In
+Proc. SPIE 11031, Integrated Optics: Design, Devices, Systems, and Applications
+110310A (SPIE, V. Prague, 2019).
+86. Dergez, D. et al. Fundamental properties of a-SiNx: H thin films deposited by
+ICP-PECVD for MEMS applications. Appl. Surf. Sci. 284, 348–353 (2013).
+87. Ji, D. et al. Recent progress in aromatic polyimide dielectrics for organic
+electronic devices and circuits. Adv. Mater. 31, 1806070 (2019).
+88. Shao, Z. et al. Ultra-low temperature silicon nitride photonic integration
+platform. Opt. Express 24, 1865–1872 (2016).
+89. Blumenthal, D. J. Photonic integration for UV to IR applications. APL Photonics
+5, 020903 (2020).
+90. Ji, X. et al. Ultra-low-loss silicon nitride photonics based on deposited films
+compatible with foundries. Laser Photon. Rev. 17, 2200544 (2023).
+91. Golshani, N. et al. Low-loss, low-temperature PVD SiN waveguides. In Proc.
+2021 IEEE 17th International Conference on Group IV Photonics (GFP) 1–2 (IEEE,
+Malaga, 2021).
+92. Ye, Z. et al. Foundry manufacturing of tight-confinement, dispersion-engineered, ultralow-loss silicon nitride photonic integrated circuits. Photonics Res.
+11, 558–568 (2023).
+93. Sun, W. et al. A chip-integrated comb-based microwave oscillator. Preprint at
+https://doi.org/10.48550/arXiv.2403.02828 (2024).
+Bose et al. Light: Science & Applications (2024) 13:156 Page 13 of 13

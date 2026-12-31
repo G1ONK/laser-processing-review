@@ -1,0 +1,781 @@
+Nanophotonics 2025; 14(19): 3191–3199
+Research Article
+Ruofan Li, Shuo Sun, Jiahao Zhang and Jin Li*
+Metasurface-integrated atomic magnetometer
+using single-frequency dual beams
+https://doi.org/10.1515/nanoph-2025-0295
+Received June 23, 2025; accepted August 10, 2025;
+published online September 4, 2025
+Abstract: Quantum sensing is rapidly advancing, creating
+new opportunities in ﬁelds such as fundamental science
+and advanced manufacturing. The optically pumped atomic
+magnetometer (OPM), known for its high sensitivity and
+compact form factor, has become a promising candidate for
+a range of applications. However, traditional OPM systems
+relying on bulky optical components and phase accumu-
+lation often face limitations in modulation precision and
+miniaturization. In this study, we introduce a miniatur-
+ized OPM design that incorporates a polarized metasur-
+face and uses a single laser source for both pumping and
+detection. The polarized metasurface enables the transfor-
+mation of linearly polarized light with arbitrary polariza-
+tion azimuths into circularly polarized light, allowing for
+subwavelength-scale optical ﬁeld manipulation and inte-
+grated beam splitting. In the developed system, both the cir-
+cularly polarized pump beam and the zeroth-order linearly
+polarized probe beam are generated from the same meta-
+surface device, forming a dual-path magnetometer archi-
+tecture. This design signiﬁcantly reduces the optical sys-
+tem size while achieving a sensitivity of 4.91 pT/Hz1/2 in the
+2–10 Hz frequency range, exceeding the performance of
+conventional dual-beam OPMs with comparable conﬁgura-
+tions. Experimental results demonstrate that the proposed
+*Corresponding author: Jin Li, School of Instrumentation and Optoelec-
+tronic Engineering, Beihang University, Beijing, China; and National Insti-
+tute of Extremely-Weak Magnetic Field Infrastructure, Hangzhou, China,
+E-mail: 11269@buaa.edu.cn. https://orcid.org/0000-0001-9004-715X
+Ruofan Li and Jiahao Zhang, School of Instrumentation and Optoelec-
+tronic Engineering, Beihang University, Beijing, China; and National Insti-
+tute of Extremely-Weak Magnetic Field Infrastructure, Hangzhou, China,
+E-mail: liruofan@buaa.edu.cn (R. Li), Thomas_J_H_Zhang@buaa.edu.cn
+(J. Zhang). https://orcid.org/0009-0000-5665-2508 (R. Li).
+https://orcid.org/0009-0007-5511-0599 (J. Zhang)
+Shuo Sun, School of Instrumentation and Optoelectronic Engineering,
+Beihang University, Beijing, China; College of Optical and Electronic Tech-
+nology, China Jiliang University, Hangzhou, China; and National Institute
+of Extremely-Weak Magnetic Field Infrastructure, Hangzhou, China,
+E-mail: shuosun96@cjlu.edu.cn. https://orcid.org/0009-0001-0561-1666
+OPM effectively utilizes the metasurface’s optical properties
+to balance high sensitivity and system miniaturization. This
+work offers a practical approach for the integrated design
+of compact quantum sensing systems.
+Keywords: metasurface; atomic magnetometer; polariza-
+tion conversion; high-sensitivity; miniaturization
+1 Introduction
+Quantum sensors leveraging quantum entanglement can
+achieve enhanced sensitivity and accuracy that surpass
+those of conventional instruments [1]–[4]. These sensors
+have been widely applied in various domains, including
+magnetic ﬁeld sensing [5]–[8], time-frequency metrology
+[9], [10], and nanoscale spatial resolution imaging [11]–[13].
+The optically pumped atomic magnetometer (OPM), a typi-
+cal quantum sensor, exhibits advantages including high res-
+olution, non-invasive measurement capabilities, and cost-
+effectiveness [14]–[18]. With applications spanning mineral
+exploration, wearable health monitoring, and planetary
+magnetic ﬁeld detection, there is an increasing demand for
+OPMs with enhanced sensitivity and simpliﬁed integration
+[19]–[22]. However, the physical structure and performance
+requirements of OPM have imposed limitations on further
+miniaturization. On the one hand, achieving both excep-
+tional functionality and a compact design simultaneously
+remains a signiﬁcant challenge. Compared to dual-beam
+OPMs, single-beam OPMs feature fewer optical components,
+reduced optical path complexity, and easier integration, but
+its sensitivity remains constrained compared to the latter
+[23]–[25]. Dual-beam OPMs are often considered a better
+solution for high-sensitivity magnetic ﬁeld measurements,
+but their architectural complexity and inherent optical path
+volume limit the space for miniaturization of magnetome-
+ters [26]–[28]. On the other hand, the physical limitations of
+traditional optical devices restrict the integration of OPMs.
+Conventional optics in the system demand sufficient dimen-
+sions and mass to accumulate phases to obtain the desired
+phase shifts proﬁle, typically leading to bulky designs with
+restricted adjustability. These constraints not only hinder
+Open Access. © 2025 the author(s), published by De Gruyter.
+This work is licensed under the Creative Commons Attribution 4.0 International License.
+3192 —
+R. Li et al.: Metasurface-integrated atomic magnetometer
+the enhancement of OPM performance but also restrict their
+broader application [29]–[33]. Overall, new technological
+strategies are needed for the development of high sensitivity
+integrated OPMs.
+Metasurfaces facilitate subwavelength-scale manipula-
+tion of the phase, amplitude, and polarization of light and
+demonstrate high compatibility in semiconductor manufac-
+turing processes. This characteristic endows them with sub-
+stantial potential for system integration and miniaturiza-
+tion [34]–[38]. The integration of metasurfaces with OPMs is
+emerging as a signiﬁcant direction for the development of
+high-performance quantum sensing systems, as evidenced
+by many recent studies. A dual-beam OPM scheme for pla-
+nar nano-fabrication is proposed, in which the optical paths
+of the parallel-incident pump beam and probe beam are
+deﬂected and intersected by a metasurface [34]. Research
+on metasurface-based single-beam magnetometers has pri-
+marily focused on the incident-side optical ﬁeld modula-
+tion and the polarization beam splitting at the detection
+end [39]–[44]. To the best of our knowledge, the incident
+ﬁeld conversion strategy and energy efficiency enhance-
+ment in both dual-beam and single-beam magnetometer
+architectures have been highlighted as critical aspects in
+metasurface-based OPM studies. However, the empirical
+analysis of zeroth-order light utilization in the conversion
+process remains an open area of research. Further investi-
+gations are also necessary to leverage the use of metasur-
+faces for enhancing OPM performance and realizing com-
+pact optical path structures.
+In this work, we propose and experimentally demon-
+strate a dual-beam OPM scheme based on a polarized meta-
+surface and a single-frequency laser, which has a sensi-
+tivity of 4.91 pT/Hz1/2 within the 2–10 Hz frequency band.
+The designed and optimized metasurface is capable of con-
+verting linearly polarized light (LP) incident at any arbi-
+trary polarization azimuth into circularly polarized light
+(CP) at the nanoscale, as shown in Figure 1a, while simul-
+taneously enhancing the beam quality to a certain extent.
+The converted CP is angularly separated from the uncon-
+verted zeroth-order LP by a gradient phase, with the axis
+ratio (AR) of the converted CP maintained within 0.53 dB
+The previously unrecognized zeroth-order LP is utilized as
+the probe beam in the dual-beam OPM, thereby overcom-
+ing the conversion efficiency bottleneck caused by material
+properties and structural design constraints in prior studies.
+We employ the metasurface as the core for beam splitting,
+polarization transformation, and constructing a dual optical
+path system for individual lasers within a compact opti-
+cal framework (Figure 1b). The atomic magnetometer sys-
+tem developed in this work achieves high sensitivity while
+maintaining a small footprint, combines the advantages of
+single-beam and dual-beam magnetometers, and presents
+a novel pathway for future performance enhancement and
+chip-scale integration of OPMs.
+2 Design methods and result
+discussion
+2.1 Principle
+OPMs generally necessitate two beams that serve to induce
+magnetically sensitive state and measure the magnetic ﬁeld,
+respectively. The former, a circularly polarized pump beam,
+transfers angular momentum to alkali metal vapor atoms
+to modify their quantum states. Through successive cycles
+of pumping, quenching, and relaxation, the atoms attain a
+polarized state. Once polarized, the disordered distribution
+(a)
+(b)
+Figure 1: Designed metasurface-integrated atomic magnetometer using single-frequency dual beams. (a) Schematic diagram of metasurface
+functionality. LCP: left-handed circularly polarized light. RCP: right-handed circularly polarized light. (b) Conceptual diagram of the designed
+dual-beam OPM based on polarized metasurface. PBS: polarization beam splitter. PD: photodiode.
+R. Li et al.: Metasurface-integrated atomic magnetometer — 3193
+of atomic magnetic moments evolves into an aligned con-
+ﬁguration, thereby establishing a macroscopic net magnetic
+moment [45]. The interaction between magnetization vector
+M and external magnetic ﬁeld B can be mathematically
+described using Bloch equation:
+dS
+dt = 𝛾S × B + S0 −S
+T
+(1)
+where S is the spin polarization vector, 𝛾is the gyromag-
+netic ratio, S0 is the equilibrium magnetization vector, and
+T is the relaxation time. The probe beam conducts mag-
+netic ﬁeld measurements through polarimetry by detecting
+polarization rotation of the transmitted light. The polariza-
+tion azimuth of the linearly polarized laser changes after
+traversing the highly polarized atomic vapor cell, and the
+transmitted laser light I0 is split into two beams using
+polarizing beam splitter (PBS) to measure the refracted and
+reﬂected light intensities I1 and I2:
+⎧
+⎪
+⎨
+⎪⎩
+I1 = I0cos2(𝛽−𝜋∕4)
+I2 = I0sin2(𝛽−𝜋∕4)
+(2)
+𝛽represents the optical rotation angle, which varies only
+slightly. Therefore, the following equation can be derived:
+I1 −I2 = I0 sin(2𝛽) ≈2I0𝛽
+(3)
+Conventional optical components rely on bulk materi-
+als to manipulate light, and generally necessitate a certain
+inherent thickness to accumulate the required phase for
+effective control, typically featuring curved surfaces. This
+property impedes efforts to reduce the overall system vol-
+ume. In contrast, metasurfaces could achieve phase mod-
+ulation in an ultra-thin, and planar conﬁguration through
+precisely designing the shape, size and spatial distribution
+of nanoscale unit cells [46]. Therefore, we have decided
+to replace traditional components in the magnetometer
+system with metasurfaces, as they are more conducive to
+miniaturization. When a plane wave propagates along the
+positive z-axis onto the metasurface, the conversion rela-
+tionship between the incident optical ﬁeld Ei, and the out-
+going optical ﬁeld E0 can be expressed as:
+E0 = T × Ei
+(4)
+where T denotes the 2 × 2 normalized Jones matrix in the
+Cartesian coordinate system, which can be obtained from
+transforming the Jones matrix T0 in the anisotropic u–𝑣
+coordinate system by the transformation matrix Ω0. Its gen-
+eral form is given by:
+T = Ω−1
+0 T0Ω0
+=
+[
+cos 𝜁
+sin 𝜁
+−sin 𝜁
+cos 𝜁
+]−1[
+tu
+0
+0
+t𝑣e j𝜑
+][
+cos 𝜁
+sin 𝜁
+−sin 𝜁
+cos 𝜁
+]
+(5)
+=
+[
+tu cos2 𝜁+ t𝑣sin2 𝜁e j𝜑
+(tu −t𝑣e j𝜑) sin 𝜁cos 𝜁
+(tu −t𝑣e j𝜑) sin 𝜁cos 𝜁
+tusin2𝜁+ t𝑣cos2𝜁e j𝜑
+]
+tu and t𝑣represent the electric ﬁeld transmission ampli-
+tudes along the nanorods’ two orthogonal principal axes
+corresponding to the incident polarization. 𝜑is denoted as
+the phase delay between the two electric ﬁeld components,
+and 𝜁is the rotation angle of the metasurface coordinate
+system with respect to the Cartesian system. The designed
+metasurface is capable of converting LP of arbitrary polar-
+ization azimuth separately into left-handed circularly polar-
+ized light (LCP) and right-handed circularly polarized light
+(RCP). Therefore, the complex amplitudes tu and t𝑣are set
+to 1, the phase delay for the co-polarized transmission coef-
+ﬁcients for x- and y-linear polarizations is set to 𝜑= 𝜋/2,
+and the angle between the fast axis and the principal axis is
+deﬁned as 𝜁= 𝜋/4. For incident x-polarized light, Ei = [1; 0],
+the transmitted ﬁeld E0 can be expressed as:
+E0 = T × Ei =
+√
+2
+2 e j 𝜋
+4
+[
+1
+−j
+]
+(6)
+namely, LP is converted to LCP. Accordingly, when the phase
+delay 𝜑is set to −𝜋/2, right-handed circularly polarized
+light (RCP) can be obtained. After analyzing the optical ﬁeld
+modulation based on polarization conversion theory, the
+following section provides a detailed elaboration on polar-
+ization beam splitting. The refraction part of the generalized
+Snell’s law is presented as follows:
+nt sin 𝜃t −ni sin 𝜃i = 𝜆0
+2𝜋
+dΦ
+dx
+(7)
+𝜃i, 𝜃t represent the incident and refracted angles. ni, nt
+are the refractive indices of the incident and refractive
+media. 𝜆0 is the wavelength of light in a vacuum. dΦ cor-
+responds to the difference in phase discontinuities between
+adjacent crossing points on the interface. dx represents
+spacing between the crossing points. The spatial struc-
+ture and period distribution of the metasurface are rigor-
+ously designed to introduce the phase discontinuity gradi-
+ent dΦ∕dx, thereby generating the anomalous refraction
+phenomenon. Since the laser source used in the OPM closely
+approximates a normally incident collimated beam (𝜃i = 0),
+the following result is obtained:
+𝜃t = arcsin
+(
+𝜆0
+2𝜋nt
+dΦ
+dx
+)
+(8)
+As can be observed from Equation (8), given that the
+refractive index and wavelength are ﬁxed, an appropriate
+3194 —
+R. Li et al.: Metasurface-integrated atomic magnetometer
+dΦ∕dx can be regulated to realize the desired refraction
+angle. Consequently, the CP generated by the nanostructures
+exits the surface at an oblique angle 𝜃t. Due to challenges in
+achieving precise phase delays across all frequency bands,
+as well as non-ideal structures arising from current fab-
+rication processes, a fraction of the input optical energy
+inevitably manifests as unconverted zeroth-order light. One
+advantage of the designed metasurface is that the obliquely
+refracted CP is spatially separated from the zeroth-order
+LP, which propagates perpendicularly along the incident
+direction, thereby ensuring the purity of the converted
+light – especially when compared with traditional optical
+instruments that struggle to effectively isolate the unwanted
+zeroth-order light. On the other hand, we have chosen to uti-
+lize the zeroth-order light, which is typically regarded as a
+constraint on optical instrumentation, to enable novel func-
+tionalities. The high-quality CP obtained from the metasur-
+face is employed as the pump beam for the OPM, while the
+centrally transmitted zeroth-order LP serves as the probe
+beam.
+2.2 Metasurface design and simulation
+Based on the aforementioned analysis, we designed and
+simulated the metasurface structure. We selected amor-
+phous silicon (α-Si) as the nanopillar material and SiO2 as
+the substrate for the simulation experiments. The unit cell
+structure is depicted in Figure 2a. Through comprehensive
+parameter sweeps and optimization, the dimensions of the
+optimized transmittance near the D1 line of the 87Rb OPM
+were determined to be L = 220 nm, W = 110 nm, H =
+600 nm (0.277𝜆× 0.138𝜆× 0.755𝜆), where 𝜆is the oper-
+ating wavelength of 795 nm, with a spacing D = 300 nm
+(0.377𝜆). A structural unit is formed by laterally arranging
+rectangular nanopillars, each rotated successively by a ﬁxed
+angle increment 𝜃until completing a full 360◦cycle. The
+metasurface structure is implemented using this structural
+unit as the basic building block. For instance, when 𝜃= 𝜋/3,
+six unit cells complete one full cycle. The phase differences
+and transmission coefficients corresponding to each rota-
+tion angle within the range of 0 to 𝜋were evaluated using
+the ﬁnite-difference time-domain (FDTD) software, and the
+results are presented in Figure 2b. To ensure a consistent
+phase discontinuity gradient across adjacent nanopillars,
+the spacing (dx) was ﬁxed. As a result, a constant rotation
+angle increment (Δ𝜃) leads to a uniform phase shift (ΔΦ).
+By setting Δ𝜃= 𝜋/4, the phase values 𝜑corresponding to
+𝜃= 𝜋/4, 𝜋/2, 3𝜋/4, and 𝜋were determined. It is evident
+that, within the permitted precision, these four samples
+demonstrate a stable phase gradient with a phase error not
+exceeding 1.37 %. Other samples with varying initial orien-
+tations and Δ𝜃= 𝜋/4 can also meet this criterion. According
+to Equation (8), the converted LCP and RCP are refracted at
+an angle of 41.5◦. The ﬁnal array exhibits a rotational peri-
+odicity of 𝜋/4, where each structural unit comprises eight
+nanopillars arranged in a cyclic conﬁguration, as shown in
+Figure 2c.
+(a)
+(b)
+(c)
+(d)
+(e)
+(f)
+Figure 2: Design and Simulation of metasurface. (a) Structural diagram of metasurface nanopillar. (b) Simulated phase and transmittance
+of the outgoing light at each rotation angle. (c) Model diagram of polarized metasurface. (d–e) Electric vector distributions of LCP and RCP
+in the outgoing light field. (f) Metasurface SEM image.
+R. Li et al.: Metasurface-integrated atomic magnetometer — 3195
+The polarization conversion performance of the struc-
+tural unit design was assessed via simulations. LP is inci-
+dent vertically, and the electric ﬁelds corresponding to the
+LCP and RCP in the x–y plane were separately extracted.
+As shown in Figure 2d, under the LCP component elec-
+tric ﬁeld, a distinct spot appears on the left side, while
+the electric vector intensity at the same position of the
+RCP component electric ﬁeld (Figure 2e) remains below the
+detection threshold, indicating the absence of a light spot.
+This indicates that, from the perspective along the laser
+incident direction, the left beam corresponds to the con-
+verted LCP. Similarly, Figure 2e shows that a distinct spot
+appears on the right side under the RCP component electric
+ﬁeld, whereas the LCP electric ﬁeld component (Figure 2d)
+exhibits no detectable spot at that location, thereby con-
+ﬁrming that the right beam corresponds to the converted
+RCP. Therefore, it can be conclusively demonstrated that
+the proposed metasurface design successfully enables the
+conversion of linearly polarized light to circularly polarized
+light (LTC), yielding high-purity LCP and RCP beams on the
+left and right sides, respectively. The microstructural mor-
+phology and geometrical characteristics of the metasurface
+fabricated using lithography and etching techniques were
+characterized by scanning electron microscopy (SEM), as
+depicted in Figure 2f. The image clearly illustrates the peri-
+odically arranged subwavelength structural units, which
+exhibit uniform shapes and sizes. Nanopillar dimensions
+generally span from the nanometer to the micrometer scale.
+However, due to limitations in fabrication precision, their
+edges are not sharply deﬁned, thereby reducing the con-
+version efficiency of the metasurface and inducing partial
+zeroth-order light generation. Overall, the designed meta-
+surface is capable of LTC conversion of incident laser light
+with arbitrary polarization azimuth.
+2.3 Characterization of metasurface optical
+properties
+The performance of the metasurface was assessed through a
+comprehensive series of experimental evaluation. The sim-
+ulated and experimental transmittances of LPs with differ-
+ent polarization azimuths on the metasurface are presented
+in Figure 3a. At a wavelength of 795 nm, the simulated
+metasurface exhibits an average transmittance of 96.30 %,
+whereas the experimental measurement yields 70.84 %. As
+elaborated previously, this discrepancy may be attributed to
+(a)
+(b)
+(c)
+(d)
+(e)
+Figure 3: Characterization of metasurface optical properties. (a) Theoretical and experimental values of metasurface transmittance for incidence
+of LP at different polarization azimuths. S_total: simulated value of the total transmittance; E_total: experimental value of the total transmittance;
+Z–O: zeroth-order linearly polarized light; (b) polarization and axial ratio of the converted light for incidence of LP at different polarization azimuths.
+AR: axial ratio (c–e) intensity profiles and beam quality profiles of three outgoing beams on the metasurface.
+3196 —
+R. Li et al.: Metasurface-integrated atomic magnetometer
+fabrication inaccuracies, environmental inﬂuences during
+testing, and other potential factors. The measured intensi-
+ties of the converted LCP and RCP components were nearly
+identical, thereby conﬁrming the effectiveness of the meta-
+surface design. Additionally, the intensity of the LP beam
+transmitted directly without modulation by the metasurface
+was found to be consistent with that of the LCP/RCP beams.
+This LP beam retains the same polarization angle as the
+incident light. In a dual-beam OPM, both the pump and
+probe beams are required to meet speciﬁc certain power
+thresholds. Moreover, the alkali vapor cell, when heated to
+the operating temperature, absorbs energy from the inci-
+dent laser beam. If the disparity between the ratio of CP
+and LP induced by the metasurface is excessively large,
+the total power supplied to the OPM must be increased
+to ensure that the weaker branch meets the operational
+requirements, leading to unnecessary power consumption.
+Hence, generating pump and probe beams with comparable
+intensities through metasurface modulation offers a signif-
+icant advantage for efficient system operation.
+Deﬁne the axis ratio AR(dB) = 20 ∗log10(1∕tan(𝜀)),
+where 𝜀denotes the ellipticity. As AR approaches zero, the
+transmitted light tends toward ideal circular polarization.
+Figure 3b shows the ellipticity of LCP and RCP derived from
+LP with polarization conversion over a 0–360◦azimuthal
+range. The average ellipticity of LCP is 44.18◦, whose AR
+is only 0.14–0.34 dB; whereas the average ellipticity for
+RCP is 43.76◦with an AR not exceeding 0.53 dB. Both of
+the beams meet the requirements for the dual-beam OPM
+pump beam. The polarization purity and stability of the
+zeroth-order linearly polarized light are validated in Sup-
+plementary Material S1. Since efficient polarization conver-
+sion requires a beam close to ideal circular polarization,
+we selected LCP – with the lower AR – as the pump beam
+in our OPM experiments. On the other hand, due to the
+symmetric micro-geometric characteristics of the designed
+metasurface, it can also enhance the beam quality of the
+incident plane wave to a certain extent while fulﬁlling the
+aforementioned functions. The intensity distributions along
+the beam centerline for the three transmitted beams – LCP,
+zeroth-order light, and RCP – are presented in Figure 3c–e,
+with insets showing the intensity distribution in the x–z
+plane. Experimental measurements of the beam quality of
+the two converted beams and the zeroth-order beam indi-
+cate that the output beams exhibit typical Gaussian proﬁles.
+High beam quality is beneﬁcial for efficient optical pumping
+of the atoms and high-precision detection. Therefore, the
+experimental results validate that the metasurface oper-
+ates in accordance with its design speciﬁcations, generating
+converted CP and zeroth-order transmitted LP with nearly
+equivalent intensities, while the converted CP exhibits supe-
+rior polarization characteristics and beam quality. This is
+conducive to the advancement of a polarized metasurface-
+based OPM.
+2.4 OPM system performance based on
+polarized metasurface
+A
+metasurface-based
+OPM
+system
+was
+designed,
+constructed and experimentally evaluated. As shown
+in Figure 4a, the 795 nm linearly polarized laser emitted
+from the DFB laser ﬁrst vertically traverses through the
+metasurface, where the entire polarization conversion
+is complete. Among the output beams, the LCP beam
+deviates to the left relative to the incident beam and is
+transmitted directly along the +z axis through the cell
+window, thereby functioning as the pump beam path.
+Meanwhile, the central zeroth-order beam, which does not
+undergo polarization conversion by the LTC metasurface,
+Figure 4: OPM system. (a) Structural diagram of OPM based on polarized metasurface. QWP: quarter-wave plate. HWP: half-wave plate.
+PBS: polarizing beam splitter. RM: reflecting mirror. BPD: balanced amplified photodiode. LIA: lock-in amplifier. (b) Structural diagram of dual-beam
+OPM based on conventional optics.
+R. Li et al.: Metasurface-integrated atomic magnetometer — 3197
+retains its initial linear polarization. After direction
+adjustment by a mirror, it functions as the probe beam,
+propagating perpendicularly to the pump beam along the
++x-axis through the alkali-metal vapor cell. This trajectory
+is referred to as the probe beam path.
+The SiO2 cell (10 × 10 × 10 mm3) contains 87Rb atoms
+and 700 Torr of N2 and is enclosed within a ceramic oven
+and a 20 × 20 × 20 mm3 PEEK cell frame. The cell frame, sur-
+rounded by three-axis Helmholtz radio frequency coils, was
+mechanically secured at the center of a ﬁve-layer permal-
+loy shield, which mitigates the adverse effects of magnetic
+ﬁeld inhomogeneity on the magnetic resonance linewidth.
+Experimental measurements reveal that the average rema-
+nent magnetic ﬁeld within the shield is 1 nT. The coil inside
+the shield, characterized by a constant of 0.268 μT/mA, pro-
+vides z-axis bias magnetic ﬁeld B0. A HWP (MAHWP20-
+SNIR, LBTEK) positioned after the vapor cell is utilized
+during the polarization detection stage to balance the p-
+and s-polarized components separated by the PBS (PBS25-1,
+JCOPTIX). The differential intensity signal is directed into
+a lock-in ampliﬁer, where the magnetic resonance ampli-
+tude and phase signals are demodulated. Additionally, we
+constructed an OPM based on conventional optical compo-
+nents, with a schematic diagram shown in Figure 4b. The
+traditional dual-beam OPM incorporates an additional set
+of lasers and associated control systems; the pump beam
+is sequentially transmitted through a HWP and a QWP
+(MAQWP20-SNIR, LBTEK) to generate circular polarization.
+In comparison with the metasurface-based OPM, the con-
+ventional conﬁguration exhibits higher costs, requires more
+space, and demands more precise mechanical alignment of
+the optical components.
+In an ensemble of polarized atoms, the application
+of an RF magnetic ﬁeld with a frequency matching the
+Zeeman sub-level splitting is applied, induces magnetic res-
+onance. Under a bias magnetic ﬁeld of B0 = 10.14 μT, the
+metasurface-based OPM demodulated magnetic resonance
+signals – both in-phase and quadrature components – as
+shown in Figure 5a. The Larmor precession frequency is
+given by 𝜔1 = 𝛾B0, and given that the 87Rb gyromagnetic
+ratio of 𝛾= 6.99 Hz/nT, the bias ﬁeld corresponds to a mag-
+netic resonance center frequency of 70.87 kHz. In OPMs,
+alkali metal atoms strongly absorb pump and probe beams
+at resonance frequencies. For the pump beam, proper
+detuning reduces the coupling strength with atomic reso-
+nance, suppresses resonant absorption, and enables more
+uniform atomic polarization, which beneﬁts sensitivity. For
+the probe beam, slight detuning can reduce perturbation
+to atomic populations, minimize unwanted excitations, and
+adjust the linearity of the magnetic resonance signal, thus
+improving sensitivity. Since the pump and probe beams
+share the same laser source, it is essential to detune the laser
+appropriately near the D1 line to minimize the absorption of
+the probe beam. After multiple rounds of rigorous param-
+eter veriﬁcation, optimal OPM performance was achieved
+when the 795 nm laser was detuned by 120–200 GHz. For
+quantiﬁcation, the average sensitivity within a speciﬁc fre-
+quency range is taken as the sensitivity value. Experi-
+mental results indicate that the metasurface-based OPM
+attains a sensitivity of 4.91 pT/Hz1/2 in the 2–10 Hz frequency
+range. Additionally, we performed experiments on a con-
+ventional dual-beam OPM with a comparable conﬁgura-
+tion. As shown in Figure 5b, the metasurface-based dual-
+beam OPM enhances the sensitivity from 7.03 pT/Hz1/2 to
+4.91 pT/Hz1/2 compared to the conventional system. The opti-
+mization process of the magnetometers is described in Sup-
+plementary Material S2.
+(a)
+(b)
+Figure 5: OPM system performance based on polarized metasurface. (a) OPM magnetic resonance signal at 10 μT magnetic field. I-signal: in-phase
+signal. Q-signal: quadrature-phase signal. (b) Sensitivity of OPM based on polarized metasurface and dual-beam OPM based on conventional optics
+at 10 μT magnetic field.
+3198 —
+R. Li et al.: Metasurface-integrated atomic magnetometer
+While our metasurface magnetometer does not allow
+for independent optimization of the detuning between the
+pump and probe beams as in traditional dual-beam magne-
+tometers, its strength resides in high-precision polarization
+control. The metasurface used in this work provides stable,
+high-quality circular polarization under various incident
+linear polarization azimuth, effectively suppressing noise
+ﬂuctuations caused by polarization disturbances. Low lin-
+ear polarization crosstalk also helps reduce spin depolariza-
+tion. Additionally, the proposed metasurface magnetometer
+features a simpliﬁed structure, a reduced footprint, and
+less complex optical alignment procedures. The simpliﬁed
+device design reduces potential device-induced noise, which
+is beneﬁcial for precise polarization and control of thermal
+atomic ensembles. As a result, the metasurface-based sys-
+tem achieves improved detection sensitivity.
+3 Conclusions
+In summary, we propose and demonstrate a dual-beam
+atomic magnetometer utilizing a single-frequency laser
+combined with an LTC metasurface. The polarized metasur-
+face generates a geometric phase through a nanoarray of
+periodically rotated unit cells. Through careful design and
+optimization, the metasurface is capable of converting the
+polarization of incident laser light with arbitrary polariza-
+tion azimuth, and exhibits an average ellipticity of 44.18◦
+with an axial ratio not exceeding 0.53 dB. By leveraging
+anomalous refraction, the beam splitting of the converted
+LCP, RCP and zeroth-order light LP is achieved. While ensur-
+ing the spatial separation of the obliquely refracted circu-
+larly polarized light from the unconverted light, the zeroth-
+order LP is used as the probe beam. A dual-beam magne-
+tometer can be constructed using only a single laser source
+and a polarized metasurface device. The sensitivity of this
+metasurface OPM in an unshielded environment can reach
+5 pT/Hz1/2 in the range of 2–10 Hz, surpassing a comparable
+conﬁguration based on conventional optical components.
+The system provides enhanced dual-beam magnetometer
+sensitivity performance, while featuring reduced complex-
+ity, compact size and cost efficiency. The metasurface-based
+OPM in this work not only provides a new solution for
+OPM performance enhancement, but also facilitates the
+development of applications such as geological exploration
+and health monitoring achieving enhanced sensitivity, low
+power consumption, and high portability.
+Acknowledgments: The authors are grateful to the sup-
+port from Zhejiang Provincial Science and Technology Plan
+(“Jianbing and Lingyan”) project, Beijing Natural Science
+Foundation-Non-Consensus Innovation Project, National
+Natural Science Foundation of China, and National Natural
+Science Fund for Excellent Young Scientists Fund Program.
+Research funding: This work was supported by Zhejiang
+Provincial Science and Technology Plan (“Jianbing and
+Lingyan”) project (Grant No. 2024C01099), Beijing Natu-
+ral Science Foundation-Non-Consensus Innovation Project
+(Grant No. F251046), National Natural Science Foundation
+of China (Grant No. 42388101), and National Natural Science
+Fund for Excellent Young Scientists Fund Program (Grant
+No. KZ37124001).
+Author contributions: RFL and SS participated with par-
+ity in this work, including conceptualization, execution of
+experiments, and preparation of the manuscript. JHZ pro-
+vided technical support during the experimental phase. JL
+supervised the overall process and contributed to the revi-
+sion of the manuscript. All authors have accepted respon-
+sibility for the entire content of this manuscript and con-
+sented to its submission to the journal, reviewed all the
+results and approved the ﬁnal version of the manuscript.
+Conflict of interest: Authors state no conﬂict of interest.
+Data availability: The datasets generated and/or analysed
+during the current study are available from the correspond-
+ing author upon reasonable request.
+References
+[1] Q. Yu, Y. Wang, D. Dong, and I. R. Petersen, “On the capability of a
+class of quantum sensors,” Automatica, vol. 129, p. 109612, 2021,.
+[2] C. L. Degen, F. Reinhard, and P. Cappellaro, “Quantum sensing,”
+Rev. Mod. Phys., vol. 89, no. 3, p. 035002, 2017,.
+[3] C. D. Marciniak, et al., “Optimal metrology with programmable
+quantum sensors,” Nature, vol. 603, no. 7902, pp. 604−609, 2022,.
+[4] C. Lee, B. Lawrie, R. Pooser, K.-G. Lee, C. Rockstuhl, and M. Tame,
+“Quantum plasmonic sensors,” Chem. Rev., vol. 121, no. 8,
+pp. 4743−4804, 2021,.
+[5] N. Aslam, et al., “Quantum sensors for biomedical applications,”
+Nat. Rev. Phys., vol. 5, no. 3, pp. 157−169, 2023,.
+[6] D. Robbes, “Highly sensitive magnetometers −a review,” Sens.
+Actuators, A, vol. 129, no. 1, pp. 86−93, 2006,.
+[7] M. V. Petrenko, A. S. Pazgalev, and A. K. Vershovskii, “Quantum
+optical magnetic field sensor for neurodiagnostic systems of a
+new generation,” Quantum Electron., vol. 52, no. 2, p. 119,
+2022,.
+[8] Y. Lu, et al., “Recent progress of atomic magnetometers for
+geomagnetic applications,” Sensors, vol. 23, no. 11, p. 5318,
+2023,.
+[9] T. E. Mehlstäubler, G. Grosche, C. Lisdat, P. O. Schmidt, and H.
+Denker, “Atomic clocks for geodesy,” Rep. Prog. Phys., vol. 81, no. 6,
+p. 064401, 2018,.
+[10] B. Kantsepolsky, I. Aviv, R. Weitzfeld, and E. Bordo, “Exploring
+quantum sensing potential for systems applications,” IEEE Access,
+vol. 11, pp. 31569−31582, 2023,.
+R. Li et al.: Metasurface-integrated atomic magnetometer — 3199
+[11] S. Hong, et al., “Nanoscale magnetometry with NV centers in
+diamond,” MRS Bull., vol. 38, no. 2, pp. 155−161, 2013,.
+[12] K. Bian, et al., “Nanoscale electric-field imaging based on a
+quantum sensor and its charge-state control under ambient
+condition,” Nat. Commun., vol. 12, no. 1, p. 2457, 2021,.
+[13] Y. Wu and T. Weil, “Recent developments of nanodiamond
+quantum sensors for biological applications,” Adv. Sci., vol. 9,
+no. 19, p. 2200059, 2022,.
+[14] T. M. Tierney, et al., “Optically pumped magnetometers: from
+quantum origins to multi-channel magnetoencephalography,”
+NeuroImage, vol. 199, pp. 598−608, 2019,.
+[15] X. Fang, et al., “Analysis of effects of magnetic field gradient on
+atomic spin polarization and relaxation in optically pumped atomic
+magnetometers,” Opt. Express, vol. 30, no. 3, pp. 3926−3940, 2022,.
+[16] S. Zhang, et al., “Optimal operating temperature of miniaturized
+optically pumped magnetometers,” IEEE Trans. Instrum. Meas.,
+vol. 71, pp. 1−7, 2022,.
+[17] W. C. Griffith, S. Knappe, and J. Kitching, “Femtotesla atomic
+magnetometry in a microfabricated vapor cell,” Opt. Express,
+vol. 18, no. 26, pp. 27167−27172, 2010,.
+[18] E. B. Alexandrov, “Recent progress in optically pumped
+magnetometers,” Phys. Scr., vol. 2003, no. T105, p. 27, 2003,.
+[19] R. Zhang, T. Wu, J. Chen, X. Peng, and H. Guo, “Frequency response
+of optically pumped magnetometer with nonlinear Zeeman
+effect,” Appl. Sci., vol. 10, no. 20, p. 7031, 2020,.
+[20] B. Zhao, L. Li, Y. Zhang, J. Tang, Y. Liu, and Y. Zhai, “Optically
+pumped magnetometers recent advances and applications in
+biomagnetism: a review,” IEEE Sens. J., vol. 23, no. 17,
+pp. 18949−18962, 2023,.
+[21] J. S. Bennett, et al., “Precision magnetometers for aerospace
+applications: a review,” Sensors, vol. 21, no. 16, p. 5568, 2021,.
+[22] V. K. Shah and R. T. Wakai, “A compact, high performance atomic
+magnetometer for biomedical applications,” Phys. Med. Biol.,
+vol. 58, no. 22, p. 8153, 2013,.
+[23] D. Budker and M. Romalis, “Optical magnetometry,” Nat. Phys.,
+vol. 3, no. 4, pp. 227−234, 2007,.
+[24] R. Mhaskar, S. Knappe, and J. Kitching, “A low-power,
+high-sensitivity micromachined optical magnetometer,” Appl. Phys.
+Lett., vol. 101, no. 24, p. 241105, 2012,.
+[25] D. Murzin, et al., “Ultrasensitive magnetic field sensors for
+biomedical applications,” Sensors, vol. 20, no. 6, p. 1569, 2020,.
+[26] B. Zhao, et al., “High-sensitivity pump−probe atomic
+magnetometer based on single fiber-coupled,” Opt. Laser Technol.,
+vol. 159, p. 109025, 2023,.
+[27] Y. Suo, X. Song, L. Jia, T. Long, M. Ye, and B. Zhou, “Analysis and
+optimization of signal detection noise of single-beam modulated
+atomic magnetometer array,” IEEE Sens. J., vol. 22, no. 19,
+pp. 18600−18609, 2022,.
+[28] C. Johnson, P. D. D. Schwindt, and M. Weisend,
+“Magnetoencephalography with a two-color pump-probe,
+fiber-coupled atomic magnetometer,” Appl. Phys. Lett., vol. 97,
+no. 24, p. 243703, 2010,.
+[29] Y. Xu, X. Su, Z. Chai, and J. Li, “Metasurfaces toward optical
+manipulation technologies for quantum precision measurement,”
+Laser Photonics Rev., vol. 18, no. 3, p. 2300355, 2024,.
+[30] B. Li, W. Piyawattanametha, and Z. Qiu, “Metalens-based
+miniaturized optical systems,” Micromachines, vol. 10, no. 5, p. 310,
+2019,.
+[31] N. Priscilla, S. B. Sulejman, A. Roberts, and L. Wesemann, “New
+avenues for phase imaging: optical metasurfaces,” ACS Photonics,
+vol. 11, no. 8, pp. 2843−2859, 2024,.
+[32] H. Hsiao, C. H. Chu, and D. P. Tsai, “Fundamentals and applications
+of metasurfaces,” Small Methods, vol. 1, no. 4, p. 1600064, 2017,.
+[33] Y. Xu, Y. Xu, J. Sun, Y. Mao, Z. Chai, and J. Li, “Atomic spin detection
+method based on spin-selective beam-splitting metasurface,” Adv.
+Opt. Mater., vol. 12, no. 2, p. 2301353, 2024,.
+[34] Z. Liang, et al., “Metasurface enabled on-chip double-beam
+scheme for SERF atomic magnetometer,” Opt. Commun., vol. 525,
+p. 128850, 2022,.
+[35] S. Sun, J. Li, X. Li, X. Huang, Y. Zhang, and L. Chen, “High-efficiency,
+broadband, and low-crosstalk 3D holography by multi-layer
+holographic-lens integrated metasurface,” APL Photonics, vol. 9,
+no. 8, p. 086102, 2024,.
+[36] S. Sun, J. Li, X. Li, X. Zhao, K. Li, and L. Chen, “Dynamic 3D
+metasurface holography via cascaded polymer dispersed liquid
+crystal,” Microsyst. Nanoeng., vol. 10, no. 1, p. 203, 2024,.
+[37] R. Dutta, J. Ghosh, Z. Yang, and X. Zhang, “Multi-band
+multi-functional metasurface-based reflective polarization
+converter for linear and circular polarizations,” IEEE Access, vol. 9,
+pp. 152738−152748, 2021,.
+[38] S. Sun, J. Li, X. Li, Y. Feng, and L. Chen, “Ferrofluid-assisted dynamic
+metasurface 3D holography endowed with rapid, linear, and
+high-contrast color modulation,” Laser Photonics Rev., vol. 19, no. 8,
+p. 2401417, 2025,.
+[39] J. Hu, Z. Liang, P. Zhou, L. Lu, G. Hu, and M. Ye, “Chip-scale optically
+pumped magnetometry enabled by tailorable elliptical
+dichroism metasurface,” Adv. Opt. Mater., vol. 12, no. 25,
+p. 2400594, 2024,.
+[40] Z. Liang, et al., “Metasurface-integrated elliptically polarized
+laser-pumped SERF magnetometers,” Microsyst. Nanoeng., vol. 10,
+no. 1, p. 101, 2024,.
+[41] X. Liu, M. Tang, Y. Hu, X. Zhang, Y. Li, and Y. Li, “Space division
+multiplexing metasurface for single-beam atomic
+magnetometers,” Opt. Express, vol. 32, no. 26, pp. 45904−45917,
+2024,.
+[42] J. Li, et al., “High-quality atom-manipulation by
+pancharatnam−berry metasurface for high-sensitivity
+miniaturized optically pumped magnetometers,” ACS Photonics,
+vol. 12, no. 1, pp. 348−356, 2025,.
+[43] X. Yang, M. Benelajla, S. Carpenter, and J. T. Choy, “Analysis of
+atomic magnetometry using metasurface optics for balanced
+polarimetry,” Opt. Express, vol. 31, no. 8, p. 13436, 2023,.
+[44] X. Yang, et al., “Atomic magnetometry using a metasurface
+polarizing beamsplitter in silicon-on-sapphire,” ACS Photonics,
+vol. 11, no. 9, pp. 3644−3651, 2024,.
+[45] G. Oelsner, et al., “Integrated optically pumped magnetometer for
+measurements within earth’s magnetic field,” Phys. Rev. Appl.,
+vol. 17, no. 2, p. 024034, 2022,.
+[46] J. Hu, S. Bandyopadhyay, Y. Liu, and L. Shao, “A review on
+metasurface: from principle to smart metadevices,” Front. Phys.,
+vol. 8, 2021, https://doi.org/10.3389/fphy.2020.586087.
+Supplementary Material: This article contains supplementary material
+(https://doi.org/10.1515/nanoph-2025-0295).

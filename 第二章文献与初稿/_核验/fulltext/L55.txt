@@ -1,0 +1,734 @@
+Full length article
+Toward low-loss and low-roughness laser readily separable slicing of SiC 
+wafers: The role of temporal pulse bursts
+Jing Lv a , Jiayi Yue a , Jialu Gao a, Jiaqi Qiu a, Zhenqiang Zhang a, Aofei Tang a, 
+Guanghua Cheng b , Zhongyin Zhang c
+, Xuewen Wang a, Rujia Wang a,*, Shujuan Li a,*
+a School of Mechanical Engineering, Xi’an University of Technology, Xi’an 710048, PR China b School of Artificial Intelligence, Optics and Electronics (iOPEN), Northwestern Polytechnical University, Xi’an 710072, PR China c School of Microelectronics, Northwestern Polytechnical University, Xi’an 710072, PR China
+ARTICLE INFO
+Keywords:
+Silicon carbide
+Ultrafast laser
+Temporal pulse bursts
+Laser slicing
+Damage layer thickness control
+ABSTRACT
+High-quality and efficient slicing of SiC wafers remains a critical challenge for their practical industrial applications. To address the issues of deep vertical damage and high material loss caused by self-focusing in laser 
+slicing, the strategy of temporal pulse burst modulation is explored. By temporally splitting a single pulse into a 
+series of lower-energy sub-pulses, the peak power of each sub-pulse is significantly reduced, thereby effectively 
+suppressing this detrimental effect within the range of 1 to 16 sub-pulses investigated in this study. With 8 or 
+more sub-pulses, this method can limit the bilateral material loss to below 15 µm, enabling wafer separation 
+within 1 min via ultrasonic cleaning- or even immediate detachment upon modification, yielding a sliced surface 
+with a roughness Sa of 169 nm and an overall optical transmittance of approximately 75%. When the sub-pulse 
+numbers are set to 8, 12, and 16, the surface roughness Sa of the residual wafer can be controlled at approximately 120 nm. Based on the experimental results, this work discusses the possible mechanism by which temporal pulse modulation affects crack propagation through peak power suppression and pre-damage regulation, 
+providing a feasible approach for high-quality laser slicing of SiC wafers.
+1. Introduction
+Silicon carbide (SiC), as the core representative of the thirdgeneration wide-bandgap semiconductor materials, shows great application potential in high-end power devices for new energy vehicles, rail 
+transit, smart grid and 5G communication, owing to its high breakdown 
+field strength, excellent thermal conductivity and high temperature 
+resistance[1–3]. To meet the relentless pursuit of lower on-resistance 
+and superior thermal dissipation in power devices, SiC wafers are 
+rapidly evolving towards larger diameters and ultra-thin profiles [4,5]. 
+The quality and processing cost of these wafers have become a critical 
+bottleneck constraining the development and widespread adoption of 
+downstream industries. However, the mainstream diamond wire saw 
+cutting technology faces inherent challenges in the fabrication of hard 
+and brittle materials wafers, including wide kerf width, significant material loss, severe surface damage, and low processing efficiency [6,7]. 
+These technical bottlenecks not only increase manufacturing costs but 
+also ultimately degrade device yield and performance.
+In recent years, pulse laser slicing has emerged as a transformative 
+technology, paving the way for low-loss and high-efficiency processing 
+for SiC wafers in semiconductor manufacturing. The key laser parameters, such as pulse energy, pulse width, repetition frequency, scanning 
+interval, scanning speed, have been proven to significantly affect the 
+surface roughness, material loss, and separation strength during SiC 
+wafer slicing [8–10]. It has been established that direct ultrasonic separation of the sample can be achieved at a minimum separation strength 
+of 0.04 MPa under an optimized crack state [8]. Spatially shaped ultrafast pulses have been successfully applied to achieve high-precision 
+internal modification and low-loss slicing of SiC. Du et al. [11] proposed a transverse spatially multi-focal picosecond laser slicing method 
+for 4H-SiC based on aberration-free non-iterative computer-generated 
+holography. By distributing laser energy to multiple foci, this method 
+effectively suppresses longitudinal damage caused by self-focusing and 
+filamentation, and significantly reduces the wafer separation strength. 
+However, laser-induced damage still exists within 28 μm below the 
+separated surface, resulting in considerable material loss. Lu et al. [12]
+* Corresponding authors.
+E-mail addresses: wangrujia@xaut.edu.cn (R. Wang), shujuanli@xaut.edu.cn (S. Li). 
+Contents lists available at ScienceDirect
+Optics and Laser Technology
+journal homepage: www.elsevier.com/locate/optlastec
+https://doi.org/10.1016/j.optlastec.2026.115639
+Received 12 February 2026; Received in revised form 14 May 2026; Accepted 28 May 2026 
+Optics & Laser Technology 203 (2026) 115639
+Available online 3 June 2026
+0030-3992/© 2026 Elsevier Ltd. All rights are reserved, including those for text and data mining, AI training, and similar technologies.achieved double-layer slicing of SiC wafers using spherical-aberrationcorrected axial dual-focus laser technology. They reduced the minimum separation strength of the wafers to 1.07 MPa and optimized the 
+minimum surface roughness Sa to 0.55 μm, providing an important 
+technical reference for low-damage and high-efficiency laser dicing of 
+transparent and brittle semiconductors. Recently, temporal pulse modulation has attracted increasing attention in semiconductor laser lift-off. 
+Yan et al. [13] developed a THz-repetition-rate femtosecond pulse bursts 
+(pulse duration 500 fs, inter-pulse interval 0.47ps) using birefringent 
+crystals, which effectively suppressed pre-focal plasma shielding and 
+improved energy deposition at the focal region. When using 8 subpulses, the modified layer thickness was 16.5 μm, and the surface 
+roughness Ra after mechanical exfoliation was 0.604 μm. When the 
+number of sub-pulses was increased to 16, multiple-layer modification 
+occurred, resulting in an ablation layer with tiny modified structures 
+beneath the crack layer. Chen et al. [14] achieved laser slicing of n-type 
+4H-SiC using MHz repetition-rate femtosecond pulse bursts (pulse 
+duration 221 fs, inter-pulse interval 56 ns). By adjusting the sub-pulse 
+energy and number, the ratio of initiating-crack and propagating-crack 
+modification zones was controlled, effectively balancing surface 
+roughness and separation strength.
+To further improve the slicing of the wafer, several auxiliary processes have been implemented. Liu et al. [15] employed a 532 nm 
+nanosecond pulsed laser with a pulse duration of 25 ns and a repetition 
+rate of 200 kHz to conduct laser slicing experiments on SiC, and 
+compared the machining performance with and without heating assistance. The surface roughness Ra was 6.61 μm in the absence of heating. 
+In contrast, with heating assistance at 400 ℃, the threshold for laserinduced nano-cracks was reduced to 89 J/cm2
+, and the surface roughness Ra was significantly improved to 71 nm, thereby enabling highquality separation of SiC wafers. In addition, the simple non-contact 
+process combining picosecond laser pre-modification and continuouswave laser irradiation has been developed for assisted wafer slicing, 
+which preserves the intrinsic crystal structure and carrier concentration 
+of the material [16]. Interestingly, the band gap of the damaged layer is 
+narrowed from 3.2 eV to 0.4 eV via femtosecond laser irradiation. 
+Benefiting from this band gap difference, the damaged layer can be 
+selectively oxidized and completely stripped by HF solution etching 
+[17]. Furthermore, it has been confirmed that ultrasonic vibration can 
+introduce defects into the laser-modified SiC layer. By increasing the 
+vibration time and power, the wafer separation strength can be reduced 
+by up to 60%, enabling more efficient slicing [18]. However, to achieve 
+efficient and precise SiC laser slicing, key issues such as thermomechanical coupling behaviors, kerf loss, and auxiliary separation processes still need to be further studied.
+In this paper, the action mechanism and underlying physics of GHzlevel picosecond temporal pulse burst modulation for laser slicing of SiC 
+are investigated. By adopting a temporal energy dispersion strategy, the 
+self-focusing effect inherent to laser processing is significantly suppressed within the range of 1 to 16 sub-pulses investigated in this study, 
+enabling the controllable formation of flat crack planes and low-damage 
+internal modification in SiC. By regulating key parameters such as the 
+number of sub-pulses and scanning intervals, its influence on crack 
+propagation, damage evolution, and slicing performance is examined. 
+Through integrated approaches including morphological characterization, separation testing, and optical analysis, the inherent mechanism 
+behind loss reduction and quality improvement enabled by the temporal 
+pulse burst scheme is elucidated, revealing a synergistic physical slicing 
+mechanism of peak power suppression combined with pre-damage 
+regulation. The results demonstrate that the bilateral material loss is 
+limited to less than 15 μm, and rapid separation is readily achieved with 
+the assistance of ultrasonic cleaning. After separation, the sliced wafer 
+surface achieves a minimum roughness Sa of 169 nm, while the Sa of the 
+remaining wafer surface is maintained at approximately 120 nm.
+2. Experimental setups
+In the experiment, a 1030-nm laser was used with a pulse duration of 
+5 ps and a repetition rate of 10 kHz. The laser operated in burst mode 
+with identical sub–pulse energies and an inter–pulse interval of 170 ps. 
+The number of sub–pulses per burst was varied from 1 to 16. The pulse 
+energy was precisely controlled using a combination of a half-wave plate 
+and a polarizing beam splitter. A 4-inch semi-insulating 4H-SiC wafers 
+(D grade, TanKeBlue Inc.) with a thickness of 500 μm, a surface 
+roughness of Ra ≤ 0.2 nm and a resistivity exceeding 1×105 Ω⋅cm was 
+used. The wafer was cut into 10 × 10 mm2 square samples along the 
+[1100] and [1120] directions. A pulse energy of 5 μJ was adopted based 
+on earlier experiments, with the measurement taken between the shutter 
+and the lift mirror. The laser beam was focused into the sample using a 
+20× objective lens (NA 0.4), with the geometric focal point located 250 
+μm beneath the sample surface. To ensure both processing efficiency and 
+consistency, a scanning speed of 3 mm/s was used during the modification of SiC. The effect of crystal orientation on laser slicing has been 
+systematically investigated in a recent work [19]. To focus on the influence of temporal pulse bursts, the scanning direction was fixed as a 
+constant parameter and strictly maintained along the [1120] crystal 
+orientation [8,11,12].
+The cross-sections of the laser-modified SiC samples were first 
+characterized using an Olympus BX51 optical microscope, and the 
+lateral crack propagation was observed via the phase contrast function 
+of the microscope. The crack expansion region was accurately extracted 
+with independently developed image processing software (the area 
+highlighted in red in Fig. 1). The area of this region was calculated and 
+combined with the transverse damage length of the material (i.e., the 
+length of the black damage line), the average crack expansion width was 
+further derived. Subsequently, an ultrasonic cleaner operating at a frequency of 40 kHz and a temperature of 50 ◦C was used to assist sample 
+separation, and the separated wafers were then cleaned with the same 
+equipment. The separated wafer near the laser incident side is defined as 
+the sliced wafer, while the base wafer away from the laser source is 
+defined as the residual wafer. An Olympus DSX4000 digital microscope 
+was used to measure the surface roughness of both the sliced wafer and 
+the residual wafer, with a cut-off wavelength λc of 800 μm. The micronano structure of the sliced wafer was examined using scanning electron microscopy (SEM, TESCAN VEGA 3 XMU). Finally, the optical 
+transmittance of the original, laser-modified, and separated SiC layers 
+was measured using a PerkinElmer Lambda 950 spectrophotometer.
+3. Results and discussions
+3.1. Slicing results of SiC wafers by temporal pulse bursts
+Laser-modified SiC wafers were subjected to ultrasonic vibration in 
+an ultrasonic cleaner. Table 1 presents the separation results, delamination success rates and recorded ultrasonic durations under different 
+temporal pulse burst parameters, with a fixed scan line spacing of 70 µm 
+for all tests. It should be noted that the real-time separation status of the 
+SiC wafer could not be visually confirmed during ultrasonic cleaning; 
+thus, the recorded duration (measured when the sample beaker was 
+removed from the cleaner) represents the upper limit of the actual 
+separation time, and the true separation time is inevitably shorter than 
+the reported value. The detailed process can be observed in the 
+supplementary Video1 of the ultrasonic vibration separation. For each 
+set of laser parameters, four identical samples underwent laser modification treatment. As shown in Table 1, the SiC wafer modified by the 
+original unshaped single pulse failed to separate even after 45 min of 
+ultrasonic vibration. When the number of sub-pulses was set to 4, a fixed 
+ultrasonic duration of 33 min was applied, and a separation success rate 
+of 75% was observed after this period. In contrast, for sub-pulse counts 
+of 8, 12, and 16, all samples achieved 100% successful separation, with 
+J. Lv et al. Optics and Laser Technology 203 (2026) 115639
+2average recorded ultrasonic durations of 28.25 s, 32.75 s and 38.25 s 
+respectively, all within 1 minute. Two noteworthy phenomena were 
+observed during the experiments: first, when using laser parameters 
+with a sub-pulse count of 8, an “immediate separation upon laser 
+modification” phenomenon occurred, meaning that the SiC wafer 
+automatically detached as soon as the laser irradiation ended; second, 
+for SiC wafers fixed on the motion platform’s loading stage using doublesided tape, separation sometimes occurred during manual sample 
+retrieval after the completion of laser scanning. These observations 
+further confirm that the actual separation time is significantly shorter 
+than the recorded ultrasonic duration, and the burst-mode modification 
+has greatly reduced the interfacial bonding strength. In addition, when 
+the number of sub-pulses was set to 8, the recorded ultrasonic separation 
+time remained within 1 min both when the scan line spacing was 
+reduced to 50 µm and increased to 90 µm, demonstrating a wide process 
+window.
+These findings suggest that the recorded ultrasonic duration exhibits 
+certain fluctuations with standard deviations ranging from 9.50 s to 
+12.87 s for p≥8, which arise from a combination of factors, including 
+minor fluctuations in laser parameters, inherent randomness of laserinduced crack propagation, and intrinsic material non-uniformity of 
+SiC wafers. It should be emphasized that these fluctuations in recorded 
+duration do not affect the core conclusion: the burst-mode modification 
+significantly reduces the separation difficulty of SiC wafers. The experiments clearly demonstrate that when the sub-pulse count reaches or 
+exceeds 8, the interfacial bonding strength between the upper and lower 
+layers of the modified wafer is significantly reduced, enabling complete 
+separation within one minute of ultrasonic vibration. Compared with 
+auxiliary separation techniques such as mechanically controlled tensile 
+testing [12,20], cold splitting by a contracting polymer foil [21], complex ultrasonic vibrator setups [18], and continuous-wave laser irradiation requiring precise optical alignment [16], the ultrasonic cleaning 
+method used in this work exhibits significant advantages in operational 
+simplicity.
+Fig. 2a and Fig. 2b show the surface morphologies of the sliced wafer 
+and the residual wafer, respectively, under the conditions of 8 sub-pulses 
+and a scanning spacing of 90 μm. Fig. 2(a1) and 2(a2) are confocal 
+microscopy images, and the remaining images are SEM images. Significant morphological changes are observed in the laser-induced damage 
+lines on the sliced wafer surface, while the residual wafer surface remains relatively flat and smooth without obvious ridge-like structures. 
+Furthermore, the morphological variations at both edges of the lasermodified lines on the residual wafer are more pronounced compared 
+to the central region, which maintains morphological characteristics 
+consistent with the crack propagation zone, as clearly shown in Fig. 2
+(b3). Fig. 2c presents the line profiles extracted from Fig. 2(a1) and 
+Fig. 2(b1). The laser-modified region on the sliced wafer exhibits a 
+convex morphology, while the corresponding region on the residual 
+wafer maintains a relatively flat surface profile. This is primarily 
+attributed to the volume expansion induced by laser modification in the 
+processed region, whereas the residual wafer retains better surface 
+flatness due to the formation of crack propagation planes. The measured 
+line roughness values are 136 nm and 71 nm for the sliced wafer and 
+residual wafer, respectively, which are lower than the Ra of 0.604 μm 
+reported in Ref. [13] using THz-repetition-rate femtosecond pulse 
+bursts. In contrast, the aforementioned study reported the reoccurrence 
+of self-focusing when the sub-pulse number exceeded 8, whereas the 
+method proposed in this work achieves significant suppression of the 
+self-focusing effect via increasing the sub-pulse count to 16. Fig. 2d 
+displays the surface roughness of the separated SiC wafers under 
+different temporal pulse burst parameters. For each parameter, two 
+successfully separated samples were randomly selected, and two distinct 
+positions were measured on each sample, resulting in a total of four 
+independent measurements per parameter. The error bars in Fig. 2d 
+represent the standard deviation of these four measurements. It is 
+evident that the surface roughness of the sliced wafer is significantly 
+higher than that of the residual wafer. At a sub-pulse count of p = 8 and a 
+scanning spacing of 90 μm, the surface roughness values of the sliced 
+wafer and residual wafer are approximately 169 nm and 106 nm, 
+respectively. Under other processing conditions, the surface roughness 
+of the sliced wafer is generally maintained below 200 nm. For a scanning 
+Fig. 1. Experimental setup and laser-induced crack imaging at different fields of view.
+Table 1 
+Separation performance and recorded ultrasonic duration for different burst 
+parameters.
+Number of sub-pulses 1 4 8 12 16
+Separation feasibility No Yes Yes Yes Yes
+Delamination success rate 0% 75% 100% 100% 100%
+Average recorded ultrasonic 
+duration
+45 
+min
+33 
+min
+28.25 
+s
+32.75 
+s
+38.25 
+s
+Standard deviation of recorded 
+duration
+NA* NA** 10.28 
+s
+9.50 s 12.87 
+s
+Table notes:
+NA* No separation occurred for all samples after 45 min of ultrasonic vibration.
+NA** A fixed ultrasonic duration of 33 min was applied for all samples in this 
+group.
+J. Lv et al. Optics and Laser Technology 203 (2026) 115639
+3spacing of 70 μm, the residual wafer yields surface roughness Sa values 
+of 136 nm, 116 nm, and 120 nm at sub-pulse counts of 8, 12, and 16, 
+respectively. The surface roughness achieved in this work is competitive 
+with typical results from recent SiC laser slicing studies, as summarized 
+in Table 2. It should be noted that direct quantitative comparison is not 
+applicable, owing to significant differences in laser parameters, processing strategies, auxiliary conditions, and roughness characterization 
+criteria (Sa/Ra) across studies. As listed in Table 2, the proposed GHz 
+picosecond pulse burst modulation method realizes favorable surface 
+quality, while effectively suppressing self-focusing and reducing material loss without thermal assistance or complex auxiliary processes.
+3.2. Modification and crack propagation behavior of SiC under pulse 
+burst irradiation
+(1) Effects of scan spacing and sub-pulse count on crack propagation
+This section investigates the underlying mechanism for the difference in separation performance between single-pulse and pulse burst 
+irradiation, via morphological analysis of laser-induced cracks and 
+damage tracks in modified SiC. Fig. 3 presents the effects of line-scan 
+intervals, temporal pulse bursts, and number of scanning lines on 
+crack propagation and accumulation. As shown in Fig. 3a, for a scan 
+spacing of 40 μm, the crack propagation width gradually increased with 
+the number of scanning lines, indicating a distinct cumulative effect in 
+both the crack and stress fields. The crack width induced by a singlepulse laser was the narrowest, and it increased significantly after temporal pulse modulation. This trend is also evident in Fig. 3b and Fig. 3c. 
+When the scanning interval increased to 140 µm, as shown in Fig. 3c, the 
+crack width induced by a single pulse no longer increased with the 
+number of scan lines. This indicates that the scanning interval was too 
+large to form an effective stress and crack interaction zone between 
+adjacent damage lines.
+Comprehensive analysis of Fig. 3a to Fig. 3c shows that as the 
+scanning interval increases, the cumulative effect of stress and cracks 
+Fig. 2. Surface morphology and roughness analysis of SiC sliced and residual wafers. (a-c) Micro-morphology of (a) sliced and (b) residual wafers under fixed 
+parameters with p = 8 and d = 90 μm, including (1) confocal and (2, 3) SEM images; (c) the corresponding line roughness. (d) Surface roughness as a function of 
+different temporal pulse bursts where p = 8* and p = 8** represent scanning spacings of 50 μm and 90 μm, respectively, while unmarked ones are 70 μm. Error bars 
+represent the standard deviation of surface roughness measurements (n = 4).
+Table 2 
+Performance comparison of typical SiC laser slicing technologies.
+Literature Laser 
+parameters
+Auxiliary process Material 
+loss
+Surface 
+roughness
+Ref. [12] 12.6 ps, 1064 
+nm, 
+axial dualfocus
+Mechanical 
+tension
+Damage 
+length 
+~123 μm
+Sa ≈ 0.55 μm
+Ref. [13] 500 fs, 1030 
+nm, 
+THz bursts
+Mechanical 
+exfoliation
+~16.5 μm Ra ≈ 0.604 
+μm
+Ref. [15] 25 ns, 532 nm 400 ℃ heating 
+assistance
+not 
+reported
+Sa ≈ 89.3 nm
+This work 10 ps, 1030 
+nm, 
+GHz bursts
+Ultrasonic 
+cleaning
+~15 μm Sa ≈ 106–169 
+nm 
+Ra ≈ 71 ~ 
+136 nm
+J. Lv et al. Optics and Laser Technology 203 (2026) 115639
+4weakens, leading to a corresponding decrease in crack propagation 
+width. In addition, the crack width does not increase in a strictly 
+monotonic manner with the number of scan lines, while maintaining an 
+overall upward trend. The overall fluctuation increases with scan interval, being relatively low at 40 μm and becoming more pronounced at 
+140 μm. At 40-μm interval, the stress fields of adjacent cracks overlap 
+strongly, and lateral crack expansion is spatially confined by mutual 
+interaction, leading to relatively low fluctuation. At 100-μm interval, the 
+stress fields partially overlap, providing moderate synergistic driving for 
+crack propagation and resulting in moderate fluctuation. At 140-μm 
+interval, the stress fields are largely decoupled; cracks lose mutual stress 
+assistance and guidance, leading to relatively high fluctuation and 
+weaker interconnection between adjacent modification lines. These 
+fluctuations originate from multiple intrinsic and random factors. 
+Locally concentrated large cracks appear randomly along the modified 
+tracks, which release local stress rapidly and reduce the driving force for 
+subsequent lateral expansion, leading to locally smaller measured 
+widths, as shown in the top-surface morphology in Fig. 1. In regions 
+without such concentrated cracks, stress accumulates more uniformly 
+and cracks expand more steadily. In addition, local inherent defects such 
+as dislocations and minor fluctuations in laser energy deposition also 
+contribute to local variations in crack propagation.
+As shown in Fig. 3d, for 10 scan lines and a scanning interval of no 
+more than 120 μm, the crack widths induced by single pulses were 
+comparable to those induced by 4-sub-pulse bursts. In contrast, at a 
+scanning interval of 140 µm, a clear crack accumulation effect was still 
+observable for 4-sub-pulse bursts. Despite fluctuations in the measured 
+crack width, the widest crack propagation was consistently achieved 
+with 8-sub-pulse bursts, with this trend being most pronounced at a scan 
+spacing of 140 μm. As demonstrated in Fig. 3c, even at 140 μm where 
+stress coupling is weak, burst mode still enables measurable crack 
+accumulation, whereas single-pulse irradiation yields no effective 
+continuous cracks. This confirms that burst mode provides a lower crack 
+nucleation threshold and stronger lateral propagation ability. Notably, 
+such local microscopic fluctuations do not undermine the macroscopic 
+stability of the separation process. To balance processing efficiency and 
+crack connectivity, an optimized window of 50–90 μm is employed in 
+this work. Within this window, all samples processed with burst mode at 
+p ≥ 8 achieved reliable separation within 1 min, indicating that the burst 
+strategy can form a sufficiently connected crack network to ensure 
+consistent wafer separation. The crack widths corresponding to 4, 12, 
+and 16 sub-pulses were relatively similar. This crack propagation phenomenon arises from the coupling interaction between sub-pulse energy 
+and thermal accumulation effect. These findings provide a qualitative 
+understanding of crack propagation behavior during laser modification, 
+as well as empirical evidence for the high separation efficiency of pulse 
+burst modulation in SiC wafer slicing.
+(2） Effects of burst energy and sub-pulse count on SiC modification 
+and damage
+Fig. 4(1) and Fig. 4(2) present the cross-sectional and internal endface morphologies of the damage tracks under different temporal 
+pulse burst conditions, while Fig. 4(3) displays the side-view 
+morphology of the laser-induced crack. Labels a, b, c, and d correspond to pulse bursts with 1, 4, 8, 16, and 25 sub-pulses, respectively. 
+Under single-pulse irradiation, a distinct self-focusing phenomenon was 
+observed in each damage track, with the longest self-focused damage 
+line located approximately 133 μm away from the crack propagation 
+plane. This indicates that slicing with these parameters would result in a 
+material loss of more than 130 µm per wafer. Furthermore, the side-view 
+morphology reveals the formation of a continuous damage band spanning the entire surface width, with a thickness of over 130 µm. When the 
+sub-pulse count was increased to 4, the self-focusing effect was 
+Fig. 3. Effects of line-scan interval, laser pulse burst, and scan sequence on crack propagation width. (a-c) Cumulative crack propagation width under different laser 
+pulse bursts as the number of scan lines increases, for line-scan intervals of (a) 40 µm, (b) 100 µm, and (c) 140 µm. (d) Cumulative crack propagation width after 10 
+scan lines, showing the combined influence of laser pulse burst and line-scan interval.
+J. Lv et al. Optics and Laser Technology 203 (2026) 115639
+5significantly suppressed, which was manifested as a reduction in surface 
+damage extent along individual tracks and a decreased occurrence 
+probability of self-focusing across the entire end face. However, internal 
+morphology observation revealed that self-focusing damage could still 
+exist inside the material even when it was absent on the surface, indicating that the phenomenon occurred intermittently along the scanning 
+direction. At this condition, no continuous damage band was observed in 
+the side-view morphology, although sporadic discontinuous damage 
+lines remained approximately 80 μm below the crack propagation plane, 
+which would still contribute to material loss during slicing. When the 
+sub-pulse count was further increased to 8, self-focusing phenomena 
+were nearly absent in the cross-sectional view of the damage tracks. It 
+should be noted that occasional weak self-focusing effects could still be 
+detected when shifting the focal plane of the optical microscope into the 
+interior of the end face, though the occurrence frequency was further 
+reduced compared with the 4-sub-pulse condition. The corresponding 
+side morphology (Fig. 4(c3)) shows no distinct double-layer damage line 
+structure. Notably, within the 10 mm width of the processed sample, 
+double-layer damage lines still occurred under the 8-sub-pulse condition, affecting a region of approximately 750 µm in wide (about 7.5% of 
+the total width). The impact of this proportion on the industrial application of SiC wafers requires further evaluation in subsequent studies. 
+With a further increase in the sub-pulse count to 12 and 16, as shown in 
+Fig. 4(d1), no self-focusing phenomena were observed on either the end 
+faces or the interiors of the damage lines, with only clear crack propagation lines visible on the lateral surfaces. Supplementary Video 2 (5 μJ, 
+p=16) confirms that self-focusing-induced damage is limited to the 
+initial scanning stage, with no detectable damage in subsequent regions. 
+At this condition, the bilateral material loss during wafer slicing was 
+limited to the sum of the damage line height and the crack height. The 
+measured bilateral material loss values corresponding to Fig. 4(d1) and 
+Fig. 4(d2) were 9.4 μm and 14.5 μm, respectively, representing a 
+reduction of nearly 50% compared with the 28.2 μm unilateral loss reported in Ref. [11]. These results show that within the range of 1 to 16 
+sub-pulses investigated in this study, the self-focusing effect in lasermodified SiC can be effectively suppressed with the increase of subpulse count, accompanied by a dramatic reduction in bilateral material loss during separation, thus significantly improving the overall 
+material utilization rate.
+To verify the robustness of the self-focusing suppression trend, 
+comparative experiments were conducted at total burst energies of 4 μJ 
+and 6 μJ, with all other experimental parameters kept identical to the 
+baseline conditions. Within the sub-pulse count range of 1 to 16, a 
+consistent core trend was observed at both energies as shown in Fig. 5, 
+where the degree of longitudinal damage induced by self-focusing 
+gradually decreased with increasing sub-pulse count, verifying the 
+universality of temporal pulse burst modulation for effectively suppressing self-focusing. Specifically, at 4 μJ total burst energy, selffocusing damage was effectively suppressed when p ≥ 8, showing a 
+self-focusing suppression trend that was highly consistent with that at 5 
+μJ. Due to the lower energy density, the lateral crack propagation width 
+induced by laser irradiation at this condition was smaller than that at 5 
+μJ. At 6 μJ total burst energy, the overall modification intensity was 
+significantly enhanced, and longitudinal damage lines were observed 
+above the intended modification plane. Even at p=16, a small amount of 
+residual self-focusing damage still persisted. These comparative results 
+demonstrate that 5 μJ is the optimal critical window, achieving effective 
+self-focusing suppression while maintaining sufficient crack propagation. This energy level further provides an ideal platform for mechanistic 
+studies by clearly demonstrating the sharp contrast between significant 
+single-pulse self-focusing damage and its effective suppression under 
+burst mode.
+(3） Optical transmittance of laser-modified SiC wafers
+Fig. 6 shows the transmittance changes of the SiC wafer before and 
+after laser slicing. The inset in Fig. 6a presents the macroscopic light 
+transmission of the modified region with a scan spacing of 70 µm. Black 
+damage and cracks formed inside the material after laser modification, 
+leading to a reduction in transmittance. Under single-pulse irradiation, 
+the transmittance of the modified sample in the visible range was only 
+about 30% of that of the original wafer. The visual effect in the inset 
+clearly shows a significant decline in optical transparency, which is 
+consistent with the severe damage zone shown in Fig. 4. When the burst 
+mode was applied with sub-pulse counts of 4, 8, 12, and 16, the transmittance of the modified area significantly improved. However, the 
+transmittance increase did not show a strictly linear correlation with the 
+sub-pulse count, and the variation across different wavelengths in the 
+visible spectrum was relatively complex. This is because the samples 
+processed with pulse bursts exhibited a colored appearance, which 
+mainly arises from thin-film interference effects induced by internal 
+microcracks, with an additional contribution from light scattering. In 
+Fig. 4. Morphology of damage tracks in SiC modified via temporal pulse bursts. (a1-d1) Cross-sectional and (a2-d2) internal end-face morphologies of the modified 
+tracks; (a3-d3) lateral view of the modified zones. Sub-figures a, b, c, and d represent results from pulse bursts consisting of 1, 4, 8, and 16 pulses, respectively.
+J. Lv et al. Optics and Laser Technology 203 (2026) 115639
+6contrast, Fig. 6b shows that the transmittance curve of the sliced wafer is 
+highly consistent with that of the original wafer, which is due to the 
+complete elimination of thin-film interference after separation. When 
+disregarding the thickness variation of the sliced layers, the overall 
+transmittance shows an upward trend with increasing sub-pulse count, 
+which is consistent with the results in Fig. 4 and can be attributed to the 
+gradual suppression of the self-focusing effect. Furthermore, the scan 
+spacing has a more pronounced effect on transmittance than adjusting 
+the number of sub-pulses. A maximum transmittance of ~75% was 
+achieved for the sliced wafer at a scan spacing of 90 μm with 8 subpulses. In addition, the transmittance of the residual wafer is significantly higher than that of the sliced wafer, which is also consistent with 
+the morphological results shown in Fig. 2. Thus, optimizing the scan 
+spacing is the key focus for further process improvement, as it can 
+simultaneously enhance processing efficiency and slicing quality.
+3.3. Slicing mechanism of SiC via temporal pulse burst modulation
+In this section, we investigate the mechanism of temporal pulse burst 
+modulation for suppressing the self-focusing effect, elucidate the underlying principle of its promotion of crack propagation and efficient 
+wafer slicing, and clarify the correlation between the intermittent 
+occurrence of self-focusing and the formation of a continuous crack 
+propagation plane.
+(1) Suppression of peak power through temporal energy dispersion
+The physical origin of the self-focusing effect is the laser-induced 
+nonlinear change of the refractive index arising from the non-uniform 
+intensity profile of the laser beam during propagation in a medium. 
+This acts as an effective lens, causing spontaneous beam convergence. 
+Self-focusing occurs when the laser peak power exceeds the materialdependent critical threshold, Pcr, given by: 
+Fig. 5. Damage morphologies of SiC modified by temporal pulse bursts under different total pulse energies. (a, b) 4 μJ total energy; (c, d) 6 μJ total energy; (a, c) endface morphologies; (b, d) internal cross-section morphologies; 1–5 correspond to sub-pulse counts of 1, 4, 8, 12, and 16, respectively.
+Fig. 6. Transmittance of the SiC wafer: (a) before and (b) after laser slicing.
+J. Lv et al. Optics and Laser Technology 203 (2026) 115639
+7Pcr = 3.77λ2
+8π n0n2
+(1) 
+where λ is the laser wavelength of 1030 nm, n0=2.6 is the linear 
+refractive index of 4H-SiC, and n2
+=3.8×10− 19 m2/W is the nonlinear 
+refractive index coefficient [22]. The calculated critical self-focusing 
+power Pcr for 4H-SiC is ~1.6×105 W, corresponding to an energy 
+threshold of approximately 0.8 μJ for a 5 ps pulse. Notably, this 
+threshold corresponds to the laser power propagating inside the bulk 
+medium.
+The measured single-pulse energy in the experiment was 5 μJ. After 
+accounting for optical path and objective lens losses (~30.2%) and 
+Fresnel reflection at the SiC-air interface (~19.7%), the actual energy 
+coupled into the material was ~ 2.8 μJ, which exceeds the calculated 
+single-pulse self-focusing energy threshold by a factor of 3.5. Hence, a 
+pronounced self-focusing effect was observed under single-pulse irradiation. Temporal pulse burst modulation splits a single pulse into 
+multiple sub-pulses, significantly reducing the peak power of each individual sub-pulse. With 4 sub-pulses per burst, the energy per sub-pulse 
+was ~0.7 μJ, close to the calculated critical threshold. Considering 
+experimental and theoretical uncertainties, intermittent self‑focusing 
+under this condition is plausible. When the number of sub‑pulses 
+increased to 8 or more, the energy per sub‑pulse fell below 0.35 μJ, 
+which is well below the calculated single-pulse self‑focusing threshold. 
+Although the total burst energy was comparable to that of a single pulse, 
+the temporal energy dispersion prevented the intensity gradient from 
+reaching the level required to induce a significant nonlinear refractive 
+index change, thus effectively suppressing self-focusing within the 
+investigated sub-pulse count range of 1 to 16.
+However, this peak power reduction mechanism alone cannot fully 
+explain the residual self-focusing damage observed at total burst energies ≥6 μJ, suggesting the presence of additional competing effects. 
+The conventional static self-focusing theory assumes the material 
+returns to its initial state between pulses, but this assumption becomes 
+increasingly invalid under high-energy GHz burst conditions, where the 
+170 ps sub-pulse interval is much shorter than the thermal relaxation 
+time of 4H-SiC (1.5–2.5 ns) [23]. Under these conditions, heat from 
+preceding sub-pulses cannot dissipate in time. It may locally elevate the 
+material temperature and enhance the nonlinear refractive index 
+change, potentially amplifying thermally induced self-focusing, and this 
+effect becomes more pronounced with increasing total burst energy. 
+Taken together, these observations suggest that within the studied 
+parameter range (4–6 μJ, p=1–16), self-focusing suppression by GHz 
+burst modulation arises from a competition between two opposing effects, namely peak power reduction and intra-burst heat accumulation. 
+Peak power reduction appears to dominate at lower total energies up to 
+5 μJ, where higher sub-pulse counts reduce per-pulse peak power and 
+effectively suppress self-focusing. Intra-burst heat accumulation becomes increasingly significant at higher total energies starting from 6 μJ, 
+counteracts the peak power reduction effect and may lead to residual 
+damage even at p=16. This working hypothesis consistently explains all 
+experimental results and provides a useful framework for future investigations across a broader parameter range.
+(2) Pre-damage regulation of the subsequent laser propagation path
+Based on the morphological observations, we propose a plausible 
+interpretation for the suppression effect that the initial sub-pulses within 
+a burst generate pre-damage features, including microcracks and lattice 
+distortion zones inside the SiC wafer. Previous studies have confirmed 
+that laser-induced microcracks and lattice defects can lead to local 
+reduction of the refractive index [24,25]. Therefore, it is reasonable to 
+infer that these pre-damaged regions in SiC may produce a diverging 
+effect on subsequent sub-pulses, offsetting the convergence tendency 
+induced by the self-focusing effect. Moreover, the microcrack interfaces 
+scatter the incident laser beam, reducing the central power density and 
+homogenizing the intensity distribution, which may further suppress the 
+spatial distortion of the refractive index and impede the sustainment of 
+the self-focusing effect.
+This mechanism is clearly manifested in the actual processing. For 
+example, under 16-sub-pulse burst irradiation, the influence of selffocusing can still be observed in the first few damage lines at the 
+initial scanning stage (Fig. 7a). The magnified views of the local region 
+in Fig. 7b and Fig. 7c reveal that self-focusing leads to steps and fluctuations on the crack propagation surface. Although the energy of each 
+sub-pulse is below the calculated single-pulse self-focusing threshold, 
+the initially homogeneous and undamaged material provides almost no 
+scattering interference during laser transmission. As a result, the 
+refractive index distortion induced by preceding pulses does not fully 
+relax, and subsequent sub-pulses are further concentrated in this distorted field, causing the local equivalent power density to exceed the 
+critical single-pulse threshold and triggering self-focusing. This selffocusing effect leads to uneven energy distribution, resulting in disordered and irregular crack propagation, which prevents the formation of 
+a continuous low-refractive-index modified layer. Consequently, effective modulation of subsequent laser pulses is hindered, allowing selffocusing to persist and further exacerbate the unevenness of the crack 
+surface. This is consistent with the narrower crack propagation surfaces 
+observed in Fig. 3 when the number of scanning lines is small, both 
+stemming from insufficient pre-damage in the initial stage and thus 
+limited modulation effect on subsequent laser pulses. As the number of 
+scan lines increases, the self-focusing phenomenon disappears 
+completely, yielding a smooth crack propagation surface (Fig. 7d). At 
+this stage, the crack network formed by accumulated pre-damage 
+significantly scatters and diverges the incident sub-pulses, mitigating 
+the nonlinear convergence effect and ensuring that the effective peak 
+power of each sub-pulse is significantly reduced. This scattering effect 
+also homogenizes the energy distribution across the beam cross-section, 
+preventing localized energy concentration. Under such uniform illumination, the crack initiation mechanisms become consistent across the 
+entire modified region: microcracks propagate synchronously perpendicular to the scanning direction, and shallow cracks extend to depths 
+comparable to those of deeper cracks under subsequent pulses irradiation. Simultaneously, the propagation of deeper cracks is suppressed due 
+to the reduced energy concentration. Fig. 7d clearly demonstrates that 
+the homogenized energy distribution also leads to a widening of the 
+damage line. Ultimately, all cracks converge at the same depth, forming 
+a smooth and continuous propagation surface. These results confirm that 
+pre-damage plays an essential role in suppressing the self-focusing effect. Inadequate pre-damage in the initial stage allows self-focusing to 
+dominate crack propagation, while accumulated pre-damage enables 
+the crack network to modulate laser transmission, inhibit self-focusing, 
+and promote the formation of a smooth crack surface.
+(3) Regulation of damage morphology and enhancement of lateral 
+crack propagation for wafer slicing
+Fig. 3 and Fig. 4 show that under the same energy condition, there 
+are significant differences in the damage morphology and crack propagation characteristics in SiC induced by temporal pulse bursts are 
+significantly different from those induced by a single pulse, demonstrating that pulse burst modulation is more favorable for high-quality 
+wafer slicing. The core mechanism is illustrated schematically in 
+Fig. 8, and detailed as follows.
+In terms of vertical damage, the self-focusing effect of a single pulse 
+causes energy to converge highly toward the vertical depth of the material. This excessive energy concentration not only induces irreversible 
+damages such as melting and lattice fragmentation in the deep material 
+but also results in a large amount of energy consumed in the vertical 
+damage zone, making it difficult to transfer energy to the lateral direction for crack propagation. Moreover, the extended damage zone 
+induced by a single pulse leads to widespread stress relief over a large 
+volume, thereby reducing the local stress gradient and hindering the 
+formation of a well-defined separation plane. In contrast, temporal pulse 
+bursts suppress the vertical energy convergence induced by self-focusing 
+at the source via temporal energy dispersion. The sub-pulses only induce 
+J. Lv et al. Optics and Laser Technology 203 (2026) 115639
+8the formation of a single flat crack surface without a wide vertical 
+damage zone, which not only improves energy utilization efficiency but 
+also avoids the interference of vertical damage on the separation interface, but more importantly, the residual stress becomes highly concentrated around this flat modified layer. The absence of additional damage 
+lines or zones ensures that no premature or diffuse stress relief occurs, 
+thereby providing a sufficiently large local stress gradient to continuously drive crack propagation along the desired interface and facilitating 
+the formation of a complete separation plane. In terms of lateral propagation enhancement, the spatiotemporal dispersion characteristics of 
+temporal pulse bursts and the pre-damage regulation may synergistically improve the lateral crack propagation ability. Notably, the subpulse interval of 170 ps in this work is far shorter than the thermal 
+relaxation time of 4H-SiC [23], thus generating considerable heat 
+accumulation within a single pulse burst [26]. Previous study have 
+demonstrated that this effect can reduce the modification threshold of 
+brittle semiconductors [26], which may facilitate the propagation of 
+lateral cracks in SiC. After the suppression of self-focusing, the energy of 
+sub-pulses is uniformly distributed in the spot cross-section, providing 
+stable energy driving for lateral crack propagation.
+Fig. 7. Morphology of damage and cracks in SiC under laser irradiation. (a) Damage features at the initial position; (b) and (c) are magnified views of the region 
+indicated in (a); (d) damage and crack distribution at the intermediate position.
+Fig. 8. Schematic illustration of the slicing mechanism of SiC under temporal pulse bursts irradiation.
+J. Lv et al. Optics and Laser Technology 203 (2026) 115639
+94. Conclusion
+In summary, temporal pulse burst modulation is demonstrated as an 
+effective strategy for low-loss and high-quality laser slicing of SiC wafers. By dispersing the pulse energy into sub-pulses, the peak power is 
+reduced, thereby significantly suppressing the self-focusing effect within 
+the range of 1 to 16 sub-pulses investigated in this study. This transforms 
+the laser-induced modification from a deep vertical damage zone (>130 
+µm) into a single, flat lateral crack plane, reducing the bilateral material 
+loss to below 15 µm. The sliced wafer maintains a high overall optical 
+transmittance of 75%, which is comparable to that of the original wafer, 
+while the transmittance of the single-pulse-modified sample drops to 
+approximately 30% in the visible spectral range. The sliced wafer and 
+residual wafer achieve surface roughness Sa values of 169 nm and 106 
+nm, respectively. The synergistic effect of peak power suppression and 
+pre-damage guidance creates a well-defined separation interface with 
+low interfacial bonding strength, enabling complete wafer slicing via 
+simple ultrasonic cleaning within seconds, and even immediate separation upon laser modification in some cases. This work presents the 
+experimental advantages of GHz picosecond pulse burst modulation in 
+suppressing self-focusing and improving the quality of SiC laser slicing.
+CRediT authorship contribution statement
+Jing Lv: Writing – original draft, Supervision, Resources, Methodology, Formal analysis, Conceptualization. Jiayi Yue: Writing – review 
+& editing, Formal analysis, Data curation. Jialu Gao: Methodology, 
+Data curation. Jiaqi Qiu: Software. Zhenqiang Zhang: Methodology, 
+Data curation. Aofei Tang: Formal analysis. Guanghua Cheng: Formal 
+analysis. Zhongyin Zhang: Writing – review & editing, Funding 
+acquisition, Formal analysis. Xuewen Wang: Formal analysis. Rujia 
+Wang: Writing – review & editing, Methodology, Funding acquisition, 
+Formal analysis. Shujuan Li: Supervision, Funding acquisition.
+Declaration of competing interest
+The authors declare that they have no known competing financial 
+interests or personal relationships that could have appeared to influence 
+the work reported in this paper.
+Acknowledgments
+This research work was supported by the National Natural Science 
+Foundation of China [grant numbers: 52505518, 52405520, 52575533, 
+52406208], the Natural Science Basic Research Program of Shaanxi 
+Province (grant number: 2024JC-YBQN-0652).
+Appendix A. Supplementary data
+Supplementary data to this article can be found online at https://doi. 
+org/10.1016/j.optlastec.2026.115639.
+Data availability
+Data will be made available on request.
+References
+[1] C.R. Eddy, D.K. Gaskill, Silicon carbide as a platform for power electronics, Science 
+324 (2009) 1398–1400.
+[2] Y. Zhou, Material foundation for future 5G technology, Acc. Mater. Res. 2 (2021) 
+306–310.
+[3] M.R. Nielsen, S. Deng, A.B. Mirza, B.F. Kjærsgaard, A.B. Jørgensen, H. Zhao, Y. Li, 
+S. Munk-Nielsen, F. Luo, High-power electronic applications enabled by medium 
+voltage silicon-carbide technology: an overview, IEEE Trans. Power Electron. 40 
+(2025) 987–1011.
+[4] B. Xu, H. Cui, P. Chen, X. Pi, D. Yang, X. Han, Effects of the thermal field on the 
+diameter enlargement of 200 mm SiC by PVT method, CrstEngComm 27 (2025) 
+1315–1324.
+[5] N. Asadizanjani, H. Reddy Kottur, H. Dalir, The Crucial Role of CMP and Wafer 
+Grinding, Introduction to microelectronics advanced packaging assurance, 
+Springer Nature Switzerland, Cham, 2025, pp. 107-120.
+[6] Y. Liu, Y. Gao, C. Yang, Analysis of sawing characteristics of fine diamond wire 
+slicing multicrystalline silicon, Diam. Relat. Mater. 120 (2021) 108708.
+[7] Z. Zhu, Y. Gao, Z. Shi, Relationship between surface roughness and subsurface 
+crack damage depth of sapphire crystals cut by diamond wire saw based on slicing 
+experiments, The International Journal of Advanced Manufacturing Technology 
+134 (2024) 5907–5916.
+[8] H. Wang, Q. Cao, T. Wu, Z. Wang, Y. Hou, S. Peng, D. Wang, Experimental 
+investigation on crack evolution and separation strength in 4H-SiC slicing by subnanosecond laser, Opt. Laser Technol. 187 (2025) 112826.
+[9] Y. Yan, Y. Cheng, S. Chen, Y. Deng, X. Li, Y. Zheng, C. Mao, M. Zhang, K. Yin, 
+S. Zhong, J.a. Duan, Formation mechanism of surface quality in 4H-SiC wafers 
+sliced via picosecond laser with gradient energy-modulation multi-pass 
+modification process, Opt. Laser Technol. 192 (2025) 113776.
+[10] X. Yu, W. Wu, B. Li, X. Xiu, Y. Zheng, R. Zhang, Crack control for efficient 
+nanosecond-laser slicing of large-size 4H-SiC crystals, Appl. Surf. Sci. 697 (2025) 
+163014.
+[11] J. Du, X. Lu, L. Jiang, S. Han, X. Li, H. Yu, S. Zhao, X. Lin, Suppressing kerf loss 
+based on multi-focal approach for 4H-SiC laser slicing, Opt. Express 33 (2025) 
+34267–34280.
+[12] X. Lu, S. Zhao, J. Du, L. Jiang, S. Han, H. Yu, X. Li, X. Lin, Laser double-layer slicing 
+of SiC wafers by using axial dual-focus, Opt. Express 33 (2025) 9775–9789.
+[13] Y. Yan, L. Jiang, Z. Wang, W. Zhu, X. Qi, A. Wang, D. Grojo, X. Li, High-precision 
+laser slicing of silicon carbide using temporally shaped ultrafast pulses, Light, Adv. 
+Manuf. 6 (2025) 65.
+[14] Y.-W. Chen, J.-F. Kuo, Y.-C. Wang, C.-W. Cheng, MHz burst-mode femtosecond 
+laser slicing of n-type 4H-SiC wafer: From initiating to propagating cracks, CIRP J. 
+Manuf. Sci. Technol. 65 (2026) 336–344.
+[15] X. Liu, M. Hong, Heat-assisted pulsed laser processing induced nano-cracks for low 
+kerf-loss and high-surface quality SiC wafer slicing, Opt. Laser Technol. 189 (2025) 
+113040.
+[16] L. Jiang, S. Zhao, S. Han, H. Liang, J. Du, H. Yu, X. Lin, CW laser-assisted splitting 
+of SiC wafer based on modified layer by picosecond laser, Opt. Laser Technol. 174 
+(2024) 110700.
+[17] W. Geng, Q. Shao, Y. Pei, L. Xu, C. Cui, X. Pi, D. Yang, R. Wang, Slicing of 4H-SiC 
+wafers combining ultrafast laser irradiation and bandgap-selective photoelectrochemical exfoliation, Adv. Mater. Interfaces 10 (2023) 2300200.
+[18] B. Lv, L. Ye, X. Zhu, Y. Liu, S. Chuai, Z. Wang, Ultrasonic-assisted stripping of 
+single-crystal SiC after laser modification, Ceram. Int. 50 (2024) 48517–48525.
+[19] Y. Yao, Q. Chen, B. Li, J. Zhang, R. Wang, M. Bai, R. Liang, L. Ma, T. Ma, J. Zhang, 
+J. Xia, H. Nie, B. Zhang, Influence of crystal orientation and incident plane on ntype 4H-SiC wafer slicing by using picosecond laser, Opt. Laser Technol. 182 
+(2025) 112174.
+[20] Q. Chen, Y. Yao, J. Zhang, B. Li, L. Che, X. Zhang, H. Fan, J. Tian, Y. Peng, X. Xie, 
+B. Zhang, R. Wang, Effect of nitrogen doping concentration on 4H-SiC laser slicing, 
+J. Am. Ceram. Soc. 108 (2025) e20555.
+[21] M. Swoboda, R. Rieske, C. Beyer, A. Ullrich, G. Gesell, J. Richter, Cold split kerffree wafering results for doped 4H-SiC boules, Mater. Sci. Forum 963 (2019) 
+10–13.
+[22] X. Guo, Z. Peng, P. Ding, L. Li, X. Chen, H. Wei, Z. Tong, L. Guo, Nonlinear optical 
+properties of 6H-SiC and 4H-SiC in an extensive spectral range, Optical, Mater. 
+Express 11 (2021) 1080–1092.
+[23] L. Storasta, R. Aleksiejunas, ¯ M. Sud¯ ˇzius, A. Kadys, T. Malinauskas, K. Jaraˇsiunas, ¯
+B. Magnusson, E. Janz´en, Nonequilibrium carrier diffusion and recombination in 
+heavily-doped and semi-insulating bulk HTCVD grown 4H-SiC crystals, Mater. Sci. 
+Forum 483–485 (2005) 409–412.
+[24] V. Khuat, J. Si, T. Chen, V. Dao, X. Hou, Simple method for fabrication of 
+microchannels in silicon carbide, J. Laser Appl. 27 (2015) 022002.
+[25] T. Lee, Q. Sun, M. Beresna, G. Brambilla, Low bend loss femtosecond laser written 
+waveguides exploiting integrated microcrack, Sci. Rep. 11 (2021) 23770.
+[26] A. Wang, A. Das, D. Grojo, Ultrafast laser writing deep inside silicon with THzrepetition-rate trains of pulses, Research 2020 (2020) 8149764.
+J. Lv et al. Optics and Laser Technology 203 (2026) 115639
+10

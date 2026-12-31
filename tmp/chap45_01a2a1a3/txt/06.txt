@@ -1,0 +1,800 @@
+Contents lists available at ScienceDirect
+Optics and Laser Technology
+journal homepage: www.elsevier.com/locate/optlastec
+Full length article
+Two-dimensional optical scanning for large-ﬁeld-of-view optical image
+generation applications
+Yanyan Liua,b, Jin Lib,⁎
+a Department of Electronics and Information Engineering, Changchun University of Science and Technology, Jilin 130022, China
+b Department of Engineering, University of Cambridge, Cambridge CB3 0FA, United Kingdom
+H I G H L I G H T S
+• Three three-lens structure (TLS) is used to complete the scanning optical conﬁguration.
+• The analog-to-digital-based scanning pattern is used to form a 2D scanning pattern.
+• The scanning model is established to determine the scanning position.
+A R T I C L E I N F O
+Keywords:
+Optical scanner
+Field of view
+Position tracking model
+A B S T R A C T
+Optical image generation is a very important step in many optical imaging system applications. However,
+current optical image generation systems (OIGS) produce a ﬁxed simple grid image with a small ﬁeld of view
+(FOV) because of the physical limitation of the OIGS itself. Here, we use proposed an optical image generation
+method using optical scanners to achieve a large FOV and images deﬁned by the user. The combination of two
+scanners implements the two-dimensional optical scanning for obtaining the improvement of ﬁeld-of-views
+(FOV) in two-dimensional (2D) directions. Here, three important ﬁndings, including scanning optical conﬁg-
+urations, an analog-to-digital-based scanning pattern, and a scanning imaging model, of 2D optical scanning in
+the image generation with a large ﬁeld of view are reported. The proposed method can improve the FOV with
+20° in the 2D directions. These three results are very valuable references for the application of image generation.
+The proposed method has potential applications in multiple ﬁelds, such as camera calibration, computation
+imaging, and image compression.
+1. Introduction
+Currently, image generation is a very important step in multiple
+scientiﬁc investigations. In the image compression ﬁeld, compression
+algorithms, such as JPEG2000 [1], wavelet transform [2], CCSDS [3],
+CCSDS lossless [4], extend CCSDS [5], post-transform [6], hetero-
+geneous compressive sensing [7], and frequency-saliency-based com-
+pressive sensing [8], are widely integrated into an optical camera
+[1–8]. After a compressor is developed, an image needs to be generated
+as the input of a hardware compressor to verify the compression algo-
+rithm. The image generation unit is called a simulative image com-
+pression resource system [9] using diﬀerent FPGA-based controllers
+[10,11]. In the camera calibration ﬁeld, two-dimensional image grids
+are generated as the calibration targets. Under the illumination using
+nature lights or light-emitting-diode (LED) lights, several calibration
+objects, e.g. equally spaced grids [12], circular control points [13], and
+planar patterns [14], are captured by cameras to form 2D image grids.
+In the computational compensation imaging ﬁeld, images, such as
+edges [15], slanted edges [16], incomplete data [17], multiple spatial
+frequency target [18], point sources [19], low resolution image [20] or
+sequences [21], and phase image [22], are generated as the imaging
+test targets.
+An optical scanner is a very important dynamic optical component.
+Many optical scanners have been developed. Yoo et al. developed a
+miniaturized 2D high-speed scanner for microendoscopic imaging ap-
+plications [23]. Abzal et al. constructed multi-spot optical scanners
+using a binary simpliﬁcation mask [24]. Seo et al proposed a single
+layer-based 2D microlens scanner which can be used for laser imaging
+and scanning displays [25]. Anhu et al. used cascade orthogonal
+double-prisms to implement a large-aperture optical scanner [26]. Park
+et al. presented a miniaturized optical scanner using commercial lenses
+in conjunction with MEMS actuation [27]. Other optical scanner
+https://doi.org/10.1016/j.optlastec.2020.106354
+Received 28 February 2020; Received in revised form 31 March 2020; Accepted 9 May 2020
+⁎ Corresponding author.
+E-mail address: jl918@cam.ac.uk (J. Li).
+Optics and Laser Technology 130 (2020) 106354
+Available online 19 May 2020
+0030-3992/ © 2020 Elsevier Ltd. All rights reserved.
+T
+technologies, including silicon micro-optical scanner [28], advanced
+galvanometer scanners [29], correction of scanners [30], and perfor-
+mance detection of scanners [31], have been reported. Optical scanners
+have been used in diﬀerent cases, involving endoscopic optical co-
+herence tomography [32], image analysis [33], measurement geometry
+[34], acquisition of 3D geometry and surface reﬂectance [35], confocal
+laser scanning microscope [36]. Bridgelall et al. use the scanner to
+implement the barcode reader [37]. Podoleanu et al. apply galvan-
+ometer scanners to complete coherence imaging [38]. Göbel et al. use
+optical scanning to imaging cellular network dynamics [39]. Funda-
+mentally, the above optical scanners are widely used to implement the
+increase of the image size in the one-dimensional direction. Optical
+scanners possess a potential for optical image generation applications.
+Currently, optical image generation is an emerging research area.
+Dynamic single-pixel targets [40], Encoded apertures [41], or array
+focal plane [42] in connection with the illumination of the LED lights
+are used to produce optical image grids. To implement image genera-
+tion with a large ﬁeld of view (FOV), a single-pixel target in connection
+with a precision turntable is used [43,44]. The static single-pixel target
+is illuminated by LED lights [45,46] and a precision turntable rotates a
+camera to capture the target at the diﬀerent FOVs. Multiple apertures
+illumination method using turntables is also proposed [47] to achieve
+the image with a large FOV. However, turntable-based optical image
+generation method with a large FOV has low FOV controlling accuracy
+because of large-angle control errors from turntables. Diﬀractive optical
+elements (DOEs) are illuminated by a collimated laser beam to optically
+generate a grid image with a moderate FOV [48]. Unfortunately, the
+large size DOEs with a large diﬀractive angle suﬀers from the fabrica-
+tion issues. Moreover, the above optical image generation methods are
+suitable for the generation of simple point images, while a complex
+image generation is diﬃcult because of the limitation of the fabrication.
+In this paper, we use proposed an optical image generation method
+using optical scanners to achieve a large FOV and images deﬁned by the
+user. Two scanners are used to implement the improvement of ﬁeld-of-
+views (FOV) in two-dimensional (2D) directions. In the increase of the
+2D ﬁeld of view, three important ﬁndings, including scanning optical
+conﬁgurations, an analog-to-digital-based scanning pattern, and a
+scanning imaging model, have been found. The proposed methods can
+be used for the 2D image generation cases (e.g. camera calibration)
+with large FOV.
+2. Results
+2.1. Optical conﬁgurations to form diﬀerent observation points
+The optical image generation is implemented when a laser colli-
+mated beam illuminates an image generator. To generate an optical
+image deﬁned by the user, a spatial light modulator (SLM) is an ideal
+image generator. Currently, the SLM has a small diﬀraction angle be-
+cause of the limitation of the pixel pitch. A typical pixel pitch range is 5-
+10um; the diﬀraction angle is around 1.5°. Fig. 1 shows the general
+conﬁguration of the optical image generation. Because of the small
+diﬀraction angle, the FOV of the generated optical image is just FOV1
+(~1°) in Fig. 1. The current observing lens in the optical image gen-
+eration
+has
+the
+FOV
+capability
+of
+20°
+over,
+including
+FOV1 + FOV2 + FOV3 in Fig. 1. Therefore, the FOV of the image
+generator does not match with the observing lens. To implement an
+image generation with a large FOV, a new optical image generation
+method using a 2D scanning mechanism is used in this paper.
+The 2D scanning mechanism based on two galvanometric scanners
+includes two mirrors driven by limited-rotation motors. A two-dimen-
+sional scanning pattern can be formed using a 2D scanner as shown in
+Fig. 2. The laser beam enters the system and hits the mirror on the X
+scanner (ﬁrst mirror). After reﬂection, the ray hits the second, Y mirror.
+By rotating the X mirror with an angle of α, the horizontal dimension
+scanning pattern is formed. By rotating the Y mirror with an angle of β,
+the vertical dimension scanning pattern is formed. The 2D scanning
+pattern can be used for the increase of the image size or FOV in optical
+image generations. Here, we use the 2D scanning mechanism to im-
+plement the optical image generation with a large FOV.
+To implement the image generation with a large ﬁeld of view, an
+optical conﬁguration is necessary. In this paper, two optical conﬁg-
+urations based on a three-lens structure (TLS) are constructed. Fig. 3
+shows the optical conﬁguration principle. The ﬁrst optical conﬁgura-
+tion is that an image is ﬁrstly relayed on the X mirror with a 4f system
+and then an imaging lens is attached behind the Y scanner. The 4f
+system is composed of two lenses [49]; the distance between two lenses
+is the sum of two focal lengths. The X mirror is located on the focal
+plane of the imaging lens. In this optical conﬁguration, diﬀerent view
+observation points are formed at diﬀerent spatial positions. The second
+optical conﬁguration is that the scanner is shifted to the focus point of
+the ﬁrst imaging lens, and then a 4f system is attached behind the Y
+scanner. The X mirror is located on the focal plane of the ﬁrst lens of the
+4f system. In this optical conﬁguration, diﬀerent view observation
+Fig.1. Optical image generation without optical scanners, where the generated image has a narrow ﬁeld of view.
+Fig.2. 2D scanning pattern formation using two scanners.
+Y. Liu and J. Li
+Optics and Laser Technology 130 (2020) 106354
+2
+points are formed at a spatial position. These two optical conﬁgurations
+have the same optical structures (i.e. TLS) but using the diﬀerent
+scanner positions. Two diﬀerent observation points can be obtained for
+diﬀerent applications.
+2.2. Scanning patterns for two scanners in the horizontal and vertical
+direction
+A galvanometric scanner can perform a triangle, sawtooth, and Step
+wave. An eﬃcient 2D scanning pattern can be achieved using the
+combination of two scanners (X scanner and Y scanner) in the hor-
+izontal direction and the vertical direction. In the X direction, a sinu-
+soidal waveform is used to simulate galvanometric scanner working. In
+the Y direction, a diﬀerent waveform is used to do simulation. In our
+system, the maximum scanning angle of the X and Y scanners is 45
+( ± 22.5°) degrees. To investigate the scanning pattern for the image
+generation with a large FOV, we set the X scanning angle to 40 ( ± 20°).
+The Y scanning angle is set to 7.8° ( ± 3.8°). Therefore, the amplitude
+ratio is 5.23:1. In the Y direction, 6 views (6 lines) are used. The X
+scanning in one period can produce two lines. There are 3 scanning
+periods of X in a frame period. Therefore, the scanning frequency ratio
+(FR) of X and Y is set to 3:1 and 3:0.5. Simulation results are shown in
+Fig. 4. From the simulation results, the combination between the sine
+and step waves can obtain scanning lines. This means that this pattern
+can obtain the best 2D FOV. Here, we regard the scanning pattern as an
+analog-to-digital-based scanning pattern.
+2.3. Scanning mathematical model of two scanners in conjunction with
+optical conﬁguration
+The optical scanning includes a 2D scanner and an imaging lens.
+The 2D scanner is composed of two one-dimensional scanners. A
+scanning mathematical model of two scanners is built. Scanning pro-
+cessing is as follows. When the mirror of the X scanner is rotated with a
+ﬁxed waveform, the rotating mirror controls the reﬂection direction of
+the outgoing rays from the X scanner. As the same principle, the Y
+mirror controls the coordinate along the vertical axis. The horizontal
+coordinate position of the outgoing beam on the ﬁnal image plane is
+controlled by the scanning angle of the X mirror, while the vertical
+coordinate position is controlled by the Y mirror. The coordinates of the
+outgoing beam are determined by the rotation angles of the X and Y
+scanners. In the scanning process, two coordinate systems are ﬁrst de-
+ﬁned to build the scanning mathematical model of two scanners as
+follows:
+(1) Dynamic coordinate system OX'Y'Z', which is ﬁxedly connected
+with the mirror of the X scanner. The dynamic coordinate system is
+rotated with the rotation of the mirror of the X scanner. The origin
+is the center of the mirror of the X scanner. The position of origin is
+O(0;0;0).
+(2) Static coordinate system OXYZ, which is coincident with the target
+scanning plane.
+The scanning coordinate relationship is shown in Fig. 5. When the
+Fig.3. Two optical conﬁgurations of 2D scanners for a large-ﬁeld-of-view image generation, an image is on the scanning plane of the horizontal scanner (a), an image
+is not on the scanning plane (b).
+Y. Liu and J. Li
+Optics and Laser Technology 130 (2020) 106354
+3
+mirrors are originally static, the dynamic coordinate system is over-
+lapped with the static coordinate system. The rotation axis of the mirror
+of the X scanner is perpendicular to the rotation axis of the mirror of the
+Y scanner. The distance between the two scanning axes is denoted by h.
+The X-axis of OXYZ is parallel to the rotation axis of the mirror of the Y
+scanner, while the Y-axis of OXYZ is perpendicular to the rotation axis
+of the mirror of the Y scanner. Let α denote the rotation angle of the X
+scanner, while β represents the rotation angle of the Y scanner. G is the
+center of the mirror of the Y scanner. The scanning plane is located at
+Z = z0.
+The directional vector of the incoming ray is denoted by
+⇀
+r r
+r
+r
+( ;
+;
+)
+x
+y
+z .
+In the OX'Y'Z', the unit normal vector of the mirror of the X scanner can
+be denoted by ′ =
+′ +
+′ +
+′
+′
+′
+′
+⇀
+⇀
+⇀
+⇀
+n
+n
+i
+n j
+n k
+X
+Y
+Z
+. When α = 0, the unit normal
+vector
+′
+⇀
+n equals (0; 1; 0). For our two dimensional scanning system, the
+original angle value of the the X-mirror and the Y-mirror is −45°. In the
+rotation process, based on the coordinate transform, the unit normal
+vector of the mirror of X scanner in the OX'Y'Z' can be expressed as:
+= ⎡
+⎣
+⎢
+⎤
+⎦
+⎥=
+⎡
+⎣
+⎢
+⎤
+⎦
+⎥
+′
+′
+′
+=
+⇀
+n
+n
+n
+n
+M
+n
+n
+n
+X
+Y
+Z
+z
+X
+Y
+Z
+α
+0
+(1)
+MZ is the coordinate transform matrix when the mirror of X scanner is
+rotated around Z-axis, which can be expressed as:
+=
+⎡
+⎣
+⎢
+⎢
+⎢
+⎢
+−
+⎤
+⎦
+⎥
+⎥
+⎥
+⎥
+(
+)
+(
+)
+(
+)
+(
+)
+M
+α
+α
+α
+α
+cos
+-
+sin
+-
+0
+sin
+-
+cos
+-
+0
+0
+0
+1
+Z
+π
+π
+π
+π
+4
+4
+4
+4
+(2)
+Fig. 4. Diﬀerent scanning patterns, (a) Sine wave in the Y direction (FR = 3:0.5), (b) Lissajous pattern, (c) Sine wave in the Y direction (FR = 3:1), (d) Raster pattern,
+(e) Triangle wave in the Y direction (FR = 3:0.5), (f) Raster pattern, (g) Triangle wave in the Y direction (FR = 3:1), (h) Raster pattern, (i) Sawtooth wave in the Y
+direction (FR = 3:0.5), (j) Raster pattern, (k) Sawtooth wave in the Y direction (FR = 3:1), (l) Lissajous pattern, (m) Step wave in the Y direction (FR = 3:0.5), (n)
+analog-to-digital-based scanning pattern, (o) Step wave in the Y direction (FR = 3:1), (p) analog-to-digital-based scanning pattern.
+Fig.5. The scanning coordinate relationship.
+Y. Liu and J. Li
+Optics and Laser Technology 130 (2020) 106354
+4
+Based on Eqs. (1) and (2), the unit normal vector of the mirror of X
+scanner
+in
+the
+OX'Y'Z'
+can
+be
+expressed
+by
+−
+⇀
+(
+)
+(
+)
+n
+α
+α
+( sin
+-
+; cos
+-
+; 0)
+π
+π
+4
+4
+. Based the reﬂection law of rays, the di-
+rection vector of the reﬂected ray of the mirror of the X scanner can be
+expressed as
+=
+−
+×
+×
+⇀
+⇀
+⇀
+⇀
+⇀
+w
+r
+n r
+n
+2
+( ,
+)
+(3)
+In the rotation process, the unit normal vector of the mirror of the Y
+scanner is
+= ⎡
+⎣
+⎢
+⎢
+⎤
+⎦
+⎥
+⎥
+=
+⎡
+⎣
+⎢
+⎤
+⎦
+⎥
+′
+′
+′
+=
+⇀
+q
+q
+q
+q
+M
+n
+n
+n
+X
+Y
+Z
+X
+X
+Y
+Z
+α
+0
+(4)
+MX is the coordinate transform matrix when the mirror of the Y scanner
+is rotated around the X-axis, which can be expressed as:
+(a)
+(b)
+Scanner
+Scanner
+Observing
+points
+Observing
+point
+Fig.6. scanning simulation by using ZEMAX.
+Fig.7. Simulation results of compensation model, (a) the scanning pattern without imaging lens when FOV is 10 * 10; (b) the scanning pattern without imaging lens
+when FOV is 20 * 20; (c) is the scanning pattern with imaging lens when FOV is 10 * 10; (b) the scanning pattern with imaging lens when FOV is 20 * 20.
+DMD
+DMD
+2D 
+scanner
+Camera
+L1
+L2
+L3
+M1
+Fig.8. Experimental setup.
+Y. Liu and J. Li
+Optics and Laser Technology 130 (2020) 106354
+5
+=
+⎡
+⎣
+⎢
+⎢
+⎢
+⎢
+−
+⎤
+⎦
+⎥
+⎥
+⎥
+⎥
+(
+)
+(
+)
+(
+)
+(
+)
+M
+β
+β
+β
+β
+1
+0
+0
+0
+cos
+-
+sin
+-
+0
+sin
+-
+cos
+-
+X
+π
+π
+π
+π
+4
+4
+4
+4
+(5)
+Therefore, the unit normal vector of the Y mirror in the OXYZ is
+−
+−
+−
+⇀
+(
+)
+(
+)
+(
+)
+q
+β
+β
+0; cos
+;
+sin
+π
+π
+4
+4
+. The direction vector of the outgoing
+ray from the Y scanner can be expressed as:
+=
+−
+×
+×
+⇀
+⇀
+⇀
+⇀
+⇀
+v
+w
+q w
+q
+2
+( ,
+)
+(6)
+Based on Eq. (6), the direction cosine of the outgoing rays from Y-
+scanner is
+⎧
+⎨
+⎩
+=
+=
+=
+θ
+α
+β
+θ
+α
+β
+θ
+α
+cos
+cos 2 cos 2
+cos
+cos 2 sin 2
+cos
+sin 2
+z
+y
+x
+(7)
+When the scanner is located on the original position, the intersec-
+tion point of the incoming ray on the OXY plane is the origin O. When
+two scanners work, the scanning pattern of the intersection point is
+obtained. Based on the Eq. (7), every intersection point of the scanning
+pattern in the OXY can be determined. When a TLS is attached behind
+the Y scanner, the observation position of the TLS based on the imaging
+equations can be determined.
+3. Experiment and results
+First, ZEMAX (OpticStudio™15) [50] is used to simulate the scan-
+ning experiments in order to verify the eﬀectiveness of the proposed
+method. ZEMAX can present a high accuracy of ray tracing. The X and Y
+scanners are rotated at +10° ~ −10°, respectively. The scanning si-
+mulation results are shown in Fig. 6. In Fig. 6(a), a 4f system is attached
+to the 2D scanner. An observed point can be used to measure images of
+diﬀerent views. In Fig. 6(b), an imaging lens is attached to the 2D
+Fig. 9. Image acquired by the experimental camera when the scanners scans left half view, (a)–(f) are 0°, +2°,+4°,+6°,+ 8°, +10°, respectively.
+Fig. 10. Image acquired by the experimental camera when the scanners scans right half view, (a)–(f) are 0°, −2°,-4°,-6°,-8°, +10°, respectively.
+Y. Liu and J. Li
+Optics and Laser Technology 130 (2020) 106354
+6
+scanner. Three observed points can be used to acquire images with
+diﬀerent FOVs.
+Second, numerical simulations are performed to verify the com-
+pensation model. The scanning angle of the X scanner is set to the
++10° ~ −10° and +20° ~ −20°, respectively. The focal length of the
+imaging lens is set to 700 mm. The scanning patterns are shown in
+Fig. 7. In Fig. 7(a) and (b), the imaging plane is located at the
+z0 = 2f −h, while Fig. 7(c) and (d) is located at the image plane of the
+imaging system. As the simulation results, the scanning pattern without
+lens is two-dimensional. The distortions are produced by the galvano-
+metric scanning system because of their features. When the imaging
+lens is attached, the light is formed into a point. In Fig. 6(a), a scanner
+mirror is rotated in one-dimensional direction; the light converges into
+a point in the dimensional direction. So, the simulation results of
+Fig. 7(c) and (d) become a one-dimensional pattern from the two-di-
+mensional pattern shown in Fig. 7(a) and (b). The one-dimensional
+pattern (shown in Fig. 7(c) and (d)) is produced by the Y-scanner. Be-
+cause Y-scanner is not located on the focal plane of an imaging lens, the
+position of the image is changed, which matches the simulation results
+by using ZEMAX.
+Finally, a self-developed experiment setup is used to verify our
+method. A sketch of the experimental setup is shown in Fig. 8. A digital
+micro-mirror device (DMD) is used as the image generation source. The
+DMD (ViALUX GmbH V-7000 VIS) with 1024 × 768 micromirrors has a
+maximum global switching rate of 22,272 Hz. The collimated beam
+diﬀracted by the DMD passes through a lens (L1) to image on a 2D
+scanner. L1 and L2 are a lens of 15 mm (L1092A) and a lens of 150 mm
+(l1374A), respectively. The 2D scanner (QS-30) is composed of two
+galvanometric scanners (X and Y scanners), which is provided by
+Nutﬁeld Technology. The QS-30 has 30 mm and 45 mm aperture mir-
+rors and could handle inertias in the 0.6 to 80 g-cm2 range. The 2D
+scanner scans the image through a scanning lens (L2) to form images at
+diﬀerent views. A high-resolution camera (a focal length of 55 mm and
+a pixel size of 4.77um) is used to capture the images. A laser is used to
+illuminate the DMD. The spectral band is 635 nm.
+The scanning angle of the scanner is set to +10° ~ −10°. The
+controlling waveform of the X scanner is a triangle waveform, while
+that of the Y scanner is a vector waveform. First, DMD and two scanners
+are initialized. Second, the image at a diﬀerent view is loaded into
+DMD. Finally, the image at diﬀerent positions is generated. Figs. 9 and
+10 show the acquired images. We test the images at diﬀerent scanning
+angle from +2°, +4°, +6°, +8°, +10°, −2°, −4°, −6°, −8°, −10°.
+The distance between the “F” and the left side and right side reﬂects the
+ﬁelds-of-view. At the scope of the view, the image “F” can be observed.
+4. Conclusion
+In this paper, an image generation method with a large FOV based
+on a two-dimensional scanning optics is proposed. Three important
+results of two-dimensional scanners for an image generation are re-
+ported to achieve a large FOV. First, two scanning optical conﬁgura-
+tions are constructed to produce diﬀerent view images. Second, the
+analog-to-digital-based method can obtain the best scanning pattern.
+Third, the scanning imaging model can accurately determine the posi-
+tion of the scanning pattern. These three results are very valuable re-
+ferences for the application of image generation, such as camera cali-
+bration, computation imaging, and image compression.
+Declaration of Competing Interest
+The authors declare that they have no known competing ﬁnancial
+interests or personal relationships that could have appeared to inﬂu-
+ence the work reported in this paper.
+Acknowledgment
+This work was supported by Innovation Foundation of Changchun
+University of Science and Technology (XJJLG-2018-07).
+References
+[1] M. Rabbani, JPEG2000: Image compression fundamentals, standards and practice,
+J. Electron. Imag. 11 (2) (2002) 286.
+[2] R.A. DeVore, B. Jawerth, B.J. Lucier, Image compression through wavelet transform
+coding, IEEE Trans. Inf. Theory 38 (2) (1992) 719–746.
+[3] P.S. Yeh, P. Armbruster, A. Kiely, B. Masschelein, G. Moury, C. Schaefer,
+C. Thiebaut, The New CCSDS Image Compression Recommendation, IEEE, 2005,
+pp. 4138–4145.
+[4] B. Hopson, K. Benkrid, D. Keymeulen, N. Aranki, Real-time CCSDS lossless adaptive
+hyperspectral image compression on parallel GPGPU & multicore processor sys-
+tems. In: 2012 NASA/ESA Conference on Adaptive Hardware and Systems (AHS).
+IEEE, 2012, June, pp. 107–114.
+[5] F. Garcia-Vilchez, J. Serra-Sagrista, Extending the CCSDS recommendation for
+image data compression for remote sensing scenarios, IEEE Trans. Geosci. Remote
+Sens. 47 (10) (2009) 3431–3445.
+[6] J. Li, B. Fu, Z. Liu, Panchromatic image compression based on improved post-
+transform for space optical remote sensors, Signal Process. 159 (2019) 72–88.
+[7] J. Li, Y. Fu, G. Li, Z. Liu, Remote sensing image compression in visible/near-infrared
+range using heterogeneous compressive sensing, IEEE J. Sel. Top. Appl. Earth Obs.
+Remote Sens. 11 (12) (2018) 4932–4938.
+[8] J. Li, Z. Liu, F. Liu, Compressive sampling based on frequency saliency for remote
+sensing imaging, Sci. Rep. 7 (1) (2017) 1–10.
+[9] P. Zhu, L.X. Jin, G.N. Li, J. Li, Y.L. Zhao, Design and realization of simulative image
+compression resource system of space camera, Chinese J. Liquid Crystals Displays
+27 (4) (2012) 563–568.
+[10] L. Qin, D. Liebo, W. Peng, Design of simulative satellite image resource system
+based on FPGA, J Test Measur. Technol. 23 (2009) 261–265.
+[11] Z. Jinliang, W.P. Du Liebo, L. Wusheng, A controller design in simulative satellite
+image resource system, Comput. Measur. Control 1 (2009).
+[12] Janne Heikkila, Olli Silven, A four-step camera calibration procedure with implicit
+image correction. In: Proceedings of IEEE Computer Society Conference on
+Computer Vision and Pattern Recognition, IEEE, 1997.
+[13] Janne Heikkila, Geometric camera calibration using circular control points, IEEE
+Trans. Pattern Anal. Mach. Intell. 22 (10) (2000) 1066–1077.
+[14] Bruno Caprile, Vincent Torre, Using vanishing points for camera calibration, Int. J.
+Comput. Vision 4 (2) (1990) 127–139.
+[15] K. Kohm, July. Modulation transfer function measurement method and results for
+the Orbview-3 high resolution imaging satellite, Proceedings of ISPRS, 2004, pp.
+12–23.
+[16] Peter D. Burns, Slanted-edge MTF for digital camera and scanner analysis, Is and Ts
+Pics Conference Society for Imaging Science & Technology, (2000).
+[17] S.F. Gull, G.J. Daniell, Image reconstruction from incomplete and noisy data,
+Nature 272 (5655) (1978) 686–690.
+[18] J. Li, Z. Liu, Image quality enhancement method for on-orbit remote sensing
+cameras using invariable modulation transfer function, Opt. Express 25 (15) (2017)
+17134–17149.
+[19] J. Li, Z. Liu, Self-measurements of point-spread function for remote sensing optical
+imaging instruments, IEEE Trans. Instrum. Meas. (2019).
+[20] S.C. Park, M.K. Park, M.G. Kang, Super-resolution image reconstruction: a technical
+overview, IEEE Signal Process Mag. 20 (3) (2003) 21–36.
+[21] A.M. Tekalp, M.K. Ozkan, M.I. Sezan, 1992, March. High-resolution image re-
+construction from lower-resolution image sequences and space-varying image re-
+storation. In: IEEE International Conference on Acoustics, Speech, and Signal
+Processing, Vol. 3, No. 3, pp. 169–172.
+[22] J.R. Fienup, Invariant error metrics for image reconstruction, Appl. Opt. 36 (32)
+(1997) 8352–8357.
+[23] S. Yoo, J.Y. Jin, J.G. Ha, et al., Two-dimensional optical scanner with mono-
+lithically integrated glass microlens, J. Micromech. Microeng. 24 (5) (2014)
+055009.
+[24] A. Abzal, M. Saadatseresht, M. Varshosaz, Development of a novel simpliﬁcation
+mask for multi-shot optical scanners, ISPRS J. Photogramm. Remote Sens. 142
+(2018).
+[25] J.S.J. Seo, S.O.S. Oh, L.P. Lee, Single layer 2D optical scanners with integrated
+polymer microlenses[C], in: IEEE/LEOS International Conference on Optical Mems,
+IEEE, 2002.
+[26] L.I. Anhu, Large-aperture High-accuracy optical scanner, J. Mech. Eng. 45 (1)
+(2009) 200–204.
+[27] H.C. Park, C. Song, K.H. Jeong, Micromachined lens microstages for two-dimen-
+sional forward optical scanning, Opt Express 18 (2010) 16133–16138.
+[28] N. Asada, M. Takeuchi, V. Vaganov, N. Belov, S. in't Hout, I. Sluchak, Silicon micro-
+optical scanner, Sensors Actuators A: Phys. 83 (1–3) (2000) 284–290.
+[29] R.P. Aylward, Advanced galvanometer‐based optical scanner design. Sensor review,
+2003.
+[30] V.J. Doherty, Correction Scheme for a Post-Objective Optical Scanner, International
+Lens Design Conference, International Society for Optics and Photonics, 1986.
+[31] Y. Zhao, Device for performance detection of optical scanner, Proc. Spie. 6028
+(2006) 602814-602814-7.
+[32] Y.T. Pan, H.K. Xie, G.K. Fedder, Endoscopic optical coherence tomography based on
+Y. Liu and J. Li
+Optics and Laser Technology 130 (2020) 106354
+7
+a microelectromechanical mirror, Opt. Lett. 26 (2001) 1966–1968.
+[33] C. Costa, L.M. Dwyer, C. Hamel, D.F. Muamba, X.L. Wang, L. Nantais, D.L. Smith,
+Root contrast enhancement for measurement with optical scanner-based image
+analysis, Can. J. Bot. 79 (1) (2001) 23–29.
+[34] B. Gapinski, M. Wieczorowski, L. Marciniak-Podsadna, B. Dybala, G. Ziolkowski,
+Comparison of diﬀerent method of measurement geometry using CMM, optical
+scanner and computed tomography 3D, Ann. DAAAM Proc. 24 (1) (2013).
+[35] M. Holroyd, J. Lawrence, T. Zickler, A coaxial optical scanner for synchronous
+acquisition of 3D geometry and surface reﬂectance, ACM Trans. Graph. (TOG) 29
+(4) (2010) 1–12.
+[36] H. Miyajima, N. Asaoka, T. Isokawa, M. Ogata, Y. Aoki, M. Imai, O. Fujimori,
+M. Katashiro, K. Matsumoto, A MEMS electromagnetic optical scanner for a com-
+mercial confocal laser scanning microscope, J. Microelectromech. Syst. 12 (3)
+(2003) 243–251.
+[37] R. Bridgelall, J. Katz, D.P. Goren, P. Dvorkis, Y. Li, Symbol Technologies LLC, 1996.
+Laser scanning system and scanning method for reading 1-D and 2-D barcode
+symbols. U.S. Patent 5,504,316.
+[38] A.G. Podoleanu, G.M. Dobre, D.A. Jackson, En-face coherence imaging using gal-
+vanometer scanner modulation, Opt. Lett. 23 (3) (1998) 147–149.
+[39] W. Göbel, B.M. Kampa, F. Helmchen, Imaging cellular network dynamics in three
+dimensions using fast 3D laser scanning, Nat. Methods 4 (1) (2007) 73–79.
+[40] J. Li, Z. Liu, Camera geometric calibration using dynamic single-pixel illumination
+with deep learning networks, IEEE Trans. Circuits Syst. Video Technol. (2019).
+[41] J. Li, Z. Liu, Eﬃcient camera self-calibration method for remote sensing photo-
+grammetry, Opt. Express 26 (11) (2018) 14213–14231.
+[42] J. Li, F. Liu, S. Liu, Z. Wang, Optical remote sensor calibration using micromachined
+multiplexing optical focal planes, IEEE Sens. J. 17 (6) (2017) 1663–1672.
+[43] Timothy A. Clarke, John G. Fryer, The development of camera calibration methods
+and models, Photogram. Rec. 16 (91) (1998) 51–66.
+[44] F. Yuan, W.J. Qi, A.P. Fang, Laboratory geometric calibration of areal digital aerial
+camera, IOP Conf. Ser.: Earth Environ. Sci. 17 (2014) 012196, https://doi.org/10.
+1088/1755-1315/17/1/012196.
+[45] F. Yuan, W. Qi, A. Fang, P. Ding, Y.U. Xiujuan, Laboratory geometric calibration of
+non-metric digital camera. MIPPR 2013: Remote Sensing Image Processing,
+Geographic Information Systems, and Other Applications (Wuhan Oct. 2013) ed J
+Tian and J Ma (China: Wuhan), 2013, pp. 89210A.
+[46] T.A. Clarke, J.G. Fryer, Photogram. Rec. 16 (1998) 51–66.
+[47] J. Li, Z. Liu, Optical focal plane based on MEMS light lead-in for geometric camera
+calibration, Microsyst. Nanoeng. 3 (1) (2017) 1–7.
+[48] M. Bauer, D. Grießbach, A. Hermerschmidt, S. Krüger, M. Scheele,
+A. Schischmanow, Geometrical camera calibration with diﬀractive optical ele-
+ments, Opt. Express 16 (25) (2008) 20241–20248.
+[49] W. Han, W. Cheng, Q. Zhan, Design and alignment strategies of 4f systems used in
+the vectorial optical ﬁeld generator, Appl. Opt. 54 (9) (2015) 2275–2278.
+[50] https://my.zemax.com/en-US/OpticStudio-downloads/.
+Y. Liu and J. Li
+Optics and Laser Technology 130 (2020) 106354
+8

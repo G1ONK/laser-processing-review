@@ -1,0 +1,153 @@
+Appl Phys A (2013) 110:617–621
+DOI 10.1007/s00339-012-7139-4
+
+
+
+
+Molecular dynamics studies of ultrafast laser-induced nonthermal
+melting
+Y. Wang · X. Xu
+
+
+
+
+Received: 20 September 2011 / Accepted: 3 August 2012 / Published online: 25 August 2012
+© Springer-Verlag 2012
+
+
+Abstract Molecular Dynamics (MD) is employed to inves-                efforts have been devoted to explain the ultrafast dynam-
+tigate nonthermal melting triggered by coherent phonon ex-            ics of excited carriers and the lattice in nonthermal melt-
+citation in bismuth telluride, which has Peierls distortion in        ing [1, 2, 5, 7–10]. In semiconductors, experimental studies
+the lattice structure. Results showed that the structural dis-        show that with a large percentage of excited carriers (above
+tortion caused by coherent phonons appears as early as 80 fs,         5∼6 %), the potential energy surface is strongly modified
+while it takes several picoseconds for the whole phonon-              and the antibonding of the conduction band accelerates the
+excited area to evolve into a liquid state. It was also found         lattice disordering [1]. Furthermore, through computing the
+that the temperature in the phonon-excited area rises quickly         potential surface with dynamical simulations, Zijlstra and
+within tens of femtoseconds, while the rest of the lattice re-        his colleagues concluded that ultrafast melting is triggered
+mains at the initial temperature even after several picosec-          by a softening of transverse acoustic phonons and also found
+onds, which is separated from the high temperature region             that the anharmonicity of the potential energy surface be-
+across a thin transition area. This phenomenon is analo-              comes important after about 100 fs at high excitation den-
+gous to the heat transfer across a solid–liquid interface, even       sities [11]. In bismuth, equilibrium positions of atoms are
+though in our case there is no abrupt solid-liquid interface          first displaced by the excited electron gas and then atoms
+between the cold lattice and the quasiliquid.                         start to oscillate around the new equilibrium positions along
+                                                                      the direction of the Peierls distortion [12]. This process is
+                                                                      called displacive excitation of coherent phonons (DECP),
+1 Introduction                                                        through which the longitudinal optical A1g phonon mode
+                                                                      is generated. Phonon oscillations can be observed through
+Nonthermal melting upon ultrafast laser excitation has been           detecting the optical reflectivity change in ultrafast pump-
+revealed in semiconductors [1–3], metals [4], and systems             probe experiments immediately following the femtosecond
+with Peierls distortion such as bismuth [5]. Nonthermal               laser pulse [13, 14]. At this time scale, little energy has been
+melting is distinguished from thermal melting in three as-            transferred to the lattice through electron-phonon coupling;
+pects: (1) the liquid phase appears at sub-picosecond time            instead, atoms gain kinetic energy from an intensively mod-
+scale, much faster than the time needed for the excited car-          ified potential surface [5]. This mechanical work exchange
+rier to reach thermal equilibrium with the lattice [2–7], (2) it      can lead to ultrafast disorder within a picosecond [5].
+is typically observed at laser fluences much higher than the              This study employs molecular dynamics (MD) to reveal
+melting threshold [2, 3, 8], (3) it is hypothesized that the lat-     the detailed phase change processes and mechanisms of ul-
+tice might remain cold when the transition occurs [6]. Great          trafast phase transition when coherent phonons are excited
+                                                                      in bismuth telluride, which also has the Peierls distortion in
+                                                                      the lattice structure. We attempt to investigate whether non-
+Y. Wang · X. Xu ()                                                   thermal melting can be triggered by coherent phonon gen-
+School of Mechanical Engineering and Birck Nanotechnology             eration, and the relevant phase change dynamics and tem-
+Center, Purdue University, West Lafayette, IN 47907, USA
+e-mail: xxu@ecn.purdue.edu
+                                                                      perature evolution compared with a normal thermal melting
+Fax: +1-765-4940539                                                   process.
+618                                                                                                                  Y. Wang, X. Xu
+
+                                                                                  qi qj
+2 Numerical approach                                               Uij = Uijs +
+                                                                                   rij
+                                                                                              2  qi qj
+As illustrated in Fig. 1, bulk Bi2 Te3 has a rhombohedral              = De 1 − exp −a(rij − r0 )     +                         (1)
+primitive cell in the space group R 3̄m. At room tempera-                                               rij
+ture, the corresponding conventional cell is hexagonal with            Here, the short-range potential takes the Morse form,
+parameters a = 4.369 Å and c = 30.42 Å [15]. The hexag-            where De corresponds to the depth of potential well, r0 de-
+onal close-packed atomic structure consists of a periodic          notes the equilibrium bond distance, and a is the bond elas-
+five-fold layer along the c-axis: Te I–Bi–Te II–Bi–Te I. The       ticity. Only the nearest-neighbor interactions are considered.
+bonding force is covalent within the five-fold layers and Van      qi and qj in the last term are the effective charges of the ions.
+der Waals between the layers [16]. The nearest-neighbor            The charge values are 0.38, −0.26, and −0.24 for Bi, Te I,
+distances between atoms in different monatomic layers are          and Te II, respectively.
+3.04 Å for the Te I–Bi bond, 3.24 Å for the Te II–Bi bond,             In this study, the two-body potentials are adopted. To
+and 3.72 Å for the Te I–Te I bond [16].                            evaluate the long-range Coulomb interaction effectively,
+    Huang and Kaviany developed a set of three-body in-            Wolf’s summation [18] is applied with a cut-off radius of
+teratomic potentials for bulk Bi2 Te3 [17]. Even though the        11.28 Å. The parameters for the Morse potentials are listed
+properties predicted by this set of 24-parameter potentials        in Table 1.
+agree well with experimental results, the computation cost             In the MD simulation, coherent phonons are excited in
+of MD using a three-body potential can be very high. Qiu           the following way: the two pairs of Bi and Te I atoms
+and Ruan developed a set of two-body potentials from the           are stretched from the center (Te II) along the c-axis, and
+density-functional theory (DFT) and implemented into MD            then the atoms are released. This is to imitate the displace-
+simulations to predict the lattice thermal conductivity of         ment from the atomic equilibrium positions due to photon-
+bulk Bi2 Te3 [15]. Their predicted lattice thermal conductiv-      dipole interaction when A1g phonons are excited by ultra-
+ities agree with experimental results within the temperature       fast laser pulses. Frequency of A1g phonons calculated us-
+range from 150 to 500 K. The fitted two-body potentials take       ing this method is 1.83 THz, which is only about 3 % lower
+the form:                                                          than that measured with ultrafast pump-probe experiments
+                                                                   (1.86 THz) [13].
+Fig. 1 The crystal structure of
+Bi2 Te3 , where both
+rhombohedral and conventional
+hexagonal unit cells are                                           3 Results and discussion
+delineated
+
+                                                                   In order to compare the phase change phenomena with
+                                                                   and without coherent phonon excitation, simulations of two
+                                                                   cases are conducted on a 27 nm-thick Bi2 Te3 thin film. The
+                                                                   lateral dimension is about 1.3 × 1.3 nm, with the period
+                                                                   boundary condition applied. We assume the laser pulse is
+                                                                   a delta function. In the first case, the energy from the laser
+                                                                   pulse is treated as a heating source. All the laser energy is
+                                                                   absorbed by electrons at time t = 0, and then the energy de-
+                                                                   posited into electrons is transferred to the lattice exponen-
+                                                                   tially. At time t, the laser energy absorbed between z and
+                                                                   z + z can be expressed as
+
+
+Table 1 Parameters of the
+Morse potential                   Bond                   De (eV)                  a (1/Å)               r0 (Å)                rc (Å)
+
+                                  Bi–Bi                  0.085                    2.212                 4.203                 5.5
+                                  Bi–Te I                0.975                    1.285                 3.089                 4.0
+                                  Bi–Te II               0.582                    1.257                 3.251                 4.0
+                                  Te I–Te I              0.076                    1.675                 3.642                 5.0
+                                  Te I–Te II             0.807                    0.731                 4.497                 5.5
+                                  Te II–Te II            0.066                    2.876                 4.312                 5.0
+Molecular dynamics studies of ultrafast laser-induced nonthermal melting                                                                  619
+
+
+
+
+Fig. 2 Snapshots of atomic distributions of (a) laser heating with absorbed laser fluence of 13.1 J/m2 and (b) nonthermal melting triggered by
+coherent phonon excitation, corresponding to absorbed fluence 13.1 J/m2
+
+
+            t                                                         distortion starts as early as 80 fs (Fig. 2b)), scattered at iso-
+E = AF        exp(−t/τ ) exp(−z/δ) − exp −(z + z)/δ
+            τ                                                              lated locations. Around 500 fs, the distortion develops into
+                                                    (2)                    larger areas and localized liquid-like structure starts to ap-
+where A is the illuminated area, F is the absorbed laser flu-              pear. Here, both the distortions caused by coherent phonons
+ence, and t is the time step in MD. τ is the time con-                    and from the raised temperature contribute to the formation
+stant of energy transfer (5 ps used in the calculation) and                of the localized liquid-like structure, since part of the en-
+δ is the absorption depth (10 nm at the laser wavelength of                ergy deposited into the coherent phonons is converted to the
+400 nm). In the calculation, the absorbed laser energy is de-              kinetic energy of atoms. However, we call this phenomena
+posited into the lattice through scaling the velocity with a               “nonthermal” melting in order to distinguish it from the pure
+           √
+factor S = 1 + E/Ek , where Ek is the kinetic energy of                   heating situation. An interesting phenomenon was observed
+atoms within the layer from z to z + z. The absorbed laser                here: the liquid phase was first developed within each five-
+fluence used in the calculation is 13.1 J/m2 .                             fold layer, and then the distortion crosses layers, and sweeps
+   In the second case, coherent A11g phonons are excited                   the whole phonon-excited area. This feature might be unique
+within the top 10 nm layer, and are randomly distributed.                  to Bi2 Te3 , where there are different bonding forces within
+The amount of energy deposited into coherent phonons is                    (covalent) and between (Van der Waals) unit cells. A com-
+the same as that in the first case.                                        plete transition to liquid takes several picoseconds. We call
+   Figure 2 illustrates the snapshots and temperature distri-              the mixed phase before transition to liquid a “quasi-liquid”
+butions of both cases. In the case of normal thermal heating,              phase.
+thermal distortion appears around 5 ps (Fig. 2a). A continu-                  Another observation is that the lattice underneath the
+ous temperature gradient is established across the whole film              phonon-excited area is almost undisturbed during nonther-
+throughout the time of consideration. The surface tempera-                 mal melting. This indicates that the heat conduction from
+ture at 5 ps is around 2,000 K, much higher than the melt-                 phonon-excited area to the cold lattice is greatly suppressed.
+ing temperature (858 K [19]), and the structure remains as                 From the temperature profile, Fig. 3b, the temperature steps
+solid. This phenomenon is called super heating, which has                  from around 2,000 K to 300 K across a region of about 5 nm
+been observed in a wide variety of solids during ultrafast                 thick. The temperature below this 5 nm-thick region remains
+heating [20, 21]. The liquid phase starts to nucleate at the               around 300 K even at around 5 ps, which is very different
+surface around 5 ps, then the liquid-solid interface moves                 from the pure heating case. The highest surface temperatures
+into the sample, which is typical for thermal melting. For                 in the two cases are almost identical. Similar phenomenon
+the second case with coherent phonon generation, structure                 is observed in the ultrafast laser melting of silver [22]. It
+

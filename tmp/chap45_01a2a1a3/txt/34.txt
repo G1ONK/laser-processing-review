@@ -1,0 +1,527 @@
+Open Access. © 2017 Jin Li and Zilong Liu, published by De Gruyter Open.
+This work is licensed under the Creative Commons
+Attribution-NonCommercial-NoDerivatives 4.0 License
+Open Phys. 2017; 15:992–996
+Research Article
+Jin Li* and Zilong Liu
+Compression of hyper-spectral images using an
+accelerated nonnegative tensor decomposition
+https://doi.org/10.1515/phys-2017-0123
+Received Sep 13, 2017; accepted Nov 07, 2017
+Abstract: Nonnegative tensor Tucker decomposition (NTD)
+in a transform domain (e.g., 2D-DWT, etc) has been used in
+the compression of hyper-spectral images because it can
+remove redundancies between spectrum bands and also
+exploit spatial correlations of each band. However, the use
+of a NTD has a very high computational cost. In this pa-
+per, we propose a low complexity NTD-based compression
+method of hyper-spectral images. This method is based
+on a pair-wise multilevel grouping approach for the NTD
+to overcome its high computational cost. The proposed
+method has a low complexity under a slight decrease of
+the coding performance compared to conventional NTD.
+We experimentally confirm this method, which indicates
+that this method has the less processing time and keeps
+a better coding performance than the case that the NTD
+is not used. The proposed approach has a potential appli-
+cation in the loss compression of hyper-spectral or multi-
+spectral images
+Keywords: Multi/hyper-spectral image compression, non-
+negative tensor decompositon (NTD); pairwise multilevel
+Tucker Decomposition (PM-TD)
+PACS: 07.05.Pj, 42.30.Va
+1 Introduction
+Hyper-spectral camera plays a important role in earth
+observation applications because it can simultaneously
+acquire a three dimensional data with the spectral and
+spatial information. Unfortunately, the data amount of
+a hyper-spectral image is greatly increased with the
+improvement of the spatial and spectral resolution of
+*Corresponding Author: Jin Li: Department of Precision
+Instrument, Tsinghua University, Beijing, China; Email:
+hljj_ciomp@163.com
+Zilong Liu: Optic Division, National Institute of Metrology, Beijing,
+China
+hyper-spectral cameras. Moreover, on-board resources of
+a spacecraft, such as the storage capacity and the trans-
+mission band-width, are limited. Therefore, a compressor
+of hyper-spectral images is the key to hyper-spectral cam-
+eras.
+Most compression algorithms of hyper-spectral im-
+ages have a 3-D transform stage, such as 3-D Karhunen-
+Loeve transform (3-D KLT) [1, 2], 3-D discrete cosine trans-
+form (3-D DCT), and discrete wavelet transform (3-D DWT)
+[3]. In 3-D DWT domain, the wavelet coefficients at same
+spatial position can be organized into a 3D block. The 3D
+wavelet block can be used to remove the spatial and spec-
+tral redundancies through a 3D entropy encoder. Many
+well-known 3D entropy encoders of hyper-spectralimages,
+such as 3-D EZW [4], 3-D EBCOT [5], 3-D SPIHT and 3-D
+SPECK [6], are proposed. The JPEG2000 [7] algorithm is
+also used in hyper-spectral images when it perform a 3-
+D mode, where a 3-D DWT is used as the transform tool
+and a 3-D EBCOT as the coefficient encoder. This method
+is usually taken as a reference technique. Fully different
+from the ground compressor, a hyper-spectral image com-
+pression algorithm requires a low-complexity and error re-
+silience encoder because it usually works on board, where
+the energy and memory resources are limited. Moreover,
+an on-orbit compressor of hyper-spectral cameras usually
+has the requirements of convenient implementation on a
+hardware platform, such FPGA processors. The JPEG2000
+and 3-D transform methods can provide high compression
+performance. However, they have the excessive implemen-
+tation complexity [8]. The aforementioned methods usu-
+ally need to perform the corresponding improvement and
+optimization based on the different applied cases.
+Recently, some compression methods use a third-
+order tensor decomposition technology [9, 10] because a
+hyper-spectral image is a 3D data, including two spatial di-
+mensions and one spectral dimension. This method can si-
+multaneously remove redundancies of spatial and spectral
+information in hyper-spectral images. Currently, the ten-
+sor decomposition methods focus on the Tucker decompo-
+sition (TD) in hyper-spectral images because it can freely
+control the size of a core tensor in three directions, which
+is advantageous for the removing of spatial and spectral
+Compression of hyper-spectral images using an accelerated tensor decomposition
+|
+993
+redundancies. In [11], Karam et al. perform the TD decom-
+position in a discrete wavelet transform domain. They use
+a (9/7) bi-orthogonal wavelet to perform the transform pro-
+cessing. In their method, wavelet sub-bands are organized
+into a 3D tensor, which is decomposed by a Tucker decom-
+position method. In our previous works [12–14], we also
+investigated the low-complexity NTD methods. In [15], a
+new hyper-spectral image compression approach using a
+hybrid scheme based on three dimensional discrete co-
+sine transform (3D-DCT) and Tucker Decomposition (TD)
+is proposed. From the existing documents, the nonnega-
+tive tensor Tucker Decomposition (NTD) in transform do-
+main (e.g., 2D-DWT, etc) has been shown a better perfor-
+mance for hyper-spectral image compression because of
+not only exploiting redundancies between bands but also
+using spatial correlations of every band image. However,
+the NTD suffers a very high computational cost.
+In our previous works [16], we used the NTD to com-
+press multispectral images with comparatively few bands.
+Because the specific multi-spectral images only have rela-
+tively few bands, the computation cost can be accepted.
+However, the computation complexity will be tremen-
+dously increased when the band number is gradually in-
+creased. To overcome this computational cost of the use
+of the NTD, we proposed a fast pair-wise multilevel NTD
+(FPM-NTD) structure for hyper-spectral image compres-
+sion in this paper.
+2 NTD hyperspectral compression
+theory
+The key idea of hyper-spectral image compression using
+a NTD is to apply the NTD to the transform coefficients
+of hyper-spectral images, taking advantage of both spatial
+and inter-band redundancies. First, a 2D transform (such
+as 2D-DWT, 2D-DCT) is applied to each spectral band of
+hyper-spectral images to obtain some sub-images for each
+spectral band. The transform coefficients can be consid-
+ered as a 3D tensor. The tucker decomposition (TD) can ef-
+fectively process the tensor to achieve higher compression
+results.
+A given third order TD tensor is denoted by Y
+∈
+RI1×I2×I3. The decomposition of the tensor is described into
+an unknown core tensor, denoted by G ∈RJ1×J2×J3, multi-
+plied by a set of three unknown component matrices, de-
+noted by A(n) = [a(n)
+1 , a(n)
+2 , . . . , a(n)
+Jn
+] ∈RIn×Jn(n = 1, 2, 3).
+Figure 1 demonstrates the decomposition process of a third
+order TD tensor. As the above NTD process, the third-order
+Figure 1: Nonnegative tensor Tucker decomposition
+NTD tensor can be represented as:
+A =
+J1
+∑︁
+j1=1
+J2
+∑︁
+j2=1
+J3
+∑︁
+j3=1
+gj1j2j3a(1)
+j1
+∘a(2)
+j2
+∘a(3)
+j3
++ E
+(1)
+= G×1A(1)×2A(2)×3A(3) + E
+= G × {A} + E = ^Y + E ≈^Y
+where the tensor ^Y is an estimation of Y, and it depends
+on the (J1, J2, J3) values, which are dimensions of the core
+tensor G. Tensor E is the estimation error tensor. Equation
+(1) can be solved by the following optimal problem:
+min 1
+2⃦⃦⃦
+Y −G×1A(1)×2A(2)×3A(3)⃦⃦⃦
+2
+F
+(2)
+s.t. G ∈RJ1×J2×J3, A(n) ∈RIn×Jn, n = 1, 2, 3
+To find optimal component matrices A and G, most algo-
+rithms are based on alternating least squares (ALS) and hi-
+erarchical nonnegative Tucker decomposition algorithm.
+However, the large amount of hyper-spectral images, hav-
+ing hundreds of spectral bands, increases the complex-
+ity and time of processing. In this paper, we proposed a
+fast pairwise orthogonal nonnegative tensor decomposi-
+tion method for the hyper -spectral image compression.
+3 Proposed FPM-NTD
+Weighing the computational complexity and compression
+performance in this paper, we propose a fast pairwise or-
+thogonal nonnegative tensor decomposition method for
+the hyper-spectral image compression. A FPM-NTD adopts
+a multiple-level structure of NTD. At every level, multiple
+sub-tensors firstly are organized. Each sub-tensor is com-
+posed of the pair of consecutive spectral-components in a
+hyper-spectral 3D image. After that, a two-component NTD
+is used to decompose each sub-tensor. The same process is
+applied to each level. In the first level, the components of
+each sub-tensor are from original 3D wavelet coefficients.
+In the successive levels, each sub-tensor is established us-
+ing one component of the resulted core tensor of the previ-
+ous level. Figure 2 shows an example of a FPM-NTD, where
+994
+|
+Jin Li and Zilong Liu
+eight spectral-components are used. The number of origi-
+nal 3D tensor or core tensors may be an odd number in a
+decomposition level. When the case exists, the unpaired
+spectral-component is directly moved on the next level.
+Figure 2: A proposed pairwise multilevel structure for an image of
+eight component
+To define a spectral multilevel grouping TD structure,
+the notation F = {flevel,index} is used. Fl is the set of groups
+in level lof the structure F. For each group, let Size (fi,j) be
+the size of the group and Th(fi,j) be the size of component
+in said group that proceeds to the next level. That is, (fi,j)
+is the J1 × J2 × J3 in the level, and Th(fi,j) is the J1 × J2 in
+next level. At each level, the resulted core tensor of each
+of two-component NTDs operates has the same the size of
+J1, J2, which denotes the size of each band. J3, denoting
+the number of bands, may be different for each resulted
+core. For further decomposing, the one component for the
+next level can be obtained from the resulted core tensor.
+The selection is achieved by maximization the l1 norm of
+one component of the resulted core tensor. Maximizing the
+l1 norm, that is, the sum of the magnitude of the coeffi-
+cients of the component, favors the redundancy of the se-
+lected component. The selected component is the one with
+the highest magnitude coefficients:
+g* =
+arg max
+gj1j2j3 ,j3∈[1,J3]⃦⃦
+gj1j2j3⃦⃦
+1
+(3)⃦⃦
+gj1j2j3⃦⃦
+1 =
+J1
+∑︁
+j1
+J2
+∑︁
+j2⃒⃒
+gj1j2j3⃒⃒
+This l1 norm maximization leads to a rate-distortion opti-
+mization adapted to hyper-spectral compression. The rate
+for compression the selected component g* is minimized
+since there is a high occurrence rate of large coefficients
+in that component and these high coefficients will be fur-
+ther decomposing to reduce the redundancy between co-
+efficients.
+In this paper, at each level, we apply HALS-NTD algo-
+rithm to each of the two-component NTDs. In the HALS-
+NTD algorithm, NTD factors A(n)(n = 1, 2, 3) and core ten-
+sor G can be summarized as follows:
+a(n)
+jn
+←
+[︁
+Yjn
+(n)
+[︀(︀G×−n{A}(n)
+)︀]︀T
+jn
+]︁
++
+,
+(4)
+a(n)
+jn
+←a(n)
+jn
+/⃦⃦⃦a(n)
+jn⃦⃦⃦
+2
+gj1j2j3 ←
+[︁
+gj1j2j3 + E×1a(1)
+j1
+×2a(2)
+j2
+×3a(3)
+j3
+]︁
+,
+(jn = 1, ..., J3)
+To low-complexity, we use a fast method in [17] to perform
+alternative update rules as
+a(n)
+jn
+←
+[︁
+Yjn
+(n)
+[︀(︀G×−n{A}(n)
+)︀]︀T
+jn
+]︁
++
+,
+(5)
+a(n)
+jn
+←a(n)
+jn
+/⃦⃦⃦a(n)
+jn⃦⃦⃦
+1
+, (jn = 1, ..., J3),
+G ←
+[︁
+G ⊛
+(︁
+Y ⊘^Y
+)︁
+×
+{︁
+AT
+}︁]︁
++
+The HALS-NTD algorithm can be shown as Algorithm 1 [17].
+Algorithm 1: HALS-NTD Algorithm
+Input : Y: input data of size I1 × I2 × I3,
+J1, J2, J3: number of basis components for each factor
+Output : 3 factors A(n) ∈RIn×Jn(n=1,2,3) and a core tensor
+G ∈RJ1×J2×J3
+∘
+Begin
+Initialization A(n) and G for n = 1,2,3.
+Normalize all a(n)
+jn
+for n = 1,2,3 to unit length E = Y −^Y
+Repeat
+For n=1 to 3 do
+For jn = 1 to Jn do
+Y(jn)
+(n) = E(n) + a(n)
+jn
+[G(n)]jnU⊗−nT
+a(n)
+jn
+←a(n)
+jn
+⧸︁⃒⃒⃒⃒⃒⃒
+a(n)
+jn⃒⃒⃒⃒⃒⃒
+1
+En ←Y(jn)
+(n) −u(n)
+jn
+[G(n)]jnA⊗−nT
+End
+End
+G ←
+[︁
+G ⊛
+(︁
+Y ⊘^Y
+)︁
+×
+{︁
+AT
+}︁]︁
++
+For each j(n) = 1, 2, · · · , J(n), For n=1,2,3 do
+gj1j2j3 ←gj1j2j3 + E×1a(1)
+j1
+×2a(2)
+j2
+×3a(3)
+j3
+E ←E + ∆gj1j2j3 a(1)
+j1
+∘a(2)
+j2
+∘a(3)
+j3
+End
+Until a stopping criterion is met
+end
+Compression of hyper-spectral images using an accelerated tensor decomposition
+|
+995
+The size of the core tensor, i.e. (J1, J2, J3) can be deter-
+mined by compression rations. For all level, each level has
+different size of the core tensor. The size can be obtained
+by minimization of the Lagrangian rate-distortion cost:
+L(Yq) = D(Yq) + λR(Yq)
+(6)
+where D(Yq) is the square error between Y and Yq after
+a quantization step q, λ is a Lagrangian multiplier and
+R(Yq)is an estimation of the bit-rate needed to encode the
+quantized Yq.
+4 Results
+We use hyper-spectral images to test the proposed method
+for verifying its feasibility. AVIRIS hyper-spectral images
+are used as the input testing images. The image size is
+256×256×200. The bit depth of each pixel is 8bit. We use
+a computer, with the frequency of 1.87 GHz and two-core
+CPU, to perform the experiments. In our experiments, a
+wavelet transform is used as the removing of spatial redun-
+dancies of intra-band. We use a traditional NTD method
+and a compression method without NTD. The traditional
+NTD method firstly adopts the wavelet transform as the
+spatial transform. After that, all wavelet sub-bands of all
+spectral bands are considered into a 3D tensor. The 3D ten-
+sor is decomposed by our previous method. We also re-
+move the NTD processing, only using wavelet transform
+in combination with a bit plane encoder, as a reference
+method. We use the peak signal to noise ratio (PSNR) as
+the evaluation parameters. Figure 3 shows the PSNR of
+three methods. The using of NTD can improve the PSNR be-
+cause it can remove spectral redundancies. Our method is
+Figure 3: Comparison of compression performance using conven-
+tional NTD, our method, and without NTD at different bit rates, PSNR
+is used as the evaluation parameters
+lower than conventional NTD method because our method
+adopts the multiple-level NTD and ignores the part of spec-
+tral redundancies. Figure 4 shows the comparison of com-
+pression time of three methods. The method without NTD
+has the shortest running time. Our method is obviously
+less than the conventional NTD method. Although our
+method has a small part of loss of compression perfor-
+mance, the compression time is obviously decreased. We
+also compare our method and other hyper-spectral com-
+pression methods in PSNR. Figure 5 shows the compar-
+ison of PSNR of five hyper-spectral image compression
+methods. The results shows the PSNR of our method is
+higher than other methods, which means the proposed
+method has the better compression performance because
+it can remove redundancies between spectrum bands and
+also exploit spatial correlations of each band. In future re-
+Figure 4: Comparison of computational time using conventional
+NTD, our method, and without NTD at bands
+Figure 5: Comparison of compression performance using other
+hyper-spectral image compression methods at different bit rates
+996
+|
+Jin Li and Zilong Liu
+search, the computation complexity can be reduced fur-
+ther by introducing compressive sensing [18] into the pro-
+posed method, as well as improving processing speed by
+the use of graphics processing unit (GPU) accelerated com-
+puting [19–21].
+5 Conclusion
+In this paper, we propose a pair-wise multilevel grouping
+approach for the NTD, which can obtain a better coding
+performance and does not have high computational cost.
+The proposed approach might be a good replacement for
+the wavelets as a spectral de-correlator in many of situa-
+tions, where the NTD is not a suitable option.
+Acknowledgement: National Natural Science Foundation
+of China (NSFC) (61505093, 61505190); National Key Re-
+search and Development Plan (2016YFC0103600).
+References
+[1]
+Blanes I., Serra-Sagristà J., Cost and scalability improvements
+to the Karhunen-Loêve Transform for remote-sensing image
+coding, IEEE Transactions on geosciences and remote sensing,
+2010, 48, 7, 2854-2863.
+[2]
+Li J., Liu F., Liu Z., Eflcient multi-bands image compression
+method for remote cameras, Chinese Optics Letters, 2017, 15,
+2, 022801.
+[3]
+Aggoun A., Compression of 3D integral images using 3D wavelet
+transform, Journal of Display Technology, 2011, 7,11, 586-592.
+[4]
+Shapiro J. M., An embedded wavelet hierarchical image coder,
+IEEE International Conference on Acoustics, Speech, and Signal
+Processing, 1992, (ICASSP-92), 1992,4, 657-660.
+[5]
+Taubman D., High performance scalable image compression
+with EBCOT, IEEE Transactions on image processing, 2000, 9, 7,
+1158-1170.
+[6]
+Tang X., Pearlman W. A., Three-dimensional wavelet-based com-
+pression of hyperspectral images, Hyperspectral data compres-
+sion. Springer, Boston, MA, 2006, 273-308.
+[7]
+Rabbani M., JPEG2000: Image compression fundamentals, stan-
+dards and practice, Journal of Electronic Imaging, 2002, 11, 2,
+286.
+[8]
+Pan W., Zou Y., Ao L., A compression algorithm of hyperspec-
+tral remote sensing image based on 3-D wavelet transform and
+fractal, 3rd International Conference on Intelligent System and
+Knowledge Engineering (ISKE), 2008, 1, 1237-1241.
+[9]
+Renard N., Bourennane S., Dimensionality reduction based on
+tensor modeling for classification methods, IEEE Transactions
+on Geoscience and Remote Sensing, 2009, 47, 4, 1123-1131.
+[10] Kolda T. G., Bader B. W., Tensor decompositions and applica-
+tions, 2009, SIAM review, 51, 3, 455-500.
+[11]
+Karami A., Yazdi M., Mercier G., Compression of hyperspectral
+images using discerete wavelet transform and tucker decompo-
+sition. IEEE journal of selected topics in applied earth observa-
+tions and remote sensing, 2012, 5,2, 444-450.
+[12] Li J., Jin L. X., Li G. N., Hyper-spectral remote sensing image com-
+pression based on nonnegative tensor factorizations in discrete
+wavelet domain, Dianzi Yu Xinxi Xuebao(Journal of Electronics
+and Information Technology), 2013, 35, 2, 489-493.
+[13] Li J., Han S., Multispectral image compression based on Tucker
+decomposition in integer wavelet domain, Journal of Optoelec-
+tronics Laser, 2012, 23, 12, 241812425.
+[14] Li J., Jin G., Zhang K., Compression of interference hyperspectral
+image based on FHALS-NTD, Spectroscopy and Spectral Analy-
+sis, 2012, 32, 11, 3155-3160.
+[15] Karami A., YazdiM., Asli A. Z., Hyperspectral image compression
+based on tucker decomposition and discrete cosine transform,
+IEEE 2nd International Conference In Image Processing Theory
+Tools and Applications (IPTA), 2010, 122-125.
+[16] Li J., Xing F., You Z. Compression of multispectral images with
+comparatively few bands using posttransform Tucker decompo-
+sition, Mathematical Problems in Engineering, 2014.
+[17] Cichocki A., Zdunek R., Phan A. H., Amari S. I., Nonnegative ma-
+trix and tensor factorizations: applications to exploratory multi-
+way data analysis and blind source separation, 2009, John Wiley
+& Sons.
+[18] Li J., Liu Z., Liu F., Compressive sampling based on frequency
+saliency for remote sensing imaging. Scientific Reports, 2017,
+7, 1, 6539.
+[19] Owens J. D., Houston M., Luebke D., Green S., Stone J. E.,
+Phillips J. C., GPU computing, Proceedings of the IEEE, 2008,
+96, 5, 879-899.
+[20] Badal A., Badano A., Accelerating Monte Carlo simulations of
+photon transport in a voxelized geometry using a massively par-
+allel graphics processing unit, Medical physics, 2009, 36, 11,
+4878-4880.
+[21] Shimobaba T., Sato Y., Miura J., Takenouchi M., Ito T., Real-time
+digital holographic microscopy using the graphic processing
+unit, Optics express, 2008, 16, 16, 11776-11781.

@@ -1,0 +1,2137 @@
+Evidence of Phase Transition from Binary Neutron Star Merger
+Sagnik Chatterjee
+,1, ∗Shamim Haque
+,1, † Kamal Krishna Nath
+,2 Ritam Mallick
+,1 and Rana Nandi
+3
+1Indian Institute of Science Education and Research Bhopal, Bhopal 462066, India
+2School of Physical Sciences, National Institute of Science Education and Research,
+An OCC of Homi Bhabha National Institute, Jatni-752050, India
+3Shiv Nadar University, Gautam Buddha Nagar, Uttar Pradesh, 201314, India
+(Dated: April 1, 2025)
+Binary neutron-star mergers offer crucial insights into the matter properties of neutron stars. We
+present direct evidence of phase transition on the observational signatures from such events. Our
+study employs a range of equations of states with hadron-quark phase transition surveying from
+Maxwell construction smoothened up to the Gibbs construction using a control parameter ∆p. This
+smoothening parameter allows us to explore different mixed phases and analyse their direct impact
+on merger dynamics.
+Post-merger gravitational wave emissions reveal the expression of specific
+signatures in the spectogram and power spectral density, serving as a distinct signature of equations
+of state with mixed phases. We found additional peaks in power spectral density that were fully
+responsible from the post-merger remnant experiencing a phase transition. Alongside this signature,
+the nature of phase transition transition leaves specific imprints on the spectrogram, leading to a
+two-folded signature from gravitational wave analysis. Furthermore, we establish a direct correlation
+between our findings and the threshold mass for prompt collapse. Our analysis also provides key
+evidence against a Maxwell-type phase transition for GW170817 if the post-merger is believed to
+have experienced a prompt collapse into a black hole. We show that ∆p ≳0.04 is required for such
+a scenario. Effects of ∆p have also been observed on the ejecta mass from the event, which can
+affect the kilonova afterglow.
+I.
+INTRODUCTION
+Calculations from Quantum Chromodynamics (QCD)
+predicts the existence of gluons and quarks in decon-
+fined state at asymptotically high densities [1, 2] and
+hints towards a possible phase transition (PT) [3, 4] from
+hadronic matter (HM) [5, 6] to quark matter (QM) [7, 8].
+These density regimes are yet to be probed by terres-
+trial observations, making Neutron Stars (NSs) paradig-
+matic for studying matter at such densities.
+NSs are
+dense compact objects found in the universe having cen-
+tral densities reaching up to 2 −8 times that of the nu-
+clear saturation density (n0 ≈0.16 fm−3) [9]. In the cur-
+rent decade, the mass and radius of the NS can be mea-
+sured with high accuracy [10–12], furthering our quest
+to understand matter at these density regimes. The dis-
+covery of a few massive NSs in the last decade has re-
+markably improved our understanding of the equation
+of state (EoS) at high-density, low-temperature regimes.
+The discovery of heavy pulsars (fast spinning NSs) like
+PSR J0348+0432
+[13], and PSR J0740+6620 [14], has
+ruled out soft EoSs which are unable to produce massive
+NSs. Furthermore, the recent observation of the pulsar
+PSR J0740+6620 by NICER has given a lower bound on
+the radius of the pulsar [15, 16]. Living inside these ob-
+servational constraints, a significant amount of literature
+has made an attempt to understand the feasibility of the
+PT process in the context of isolated NSs through equi-
+librium models [17–33] and dynamical evolutions [34–41].
+∗Contributed equally: sagnik18@iiserb.ac.in
+† Contributed equally: shamims@iiserb.ac.in
+The merging events of these compact objects create
+further unboxing of the matter in its core. The first-ever
+detection (GW170817) [42, 43] of gravitational waves
+(GWs) due to Binary Neutron Star Merger (BNSM) has
+helped in constraining the dense matter EoS up to a cer-
+tain degree using the tidal deformability measurements
+[44, 45]. However, an abundance of mysteries is expected
+to unfold once we observe the emissions from the post-
+merger phase [46].
+Numerical Relativity (NR) simula-
+tions have helped us gain insights into the possible merger
+and post-merger dynamics [47–53]. There has been a sig-
+nificant amount of work studying the behaviour of BNSM
+systems and their observables (like GW signals, its Power
+Spectral Density (PSD) analysis and quasi-universal re-
+lations) depending on the EoSs [54–65], and microphysics
+(like thermal effects, magnetic field, neutrino radiation,
+etc.) [66–82]. BNSM events are rich systems that can
+help us probe the PT process. There is a significant line
+of investigations which accounts for quark-hadronic PT
+(either as smooth crossover or first-order PT) in such sys-
+tems using NR simulations [83–94]. A line of work involv-
+ing PT has also been laid using smooth particle hydrody-
+namics simulations [95, 96], which imposes conformally
+flat approximation of general relativity [97]. Some of the
+studies test the violations of universal relations due to
+first-order PT in EoSs [98–101].
+PT at intermediate densities can give rise to a new
+class of compact objects called the hybrid stars (HSs)
+[19, 102–107]. The EoSs having PT can itself be catego-
+rized into three types. The first type is called Maxwell
+construction [108–111], having a density discontinuity at
+a uniform pressure. The second is called the Gibbs con-
+struction [112–114] where the pressure varies in the mixed
+arXiv:2503.23047v1  [astro-ph.HE]  29 Mar 2025
+2
+phase, but it does not include the surface tension effects.
+The third is known as the pasta phase [115–122] taking
+into account the surface tension and Coulomb effects aris-
+ing due to different shapes and structures of elements in
+mixed phases. Several studies have extended the conven-
+tional Maxwell construction by incorporating modifica-
+tions that emulate the outcomes of pasta matter to un-
+derstand its imprints in the characteristics of HSs [123–
+128]. The modifications involve an interpolation scheme
+where the pressure as a function of baryon density in the
+mixed phase is not held constant, but instead is monoton-
+ically increasing. These studies have primarily focused on
+the mixed phases in isolated HSs and have not yet con-
+sidered the additional complexities that arise in BNSM,
+especially the post-merger dynamics.
+This article is the first attempt to understand such
+effects in the BNSM using NR simulations.
+We aim
+to understand PT with a control parameter ∆p that
+can be varied given a pair of fixed hadronic and quark
+EoS. This allows us to survey a range of EoS starting
+with a first-order phase transition (FOPT) correspond-
+ing to a Maxwell construction between hadronic and
+quark EoS and increase the smoothness up to the point
+that approaches other models like Gibbs construction.
+Analysing these EoSs using merger dynamics is of ut-
+most interest to understand the direct impact of differ-
+ent phases on the crucial observational emissions from
+BNSM like GW and ejecta mass. From our simulations,
+we report specific signatures that exclusively have impli-
+cations from the behaviour of the smoothness of PT. If
+such signatures are found in future multi-messenger ob-
+servations, we can remarkably constrain the EoS of mat-
+ter at this regime. We also report a dependence of the
+threshold mass for prompt collapse on the smoothening
+parameter. We also comment on the smoothness of PT
+of EoS in light of GW170817.
+This work is organized as follows.
+In section II, we
+introduce the formalism adopted for the construction of
+EoSs and its implementation in NR simulations. We also
+follow up with the computational infrastructure setup
+used for the construction of pre-merger initial data, its
+evolution and data extraction. In section III, we report
+the important results from our work in relation to merger
+dynamics and the effects on possible observational signa-
+tures. Finally, in section IV, we summarize our work and
+draw salient conclusions from our analysis.
+II.
+FORMALISM
+In this section, we provide a detailed analysis of the
+methods we employ for our study.
+A.
+Construction and Implementation of EoS
+We construct the hybrid EoS using piecewise poly-
+tropes. This work uses four segments of polytropes sim-
+ilar to Refs [124, 126], called “ACB4”.
+Our construc-
+tion of EoS begins above the nuclear saturation density
+(n0 = 0.16 fm−3). The pressure is defined as:
+P(n) = κi(n/n0)Γi, ni < n < ni+1, i = 1...4,
+(1)
+The polytropic index is defined as Γi, where i denotes
+the segment, n denotes the number density, and κi is the
+polytropic factor. The parameters for the four polytropes
+are given in Table 1 of Ref [124]. The second segment
+corresponding to Γ2 = 0 denotes a density jump corre-
+sponding to Maxwell construction. The pressure can be
+reformulated in terms of baryon chemical potential (µ)
+and can be written as:
+P(µ) = κi
+nΓi
+0
+h
+(µ −m0,i) Γi −1
+κiΓi
+nΓi
+0
+iΓi/(Γi−1)
+(2)
+where the effective masses of the constituent degrees of
+freedom in each phase are denoted by m0,i. The EoS con-
+structed in this method also fulfils the minimum stabil-
+ity criteria of PT called the Seidov limit [129]. Equating
+eq. (1) and eq. (2), we can obtain the relation between
+chemical potential and number density
+µ =
+ κiΓi
+Γi −1
+ nΓi−1
+n0
+
++ m0,i
+(3)
+The energy density at every point is given by ϵ = −p +
+µn. Once we have successfully constructed the EoS, we
+will proceed to smoothen the first-order PT using the
+replacement interpolation method (RIM).
+This interpolation scheme uses a polynomial function
+for smoothening the regions [124, 128].
+The pressures
+at the hadronic and quark phases are denoted by PH(µ)
+and PQ(µ), respectively. The phase in between them is
+called the mixed phase (except a scenario where we have
+Maxwell construction) and can be given by the polyno-
+mial function
+PM(µ) = α(µ −µc)p + β(µ −µc)q + (1 + ∆p)Pc
+(4)
+where µc is called the critical chemical potential at which
+the first-order phase transition occurs and we have the
+pressures of both the phases equal (PQ(µc) = PH(µc) =
+Pc). The free parameter ∆p is called the smoothening
+parameter. In this work we take only the quadratic form
+(p = 2, q = 1) of eq. (4), which reduces it to,
+PM(µ) = α(µ −µc)2 + β(µ −µc) + (1 + ∆p)Pc
+(5)
+The boundary conditions corresponding to these sets of
+equations demand a smooth transition from hadronic to
+quark phase. Hence, the pressures at each of these phases
+should be equal to the pressure at mixed phase and also
+the number density should also match the number densi-
+ties at the mixed phase. From the boundary conditions,
+we can solve for the values of α, β. For detailed descrip-
+tion see Refs [123, 124, 126–128].
+We have constructed a set of 9 EoSs with varying
+0 ≤∆p ≤0.08, keeping the hadronic and quark EoS
+3
+0.2
+0.4
+0.6
+0.8
+1.0
+1.2
+ρ [×1015 g/cm3]
+0.0
+0.5
+1.0
+1.5
+2.0
+2.5
+P [×1035 dyne/cm2]
+∆p = 0
+∆p = 0.08
+8
+10
+12
+14
+16
+18
+R [km]
+0.5
+1.0
+1.5
+2.0
+2.5
+M [M⊙]
+GW170817 M1
+GW170817 M2
+PSR J0030+0451
+PSR J0348+0432
+PSR J0740+6620
+PSR J1614−2230
+CAUSALITY
+LIMIT
+GW170817 Excluded
+Bauswein et al. (2017)
+GW170817 Excluded
+Annala et al. (2018)
+GW170817 Excluded
+Rezzolla et al. (2018)
+∆p = 0
+∆p = 0.08
+FIG. 1.
+[Left] The pressure vs rest-mass density plot of the EoS set. [Right] The mass-radius (MR) sequences corresponding
+to the EoS set with different smoothening parameters. The ticks on the y-axis (x-axis) denote the masses (radii) where central
+rest mass density enters the mixed phase regime of that EoS. The purple dashed tick on the y-axis (x-axis) marks the maximum
+mass (and its radius). The different astrophysical measurements and constraints are shown to be satisfied for this EoS set [11–
+13, 15, 16, 42, 43, 130–136].
+fixed.
+We mimic the EoSs using piece-wise polytrope
+formalism [137, 138], which requires breaking a tabu-
+lated EoS into N pieces of density ranges. For each piece
+i (range ρi ≤ρ < ρi+1), we fit the curve in function
+P = KiρΓi, where (Ki, Γi) are the ith polytropic con-
+stant and polytropic exponent respectively. After fitting
+a reasonable Γi, the next polytropic constant Ki+1 is
+determined using the boundary condition to ensure the
+smoothness of the mimicked EoS. We perform the piece-
+wise polytropic fit to all the EoSs (starting from ∆p vary-
+ing between 0 to 0.08). The number of polytropes used
+for each EoS and rms residue of the fit is given in table I.
+The density-pressure relations for the EoS set, along with
+the Mass-Radius sequences, are shown in Fig. 1. This
+EoS set is acceptable within the current observational
+constraints extracted from NICER and LIGO-Virgo ob-
+servations.
+For the case of ∆p0.0, the pressure in the PT regime
+is constant with the change in density, which can be ac-
+curately mimicked by Γ = 0 in piecewise-polytropic EoS
+implementation. The speed of sound c2
+s = 0 in this den-
+sity regime causes issues in numerical hydrodynamic evo-
+lutions [40, 137, 139], which can be avoided by setting Γ
+to a small non-zero value. We set Γ = 0.01 for EoS-∆p0.0.
+During the merger evolution, the EoSs are supple-
+mented by an ideal-fluid thermal component [140], which
+accounts for shock heating in the system that dissipates
+the kinetic energy into the internal energy.
+The ther-
+mal component Γth is set to 1.75 [57]. This comes with
+a caveat that the thermal part is approximate and does
+not accurately reproduce the effects of temperature at a
+high-density regime given by the finite-temperature EoSs
+[141–143], and the behaviour of PT could also be affected
+by the rise in local temperatures.
+TABLE I. The rms residue of piecewise fitting from tabulated
+EoS. Four pieces are used for crust EoS [138] in addition to
+the number of pieces used for respective EoSs reported below.
+EoS (∆p)
+Polytrope Pieces
+Residue
+0
+4
+0.00017
+0.02
+6
+0.00022
+0.04
+6
+0.00040
+0.06
+6
+0.00104
+0.08
+6
+0.00065
+B.
+Simulation Setup
+We used the WhiskyTHC code [144–146] for solving
+the General-Relativistic Hydrodynamic (GRHD) equa-
+tions [147]. These equations are defined in a conservative
+form using finite-difference method with high-resolution
+shock capturing (HRSC) scheme [148, 149]. A fifth-order
+accurate monotonicity-preserving (MP) MP5 [150, 151]
+scheme is used as the flux reconstruction method along
+with standard Harten-Lax-van Leer-Einfeldt (HLLE) ap-
+proximate Riemann solver [152, 153].
+The spacetime
+is evolved using the Z4c formalism [154, 155], which is
+implemented through CTGamma code [156, 157] built
+in the Einstein Toolkit [158, 159].
+It is based
+on the Cactus Computational Toolkit [160, 161],
+a software framework designed with Carpet adap-
+tive mesh refinement (AMR) [162–164] driver for high-
+performance computing. CTGamma uses fourth-order
+finite-differencing with a fifth-order Kreiss-Oliger [165]
+artificial dissipation to ensure non-linear stability of
+the evolution.
+Method-of-lines handles the spacetime
+and hydrodynamics coupled evolution using a stability-
+4
+preserving third-order Runge-Kutta scheme [166] for time
+integration.
+The simulations carried out for this work used the
+coarsest grid size of ∆x = 10 M⊙(with 7 refinement
+levels), having the finest resolution resolving the star to
+be ∆x = 0.156 M⊙(∼230 m). An extra refinement level
+is added to handle the post-merger remnant at ∼115 m
+resolution, located at the centre. The total extent of the
+domain is 1000 M⊙(∼1470 km), and a plane symmetry
+is applied with respect to the z = 0 plane. The resolu-
+tion setup used in this work has been found to be ac-
+ceptable in numerous studies in NR simulation of BNSM
+systems [58, 83, 87, 89, 93, 167–169].
+The initial configuration data for our simulations are
+generated using the Lorene library [170, 171]. It uses
+multi-domain spectral methods to solve the partial dif-
+ferential equations. These data are obtained using the
+assumptions of quasi-circular equilibrium in the coales-
+cence state and conformally flat metric to solve the con-
+formal thin-sandwich equations [172]. In this work, we
+have set the initial physical separation between the stars
+to be 45 km with irrotationality of the fluid flow, which
+is defined as employing vanishing vorticity.
+C.
+Gravitational Waveform Extraction
+Here, we describe the method of extracting gravita-
+tional waveforms from our simulations in detail. First,
+we extract the Weyl scalar (particularly Ψ4) from the
+simulations using the Newman-Penrose formalism [173].
+The complex variable Ψ4 provides a measure of outgoing
+radiation and can be related to the complex GW strain
+h by its second-order time differentiation [174],
+¨h = ¨h+ −i¨h× = Ψ4
+(6)
+where h+ and h× are the polarisation modes, which
+can be decomposed using spin-weighted spherical har-
+monics [175] of spin weight −2,
+Ψ4(t, r, θ, ϕ) =
+∞
+X
+l=2
+l
+X
+m=−l
+Ψlm
+4 (t, r)−2Y lm(θ, ϕ).
+(7)
+We have analysed the dominant mode l = m = 2 to find
+the h22 strain (at 100 Mpc) by double integrating Ψ22
+4
+over time numerically using the Kuibit [176, 177]. Now,
+h22 being a complex variable,
+h22 = h22
++ −ih22
+× = |h22|eiϕ,
+(8)
+where |h22| is the GW amplitude, and ϕ is the phase
+of the complex waveform. We have set the merger time
+as the point where |h22| is maximum. In our results, we
+have measured t−tmerger in our time axes and aligned all
+the GW waveforms at t −tmerger = 0. The instantaneous
+frequency is calculated by,
+fGW = 1
+2π
+dϕ
+dt .
+(9)
+We have calculated the Power Spectral Density (PSD)
+of the GW amplitude, which is defined as,
+˜h =
+s
+|˜h+|2 + |˜h×|2
+2
+,
+(10)
+where ˜h+,×(f) are the Fourier transforms of h+,×(t)
+given as,
+˜h+,×(f) ≡
+(R
+h+,×(t)e−i2πftdt,
+f ≥0
+0,
+f < 0.
+(11)
+III.
+RESULTS
+In this section, we report our findings from the simu-
+lations using the setup discussed in the previous section.
+The maximum rest-mass density (ρmax) evolution plots
+(Figs 2,5,8) contain a shaded region in the background,
+indicating the density range corresponding to the mixed
+phase where hadrons and quarks coexist. Since the lower
+boundary of this shaded region marks the end of the pure
+hadronic phase, and the upper boundary marks the be-
+ginning of the pure quark phase, the shaded region helps
+in tracking whether the post-merger remnant has pure
+hadronic matter or hybrid matter at a particular instant.
+We identify a post-merger remnant to be hypermas-
+sive NS (HMNS), when the ρmax is below the thresh-
+old density of PT for that particular EoS. Similarly, the
+post-merger remnant is identified as hypermassive HS
+(HMHS) when the ρmax is above the threshold density
+of PT [46]. The ρmax evolution plots will also assist in
+tracking the change in the remnant state, which is used
+in the results as very pivotal information. All the den-
+sity values are presented in terms of nuclear saturation
+density (ρ0 = 2.51 × 1014 g/cm3 [178]). For the scenar-
+ios where a hypermassive remnant core collapses into a
+BH, it is not straightforward to mark the time stamp
+when the BH is formed. Hence, calculating the collapse
+times is non-trivial.
+We identify the onset of collapse
+when the apparent horizon is detected in the system for
+the first time [179]. These markers are highly sensitive
+to additional effects (like magnetic fields and neutrino
+cooling [180, 181]) and, hence, must be used for quali-
+tative understanding of the merger dynamics specific to
+the framework (including grid resolution and EoS set) of
+this article only.
+In this study, the matter experiences the PT during the
+mergering process (or post-merger) only. Hence, the NSs
+involved in these merger cases have ρmax (or central den-
+sity) below the onset of PT. The findings in this article
+(the PSD peaks in particular) can be different from the
+cases when the merging NSs already have a quark core in-
+side them. Such studies (with different EoS setups) have
+been discussed in the past [92]. The EoSs considered in
+the study can construct HSs greater than 1.5 M⊙. This
+mass range is significantly high enough that the merger
+5
+−2.5
+0.0
+2.5
+h22
++ [×10−22]
+∆p = 0
+∆p = 0.04
+∆p = 0.08
+2
+4
+fGW [kHz]
+2.5
+5.0
+7.5
+ρmax/ρ0
+-5
+0
+5
+10
+15
+20
+25
+t −tmerger [ms]
+0.0
+0.5
+1.0
+Mej [×10−2 M⊙]
+FIG. 2. Evolution of the low mass merger. [Top] Extraction of h22
++ strain at 100 Mpc distance from the merger. [Upper Middle]
+Evolution of fGW marked with the timestamps in alignment with time stamps marked in ρmax evolution.
+[Lower Middle]
+Evolution of ρmax marked with the start and end of the transition between HMNS and HMHS. The shaded region hints at the
+mixed-phase region for the particular EoS. [Bottom] Evolution of Mej from the event computed on the coordinate sphere at
+r = 200 M⊙(≃295 km) from the merger.
+-5
+0
+5
+10
+15
+20
+t −tmerger [ms]
+1
+2
+3
+4
+5
+f [kHz]
+∆p = 0
+-5
+0
+5
+10
+15
+20
+t −tmerger [ms]
+∆p = 0.04
+-5
+0
+5
+10
+15
+20
+25
+t −tmerger [ms]
+∆p = 0.08
+FIG. 3. Spectogram of the GW signal from low mass merger. The red curve shows fGW for that particular EoS, marked with
+time stamps from Fig. 2.
+will immediately experience core collapses into BH, which
+will result in no post-merger dynamics. However, one can
+construct a new EoS set with the current formalism that
+can form Hs at a low (or intermediate) mass range. This
+aim is beyond the scope of this article.
+We will analyse the data in five subsections below. In
+section III A, we will discuss the results from 1.34 M⊙
+equal mass merger, identifying these systems as low-
+mass mergers. The post-merger remnants formed from
+these mergers do not collapse into Black Holes (BH)
+and, hence, have prolonged GW emissions.
+We dis-
+cuss the results from 1.36 M⊙equal mass merger in sec-
+tion III B, identifying these systems as intermediate-mass
+mergers. The initial total mass is just heavier enough
+that the post-merger remnant that converts from HMNS
+to HMHS may also collapse into BH. In section III C, we
+will discuss the results from 1.38 M⊙equal mass merger,
+identifying these systems as high-mass mergers. In this
+case, all the mergers experience prompt collapse into BH.
+In section III D, we discuss the effect of the smoothness
+6
+1
+2
+3
+4
+f [kHz]
+−24.5
+−24.0
+−23.5
+−23.0
+−22.5
+−22.0
+log10[2˜h(f)√f] [Hz−1/2, 100 Mpc]
+∆p = 0
+∆p = 0.04
+∆p = 0.08
+FIG. 4. PSD of GW signals from low mass merger at 100 Mpc.
+The f h
+2 , f q1
+2
+and f q2
+2
+peaks are indicated with circle, star and
+diamond markers, respectively. The black and grey dashed
+lines are sensitivity curves of aLIGO [182] and ET [183], re-
+spectively.
+of PT on the threshold mass for prompt collapse. We
+extend our study to comment on a possible bound on
+∆p in relation to the event GW170817 under reasonable
+circumstances.
+A.
+Analysis of Low Mass Merger
+Fig. 2 monitors the evolution of the post-merger rem-
+nant resulting from the low mass mergers. For the EoS-
+∆p0.08, we observe a gradual increase in ρmax, which leads
+to the introduction of pure quark matter at ∼6 ms. The
+two cross markers indicate the start and end point of
+the gradual increment of ρmax that results in a transition
+from hadronic matter to mixed phase and later to pure
+quark matter. The cross markers are also placed in the
+fGW evolution at the same time stamp, indicating that
+the frequency also increases gradually at this moment.
+It confirms that the steady increase in frequency results
+from HMNS converting to HMHS. After that, the core
+settles with hybrid matter, and the frequency saturates
+at a higher value. This signature is also reflected in the
+spectrogram plotted in Fig. 3 (right panel).
+For the EoS-∆p0.04, we observe a similar evolution as
+discussed above.
+However, the markers show that the
+rise in the ρmax starts later and ends early with respect
+to EoS-∆p0.08. This suggests a steeper rise in the den-
+sity and, hence, a faster transition from HMNS to HMHS.
+This is also reflected in the frequency evolution and con-
+sequently in the spectogram in Fig. 3 (middle panel). It
+is expected from the fact that lower ∆p in EoS has a
+softer mixed phase (see Fig. 1). Hence, the ρmax will rise
+through mixed-phase faster and will have a quicker reach
+to the pure quark matter.
+For the EoS-∆p0.0, the ρmax evolution shows that
+the post-merger remnant endured hadronic matter for
+a prolonged period. The remnant evolves to HMHS for
+a short moment (∼3 ms) after ∼20 ms of evolution.
+The HMHS immediately experiences reverse PT [93]
+and returns to the HMNS state. This results in a spike
+in the frequency evolution as well.
+In the spectogram
+in Fig. 3 (left panel), it is reflected as a hotspot
+above the saturated value (associated with HMNS
+state) of post-merger frequency.
+Such hotspots in fu-
+ture detection can be a direct signature of a sharp FOPT.
+In Fig. 4, we observe the PSD of the GW emissions
+from these systems at 100 Mpc. In this work, we iden-
+tified f2 peaks appearing from two phases of the post-
+merger remnant.
+We mark the frequency peak as f h
+2 ,
+which is responsible for the remnant being in the HMNS
+state. We used circular markers to point to these fre-
+quency peaks in PSD. We found that f h
+2 frequencies in-
+crease with an increase in ∆p. For the case of EoSs—
+∆p0.08 and ∆p0.04, we observe two extra peak pairs in-
+dicated by star and diamond markers. These peaks ap-
+peared due to the conversion of the post-merger remnant
+from the HMNS state to the HMHS state.
+We mark
+these peaks as f q1
+2
+and f q2
+2 . Since the remnant formed
+by EoS-∆p0.0 remains in the HMNS state, such peaks are
+not expressed in the PSD. The expression of such peaks
+confirm the evidence of the hadron-quark phase transi-
+tion. All the EoSs share identical values of (K, γ) for the
+polytrope defining the hadronic part. However, the on-
+set of PT in density increases with the decrease in ∆p,
+after which the matter description changes. Hence, the
+mergers with lower ∆p experience a stiffer hadronic EoS
+before PT. In contrast, remnants with higher ∆p have
+already entered the mixed-phase part (or even the quark
+part). This results in the difference in post-merger dy-
+namics (and hence different f h
+2 peaks) even for the phase
+where the remnant is in the HMNS state.
+In Fig. 2 (bottom panel), we report the ejecta mass
+from the system. It is evident from the plot that higher
+∆p in the EoS produces higher ejecta mass.
+B.
+Analysis of Intermediate Mass Merger
+Fig. 5 monitors the evolution of the post-merger rem-
+nant resulting from intermediate mass mergers.
+For
+EoS— ∆p0.04 and ∆p0.08, the post-merger remnant col-
+lapses to BH at 12.6 ms and 13.8 ms respectively. How-
+ever, for EoS-∆p0.0, the post-merger remnant converts
+from HMNS to HMHS at ∼9 ms and experiences a re-
+verse PT to convert back into HMNS. A similar phe-
+nomenon was also noted in section III A. After convert-
+ing back into HMNS, the remnant remains stable in that
+state.
+The markers in the ρmax plot show that a higher value
+of ∆p leads to an early appearance of mixed-phase mat-
+ter in the system but results in a slower rise in the ρmax.
+This is reflected in the fGW evolution; that is, the post-
+merger frequency rises slower for EoS with higher ∆p. It
+7
+−2.5
+0.0
+2.5
+h22
++ [×10−22]
+∆p = 0
+∆p = 0.04
+∆p = 0.08
+2
+4
+fGW [kHz]
+2.5
+5.0
+7.5
+ρmax/ρ0
+-5
+0
+5
+10
+15
+20
+25
+t −tmerger [ms]
+0.0
+0.5
+1.0
+Mej [×10−2 M⊙]
+FIG. 5. Evolution of the intermediate mass merger. [Top] Extraction of h22
++ strain at 100 Mpc distance from the merger.
+[Upper Middle] Evolution of fGW marked with the timestamps in alignment with time stamps marked in ρmax evolution.
+[Lower Middle] Evolution of ρmax marked with the start and end of the transition between HMNS and HMHS. The shaded
+region hints at the mixed-phase region for the particular EoS. [Bottom] Evolution of Mej from the event computed on the
+coordinate sphere at r = 200 M⊙(≃295 km) from the merger.
+-5
+0
+5
+10
+15
+20
+t −tmerger [ms]
+1
+2
+3
+4
+5
+f [kHz]
+∆p = 0
+-5
+0
+5
+10
+15
+20
+t −tmerger [ms]
+∆p = 0.04
+-5
+0
+5
+10
+15
+20
+25
+t −tmerger [ms]
+∆p = 0.08
+FIG. 6. Spectogram of the GW signal from intermediate mass merger. The red curve shows fGW for that particular EoS,
+marked with time stamps from Fig. 5.
+is a direct impact of smoothness parameter ∆p on the ob-
+servable spectrogram of the GW emission, as presented
+in Fig. 6. For the case of ∆p0.04, the HMHS core experi-
+ences numerous bounces in the form of density compres-
+sions and expansions, after which the remnant enters an
+exponential growth due to a core-collapse into BH. This
+characteristic is not observed for EoS-∆p0.08. A possible
+reason for this phenomenon could be due to the relative
+softness of the mixed phase with respect to the quark
+EoS. The EoS-∆p0.04 experiences a softer mixed phase
+EoS (with respect to its hadronic and quark EoS part),
+which gives the core more room to become more compact
+and reach the quark EoS faster. Since the quark part is
+stiffer than the mixed phase, this leads to a sudden in-
+crease in pressure, which impacts the incoming matter
+and causes it to bounce off the stiff quark core.
+This
+triggers the bouncing of the core when ρmax is in quark
+regime. However, when the mixed phase is comparatively
+less soft than quark EoS (like EoS-∆p0.08), the room for
+compression in the mixed phase regime is lower, leading
+8
+1
+2
+3
+4
+f [kHz]
+−24.5
+−24.0
+−23.5
+−23.0
+−22.5
+−22.0
+log10[2˜h(f)√f] [Hz−1/2, 100 Mpc]
+∆p = 0
+∆p = 0.04
+∆p = 0.08
+FIG. 7. PSD of GW signals from intermediate mass merger
+at 100 Mpc. The f h
+2 and f q
+2 peaks are indicated with circle
+and star markers, respectively. The black and grey dashed
+lines are sensitivity curves of aLIGO [182]and ET [183], re-
+spectively.
+to less impactful bounce back from the core. This ex-
+plains the case of EoS-∆p0.08 showing a gradual increase
+of ρmax before entering the exponential growth to col-
+lapse into BH. It has been shown that ∆p ≈0.05 −0.07
+approaches Gibbs construction [115]. Hence, if a steady
+increase in the post-merger spectrogram is observed in a
+real scenario, as presented in Fig. 6 (right), then such sig-
+natures can establish the Gibbs construction to be more
+favourable over sharp FOPT characterized by Maxwell
+construction.
+For ∆p0.0, the spectrogram shows a hotspot precisely
+at the time stamp where the post-merger remnant is
+converted from HMNS to HMHS (similar to the report
+for EoS-∆p0.0 in section III A). In this case, the transi-
+tion between hadronic EoS and quark EoS is the softest.
+Hence, the transition from HMNS to HMHS is triggered
+by a mini-collapse, which appears as an exponential-like
+growth in the ρmax evolution that stalls momentarily in
+the pure quark regime. When the incoming matter hits
+the sufficiently stiff core, the recoil is so high that the
+core finds room to rapidly reduce the rest-mass density.
+It leads to reverse PT of the remnant core matter to
+hadronic matter. This phenomenon takes place in ∼1 ms
+timescale, resulting in immediate fluctuation in fGW that
+reflects as a hotspot on the spectrogram, as observed in
+Fig. 6 (left). It confirms that such a hotspot in the post-
+merger spectogram can be a direct signature of a sharp
+FOPT. However, at ∼14 ms, we observe that ρmax re-
+enters the shaded region and oscillates in that density
+regime. For ∆p0.0, we would still consider the remnant
+to be in the HMNS state. As discussed in formalism, for
+the shaded region, the Γ = 0.01 to avoid issues in numer-
+ical schemes. This value, being non-zero, is enough to
+introduce a thin numerical mixed phase that should not
+be physically present for such an EoS. Hence, ρmax being
+in the shaded region and not able to reach pure quark
+regime should be considered as the remnant is in HMNS
+state. However, this rule is only valid for EoS-∆p0.0, as
+EoS with smoothness ∆p > 0 contains a physical mixed
+phase in the shaded region.
+In Fig. 7, we found that the f h
+2 frequency increases
+with the increase of ∆p, as discussed in section III A. In
+contrast to Fig. 4, we do not observe two separate f q
+2
+peaks in this case. Instead, there is only one f q
+2 peak
+associated with the post-merger remnant.
+This peak
+frequency decreases with an increase in ∆p in the EoS,
+in consistency with the low mass merger scenario. For
+the case of EoS-∆p0.0, the remnant does not remain in
+HMHS phase long enough to show a dominant peak in
+f q
+2 frequency regime.
+In Fig. 5 (bottom panel), we report the ejecta mass
+from the system. In contrast to section III A, lower values
+of ∆p in the EoS have led to higher values of Mej. How-
+ever, post-merger remnant prompt collapsing into BH has
+a different dynamical evolution affecting the mass ejecta.
+Since the remnant for ∆p0.0 did not collapse into BH, the
+comparison about matter ejecta may not be as trivial as
+the plot suggests.
+C.
+Analysis of Heavy Mass Merger
+Fig. 8 monitors the evolution of the post-merger rem-
+nant from the heavy mass merger. We observe the post-
+merger remnant from EoS-∆p0.04 collapses at 6.4 ms,
+which is the fastest among all three EoSs in comparison.
+The ρmax in the remnant enters the mixed phase regime
+and oscillates there for a brief amount of time, as also
+observed in section III B. Before reaching the pure quark
+matter, one of the bounces in the mixed phase regime
+triggers the remnant to enter the exponential growth re-
+sulting in core-collapse into BH. Hence, the ρmax spends
+a very short time in the pure quark regime. It can also be
+explained from the fact that the remnant has lost a lot
+of energy (and hence, angular momentum) through GW,
+when ρmax was evolving through mixed-phase.
+It can
+be observed that the post-merger GW shows the largest
+oscillation amplitudes in the time span 3 −7 ms with
+respect to other EoSs.
+For the EoS-∆p0.0, we observe ρmax experiencing a
+sharp transition into pure quark zone, resulting in the
+remnant entering into the HMHS phase. The remnant
+remains there for a brief amount of time, after which it
+enters exponential growth, leading to core collapse into
+BH. In Fig. 9, this leads to the presence of a hotspot in
+the spectogram, which was also reported in sections III A
+and III B. However, in contrast to the low-mass and
+intermediate-mass mergers, the heavy-mass merger spec-
+trogram shows a further shooting of the frequency, fol-
+lowed by a complete disappearance, indicating the rem-
+nant has experienced BH ringdown.
+For the EoS-∆p0.08, the ρmax experiences a gradual
+growth until ∼11 ms, after which, ρmax enters the
+9
+−2.5
+0.0
+2.5
+h22
++ [×10−22]
+∆p = 0
+∆p = 0.04
+∆p = 0.08
+2
+4
+fGW [kHz]
+2.5
+5.0
+7.5
+ρmax/ρ0
+-5
+0
+5
+10
+15
+20
+t −tmerger [ms]
+0.0
+0.5
+1.0
+Mej [×10−2 M⊙]
+FIG. 8. Evolution of the heavy mass merger. [Top] Extraction of h22
++ strain at 100 Mpc distance from the merger. [Upper
+Middle] Evolution of fGW marked with the timestamps in alignment with time stamps marked in ρmax evolution.
+[Lower
+Middle] Evolution of ρmax marked with the start and end of the transition between HMNS and HMHS. The shaded region
+hints at the mixed-phase region for the particular EoS. [Bottom] Evolution of Mej from the event computed on the coordinate
+sphere at r = 200 M⊙(≃295 km) from the merger.
+-5
+0
+5
+10
+t −tmerger [ms]
+1
+2
+3
+4
+5
+f [kHz]
+∆p = 0
+-5
+0
+5
+10
+t −tmerger [ms]
+∆p = 0.04
+-5
+0
+5
+10
+15
+t −tmerger [ms]
+∆p = 0.08
+FIG. 9. Spectogram of the GW signal from heavy mass merger. The red curve shows fGW for that particular EoS, marked
+with time stamps from Fig. 8.
+exponential growth part that indicates prompt collapse
+into BH. By looking at the collapse times, it is trivial to
+note that there is no relation between collapse times and
+∆p and that non-linearity in GR dominates in deciding
+when the post-merger remnant will collapse into BH.
+In the PSD, we observe that even though the f h
+2 fre-
+quency increases with an increase in ∆p (in agreement
+with sections III A and III B, it is difficult to resolve the
+difference. For the EoS-∆p0.08, we can observe the f q
+2
+peak that is possible to observe in aLIGO. Subsequently,
+there are f q
+2 peaks from EoSs—∆p0.0 and ∆p0.04, which
+are not strong enough to observe in aLIGO, but may be
+possible to detect in ET. The reason for a weaker f q
+2 peak
+is due to the fact that both the remnants spent less time
+in HMHS phase. In Fig. 5 (bottom panel), we found that
+higher ∆p in an EoS leads to smaller ejecta mass.
+10
+TABLE II. Table of occurrence of threshold mass for variation in smoothness of PT. The first column notes the smoothness
+parameter, and the rest of the columns indicate the transition of the final remnant state from HMNS to BH for the particular
+equal mass merger noted in the first row.
+∆p
+1.34
+1.345
+1.35
+1.355
+1.36
+1.365
+1.37
+1.375
+0
+-
+-
+-
+-
+-
+-
+-
+BH
+0.02
+-
+-
+HMNS
+HMNS
+HMNS
+HMNS
+HMNS
+-
+0.04
+-
+-
+BH
+BH
+BH
+BH
+BH
+-
+0.06
+-
+HMNS
+-
+-
+-
+-
+-
+-
+0.08
+HMNS
+BH
+-
+-
+-
+-
+-
+-
+1
+2
+3
+4
+f [kHz]
+−24.5
+−24.0
+−23.5
+−23.0
+−22.5
+−22.0
+log10[2˜h(f)√f] [Hz−1/2, 100 Mpc]
+∆p = 0
+∆p = 0.04
+∆p = 0.08
+FIG. 10. PSD of GW signals from high mass merger at 100
+Mpc. The f h
+2 and f q
+2 peaks are indicated with circle and star
+markers, respectively. The black and grey dashed lines are
+sensitivity curves of aLIGO [182] and ET [183], respectively.
+0.00
+0.02
+0.04
+0.06
+0.08
+Smoothness [∆p]
+1.345
+1.350
+1.355
+1.360
+1.365
+1.370
+1.375
+Mthres/2 [M⊙]
+BH
+HMNS
+FIG. 11.
+Plot for Mthres dependence on ∆p.
+Red points
+are the mergers that experienced core collapse into BH for
+minimum ∆p. The black dashed line is a tan hyperbolic fit on
+the white data points. For higher (lower) ∆p, all the mergers
+are BH (HMNS), which is shaded by grey (white).
+D.
+Threshold Mass for Prompt Collapse
+The threshold mass (Mthres) for prompt collapse into
+BH is a crucial quantity to measure, which is also one of
+the characteristics of EoS when it comes to the context of
+post-merger dynamics. Several works have shown the de-
+pendence of Mthres on the characteristics of EoS like max-
+imum mass, compactness and radius of non-rotating equi-
+librium models [99, 184–188]. It is evident from Fig. 1
+(right) that these quantities remain constant for our sys-
+tem of EoSs. However, we still observe the significant
+dependence of Mthres on the smoothness parameter.
+In this analysis, we started from an initial mass of
+the system where the mergers would have a stable hy-
+permassive remnant for the range 0 < ∆p < 0.08. For
+each increment in a total initial mass of the system, we
+noted the final state of the remnant at ∼50 ms of the
+simulation and marked the minimum ∆p in the EoS for
+which the merger will result in a BH. The change in state
+(whether HMNS/HMHS or BH) of the final remnant has
+been shown in table II for marking the minimum ∆p. As
+shown in Fig. 11, we find that the relation between Mthres
+and ∆p can be optimistically fit using a hyperbolic tan
+function,
+Mthres(∆p) = a tanh {b(∆p + c)} + d
+(12)
+where, the fitting parameters are: a = −0.03, b = 103,
+c = −0.04, d = 2.72.
+The fact that Mthres also depends on many other fac-
+tors, these fitting coefficients will change if a different
+combination of hadronic and quark EoS is used to make
+a new set of EoSs. However, the dependence of Mthres
+on the smoothness parameter will remain valid with new
+fitting parameters. It will be interesting to see how the
+fitting parameters vary with the adiabatic coefficients of
+hadronic and quark EoSs; however, this aim is not in-
+cluded in the scope of this article.
+A more robust re-
+lation may be found by increasing the resolution in ∆p
+and Mthres. Since NR simulations are expensive, we have
+done only enough simulations to reasonably resolve the
+behaviour of Mthres as a function of ∆p.
+In Fig. 11, we observe that, for the masses range 1.35−
+1.37 M⊙, the prompt collapse is possible only if ∆p ≳
+0.04. In the regime of our EoS, we can conclude that
+if we consider GW170817 to be an equal mass merger
+11
+that experienced a prompt collapse into BH [134, 189–
+191], then the smoothness of PT in the EoS is likely to be
+∆p ≳0.04. Hence, the EoS involved in the merger cannot
+have a sharp FOPT between hadronic and quark matter.
+The phase transition has to be a crossover via a mixed
+phase. However, an EoS with a sharp FOPT can still be
+ruled in if an EoS with a lower MTOV is considered, or
+GW170817 is believed to have a delayed or no collapse
+into BH [46, 192–196].
+IV.
+SUMMARY AND CONCLUSION
+We studied the effects of the smoothness of PT on the
+post-merger dynamics of BNSM systems.
+We defined
+a smoothness parameter ∆p and constructed a set of 9
+EoSs using the RIM method.
+We varied the smooth-
+ness in 0 < ∆p < 0.08, where ∆p0.0 depicts a first-order
+PT (Maxwell construction) and ∆p0.08 is closer to Gibbs
+construction. These EoSs were fit into piecewise poly-
+tropic EoSs, a formalism that is convenient to apply in
+NR simulations. We constructed initial data scenarios
+of equal mass mergers with three different NS compan-
+ion masses— 1.34, 1.36, and 1.38 M⊙, identifying them
+using— low, intermediate, and heavy mass mergers. All
+the initial configurations have pure hadronic matter in
+the inspiral phase and would allow hybrid matter only
+during (and post) merger.
+In all the mass merger scenarios, we observed that the
+EoS with higher ∆p enters the mixed phase regime ear-
+lier but rises slower to the pure quark regime. In the case
+of ∆p0.08, we found that ρmax increases gradually during
+the process of PT. This also leads to a steady rise of
+dominant frequency in the GW spectrogram. However,
+for EoS with ∆p0.04, the HMHS core formed in the inter-
+mediate and heavy mass merger experiences numerous
+bounces in the form of density compressions and expan-
+sions. This is due to the relative softness of the mixed
+phase with respect to the hadronic and quark EoS. The
+EoS with ∆p0.04 experiences a softer mixed phase EoS, al-
+lowing the core to get more compact and reach the quark
+EoS faster. Since the quark part is stiffer than the mixed
+phase, the incoming matter bounces off the stiff quark
+core. This triggers the bouncing phenomenon. However,
+when the mixed phase is comparatively less soft than
+quark EoS (like the EoS with ∆p0.08), the room for com-
+pression in the mixed phase regime is lower, leading to
+less impactful bounce back from the core. This results
+in a smoother rise during PT. In the case of ∆p0.0, the
+PT is quickest, which would trigger a mini-collapse from
+HMNS into HMHS. This mini-collapse will increase the
+rotational speed of the remnant, which is also reflected
+in the fGW. However, for this EoS, the HMHS state is
+very short-lived. In low and intermediate-mass mergers,
+the remnant would quickly experience a reverse PT to
+convert into the HMNS state. In the heavy mass merger,
+the HMHS will immediately enter the exponential growth
+in density, leading to the collapse into BH. In the spec-
+trogram, the short-lived HMHS will leave a hotspot of
+higher frequency above the saturated value of frequency,
+which is produced by the HMNS state. Such signatures
+in future detections can directly prove the presence of a
+sharp first-order PT (characteristic of the Maxwell con-
+struction) in astrophysical events. On the other hand, a
+smoother rise in frequency will favour smooth PT models
+like Gibbs construction.
+We measured the PSD from the extracted GW emis-
+sion at a 100 Mpc distance from the event. We observed
+a frequency peak (identified as f h
+2 ), which is associated
+with the post-merger remnant that has purely hadronic
+matter.
+We also observed an additional peak (identi-
+fied as f q
+2 ) when the post-merger remnants experience
+PT and involve hybrid matter. In the low mass merger,
+we found that f h
+2 increases with an increase in ∆p. For
+the cases when the final remnant was HMHS, these tran-
+sitions in the remnant state expressed additional pairs
+of peaks (identified as f q1
+2
+and f q2
+2 ) in PSD. These peaks
+have higher values for lower values of ∆p. For the merger
+with ∆p0.0, the final state of the remnant was HMNS.
+Hence, no expression of f q
+2 peak was observed. In the in-
+termediate mass merger, the relation between f h
+2 and ∆p
+remained intact. However, for the remnants with the fi-
+nal state as HMHS, a single f q
+2 peak was observed instead
+of a pair. The f q
+2 peaks are smaller for larger ∆p. Simi-
+larly, the remnant with the lowest ∆p remained in HMNS
+state and hence did not express the f q
+2 peak. This en-
+sures that only the remnants exploring quark matter are
+responsible for the expression of f q
+2 peak. These peaks
+are detectable in aLIGO and ET, which can be direct
+evidence of PT in the matter at these density regimes.
+Consequently, the separation between the f h
+2 and f q
+2 can
+indicate the amount of smoothness of PT. In heavy mass
+mergers, the relation between f h
+2 and ∆p still holds but
+is difficult to distinguish. These post-merger remnants
+also spend a short time in the HMHS phase, which is ex-
+pressed as weak f q
+2 peaks for lower values of ∆p. For the
+higher value of ∆p, the f q
+2 peak is detectable in aLIGO,
+and lower values may have possibility to appear in ET.
+Nevertheless, these f q
+2 peaks still follow the relation with
+∆p, as found in the intermediate and low mass merger
+scenarios.
+We extracted Mej from the merger systems, which can
+hint at the behaviour of EoS in the kilonova afterglow.
+For the low mass merger scenario, none of the post-
+merger remnants collapsed to BH. In such a case, we
+found that increased ∆p results in larger Mej.
+In the
+case of heavy mass mergers, where all the remnants col-
+lapse into BH, the Mej increased with a decrease in ∆p.
+Hence, it is difficult to comment on the effect of smooth-
+ness on the Mej without the knowledge of the final state
+of the post-merger remnant.
+We computed the effect of smoothness on the threshold
+mass for prompt collapse into BH. We found that the
+dependence of Mthres follows a hyperbolic tangent with
+respect to ∆p. However, the fitting parameters highly
+depend on the other characteristics of EoS, such as the
+12
+description of the hadronic and quark part of the EoS,
+the onset of PT, and the strength of PT. In the context of
+GW170817, if the post-merger of this event experienced
+a prompt collapse into BH, the smoothness of the EoS is
+estimated to be ∆p ≳0.04. However, these inferences can
+be made more robust by including a variety of mergers,
+especially unequal mass mergers up to a mass ratio ∼
+0.7. Our EoS implementation is kept fixed with one pair
+of hadronic and quark EoS. Further work also needs to
+include a larger survey of hadronic and quark EoS, which
+will substantially change the onset of PT and the strength
+of PT. Post-merger dynamics are also affected by realistic
+external effects like magnetic field and neutrino cooling
+effects, which are not considered in the study.
+ACKNOWLEDGEMENT
+SH is grateful to David Radice and Spandan Sarma for
+their help with WhiskyTHC and its setup in HPC. SH
+thanks J´erˆome Novak and Atul Kedia for the help with
+Lorene and its EoS implementation. SH thanks Skund
+Tewari for the help with GW analysis. SC thanks Fer-
+nando Navarra for helpful discussions regarding smooth-
+ness of EoSs at the 19th xQCD conference. SC, SH, and
+RM thank IISERB for providing the facilities to com-
+plete this research work.
+SH and RM are grateful to
+the Science and Engineering Research Board (SERB),
+Govt. of India for monetary support in the form of the
+Core Research Grant (CRG/2022/000663). SC acknowl-
+edges the Prime Minister’s Research Fellowship (PMRF)
+scheme by the Ministry of Education Govt. of India, for
+a graduate fellowship. KKN would like to acknowledge
+the Department of Atomic Energy (DAE), Govt. of In-
+dia, for sponsoring the fellowship covered under the sub-
+project no. RIN4001-SPS (Basic research in Physical Sci-
+ences). The production simulations were performed at
+the KALINGA HPC at NISER. The test setup was com-
+pleted in the National Supercomputing Mission (NSM)
+resource ‘PARAM Ganga’ at IIT Roorkee, which is im-
+plemented by C-DAC and supported by the Ministry of
+Electronics and Information Technology (MeitY) and the
+Department of Science and Technology (DST), Govern-
+ment of India.
+This research work is done using the packages—
+WhiskyTHC [144–146], Einstein Toolkit [158, 159],
+Lorene [170, 171], NumPy [197], SciPy [198], Mat-
+plotlib [199], Kuibit [176], Jupyter [200].
+[1] E. S. Fraga, A. Kurkela, and A. Vuorinen, Interacting
+quark matter equation of state for compact stars, The
+Astrophysical Journal 781, L25 (2014).
+[2] K. B. Fadafan, J. C. Rojas, and N. Evans, Deconfined,
+massive quark phase at high density and compact stars:
+A holographic study, Phys. Rev. D 101, 126005 (2020).
+[3] V. Dexheimer, L. T. T. Soethe, J. Roark, R. O. Gomes,
+S. O. Kepler, and S. Schramm, Phase transitions in neu-
+tron stars, International Journal of Modern Physics E
+27, 1830008 (2018).
+[4] R. Somasundaram, I. Tews, and J. Margueron, Inves-
+tigating signatures of phase transitions in neutron-star
+cores, Phys. Rev. C 107, 025801 (2023).
+[5] L. Tolos, Dense hadronic matter in neutron stars, Acta
+Physica Polonica B 55, 1 (2024).
+[6] C. Providˆencia, T. Malik, M. B. Albino, and M. Ferreira,
+Relativistic description of the neutron star equation of
+state, in Nuclear Theory in the Age of Multimessenger
+Astronomy (CRC Press, 2024) p. 111–143.
+[7] F. Weber, Quark matter in neutron stars, Journal
+of Physics G: Nuclear and Particle Physics 25, R195
+(1999).
+[8] E. Annala, T. Gorda, A. Kurkela, J. N¨attil¨a, and
+A. Vuorinen, Evidence for quark-matter cores in mas-
+sive neutron stars, Nature Physics 16, 907–910 (2020).
+[9] N. Glendenning, Compact Stars: Nuclear Physics, Par-
+ticle Physics and General Relativity, Astronomy and As-
+trophysics Library (Springer New York, 2012).
+[10] H. T. Cromartie et al., Relativistic shapiro delay mea-
+surements of an extremely massive millisecond pulsar,
+Nature Astronomy 4, 72 (2020).
+[11] M. C. Miller et al., Psr j0030+0451 mass and radius
+from nicer data and implications for the properties of
+neutron star matter, The Astrophysical Journal Letters
+887, L24 (2019).
+[12] T. E. Riley et al., A nicer view of psr j0030+0451: Mil-
+lisecond pulsar parameter estimation, The Astrophysi-
+cal Journal 887, L21 (2019).
+[13] J. Antoniadis et al., A massive pulsar in a com-
+pact relativistic binary, Science 340, 1233232 (2013),
+https://www.science.org/doi/pdf/10.1126/science.1233232.
+[14] E. Fonseca et al., Refined mass and geometric measure-
+ments of the high-mass psr j0740+6620, The Astrophys-
+ical Journal Letters 915, L12 (2021).
+[15] M. C. Miller et al., The radius of psr j0740+6620 from
+nicer and xmm-newton data, The Astrophysical Journal
+Letters 918, L28 (2021).
+[16] T. E. Riley et al., A nicer view of the massive pulsar psr
+j0740+6620 informed by radio timing and xmm-newton
+spectroscopy, The Astrophysical Journal Letters 918,
+L27 (2021).
+[17] N. K. Glendenning, First-order phase transitions with
+more than one conserved charge: Consequences for neu-
+tron stars, Phys. Rev. D 46, 1274 (1992).
+[18] M. Alford, Color-superconducting quark matter, An-
+nual Review of Nuclear and Particle Science 51, 131
+(2001).
+[19] M. Alford, M. Braby, M. Paris, and S. Reddy, Hybrid
+stars that masquerade as neutron stars, The Astrophys-
+ical Journal 629, 969 (2005).
+[20] Beni´c,
+Sanjin,
+Blaschke,
+David,
+Alvarez-Castillo,
+David E., Fischer, Tobias, and Typel, Stefan, A new
+quark-hadron hybrid equation of state for astrophysics -
+i. high-mass twin compact stars, A&A 577, A40 (2015).
+[21] A. V. Olinto, On the conversion of neutron stars into
+strange stars, Physics Letters B 192, 71 (1987).
+13
+[22] A.
+Bhattacharyya,
+S.
+K.
+Ghosh,
+P.
+S.
+Joarder,
+R. Mallick, and S. Raha, Conversion of a neutron star
+to a strange star: A two-step process, Phys. Rev. C 74,
+065804 (2006).
+[23] A. Bhattacharyya,
+S. K. Ghosh,
+R. Mallick, and
+S. Raha, General relativistic effects on the conversion
+of nuclear to two-flavor quark matter in compact stars,
+Phys. Rev. C 76, 052801 (2007).
+[24] A. Drago, A. Lavagno, and I. Parenti, Burning of a
+hadronic star into a quark or a hybrid star, The As-
+trophysical Journal 659, 1519 (2007).
+[25] M. Baldo, M. Buballa, G. Burgio, F. Neumann, M. Oer-
+tel, and H.-J. Schulze, Neutron stars and the transition
+to color superconducting quark matter, Physics Letters
+B 562, 153 (2003).
+[26] D. Blaschke, F. Sandin, T. Kl¨ahn, and J. Berdermann,
+Sequential deconfinement of quark flavors in neutron
+stars, Phys. Rev. C 80, 065807 (2009).
+[27] V. A. Dexheimer and S. Schramm, Novel approach to
+modeling hybrid stars, Phys. Rev. C 81, 045201 (2010).
+[28] M. Orsaria, H. Rodrigues, F. Weber, and G. A. Con-
+trera, Quark deconfinement in high-mass neutron stars,
+Phys. Rev. C 89, 015806 (2014).
+[29] M. Ferreira, R. C. Pereira, and C. m. c. Providˆencia,
+Neutron stars with large quark cores, Phys. Rev. D 101,
+123030 (2020).
+[30] S. Han and M. Prakash, On the minimum radius of very
+massive neutron stars, The Astrophysical Journal 899,
+164 (2020).
+[31] S. Tewari, S. Chatterjee, D. Kumar, and R. Mallick,
+Analyzing the dense matter equation of states in the
+light of the compact object HESS J1731-347 (2024),
+arXiv:2410.20355 [astro-ph.HE].
+[32] D. Guha Roy, A. Venneti, T. Malik, S. Bhattacharya,
+and S. Banik, Bayesian evaluation of hadron-quark
+phase transition models through neutron star observ-
+ables in light of nuclear and astrophysics data, Physics
+Letters B 859, 139128 (2024).
+[33] P. Thakur, S. Chatterjee, K. K. Nath, and R. Mallick,
+Prospect of unraveling the first-order phase transition in
+neutron stars with f and p1 modes, Phys. Rev. D 110,
+103045 (2024), arXiv:2407.12601 [gr-qc].
+[34] H. Dimmelmeier, M. Bejger, P. Haensel, and J. L.
+Zdunik, Dynamic migration of rotating neutron stars
+due to a phase transition instability, Monthly Notices
+of the Royal Astronomical Society 396, 2269 (2009).
+[35] B. Franzon, R. O. Gomes, and S. Schramm, Effects of
+the quark-hadron phase transition on highly magnetized
+neutron stars, Monthly Notices of the Royal Astronom-
+ical Society 463, 571 (2016).
+[36] R. Prasad and R. Mallick, Dynamical phase transition
+in neutron stars, The Astrophysical Journal 859, 57
+(2018).
+[37] R. Prasad and R. Mallick, Gravitational waves from the
+phase transition of ns to qs, The Astrophysical Journal
+893, 151 (2020).
+[38] S. L. Liebling, C. Palenzuela, and L. Lehner, Effects of
+high density phase transitions on neutron star dynam-
+ics, Classical and Quantum Gravity 38, 115007 (2021).
+[39] S. Shashank, F. H. Nouri, and A. Gupta, f-mode oscil-
+lations of compact stars with realistic equations of state
+in dynamical spacetime, New Astronomy 104, 102067
+(2023).
+[40] P. L. Espino and V. Paschalidis, Fate of twin stars on
+the unstable branch: Implications for the formation of
+twin stars, Phys. Rev. D 105, 043014 (2022).
+[41] M. Naseri, G. Bozzola, and V. Paschalidis, Exploring
+pathways to forming twin stars, Phys. Rev. D 110,
+044037 (2024).
+[42] B. P. Abbott, R. Abbott, et al. (The LIGO Scientific
+Collaboration and the Virgo Collaboration), Gw170817:
+Measurements of neutron star radii and equation of
+state, Phys. Rev. Lett. 121, 161101 (2018).
+[43] B. P. Abbott et al. (LIGO Scientific Collaboration and
+Virgo Collaboration), Properties of the binary neutron
+star merger gw170817, Phys. Rev. X 9, 011001 (2019).
+[44] C. A. Raithel, F. ¨Ozel, and D. Psaltis, Tidal deforma-
+bility from gw170817 as a direct probe of the neutron
+star radius, The Astrophysical Journal Letters 857, L23
+(2018).
+[45] S. De, D. Finstad, J. M. Lattimer, D. A. Brown,
+E. Berger, and C. M. Biwer, Tidal deformabilities and
+radii of neutron stars from the observation of gw170817,
+Phys. Rev. Lett. 121, 091102 (2018).
+[46] N. Sarin and P. D. Lasky, The evolution of binary neu-
+tron star post-merger remnants: a review, General Rel-
+ativity and Gravitation 53, 59 (2021).
+[47] L. Baiotti and L. Rezzolla, Binary neutron star merg-
+ers: a review of einstein’s richest laboratory, Reports on
+Progress in Physics 80, 096901 (2017).
+[48] L. Baiotti, Gravitational waves from neutron star merg-
+ers and their relation to the nuclear equation of state,
+Progress in Particle and Nuclear Physics 109, 103714
+(2019).
+[49] D. Radice, S. Bernuzzi, and A. Perego, The dynamics
+of binary neutron star mergers and gw170817, Annual
+Review of Nuclear and Particle Science 70, 95 (2020).
+[50] T. Dietrich, T. Hinderer, and A. Samajdar, Interpreting
+binary neutron star mergers: describing the binary neu-
+tron star dynamics, modelling gravitational waveforms,
+and analyzing detections, General Relativity and Grav-
+itation 53, 27 (2021).
+[51] A. Bauswein, R. Oechslin, and H.-T. Janka, Discrimi-
+nating strange star mergers from neutron star mergers
+by gravitational-wave measurements, Phys. Rev. D 81,
+024012 (2010).
+[52] A. Bauswein and H.-T. Janka, Measuring neutron-star
+properties via gravitational waves from neutron-star
+mergers, Phys. Rev. Lett. 108, 011101 (2012).
+[53] C. Ecker, T. Gorda, A. Kurkela, and L. Rezzolla, Con-
+straining the equation of state in neutron-star cores via
+the long-ringdown signal, Nature Communications 16,
+1320 (2025).
+[54] C. A. Raithel and E. R. Most, Characterizing the break-
+down of quasi-universality in postmerger gravitational
+waves from binary neutron star mergers, The Astro-
+physical Journal Letters 933, L39 (2022).
+[55] M. Hanauske, K. Takami, L. Bovard, L. Rezzolla, J. A.
+Font, F. Galeazzi, and H. St¨ocker, Rotational proper-
+ties of hypermassive neutron stars from binary mergers,
+Phys. Rev. D 96, 043004 (2017).
+[56] L. Rezzolla and K. Takami, Gravitational-wave signal
+from binary neutron stars: A systematic analysis of the
+spectral properties, Phys. Rev. D 93, 124051 (2016).
+[57] K. Takami, L. Rezzolla, and L. Baiotti, Spectral prop-
+erties of the post-merger gravitational-wave signal from
+binary neutron stars, Phys. Rev. D 91, 064001 (2015).
+[58] K. Takami, L. Rezzolla, and L. Baiotti, Constraining the
+14
+equation of state of neutron stars from binary mergers,
+Phys. Rev. Lett. 113, 091104 (2014).
+[59] J. S. Read et al., Matter effects on binary neutron star
+waveforms, Phys. Rev. D 88, 044042 (2013).
+[60] S. D. Tootle, L. J. Papenfort, E. R. Most, and L. Rez-
+zolla, Quasi-universal behavior of the threshold mass
+in unequal-mass, spinning binary neutron star mergers,
+The Astrophysical Journal Letters 922, L19 (2021).
+[61] Y. Sekiguchi, K. Kiuchi, K. Kyutoku, and M. Shibata,
+Effects of hyperons in binary neutron star mergers,
+Phys. Rev. Lett. 107, 211101 (2011).
+[62] V. Vijayan, N. Rahman, A. Bauswein, G. Mart´ınez-
+Pinedo, and I. L. Arbina, Impact of pions on binary
+neutron star mergers, Phys. Rev. D 108, 023020 (2023).
+[63] A. Bauswein, H.-T. Janka, K. Hebeler, and A. Schwenk,
+Equation-of-state dependence of the gravitational-wave
+signal from the ring-down phase of neutron-star merg-
+ers, Phys. Rev. D 86, 063001 (2012).
+[64] A. Bauswein, N. Stergioulas, and H.-T. Janka, Reveal-
+ing the high-density equation of state through binary
+neutron star mergers, Phys. Rev. D 90, 023002 (2014).
+[65] A. Bauswein and N. Stergioulas, Unified picture of
+the post-merger dynamics and gravitational wave emis-
+sion in neutron star mergers, Phys. Rev. D 91, 124056
+(2015).
+[66] C. A. Raithel and E. R. Most, Tidal deformability dop-
+pelg¨anger: Implications of a low-density phase transi-
+tion in the neutron star equation of state, Phys. Rev. D
+108, 023010 (2023), arXiv:2208.04295 [astro-ph.HE].
+[67] E. R. Most and A. A. Philippov, Electromagnetic pre-
+cursor flares from the late inspiral of neutron star bina-
+ries, Monthly Notices of the Royal Astronomical Society
+515, 2710 (2022).
+[68] E. R. Most and A. A. Philippov, Electromagnetic pre-
+cursors to gravitational-wave events: Numerical simula-
+tions of flaring in pre-merger binary neutron star mag-
+netospheres, The Astrophysical Journal Letters 893, L6
+(2020).
+[69] E. R. Most and E. Quataert, Flares, jets, and quasiperi-
+odic outbursts from neutron star merger remnants, The
+Astrophysical Journal Letters 947, L15 (2023).
+[70] M. Hanauske et al., Neutron star mergers: Probing the
+eos of hot, dense matter by gravitational waves, Parti-
+cles 2, 44 (2019).
+[71] B. Giacomazzo, L. Rezzolla, and L. Baiotti, Accurate
+evolutions of inspiralling and magnetized neutron stars:
+Equal-mass binaries, Phys. Rev. D 83, 044014 (2011).
+[72] L. Rezzolla, B. Giacomazzo, L. Baiotti, J. Granot,
+C. Kouveliotou, and M. A. Aloy, The missing link:
+Merging neutron stars naturally produce jet-like struc-
+tures and can power short gamma-ray bursts, The As-
+trophysical Journal Letters 732, L6 (2011).
+[73] K. Kiuchi, K. Kyutoku, Y. Sekiguchi, M. Shibata, and
+T. Wada, High resolution numerical relativity simula-
+tions for the merger of binary magnetized neutron stars,
+Phys. Rev. D 90, 041502 (2014).
+[74] Y. Sekiguchi, K. Kiuchi, K. Kyutoku, and M. Shibata,
+Gravitational waves and neutrino emission from the
+merger of binary neutron stars, Phys. Rev. Lett. 107,
+051102 (2011).
+[75] K. Kiuchi, K. Kyutoku, Y. Sekiguchi, and M. Shi-
+bata, Global simulations of strongly magnetized rem-
+nant massive neutron stars formed in binary neutron
+star mergers, Phys. Rev. D 97, 124039 (2018).
+[76] F. Foucart, Monte Carlo closure for moment-based
+transport schemes in general relativistic radiation hy-
+drodynamic simulations, Monthly Notices of the Royal
+Astronomical Society 475, 4186 (2018).
+[77] F. Foucart, M. D. Duez, F. Hebert, L. E. Kidder, H. P.
+Pfeiffer, and M. A. Scheel, Monte-carlo neutrino trans-
+port in neutron star merger simulations, The Astrophys-
+ical Journal Letters 902, L27 (2020).
+[78] S. Blacker, H. Kochankovski, A. Bauswein, A. Ramos,
+and L. Tolos, Thermal behavior as indicator for hyper-
+ons in binary neutron star merger remnants, Phys. Rev.
+D 109, 043015 (2024).
+[79] S. Blacker, A. Bauswein, and S. Typel, Exploring ther-
+mal effects of the hadron-quark matter transition in neu-
+tron star mergers, Phys. Rev. D 108, 063032 (2023).
+[80] O. Just, V. Vijayan, Z. Xiong, S. Goriely, T. Soultanis,
+A. Bauswein, J. Guilet, H.-T. Janka, and G. Mart´ınez-
+Pinedo, End-to-end kilonova models of neutron star
+mergers with delayed black hole formation, The Astro-
+physical Journal Letters 951, L12 (2023).
+[81] H. Gieg, T. Dietrich, and M. Ujevic, Simulating binary
+neutron stars with hybrid equation of states: Gravita-
+tional waves, electromagnetic signatures and challenges
+for numerical relativity, Particles 2, 365 (2019).
+[82] K.
+Kiuchi,
+A.
+Reboul-Salze,
+M.
+Shibata,
+and
+Y. Sekiguchi, A large-scale magnetic field produced by
+a solar-like dynamo in binary neutron star mergers, Na-
+ture Astronomy 8, 298 (2024).
+[83] Y.-J. Huang et al., Merger and postmerger of binary
+neutron stars with a quark-hadron crossover equation
+of state, Phys. Rev. Lett. 129, 181101 (2022).
+[84] M.
+Hanauske
+et
+al.,
+Detecting
+the
+hadron-quark
+phase transition with gravitational waves, Universe 5,
+10.3390/universe5060156 (2019).
+[85] E.
+R.
+Most,
+L.
+J.
+Papenfort,
+V.
+Dexheimer,
+M. Hanauske, S. Schramm, H. St¨ocker, and L. Rezzolla,
+Signatures of quark-hadron phase transitions in general-
+relativistic neutron-star mergers, Phys. Rev. Lett. 122,
+061101 (2019).
+[86] E.
+R.
+Most,
+L.
+Jens
+Papenfort,
+V.
+Dexheimer,
+M. Hanauske, H. Stoecker, and L. Rezzolla, On the de-
+confinement phase transition in neutron-star mergers,
+The European Physical Journal A 56, 59 (2020).
+[87] L. R. Weih, M. Hanauske, and L. Rezzolla, Postmerger
+gravitational-wave signatures of phase transitions in bi-
+nary mergers, Phys. Rev. Lett. 124, 171103 (2020).
+[88] S.
+Tootle,
+C.
+Ecker,
+K.
+Topolski,
+T.
+Demircik,
+M. J¨arvinen, and L. Rezzolla, Quark formation and
+phenomenology in binary neutron-star mergers using V-
+QCD, SciPost Phys. 13, 109 (2022).
+[89] A. Kedia, H. I. Kim, I.-S. Suh, and G. J. Mathews,
+Binary neutron star mergers as a probe of quark-hadron
+crossover equations of state, Phys. Rev. D 106, 103027
+(2022).
+[90] A. Prakash et al., Signatures of deconfined quark phases
+in binary neutron star mergers, Phys. Rev. D 104,
+083029 (2021).
+[91] Y. Fujimoto,
+K. Fukushima,
+K. Hotokezaka, and
+K. Kyutoku, Gravitational wave signal for quark mat-
+ter with realistic phase transition, Phys. Rev. Lett. 130,
+091404 (2023).
+[92] S. Haque, R. Mallick, and S. K. Thakur, Effects of on-
+set of phase transition on binary neutron star mergers,
+Monthly Notices of the Royal Astronomical Society 527,
+15
+11575–11586 (2023).
+[93] M. Ujevic, H. Gieg, F. Schianchi, S. V. Chaurasia,
+I. Tews, and T. Dietrich, Reverse phase transitions in
+binary neutron-star systems with exotic-matter cores,
+Phys. Rev. D 107, 024025 (2023).
+[94] Y. Fujimoto,
+K. Fukushima,
+K. Hotokezaka, and
+K. Kyutoku, Signature of hadron-quark crossover in
+binary-neutron-star mergers, Phys. Rev. D 111, 063054
+(2025).
+[95] R. Oechslin, G. Poghosyan, and K. Ury¯u, Quark matter
+in neutron star mergers, Nuclear Physics A 718, 706
+(2003).
+[96] R. Oechslin, K. Ury¯u, G. Poghosyan, and F. K. Thiele-
+mann, The influence of quark matter at high densities
+on binary neutron star mergers, Monthly Notices of the
+Royal Astronomical Society 349, 1469 (2004).
+[97] R. Oechslin, S. Rosswog, and F.-K. Thielemann, Con-
+formally flat smoothed particle hydrodynamics applica-
+tion to neutron star mergers, Phys. Rev. D 65, 103005
+(2002).
+[98] A. Bauswein and S. Blacker, Impact of quark decon-
+finement in neutron star mergers and hybrid star merg-
+ers, The European Physical Journal Special Topics 229,
+3595 (2020).
+[99] S. Blacker et al., Constraining the onset density of the
+hadron-quark phase transition with gravitational-wave
+observations, Phys. Rev. D 102, 123023 (2020).
+[100] A. Bauswein,
+N.-U. F. Bastian,
+D. B. Blaschke,
+K. Chatziioannou, J. A. Clark, T. Fischer, and M. Oer-
+tel, Identifying a first-order phase transition in neutron-
+star mergers through gravitational waves, Phys. Rev.
+Lett. 122, 061102 (2019).
+[101] S. Blacker et al., Constraining the onset density of the
+hadron-quark phase transition with gravitational-wave
+observations, Phys. Rev. D 102, 123023 (2020).
+[102] R.
+Nandi
+and
+P.
+Char,
+Hybrid
+stars
+in
+the
+light of GW170817, Astrophys. J. 857, 12 (2018),
+arXiv:1712.08094 [astro-ph.HE].
+[103] R. Nandi, P. Char, and S. Pal, Constraining the rela-
+tivistic mean-field model equations of state with grav-
+itational wave observations, Phys. Rev. C 99, 052802
+(2019), arXiv:1809.07108 [astro-ph.HE].
+[104] R. Nandi and S. Pal, Finding quark content of neutron
+stars in light of GW170817, Eur. Phys. J. ST 230, 551
+(2021), arXiv:2008.10943 [astro-ph.HE].
+[105] R. Mallick, D. Kuzur, and R. Nandi, Semi-empirical
+relation
+to
+understand
+matter
+properties
+at
+neu-
+tron star interiors, Eur. Phys. J. C 82, 512 (2022),
+arXiv:2108.04565 [astro-ph.HE].
+[106] A. Kumar, V. B. Thapa, and M. Sinha, Hybrid stars
+are compatible with recent astrophysical observations,
+Phys. Rev. D 107, 063024 (2023).
+[107] J. J. Li, A. Sedrakian, and M. Alford, Relativistic hy-
+brid stars with sequential first-order phase transitions in
+light of multimessenger constraints, The Astrophysical
+Journal 944, 206 (2023).
+[108] G. A. Contrera, D. Blaschke, J. P. Carlomagno, A. G.
+Grunfeld, and S. Liebing, Quark-nuclear hybrid equa-
+tion of state for neutron stars under modern observa-
+tional constraints, Phys. Rev. C 105, 045808 (2022).
+[109] P. Qin, Z. Bai, S. Wang, C. Wang, and S.-x. Qin,
+Hadron-quark phase transition in neutron star by com-
+bining the relativistic brueckner-hartree-fock theory and
+dyson-schwinger equation approach, Phys. Rev. D 107,
+103009 (2023).
+[110] D. Sen,
+H. Gil, and C. H. Hyun, Hadron-quark
+phase transition in the neutron star with vector mit
+bag model and korea-ibs-daegu-skku functional, Fron-
+tiers in Astronomy and Space Sciences 11, 10.3389/fs-
+pas.2024.1421839 (2024).
+[111] L. Brandes and W. Weise, Constraints on phase transi-
+tions in neutron star matter, Symmetry 16, 111 (2024).
+[112] S. Han, M. A. A. Mamun, S. Lalit, C. Constantinou,
+and M. Prakash, Treating quarks within neutron stars,
+Phys. Rev. D 100, 103022 (2019).
+[113] I. A. Rather, A. Kumar, H. C. Das, M. Imran, A. A.
+Usmani, and S. K. Patra, Constraining bag constant for
+hybrid neutron stars, International Journal of Modern
+Physics E 29, 2050044 (2020).
+[114] C. Constantinou, T. Zhao, S. Han, and M. Prakash,
+Framework for phase transitions between the maxwell
+and gibbs constructions, Phys. Rev. D 107, 074013
+(2023).
+[115] K. Maslov et al., Hybrid equation of state with pasta
+phases, and third family of compact stars, Phys. Rev.
+C 100, 025802 (2019).
+[116] M. Ju, J. Hu, and H. Shen, Hadron-quark pasta phase in
+massive neutron stars, The Astrophysical Journal 923,
+250 (2021).
+[117] Dinh Thi, H., Carreau, T., Fantina, A. F., and Gul-
+minelli, F., Uncertainties in the pasta-phase properties
+of catalysed neutron stars, A&A 654, A114 (2021).
+[118] D. N. Voskresensky, M. Yasuhira, and T. Tatsumi,
+Charge screening at first order phase transitions and
+hadron quark mixed phase, Nucl. Phys. A 723, 291
+(2003), arXiv:nucl-th/0208067.
+[119] T. Tatsumi, M. Yasuhira, and D. Voskresensky, Hadron-
+quark mixed phase in neutron stars, Nuclear Physics A
+718, 359 (2003).
+[120] T. Endo, Charge screening effect on hadron-quark
+mixed phase in compact stars, in 29th Johns Hop-
+kins Workshop on Current Problems in Particle Theory:
+Strong Matter in the Heavens, edited by G. Domokos
+(2006) p. 19.1, arXiv:astro-ph/0601017 [astro-ph].
+[121] T. Noda, M.-a. Hashimoto, N. Yasutake, T. Maruyama,
+T. Tatsumi, and M. Fujimoto, Cooling of Compact
+Stars with Color Superconducting Phase in Quark-
+hadron Mixed Phase, Astrophys. J. 765, 1 (2013),
+arXiv:1109.1080 [astro-ph.SR].
+[122] N. Yasutake, R. Lastowiecki, S. Beni´c, D. Blaschke,
+T. Maruyama, and T. Tatsumi, Finite-size effects at
+the hadron-quark transition and heavy hybrid stars,
+Phys. Rev. C 89, 065803 (2014), arXiv:1403.7492 [astro-
+ph.HE].
+[123] A. Ayriyan and H. Grigorian, Model of the phase transi-
+tion mimicking the pasta phase in cold and dense quark-
+hadron matter, arXiv: High Energy Astrophysical Phe-
+nomena (2017).
+[124] V.
+Abgaryan,
+D.
+Alvarez-Castillo,
+A.
+Ayriyan,
+D. Blaschke, and H. Grigorian, Two Novel Approaches
+to the Hadron-Quark Mixed Phase in Compact Stars,
+Universe 4, 94 (2018), arXiv:1807.08034 [astro-ph.HE].
+[125] D. Blaschke and D. Alvarez-Castillo, A mixing inter-
+polation method to mimic pasta phases in compact
+star matter, The European Physical Journal A 56, 124
+(2020).
+[126] D. E. Alvarez-Castillo and D. B. Blaschke, High-mass
+twin stars with a multipolytrope equation of state, Phys.
+16
+Rev. C 96, 045809 (2017), arXiv:1703.02681 [nucl-th].
+[127] M. Shahrbaf, D. Blaschke, and S. Khanmohamadi,
+Mixed phase transition from hypernuclear matter to
+deconfined quark matter fulfilling mass-radius con-
+straints of neutron stars, J. Phys. G 47, 115201 (2020),
+arXiv:2004.14377 [nucl-th].
+[128] J. P. Pereira, M. Bejger, J. L. Zdunik, and P. Haensel,
+Differentiating between sharp and smoother phase tran-
+sitions in neutron stars, Phys. Rev. D 105, 123015
+(2022).
+[129] Z. F. Seidov, The Stability of a Star with a Phase
+Change in General Relativity Theory, sovast 15, 347
+(1971).
+[130] F. ¨Ozel, D. Psaltis, S. Ransom, P. Demorest, and M. Al-
+ford, The massive pulsar psr j1614-2230: Linking quan-
+tum chromodynamics, gamma-ray bursts, and gravita-
+tional wave astronomy, The Astrophysical Journal Let-
+ters 724, L199 (2010).
+[131] B. P. Abbott et al. (LIGO Scientific Collaboration and
+Virgo Collaboration), Gw170817: Observation of gravi-
+tational waves from a binary neutron star inspiral, Phys.
+Rev. Lett. 119, 161101 (2017).
+[132] E. Annala, T. Gorda, A. Kurkela, and A. Vuori-
+nen, Gravitational-wave constraints on the neutron-
+star-matter equation of state, Phys. Rev. Lett. 120,
+172703 (2018).
+[133] A. Bauswein, O. Just, H.-T. Janka, and N. Stergioulas,
+Neutron-star radius constraints from gw170817 and fu-
+ture detections, The Astrophysical Journal Letters 850,
+L34 (2017).
+[134] L. Rezzolla,
+E. R. Most, and L. R. Weih, Using
+gravitational-wave observations and quasi-universal re-
+lations to constrain the maximum mass of neutron stars,
+The Astrophysical Journal Letters 852, L25 (2018).
+[135] J. M. Lattimer, M. Prakash, D. Masak, and A. Yahil,
+Rapidly Rotating Pulsars and the Equation of State,
+Astrophys. J. 355, 241 (1990).
+[136] J. M. Lattimer and M. Prakash, Neutron star structure
+and the equation of state, The Astrophysical Journal
+550, 426 (2001).
+[137] L. Rezzolla and O. Zanotti, Relativistic Hydrodynamics
+(Oxford University Press, 2013).
+[138] J.
+S.
+Read,
+B.
+D.
+Lackey,
+B.
+J.
+Owen,
+and
+J. L. Friedman, Constraints on a phenomenologically
+parametrized neutron-star equation of state, Phys. Rev.
+D 79, 124032 (2009).
+[139] J. A. Font, J. M. Ibanez, A. Marquina, and J. M.
+Marti, Multidimensional relativistic hydrodynamics:
+Characteristic fields and modern high-resolution shock-
+capturing schemes, Astron. Astrophys. 282, 304 (1994).
+[140] H. T. Janka, T. Zwerger, and R. Moenchmeyer, Does
+artificial viscosity destroy prompt type-II supernova ex-
+plosions?, A&A 268, 360 (1993).
+[141] A. Bauswein, H.-T. Janka, and R. Oechslin, Testing ap-
+proximations of thermal effects in neutron star merger
+simulations, Phys. Rev. D 82, 084043 (2010).
+[142] C. A. Raithel, V. Paschalidis, and F. ¨Ozel, Realistic
+finite-temperature effects in neutron star merger simu-
+lations, Phys. Rev. D 104, 063016 (2021).
+[143] A. Figura, J.-J. Lu, G. F. Burgio, Z.-H. Li, and H.-J.
+Schulze, Hybrid equation of state approach in binary
+neutron-star merger simulations, Phys. Rev. D 102,
+043006 (2020).
+[144] Radice, D. and Rezzolla, L., Thc:
+a new high-order
+finite-difference high-resolution shock-capturing code
+for special-relativistic hydrodynamics, A&A 547, A26
+(2012).
+[145] D. Radice, L. Rezzolla, and F. Galeazzi, Beyond second-
+order convergence in simulations of binary neutron stars
+in full general relativity, Monthly Notices of the Royal
+Astronomical Society: Letters 437, L46 (2013).
+[146] D. Radice, L. Rezzolla, and F. Galeazzi, High-order fully
+general-relativistic hydrodynamics:
+new approaches
+and tests, Classical and Quantum Gravity 31, 075012
+(2014).
+[147] F. Banyuls, J. A. Font, J. M. Ib´a˜nez, J. M. Mart´ı, and
+J. A. Miralles, Numerical 3 + 1 general relativistic hy-
+drodynamics: A local characteristic approach, The As-
+trophysical Journal 476, 221 (1997).
+[148] A. Kurganov and E. Tadmor, New high-resolution cen-
+tral schemes for nonlinear conservation laws and con-
+vection–diffusion equations, Journal of Computational
+Physics 160, 241 (2000).
+[149] B. Einfeldt, On godunov-type methods for gas dy-
+namics, SIAM Journal on Numerical Analysis 25, 294
+(1988).
+[150] A. Suresh and H. T. Huynh, Accurate Monotonicity-
+Preserving Schemes with Runge Kutta Time Stepping,
+Journal of Computational Physics 136, 83 (1997).
+[151] A. Mignone, P. Tzeferacos, and G. Bodo, High-order
+conservative finite difference glm–mhd schemes for cell-
+centered mhd, Journal of Computational Physics 229,
+5896 (2010).
+[152] A. Harten, P. D. Lax, and B. v. Leer, On upstream
+differencing and godunov-type schemes for hyperbolic
+conservation laws, SIAM Review 25, 35 (1983).
+[153] B. Einfeldt, On godunov-type methods for gas dy-
+namics, SIAM Journal on Numerical Analysis 25, 294
+(1988).
+[154] S. Bernuzzi and D. Hilditch, Constraint violation in free
+evolution schemes: Comparing the bssnok formulation
+with a conformal decomposition of the z4 formulation,
+Phys. Rev. D 81, 084003 (2010).
+[155] D. Hilditch,
+S. Bernuzzi,
+M. Thierfelder,
+Z. Cao,
+W. Tichy, and B. Br¨ugmann, Compact binary evolu-
+tions with the z4c formulation, Phys. Rev. D 88, 084057
+(2013).
+[156] D. Pollney, C. Reisswig, E. Schnetter, N. Dorband, and
+P. Diener, High accuracy binary black hole simulations
+with an extended wave zone, Phys. Rev. D 83, 044045
+(2011).
+[157] C. Reisswig, R. Haas, C. D. Ott, E. Abdikamalov,
+P.
+M¨osta,
+D.
+Pollney,
+and
+E.
+Schnetter,
+Three-
+dimensional general-relativistic hydrodynamic simula-
+tions of binary neutron star coalescence and stellar col-
+lapse with multipatch grids, Phys. Rev. D 87, 064023
+(2013).
+[158] F. L¨offler et al., The einstein toolkit: a community com-
+putational infrastructure for relativistic astrophysics,
+Classical and Quantum Gravity 29, 115001 (2012).
+[159] Einstein toolkit:
+open software for relativistic astro-
+physics, http://einsteintoolkit.org/.
+[160] T. Goodale et al., The cactus framework and toolkit:
+Design and applications, in High Performance Com-
+puting for Computational Science — VECPAR 2002
+(Springer Berlin Heidelberg, 2003).
+[161] Cactus
+computational
+toolkit,
+http://cactuscode.
+org/.
+17
+[162] E. Schnetter, P. Diener, E. N. Dorband, and M. Tiglio,
+A multi-block infrastructure for three-dimensional time-
+dependent numerical relativity, Classical and Quantum
+Gravity 23, S553 (2006).
+[163] Carpet:
+Adaptive mesh refinement for the Cactus
+framework.
+[164] E. Schnetter, S. H. Hawley, and I. Hawke, Evolutions
+in 3d numerical relativity using fixed mesh refinement,
+Classical and Quantum Gravity 21, 1465 (2004).
+[165] H.-O. Kreiss, Methods for the approximate solution of
+time dependent problems (1973).
+[166] S. Gottlieb, D. I. Ketcheson, and C.-W. Shu, High order
+strong stability preserving time discretizations, Journal
+of Scientific Computing 38, 251 (2009).
+[167] R. De Pietri, A. Feo, F. Maione, and F. L¨offler, Model-
+ing equal and unequal mass binary neutron star mergers
+using public codes, Phys. Rev. D 93, 064047 (2016).
+[168] S. Bernuzzi, D. Radice, C. D. Ott, L. F. Roberts,
+P. M¨osta, and F. Galeazzi, How loud are neutron star
+mergers?, Phys. Rev. D 94, 024023 (2016).
+[169] M. Hanauske, L. R. Weih, H. St¨ocker, and L. Rezzolla,
+Metastable hypermassive hybrid stars as neutron-star
+merger remnants, The European Physical Journal Spe-
+cial Topics 230, 543 (2021).
+[170] Lorene:
+Langage objet pour la relativit´e num´erique,
+https://lorene.obspm.fr/.
+[171] E. Gourgoulhon, P. Grandcl´ement, K. Taniguchi, J.-A.
+Marck, and S. Bonazzola, Quasiequilibrium sequences
+of synchronized and irrotational binary neutron stars in
+general relativity: Method and tests, Phys. Rev. D 63,
+064029 (2001).
+[172] J. W. York, Conformal “thin-sandwich” data for the
+initial-value problem of general relativity, Phys. Rev.
+Lett. 82, 1350 (1999).
+[173] E. Newman and R. Penrose, Errata: An approach to
+gravitational radiation by a method of spin coefficients,
+Journal of Mathematical Physics 4, 998 (1963).
+[174] S. A. Teukolsky, Perturbations of a Rotating Black Hole.
+I. Fundamental Equations for Gravitational, Electro-
+magnetic, and Neutrino-Field Perturbations, The As-
+trophysical Journal 185, 635 (1973).
+[175] J. N. Goldberg, A. J. Macfarlane, E. T. Newman,
+F. Rohrlich, and E. C. G. Sudarshan, Spin-s spheri-
+cal harmonics, Journal of Mathematical Physics 8, 2155
+(1967).
+[176] G. Bozzola, kuibit: Analyzing einstein toolkit simula-
+tions with python, Journal of Open Source Software 6,
+3099 (2021).
+[177] Kuibit, https://sbozzolo.github.io/kuibit/.
+[178] N. K. Glendenning, Compact Stars (Springer New York,
+NY, 1997).
+[179] J. Thornburg, A fast apparent horizon finder for three-
+dimensional cartesian grids in numerical relativity*,
+Classical and Quantum Gravity 21, 743 (2003).
+[180] C. Palenzuela, S. L. Liebling, D. Neilsen, L. Lehner,
+O. L. Caballero, E. O’Connor, and M. Anderson, Effects
+of the microphysical equation of state in the mergers of
+magnetized neutron stars with neutrino cooling, Phys.
+Rev. D 92, 044045 (2015).
+[181] M. Anderson et al., Magnetized neutron-star mergers
+and gravitational-wave signals, Phys. Rev. Lett. 100,
+191101 (2008).
+[182] A. Buikema et al., Sensitivity and performance of the
+advanced ligo detectors in the third observing run, Phys.
+Rev. D 102, 062003 (2020).
+[183] S. Hild, , et al., Sensitivity studies for third-generation
+gravitational wave observatories, Classical and Quan-
+tum Gravity 28, 094013 (2011).
+[184] A. Bauswein, S. Blacker, G. Lioutas, T. Soultanis,
+V. Vijayan, and N. Stergioulas, Systematics of prompt
+black-hole formation in neutron star mergers, Phys.
+Rev. D 103, 123004 (2021).
+[185] A. Bauswein et al., Equation of state constraints from
+the threshold binary mass for prompt collapse of neu-
+tron star mergers, Phys. Rev. Lett. 125, 141103 (2020).
+[186] K. Hotokezaka, K. Kyutoku, H. Okawa, M. Shibata, and
+K. Kiuchi, Binary neutron star mergers: Dependence on
+the nuclear equation of state, Phys. Rev. D 83, 124008
+(2011).
+[187] S. K¨oppel, L. Bovard, and L. Rezzolla, A general-
+relativistic determination of the threshold mass to
+prompt collapse in binary neutron star mergers, The
+Astrophysical Journal Letters 872, L16 (2019).
+[188] A. Bauswein, T. W. Baumgarte, and H.-T. Janka,
+Prompt merger collapse and the maximum mass of neu-
+tron stars, Phys. Rev. Lett. 111, 131101 (2013).
+[189] A. Murguia-Berthier et al., A neutron star binary
+merger model for gw170817/grb 170817a/sss17a, The
+Astrophysical Journal Letters 848, L34 (2017).
+[190] M. Agathos et al., Inferring prompt black-hole forma-
+tion in neutron star mergers from gravitational-wave
+data, Phys. Rev. D 101, 044006 (2020).
+[191] L. Rezzolla,
+E. R. Most, and L. R. Weih, Using
+gravitational-wave observations and quasi-universal re-
+lations to constrain the maximum mass of neutron stars,
+The Astrophysical Journal 852, L25 (2018).
+[192] L. Piro et al., A long-lived neutron star merger rem-
+nant in gw170817: constraints and clues from x-ray ob-
+servations, Monthly Notices of the Royal Astronomical
+Society 483, 1912 (2018).
+[193] R. Gill, A. Nathanail, and L. Rezzolla, When did the
+remnant of gw170817 collapse to a black hole?, The As-
+trophysical Journal 876, 139 (2019).
+[194] B. Margalit and B. D. Metzger, Constraining the maxi-
+mum mass of neutron stars from multi-messenger obser-
+vations of gw170817, The Astrophysical Journal Letters
+850, L19 (2017).
+[195] Y.-W. Yu, L.-D. Liu, and Z.-G. Dai, A long-lived rem-
+nant neutron star after gw170817 inferred from its as-
+sociated kilonova, The Astrophysical Journal 861, 114
+(2018).
+[196] S. Ai, H. Gao, Z.-G. Dai, X.-F. Wu, A. Li, B. Zhang,
+and M.-Z. Li, The allowed parameter space of a long-
+lived neutron star as the merger remnant of gw170817,
+The Astrophysical Journal 860, 57 (2018).
+[197] C. R. Harris et al., Array programming with NumPy,
+Nature 585, 357 (2020).
+[198] P. Virtanen et al., SciPy 1.0: Fundamental Algorithms
+for Scientific Computing in Python, Nature Methods
+17, 261 (2020).
+[199] J. D. Hunter, Matplotlib: A 2d graphics environment,
+Computing in Science & Engineering 9, 90 (2007).
+[200] T. Kluyver et al., Jupyter notebooks – a publishing
+format for reproducible computational workflows, in
+Positioning and Power in Academic Publishing: Play-
+ers, Agents and Agendas, edited by F. Loizides and
+B. Schmidt (IOS Press, 2016) pp. 87 – 90.

@@ -1,0 +1,283 @@
+                                                                  Optics & Laser Technology 198 (2026) 114917
+
+
+                                                                    Contents lists available at ScienceDirect
+
+
+                                                             Optics and Laser Technology
+                                                         journal homepage: www.elsevier.com/locate/optlastec
+
+
+Full length article
+
+Synergistic mechanism of thermal accumulation and shielding effects in
+burst-mode femtosecond laser ablation of SiC
+Guangxian Li a , Qijian Zhu a , Ruiguang Fan a , Luyang Ding a, Yu Long a , Lili Yuan a,b,* ,
+Wei Wei a,*
+a
+    School of Mechanical Engineering, Guangxi University, Nanning 530004, China
+b
+    Guangxi Key Laboratory of International Join for China-ASEAN Comprehensive Transportation, Nanning University, Nanning, Guangxi 530000, China
+
+
+
+
+A R T I C L E I N F O                                      A B S T R A C T
+
+Keywords:                                                  Femtosecond laser ablation (FLA) offers distinct advantages for high-performance machining, such as control­
+FLA                                                        lable energy input and extremely high peak power. To further enhance its capabilities for processing ultra-hard
+Burstmode                                                  materials, burst-mode FLA has emerged as a prominent research focus, which improves machining efficiency and
+MRR
+                                                           limits thermal defects. This paper comprehensively investigates the machining of SiC via ultraviolet FLA in MHz
+TTM
+Shieldingeffect
+                                                           burst mode. Temperature fields based on the two-temperature model were simulated, which investigated the
+                                                           electron-lattice thermal coupling disparities under varying sub-pulse numbers. The mechanism of how thermal
+                                                           accumulation synergy mechanism in burst-mode enhances was revealed. It was found that low-energy and multi-
+                                                           sub-pulse output strategy of burst-mode FLA induces sustained residual thermal accumulation in lattice, thereby
+                                                           enhancing energy utilization efficiency. Material removal mechanisms exhibit diverse pathways with dynamic
+                                                           sub-pulse energies. Furthermore, this study establishes the correlation between the decline in MRR under high
+                                                           laser repetition rates and the shielding effect through discrete wavelet transform time–frequency analysis of
+                                                           acoustic emission signals. These results demonstrate that precise energy modulation of sub-pulses in burst-mode
+                                                           FLA is critical for the improvement of surface finish and machining efficiency, providing significant guidance for
+                                                           future applications achieving high-quality and high-efficiency micromachining of SiC.
+
+
+
+
+1. Introduction                                                                                wafers.
+                                                                                                   Although ultrafast laser processing has achieved significant ad­
+    Silicon carbide (SiC) is widely used in the manufacturing of turbine                       vancements, the high peak energy and microsecond pulse intervals
+blades and bearings for aerospace engines [1]. However, high hardness                          cause low energy deposition efficiency and induce relatively substantial
+and brittleness impose significant challenges on conventional                                  thermal damage [7]. Recently, ultrafast laser burst mode is emerging as
+machining, such as rapid tool wear, chipping, and subsurface micro­                            a novel pulse configuration, which utilizes controlled optical switching
+cracks [2]. Long-pulse lasers enable non-contact machining, but are still                      to select multiple high-frequency pulses synchronized with repetition
+limited by significant thermal damage and insufficient peak power                              frequency. Burst mode ablation achieves higher MRR by reducing in­
+density [3]. With the advancement of ultrafast laser technology, pico­                         dividual pulse peak intensity and increasing total pulse duration. Yang
+second and femtosecond laser processing leverages ultrashort pulse                             et al. [8] conducted drilled holes with MHz, GHz, and BiBurst modes. It
+duration, which significantly reduces the heat-affected zone (HAZ),                            was demonstrated that both BiBurst and MHz burst modes achieved
+meanwhile achieves high machining precision and superior repeat­                               higher MRR, simultaneously reducing surface roughness. Mir et al. [9]
+ability [4]. For example, Amsellem et al. [5] achieved high-precision                          compared the performance of the multi-pulse mode and the BiBurst
+material removal on SiC using a fiber-based picosecond laser, attain­                          mode. It is found that the MRR of BiBurst mode was ten times higher
+ing surface roughness (Sa) of merely 1.6 ± 0.3 μm and material removal                         than that of the multi-pulse mode, and the MRR increased with the in­
+rate (MRR) of 2 mm3/min. Yang et al. [6] proposed a stealth dicing                             crease in sub-pulses number. Fang et al. [10] proposed a hybrid pro­
+technique based on ultrafast lasers, which successfully diced 508 μm SiC                       cessing strategy: rough milling with single-pulse mode and fine milling
+
+
+
+    * Corresponding authors at: School of Mechanical Engineering, Guangxi University, Nanning 530004, China.
+      E-mail addresses: yuanlili@unn.edu.cn (L. Yuan), weiwei@gxu.edu.cn (W. Wei).
+
+https://doi.org/10.1016/j.optlastec.2026.114917
+Received 17 October 2025; Received in revised form 10 January 2026; Accepted 5 February 2026
+Available online 12 February 2026
+0030-3992/© 2026 Elsevier Ltd. All rights are reserved, including those for text and data mining, AI training, and similar technologies.
+G. Li et al.                                                                                                          Optics and Laser Technology 198 (2026) 114917
+
+
+with burst mode. The hybrid strategy reduced the surface roughness by              prediction model for the ablation threshold of substrate-gold film
+10.69% and increased the processing efficiency by 49.91% [11]. How­                through the multi-scale coupling of TTM and FEM, with the error less
+ever, research found that MRR under the burst mode was negatively                  than 4.92%. The reviewed studies have laid a theoretical basis, however,
+correlated with surface roughness, and the degree of this negative cor­            research gaps persist in energy coupling dynamics in the femtosecond
+relation varied with different materials [12]. Mur et al. [13] investigated        scale: lattice energy coupling remains unquantified in burst-mode FLA;
+the ablation mechanism of THz burst mode, and found that increasing                the oversimplifications of electron-lattice relaxation in conventional
+the duration of the pulse train reduced the MRR, and caused severe                 TTM exhibit obvious errors; cross-scale simulations fail to bridge the
+thermal damage. MHz burst-mode laser processing can be applied un­                 relationship between micromorphology and femtosecond energy trans­
+derwater. With water or other liquid as the intermediate, the synergistic          fer. These limitations considerably constrain mechanistic investigation
+effects of high-frequency energy deposition, rapid cooling, and intense            of burst-mode FLA based on TTM. Therefore, establishing a dynamic
+shockwaves generated by suppressed plasma expansion, exhibit signif­               electron-lattice coupling simulation is critical for elucidating the phys­
+icantly enhanced comprehensive processing performance [14 15].                     ical principles in the burst-mode FLA.
+    Above studies primarily focuses on the characterization of MRR and                 Therefore, this study aims to systematically investigate the dynamic
+surface finish. Some studies explore the fundamental ablation mecha­               correlation between laser parameters and machining efficiency during
+nisms. MHz burst mode primarily achieves material removal through the              femtosecond laser burst ablation of SiC, while elucidating the theoretical
+molten phase transition dominated by the thermal accumulation,                     relationships among parameters, plasma shielding effects, and material
+whereas GHz burst mode mainly relies on a non-thermal phase explo­                 removal efficiency. To reveal the intrinsic mechanisms on the laser-SiC
+sion. The fundamental distinction on the removal mechanisms stems                  interactions at femtosecond temporal scale, a multi-scale theoretical
+from the difference of orders-of-magnitude in sub-pulse time interval,             model was developed, which coupled electron-lattice temperature dy­
+which directly determines the energy deposition mechanisms, heat                   namics with micron-scale thermal accumulation. Furthermore, based on
+diffusion processes, and material response behaviors [16]. Gaudiuso                surface quality analysis of ablation grooves and discrete wavelet trans­
+et al. [17] revealed the influence of inter-sub pulse intervals on energy          form (DWT) time–frequency characterization of acoustic emission sig­
+deposition in burst mode. It was found that, within the range of 2 to 4            nals. Also, the shielding intensity was characterized by stress wave
+sub-pulses, larger intervals (1.5–3 ps) required higher average energy             intensity and relevant theoretical models. The findings of this study
+for material ablation. Metzner et al.[18] studied the burst mode lasers            provide theoretical guidance for the high-efficiency and high-precision
+processing of quartz and found that the accumulation of residual heat              processing of SiC and establish a foundational framework for
+led to ionization in the interaction area, which in turn increased the             advancing burst mode ablation.
+density of free electrons. This is the main reason for the significant
+improvement of MRR in burst mode. Lickschat et al. [19] further                    2. Experimental setup
+demonstrated that the first four sub-pulses in the pulse envelope caused
+plasma shielding effect, while the last four sub-pulses promoted the                   The workpieces are 6H-SiC ceramic material produced by Kaihongfei
+significant increase in MRR through thermal accumulation and plasma-               Electronics Co., Ltd (Fig. 1). Before ablation tests, the SiC surface was
+assisted effects. Metzner et al. [20] developed a theoretical model                polished into mirror with Ra = 0.15 μm. After polishing, sintering crack
+quantifying material removal dynamics and thermal accumulation of                  sand aids on the raw workpiece were decreased significantly. The
+burst-mode. Heat accumulation stimulated the formation of a molten                 average height difference within the red-boxed region was 1.7 μm,
+film, and the interaction between molten film and vaporized workpiece              determined from a 9-line contour profile analysis. Then, samples were
+reduced surface roughness. Also, MHz mode improved MRR through                     processed via ultrasonic cleaning for 15 min to thoroughly remove
+thermal accumulation, while GHz mode relied on the plasma shielding                surface contaminants, ensuring accuracy and reliability. Ablation tests
+effect to influence the ablation process [21]. Le et al. [22] proposed that,       were implemented using a FemtoYL-40 fs laser system (AnYang Laser
+in the MHz burst mode, the energy flux of the sub-pulses approaches the            Co.), which integrates an HL-FSDD-20 fiber laser source and a three-axis
+optimal level flux, thereby significantly improving the MRR. However,              precision working table. The fiber laser is an infrared Gaussian beam
+the specific relationship between optimal flux and material ablation               with 1035.5 nm wavelength, enabling effective material removal of
+threshold requires further investigation. Kotaro Obata [23] argued that            third-generation semiconductors with a wide bandgap (3.26 eV) [28].
+burst mode reduced intensity of each sub-pulse by distributing the en­             The pulse duration is 300 fs, the M2 factor is 1.2, the radius of beam
+ergy among multiple sub-pulses, avoiding air ionization caused by high             focus is 12.5 μm, and the Railey length is 0.524 mm. In this study, the
+energy density, and thus achieving high efficiency and high quality.               focal length was optimized through pit-ablation mechanism: focus the
+Although above studies reveal the complex ablation mechanisms of                   beam on workpiece, and adjust the focal length to generate the pits with
+burst mode from different aspects, the underlying physical principles              the largest depth. The optimal focal length remained fixed for all sub­
+have not yet been systematically elucidated, necessitating the estab­              sequent experiments (Table 1).
+lishment of a rigorous validation framework for in-depth investigation.                A sequential optical path was implemented for beam conditioning.
+    While existing studies reveal the complex ablation mechanisms of               Collimating lens transformed the beam into parallel, which reduced
+burst mode, the underlying physical principles still need a systematic             divergence and enabled precise control over the final spot size. Then, a
+validation framework. Recently, researchers have investigated the two-             high-NA focusing lens concentrated the energy into a micron-scale spot
+temperature model (TTM) in the simulation of femtosecond laser pro­                on the workpiece surface, achieving the high power density required for
+cessing, including non-equilibrium energy absorption, electron-lattice             precise ablation (Fig. 2a). Fig. 2b illustrates the switch from multi-pulses
+energy relaxation, and phase transition. Allahyari et al. [24] employed            mode to Burst mode. An individual pulse envelope is modulated into
+a coupled model consisting of the electron excitation equation, Max­               multiple sub-pulses via intracavity optical devices, and N within each
+well's equations, TTM, and incompressible Navier-Stokes equation,                  envelope was adjustable from 1 to 10, with the fixed interval of 25 ns
+which revealed the multi-pulse interaction mechanism of the evolution              between the two consecutive sub-pulses. In the Burst mode, the energy
+of nano-ripple structures on Si surfaces. Wang et al. [25] developed a             of a single pulse envelope Ep was measured by a power meter and
+two-dimensional TTM based on phase explosion mechanisms, simu­                     calculated as follows [29]:
+lating the distinct ablation morphologies induced by single-pulse versus
+                                                                                   Ep = P/ffrequent                                                            (1)
+multi-pulse picosecond laser interactions with stainless steel. Fan et al.
+[26] developed a joint model of TTM and finite element model, simu­
+                                                                                   where ffrequent is the frequency of pulse envelope, which is the pulse
+lating the ablation of four types of PCD materials, with a maximum
+                                                                                   frequency in conventional multi-pulse mode. As for the energy of a
+relative error of no more than 6.07%. Zhou et al. [27] established a
+
+                                                                               2
+G. Li et al.                                                                                                                    Optics and Laser Technology 198 (2026) 114917
+
+
+
+
+                             Fig. 1. Microscopic characterization of SiC: (a) optical morphology; (b) micromorphology; (c) surface roughness.
+
+
+                                                                                         the laser source, with the low powers were selected in the range of
+                Table 1
+                                                                                         6.44–7.97 W and the high powers were 19.4–25.56 W. Two envelope
+                Relevant parameters of the fs laser processing.
+                                                                                         repetition rates were selected: 0.2 and 1 MHz, which has distinct
+                 Parameter                                    Value                      shielding effects that were found in our previous study[31]. At 1 MHz,
+                 Wavelength                                   1035.5 nm                  three powers sets were added, to further analyze the coupled effects of
+                 Pulse width                                  300 fs                     power and frequency on machining efficiency. The scan speed was fixed
+                 radius of focus                              12.5 μm                    at 10 mm/s. Detailed processing parameters are listed in Table 2.
+                 Beam quality M2                              ＜1.2
+                 Rayleigh Range ZR                            0.524 mm
+                                                                                             This study uses a quantitative method for characterizing plasma
+                                                                                         shielding effects based on acoustic emission (AE) sensing. When laser
+                                                                                         pulses interact with the workpiece, the recoil force induces complex
+single sub-pulse Esub, assuming that the energy is evenly allocated into                 stress waves and spreads within the materials (Fig. 3a). As shown in
+each sub-pulse [11], Esub can be quantified with the following equation:                 Fig. 3b, an acoustic emission (AE) monitoring platform was developed: a
+                                                                                         Fuji piezoelectric AE sensor was positioned within 5 mm of the pro­
+Esub = Ep /N                                                                   (2)
+                                                                                         cessing zone, and the built-in piezoelectric transducer converted vibra­
+where N the number of sub-pulses within each pulse envelope.                             tional signals into electrical signals; AE signals were amplified by a
+   In primary, ablation tests were conducted to measure the saturated                    PXPA3 preamplifier with the gain of 40 dB; an NI PXI-5105 digitizer
+ablation threshold of SiC (ISiC = 3.2 J/cm2) using the linewidth pre­
+diction model [30]. Based on this threshold, laser powers in the exper­                  Table 2
+iments were incrementally increased according to Eq. (3):                                Design of experimental parameters.
+
+       Com P                                                                              No.    sub-         laser power (W)                 Scanning        Repetition
+I0 =                                                                           (3)               pulses                                       speed (mm/      rate (MHz)
+       f π r2                                                                                                                                 s)
+
+where f denotes the repetition rate of laser pulse envelope; Com (=2 in                   1      1,3,5,7,10   6.44,8.4,12.8,15.3,17.3,19.4    10              0.2
+                                                                                          2      1,3,5,7,10   7.97,10.27,12.6,15.44,18.04,    10              1
+this study) is the compensation factor for Gaussian pulsed laser beams; r
+                                                                                                              20.4,22.52,24.84,26.56
+is the laser spot radius. Due to the limitation on output and precision of
+
+
+
+
+                              Fig. 2. (a) Schematic diagram of the experimental setup; (b) Two working modes of the ultrafast laser system.
+
+                                                                                     3
+G. Li et al.                                                                                                                                 Optics and Laser Technology 198 (2026) 114917
+
+
+
+
+                         Fig. 3. (a) Mechanism of acoustic emission signal generation; (b) Platform setup of acoustic emission acquisition system.
+
+
+modulated the amplified signals. This study employs discrete wavelet                                         (                                           )
+transform (DWT) for denoising the raw AE signals.                                                                       ( t − tp − (T1 − 1)△T)2
+                                                                                         T(t) = Aexp             − 4ln2                                                               (8)
+                                                                                                                                     t2p
+3. The modeling of ablation processes
+                                                                                         where T1 is the sequential order of sub-pulses within the pulse envelope,
+   This study implemented a multiphysics-coupled simulation via the                      ΔT is the interval between the sub-pulses, and tp is the duration of the
+Heat Transfer Module in COMSOL Multiphysics, to reveal the material                      laser pulse. According to Drude and Fresnel models, the laser absorp­
+removal mechanism in burst mode FLA. Typically, TTM is used to solve                     tivity (A) of SiC quantifies the proportion of photon energy absorbed
+the heat transfer among photons, electrons, and lattice:                                 from laser pulses [32]:
+
+           dTe                                         dTl                               A = 1 − Rd                                                                                   (9)
+Ce (Te )       = ∇⋅[Ke ∇Te ] − G(Te − Tl ) + S(r, t)Cl
+            dt                                         dt
+                                                                                         Fresnel equations calculate reflectances Rd for s-polarized and p-polar­
+               = ∇⋅[Kl ∇Tl ] + G(Te − Tl )                                     (5)
+                                                                                         ized light. When the beam is vertically omitted to the surface, Rd can be
+where C, K and T are heat capacity, thermal conductivity, and temper­                    simplified as:
+ature; e and l stand for electron and lattice respectively. G is the electron-                  (n − 1)2 + k2
+lattice coupling coefficient governing the energy exchange rate between                  Rd =                                                                                       (10)
+                                                                                                (n + 1)2 + k2
+subsystems. Typically, G is the function of temperature. While, the dy­
+namic G could exponentially increase the computational complexity of                     where n and k are real and imaginary parts of the complex refractive
+simulation and cause convergence of calculation. By systematically                       index, which are determined from the real and imaginary components of
+reviewing G in the literature, and ultimately adopted the fixed value to                 the complex dielectric function:
+stabilize the simulation. S (r,t) is the laser-induced heat source, explicitly               √(                                     ̅
+                                                                                                ̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅
+defined with spatiotemporal distribution. Thermal properties of SiC are                      √
+                                                                                             √ ∊ + √̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅              ̅)
+                                                                                                                     2         2
+                                                                                             √ 1                  ∊  1  +    ∊ 2
+detailed in Table 3.                                                                     n=                                                              (11)
+    The heat source of Gaussian laser beam is expressed as the following                                         2
+equation:                                                                                      ̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅
+                                                                                              √(                                         ̅
+                                                                                              √
+                                                                                              √ − ∊ + √̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅               ̅)
+                                                                                                                          2         2
+Qsource = S(x)T(t)coeff(y)As I0                                                (6)            √           1            ∊  1  +    ∊ 2
+                                                                                         k=                                                                                         (12)
+                                                                                                                     2
+where coeff(y) is the depth-dependent coefficient; As is the wavelength-
+dependent absorption coefficient; I0 denotes the peak power density. In                  where ∊1 is real dielectric constant, ∊2 is imaginary dielectric constant.
+the heat transfer module, the heat source requires a segmented function                  When the lattice temperature reaches the material's ablation threshold,
+to control pulse sequencing. S(x) represents the radial Gaussian distri­                 the geometric deformation physics interface defines the thermal subli­
+bution governing the exponential decay of beam energy along the radial                   mation deformation of SiC surface according to the surface-normal mesh
+direction (Eq. (7), and T(t) modulate pulse sequence that precisely                      velocity v(t):
+regulates the periodicity of laser pulse (Eq. (8):
+                                                                                                   ht(t)
+                                                                                         v(t) =                                                                                     (13)
+           − 2x2                                                                                  rhoHs
+S(x) = exp( 2 )                                                                (7)
+             r
+                                                                                         where ht(t) is the heat flux transferred from surface to solid, rho and Hs
+                                                                                         are the density and sublimation heat of SiC.
+                                                                                             In conventional laser pulse ablation simulations, temporal control of
+               Table 3
+                                                                                         output pulses is typically implemented via piecewise functions or event
+               Electronic and lattice heat-related parameters of SiC [26 42
+                                                                                         modules. However, the Burst mode requires precise energy modulation
+               43,44].
+                                                                                         of sub-pulses within each pulse envelope. Therefore, the conventional
+                Parameter                            Value                               simulation methods become prohibitively complex due to the dense
+                Ke                                   LσTe W/(m⋅K)                        temporal sequencing of sub-pulses. To address such limitation, this
+                Kl                                   21 W/(m⋅K)                          study proposes a control strategy based on the Heaviside unit step
+                Ce                                   5.276 × 106 J/(m3⋅K)
+                                                                                         function H(t), which defines temporal activation windows for pulses:
+                Cl                                   2.201 × 106 J/(m3⋅K)
+                G                                    9.8 × 1017 J/(m3K⋅s)                        {
+                                                                                                   1 T = tp− nth
+                As                                   4 × 107 m− 1                        H(t) =                                                                (14)
+                                                                                                   0 T∕  = tp− nth
+                △T                                   25 ns
+
+
+
+                                                                                     4
+

@@ -1,0 +1,980 @@
+IEEE SENSORS JOURNAL, VOL. 17, NO. 6, MARCH 15, 2017
+1663
+Optical Remote Sensor Calibration Using
+Micromachined Multiplexing
+Optical Focal Planes
+Jin Li, Fengdeng Liu, Si Liu, and Zhengjun Wang
+Abstract—Traditional
+calibration
+approaches
+for
+optical
+remote sensor are based on single-pixel illumination through
+collimated light using measuring angles. However, the vibration of
+rotating turntable and accuracy of angle measurement affect the
+calibration accuracy. In this paper, we propose a new geometrical
+calibration approach with micromachined multiplexing optical
+focal plane (MOFP) combined with a collimating device for
+optical remote sensor. A micromachined procedure is used
+to manufacture an MOFP using the optimized aperture size.
+The MOFP, which can produce only one image with multiple
+diffraction points to calibrate the interior parameters of optical
+remote senor, is applied as collimated light splitters. Experiments
+show that this method is sufﬁcient and can be used particu-
+larly in ground applications, as well as, in principle, on-orbit
+calibration.
+Index Terms—Optical remote sensor, optical imaging, micro-
+machined multiplexing optical focal plane.
+I. INTRODUCTION
+H
+IGH-RESOLUTION earth observation applications have
+become essential in many ﬁelds, such as mapping,
+environment monitoring, and resource exploration. High-
+accuracy image-positioning determinations play an important
+role in earth observation applications [1]–[3]. High-accuracy
+and high-resolution optical imaging payloads have stringent
+requirements on their attitude control precision, orientation,
+and transfer matrix of attitude [4]–[7]. The positioning accu-
+racy of optical imaging payloads determines the spacecraft per-
+formance and it is a crucial factor to the completion of a space
+mission. The GeoEye-1 satellite can collect panchromatic
+imagery with a resolution of 0.46 meter and multispectral
+imagery with a resolution of 1.84 meter and precisely locate
+an object within 5 meters of its true location on the Earth
+surface for circular error of 90% (CE90) [8], mainly due
+Manuscript received November 13, 2016; revised January 11, 2017;
+accepted January 11, 2017. Date of publication January 16, 2017; date of
+current version February 17, 2017. This work was supported in part by
+the Natural Science Foundation of China under Grant 61505093 and in
+part by the National High Technology Research and Development Program
+of China (863 Program) under Grant 2012AA121503. The associate editor
+coordinating the review of this paper and approving it for publication was
+Dr. Richard T. Kouzes.
+J. Li, F. Liu, and Z. Wang are with the Department of Precision Instru-
+ment, Tsinghua University, Beijing 100084, China (e-mail: hanj_lij@163.com;
+lfd14@mails.tsinghua.edu.cn; wangzj@cugb.edu.cn).
+S. Liu is with the School of Engineering and Information Technology,
+University of New South Wales, Canberra, BC 2610, Australia (e-mail:
+si.liu@student.adfa.edu.au).
+Digital Object Identiﬁer 10.1109/JSEN.2017.2653398
+to the high-performance electro-optical camera developed by
+ITT Space Systems Division [9]. The Pleiades-1B can acquire
+high-resolution panchromatic (0.5 m) and multispectral (2 m)
+imageries with high geolocation accuracy (3 m @ CE90) [10].
+This satellite employs a push-broom imaging concept [11].
+NAOMI [12] is a product line of high-resolution optical
+camera applied to SPOT-6 satellite, and it is based on the
+same telescope concept implementing one or several focal
+plane units in the same camera. The high-accuracy space
+smart payload system integrated with attitude and position can
+provide high-resolution (0.5m) and location (3.7 m @ CE90)
+images
+[13].
+This
+system
+integrates
+a
+high-resolution
+remote camera and miniature attitude- and position-sensitive
+devices, such as the star tracker, microelectromechanical sys-
+tem (MEMS) gyroscope, and global positioning system, into
+a new smart payload system. Intrinsic orientation parame-
+ter (IOP) calibration is a prerequisite for the image position
+determination of a camera [14], [15]. The IOPs of a camera
+include principal distance and principal point. The principal
+distance is deﬁned as the vertical distance between the center
+of camera lens and its image plane, and the principal point
+is deﬁned as the point of intersection between the image
+plane and the light that is perpendicular to the image plane
+and passes through the center of the camera lens. The IOPs,
+such as principal distance and principal point, of an optical
+remote sensor, strongly inﬂuence the accuracy of image posi-
+tion determination [16], [17]. However, some factors, such
+as optical fabrication, alignment, and vibration, lead to the
+deviations of the IOPs from their ideal position [18], [19].
+Therefore, calibrations of the IOPs of the optical remote sensor
+are necessary.
+Recently, many calibration methods of cameras have been
+studied for different applied systems [20], [21]. The calibration
+methods of remote sensing cameras can mainly be summarized
+into six categories: ground control point (GCP) method, self-
+calibrating bundle adjustment (SCBD) method, satellite auto-
+calibration (SAC) method, calibrated reference object (CRO)
+method, ground self-calibration (GSC) method, and measuring
+angle (MA) method. GCP methods usually adopt a large
+number of ground reference points or space stars [22], [23]
+as control points to invert the on-orbit IOPs of remote sens-
+ing cameras. However, the available and accessible control
+points of the GCP-based methods in the orbital condition are
+sometimes difﬁcult to obtain. SCBD methods [24] incorporate
+observed image coordinates, exterior and intrinsic camera
+1558-1748 © 2017 IEEE. Personal use is permitted, but republication/redistribution requires IEEE permission.
+See http://www.ieee.org/publications_standards/publications/rights/index.html for more information.
+Authorized licensed use limited to: BEIHANG UNIVERSITY. Downloaded on August 19,2026 at 05:56:31 UTC from IEEE Xplore.  Restrictions apply. 
+1664
+IEEE SENSORS JOURNAL, VOL. 17, NO. 6, MARCH 15, 2017
+parameters, and the object space coordinates of the observed
+points, which can break away from the control point limita-
+tions. Nevertheless, SCBD methods have the shortcoming of
+expensive computation because they use complex constraint
+equations to invert the IOPs of remote sensing cameras. SAC
+methods make reverse acquisitions, which are obtained by the
+satellite on the same site with a 180° difference of yaw to
+calibrate the IOPs of its camera [25]. However, to acquire
+the same-site image pair, SAC methods need multiple orbits
+to perform the alignment to the ground projection of scan
+line on a standard ground calibration ﬁeld. CRO methods
+are based on the relationship between the calibrated target
+and uncalibrated camera to calibrate cameras [26]. These
+methods are suitable for the cameras with wide ﬁeld of
+view (FOV), for example, ﬁsh-eye cameras. GSC methods
+use multiple different orientation observations to minimize
+the nonlinear error function to complete the calibration of the
+camera internal parameters [26], [27]. They are mainly used in
+the relative calibration of close-range cameras because of the
+restricted grid size. After the development of a remote sensing
+camera, a common approach for remote sensing cameras is the
+laboratory MA method, which is widely used in calibrating
+IOPs [28], [29] because it is not only relatively simple to
+perform the calibrations, but also easy to handle small data
+sets. In this method, an uncalibrated optical camera is placed
+on a precision turntable to capture the parallel lights of a
+single-pixel point emitted by a collimator. Before calibration,
+the relative position of the camera and turntable is adjusted
+using auxiliary equipment, such as theodolite and level gauge.
+The calibration process is performed in x-direction and y-
+direction. At different rotation angles of the turntable in hori-
+zontal and vertical directions, the camera can obtain multiple
+positions of the star points and their images from different
+FOVs. The recorded rotation angle and image point positions
+are used to build an imaging geometrical equation between
+each star point and its image. From the principle of camera
+distortion, an optical camera has its minimum distortion at its
+principal point location [30], [31]. A least square method is
+used to solve the imaging geometrical equation to calculate
+the principal distance and the principal point [32]. However,
+this method has low calibration efﬁciency because each FOV
+point (FOVP) in x-direction and y-direction needs to be
+separately measured and the vibration of the rotating turntable
+and accuracy of the angle measurement affect the calibration
+accuracy.
+In this study, we propose a new calibration method that
+combines the particular advantage of single-pixel illumination
+and calibrated grid arrangements. Micromachined multiplex-
+ing optical focal plane (MOFP), which can produce only
+one image with multiple diffraction points to calibrate the
+interior parameters of optical remote senor, is applied as
+collimated light splitters. This method has the merits of
+high accuracy, easy operation, and less required computation
+and auxiliary equipment. The rest of this paper is organized
+as follows. Section II introduces the principle of the pro-
+posed method. Section III shows the experimental results.
+Section IV gives the discussion, and Section V concludes
+the study.
+Fig. 1.
+Schematic of calibration of camera without multiplexing focal-
+plane (a), with multiplexing focal-plane (b), while (c) is imaging model using
+multiplexing focal-plane within full FOV.
+II. PROPOSED CALIBRATION METHOD BASED ON MOFP
+A. Principle of Calibration Using MOFP
+Based on a single-pixel point emitted by a collimator, the
+produced beam only has single FOVP. The schematic of
+camera calibration is shown in Fig. 1 (a). The relationship
+between the single-pixel point and its image can generally be
+expressed as
+FOVI = 2 arctan(
+Limg
+2 fcamera
+),
+(1)
+FOVP = 2 arctan(
+L pat
+2 fcollimator
+),
+(2)
+where Limg is the size of the imaging area on the image
+sensor, fcamera represents the focal length of the camera, L pat
+is the size of the single-pixel point, fcollimator represents the
+focal length of the collimator, FOVI is the FOV angle (FOVA)
+produced by single-pixel point, and FOVP is the occupying
+FOVA of the corresponding image spot. Given that all lights
+Authorized licensed use limited to: BEIHANG UNIVERSITY. Downloaded on August 19,2026 at 05:56:31 UTC from IEEE Xplore.  Restrictions apply. 
+LI et al.: OPTICAL REMOTE SENSOR CALIBRATION USING MICROMACHINED MOFPs
+1665
+from the single-pixel points are captured by the camera within
+full FOV, FOVI is equal to FOVp. Thus, L pat is determined
+by the focal length of the collimator, the size of the pattern
+of single-pixel point, and the focal length of the camera. The
+values of principal distance and principal point are assessed
+based on the full FOV of the camera. Other FOVPs are
+produced through a turntable. The direction angle of FOVPs is
+determined by the turntable. However, signiﬁcant drawbacks,
+such as the angle measurement and the rotation position error,
+still exist. Moreover, the above method can only calibrate
+the IOPs at 1D direction, and this means that the calibration
+could not be used for high-accuracy calibration with full FOV.
+Therefore, we propose an innovative mechanism based on a
+MOFP. The calibration schematic using multiplexing focal
+plane is shown in Fig. 1 (b). MOFPs can produce multiple
+FOVP sources. As shown in Fig. 1 (b), only one MOFP will
+be used to produce three spots in our design. When the MOFP
+is placed on the focal plane of a collimator, it is equivalent to
+multiple inﬁnity light points.
+In the MOFP, each aperture has the same size. We let
+the aperture size be p, and the corresponding image size
+is expressed by q. In this study, each aperture is deﬁned
+as an FOVP. The sub-FOVA value of each FOVP can be
+calculated using 2×arctan(0.5×q/ fcamera). In the MOFP, the
+constrained design condition is that the interference between
+two adjacent apertures cannot be occurred each other for
+performing calibration. In theory, the FOVP number NT is
+equal to Lccd/q within full FOV, where Lccd is the total
+size of image sensor. Within full FOV, the MOFP fabrication
+complexity, calibration accuracy, and calibration calculation
+complexity are proportional to the FOVP number. In an actual
+calibration system, a part of FOVPs is used for assessing the
+IOPs under the conditions of meeting the camera requirement.
+Therefore, the FOVP number N is less than NT in the actual
+calibration system, whereas the distance of the two adjacent
+spots dimg is larger than q. In this work, we adopt three
+apertures as one pattern unit (PU), and an MOFP comprises
+multiple PUs. In each PU, two adjacent apertures have the
+minimum distance under the condition of noninterference.
+In each PU, the sub-FOVs of three FOVPs with the novel
+MOFP can be calculated through Eqs.3-5 which are derived
+from Eq.2.
+FOVI1 = 2 arctan( Limg1
+2 fcamera
+),
+(3)
+FOVI2 = 2 arctan( Limg2
+2 fcamera
+),
+(4)
+FOVI3 = 2 arctan( Limg3
+2 fcamera
+),
+(5)
+where Limg1, Limg2, and Limg3 are the sizes of image
+points on the image sensor; the sizes of the image points
+are determined by the pattern sizes Limg1, Limg2, and Limg3.
+Within the full FOV, multiple PUs are arranged to assess the
+IOP of the camera. Fig. 1 (c) shows the imaging model within
+full FOV. The size of each PU is the same and is denoted by lm;
+the distance between two adjacent PUs is denoted by dm. We
+let the total number of the PUs be 2n+1 on the MOFP. The
+distance between two PUs on the MOFP is expressed as
+lpatt = 2n × dm.
+(6)
+Each PU can determine a subview of full FOVA, which can
+be expressed as
+F0 =
+
+−arctan( lm −lpu
+2 fcollimator
+), arctan( lm −lpu
+2 fcollimator
+)
+
+,
+(7)
+F1 =
+⎡
+⎢⎢⎣
+arctan(2dm −lm −lpu
+2 fcollimator
+),
+arctan(2dm + lm −lpu
+2 fcollimator
+)
+⎤
+⎥⎥⎦,
+(8)
+Fn =
+⎡
+⎢⎢⎣
+arctan(2ndm −lm −lpu
+2 fcollimator
+),
+arctan(2ndm + lm −lpu
+2 fcollimator
+)
+⎤
+⎥⎥⎦,
+(9)
+where lpu = 2 × (dpat −p), and dpat is the distance between
+two adjacent apertures in PU. All subFOVs, namely, F0, F1,
+F−1,……, Fn, F−n, are composed of the total FOV, which can
+be expressed as
+F = 2 arctan(lpatt + lm −(2n + 1)lpu
+2 fcollimator
+).
+(10)
+To make the total FOV of the MOFP be within the full FOV
+of the camera, the constrained condition can be expressed as
+
+dm ≤1
+2n
+
+ld
+fcamera fcollimator + (2n + 1)lpu −lm
+
+dm ≥dpatt −lm.
+(11)
+Under the constrained condition of Eq.11, the MOFP can
+produce multiple spots at different FOVPs, which can be used
+to calibrate the IOPs of the camera. The innovative design will
+dramatically improve the calibration accuracy and efﬁciency of
+the camera without additional motion parts and other structures
+needed.
+B. Calibration Model Using MOFP
+Based on Fraunhofer diffraction theory, the point image on
+the image plane is a Fraunhofer diffraction pattern when is
+passes through an ideal optical system. The intensity distrib-
+ution of the projected image point on the image plane can be
+expressed as
+I = I0 ×
+
+2J1( 2π
+λ aθ)
+2π
+λ aθ
+2
+,
+(12)
+where J1 is the ﬁrst-order Bessel function, a is the size of the
+aperture, λ is the wavelength, θ is the diffraction angle, and
+I0 is the zero-order intensity. The MOFP can produce multiple
+beams with well-known propagation directions. The direction
+cosine of a beam can be expressed as
+v = [cos α, cos β]T = [λfx, λfy]T ,
+(13)
+where fx and fy represent a spatial frequency in the MOFP,
+(cosα, cosβ) represents the propagation direction cosine,
+Authorized licensed use limited to: BEIHANG UNIVERSITY. Downloaded on August 19,2026 at 05:56:31 UTC from IEEE Xplore.  Restrictions apply. 
+1666
+IEEE SENSORS JOURNAL, VOL. 17, NO. 6, MARCH 15, 2017
+and λ is the wavelength. Each diffracted wave with propa-
+gation directions [33], [34] can be expressed as
+T= tx, ty, tz
+T =
+⎡
+⎣
+λfx, λfy,
+
+1 −λ2
+
+f 2x + f 2y
+
+⎤
+⎦
+T
+,
+(14)
+where tx, ty, and tz represent the three components of the
+propagation directions. When we use an observation screen
+as the image plane, the image position coordinate of each
+projected image point can be expressed as
+
+px, py, 1
+T =
+tx
+tz
+, ty
+tz
+, 1
+T
+,
+(15)
+where (px, py) is the ideal normalized image coordinates.
+When we use an uncalibrated camera as an observer, a pinhole
+model is used as the camera model. The ideal image coordi-
+nates on the image plane of the camera can be expressed as
+⎡
+⎣
+pu
+pv
+1
+⎤
+⎦=
+⎡
+⎣
+f 0 u0
+0 f v0
+0 0 1
+⎤
+⎦
+⎡
+⎣
+px
+py
+1
+⎤
+⎦,
+(16)
+where f is the focal length, and (u0, v0) is the principal point.
+However, the pinhole imaging model does not include the lens
+distortion of the optical system. In an actual optical system,
+the normalized image coordinates can be expressed as
+
+p′
+x, p′
+y
+T
+=
+
+px, py
+T + (x, y),
+(17)
+where (x, y) is a position error. The optical distortion is
+produced by the design and assembly of the optical system
+and results in the image position error on the image plane.
+The optical distortion of the lens usually includes radial,
+tangential and decentering distortion [20]. The radial distortion
+model [35] can be expressed as
+
+x = pxk1r2 + pxk2r4 + pxk3r6 + . . .
+y = pyk1r2 + pyk2r4 + pyk3r6 + . . .
+,
+(18)
+where r2 =
+p2
+x + p2
+y. Therefore, the actual image point
+coordinates can be expressed as
+
+ˆpu ˆpv
+T = [u0, v0]T
++ f px
+py
+T 
+1+k1r2 + k2r4 + k3r6 + . . .
+
+.
+(19)
+Based on Eq. 12, we use multiple points to perform an inverse
+calculation to solve the IOP. The principle of camera distortion
+indicates that an optical camera has its minimum distortion
+at its principal point location. From a set of corresponding
+points, the internal parameters can be obtained by solving the
+following minimized cost function:
+Q =min
+m
+
+[pu −u0, pv −v0]T
++ f
+ px py
+T 
+1 + k1r2 + k2r4 + k3r6 + . . .
+
+
+2
+2
+,
+(20)
+where m = [ f, u0, v0] is the interior orientation of the camera.
+Fig. 2.
+MOFP design principle.
+C. Design Optimization of MOFPs
+The MOFP beam is collimated by the collimator. The
+diameter of the collimated beam should at least be equal to the
+aperture diameter of the camera lens. Each of the diffracted
+beams is focused within the camera image. The maximum
+diffraction angle of the MOFP should be larger than the
+FOV of the camera to obtain spots over the entire camera
+sensor area. Given that the active area of the image sensor is
+6.78 mm × 5.43 mm, the MOFP active area is 12.20 mm ×
+9.77 mm. The MOFP includes multiple encoded apertures, as
+shown in Fig. 2.
+Every group of the pattern includes three encoding apertures
+aligned with distance information. l1 and l2 are in the unit
+of pixel. We consider the relationship between the size of
+the aperture and the size of image spot. A parallel beam
+passes through the MOFP, the collimator, and the camera and
+converges on the image plane of the camera. Fig. 3 shows
+the energy distribution of diffraction spots with respect to
+different aperture sizes, and Fig. 4 shows the diffraction spot
+width with different aperture sizes. As shown in Figs. 3 and
+4, the size of image spot ﬁrst decreases with increasing size
+of the aperture because the diffraction effect declines. The
+ﬁrst order of the diffraction spot is composed of the bright
+spot, whereas the second order is distributed along the x-axis
+and y-axis directions. With decreasing of diffraction spot size,
+the second order has a trend to congregate in the center of
+the ﬁrst order. When the size of the aperture is larger than a
+ﬁxed value, the spot size gradually increases with increasing
+aperture because the diffraction is further decreased; the light
+Authorized licensed use limited to: BEIHANG UNIVERSITY. Downloaded on August 19,2026 at 05:56:31 UTC from IEEE Xplore.  Restrictions apply. 
+LI et al.: OPTICAL REMOTE SENSOR CALIBRATION USING MICROMACHINED MOFPs
+1667
+Fig. 3.
+The diffraction spots with respect to different aperture d: (a) d =
+5N; (b) d = 10N; (c) h = 15N; and (d) d=20N, N=5.3μm.
+Fig. 4.
+The diffraction spot proﬁle with different aperture sizes.
+rectilinear propagation is reﬂected.
+The larger is the size of image spot, the more dispersed
+is the energy distribution. The large spot is unfavorable to
+extract the centroid coordinate, which inﬂuences the calibra-
+tion accuracy, of the image spot. We optimize the aperture
+size to achieve the converged spot. Under different aperture
+sizes, the image spot is extracted when the threshold value
+is 0.4. Fig. 5(a) shows the relationship between the spot size
+and aperture, and Fig.5 (b) shows the relationship between the
+covering pixel number of the spot and the aperture size. With
+increasing aperture size, the aperture diameter ﬁrst decreases
+and then increases. When the aperture size is 11 pixels to
+15 pixels (each pixel size is 5.3 μm), the diameter of the
+extracted aperture is minimum. When the aperture size is
+15 pixels, the covering pixel number reaches the minimum
+value. Therefore, the optimized design value can be obtained
+when the aperture size is 15 pixels (79.5 μm). Based on the
+Fig. 5.
+Spot features with different aperture sizes: (a) is the relationship
+between spot size and aperture size, (b) the relationship between covering
+pixel number and aperture size, and (c) is the diffraction distribution of three
+apertures.
+optimized aperture, the minimum distance between l1 and l2
+is set to 80μm. Fig.5 (c) shows the diffraction distribution of
+three apertures. The three apertures do not interfere with one
+another.
+D. MOFP Fabrication
+We use the micromachining method [36]–[40] to fabricate
+a MOFP and then integrate it into the optical focal plane of
+Authorized licensed use limited to: BEIHANG UNIVERSITY. Downloaded on August 19,2026 at 05:56:31 UTC from IEEE Xplore.  Restrictions apply. 
+1668
+IEEE SENSORS JOURNAL, VOL. 17, NO. 6, MARCH 15, 2017
+Fig. 6.
+The micro-machined process: (1) optical anti-radiation quartz glass is
+used as the substrate; (2) a layer of chromium, which can completely attenuate
+the light with the certain thickness, is plated on the glass substrate; (3) the
+gold membrane, which is a mask layer, is plated on the chromium layer;
+(4) The tantalum membrane is plated on the gold layer, which is a radiation
+protection layer; and (5) proximity lithography is performed to obtain the
+encoded apertures.
+a collimator in this study. The MOFP is mainly composed
+of the mask that is fabricated by utilizing the micromachined
+process, as shown in Fig.6. The fabrication process of the mask
+is as follows: (1) chromium, gold, and tantalum materials are
+plated on a speciﬁed glass substrate, and (2) the photoetching
+process is performed on the metal layers to obtain several
+small apertures [41]–[43]. In the photoetching process, the
+wet etching method is used. Photoresist is poured onto the
+plated substrate through spin coating. Proximity lithography
+is performed to expose the photoresist through a photomask.
+Some developer is applied to remove the exposed photoresist
+to form the pattern on the plated substrate. Light can pass
+through the etched apertures. Given that other parts are cov-
+ered by a chromium layer, they stop the incident light. The
+photoetching process can reach the optimum technological
+conditions and exposure parameters by using a ﬂat structure
+exposure quality assessment method. In the fabrication process
+of MOFP, the error of the aperture size is produced by
+system defocusing and adjustment, diffraction effect, and vari-
+ous process sections, including mask manufacture, photoresist
+preparation, and development. The error can be controlled with
+±10% pixels using optimized exposure parameters, fabrication
+processing conditions, and design parameters of MOFP.
+After using the micromachining-based method to fabricate
+the MOFP, it is integrated into the optical focal plane of
+a collimator for calibrating an optical remote sensor. The
+geometrical calibration setup using the prepared MOFP for
+optical remote sensor is shown in Fig. 7. The MOFP is
+installed on the focal plane of a collimator, and this means
+that the illuminator produces a beam. The beam is directed by
+Fig. 7.
+Calibration setup based on MOFP.
+the MOFP to produce multiple beams. The multiple diffracted
+beams are equal to the multiple light point sources on the
+focal plane of the collimator. When the diffracted beams
+pass through the collimator, the parallel beams with different
+directions are produced. Each of the diffracted beams is sensed
+on the image plane of the optical camera. The maximum value
+of the diffraction angle is larger than the FOV of the camera
+for accurately calibrating IOPs in full FOV.
+III. EXPERIMENTS
+Experiments are conducted with a self-developed camera
+to verify the proposed method. The camera integrates a high-
+resolution remote camera and miniature attitude- and position-
+sensitive devices, such as the star tracker and MEMS gyro-
+scope. Fig. 8 shows the experimental calibration system.
+The system includes an optical camera, a camera controller,
+a collimator, an optical theodolite, a high-accuracy turntable,
+ground auxiliary testing devices, and a controller. The optical
+system is a coaxial Schmidt–Cassegrain optical system. The
+designed value of the aperture diameter was 102.6 mm and
+that for the focal length was 1026 mm. The F-number of the
+optical system was 10. The image sensor is a complementary
+metal oxide semiconductor (CMOS) detector, and the image
+resolution was 1280 × 1024 pixels. The pixel size was 5.3 μm.
+The MOFP was installed on the focal plane of the collimator.
+The collimator provides an inﬁnite target for the test
+system. The camera controller is used for controlling the
+camera, receiving image data, and processing images. In our
+experimental process, the environmental factors, such as tem-
+peratures and vibrations, are controlled by setting up a constant
+room temperature and vibration isolation platform. The design
+parameters of the MOFP can be determined according to
+the speciﬁc uncalibrated camera. Moreover, the MOFP can
+also be designed into a standard MOFP for calibrating an
+off-the-shelf camera. In our experiments, the MOFP can also
+be used for calibrating cameras with the FOV of less than 1°.
+When the ground round auxiliary controller sends the
+calibration command to the camera controller, the camera
+starts to sense the lights from MOFP. The captured image
+Authorized licensed use limited to: BEIHANG UNIVERSITY. Downloaded on August 19,2026 at 05:56:31 UTC from IEEE Xplore.  Restrictions apply. 
+LI et al.: OPTICAL REMOTE SENSOR CALIBRATION USING MICROMACHINED MOFPs
+1669
+Fig. 8.
+Experimental system.
+Fig. 9.
+The average position of image points at different FOV.
+is processed to obtain the position of image points. In our
+processing, we use the spot centroid extraction algorithm based
+on mathematical morphology (SCEA-MM) to obtain high-
+accuracy position information. Multiple images are used to
+avoid random errors. Fig. 9 shows the position of images at
+different FOVs. When the range of FOVA is from 0.184° to
+0.185° in x-direction, the image position on the CMOS plane
+is from 6.6536 mm to 0.0160 mm. By contrast, the image
+Fig. 10.
+The position of extracted points by using AMM.
+position in the y-direction is from 5.9108 mm to 0.6508 mm
+at the range of 0.142° to −0.151°.
+We also use the angle measurement-based method (AMM)
+to calibrate the principal distance and the principal point,
+which are used as reference values. For the AMM, the three-
+axis turntable, collimator, and camera are adjusted evenly
+using the high-accuracy level. The turntable is revolved at
+different FOVs, and the rotation angle, denoted by ωi, is
+measured through a high-accuracy gyroscope. The image of
+single point of the collimator is captured by the CMOS sensor.
+The centroid position of image point is extracted through the
+SCEA-MM and is denoted by Li. The imaging equation is
+expressed by Li = L0+ f0×tan(ωi), where L0 is the principal
+point, and f0 is the principal distance. When using the least
+square regression analysis approach, the optimal estimation
+values of the principal distance and principal point of AMM
+are
+f0 = N  (Li tan ωi) − tan ωi
+ Li
+N  tan2 ωi −
+ tan ωi
+2
+,
+(21)
+px/y =
+ Li −
+ tan ωi
+
+f0
+N
+,
+(22)
+where N is the measurement number. In the full FOV, the
+turntable is periodically rotated at a ﬁxed frequency to avoid
+startup and to pause vibration errors. The positions of the
+captured images at different FOVs are processed by the SCEA-
+MM, and the rotation angles are recorded by the camera and
+the gyroscope in real time. Fig. 10 shows the position of
+extracted points at different FOVs.
+Based on Figs. 9 and 10, the principal distance and principal
+point of the camera are calculated using Eqs. (20), (21),
+and (22). The calibration results of two approaches are shown
+in Table 1. The deviation of the principal distance between
+two methods is 0.066 mm, whereas that of the principal point
+is 0.0089 mm and 0.0111 mm in x-direction and y-direction.
+The deviation of the principal distance and principal point is
+produced by the vibration, angular controlling of turntable of
+AMM, angular measurement of the gyroscope of AMM, image
+position extraction of two methods, and setup adjustment of
+the two methods.
+Our experiment is performed in a laboratory with a constant
+temperature to test the calibration accuracy of our method.
+Authorized licensed use limited to: BEIHANG UNIVERSITY. Downloaded on August 19,2026 at 05:56:31 UTC from IEEE Xplore.  Restrictions apply. 
+1670
+IEEE SENSORS JOURNAL, VOL. 17, NO. 6, MARCH 15, 2017
+TABLE I
+CALCULATION RESULTS OF PRINCIPAL DISTANCE AND
+PRINCIPAL POINT USING TWO METHODS
+Furthermore, the experimental setup comprised a gas-ﬂoating
+vibration isolation platform to avoid vibration disturbance.
+We used our method to calibrate the principal distance and
+the principal point. Then, we processed tens of thousands
+of images to calculate the calibration accuracy. The variation
+of the principal distance and the principal point position in
+5000 real-time seconds is shown in Fig. 11. Based on the
+statistical data in Fig. 11, the mean square error formula is
+used to calculate the calibration accuracy. Statistical analysis
+shows that the calibration accuracy of the principal distance of
+the camera within the measurement time is 0.0107 mm (1δ).
+The calibration accuracy of the principal point in x-direction
+and y-direction is 0.0016 mm (1δ) and 0.0014 mm (1δ). We
+also analyzed the calibration accuracy of the AMM. For the
+AMM, the standard deviation of the principal distance and the
+principal point is
+δf =
+
+  ∂f0
+∂Li
+2
+δ2
+L +
+  ∂f0
+∂ωi
+2
+δ2ω,
+(23)
+δpx/y
+=
+
+∂px/y
+∂Li
+2
+δ2
+L +
+∂px/y
+∂ωi
+2
+δ2ω+
+∂px/y
+∂f
+2
+δ2
+f ,
+(24)
+where δL is the position measurement error of image point,
+and δω is the angle measurement error of turntable. Based
+on Eqs. 16 and 17, the calibration accuracy of the principal
+distance of the AMM is 0.0145 mm(1δ), whereas the principal
+distance is 0.0018 mm(1δ) and 0.0014 mm(1δ) in x-direction
+and y-direction. The integrated camera adopts a positioning
+algorithm without GCPs and requires the image positioning
+accuracy to be 5m. Based on the error distribution of the
+integrated camera, the principal distance calibration accuracy
+is less than 50μm, and the principal point calibration accuracy
+is less than a third of a pixel. The measurement results of the
+proposed method met the accuracy requirements of the system
+speciﬁcations.
+IV. DISCUSSION
+In our experiments, the calibration errors of the AMM are
+produced through several principal factors, such as the MA of
+turntable, extracting centroid position, vibration, temperature,
+and airﬂow, whereas those of the proposed method are mainly
+produced by the fabrication and assembly of MOFP, extraction
+Fig. 11.
+Calibration precision testing: (a) is the principal point and (b) is
+the principal distance.
+algorithm of the centroid position, and calibration environ-
+ments, such as AMM. The measurement accuracy of the
+extraction algorithm can reach 1/20 pixels. The pixel size of
+the image sensor in our experiment is 5.3 μm. The extraction
+accuracy can reach 0.265 μm. Other factors can be controlled
+by the optimized fabrication process and calibration envi-
+ronments and high-accuracy auxiliary devices. Our method
+generally has the same basic level of calibration accuracy
+as the AMM. In addition, we compare the processing speed
+of our method with other methods. The bundle adjustment
+method uses 200 images to complete the calibration [44]. The
+calibration time of IOP is 120 minutes, and the update ratio
+of IOP is 0.00013Hz. In our method, the frame frequency
+of the image sensor is set to 1 f/s. The processing circuit
+can solve the IOP in real time. The calibration time of IOP
+is one second and the update ratio of IOP is 1 Hz. For the
+reference method, we use the same frame frequency and 20
+FOVs in x-direction and y-direction to perform calibration.
+For AMM, the alignment of calibration setup is neglected.
+The calibration time of IOP is 10 minutes, and the update
+ratio of IOP is 0.0016 Hz. Our method has minimum time
+consumption of the IOP calibration. Table 2 summarizes the
+comparisons between the proposed method and the AMM.
+Authorized licensed use limited to: BEIHANG UNIVERSITY. Downloaded on August 19,2026 at 05:56:31 UTC from IEEE Xplore.  Restrictions apply. 
+LI et al.: OPTICAL REMOTE SENSOR CALIBRATION USING MICROMACHINED MOFPs
+1671
+TABLE II
+COMPARISONS OF TWO METHODS, WHERE N1 AND N2 ARE THE NUMBER
+OF FOV IN x-DIRECTION AND Y-DIRECTION, RESPECTIVELY
+The proposed method has the same basic calibration accuracy
+as the AMM; however, our proposed method simpliﬁes the
+calibration process, is easy to operate, and has less required
+auxiliary equipment and computation for calibrating optical
+remote sensors.
+V. CONCLUSION
+In this study, we adopt a new method, which uses a self-
+developed MOFP to produce multiple beams with precisely
+known diffraction angle, to calibrate an optical remote sensor.
+A MEMS procedure is used to manufacture a multiplexing
+optical focal plane. An encoded aperture has been introduced
+and integrated into one mask. The combination of the MEMS
+multiplexing optical focal plane and a collimator can produce
+only one image with multiple diffraction points to calibrate
+the interior parameters of optical remote sensor. Experiments
+show that this method is adequate, and it can be particularly
+used in ground applications and also for, in principle, on-orbit
+calibration. Compared with the AMM with single aperture,
+this method has the same basic level of calibration accuracy;
+however, our proposed method is maneuverable, requires less
+computation, and is relatively simple and fast.
+AUTHOR CONTRIBUTIONS
+Jin Li designed initial experimental scheme, and suggested
+the directions of the experiments. Jin Li and Si Liu deduced the
+calibration algorithm, performed the experiments, analyzed the
+experiments data, and wrote the manuscript. Zhengjun Wang
+processed and analyzed the experiments data. Fengdeng Liu
+checked the experiments data and revised the manuscript. All
+authors reviewed the manuscript.
+CONFLICTS OF INTEREST
+The authors declare no conﬂict of interest.
+REFERENCES
+[1] J. W. Figoski, “QuickBird telescope: The reality of large high-quality
+commercial space optics,” Proc. SPIE, vol. 3779, p. 22, Oct. 1999.
+[2] C. Han, “Recent earth imaging commercial satellites
+with high
+resolutions,” Chin. J. Opt. Appl. Opt., vol. 3, no. 3, pp. 202–208,
+2010.
+[3] J. Li, F. Xing, and D. Chu, “High-accuracy self-calibration for smart,
+optical orbiting payloads integrated with attitude and position determi-
+nation,” Sensors, vol. 16, no. 8, p. 1176, 2016.
+[4] Q. Hu, “Input shaping and variable structure control for simultaneous
+precision positioning and vibration reduction of ﬂexible spacecraft
+with saturation compensation,” J. Sound Vibrat., vol. 318, nos. 1–2,
+pp. 18–35, 2008.
+[5] M. Wei, F. Xing, and Z. You, “An implementation method based on ERS
+imaging mode for sun sensor with 1 kHz update rate and 1 precision
+level,” Opt. Exp., vol. 21, no. 26, pp. 32524–32533, 2013.
+[6] T. Sun, F. Xing, Z. You, and M. Wei, “Motion-blurred star acquisition
+method of the star tracker under high dynamic conditions,” Opt. Exp.,
+vol. 21, no. 17, pp. 20096–20110, 2013.
+[7] J. Skaloud, M. Cramer, and K. P. Schwarz, “Exterior orientation by direct
+measurement of camera position and attitude,” Int. Arch. Photogramm.
+Remote Sens., vol. 31, pp. 125–130, Jul. 1996.
+[8] C. S. Fraser and M. Ravanbakhsh, “Georeferencing from Geoeye-1
+imagery: Early indications of metric performance,” in Proc. ISPRS
+Hannover Workshop, Jun. 2009, pp. 2–5.
+[9] J. Croft, “GeoEye & ITT Team up for out-of-this-world technology,”
+Imag. Notes Mag., vol. 23, no. 1, 2008.
+[10] C. Brian, “Pléiades 1B and SPOT 6 image quality status after commis-
+sioning and 1st year in orbit,” in Proc. JACIE, Louisville, KY, USA,
+Mar. 2014, pp. 26–28.
+[11] G. Catherine et al., “The high resolution optical instruments for the
+Pleiades earth observation satellites,” in Proc. 7th Int. Conf. Space
+Opt. (ICSO), Toulouse, France, Oct. 2008, pp. 14–17.
+[12] P. Luquet, “NAOMI instrument, a product line of compact & versatile
+cameras designed for high resolution missions in earth observation,” in
+Proc. 7th Int. Conf. Space Opt. (ICSO), Toulouse, France, Oct. 2008,
+pp. 14–17.
+[13] J. Li, F. Xing, and Z. You, “Space high-accuracy intelligence payload
+system with integrated attitude and position determination,” J. Instrum.,
+vol 2, no. 1, pp. 3–16, 2015.
+[14] F. Du and M. Brady, “Self-calibration of the intrinsic parameters of
+cameras for active vision systems,” in Proc. IEEE Comput. Soc. Conf.
+Comput. Vis. Pattern Recognit. (CVPR), Jun. 1993, pp. 477–482.
+[15] S. K. Kopparapu and P. Corke, “The effect of measurement noise
+on intrinsic camera calibration parameters,” in Proc. IEEE Int. Conf.,
+May 1999, pp. 1281–1286.
+[16] Z. Zhang, “A ﬂexible new technique for camera calibration,” IEEE Trans.
+Pattern Anal. Mach. Intell., vol. 22, no. 11, pp. 1330–1334, Nov. 2000.
+[17] H. A. Beyer, “Accurate calibration of CCD-cameras,” in Proc. IEEE
+Comput. Soc. Conf. Comput. Vis. Pattern Recognit. (CVPR), Jun. 1992,
+pp. 96–101.
+[18] J. Weng, P. Cohen, and M. Herniou, “Camera calibration with distortion
+models and accuracy evaluation,” IEEE Trans. Pattern Anal. Mach.
+Intell., vol. 14, no. 10, pp. 965–980, Oct. 1992.
+[19] J. Heikkila, “Geometric camera calibration using circular control points,”
+IEEE Trans. Pattern Anal. Mach. Intell., vol. 22, no. 10, pp. 1066–1077,
+Oct. 2000.
+[20] T. A. Clarke and J. F. Fryer, “The development of camera calibration
+methods and models,” Photogramm. Rec., vol. 16, no. 91, pp. 51–66,
+1998.
+[21] R. Fu, Y. Zhang, and J. Zhang, “Study on geometric measurement
+methods for line-array stereo mapping camera,” Spacecraft Recovery
+Remote Sens., vol. 6, pp. 62–67, Oct. 2011.
+[22] L. Di and D. C. Rundquist, “A one-step algorithm for correction and
+calibration of AVHRR level 1b data,” Photogramm. Eng. Remote Sens.,
+vol. 60, no. 2, pp. 165–171, 1994.
+[23] V. M. Jovanovic, M. A. Bull, M. M. Smyth, and J. Zong, “MISR in-ﬂight
+camera geometric model calibration and georectiﬁcation performance,”
+IEEE Trans. Geosci. Remote Sens., vol. 40, no. 7, pp. 1512–1519,
+Jul. 2002.
+[24] A. F. Habib, M. Morgan, and Y.-R. Lee, “Bundle adjustment with
+self–calibration using straight lines,” Photogramm. Rec., vol. 17, no. 100,
+pp. 635–650, 2002.
+[25] J. M. Delvit et al., “Attitude assessment using Pleiades-Hr capabilities,”
+in Proc. 22nd Congr. Int. Arch. Photogramm. Remote Sens. Spatial Inf.
+Sci. (ISPRS), Melbourne, VIC, Australia, Sep. 2012, pp. 525–530.
+[26] F. Yilmaztürk, “Full-automatic self-calibration of color digital cameras
+using color targets,” Opt. Exp., vol. 19, no. 19, pp. 18164–18174, 2011.
+[27] F. Yuan, W. Qi, A. Fang, P. Ding, and X. Yu, “Laboratory geometric cali-
+bration of non-metric digital camera,” Proc. SPIE, vol. 8921, p. 89210A,
+Oct. 2013.
+[28] J. Hieronymus, “Comparaision of methods for geometric camera cali-
+bration,” in Proc. 22nd Congr., Remote Sens. Spatial Inf. Sci. (ISPRS),
+Melbourne, VIC, Australia, 2012, pp. 595–599.
+Authorized licensed use limited to: BEIHANG UNIVERSITY. Downloaded on August 19,2026 at 05:56:31 UTC from IEEE Xplore.  Restrictions apply. 
+1672
+IEEE SENSORS JOURNAL, VOL. 17, NO. 6, MARCH 15, 2017
+[29] F. Yuan, W. J. Qi, and A. P. Fang, “Laboratory geometric calibration
+of areal digital aerial camera,” in Proc. IOP Conf. Earth Environ. Sci.,
+vol. 17, 2014, pp. 1–7.
+[30] R. Schuster and B. Braunecker, “The calibration of the ADC (airborne
+digital camera)-system,” in Proc. 32nd Int. Arch. Photogramm. Remote
+Sens., 2000, pp. 288–294.
+[31] T. Chen, R. Shibasaki, and Z. Lin, “A rigorous laboratory calibration
+method for interior orientation of airborne linear push-broom camera,”
+Photogramm. Eng. Remote Sens., vol. 73, no. 4, pp. 369–374, 2007.
+[32] G. Wu, B. Han, and X. He, “Calibration of geometric parameters of line
+array CCD camera based on exact measuring angle in lab,” Opt. Precis.
+Eng., vol. 10, no. 15, pp. 1628–1632, 2007.
+[33] M. A. Golub, “Laser beam splitting by diffractive optics,” Opt. Photon.
+News, vol. 15, no. 2, pp. 36–41, 2004.
+[34] A. Hermerschmidt, S. Krüger, and G. Wernicke, “Binary diffractive
+beam splitters with arbitrary diffraction angles,” Opt. Lett., vol. 32, no. 5,
+pp. 448–450, 2007.
+[35] D. C. Brown, “Close-range camera calibration,” Photogramm. Eng.,
+vol. 37, no. 8, pp. 855–866, 1971.
+[36] K. Khosraviani and A. M. Leung, “Robust micromachining of compliant
+mechanisms using silicides,” J. Micromech. Microeng., vol. 23, no. 1,
+p. 015015, 2012.
+[37] C. Madore and D. Landolt, “Electrochemical micromachining of
+controlled
+topographies
+on
+titanium
+for
+biological
+applications,”
+J. Micromech. Microeng., vol. 7, no. 4, p. 270, 1997.
+[38] S. Ogawa, J. Komoda, and K. Masuda, “Wavelength selective wideband
+uncooled infrared sensor using a two-dimensional plasmonic absorber,”
+Opt. Eng., vol. 52, no. 12, p. 127104, 2013.
+[39] L. Y. Lin, S. S. Lee, K. S. J. Pister, and M. C. Wu, “Micro-machined
+three-dimensional micro-optics for integrated free-space optical system,”
+IEEE Photon. Technol. Lett., vol. 6, no. 12, pp. 1445–1447, Dec. 1994.
+[40] M. Bigerelle, A. Gautier, and A. Iost, “Roughness characteristic length
+scales of micro-machined surfaces: A multi-scale modelling,” Sens.
+Actuators B, Chem., vol. 126, no. 1, pp. 126–137, 2007.
+[41] M. A. Mohammad, M. Muhammad, S. K. Dew, and M. Stepanova, “Fun-
+damentals of electron beam exposure and development,” in Nanofabri-
+cation. Vienna, Austria: Springer, 2012, pp. 11–41.
+[42] A. A. Tseng, K. Chen, C. D. Chen, and K. J. Ma, “Electron beam
+lithography in nanoscale fabrication: Recent development,” IEEE Trans.
+Electron. Packag. Manuf., vol. 26, no. 2, pp. 141–149, Apr. 2003.
+[43] G. Kopitkovas, T. Lippert, C. David, A. Wokaun, and J. Gobrecht, “Fab-
+rication of micro-optical elements in quartz by laser induced backside
+wet etching,” Microelectron. Eng., vol. 67, pp. 438–444, Jun. 2003.
+[44] C. Lipski, D. Bose, M. Eisemann, K. Berger, and M. Magnor, “Sparse
+Bundle Adjustment Speedup Strategies,” in Proc. WSCG Short Papers
+Post-Conf., 2010, pp.85–88.
+Jin Li was born in 1984. He received the Ph.D.
+degree from the University of Chinese Academy of
+Sciences in 2013. He is currently a Post-Doctoral
+Fellow with the Department of Precision Instrument,
+Tsinghua University, China. His research inter-
+ests include high dynamic optical imaging, optical
+sensors, and image processing technology.
+Fengdeng Liu, photograph and biography not available at the time of
+publication.
+Si Liu, photograph and biography not available at the time of publication.
+Zhengjun Wang, photograph and biography not available at the time of
+publication.
+Authorized licensed use limited to: BEIHANG UNIVERSITY. Downloaded on August 19,2026 at 05:56:31 UTC from IEEE Xplore.  Restrictions apply. 

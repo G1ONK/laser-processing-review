@@ -1,0 +1,1088 @@
+Applied Soft Computing Journal 100 (2021) 106987
+Contents lists available at ScienceDirect
+Applied Soft Computing Journal
+journal homepage: www.elsevier.com/locate/asoc
+Efficient compression algorithm using learning networks for remote
+sensing images
+Jin Li a,∗,1, Zilong Liu b,1
+a Electrical Engineering Division, Department of Engineering, University of Cambridge, Cambridge, UK
+b Division of Optics, National Institute of Metrology, Beijing 100029, China
+a r t i c l e
+i n f o
+Article history:
+Received 1 August 2020
+Received in revised form 8 November 2020
+Accepted 29 November 2020
+Available online 8 December 2020
+Keywords:
+Post-transform
+Remote sensing imaging
+Convolution neural networks
+Low-dimensional visual representation
+Basis-dictionary
+a b s t r a c t
+Remote sensing image compression plays a vital role in the high-resolution imaging of an on-
+orbit optical camera. The post-transform-based compression method is of particular importance for
+remote sensing on-orbit images because it can remove remaining redundancies among high-amplitude
+coefficients in the wavelet transform, specifically in high-frequency areas. However, current post-
+transforms are inefficient because the post-transform has to access a large-scale wavelet domain. In
+this paper, we propose a low-dimensional visual representation convolution neural network (LVR-CNN)
+for efficient post-transform-based image compression. The LVR-CNN is used to transform the wavelet
+domain from a large-scale representation to a new wavelet version with a small-scale. We obtain the
+optimized small-scale wavelet representation by minimization between the original and reconstructed
+wavelet representations through LVR-CNN. The multi-basis dictionary post-transform is applied to the
+optimized wavelet representation to achieve high compression performance and calculation efficiency.
+We experimentally confirm the proposed method and results with test remote sensing images. The
+experimental results indicate that the LVR-CNN post-transform-based compression method yields high
+compression performance and low post-transform resource utilization. Compared with conventional
+methods, the proposed method can increase the peak-signal-noise-ratio (PSNR) by 1.2 dB∼2.7 dB.
+These merits indicate the proposed compression method is efficient for remote sensing images.
+© 2020 Elsevier B.V. All rights reserved.
+1. Introduction
+Remote sensing optical cameras are core payloads of satellite
+platforms, which play a vital role in Earth observation applica-
+tions [1–5]. Current remote sensing optical cameras are develop-
+ing toward the direction of high spatial resolution, high tempo-
+ral resolution, and area-wide coverage. The amount of remote-
+sensing image data produced by cameras is quite large, which
+poses a huge challenge for both image-data transmission and
+storage because current onboard downlink bandwidth and mem-
+ory capacity are limited. Since a remote sensing image has dif-
+ferent redundancies, including spatial, statistical, and visual, it
+is necessary and feasible to use an image compression method
+to reduce the image-data input amounts during the onboard
+downlink and storage stages.
+∗Corresponding author.
+E-mail addresses:
+jl918@cam.ac.uk (J. Li), liuzl@nim.ac.cn (Z. Liu).
+1 The authors would like to thank the anonymous reviewers and editors for
+their valuable suggestions.
+Remote sensing image compressors have undergone five
+stages: prediction-based coding methods, discrete cosine trans-
+form (DCT)-based methods, discrete wavelet transform (DWT)-
+based approaches, bandelet transform-based methods, and post-
+transform-based approaches. Currently, the DWT-based compres-
+sion approaches represent the main development direction in re-
+mote sensing image compressors [6–12]. The multi-resolution de-
+composition feature of DWT in conjunction with entropy coders,
+such as the embedded block coder with optimal truncation points
+(EBCOT) and the bit plane encoder (BPE), can provide high com-
+pression performance. The DWT-based compression standard,
+i.e., Consultative Committee for Space Data Systems–Image Data
+Compression (CCSDS-IDC) [13–19], has been established for on-
+orbit
+applications.
+Some
+advanced
+DWT-based
+compression
+methods for general applications, such as JPEG2000 and set parti-
+tioning in hierarchical trees (SPIHT), have been applied to remote
+sensing image compressions.
+However, the DWT is not an optimal spare representation
+method for high-frequency areas (such as texture and edge fea-
+tures), where redundancies between the wavelet coefficients
+still exist. Statistical dependency properties of wavelet coeffi-
+cients have shown that the correlation within a neighborhood
+area in the wavelet domain still exists [20–24]. Since remote
+https://doi.org/10.1016/j.asoc.2020.106987
+1568-4946/© 2020 Elsevier B.V. All rights reserved.
+J. Li and Z. Liu
+Applied Soft Computing Journal 100 (2021) 106987
+Fig. 1. Schematic of original post-transform compression principle for remote sensing images.
+sensing images include many high-frequency components, the
+DWT is not the best transform method for remote-sensing im-
+ages. A compression method should remove the residual redun-
+dancy between wavelet coefficients to achieve high compression
+performance. Some researchers have proposed Bandelet-based
+compression methods for remote sensing compression applica-
+tions [25,26]. The bandelet transform uses an adaptive linear
+filter to explore the residual redundancy between wavelet coef-
+ficients. Adaptive wavelet transforms, such as oriented wavelet
+transform and direction-adaptive wavelet transform, have been
+considered to remove the residual redundancy between wavelet
+coefficients in remote sensing images. However, these methods
+exhibit high levels complexity and difficulty in terms of hardware
+implementation.
+To avoid high computation complexity and explore the resid-
+ual redundancy between wavelet coefficients, post-transform-
+based methods [27–30] have been adopted to achieve both pur-
+poses, i.e., high compression performance and low complex-
+ity. The post-transform is a low-complexity version of the ban-
+delet transform by grouping. The post-transform process is that
+wavelet coefficients are further orthogonally transformed by the
+best basis in a defined basis dictionary to remove the residual
+redundancy between wavelet coefficients. Each post-transformed
+wavelet coefficient block has a small size to achieve low-
+complexity. To further apply the post-transform theory to re-
+mote sensing image compression, several investigations have
+improved the compression algorithms. The post-transform-based
+compression method needs to allocate all bases in a dictionary to
+the same wavelet coefficient block. Subsequently, the best post-
+transform is determined through a Lagrangian rate–distortion
+minimization method. All processing still has a high level of
+complexity in remote sensing image compression. Delaunay et al.
+in [27–30] applied a single-basis dictionary in connection with an
+l1-norm determination of the best post-transform to decrease the
+calculation complexity.
+To establish a moderately-complex and high-performance
+compression method, Jin et al. adopted a pair-bases dictionary
+using an lp norm-based approach to select the best basis [31–
+33]. The post-transform theory has been applied to multi-band
+Charge Coupled Device (CCD) image compression [34] in con-
+junction with Tucker Decomposition. Moreover, an improved
+post-transform has been developed from the bit-rate control
+aspect to implement remote sensing image compression with
+high compression performance and moderate complexity [35].
+Although these investigations with a single-basis or double-basis
+dictionary have low complexity, they also have low compres-
+sion performance compared with multi-basis dictionary post-
+transform-based compression approaches. Specifically, current
+post-transform investigations directly apply the post-transform
+to a large-scale domain, which indicates that many post-trans-
+form resources are required. Therefore, current post-transforms
+are not suitable for efficient post-transform calculations.
+In this paper, we propose a new post-transform compression
+algorithm based on low-dimensional visual representation con-
+volution neural networks (LVR-CNN) for remote sensing images.
+In traditional post-transform (PT) methods, the compression al-
+gorithm needs to allocate PT resources to a large-scale wavelet
+domain. The large-scale wavelet domain has a large number
+of wavelet sub-blocks (each sub-block has 4 × 4 coefficients).
+When the number of wavelet sub-block is quite large, the whole
+algorithm needs to utilize numerous PT resources, which results
+in high computational complexity. To decrease the PT calculation
+complexity and maximize the PT compression performance, the
+LVR-CNN is used here to transform the wavelet domain from the
+large scale to the small scale. The small-scale wavelet domain
+generates a small number of wavelet sub-blocks, which consumes
+significantly fewer PT resources. Therefore, the compression can
+improve the PT calculation efficiency because it applies the PT in
+a small-scale wavelet domain. We construct a self-learning LVR-
+CNN to train the optimized small-scale wavelet representation.
+Then, the small-version wavelet domain is transformed further by
+the post-transform basis dictionary. Consequently, high compres-
+sion performance can be achieved and is guaranteed. The pro-
+posed method has multiple advantages, such as the efficient use
+of post-transform resources, high compression performance, and
+low calculation complexity. These benefits indicate the proposed
+algorithm is efficient for remote sensing image compression and
+suits on-orbit camera applications.
+In this paper, the organizational structure is as follows.
+Section 2 illustrates the compression principle using the post-
+transform theory for remote sensing images. Section 3 presents
+the proposed post-transform concept using a low-dimensional
+visual representation convolution neural network. Section 4 dis-
+cusses the experimental results, and Section 5 concludes this
+study.
+2. Multi-basis post-transform in large-scale wavelet domain
+The multi-basis post-transform means that all bases of a dic-
+tionary further transforms a wavelet coefficient block with the
+fixed size (4 × 4 coefficients) in the wavelet domain, respectively.
+The basis dictionary includes 15 bases involving 12 directional
+bases and three standard bases (two Haar bases and a DCT basis).
+The best basis utilization needs to be determined by a rate–
+distortion minimization method. The basis dictionary can extend
+to a large scale by adding other bases, such as a PCA basis and
+a Hadamard basis. Fig. 1 shows the schematic diagram of the
+multi-base post-transform principle. First, the large-scale wavelet
+domain organizes coefficients into multiple sub-blocks, where
+each sub-block includes 4 × 4 wavelet coefficients. Second, the
+multi-basis dictionary further transforms each wavelet sub-block
+to remove residual redundancies. We use f to express a 4 × 4
+wavelet block. The multi-basis dictionary is denoted by D. Let the
+2
+J. Li and Z. Liu
+Applied Soft Computing Journal 100 (2021) 106987
+Fig. 2. Schematic diagram of low-dimensional visual representations with learning networks for a new post-transform in the wavelet domain.
+basis number in D be Nb. We use Bb (1 ≤b ≤Nb) to express a
+basis in D. We use φb
+m(1 ≤m ≤M, M = 16) to represent a basis
+vector of Bb. We use Eq. (1) to express the dictionary and basis
+equation.
+D = {Bb}
+Nb
+b=1 , Bb = φb
+m
+M
+m=1,
+(1)
+In Eq. (1), the dictionary D has Nb bases. Each basis vector has M
+elements. We use f b to express a post-transformed block with a
+basis Bb in D. The post-transform equation can express into:
+⎧
+⎪⎪⎪⎪⎪⎪⎪⎪⎪⎪⎪⎪⎪⎪⎨
+⎪⎪⎪⎪⎪⎪⎪⎪⎪⎪⎪⎪⎪⎪⎩
+f 1 =
+M
+∑
+m=1
+⟨
+f , φ1
+m
+⟩
+· φ1
+m
+· · ·
+f b =
+M
+∑
+m=1
+⟨
+f , φb
+m
+⟩
+· φb
+m
+· · ·
+f Nb =
+M
+∑
+m=1
+⟨
+f , φ
+Nb
+m
+⟩
+· φ
+Nb
+m
+(2)
+where <·> is an inner product operation between an image vector
+f and the basis vector φb
+m. A wavelet block f can obtain Nb post-
+transformed blocks. A Lagrangian rate–distortion minimization
+method can be used to determine the best post-transformed
+block and the corresponding basis is the best basis in the D.
+The Lagrangian rate–distortion function is composed of a rate
+function and a distortion function. We use D(·) and R(·) to rep-
+resent these two functions. We use quantized post-transformed
+coefficients as the input of these two functions. Here, let f b
+q be
+a quantized post-transformed block, where q is the quantization
+step. The Lagrangian rate–distortion function can be expressed
+as:
+L(f b
+q ) = D(f b
+q ) + λ · R(f b
+q )
+(3)
+where λ is a Lagrangian penalty factor [28]. In Eq. (3), the distor-
+tion function can be expressed by the mean square error between
+f b and f b
+q as
+D(f b
+q ) =
+f b −f b
+q
+2
+=
+M
+∑
+m=1
+⏐⏐ab[m] −Qq(ab[m])
+⏐⏐2
+(4)
+where ab[m] is a post-transformed coefficient of f b
+q and Qq(·) is a
+scalar quantizer. In Eq. (3), the rate function [36] can be estimated
+as
+R(f b
+q ) = RC(f b
+q ) + Rb,
+(5)
+where R(f b
+q ) is an estimation of the bit-rate needed to encode the
+post-transformed coefficient of f b
+q , RC(f b
+q ) is the bit-rate related to
+the f b
+q , and Rb is the bit-rate needed to represent the best basis.
+R(f b
+q ) and Rb can be estimated using the zero-order entropy of f b
+q
+as:
+RC(f b
+q ) = −
+M
+∑
+m=1
+log2 Pr(Qq(ab[m]))
+(6)
+Rb = −1og2 Pr(b)
+(7)
+Pr(b) =
+{
+0
+b = 0
+0.5/Nb
+b ∈[1, Nb]
+(8)
+In [27–30], the Lagrangian multiplier λ in the low bit-rate and
+the high bit-rate cases has been calculated respectively as:
+⎧
+⎨
+⎩
+λ = 3q2
+4γ0
+, with
+γ0 = 7
+λ = (ln(2)/6) q2
+(9)
+The complete post-transform algorithm needs a multiple-basis
+dictionary to process all wavelet blocks. Therefore, the exist-
+ing post-transform is a large-scale method, which allocates all
+post-transform resources to the large-scale wavelet domain. The
+large-scale wavelet domain has a large number of wavelet sub-
+blocks (each sub-block has 4 × 4 coefficients). When the wavelet
+sub-block number is quite large, the whole algorithm needs to use
+a number of PT resources. This process has two disadvantages: (1)
+the PT resource use is inefficient because the total post-transform
+resource utilization is very high due to the large number of
+wavelet sub-blocks; (2) the required compression bits need to
+allocate all the wavelet sub-blocks, which results in low compres-
+sion performance; (3) the PT resource utilization results in high
+computational complexity. Therefore, the existing post-transform
+compression method is inefficient for remote sensing images. To
+address this issue, we demonstrate a new post-transform using a
+low-dimension visual representation based on learning networks
+in the following sections.
+3. Proposed algorithm
+In the 3.1 section, we first discuss the general principle of the
+proposed low-dimensional visual representation method based
+on learning networks. Then, Section 3.2 demonstrates a new
+convolution-neural-network to implement low-dimensional vi-
+sual representation in the wavelet domain. Section 3.2 presents
+a compression scheme using the proposed LVR-CNN for remote
+sensing images.
+3
+J. Li and Z. Liu
+Applied Soft Computing Journal 100 (2021) 106987
+Fig. 3. Proposed convolution neural networks for the VSPT.
+3.1. Low-dimensional visual representation based on learning net-
+works in the wavelet domain
+To obtain both high compression performance and efficient
+utilization of post-transform resources, we propose a low-
+dimensional visual representation method based on learning net-
+works in the wavelet domain for the compression of remote
+sensing images. The low-dimensional visual representation learn-
+ing network is called a new post-transform, which can transform
+a large-scale wavelet representation to a small-scale version.
+Thus, we extend the original post-transform into the new post-
+transform involving two-level post-transforms. The first-level
+transform is a visual sensing post-transform (VSPT), while the
+second level post-transform is a data sensing post-transform
+(DSPT). The two-stage post-transform follows two rules: (1) A
+learning network can implement the VSPT; (2) the original post-
+transform can achieve the DSPT.
+Fig. 2 shows the principle diagram of the VSPT learning net-
+work. The VSPT aims at transforming large-scale wavelet rep-
+resentation to a small-scale wavelet representation. The VSPT
+learning network is composed of a high-frequency down-scaling
+sub-network and a low-frequency down-scaling operation. The
+high-frequency down-scaling sub-network can obtain the low-
+dimension high-frequency representation result, while the low-
+frequency down-scaling operation generates a low-dimensional
+low-frequency version. The small-scale wavelet representation
+is the sum of the low-dimension high-frequency representa-
+tion component (denoted by FLNDS) and the low-dimension
+low-frequency representation element (expressed by FLFDS). That
+is
+Jsamll = FLNDS(X) + FLFDS(X)
+(10)
+where X is the wavelet representation.
+To obtain the optimization of the low-dimensional high-
+frequency representation FLNDS, the up-scaling network and up-
+scaling processing are added to reconstruct the original large-
+scale representation from the small-scale version generated by
+the down-scaling learning network. The use of the high-frequency
+up-scaling network and processing can ensure that the high-
+frequency down-scaling learning network generates the correct
+small-scale representation when minimization calculation occurs
+between the original and reconstructed wavelet representations.
+The lost function of the VSPT learning network can be expressed
+as:
+LVSPT = FVSPT (X, ˆX) + QVSPT (Jsmall, Gsmall_low)
++RVSPT (Jsmall, Gsmall_low)
+(11)
+where FVSPT is the data fidelity term, and QVSPT and RVSPT are
+the regularization terms of the low-dimensional high-frequency
+representation.
+We use the l2 norm as the data fidelity term FVSPT in
+FVSPT (X, ˆX) = γVSPT
+2
+X −ˆX
+
+2
+2
+(12)
+where γVSPT is the parameter and ∥·∥2 is the l2 norm. The γVSPT is
+inversely proportional to the variance of noises of the large-scale
+wavelet representation. The QVSPT can be calculated as
+QVSPT (Jsmall, Gsmall_low) = λVSPT
+2
+∥Jsmall −Gsmall_low∥2
+2
+= λVSPT
+2
+Jsmall_high
+2
+2
+(13)
+where λVSPT is the regularization parameter. The RVSPT can be
+calculated as
+RVSPT (Jsmall, Gsmall_low) = µVSPT
+2
+∥∇(Jsmall −Gsmall_low)∥2
+= µVSPT
+2
+∥∇(Jsmall_high)∥2
+= µVSPT
+2
+∑√(
+∇xJsmall_high
+)2
++
+(
+∇yJsmall_high
+)2
+(14)
+where µVSPT is the regularization parameter.
+In comparison to the traditional post-transform which is di-
+rectly applied to a large-scale wavelet representation, the DSPT
+is applied to the small-scale wavelet representation related to
+the original large-scale wavelet representation. Thus, the total
+number of post-transform resources is relatively small, which
+means that the proposed method can improve the conventional
+post-transform calculation efficiency. In the CNN, the DSPT is a
+small-scale post-transform because the use of a learning network
+transforms the original wavelet blocks into the small-scale ver-
+sion. Then, the original post-transform transforms the small-scale
+version wavelet block using the post-transform basis dictionary.
+The CNNPT compression concept denotes that the use of VSPT and
+DSPT twice transforms a wavelet coefficient block.
+4
+J. Li and Z. Liu
+Applied Soft Computing Journal 100 (2021) 106987
+3.2. CNNs for the VSPT learning network
+In this work, we construct a convolution-neural-network-
+based VSPT (CNN-VSPT). The CNN-VSPT structure is composed
+of two channels: a compact channel and an expansive chan-
+nel, which is shown in Fig. 3. The compact channel is used to
+transform a large-scale version of wavelet representation into a
+small-scale version. The expansive channel is the inverse VSPT,
+which is used to obtain the best small-scale representation. We
+use X ∈RN to express a wavelet block, which is the input of the
+CNN-VSPT. We use C1 to express a convolution filter of the first
+layer in the compact channel of the CNN-VSPT. The first step of
+the CNN-VSPT is achieved by a convolution layer, where X and
+a filter W1 are processed through a convolution operation. The
+convolution can be modeled using matrix multiplication as
+X′
+1 = CT
+1 X
+(15)
+where X′
+1 is the created representation through the first convo-
+lution layer in the compact channel. The second step involves
+the max-pooling layer, where a nonlinear function is used to
+process the generated representation to obtain the wavelet repre-
+sentation result (denoted by X1) of the first layer in the compact
+channel of CNN-VSPT. The max-pooling layer can be implemented
+by a Rectifier Linear Unit (ReLU) and a 2 × 2 max-pooling oper-
+ation with stride 2 to achieve down-sampling. The max-pooling
+layer can be expressed as:
+X1 = Ψ
+(
+X′
+1
+)
+= Ψ
+(
+CT
+1 X
+)
+(16)
+where Ψ (·) is a max-pooling layer function. The second layer of
+the compact channel can be obtained using the same method as
+the first layer. The wavelet representation result of the second
+layer can be expressed as:
+X2 = Ψ
+[
+CT
+2 X1
+]
+= Ψ
+[
+CT
+2 Ψ
+(
+CT
+1 X
+)]
+(17)
+where C2 is the convolution filter of the second layer in the
+compact channel. Using the same principle as with the previous
+two layers, other layers can be obtained. Let the layer number
+index of the CNN-VSPT be j, j ∈[1, J]. The wavelet representation
+result of the jth layer can be expressed as:
+Xn = Ψ
+[
+CT
+n Xn−1
+]
+(18)
+To simplify the calculation model, we use a function, W(·),
+to express the forward CNN-VSPT. We use the G to denote the
+representation results of the forward CNN-VSPT. When the input
+signal, i.e., original wavelet representations, is X, the resulting
+representation equation through the forward CNN-VSPT is:
+G = W(C, X)
+(19)
+where C represents the filter parameters, C = {C1, C2,..., Cn}. The
+low-frequency down-sampling process is applied to the resultant
+low-frequency representation in the forward CNN-VSPT. We use
+B to express the low-frequency down-sampling filter. The final
+small-scale representation can be expressed as:
+F = BX + G
+(20)
+To obtain the optimized wavelet representation, we add the
+back-forward
+channel,
+which
+is
+constituted
+by
+inverse
+up-sampling processing and an expansive channel of CNN-VSPT.
+The B−1(·) expresses the up-sampling filter. The reconstructed
+large-scale representation result through the up-sampling pro-
+cessing is:
+ˆXlow_frequency = B−1F
+(21)
+The expansive channel of CNN can be modeled using the
+same method as the compact channel. We use D1to express a
+convolution filter of the first layer in the expansive channel of
+CNN-VSPT. The first step of the CNN-VSPT consists of establishing
+a convolution layer, such that a convolution operation between
+X and a filter D1 is performed. The convolution can be modeled
+using matrix multiplication as
+ˆF1 = Ψ
+[
+DT
+1F
+]
+(22)
+Using the same principle as with the previous two layers, other
+layers can be obtained. Let the layer number index of the CNN be
+q, q ∈[1, Q]. The inverse wavelet representation result of the qth
+layer can be expressed as:
+ˆFn = Ψ
+[
+DT
+n ˆFn−1
+]
+(23)
+We use ˆX to express the reconstruction wavelet representa-
+tion. We use U(·) to express the function of the expansive channel
+of CNN. The reconstruction wavelet representation through the
+expansive channel of CNN can be expressed as
+ˆX = U(D, F) + B−1F
+(24)
+where D represents the filter parameters, D = {D1, D2, ..., Dn}.
+Based on the above model, the whole network can be modeled
+as:
+X = U(D, BX + W(C, X)) + B−1F + ∆X
+(25)
+where ∆X is the error.
+To obtain the best small-scale wavelet representation, the
+error between the reconstructed signal ˆX and the input signal X
+is minimized through the learning network as
+ˆF = arg min
+C,D
+⎧
+⎪⎨
+⎪⎩
+
+U(D, BX + W(C, X))
++B−1F −X
+
+2
+2
++ ∥W(C, X)∥2
+2 + ∥∇W(C, X)∥2
+2
+⎫
+⎪⎬
+⎪⎭
+(26)
+Based on Eq. (26), the best small-scale wavelet representation
+can be expressed as:
+ˆG = W(ˆC, X) + BX
+(27)
+[
+ˆC, ˆD
+]
+= arg min
+C,D
+L (X, C, D)
+(28)
+with
+L (X, C, D) =
+⎧
+⎪⎨
+⎪⎩
+
+U(D, BX + W(C, X))
++B−1F −X
+
+2
+2
++ ∥W(C, X)∥2
+2 + ∥∇W(C, X)∥2
+2
+⎫
+⎪⎬
+⎪⎭
+(29)
+To solve Eq. (28), the CNN-VSPT can be divided into two
+learning sub-tasks. In other words, Eq. (28) can be alternately per-
+formed by the two channels of the CNN-VSPT. When the compact
+channel of the CNN-VSPT is performed, the network parameters
+of the expansive channel can be seen as known variables. In
+the compact channel of the CNN-VSPT, the best network filter
+parameter can be expressed as
+ˆC = arg min
+C
+L1 (X, C)
+(30)
+with
+L1 (X, C) =
+⎧
+⎪⎨
+⎪⎩
+
+U(ˆD, BX + W(C, X))
++B−1F −X
+
+2
+2
++ ∥W(C, X)∥2
+2 + ∥∇W(C, X)∥2
+2
+⎫
+⎪⎬
+⎪⎭
+(31)
+In Eq. (30), parameter C is the variable. Since the CNN-VSPT
+is nonlinear, it is difficult to solve Eq. (30). Eq. (30) can be
+transformed as:
+ˆC = min
+G
+L1 (X, G)
+s.t.
+G = W(C, X)
+(32)
+5
+J. Li and Z. Liu
+Applied Soft Computing Journal 100 (2021) 106987
+Fig. 4. The overall architecture of the encoding and decoding scheme using the CNN-VSPT.
+with
+L1 (X, G) =
+{U(ˆD, BX + G) + B−1G
+
+2
+2
++ ∥G∥2
+2 + ∥∇G∥2
+2
+}
+(33)
+In Eq. (32), the constrained form can be solved by adding the
+constrained terms and can be expressed as
+Lρ = L1 (X, G) −ρ
+2
+∥G −W(C, X) + µ∥2 + ρ
+2
+∥µ∥2
+(34)
+Eq. (34) can be implemented through applying the alternating
+direction method of the multiplier algorithm, including the fol-
+lowing three steps:
+Gn+1 = arg min
+G
+L1(X, G) −ρ
+2
+G −W(X, Cn) + µn2
+(35)
+Cn+1 = arg min
+C
+W(X, C) −
+(
+Gn+1 + µn)2
+(36)
+µn+1 = µn + Gn+1 −W(X, Cn+1)
+(37)
+When the expansive channel of the CNN-VSPT is performed,
+the network parameters of the compact channel become known
+variables. In the back-ward channel of the CNN-VSPT, the best
+network filter parameters can be expressed as
+ˆD = arg min
+D
+L2 (X, D)
+(38)
+with
+L2(X, D) =
+⎧
+⎪⎪⎨
+⎪⎪⎩
+
+U(D, BX + W(ˆC, X))
++B−1F −X
+
+2
+2
++
+W(ˆC, X)
+
+2
+2
++
+∇W(ˆC, X)
+
+2
+2
+⎫
+⎪⎪⎬
+⎪⎪⎭
+(39)
+In Eq. (38), parameter D is the variable. F can be regarded as
+the input of the back-ward network. After integrating Eq. (20),
+Eq. (39) can be expressed as:
+L2(F, D) =
+{U(D, F) + B−1F −X
+2
+2
++ ∥F −BX∥2
+2 + ∥∇(F −BX)∥2
+2
+}
+(40)
+By substituting Eq. (39), Eq. (37) can be expressed as:
+ˆD = arg min
+D
+L2(F, D)
+(41)
+Based on Eqs. (35)–(37) and Eq. (41), the learning network can
+be alternately performed to obtain the best filter parameters of
+two CNNs and the best wavelet representation.
+The whole post-transform algorithm, as given below, is used
+to obtain the best wavelet representation and CNN parameters.
+Through the optimized training task with LVR-CNN, the best
+small-scale wavelet feature can be obtained. The best small-
+scale wavelet feature is a small-scale wavelet block, which can
+hold structural information of the original wavelet block. The
+small-scale wavelet block has a smaller size than the original.
+Therefore, the multi-basis post-transform calculation overhead
+for the small-scale wavelet representation is very low, which
+could reduce the utilization of the post-transform resources.
+3.3. The compression scheme with the small-scale post-transform
+based on CNN-VSPT
+In this work, we establish a compression and decompression
+scheme with the proposed VSPT in conjunction with DSPT. During
+the coding stage the forward channel of the CNN-VSPT trans-
+forms the wavelet representation on a large-scale into small-scale
+features. Subsequently, the compression algorithm further trans-
+forms the small-scale wavelet representation using the original
+post-transform method (i.e., DSPT). In the wavelet domain, a VSPT
+and DSPT complete the post-transform to obtain both efficient
+calculation and high compression performance.
+Fig. 4 shows the architectural principle of the CNN-based post-
+transform compression and decompression approach. The coding
+algorithm includes three parts: DWT, VSPT+DSPT, and entropy
+encoding. The compression algorithm applies the DWT unit to
+initially perform the transformation from a spatial domain to a
+wavelet domain for a remote sensing image. The forward chan-
+nel of the CNN-VSPT transforms wavelet domain representation
+from the large-scale into a small-scale version. The introduction
+of the inverse channel unit of the CNN-VSPT can obtain the
+best small-scale wavelet representation and network parame-
+ters. The decoding stage also uses the expansive channel of the
+CN-VSPTN to reconstruct the original images. Finally, the best
+post-transform blocks are entropy coded by an entropy encoding
+unit. The compressed bit-stream is packaged into the required
+format by the user. Accordingly, the compression algorithm pack-
+ages the trained convolution filter parameters from two channels
+of the CNN-VSPT into an auxiliary table of the compressor for the
+decompression task.
+4. Experimental results
+In this section, we use remote sensing images to test and
+analyze the proposed approach to verify its performance and
+feasibility. We firstly present the experimental results of sub-
+jective compression observations. Then, we discuss the experi-
+mental results of quantitative compression performance. Finally,
+we explore the texture structure performance, visual information
+fidelity performance, and computation complexity.
+We used three remote sensing images of the IKONOS Earth
+observation satellite to test our method. The image size was
+1,024 × 1,024 pixels. The compression bit-rate (BR) was set to
+6
+J. Li and Z. Liu
+Applied Soft Computing Journal 100 (2021) 106987
+2.25, 1.25, 0.75, and 0.25. After the proposed method compresses
+the tested images, the corresponding reconstruction algorithm
+applied the compressed beam stream to recover the original
+image. Fig. 5 shows localized areas of reconstructed images at
+different compression bit-rates. The local image size is 512 ×
+512 pixels. From the reconstructed results, it can be seen that the
+image quality gradually increases with the increase in bit-rates.
+At the bit-rates of 0.25 to 2:25, reconstructed edge and texture
+information existed in the remote sensing images can also be well
+preserved through the CNN post-transform-based compression
+method.
+We also analyzed and compared the compression performance
+of the CNN post-transform method. The test data input used the
+remote sensing image in the Quickbird image gallery. To complete
+the compression experiments, we also adopted the CCSDS-IDC
+method and double-basis PT method to compress the test data
+at the same compression ratios. The test remote sensing data
+input set included 100 visible images for three approaches. Each
+image size was 1024 × 1024 pixels, and the bit depth is 8 bits.
+Generally, the image compression performance analysis widely
+uses a peak-signal-noise-ratio (PSNR) as the evaluation factor.
+Here, we also adopted the PSNR to measure the compression per-
+formance for the objective evaluation of the three compression
+methods. We find that different images have different PSNR even
+though the same compression method and the same compres-
+sion ratio conditions are used. Therefore, we used the average
+PSNR from 100 tested image samples to observe the algorithm
+performance. Fig. 6 shows the measured PSNR using the three
+7
+J. Li and Z. Liu
+Applied Soft Computing Journal 100 (2021) 106987
+Fig. 5. Reconstruction results using the proposed method at different bit-rate.
+Fig. 6. PSNR results of the different methods at different bit-rates.
+different methods. The PSNR ranges from 25 dB to 40 dB at
+the bit-rates of 0.25 bpp ∼2 bpp. We observed that the CNN
+post-transform has the highest PSNR value at different bit-rates
+compared to the other two methods, which indicates that the
+CNN post-transform method has the best compression capability
+in these three methods. From the measured PSNR data, it can be
+seen that the CNN post-transform method improves the PSNR by
+1.2 dB at 0.25bpp compared with the double-basis PT method. In
+accordance with these results, the CNN post-transform algorithm
+also increases the PSNR by 2.7 dB at 0.25bpp compared with the
+CCSDS-IDC approach.
+In contrast to the PSNR, the visual and structural measurement
+equations, i.e., mean structural similarity (MSSIM) [37,38] and vi-
+sual information fidelity (VIF) [39,40], are widely used to analyze
+the reconstruction image performance. To objectively analyze the
+visual aspects and texture preserved by the proposed method,
+MSSIM and VIF were applied to the original and reconstructed
+images to perform the analysis in our experiments. The results
+show that different testing images have different MSSIM and VIF
+even when the same compression method and compression ratio
+conditions are applied. Therefore, we also used multiple images
+to perform the MSSIM and VIF measurements.
+The test remote sensing data input set included 100 Quickbird
+visible images. Each image size was 2, 048 × 512 pixels. The
+average MSSIM and VIF from 100 testing images was also used
+to investigate the visual and textural performance in relation to
+the three algorithms. Figs. 7 and 8 show the measured MSSIM
+and VIF results. We observed that the CNN post-transform has the
+highest MSSIM and VIF value at different bit-rates compared with
+the other two methods, which indicates the CNN post-transform
+method has the best texture and visual preserving capability in
+these three methods.
+8
+J. Li and Z. Liu
+Applied Soft Computing Journal 100 (2021) 106987
+Fig. 7. MSSIM results of the different methods at different bit-rate.
+Fig. 8. VIF results of the different methods at different bit-rate.
+Finally, we compared the complexity of the proposed method
+with the double-basis PT and the CCSDS-IDC method. We an-
+alyzed the compression time, which can indirectly reflect the
+calculation complexity of the proposed algorithm. We performed
+the evaluation test of compression time on self-checking remote-
+images. The image size was 3072 × 128 pixels. We found that
+the processing times were as follows: 0.037 µs/sample for our
+algorithm, 0.039 µs/sample for the double-basis PT, and 0.040 µs/
+sample for CCSDS-IDC. In an actual remote sensing camera with
+a line frequency of 7.2376 kHz, the total imaging time of 3,072 ×
+128 pixels was 17.69 ms. Therefore, the proposed method can sat-
+isfy the real compression requirement because the compression
+task can finish within the integration imaging time of 3,072 × 128
+pixels. When the CNN post-transform can be implemented by a
+hardware platform, such as FPGA or DSP, it can be also further op-
+timized based on actual cameras. The above experiments indicate
+that the proposed method can gain merits in high compression
+performance, low compression time, and the efficient use of
+post-transform resources, compared with conventional methods.
+These benefits mean that the proposed compression algorithm is
+efficient and suits on-orbit remote sensing image compression.
+5. Conclusion
+In this study, we propose a new efficient post-transform
+method using a low-dimensional visual representation through
+convolution neural networks for remote sensing images. Based
+on our knowledge, the proposed CNN-VSPT is the first low-
+dimensional visual-representation network for post-transform
+compression applications. Our method can avoid the shortcom-
+ings of traditional PT methods that allocate PT resources to a
+large-scale wavelet domain. We use a CNN-VSPT to transform
+the wavelet domain from large scale to small scale. A two-
+channel network structure is used to train the optimized small-
+scale wavelet representation by minimizing the original and
+reconstructed wavelet representations. The small-scale wavelet
+domain has a small number of wavelet subblocks. The whole
+algorithm uses relatively small PT resources; thus, the proposed
+compression algorithm can improve the PT calculation efficiency.
+The two-stage post-transform (VSPT and DSPT) is adopted to
+achieve high compression performance. Finally, we also per-
+form confirmation experiments using test remote sensing images.
+The experimental results indicate that the proposed method
+has multiple advantages: the efficient use of post-transform
+resources, high compression performance, and low compression
+9
+J. Li and Z. Liu
+Applied Soft Computing Journal 100 (2021) 106987
+time compared with conventional methods. These benefits in-
+dicate that the proposed compression algorithm is efficient and
+suits on-orbit remote sensing image compression. The proposed
+method has potential use in other remote-sensing cameras, such
+as star trackers.
+CRediT authorship contribution statement
+Jin Li: Designed initial experimental scheme, Suggested the
+directions of the experiments, Performed the experiments, Ana-
+lyzed the experiments data, Wrote the manuscript, Processed and
+analyzed the experiments data, Reviewed the manuscript. Zilong
+Liu: Performed the experiments, Analyzed the experiments data,
+Wrote the manuscript, Processed and analyzed the experiments
+data, Analyzed the experiments data and revised the manuscript,
+Reviewed the manuscript.
+Declaration of competing interest
+The authors declare that they have no known competing finan-
+cial interests or personal relationships that could have appeared
+to influence the work reported in this paper.
+Funding
+National Key Research and Development Plan of China (No.
+2017YFF0205103).
+References
+[1] Z.Z. Wu, S.H. Wan, X.F. Wang, M. Tan, L. Zou, X.L. Li, Y. Chen, A benchmark
+data set for aircraft type recognition from remote sensing images, Appl.
+Soft Comput. 89 (2020) 106132.
+[2] A.C. Watts, V.G. Ambrosia, E.A. Hinkley, Unmanned aircraft systems in
+remote sensing and scientific research: Classification and considerations
+of use, Remote Sens. 4 (6) (2012) 1671–1692.
+[3] J. Li, Z. Liu, Image quality enhancement method for on-orbit remote sensing
+cameras using invariable modulation transfer function, Opt. Express 25
+(15) (2017) 17134–17149.
+[4] J. Li, Y. Liu, Z. Liu, Dynamic imaging inversion with double deep learning
+networks for cameras, Inform. Sci. 536 (2020) 317–331.
+[5] A. Raj, S. Minz, Game theory based pixel approximation for remote sensing
+imagery, Appl. Soft Comput. (2020) 106365.
+[6] S. Li, J.T. Kwok, Y. Wang, Using the discrete wavelet frame transform to
+merge landsat TM and SPOT panchromatic images, Inf. Fusion 3 (1) (2002)
+17–23.
+[7] I. Hacihaliloglu, M. Karta, DCT and DWT based image compression
+in remote sensing images, in: IEEE Antennas and Propagation Society
+Symposium, 2004, vol. 4, IEEE, 2004, pp. 3856–3858.
+[8] G. Yu, T. Vladimirova, M.N. Sweeting, Image compression systems on board
+satellites, Acta Astronaut. 64 (9–10) (2009) 988–1005.
+[9] C. Lambert-Nebout, C. Latry, G.A. Moury, C. Parisot, M. Antonini, M. Barlaud,
+On-board optical image compression for future high-resolution remote
+sensing systems, in: Applications of Digital Image Processing XXIII, vol.
+4115, International Society for Optics and Photonics, 2000, pp. 332–347.
+[10] H.S. Lee, N.H. Younan, R.L. King, Hyperspectral image cube compression
+combining JPEG-2000 and spectral decorrelation, in: IEEE International
+Geoscience and Remote Sensing Symposium, vol. 6, IEEE, 2002, pp.
+3317–3319.
+[11] F. Garcia-Vilchez, J. Serra-Sagrista, Extending the CCSDS recommendation
+for image data compression for remote sensing scenarios, IEEE Trans.
+Geosci. Remote Sens. 47 (10) (2009) 3431–3445.
+[12] J. Li, Z. Liu, Multispectral transforms using convolution neural networks
+for remote sensing multispectral image compression, Remote Sens. 11 (7)
+(2019) 759.
+[13] E. Machairas, N. Kranitis, A 13.3 Gbps 9/7M discrete wavelet transform
+for CCSDS 122.0 −B −1 image data compression on a space-grade SRAM
+FPGA, Electronics 9 (8) (2020) 1234.
+[14] F. Garcia-Vilchez, J. Serra-Sagrista, Extending the CCSDS recommendation
+for image data compression for remote sensing scenarios, IEEE Trans.
+Geosci. Remote Sens. 47 (10) (2009) 3431–3445.
+[15] B. Hopson, K. Benkrid, D. Keymeulen, N. Aranki, Real-time CCSDS lossless
+adaptive hyperspectral image compression on parallel GPGPU & multi-
+core processor systems, in: Adaptive Hardware and Systems (AHS), 2012
+NASA/ESA Conference on, IEEE, 2012, pp. 107–114.
+[16] J. Li, L. Jin, R. Zhang, An image compression method for space multispectral
+time delay and integration charge coupled device camera, Chinese Phys. B
+22 (2013) 064203.
+[17] CCSDS, Image data compression recommended standard—CCSDS 122.0 −
+B −1
+Blue
+Book,
+2005,
+http://public.ccsds.org/publications/archive/
+122x0b1c2.pdf.
+[18] Lu. Yi, Jie. Lei, Li Yunsong, An efficient vlsi architecture of parallel bit plane
+encoder based on ccsds idc, in: Signal & Information Processing Association
+Annual Summit and Conference (APSIPA ASC), 2012 Asia-Pacific, IEEE,
+2012.
+[19] H. Wang, H. Zhou, J. Wang, An invalid cloud region masking method
+for remote sensing image compression, Pattern Recognit. Image Anal. 30
+(2020) 134–144.
+[20] X. Wu, J.H. Chen, Context modeling and entropy coding of wavelet coef-
+ficients for image compression, in: 1997 IEEE International Conference on
+Acoustics, Speech, and Signal Processing, vol. 4, IEEE, 1997, pp. 3097–3100.
+[21] G. Fan, X.G. Xia, Image denoising using a local contextual hidden Markov
+model in the wavelet domain, IEEE Signal Process. Lett. 8 (5) (2001)
+125–128.
+[22] A. Munteanu, J. Cornelis, G. Van der Auwera, et al., Wavelet image
+compression-the quadtree coding approach, IEEE Trans. Inf. Technol.
+Biomed. 3 (3) (1999) 176–185.
+[23] J. Liu, P. Moulin, Information-theoretic analysis of interscale and intrascale
+dependencies between image wavelet coefficients, IEEE Trans. Image
+Process. 10 (11) (2001) 1647–1658.
+[24] R.W. Buccigrossi, E.P. Simoncelli, Image compression via joint statistical
+characterization in the wavelet domain, IEEE Trans. Image Process. 8 (12)
+(1999) 1688–1701.
+[25] E. Le Pennec, S. Mallat, Geometrical image compression with bandelets, in:
+VCIP, 2003, pp. 1273–1286.
+[26] E. Le Pennec, S. Mallat, Bandelet image approximation and compression,
+Multiscale Model. Simul. 4 (3) (2005) 992–1039.
+[27] Xavier Delaunay, et al., Best post-transforms selection in a rate–distortion
+sense, in: Image Processing, 2008. ICIP 2008. 15th IEEE International
+Conference on, IEEE, 2008.
+[28] Xavier Delaunay, et al., Satellite image compression by directional decorre-
+lation of wavelet coefficients, in: Acoustics, Speech and Signal Processing,
+2008. ICASSP 2008. IEEE International Conference on, IEEE, 2008.
+[29] X. Delaunay, C. Thiebaut, E. Christophe, R. Ruiloba, M. Chabert, V. Charvillat,
+G. Morin, Lossy compression by post-transforms in the wavelet domain,
+in: On-Board Payload Data Compression Workshop, 2008, p. 13.
+[30] Xavier Delaunay, et al., Satellite image compression by post-transforms in
+the wavelet domain, Signal Process. 90 (2) (2010) 599–610.
+[31] Jin Li, et al., Multiband CCD image compression for space camera with
+large field of view, J. Appl. Math. 2014 (2014).
+[32] Jin Li, Fei Xing, Zheng You, An efficient image compressor for charge
+coupled devices camera, Sci. World J. 2014 (2014).
+[33] Jin Li, et al., Multispectral image compression based on DSC combined with
+CCSDS-IDC, Sci. World J. 2014 (2014).
+[34] J. Li, F. Xing, Z. You, Compression of multispectral images with compara-
+tively few bands using posttransform Tucker decomposition, Math. Probl.
+Eng. 2014 (2014).
+[35] J. Li, B. Fu, Z. Liu, Panchromatic image compression based on improved
+post-transform for space optical remote sensors, Signal Process. 159 (2019)
+72–88.
+[36] Arto Kaarna, Zero-order entropy in estimating bit allocation for eigen-
+images in PCA/wavelet compression of spectral images, in: Geoscience
+and Remote Sensing Symposium, 2004. IGARSS’04. Proceedings. 2004 IEEE
+International, vol. 4, IEEE, 2004.
+[37] Zhou Wang, et al., Image quality assessment: from error visibility to
+structural similarity, IEEE Trans. Image Process. 13 (4) (2004) 600–612.
+[38] K.N. Behara, A. Bhaskar, E. Chung, Geographical window based struc-
+tural similarity index for origin–destination matrices comparison, J. Intell.
+Transp. Syst. (2020) 1–22.
+[39] Hamid R. Sheikh, Alan C. Bovik, Image information and visual quality, IEEE
+Trans. Image Process. 15 (2) (2006) 430–444.
+[40] C. Wang, Z. Zhao, Q. Ren, Y. Xu, Y. Yu, A novel multi-focus image fusion by
+combining simplified very deep convolutional networks and patch-based
+sequential reconstruction strategy, Appl. Soft Comput. (2020) 106253.
+10

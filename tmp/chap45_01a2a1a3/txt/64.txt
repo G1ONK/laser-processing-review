@@ -1,0 +1,446 @@
+metals
+Article
+Material Characterization, Thermal Analysis, and
+Mechanical Performance of a Laser-Polished Ti Alloy
+Prepared by Selective Laser Melting
+Yu-Hang Li 1,†, Bing Wang 2,†, Cheng-Peng Ma 1, Zhi-Hao Fang 3, Long-Fei Chen 3,*,
+Ying-Chun Guan 1,4,5,*
+and Shou-Feng Yang 6
+1
+School of Mechanical Engineering and Automation, Beihang University, 37 Xueyuan Road, Beijing 100191,
+China; lyhliyuhang@buaa.edu.cn (Y.-H.L.); macp1107@buaa.edu.cn (C.-P.M.)
+2
+ST Engineering—NTU Corporate Laboratory, School of Electrical and Electronic Engineering, Nanyang
+Technological University, 61 Nanyang Drive, Singapore 637335, Singapore; wangbing@ntu.edu.sg
+3
+School of Energy and Power Engineering, Beihang University, 37 Xueyuan Road, Beijing 100191, China;
+zy1604604@buaa.edu.cn
+4
+National Engineering Laboratory of Additive Manufacturing for Large Metallic Components, Beihang
+University, 37 Xueyuan Road, Beijing 100191, China
+5
+Hefei Innovation Research Institute of Beihang University, Xinzhan Hi-tech District, Hefei 230013, China
+6
+Additive Manufacturing Research Group, KU Leuven, Celestijnenlaan, 300- Box 2420, 3001 Leuven, Belgium;
+shoufeng.yang@kuleuven.be
+*
+Correspondence: chenlongfei@buaa.edu.cn (L.-F.C.); guanyingchun@buaa.edu.cn (Y.-C.G.);
+Tel.: +86-10-8233-9691 (L.-F.C.); +86-10-8231-7430 (Y.-C.G.)
+†
+Yu-Hang Li and Bing Wang contributed equally to this work.
+Received: 29 November 2018; Accepted: 19 January 2019; Published: 22 January 2019
+
+
+Abstract: The laser polishing technique offers an adaptable, accurate, and environmentally friendly
+solution to enhance the surface quality of additive manufactured metallic components. Recent
+work has shown that the surface roughness of laser additive manufactured metallic alloys can
+be signiﬁcantly reduced via the laser polishing method. This paper examines the mechanical
+performances of a laser polished surface fabricated by selective laser melting (SLM). Compared
+with the original SLM surface, systematic measurements revealed that the surface roughness of the
+laser polished surface can be effectively reduced from 6.53 µm to 0.32 µm, while the microhardness
+and wear resistance increased by 25% and 39%, respectively. Through a thermal history analysis of
+the laser polishing process using the ﬁnite element model, new martensitic phase formation in the
+laser polished layer is carefully explained, which reveals signiﬁcant effects on residual stress, strength,
+and fatigue. These ﬁndings establish foundational data to predict the mechanical performance of
+laser polished metallic components fabricated by additive manufacturing methods, and pave the way
+for functional surface design with practical application via the laser process.
+Keywords: laser polishing; additive manufacturing; selective laser melting; thermal kinetics;
+mechanical properties
+1. Introduction
+The Ti-6A-4V alloy has been widely employed in the aerospace and medical device industry
+due to its high speciﬁc strength, corrosion resistance, and biocompatibility [1]. In recent years,
+selective laser melting (SLM) has attracted much attention as a promising method to fabricate complex
+geometries, as well as new microstructures with novel properties, including an excellent mechanical
+performance in terms of yield, tensile strength, and ductility [2,3]. However, it was reported that
+Metals 2019, 9, 112; doi:10.3390/met9020112
+www.mdpi.com/journal/metals
+Metals 2019, 9, 112
+2 of 11
+the surface quality of the SLMed surface was poor due to the uneven distribution of powders at
+the surface caused by the waviness of laser scan tracks and the layered geometries [4–6], and rough
+surfaces generally limit the practical applications of the entire component. Among the most desirable
+properties of SLM components, a high surface ﬁnish and good surface performance are crucial for
+the direct mechanical application of SLM components in the future. Conventional post processes of
+metallic additive-manufactured components include manual polishing, chemical polishing, electrolytic
+polishing, mechanical milling, ultrasonic polishing, and so on [7]. Unfortunately, difﬁcult to machine
+materials, geometrical ﬂexibility, environmental pollution, a low processing efﬁciency, and being
+incompatible with the automation of these methods limit their application and development [7].
+The laser polishing technique has been developed as an effective method to polish metal surfaces,
+during which process the molten material is redistributed and solidified under surface tension, and
+gravity is caused during the local melting and cooling process [8]. Recent advances in laser polishing
+have established the foundations for the physical mechanism responsible for topography evolution of
+the metallic additive manufactured surface. Lamikiz et al. carried out laser polishing on a bronze alloy
+made by selective laser sintering (SLS), and found that the laser polished layer showed a homogeneous
+composition and high microhardness with the reduction of surface roughness from 7.5 µm to 1.49 µm [4].
+Ukar et al. presented a methodology to predict surface topography on laser polished surfaces with
+good agreement in experimental validation on DIN 1.2379 tool steel and reduced the surface roughness
+from Ra 7.5 µm to 1.49 µm [9]. Marimuthu et al. investigated the surface polishing of titanium (Ti)
+components fabricated by SLM with the surface roughness reduced from 10.2 µm to 2.4 µm [10]. Wang
+et al. built a surface prediction model for thermocapillary regime pulsed laser micro polishing (PLµP)
+and the model was verified by area polishing of the titanium alloy Ti-6Al-4V and S7 tool steel and
+the predicted average surface roughnesses were within 15% of the measured values [11]. Rosa et al.
+examined the effect of laser polishing on stainless steel and Ti surfaces via laser metal deposition (LMD),
+and provided statistical models to determine the settings of operating parameters according to surface
+roughness specification. The results obtained a final surface roughness of 0.79–0.23 µm for an initial
+Sa of 21–1.8 µm [12]. Bhaduri et al. reported laser polishing results in AM 316L stainless steel with
+the reduction of surface roughness from 3.8 µm to 0.2 µm [13]. In our recent work, we discussed the
+effect of laser polishing on the mechanical properties of LMD Ti alloys, where the surface roughness
+of LMD Ti alloys was reduced from 5 µm to 1 µm, and the microhardness and wear resistance of the
+polished layer were enhanced [14]. However, these is little comprehensive analysis of the thermal
+cycle, microstructure, surface mechanical properties, and relationship between them regarding the laser
+polished layer.
+In the present work, the effects of laser polishing on the mechanical properties and surface
+topography of a Ti alloy manufactured by SLM are discussed. Besides, ﬁnite element simulation is
+used to investigate the temperature ﬁeld and historical cycle during laser polishing. An attempt has
+been made to establish the relationship between the thermal history and microstructure evolution
+of the laser-polished surface. Systematic measurements have been examined, with an emphasis on
+underlying mechanistic reasoning including microhardness, wear resistance, residual stress, tensile
+properties, and high cycle fatigue life.
+2. Materials and Methods
+The SLM Ti-6Al-4V (wt.%) alloy material was annealed at 1003 K (730 ◦C) for 2 h and then
+slow cooled in a vacuum furnace to 803 K (530 ◦C). After that, the material was cooled to room
+temperature in Argon atmosphere via a switched off furnace and air cooling before the investigation
+of laser polishing. The specimens were polished using a wavelength of 1060 nm continuous ﬁber laser
+(Shengxiong Laser, Shenzhen, China) in a high purity Ar gas environment. Optimal laser polishing
+process parameters were explored, as shown in Table 1. The specimens were numbered as shown
+in the ﬁrst column of Table 1, and were also presented with the scanning velocity. For example,
+Metals 2019, 9, 112
+3 of 11
+specimen 1–150 means a specimen processed with 70 W (10% overlapping ratio) and with a 150 mm/s
+scanning velocity.
+Table 1. Laser polishing parameters of different samples.
+Specimen
+Laser Power (W)
+Scanning Velocity (mm/s)
+Overlapping Ratio (%)
+1-X
+70
+50; 100; 150; 200; 250
+10
+2-X
+80
+50; 100; 150; 200; 250
+10
+3-X
+90
+50; 100; 150; 200; 250
+10
+4-X
+100
+50; 100; 150; 200; 250
+10
+The comprehensive use of optical microscopy (OM, LV150N, Nikon, Tokyo, Japan) and scanning
+electron microscopy (Hitachi SU8010, Zeiss, Tokyo, Japan) was employed to observe the surface
+topography. The surface profile was measured by a Keyence VK-X series laser confocal microscope
+(VK100, Keyence, Osaka, Japan). An X-ray diffractometer (Rigaku D/max2200PC, SHIMADZU,
+Tsushima, Japan) was used to debate the phase evolution in the laser-polished layer after laser polishing.
+Microhardness was measured by Vickers (Shaoxing jingbo, Shaoxing, China) with the loading
+force of 1.96 N and six measurements were averaged as the microhardness of each data point. A dry
+sliding friction test was carried out using the CETR UMT-2 friction testing system (Al2O3 balls of 5 mm
+as the counterpart) with a 50 N load at a sliding velocity of 200 mm/min. The residual stress of laser
+polished and as-received samples was measured by the XRD method (XA-350X) with a voltage of
+28 KV and current of 8 mA, and the stress results were obtained directly from integrated software
+(Proto iXRD® X-ray, Siemens, Hanover, Germany).
+Tensile properties were measured using the SANS tensile testing machine (Wen Teng, Jinan,
+China) at room temperature. Based on GB/T 228.1, tensile specimens with a thickness of 3 mm and
+gauge length of 39 mm were milled. The Instron 8801 fatigue testing system was used for high cycle
+fatigue (HCF) tests at two stress levels of 500 and 600 MPa, the selected mean stress condition was
+R = 0.1 for the stress ratio, and the test frequency was 10 Hz. According to GBT 3075-2008, the cylindric
+specimens were used in these tests and the diameter of the test section was 3.0 mm. The surfaces of
+tensile and fatigue samples were completely polished by the laser before testing.
+The temperature ﬁeld and thermal cycle during the laser polishing process have been calculated
+by the ﬁnite element simulation method. The commercial software ABAQUS (ABAQUS 6.13, SIMULIA,
+Rhode Island, RI, USA) has been used to simulate the temperature ﬁeld at the surface of the SLMed
+Ti alloy during laser polishing. The thermal model was established by solving the general heat
+transfer equation for conduction, and evaluating the heat ﬂow in each differential volume element and
+differential time [15]. In our model, the calculation has been conducted on a rectangle substrate with
+dimensions of 4 × 2 × 0.5 mm, and the minimum differential volume element is a cube with a size of
+30 × 30 × 30 µm. The density of the input heat ﬂow rate of each facula is calculated by the Gaussian
+function and it is consistent with the laser heat source used in our laser polishing experiment.
+3. Results and Discussions
+3.1. Surface Topography
+Figure 1 displays the results of as-received and laser polishing SLMed Ti alloy surface topography.
+Figure 1a shows that the original SLM surfaces and surface roughness values Ra and Rz were 6.53 µm
+and 140.29 µm, respectively, which were attributed to the large number of partially melted powders
+that accumulated at the surface during the SLM process [6]. Figure 1b shows the roughness results of
+samples listed in Table 1 and the best laser polishing quality is obtained when the scanning velocity is
+150 mm/s with a 10% overlapping ratio and 90 W laser power. Signiﬁcant improvement of surface
+ﬁnishing is observed, as shown in Figure 1c,d. After laser polishing, surface roughness Ra and
+Rz values were reduced to 0.32 µm and 6.42 µm, respectively. The measurement results of surface
+Metals 2019, 9, 112
+4 of 11
+topography indicate that the partially melted powders were further melted at the laser-polished
+surface and hence the surface appeared smooth.
+Figure 1. Effects of laser polishing on the SLM Ti alloy surface: (a) The topography of the as-received
+surface; (b) the roughness test results of the twenty specimens; (c) the optimized topography of the
+laser polished surface; and (d) the proﬁles of both as-received and optimized laser polished regions.
+According to previous ﬁndings, the Marangoni ﬂow was the main factor driving the liquid ﬂow
+and it was produced by a non-uniform temperature or concentration distribution on the interface of
+two ﬂuids [16]. The surface tension at the cooler edge is higher than the molten pool centre due to
+the negative temperature gradient of current surface tension [17]. Accordingly, Marangoni ﬂow that
+is radially outward results in a depression of the liquid surface under the laser beam and ridging of
+the liquid surface elsewhere. When the laser beam moves to the next area of the irradiated surface,
+deformation of the liquid surface caused by thermally-driven Marangoni ﬂow and the molten material
+were redistributed by surface tension and gravity. Finally, a smoothened surface was realized through
+laser polishing.
+3.2. Microstructure Evolution
+A three-dimensional numerical ﬂuid ﬂow and heat transfer model was built to investigate
+the rapid melting and solidiﬁcation caused by laser processing, and the exhaustive explanation of
+its convergence criteria, boundary conditions, and governing equations was provided in previous
+work [17]. In our research, the temperature distribution curve shown in Figure 2b was calculated based
+Metals 2019, 9, 112
+5 of 11
+on the transient heat balance equation in the model. Moreover, the surface tension was identiﬁed by
+the surface-tension Reynolds number (Ma) as Equation (1) [16].
+Ma = ρLR∆T|∂γ/∂T|
+µ2
+(1)
+where ∆T is the temperature difference between the solidus temperature and peak pool temperature.
+He et al. provided more detailed information about this equation [17]. In the molten zone, peak
+temperature reduced from 2800 ◦C to 1600 ◦C from the top surface to the heat affected zone (HAZ).
+Namely, ∆T in the molten zone signiﬁcantly reduced. In addition, Guan et al. explained that Marangoni
+ﬂow apparently increases when ∆T is large on the basis of the Reynolds number [16]. Because of the
+rapid solidiﬁcation rate and huge temperature gradient associated with Marangoni ﬂow, free surface
+oscillates much more strongly near the solidiﬁcation front; thereby, the roughness of the solidiﬁed
+surface signiﬁcantly reduced, as exhibited in Figure 1.
+Figure 2. The XRD analysis, microstructure, and ﬁnite element simulation: (a) XRD patterns of
+as-received and laser polished SLM Ti alloy surfaces; (b) temperature distribution of cross-section view,
+with microstructure of the polished zone (c), HAZ (d), and as-received zone (e).
+It is known that the microstructure of the SLMed Ti alloy contains needle-shape β phase
+distributed non-homogeneously in an α matrix phase [18,19], as shown in Figure 2e. The cross-section
+view of the laser polished surface was further investigated in Figure 2b, where the melted depth is
+nearly 60 µm and the depth of HAZ is ordinarily less than 100 µm. The solidiﬁcation microstructure
+in the molten zone presented the primary acicular α’ phase and ﬁne secondary α’ phase precipitated
+at dendrite/cellular boundaries, as shown in Figure 2c. The XRD analyses in Figure 2a reveals that
+the laser polished layer was made up of martensite α’ phase. The acicular primary structures are
+the main morphology of the solidiﬁcation microstructure owing to liquid-solid interface stability
+factor G (temperature gradient)/R (solidiﬁcation rate) for martensitic transformation [20]. According
+to previous work, the reason why the acicular primary structures formed is the rejection of solute
+atoms in the normal direction to the average solid/liquid interface from its tip and lateral surface
+on the basis of cellular structures [17]. Moreover, the reﬁned microstructure is not uniform in the
+laser polished layer and the formation of secondary α’ phase might be due to the inadequate energy
+distribution on the edge of the Gauss beam. At the bottom of the laser polished layer, a coarse lamellae
+α’ structure was found as a result of the “quench-hold-quench” process caused by laser re-heating
+cycles during the scanning process. During coarsening, small precipitates shrunk and eventually
+vanished together, whilst large precipitates grew at their expense by solid-state diffusion. This resulted
+in a coarse lamellae structure in the microstructure, as shown in Figure 2d. The dimension of the
+Metals 2019, 9, 112
+6 of 11
+microstructure with an average size of 9.8 µm in the laser-polished layer is smaller than that of the
+substrate with an average size of 48.6 µm due to the rapid re-melting and solidiﬁcation process [21].
+3.3. Thermal Analysis
+The formation of α′ martensite in both the polished layer and HAZ could be further explained by
+thermal cycle analysis, as shown in Figure 3. The schematic diagram of the laser scanning path and
+temperature distribution is shown in Figure 3a. The calculated Ti-V binary phase diagram [22] and
+continuous cooling diagram of Ti6Al4V [23] are shown in Figure 3b,c, respectively.
+Figure 3. Thermal analysis of laser polishing process: (a) Laser scanning pattern and temperature
+distribution; (b) Ti-V binary phase diagram [22]; (c) continuous cooling diagram for Ti-6Al-4V [23]; (d)
+thermal cycle in melted layer; (e) thermal cycle in HAZ.
+In the molted zone of the laser-polished layer, two peak temperatures of cycle 1 and 2 were in
+excess of liquidus temperature TL, as displayed in Figure 3a. Solidiﬁcation transformation of L →β →
+α′ (acicular primary martensites) [24] was observed when the molten material cooled to temperatures
+lower than Ms (martensite transformation start temperature as indicated in phase diagram Figure 3d)
+and the cooling rate was calculated to be higher than 106 ◦C/s. After thermal cycle 3 produced by
+the third laser scanning, the peak temperature was in the range of β transus temperature Tβ to TL.
+Thereby, all previous α′ martensites transformed to β phase under solid state phase transformations.
+According to previous study, it was proposed that some dislocations may remain within β phase,
+which would promote the nucleation and formation of primary and secondary α′ martensites during
+the cooling process [18]. In HAZ, two peak temperatures of cycle 1 and 2 were higher than Tβ, but
+lower than TL, in Figure 3e, correspondingly, and solid state phase transformations were similar for
+thermal cycle 3 of the melted layer, leading to β phase being transformed into α′ martensites. In the
+case of cycle 3, primary α′ martensite underwent coarsening, and may have partially decomposed into
+metastable β phase due to the peak temperature in the range of Ms to Tβ. Therefore, metastable β
+phase could transform into acicular α′ martensites in the cooling process. The HAZ microstructure of
+SLM Ti-6Al-4V was made up of coarse primary and acicular secondary α′ martensite and our result is
+in agreement with Yang’s ﬁndings [22,25].
+Metals 2019, 9, 112
+7 of 11
+3.4. Mechanical Properties
+The microhardness distribution in the laser-polished layer is shown in Figure 4. The average
+microhardness of the substrate is about 340 HV, while the microhardness of the polished layer increased
+to about 426 HV, which is approximately 25% higher than that of substrate material. Moreover, Figure 5
+shows the cross-section proﬁles of wear scars of both the original SLM and laser polished surface.
+The EDS result of the before and after laser polishing area is shown in Figure 6, and it can be seen
+that the oxygen content of the laser polished surface did not increase with argon gas protection. The
+wear scar on the laser polished sample was shallower than on the original SLM sample. The wear rate
+can be calculated for quantitative comparison of the samples’ wear resistance [19], and it is deﬁned as
+Equation (2).
+W =
+∆V
+L × D
+(2)
+where ∆V is the volume of the worn material, D is the sliding distance, and L is the load used in the
+test. Therefore, the wear rate of the laser polished surface is 39% lower than the original SLM surface,
+indicating that laser polishing enhanced the wear resistance of the SLM surface. Based on the Archard’s
+wear equation, the wear volume is inversely proportional to the hardness of the studied alloy [26,27].
+The improvement of microhardness and wear behavior is mainly attributed to the emergence of α’
+martensitic phase and the ﬁne grain strengthening in the laser polished layer without considering
+changes in oxygen content, because α’ martensitic has a hexagonal closed-packed (hcp) structure with
+a higher bulk modulus value than that of α and β phase [28–30].
+Figure 4. Microhardness distributions in the laser-polished layer.
+Figure 5. Cross-section proﬁle of wear scars: (a) As-received surface; (b) laser polished surface; (c) cross-
+section proﬁle.
+Metals 2019, 9, 112
+8 of 11
+Figure 6. The EDS result of as-received and polished areas.
+Figure 7 shows the residual stress of the original and laser polished surfaces. Figure 7a illustrates
+two scanning modes of laser polishing which are parallel to the building direction (BD) and scanning
+direction during the SLM process. The result of residual stress is displayed in Figure 7b, and there
+is no residual stress on the as-received surface and the residual stress is in the range of 300 MPa
+to 500 MPa on the laser polished surface by two scanning modes. It is known that laser polishing
+produces residual tensile stress on the polished surface due to the rapid cooling and solidiﬁcation [22],
+which is irrelevant to the direction of laser scanning during laser polishing.
+Figure 7. Residual stress analysis: (a) Laser polished direction; (b) residual stress of as-received and
+laser polished surfaces.
+Tensile behaviors, including the ultimate tensile strength, yield strength, and elongation of
+as-received and laser polished samples, are shown in Figure 8a. Relative to as-received SLM samples,
+the variation of tensile strength and yield strength of laser polished specimens was less than 1%,
+while elongation was decreased by 5%. Due to the thickness of tensile samples being 3 mm, the
+laser polishing layer was only about 60 µm. Therefore, there was no signiﬁcant change in the tensile
+properties after laser polishing. High cycle fatigue life of as-received and laser-polished specimens is
+displayed in Figure 8b. Most of the as-received specimens reached 107 cycles, while the fatigue life of
+laser polished specimens was reduced to the range of 104 to 105 cycles. Figure 8d exhibits a fatigue
+Metals 2019, 9, 112
+9 of 11
+fracture surface of the laser-polished specimen, and the fatigue source was located at the polished layer,
+as shown in Figure 8e. The magniﬁed view of over loading area showed ductile fracture with shallow
+dimples in Figure 8c, which demonstrates the good ductility of substrate material. Vilaro et al. [19]
+investigated the impact of the microstructure on mechanical properties using the SLMed Ti-6Al-4V
+alloy, and found that the formation of α’ martensitic phase raised the tensile strength from 1.13 to
+1.35 GPa and decreased elongation from 8% to 3% compared to that of α and β phase in the substrate.
+Accordingly, we propose that the change in fatigue properties after laser polishing is possibly attributed
+to the combined effect of SLM defects, including pores or micro-cracks, as well as precipitation of
+brittle α’ martensitic, which weaken the fatigue properties of laser polished specimens. Besides, we
+also consider that the residual tensile stress may weaken the fatigue properties, which will accelerate
+the fatigue crack propagation of the laser polishing layer. Therefore, future work should focus on
+reducing defects of SLM and the formation of brittle α’ martensitic phase, as well as suppressing the
+formation of residual tensile stress.
+Figure 8.
+(a) Tensile properties; (b) high cycle fatigue life; (c) dimples due to overload in (d);
+(d) overview of fracture surface; (e) crack initiation area at the laser polished surface in (d).
+4. Conclusions
+The surface topography, solidiﬁcation microstructure, and mechanical performance of the SLMed
+Ti alloy after laser polishing have been investigated. Surface roughness Ra of initial SLM specimens
+was reduced from 6.53 µm to 0.32 µm after laser polishing. For the laser polished surface, both
+microhardness and wear resistance were enhanced by 25% and 39%, respectively, relative to the
+as-received surface. Laser polishing resulted in residual tensile stress on the material surface and the
+residual stress was independent of laser scanning direction. Compared with the as-received SLM
+surface, the tensile strength and yield strength of laser polished surface were not much affected, while
+elongation performance slightly dropped. The high cycle fatigue life of the laser-polished surface was
+reduced for the formation of the martensitic layer with poor ductility. It was found that the changes
+in mechanical properties were intrinsically related to the formation of new α’ martensitic phase by
+thermal analysis of the laser polishing process.
+Author Contributions: Y.-H.L. and B.W. conducted the original writing and experimental work; Z.-H.F. and
+C.-P.M. conducted data analysis; L.-F.C. conducted the review and editing of the manuscript; and Y.-C.G. had a
+role in supervision, project administration, and funding acquisition, and S.-F.Y. has provided valuable suggestions
+of the revision.
+Metals 2019, 9, 112
+10 of 11
+Funding: This work was supported by the National Key Research and Development Program of China under
+Grant 2018YFB1107400, 2018YFB1107700, and 2016YFB1102503; National Key Basic Research Program of China
+under Grant 2015CB059900; National Natural Science Foundation of China under Grant 51705013; and Beijing
+Natural Science Foundation under Grant J170002 and 3162019.
+Conﬂicts of Interest: The authors declare no conﬂict of interest.
+References
+1.
+Okulov, I.V.; Bonisch, M.; Okulov, A.V.; Volegov, A.S.; Attar, H.; Ehternam-Haghighi, S.; Calin, M.; Wang, Z.;
+Hohenwarter, A.; Kaban, I.; et al. Phase formation, microstructure and deformation behavior of heavily
+alloyed TiNb- and TiV-based titanium alloys. Mater. Sci. Eng. A 2018, 733, 80–86. [CrossRef]
+2.
+Barriobero-Vila, P.; Gussone, J.; Haubrich, J.; Sandlobes, S.; Da Silva, J.C.; Cloetens, P.; Schell, N.; Requena, G.
+Inducing stable alpha + beta microstructures during selective laser melting of Ti-6Al-4V using intensiﬁed
+intrinsic heat treatments. Materials 2017, 10, 268. [CrossRef] [PubMed]
+3.
+Barriobero-Vila, P.; Gussone, J.; Stark, A.; Schell, N.; Haubrich, J.; Requena, G. Peritectic titanium alloys for
+3D printing. Nat. Commun. 2018, 9, 3426. [CrossRef] [PubMed]
+4.
+Lamikiz, A.; Sanchez, J.A.; de Lacalle, L.N.L.; Arana, J.L. Laser polishing of parts built up by selective laser
+sintering. Int. J. Mach. Tools Manuf. 2007, 47, 2040–2050. [CrossRef]
+5.
+Pakkanen, J.; Calignano, F.; Trevisan, F.; Lorusso, M.; Ambrosio, E.P.; Manfredi, D.; Fino, P. Study of internal
+channel surface roughnesses manufactured by selective laser melting in aluminum and titanium alloys.
+Metall. Mater. Trans. A 2016, 47A, 3837–3844. [CrossRef]
+6.
+Wang, M.; Lin, X.; Huang, W. Laser additive manufacture of titanium alloys. Mater. Technol. 2016, 31, 90–97.
+[CrossRef]
+7.
+Lyczkowska, E.; Szymczyk, P.; Dybala, B.; Chlebus, E. Chemical polishing of scaffolds made of Ti-6Al-7Nb
+alloy by additive manufacturing. Arch. Civ. Mech. Eng. 2014, 14, 586–594. [CrossRef]
+8.
+Witkin, D.; Helvajian, H.; Steffeney, L.; Hansen, W. Laser post-processing of inconel 625 made by selective
+laser melting. Proc. SPIE 2016, 2016, 9738.
+9.
+Ukar, E.; Lamikiz, A.; Martinez, S.; Tabernero, I.; de Lacalle, L.N.L. Roughness prediction on laser polished
+surfaces. J. Mater. Process. Technol. 2012, 212, 1305–1313. [CrossRef]
+10.
+Marimuthu, S.; Triantaphyllou, A.; Antar, M.; Wimpenny, D.; Morton, H.; Beard, M. Laser polishing of
+selective laser melted components. Int. J. Mach. Tools Manuf. 2015, 95, 97–104. [CrossRef]
+11.
+Wang, Q.H.; Morrow, J.D.; Ma, C.; Dufﬁe, N.A.; Pfefferkorn, F.E. Surface prediction model for thermocapillary
+regime pulsed laser micro polishing of metals. J. Manuf. Process. 2015, 20, 340–348. [CrossRef]
+12.
+Rosa, B.; Mognol, P.; Hascoet, J.Y. Modelling and optimization of laser polishing of additive laser
+manufacturing surfaces. Rapid Prototyp. J. 2016, 22, 956–964. [CrossRef]
+13.
+Bhaduri, D.; Penchev, P.; Batal, A.; Dimov, S.; Soo, S.L.; Sten, S.; Harrysson, U.; Zhang, Z.X.; Dong, H.S. Laser
+polishing of 3D printed mesoscale components. Appl. Surf. Sci. 2017, 405, 29–46. [CrossRef]
+14.
+Ma, C.P.; Guan, Y.C.; Zhou, W. Laser polishing of additive manufactured Ti alloys. Opt. Laser Eng. 2017, 93,
+171–177. [CrossRef]
+15.
+Ukar, E.; Lamikiz, A.; Tabernero, I.; Liebana, F.; del Pozo, D. An Approach to thermal modeling of laser
+polishing process. AIP Conf. Proc. 2009, 1181, 474.
+16.
+Guan, Y.C.; Zhou, W.; Li, Z.L.; Zheng, H.Y. Inﬂuence of overlapping tracks on microstructure evolution and
+corrosion behavior in laser-melt magnesium alloy. Mater Des. 2013, 52, 452–458. [CrossRef]
+17.
+He, X.; Elmer, J.W.; DebRoy, T. Heat transfer and ﬂuid ﬂow in laser microwelding. J. Appl. Phys. 2005, 97,
+084909. [CrossRef]
+18.
+Xu, W.; Lui, E.W.; Pateras, A.; Qian, M.; Brandt, M. In situ tailoring microstructure in additively manufactured
+Ti-6Al-4V for superior mechanical performance. Acta Mater. 2017, 125, 390–400. [CrossRef]
+19.
+Vilaro, T.; Colin, C.; Bartout, J.D. As-fabricated and heat-treated microstructures of the Ti-6Al-4V alloy
+processed by selective laser melting. Metall. Mater. Trans. A 2011, 42A, 3190–3199. [CrossRef]
+20.
+Yang, J.J.; Han, J.; Yu, H.C.; Yin, J.; Gao, M.; Wang, Z.M.; Zeng, X.Y. Role of molten pool mode on formability,
+microstructure and mechanical properties of selective laser melted Ti-6A1-4V alloy. Mater. Des. 2016, 110,
+558–570. [CrossRef]
+Metals 2019, 9, 112
+11 of 11
+21.
+Tian, Y.T.; Gora, W.S.; Cabo, A.P.; Parimi, L.L.; Hand, I.D.P.; Tammas-Williams, S.; Prangnell, P.B. Material
+interactions in laser polishing powder bed additive manufactured Ti6Al4V components. Addit. Manuf. 2018,
+20, 11–22. [CrossRef]
+22.
+Wang, H.; Warnken, N.; Reed, R.C. Thermodynamic and kinetic modeling of bcc phase in the Ti-Al-V ternary
+system. Mater. Sci. Eng. A Struct. 2010, 528, 622–630. [CrossRef]
+23.
+Hong, K.-M.; Shin, Y.C. Analysis of microstructure and mechanical properties change in laser welding of
+Ti6Al4V with a multiphysics prediction model. J. Mater. Process. Technol. 2016, 237, 420–429. [CrossRef]
+24.
+Nassar, A.R.; Reutzel, E.W. Additive manufacturing of Ti-6Al-4V using a pulsed laser beam. Metall. Mater.
+Trans. A 2015, 46A, 2781–2789. [CrossRef]
+25.
+Yang, J.J.; Yu, H.C.; Yin, J.; Gao, M.; Wang, Z.M.; Zeng, X.Y. Formation and control of martensite in Ti-6Al-4V
+alloy produced by selective laser melting. Mater. Des. 2016, 108, 308–318. [CrossRef]
+26.
+Ehtemam-Haghighi, S.; Prashanth, K.G.; Attar, H.; Chaubey, A.K.; Cao, G.H.; Zhang, L.C. Evaluation of
+mechanical and wear properties of Ti-xNb-7Fe alloys designed for biomedical applications. Mater. Des. 2016,
+111, 592–599. [CrossRef]
+27.
+Zheng, Y.K.; Wang, D.X.; Wang, Z.Q.; Zhang, Y.; Zhang, Y.R.; Xu, W.L. Design of a lightweight force-feedback
+glove with a large workspace. Engineering 2018, 4, 869–880. [CrossRef]
+28.
+Iyakutti, K.; Louis, C.N.; Anuratha, S.; Mahalakshmi, S. Pressure-induced electronic phase transitions and
+superconductivity in titanium. Int. J. Mod. Phys. B 2009, 23, 723–741. [CrossRef]
+29.
+Li, Z.; Cheng, X.; Li, J.; Wang, H.M. Formation of face-centered cubic titanium in laser surface re-melted
+commercially pure titanium plate. J. Mater. Sci. Technol. 2018, 34, 767–773. [CrossRef]
+30.
+Mohd Yusuf, S.; Nie, M.; Chen, Y.; Yang, S.F.; Gao, N. Microstructure and corrosion performance of
+316L stainless steel fabricated by selective laser melting and processed through high-pressure torsion.
+J. Alloy. Compd. 2018, 763, 360–375. [CrossRef]
+© 2019 by the authors. Licensee MDPI, Basel, Switzerland. This article is an open access
+article distributed under the terms and conditions of the Creative Commons Attribution
+(CC BY) license (http://creativecommons.org/licenses/by/4.0/).

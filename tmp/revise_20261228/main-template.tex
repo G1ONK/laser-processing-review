@@ -1,0 +1,92 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+% 主文件。编译次序为 XeLaTeX、BibTeX、XeLaTeX、XeLaTeX。
+% 同目录预留与此稿匹配的 main.bbl，首次阅读也可直接运行两次 XeLaTeX。
+\documentclass[UTF8,a4paper,zihao=5,fontset=none]{ctexart}
+\usepackage[inner=26.5mm,outer=25mm,top=23.5mm,bottom=22.5mm,headheight=14pt,headsep=13pt,footskip=31pt]{geometry}
+\usepackage{fontspec,xcolor,graphicx,array,booktabs,ragged2e}
+\usepackage[unicode=true,bookmarksnumbered=true,bookmarksopen=false,colorlinks=true,linkcolor=ink,citecolor=linkink,urlcolor=linkink]{hyperref}
+\IfFontExistsTF{SimSun}{%
+  \setCJKmainfont{SimSun}[BoldFont=SimHei,ItalicFont=KaiTi]
+  \setCJKsansfont{SimHei}[BoldFont=SimHei]\setCJKmonofont{FangSong}
+}{%
+  \setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Regular.otf,ItalicFont=FandolKai-Regular.otf]
+  \setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]\setCJKmonofont{FandolFang-Regular.otf}
+}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\IfFontExistsTF{TeX Gyre Termes}{\setmainfont{TeX Gyre Termes}}{\setmainfont{Latin Modern Roman}}}
+\IfFontExistsTF{Arial}{\setsansfont{Arial}}{\setsansfont{Latin Modern Sans}}
+\definecolor{ink}{HTML}{151D23}
+\definecolor{navy}{HTML}{153A51}
+\definecolor{muted}{HTML}{506B7B}
+\definecolor{rulegray}{HTML}{A5BBC4}
+\definecolor{linkink}{HTML}{164863}
+\definecolor{teamfg}{HTML}{0B5948}\definecolor{teambg}{HTML}{D7F2E5}
+\definecolor{needfg}{HTML}{644204}\definecolor{needbg}{HTML}{FFEA93}
+\definecolor{checkfg}{HTML}{104F73}\definecolor{checkbg}{HTML}{D7EDFF}
+\color{ink}
+\newcommand{\ReviewTitle}{面向异质集成的半导体高精度三维激光冷加工技术与制造装备}
+\pdfstringdefDisableCommands{\def\quad{ }}
+\hypersetup{pdftitle={\ReviewTitle},pdfsubject={第1至6章综述初稿},pdfauthor={}}
+\newif\ifshowmarks
+\showmarkstrue % 改为 \showmarksfalse 可隐藏本组、待补、待核标记及其图例
+\newcommand{\tagbox}[3]{\begingroup\setlength{\fboxsep}{1.1pt}\colorbox{#1}{\color{#2}\sffamily\fontsize{7.6bp}{9bp}\selectfont\strut#3}\endgroup}
+\newcommand{\team}[1]{\ifshowmarks\tagbox{teambg}{teamfg}{#1}\fi}
+\newcommand{\need}[1]{\ifshowmarks\tagbox{needbg}{needfg}{#1}\fi}
+\newcommand{\checkmarkdata}[1]{\ifshowmarks\tagbox{checkbg}{checkfg}{#1}\fi}
+\makeatletter
+\def\ps@review{%
+  \def\@oddhead{\vbox{\hbox to\textwidth{\color{muted}\fontsize{8.5bp}{10bp}\selectfont 半导体三维激光冷加工与制造装备\hfil 综述初稿\quad /\quad 第 1--6 章}\vskip 4pt\color{rulegray}\hrule height .45pt}}%
+  \let\@evenhead\@oddhead
+  \def\@oddfoot{\hbox to\textwidth{\color{muted}\fontsize{8bp}{10bp}\selectfont
+    \ifshowmarks\team{本组 G}\ 项目数据与工艺\qquad\need{待补}\ 缺直接证据\qquad\checkmarkdata{待核}\ 需核实口径\fi\hfil\color{navy}\sffamily\thepage}}%
+  \let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{review}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{3.3bp plus 0.6bp minus 0.6bp}
+\linespread{1.33}\selectfont
+\setlength{\emergencystretch}{3em}\pretolerance=1000\tolerance=3000
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\raggedbottom
+\ctexset{
+  section={format={\sffamily\bfseries\color{navy}\fontsize{14.5bp}{19bp}\selectfont\raggedright},beforeskip=6bp,afterskip=8bp,afterindent=true},
+  subsection={format={\sffamily\bfseries\color{navy}\fontsize{12.5bp}{16.5bp}\selectfont\raggedright},beforeskip=8bp,afterskip=5bp,afterindent=true},
+  subsubsection={format={\sffamily\bfseries\color{navy}\fontsize{11bp}{15bp}\selectfont\raggedright},beforeskip=7bp,afterskip=4.5bp,afterindent=true}
+}
+% 明写原稿的节号，以便保留第三章的 3.2.1 至 3.2.3。
+\newcommand{\chapterheading}[1]{\section*{#1}\addcontentsline{toc}{section}{#1}}
+\newcommand{\subheading}[1]{\subsection*{#1}\addcontentsline{toc}{subsection}{#1}}
+\newcommand{\minorheading}[1]{\subsubsection*{#1}\addcontentsline{toc}{subsubsection}{#1}}
+\newcommand{\reviewcaption}[1]{\par{\centering\sffamily\bfseries\color{navy}\fontsize{10bp}{14bp}\selectfont #1\par}\vspace{2bp}}
+\newcommand{\reviewnote}[1]{\vspace{2bp}\par{\noindent\color{muted}\fontsize{9bp}{13bp}\selectfont #1\par}}
+\newcommand{\ReviewDOI}[1]{\mbox{\href{https://doi.org/#1}{DOI:#1}}}
+\urlstyle{same}
+\makeatletter
+\g@addto@macro{\UrlBreaks}{\do\/\do\-\do\.\do\_\do\?\do\=\do\&}
+\makeatother
+\input{numeric.tex}
+\begin{document}
+{\centering\sffamily\bfseries\color{navy}\fontsize{16bp}{22bp}\selectfont\ReviewTitle\par}
+\vspace{7bp}
+\input{chapters/01}
+\clearpage\input{chapters/02}
+\clearpage\input{chapters/03}
+\clearpage\input{chapters/04}
+\clearpage\input{chapters/05}
+\clearpage
+\begingroup\linespread{1.235}\selectfont
+\input{chapters/06}\par
+\endgroup
+\clearpage
+\phantomsection\addcontentsline{toc}{section}{参考文献}
+\begingroup
+\renewcommand{\refname}{参考文献}
+\fontsize{9.5bp}{11.5bp}\selectfont\RaggedRight
+\setlength{\parskip}{0pt}\setlength{\emergencystretch}{3em}
+\AddToHook{env/thebibliography/begin}{\linespread{1.0}\selectfont}
+\newcommand{\reviewbibspacing}{\setlength{\itemsep}{3.35bp}\setlength{\parsep}{0pt}\setlength{\rightskip}{0pt plus 1fil}\interlinepenalty=10000}
+
+\bibliographystyle{review}
+\bibliography{references}
+\endgroup
+\end{document}

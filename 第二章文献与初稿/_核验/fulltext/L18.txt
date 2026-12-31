@@ -1,0 +1,1022 @@
+Research Article
+High-quality laser slicing of single-crystal semiconductors guided by 
+energy-dependent phase transition and crack propagation: A 4H-SiC 
+case study
+Zelong Qing a,b, Bo Liu a,b,*, Yaoen Luo a,b, Yi Zhang a,b,**
+a State Key Laboratory of Advanced Design and Manufacturing Technology for Vehicle, Hunan University, Changsha, 410082, PR China b Key Laboratory for Intelligent Laser Manufacturing of Hunan Province, Hunan University, Changsha, 410082, PR China
+ARTICLE INFO
+Keywords:
+Laser slicing
+Molecular dynamics simulation
+Internal modification
+Polytypic phase transition
+Crack propagation
+ABSTRACT
+Laser internal modification slicing has emerged as a high-efficiency, low-damage technique for slicing singlecrystal semiconductor substrates like 4H-SiC. However, its widespread adoption has been hindered by a 
+limited mechanistic understanding of how laser energy couples with material response to govern phase transitions and crack propagation, especially at the atomic scale. In particular, the roles of nanosecond laser thermal 
+effects in driving controllable phase transformation and the underlying crack dynamics remain unclear, making 
+process optimization largely empirical. Here, by combining energy-controlled experiments with molecular dynamics (MD) simulations, we elucidate an energy-dependent, multistage phase transition pathway in laser-sliced 
+4H-SiC. This pathway progresses from initial amorphization with Si/C precipitation to thermal-stress-induced 
+plastic slip that generates stacking faults and cubic 3C-SiC at the amorphous–crystalline interface. A critical 
+energy threshold is identified that dictates the transition between distinct modification regimes and governs 
+corresponding crack propagation behavior. Atomistic simulations further reveal the mechanisms of thermal 
+stress-driven crack nucleation and propagation, along with a temperature-dependent fracture strength and shift 
+in crystallographic cracking preference—from low-index planes under high temperature to high-index planes 
+during cooling. The insights presented in this work bridge laser processing parameters with intrinsic material 
+behavior, offering a mechanistic foundation for the rational design of laser-based slicing processes and achieving 
+optimized processing quality. While demonstrated on 4H-SiC, the underlying energy- and stress-governed 
+principles are applicable to a wider class of hard-brittle, anisotropic semiconductors, advancing the transition 
+from empirical tuning to physics-informed manufacturing.
+1. Introduction
+Driven by demands for high-temperature and high-frequency performance in applications from 5G networks to new-energy vehicles, 
+third- and fourth-generation wide-bandgap semiconductors like SiC, 
+GaN, and diamond are supplanting their silicon-based counterparts [1,
+2]. These materials offer exceptional properties, such as chemical 
+inertness and high thermal conductivity, but also present significant 
+manufacturing challenges. A key bottleneck is wafer slicing, a critical 
+production step that remains dependent on contact-based machining 
+methods like diamond wire and slurry wire sawing [3,4]. However, the 
+high hardness and brittleness of these materials pose significant challenges for mechanical slicing. Taking SiC as an example, with a Mohs 
+hardness of 9.2–9.5, the diamond wire sawing process results in a material loss—known as "kerf loss"—as high as 40 %, alongside low processing efficiency and high surface roughness [5]. Furthermore, the 
+trend toward larger wafers (exceeding 8 inches in diameter) and 
+ultra-thin profiles (<100 μm), which are mechanically more vulnerable, 
+further limits the applicability of traditional slicing methods [6].
+Laser slicing has emerged as a viable alternative for high-efficiency 
+fabrication of brittle and hard semiconductor substrates, offering advantages in precision, low damage, low material loss, and broad 
+* Corresponding author. State Key Laboratory of Advanced Design and Manufacturing Technology for Vehicle, Hunan University, 2, South Lushan Road, Yuelu 
+District, Changsha, 410082, Hunan, PR China.
+** Corresponding author. State Key Laboratory of Advanced Design and Manufacturing Technology for Vehicle, Hunan University, 2, South Lushan Road, Yuelu 
+District, Changsha, 410082, Hunan, PR China.
+E-mail addresses: boliu@hnu.edu.cn (B. Liu), zy@hnu.edu.cn (Y. Zhang). 
+Contents lists available at ScienceDirect
+International Journal of Machine Tools and Manufacture
+journal homepage: www.elsevier.com/locate/ijmactool
+https://doi.org/10.1016/j.ijmachtools.2026.104365
+Received 10 September 2025; Received in revised form 31 December 2025; Accepted 3 January 2026 
+International Journal of Machine Tools & Manufacture 215 (2026) 104365
+Available online 6 January 2026
+0890-6955/© 2026 Elsevier Ltd. All rights are reserved, including those for text and data mining, AI training, and similar technologies.material applicability [7]. By utilizing a laser wavelength exceeding the 
+material's photoluminescence peak, the laser beam penetrates the 
+crystal surface to generate internal modifications via materials phase 
+transitions. These phase transitions induce transverse crack along predetermined slicing planes, enabling separation of qualified substrates 
+through subsequent mechanical stretching [8], as illustrated in Fig. 1. 
+Critically, the quality of laser slicing is governed by two interdependent 
+processes: the laser-induced phase transition within the modified region 
+and the subsequent propagation of transverse cracks. The microstructure and extent of the transformed phases directly influence the mechanical strength of the modified layer, which dictates the cleaving force 
+required for wafer separation. Concurrently, the orientation, size, and 
+connectivity of the transverse cracks directly determine the final surface 
+quality. Therefore, minimizing material loss hinges on the precise control of both phenomena. Although prior research has correlated laser 
+parameters with general phase transition outcomes, the fundamental 
+mechanisms driving these phase transitions and crack propagation behaviors in polymorphic semiconductors like SiC and GaN remain poorly 
+understood. This knowledge gap currently impedes the effective optimization of the slicing process to minimize material loss.
+Previous studies have established that key laser parameters—such as 
+pulse duration and single-pulse energy—provide precise control over 
+the spatiotemporal profile of energy deposition, thereby governing 
+phase structure, distribution, and crack nucleation. Ultrafast lasers (e.g., 
+femtosecond and picosecond pulses) exemplify this through "cold processing," which relies on nonlinear multiphoton absorption [9,10]. This 
+mechanism induces localized micro-explosions that create amorphous 
+phases with high residual stress and minimal thermal damage [11,12]. 
+However, the limited thermal accumulation and low strain energy 
+release rate inherent to this approach confine phase transitions to 
+discrete, isolated zones [13,14]. Consequently, the formation of 
+continuous transverse cracks is inhibited, preventing efficient wafer 
+separation via mechanical stretching—a critical limitation for slicing 
+ultra-thin wafers [15]. While increasing the pulse energy or overlap 
+ratio in ultrafast lasers could theoretically enhance thermal effects, such 
+strategies risk introducing detrimental nonlinear effects like Kerr 
+self-focusing, which narrows the useable process window and can 
+exacerbate material loss [16].
+Short-pulse nanosecond lasers overcome these limitations by 
+leveraging moderate thermal effects to induce volumetric expansion 
+through multi-phase transformations [17]. This approach facilitates 
+crack propagation over lengths more than five times those achievable 
+with ultrafast lasers [18,19], reducing the separation strength to below 
+2 MPa and enabling low-stress wafer separation via ultrasonic vibration 
+[20].
+However, the thermal input of nanosecond lasers also renders the 
+resulting phase transitions highly complex, involving processes such as 
+resolidification, oxidation, and graphitization, particularly in carboncontaining wide-bandgap materials like SiC and diamond [21]. These 
+phase transitions and the associated crack propagation are critically 
+dependent on laser input parameters, with single-pulse energy being the 
+dominant factor [22,23]. This dependence arises from the significant 
+variations in thermal and stress distributions induced by different laser 
+irradiation intensities. This correlation is evidenced by studies on 
+hard-brittle materials under various thermo-mechanical loads. For 
+example, under high-strain-rate laser shock loading, the 4H-to-3C 
+transition in SiC is suppressed in favor of amorphization, whereas 
+slow mechanical indentation readily activates the 4H-to-3C transition 
+via dislocation glide [24,25]. Similarly, while the basal plane is the 
+preferred crack path in SiC and GaN, variations in ambient temperature 
+and tensile strain rate can induce crack path deviations that adversely 
+affect slicing quality [26].
+Beyond processing parameters, the inherent structural complexity of 
+these semiconductors further complicates the phase transition pathways 
+and crack propagation behaviors. Their structural polymorphism provides multiple potential transformation routes. For instance, SiC possesses over 250 polytypes (e.g., 3C, 4H, 6H) with similar stacking 
+sequences, enabling inter-polytype transitions (e.g., from 4H-SiC to 3CSiC) under laser irradiation as an additional pathway to amorphization 
+or graphitization [27–29]. Concurrently, crack propagation is governed 
+by crystallographic anisotropy. In crystals like SiC and GaN, cracks 
+propagate preferentially along low-surface-energy planes [30]. This was 
+exemplified by the study of Wederhorn et al. on sapphire, which 
+demonstrated that cracks predominantly extend along (-1012) and 
+(10-10) planes due to their lower surface energies [31]. The (0001) basal 
+plane in 4H-SiC or GaN (wurtzite), with its relative low surface energy, is 
+Fig. 1. Schematic of laser slicing and mechanical stretching for semiconductor ingot.
+Z. Qing et al. International Journal of Machine Tools and Manufacture 215 (2026) 104365
+2typically the primary path for transverse cracks [32–34].
+Therefore, to achieve high-quality, low-loss slicing of hard-brittle 
+semiconductors like SiC and GaN, a fundamental understanding of the 
+mechanisms governing phase transitions and crack propagation is 
+essential. This understanding must explicitly account for the critical 
+roles of laser parameters and intrinsic material characteristics. To this 
+end, our study employs 4H-SiC—an application-relevant and structurally representative material—as a model system to investigate these 
+mechanisms during nanosecond laser slicing. Through an integrated 
+approach of molecular dynamics (MD) simulations and laser slicing 
+experiments, an energy-dependent, multi-stage phase transition process 
+governed by a critical energy threshold is identified. Below this 
+threshold, amorphization dominates, resulting in discrete and inefficient 
+crack propagation. Above it, a multi-stage polytype transition occurs, 
+which facilitates continuous transverse cracks and enables high-quality 
+wafer separation. The analysis, integrating crystal phase evolution, residual stress, and atomic rheology, reveals the microscopic mechanism 
+underlying this multi-stage transformation. Furthermore, through 
+atomic stress calculations, a quantitative, energy-associated criterion 
+rooted in strength-based failure conditions is established to interpret 
+crack propagation behavior. These findings establish a physics-guided 
+approach in process design for optimizing the laser slicing of hardbrittle materials, including diamond, SiC, GaN, and Ga2O3 wafers.
+2. Materials and methods
+2.1. Laser slicing and mechanical stretching conditions
+Laser slicing: The 4H-SiC wafers, provided by Shanxi Semicore 
+CRYSTAL Co., Ltd., were semi-insulating type with 4-inch diameter. 
+Prior to processing, these wafers were diced into 11 mm × 10 mm × 500 
+μm samples and subjected to ultrasonic cleaning in anhydrous ethanol 
+and deionized water to remove surface contaminants. A nanosecondpulsed 1064 nm infrared laser source (IPG, USA) with a pulse duration 
+of 4 ns was employed for the laser slicing experiments. The laser beam 
+was focused using a 50x objective lens (NA = 0.67, Sigma) onto the 
+target slicing plane at a depth of 250 μm beneath the sample surface, 
+aligned along the [000-1] crystallographic direction. The processing was 
+conducted in an ambient air environment with the following parameters: a laser fluence in the range of 2.54–7.62 J/cm2
+, a repetition rate of 
+3 kHz, and a scanning pitch of 200 μm. This fluence range represents the 
+actual energy delivered at the focal depth of 250 μm, accounting for 
+losses due to surface reflection and material absorption. The details of 
+the energy attenuation calculation are provided in the "supporting information" document. Reciprocating scans were performed within the 
+(0001) plane along either the [1-100] or [-1100] crystallographic 
+orientation to promote wafer separation through transverse crack 
+propagation. The scanning speed was maintained at 10 mm/s, with the 
+initial scan path positioned outside the wafer edge. The scanning speed 
+of 10 mm/s was selected based on a comprehensive parameter sensitivity study (see Fig. S1). This speed yielded an optimal crack propagation ratio, ensuring effective process control while maintaining high 
+processing efficiency. Subsurface damage characterization required 
+surface mechanical cutting followed by three-point bending to expose 
+cross-sections. Fig. 2 below illustrates the laser slicing setup.
+Mechanical stretching: Before mechanical stretching, the lasersliced SiC wafers were are glued (Ergo5210, Kisling AG) in the middle 
+of the designed fixture, as illustrated in Fig. 2. A universal testing machine (UTM 5605X) mechanically stretched wafers to separate along 
+modified slicing planes, operating a loading speed of 2 mm/min and a 
+strain rate of 6.7 × 10− 2 s
+− 1
+, thereby yielding samples for separated 
+surface analysis.
+Characterized conditions: The laser-sliced wafer samples were 
+systematically characterized using multiple advanced microscopy and 
+spectroscopy techniques. Macroscopic examination of the sliced surfaces 
+was performed using an optical microscope (Nikon LV100NPOL) in 
+bright-field mode. For detailed microstructural analysis, both crosssectional and separated surfaces were investigated using scanning 
+Fig. 2. Schematic of the optical path setup in laser slicing 4H-SiC wafers and mechanical stretching setup. (a) Optical path setup for laser slicing; (b) Gluing wafers 
+before mechanical stretching; (c) Mechanical stretching setup; (d) Separated wafers after mechanical stretching.
+Z. Qing et al. International Journal of Machine Tools and Manufacture 215 (2026) 104365
+3electron microscopy (SEM, MIRA3 LMH) coupled with energydispersive X-ray spectroscopy (EDS) for elemental mapping. Phase 
+composition and residual stress distribution in the modified regions and 
+crack propagation regions were analyzed through Raman and 
+photoluminescence (PL) spectroscopic imaging (WITec Alpha 300R) 
+with a spatial resolution of <500 nm. Three-dimensional surface 
+topography and roughness parameters of separated surfaces were 
+measured using white light interferometry, providing nanoscale vertical 
+Fig. 3. Molecular dynamics simulation model of laser-modified 4H-SiC wafer. (a) Hexagonal unit cell; (b) Orthogonal unit cell; (c) Schematic of laser internal 
+modification process.
+Fig. 4. Energy-dependent evolution of damage morphology and dimensions in 4H-SiC following single-scan laser modification. (a) Top-view morphologies of the 
+modified region and transverse cracks; (b–d) Plots of (b) modified zone width, (c) transverse crack length, and (d) the derived crack propagation ratio (crack length/ 
+modified width) versus laser fluence. Data points represent mean values, and error bars indicate ±1 standard deviation(1STDEV).
+Z. Qing et al. International Journal of Machine Tools and Manufacture 215 (2026) 104365
+4resolution. For atomic-scale characterization, focused ion beam (FIB) 
+milling technology (AMBER GMH, TESCAN) was employed to prepare 
+electron-transparent lamellae from modified regions and crack region, 
+operating a voltage of 5 kV and a current of 20 pa. Especially, a platinum 
+metal layer was applied to safeguard the upper surface of the sample 
+prior to the milling process. These samples were subsequently analyzed 
+by transmission electron microscopy (TEM, JEM-F200) using complementary techniques: selected-area electron diffraction (SAED) for crystal 
+structure identification, high-resolution TEM (HRTEM) and scanning 
+transmission electron microscope (STEM) for defect analysis, and TEMEDS for localized elemental composition mapping.
+2.2. Molecular dynamics simulation
+All MD simulations in this study were performed using the LAMMPS 
+package [35]. The atomic model was constructed based on the experimentally characterized parameters of a 4H-SiC crystal with original 
+hexagonal unit cell dimensions (a = 3.094 Å, α = 90◦; b = 3.094 Å, β =
+90◦; c = 10.128 Å, γ = 120◦). As shown in Fig. 3a–b, the cell was 
+transformed into an orthogonal configuration (a = 5.359 Å, b = 3.094 Å, 
+c = 10.128 Å, all angles 90◦) to facilitate simulation setup. To match the 
+TEM observation conditions along the [11–20] zone axis, the simulation 
+model was designed as a thin slab (60 × 1.2 × 30 nm) with the laser 
+internal modified zone positioned at its center. Given that the nanosecond pulse duration significantly exceeds typical electron-phonon 
+coupling timescales, the laser energy injection was simulated via 
+direct thermal loading. This was implemented by instantaneously 
+increasing the kinetic energy of atoms within the modification zone. 
+Subsequent energy deposition and heat transfer were then governed by 
+interatomic interactions. Following an initial 100 ps relaxation period, a 
+laser fluence (ranging from 2.45 to 6.23 J/cm2
+, comparable to the 
+experimental values) was injected into the internal modification region 
+over a 600 ps duration, followed by a 250 ps cooling period. A timestep 
+of 1 fs was used to ensure numerical stability throughout these 
+non-equilibrium processes. The rationale for determining the simulation 
+durations of the relaxation, modification, and cooling periods is provided in the "Supporting information" document.
+In this study, the atomic von Mises stress was employed to characterize the plastic flow and residual stress field during laser energy injection and subsequent dissipation. The von Mises stress σvon was 
+calculated using the following formula: 
+σvon =
+̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅ [(
+σxx − σyy)2 + (σxx − σzz)
+2 + (
+σyy − σzz)2 + 6
+(
+τ2
+xy + τ2yz + τ2xz)]
+2
+√√√√
+(1) 
+where σxx, σyy, σzz, τxy, τyz, and τxz are the components of the atomic 
+stress tensor obtained from the MD simulations [36]. A schematic of the 
+MD simulation model for the laser-modified 4H-SiC wafer is presented in 
+Fig. 3. Further details regarding the MD simulation model and computational setup are provided in the "Supporting information" document.
+Fig. 5. Evaluation of wafer separation quality under different laser fluences. (a) Crack connectivity after laser modification; (b) Separated surface morphology; (c) 
+Corresponding surface profiles along orthogonal directions; (d) Measured surface roughness and fracture strength.
+Z. Qing et al. International Journal of Machine Tools and Manufacture 215 (2026) 104365
+53. Results
+3.1. Laser slicing quality modulation via energy control
+As established in previous parametric studies, single-pulses energy is 
+the dominant factor governing phase transitions in 4H-SiC and should 
+therefore exert a primary influence on the final laser slicing quality. This 
+dependence is clearly demonstrated by the laser-induced internal 
+modification morphology and corresponding dimensional changes in 
+4H-SiC under single-track scanning with varying laser fluences, as 
+illustrated in Fig. 4.
+Following laser irradiation, two distinct damage structures are 
+generated: a central modified region (dark gray) and transverse cracks 
+(light white). As shown in Fig. 4a–c, both the modified region width and 
+transverse crack length exhibit a monotonic increase with rising laser 
+fluence, yet their evolution reveals a more complex, energy-dependent 
+behavior. At laser fluences below 3.66 J/cm2
+—close to the material's 
+damage threshold—no significant internal modification or transverse 
+cracking is observed (Fig. 4a1). Within the 3.66–4.89 J/cm2 range, both 
+the modification region width and crack length increase gradually 
+(Fig. 4b–c). A more pronounced growth occurs between 4.89 and 6.09 J/ 
+cm2
+, indicating a heightened sensitivity to laser energy in this regime. 
+Further increasing the laser fluence to 6.09–7.62 J/cm2 results in a 
+continued, yet slowed, growth of both features, signaling a saturation 
+effect.
+To decouple the relationship between phase transition and crack 
+propagation, the transverse crack propagation ratio—defined as the 
+ratio of crack length to modified region width—was analyzed. This ratio 
+increases slowly from 3.66 to 4.89 J/cm2
+, then experiences a sharp rise 
+to a peak within the 4.89–6.09 J/cm2 range (Fig. 4d). This peak indicates that the phase transition most efficiently promotes crack propagation at these laser fluences. However, within the highest fluence 
+range (6.09–7.62 J/cm2
+), the ratio declines even as the absolute dimensions continue to increase, suggesting the process approaches a state 
+of thermomechanical equilibrium. These results collectively demonstrate that the laser-induced modification in 4H-SiC evolves through 
+three distinct stages: an initial slow development, a subsequent significant enhancement, and a final progression toward equilibrium.
+Based on the established understanding of energy-dependent crack 
+propagation, multi-pass laser scanning was subsequently performed 
+under varying laser fluence conditions, followed by mechanical 
+stretching to achieve final wafer separation. This step was crucial for 
+Fig. 6. Residual stress analysis in the Crack/Modified region. (a) Raman measurement positions on the separated wafer surface; (b) Raman spectrum in the upper 
+separated wafer; (c) Raman spectrum in the lower separated wafer; (d) Residual stress comparison of upper/lower separated wafer.
+Z. Qing et al. International Journal of Machine Tools and Manufacture 215 (2026) 104365
+6assessing the connectivity of transverse cracks and realizing actual laser 
+slicing. Fig. 5 presents the transverse crack connectivity and the corresponding separation surface topography under different laser fluence 
+conditions. As shown in Fig. 5a1-3, after three laser modification scans, 
+the transverse cracks transition from a disconnected state to full connectivity with increasing laser fluence, forming a continuous crack 
+network within the slicing plane. However, at the higher fluence of 7.62 
+J/cm2
+, significant thermal effects led to resolidification damage, a 
+phenomenon clearly evidenced by both optical imaging and surface 
+roughness measurements at the edge of the modification zone.
+Following full-area scanning, Fig. 5b1-3 display the threedimensional profiles of the separated surfaces after mechanical 
+stretching. At the lower laser fluence of 4.89 J/cm2
+, incomplete crack 
+connectivity resulted in a high fracture strength during mechanical 
+separation. This caused crack propagation along non-uniform crystallographic planes, leading to high surface roughness (Sa = 3 μm) and a 
+large profile height variation of approximately 15 μm, as shown in 
+Fig. 5c1-2, d. In contrast, within the optimal laser fluence range of 
+5.33–7.62 J/cm2
+, well-connected transverse cracks enabled wafer separation at low stress (<2 MPa). The resulting surface roughness 
+remained between 17 nm and 760 nm, with significantly reduced profile 
+height variations (0.1–4 μm), as illustrated in Fig. 5b–d. As laser fluence 
+suppresses 7.62 J/cm2
+, resolidification damage is induced and (Fig. 5b3) 
+considerably increases both surface roughness and profile fluctuation. It 
+is worthy noticing that, at fluences below 4.89 J/cm2
+, insufficient laserinduced crack propagation was observed. Under these conditions, the 
+fracture strength of the SiC substrate exceeded the adhesion strength of 
+the bonding layer, causing adhesive failure during mechanical stretching while the wafer itself remained intact. This made effective wafer 
+separation unachievable, with recorded fracture strengths exceeding 20 
+MPa, as summarized in Fig. 5d.
+To comprehensively evaluate the surface quality following wafer 
+separation, the residual stress on the separated surface of a 4H-SiC wafer 
+exhibiting low surface roughness (~17 nm)—obtained under optimal 
+laser fluence—was quantitatively analyzed using Raman spectroscopy. 
+Spatial mapping across both separated surfaces (Fig. 6a1-2) was conducted over twelve measurement points: six situated within lasermodified regions and six across crack propagation regions. The results 
+reveal a clear contrast in stress distribution: points 1–3 and 7–9 within 
+the modified zones exhibit residual compressive stress, whereas points 
+4–6 and 10–12 along the crack surfaces are characterized by tensile 
+stress (Fig. 6b1-3, c1-3). Quantitatively, the residual stress ranges from 
+− 0.43 to 0.17 GPa for the upper wafer and from − 0.08 to 0.001 GPa for 
+the lower wafer, collectively indicating an overall low level of residual 
+stress, particularly in the crack region.
+Despite the low residual stress, the mechanical stretching process 
+may still introduce mechanical stresses, posing a risk of edge chipping in 
+brittle SiC wafers and potentially increasing material loss. To assess 
+potential damage induced by mechanical stretching, the microstructures 
+of the wafer edges after separation were characterized using SEM. As 
+shown in Fig. 7, both the upper and lower separated wafer edges exhibit 
+sharp and well-defined contours, with no observable chipping or crack 
+damage.
+3.2. Experimental characterization of phase transition and transverse 
+crack
+To analyze the laser-slicing induced phase transitions and transverse 
+crack, Fig. 8 illustrates the morphological and compositional features of 
+on both the sliced surface and the cross-section of 4H-SiC wafers after 
+laser internal modification. The absorption of laser energy within the 
+modified region initiates phase transitions and associated thermal 
+expansion, thereby driving the propagation of transverse cracks through 
+thermo-mechanical stress generation. As demonstrated in Fig. 8a, owing 
+to the dominant cleavage direction in the (0001) plane of 4H-SiC is 
+[11–20], laser internal modification along [1–100] is highly effective at 
+promoting transverse crack propagation to facilitate low-stress wafer 
+separation [37]. Optical Microscopy (OM) characterization of the sliced 
+plane shows that the modified region appears as opaque black characteristics, while the crack propagation region exhibits colorful interference fringes caused by light diffraction at the crack interfaces, as shown 
+in Fig. 8b. Notably, fringe pattern orientation consistently aligns with 
+the adjacent laser scanning direction, indicating progressive crack 
+propagation driven by combined laser modification and thermal stress 
+transmission. In Fig. 8c, cross-sectional characterization with SEM 
+further demonstrates that the modified region exhibits cluster 
+Fig. 7. Morphology of wafer edges after mechanical stretching. (a) the upper separated wafer surface; (b) the lower separated wafer surface.
+Z. Qing et al. International Journal of Machine Tools and Manufacture 215 (2026) 104365
+7morphology, serving as initiation sites for transverse cracks that propagate bidirectionally with an average crack opening of 0.74 μm.
+EDS analysis presented in Fig. 8d further shows the modified region 
+exhibits significant enrichment of carbon (C) and oxygen (O) elements, 
+with their relative atomic concentrations increasing from 50 % to 58.17 
+% and 0 %–3.61 %, respectively. Conversely, the silicon (Si) content 
+decreased from 50 % to 38.22 %. Elemental content changes reveal that 
+4H-SiC was decomposed into elemental C and Si after laser internal 
+modification. Due to the lower sublimation temperature of Si compared 
+to C, the Si atoms preferentially vaporize and dissipate under high 
+temperatures, while the C atoms remain and accumulate in the modified 
+region [38]. This selective vaporization mechanism accounts for the 
+observed relative increase in C concentration. Under ambient oxygen 
+diffusion through the transverse cracks into the internal modified region, the oxygen enrichment suggests potential high-temperature 
+oxidation phenomena during laser internal modification.
+Fig. 9 presents the microstructural and phase characteristics of the 
+separated wafer surface exposed by mechanical stretching following 
+laser internal modification. The transverse crack propagation region 
+exhibited a notably smooth morphology, while localized cluster residues 
+were observed within the modified region. Phase composition analysis 
+via Raman spectroscopy (Fig. 9b) revealed distinct differences between 
+these regions. The transverse crack region maintained sharp Raman 
+peaks characteristic of 4H-SiC, with the dominant FTO mode centered at 
+777 cm− 1 [39]. In contrast, the modified region exhibited broadened 
+4H-SiC peaks alongside emerging peaks corresponding to Si, SiO2, and 
+graphite (D and G bands), indicating laser-induced decomposition and 
+phase separation of SiC [40–42]. Notably, the narrower full width at half 
+maximum (FWHM) of the Si peak in the modified region center 
+compared to the edge suggests more complete conversion of 4H-SiC to Si 
+in the central area where laser energy absorption was more intensive. 
+Furthermore, graphitization analysis based on the D band (associated 
+with defects) and G band (representing crystalline graphite) yielded an 
+ID/IG ratio in the range of 3.89–4.31 (Fig. 9c), indicating the presence of 
+numerous defects and a low degree of graphitization. Fig. S2 further 
+presents the photoluminescence spectra of the modified zone and the 
+crack zone. The modified zone shows a broader emission peak of 523 nm 
+with a high defect density, corresponding to the 3C-SiC phase [29], 
+indicating that a polymorphic phase transformation has occurred in the 
+material.
+Building upon the overall characterization of the laser-sliced SiC 
+wafer, focused microstructural analysis was conducted on the 
+Fig. 8. Morphological and compositional analysis of 4H-SiC wafer after laser internal modification slicing. (a) Mechanism of thermal stress-induced transverse crack 
+propagation from modified regions in laser slicing 4H-SiC wafer; (b) Top-view optical microscopy morphology of slicing plane; (c1) Cross-section morphology after 
+laser internal modification; (c2) Detailed enlarged view of (c1); (c3) and (c4) Detailed enlarged view of (c2); (d) Elemental content changes in modified regions and 
+transverse crack region (Energy dispersive spectroscopy (EDS) analysis for Si, C, O elements).
+Z. Qing et al. International Journal of Machine Tools and Manufacture 215 (2026) 104365
+8modification and transverse crack regions to gain deeper insights into 
+phase transition and crack propagation mechanisms. Site-specific TEM 
+samples from the modification region were prepared via FIB milling 
+along the laser incidence direction [000–1], as illustrated in Fig. 10a1-2. 
+Subsequent TEM analysis with the zone axis aligned to [11-20] revealed 
+a bilayer architecture consisting of an amorphous region and a stacking 
+fault domain (Fig. 10a3). Combined SAED and HRTEM characterization 
+further elucidated the structural evolution across this modified region, 
+revealing a progressive crystallization gradient from complete 
+amorphization to defective crystalline ordering. SAED patterns and 
+HRTEM imaging of the amorphous region (Fig. 10b) exhibited characteristic diffuse rings and disordered atomic arrangements, indicating an 
+amorphous-polycrystalline mixed phase.
+In contrast, the stacking fault region (Fig. 10c) displayed diffraction 
+patterns corresponding to cubic 3C-SiC (ABCABC … stacking) and signatures of stacking fault slip planes (ABCABABCABC … stacking). These 
+observations, confirmed by HRTEM imaging and subsequent Fast 
+Fourier Transform (FFT) and Inverse FFT (IFFT) analyses, identify the 
+faulted structure as 3C-SiC. Conversely, the pristine 4H-SiC region 
+(Fig. 10d) maintained its characteristic hexagonal close-packed ordering 
+(ABCBABCB … stacking), evidenced by both SAED and HRTEM. These 
+phase structural transitions suggest a transformation mechanism where 
+4H-SiC initially undergoes amorphization upon laser energy absorption, 
+followed by thermal expansion-induced stacking fault formation and a 
+polytypic transition (4H→3C) at the amorphous-4H-SiC interface. 
+Furthermore, elemental analysis via TEM-Energy Dispersive X-ray 
+Spectroscopy (TEM-EDS) (Fig. 10e) revealed a gradual decrease in oxygen content from the amorphous region towards the pristine 4H-SiC 
+matrix, indicating more pronounced thermal oxidation near the laseraffected zone where energy deposition was the highest.
+Complementing the structural analysis of the modified region in 
+Fig. 10, and Fig. 11 further presents cross-sectional microstructural and 
+crystallographic characterization of the transverse crack region. A sitespecific lamella (~100 nm thick) was extracted from the crack path 
+using FIB milling (Fig. 11a1-4) for detailed TEM investigation. SAED 
+analysis confirmed the preservation of the 4H-SiC hexagonal crystal 
+structure within the crack-adjacent regions, indicating no phase transformation occurred during crack propagation (Fig. 11b1). TEM and 
+HRTEM imaging revealed sharply defined crack interfaces devoid of 
+amorphization or collateral damage (Fig. 11b2). At the atomic scale, the 
+crack manifests as a clean cleavage gap bounded by intact 4H-SiC lattices with hexagonal close-packed stacking (Fig. 11b3-4). The consistent 
+propagation along the (0001) basal plane confirms a fracture mechanism governed by crystallographic bond rupture, characteristic of brittle 
+cleavage in 4H-SiC.
+Fig. 9. Morphology and phase composition of the separated surface following mechanical stretching. (a) Raman measurement points in the modified/crack region of 
+the separated wafer surface; (b) Raman spectroscopy of the modified region and transverse crack region; (c) Graphitization analysis in the modified region (The red 
+square plot region in Fig. 9 was lifted as the FIB region of Fig. 10a1). (For interpretation of the references to color in this figure legend, the reader is referred to the 
+Web version of this article.)
+Z. Qing et al. International Journal of Machine Tools and Manufacture 215 (2026) 104365
+93.3. Energy-dependence of phase transition and crack propagation 
+revealed via atomic simulation
+The experimental observations demonstrate that laser internal 
+modification of 4H-SiC involves complex damage mechanisms including 
+amorphization, transverse crack propagation, stacking fault formation, 
+and polytypic phase transition. To elucidate these mechanisms, this 
+research developed MD models simulating the laser modification process under varying laser fluences (see "Materials and methods" section 
+and "Supporting information" document for model details). Under the 
+unique conditions of confined internal laser processing, the localized 
+transient temperature can reach 104 K with internal Mises stresses 
+exceeding several GPa [43]. In Fig. 12a, MD simulation results reveal 
+that during laser irradiation, the temperature in the modified region 
+increases progressively with the laser fluence, peaking at over 104 K at 
+the focal region. When exceeding the melting point of SiC (3200 K), the 
+4H-SiC crystal undergoes a phase transition and high-temperature 
+atomic rheology [44]. Notably, for high fluences, significant temperature gradients persist even after laser energy dissipation, generating 
+substantial residual thermal stress fields, as shown in Fig. 12.
+To quantify these residual thermal stress fields, the von Mises stress 
+was calculated and analyzed. Fig. 13 presents the evolution of von Mises 
+stress during laser internal modification under different laser fluence 
+conditions. Throughout the laser injection phase (0–600 ps), compressive thermal strain from the pristine crystal acts on the modified region 
+via atomic interactions. Increasing laser fluence intensifies this 
+compression, elevating von Mises stress levels (Fig. 13a2, b2, c2, d2). As 
+shown in Fig. 13 a4, b4, c4, d4, at the lowest laser fluence (2.45 J/cm2
+), 
+absorbed energy induces only atomic thermal vibrations without residual stress after dissipation, indicating ineffective modification. When 
+the laser fluence increases to 3.66–4.89 J/cm2
+, significant residual stress 
+develops, confirming successful internal modification of the SiC crystal. 
+Fig. 10. Phase structure analysis of the laser-modified region. (a) TEM sample preparation via focused ion beam (FIB) milling; (b) Amorphous region characterization by selected-area electron diffraction (SAED), transmission electron microscopy (TEM), and high-resolution TEM (HRTEM); (c) Stacking fault region analysis 
+using SAED, TEM and HRTEM, as well as Fourier Transform (FFT) and Inverse FFT (IFFT) analyses; (d) Pristine 4H-SiC region structure verified by SAED, TEM and 
+HRTEM, as well as FFT analyses; (e) Elemental distribution across the corresponding regions.
+Z. Qing et al. International Journal of Machine Tools and Manufacture 215 (2026) 104365
+10Further increasing the laser fluence to 6.23 J/cm2 causes substantial 
+thermal expansion and strain energy accumulation. Once the thermal 
+stress exceeds the fracture strength of SiC, localized transverse cracks 
+nucleate to release the accumulated energy.
+Complementary relative density analysis (Fig. S3) reveals residual 
+stress at moderate laser fluences increases density in modified regions 
+(Fig. S3b4, c4). However, at 6.23 J/cm2
+, thermal expansion and strain 
+release create density variations: reduced density in the central modified 
+region and crack nucleation zones, contrasting with increased density at 
+compressed modified-region boundaries, as shown in Fig. S3a1-4.
+This crack nucleation, driven by excessive strain energy, initiates 
+propagation when the local strain energy release rate exceeds the critical 
+value at the crack tip [45]. To elucidate this crack propagation behavior, 
+the tensile-compressive stress evolution during energy accumulation/release was analyzed. Time-resolved hydrostatic pressure distributions (Fig. S4) show compressive (positive) and tensile (negative) 
+stresses during 4H-SiC modification. During laser injection, increasing 
+laser fluence enhances compressive thermal strain accumulation, leading to the substantial compressive stress in the modified region. At 6.23 
+J/cm2
+, tensile stress near the modified-region boundary exceeding SiC's 
+tensile strength triggers transverse crack nucleation (Fig. S4a2), 
+releasing strain energy and reducing compression. Post-irradiation 
+cooling introduces additional tensile stress from thermal expansion 
+mismatch between the modified region (phase-transformed) and pristine 4H-SiC, further driving crack propagation (Fig. S4a4). The tensile 
+stress magnitude exhibits strong laser energy dependence: the cooled 
+region at 4.89 J/cm2 maintains central compression with edge tension; 
+3.66 J/cm2 retains only central compression; while 2.45 J/cm2 shows 
+complete stress dissipation, as shown in Fig. S4 b2-b4,c2-c4 and d2-d4. 
+Ultimately, the evolution of these complex stress fields not only dictates 
+crack dynamics but also fundamentally determines the final modified 
+structure.
+To directly correlate these stress-driven processes with the resulting 
+structural changes, the structural evolution of laser internal modification 4H-SiC under varying laser fluences was further analyzed using the 
+Ovito package [46], as shown in Fig. 14. The analysis reveals a distinct 
+laser energy-dependent amorphization behavior: the amorphous region 
+expands progressively with increasing laser fluence, as shown in 
+Fig. 14a4, b4, c4, d4. At 6.23 J/cm2
+, the thermal stress during laser 
+injection overcomes the constraining forces from the pristine 4H-SiC, 
+enabling continuous growth of the amorphous region (Fig. 14a1-4). 
+During subsequent laser energy dissipation, the amorphous structure 
+stabilizes while the stress relaxation induces phase transition at the edge 
+of modified region, forming a complex microstructure containing 
+amorphous region, cubic 3C-SiC, transverse cracks, and pristine 4H-SiC. 
+For intermediate laser fluences (3.66–4.89 J/cm2
+), the thermal stress 
+remains insufficient to overcome matrix constraints, resulting in stable 
+amorphous region sizes throughout the process, as shown in Fig. 14b1-4, 
+c1-4. The final microstructure consists primarily of amorphous regions 
+embedded in the 4H-SiC matrix. At the lowest laser fluence (2.45 
+J/cm2
+), the injected energy fails to induce any structural modification, 
+preserving the pristine 4H-SiC, as shown in Fig. 14d1-4.
+Following laser slicing of 4H-SiC wafers, mechanical stretching is 
+subsequently applied for wafer separation, where achieving low fracture 
+strength is crucial for obtaining intact wafers without chipping damage. 
+To investigate this process, this study established the MD model of 
+mechanical stretching to simulate the influence of laser-induced internal 
+modification on the tensile fracture strength of SiC wafers. Fig. 15 presents the tensile fracture morphology and corresponding stress-strain 
+curves of laser internal modified SiC wafers under varying laser fluence conditions. At a laser fluence of 2.45 J/cm2
+, the modified region 
+maintains a hexagonal close-packed structure, exhibiting purely elastic 
+deformation within 20 % tensile strain. When the laser fluence increases 
+to 3.66–4.89 J/cm2
+, the formation of an amorphous structure in the 
+modified region reduces the overall mechanical strength, leading to 
+fracture at approximately 70 GPa. A further increase in laser fluence to 
+the range of 6.02–6.23 J/cm2 results in the formation of porous structures at the center of the modified region and transverse cracks at its 
+edge. These structural changes degrade the fracture strength to 45 GPa 
+and 35 GPa at 6.02 and 6.23 J/cm2
+, respectively. This result confirms 
+Fig. 11. Cross-sectional analysis of microstructure and crystallography in the transverse crack region. (a) Preparation of the site-specific TEM lamella via focused ion 
+beam (FIB) milling; (b) Microstructural and phase characterization using selected-area electron diffraction (SAED), transmission electron microscopy (TEM), and 
+high-resolution TEM (HRTEM), revealing brittle cleavage fracture along the (0001) plane without phase transformation.
+Z. Qing et al. International Journal of Machine Tools and Manufacture 215 (2026) 104365
+11that by controlling the laser fluence to tailor the microstructure of the 
+modified region—from dense to porous configurations—low-stress 
+wafer separation and improved yield can be achieved.
+3.4. Polytypic phase transition mechanism
+Combining MD simulations with experimental characterization, this 
+study systematically investigates the mechanisms governing transverse 
+crack propagation and polytypic phase transitions during laser internal 
+modification of 4H-SiC. As shown in Fig. 16, MD simulations and 
+HRTEM characterization reveal consistent polytypic phase transitions. 
+Both approaches reveal a three-layered phase structure consisting of an 
+amorphous region, a stacking fault region, and a pristine 4H-SiC matrix 
+following laser internal modification. The MD simulation results 
+demonstrate that when 4H-SiC atoms absorb laser energy and undergo 
+amorphization, the resulting thermal expansion stress propagates outward from the amorphous core. In Fig. 16a, this stress field induces a 
+polytypic transition from 4H-SiC to 3C-SiC at the amorphous-SiC interface. Correspondingly, HRTEM observations confirm the formation of an 
+amorphous structure near the laser focal region, with the edge region 
+exhibiting plastic slip deformation, leading to the formation of stack 
+faults and 3C-SiC, as shown in Fig. 16b3. The presence of stacking faults 
+and 3C-SiC domains at this interface provides direct experimental evidence that thermally induced plastic slips serve as the dominant 
+mechanism driving the 4H-to-3C polytypic transition.
+To elucidate the microscopic mechanism of polytypic transition near 
+the modified region, Fig. 17 presents the temporal evolution of stress 
+distribution, crystal structure, and atomic displacement vectors obtained from MD simulations. The transmission of thermal stress waves 
+from the high-temperature modified region to the polytypic transition 
+region during laser energy injection and dissipation is clearly demonstrated in Fig. 17a1-6. The anisotropic nature of 4H-SiC crystallography 
+induces direction-dependent behavior in high-temperature amorphous 
+atomic rheology. As shown in Fig. 17b1-2, two predominant atomic 
+motion directions (designated as dominant rheology 1 and 2) emerge in 
+the polytypic transition region. The competing rheology induces local 
+structural rotation (indicated by black dashed arrows), which governs 
+the nucleation and growth of 3C-SiC, as shown in Fig. 17b1-6, c1-6. At 
+590 ps, amorphous atomic rheology primarily follows dominant 
+rheology direction 1, triggering structural rotation that initiates 3C-SiC 
+nucleation. By 600 ps, the emergence of dominant rheology direction 2 
+counteracts the initial rotation generated by dominant rheology direction 1, temporarily suppressing 3C-SiC formation. During the subsequent energy dissipation phase (>600 ps), decreasing temperature 
+weakens rheology direction 2 while allowing rheology direction 1 to 
+promote further 3C-SiC growth until thermal effects diminish. Both 
+experimental and simulation results confirm that the high-temperature 
+amorphous rheology induces plastic slip in 4H-SiC, with the accompanying structural rotation driving the 4H-to-3C transformation. 
+Fig. 17d1-2 schematically illustrate this mechanism alongside 
+Fig. 12. Simulated time-evolution of temperature distribution during laser internal modification of 4H-SiC crystals under varying laser fluence conditions. (a) 6.23 J/ 
+cm2
+; (b) 4.89 J/cm2; (c) 3.66 J/cm2; (d) 2.45 J/cm2.
+Z. Qing et al. International Journal of Machine Tools and Manufacture 215 (2026) 104365
+12experimental verification, showing how coordinated atomic displacements under thermal stress facilitate the stacking sequence rearrangement required for polytypic transition.
+To further validate the mechanism of structure-rotation-induced 4Hto-3C transformation, Fig. 18 presents the lattice strain distribution and 
+phase characteristics in the 3C-SiC formation region. Multi-directional 
+lattice slip, serving as indirect evidence of lattice rotation, is clearly 
+observed[47–49]. As shown in Fig. 18a1-4, TEM images and corresponding FFT patterns reveal multiple sets of plastic slip traces within 
+the stacking fault region. This multi-directional slip behavior is identified as a key factor driving local lattice rotation (refer to Fig. 17b1-2, 
+d2).
+For quantitative strain analysis, geometric phase analysis (GPA) was 
+performed on the high-resolution TEM image of the 3C-SiC zone 
+(Fig. 18a1). The resulting strain tensor distributions (where negative 
+values denote compressive strain and positive values tensile strain) are 
+shown in Fig. 18b1-2. Different orientations of lattice slip bands are 
+distributed around the periphery of the 3C-SiC region, with adjacent 
+areas predominantly under tensile strain. In contrast, the interior of the 
+3C-SiC domain exhibits significant compressive strain. Furthermore, 
+atomic-resolution STEM characterization of the lattice rotation zone 
+provides direct evidence of the structural transformation. It unambiguously reveals that under the lattice rotation driven by multi-directional 
+plastic slip, the original 4H-SiC stacking sequence (ABCBABCB …. 
+stacking) has transformed into the cubic 3C-SiC structure (ABCABCABC 
+… stacking). This offers direct experimental validation for the latticerotation-induced polytypic phase transition mechanism.
+3.5. Transverse crack propagation mechanism
+Complementary to the polytypic phase transition analysis, Fig. 19
+presents key features of thermally induced transverse crack propagation 
+behavior. The modification region exhibits a Gaussian beam-like profile, 
+where combined ablation/remelting features and transverse crack 
+propagation collectively indicate a high-temperature, high-pressure 
+modification process. Crack morphology analysis reveals an alternating 
+propagation path along specific crystallographic orientations, including 
+both low-index planes parallel to the (0001) basal plane and high-index 
+planes inclined at 25◦ (Fig. 19a3). To correlate these morphological 
+features with local stress states, Raman peak shift mapping was performed across modification regions and crack tips. By referencing the 
+characteristic Raman peak of pristine 4H-SiC (783 cm− 1
+), the spectral 
+features within 782–784 cm− 1 were systematically examined. Fig. 19b1- 
+2 show the corresponding morphology and Raman intensity map within 
+this range. Gaussian fitting of representative spectra (Fig. 19b3) identifies three distinct stress states: (i) the unmodified region (Point B) retains the standard 783 cm− 1 peak; (ii) the crack tip (Point A) shows a 1 
+cm− 1 redshift to 782 cm− 1
+, indicating tensile stress concentration; and 
+Fig. 13. Progressive evolution of von Mises stress fields in 4H-SiC during laser modification at selected laser fluences. (a) 6.23 J/cm2; (b) 4.89 J/cm2; (c) 3.66 J/cm2; 
+(d) 2.45 J/cm2
+.
+Z. Qing et al. International Journal of Machine Tools and Manufacture 215 (2026) 104365
+13(iii) the edge of the modified region exhibits a 0.5–1 cm− 1 blueshift 
+(783.5–784 cm− 1
+), revealing compressive stress induced by thermal 
+expansion from the central amorphous zone (Point C, where the 
+spectrum becomes featureless). These experimental observations are 
+further supported by simulated tensile–compressive stress distributions 
+shown in Fig. 19c. Importantly, molecular dynamics simulations 
+Fig. 14. Progressive evolution of phase structure in 4H-SiC during laser modification at selected laser fluences. (a) 6.23 J/cm2; (b) 4.89 J/cm2; (c) 3.66 J/cm2; (d) 
+2.45 J/cm2
+.
+Fig. 15. Tensile fracture morphology and corresponding stress-strain curves of laser-modified SiC wafers under varying laser fluences.
+Z. Qing et al. International Journal of Machine Tools and Manufacture 215 (2026) 104365
+14successfully reproduce the experimentally observed 25◦ high-index 
+crack propagation planes.
+The stress-mediated crack propagation mechanism was further 
+investigated by analyzing the dynamic propagation process of transverse 
+cracks. Fig. 20 illustrates that during laser injection, thermal stress and 
+high-temperature atomic rheology in the modified region generate hydrostatic pressure on surrounding pristine 4H-SiC. At 590 ps, confinement by the pristine crystalline matrix redirects outward atomic flow in 
+the amorphous phase, inducing coordinated upward displacement, as 
+shown in Fig. 20a1. When thermal stress waves reach potential crack 
+sites at 600 ps (Fig. 20a2), counter-directional motion between amorphous and crystalline domains generates tensile stress concentrations 
+that initiate crack nucleation along the low-index crystal plane. During 
+subsequent energy dissipation (Fig. 20a3-7), propagating thermal stress 
+simultaneously enhances tensile stress at the advancing crack front and 
+expands compressive hydrostatic stress boundaries in adjacent crystalline regions. By 640 ps (Fig. 20a8), nonuniform cooling induces localized tensile stress at the crack tip, triggering opposing atomic motion. 
+Once the stress intensity exceeds the fracture strength of SiC, propagation proceeds along high-index crystallographic planes (25◦ to (0001)). 
+Concurrently, diminished compressive strain after 630 ps weakens 
+driving forces for atomic flow, as evidenced by the transition from ordered alignment to disordered displacement vectors in amorphous regions, as shown in Fig. 20a6-7. This analysis establishes that crack 
+progression occurs through sequential mechanisms: nucleation driven 
+by thermal stress-induced atomic flow, followed by propagation 
+controlled by nonuniform cooling and stress redistribution.
+Building upon the identified sequential mechanisms, crack propagation exhibits a distinct temperature dependence: transverse cracks 
+initially nucleate along low-index crystallographic planes within the 
+high-temperature environment induced by laser injection, but subsequently extend along high-index planes during non-uniform cooling. To 
+systematically investigate the influence of temperature on the crack 
+propagation path, a uniaxial tensile model of single-crystal 4H-SiC was 
+established and simulated at various temperatures, as shown in Fig. 21.
+Analysis of tensile fracture morphologies within the 300–1600 K 
+range reveals a distinct temperature-dependent trend: between 300 and 
+800 K, fracture surfaces exhibit pronounced features of steeper, highindex planes, whereas at 1000–1600 K, the fracture morphology is 
+dominated by flat, low-index planes (Fig. 21a–d). Based on the temperature field obtained from MD simulations, the localized temperature 
+in potential crack propagation zones ranges from 1600 to 1800 K (see 
+Fig. 12a2). Under thermal stress, cracks near the high-temperature 
+modified region primarily extend along the low-index (0001) plane 
+(0◦ orientation). In contrast, crack tips located farther from the modified 
+region experience lower localized temperatures and are influenced by 
+lattice distortion at the tip, causing the crack path to deflect from the 
+0◦ low-index plane to a 25◦ high-index plane. Notably, although temperature variation can induce crack-path deflection in 4H-SiC, transverse cracks still preferentially propagate along the 0◦ low-index plane 
+due to its lower surface energy. The propagation length along the 25◦
+high-index plane is significantly shorter than that along the 0◦ low-index 
+plane, as illustrated in Fig. 19a3.
+To clarify the temperature-dependent mechanism of crack propagation, the localized von Mises stress in the high-temperature modified 
+region was compared with the temperature-dependent fracture strength 
+of SiC. Fig. 22a and b replots the temperature and stress distributions 
+under four laser fluences (2.45, 3.66, 4.89, and 6.23 J/cm2
+), with key 
+temperatures marked at the boundaries of the modified regions. The 
+corresponding post-irradiation crystal structure is shown in Fig. 22c. In 
+addition, Fig. 22d1 and 22d2 present the average tensile stress–strain 
+and maximum von Mises stress–strain curves, respectively, obtained 
+from uniaxial tensile simulations of intrinsic 4H-SiC across the temperature range of 300–1600 K.
+The results indicate that both the localized temperature and von 
+Mises stress increase with higher laser fluence: at 2.45 J/cm2
+, the temperature reaches 600–800 K with a stress range of 42–51 GPa; at 
+3.66–4.89 J/cm2
+, the temperature rises to 1000–1200 K with stresses of 
+54–70 GPa; and at 6.23 J/cm2
+, the temperature approaches approximately 1600 K, accompanied by a stress level of 65–74 GPa. In parallel, 
+the critical fracture von Mises stress of single-crystalline SiC decreases 
+with increasing temperature: 122 GPa at 300 K, 97–115 GPa at 600–800 
+K, 73–79 GPa at 1000–1200 K, and 63 GPa at 1600 K. As summarized in 
+Fig. 22c, only at the highest laser fluence level of 6.23 J/cm2 does the 
+induced von Mises stress (65–70 GPa) exceed the temperature-matched 
+critical fracture strength (63 GPa at 1600 K), thereby activating transverse crack propagation. In contrast, at lower laser fluences (2.45–4.89 
+J/cm2
+), the laser-induced stress remains below the corresponding 
+Fig. 16. Comparison of phase structures in the modified region. (a) Molecular dynamics simulation; (b) Transmission electron microscopy (TEM) and high-resolution 
+TEM (HRTEM) characterization.
+Z. Qing et al. International Journal of Machine Tools and Manufacture 215 (2026) 104365
+15temperature-dependent fracture threshold, effectively suppressing crack 
+nucleation. This stress–temperature correlation well elucidates the 
+energy-dependent activation of crack propagation and further accounts 
+for the observed temperature-driven transition in crack-path 
+orientation.
+4. Discussions
+This study elucidates the atomic-scale mechanisms underlying phase 
+transitions and crack propagation during nanosecond laser-based internal modification slicing of 4H-SiC. By integrating energy-controlled 
+experiments with MD simulations, we uncover an energy-dependent, 
+multistage phase transition pathway and identify a critical energy 
+threshold that governs crack propagation and slicing quality. These 
+findings offer a quantitative, mechanism-based methodology for process 
+design, by directing linking laser input parameters to internal phase 
+transition, fracture dynamics and the ultimate slicing quality, as illustrated in Fig. 23. However, before concluding this work, several issues 
+need to be clarified.
+Firstly, it is worthy noticing that the specific threshold value identified in this work can vary with material properties and laser parameters. In this study, semi-insulating (undoped) SiC was used. Preliminary 
+tests conducted in this work indicate that doped (conductive) SiC wafers 
+require higher energy to achieve comparable crack lengths, consistent 
+with reported doping effects on laser–material interaction [50]. 
+Furthermore, as noted in the literature, laser parameters such as pulse 
+duration and beam quality—including spherical aberration—also influence the threshold by altering the peak power and spatial energy 
+distribution [51,52]. Therefore, while the existence of an energy 
+threshold governing the transition to effective slicing is a general 
+mechanistic finding, its numerical value should be calibrated for specific 
+material properties and optical setups.
+Secondly, the exceptionally low surface roughness (Sa ≈17 nm) 
+achieved in this process is a direct outcome of the precise crack control 
+enabled by this methodology. It stems from three interrelated factors: 
+(1) preferential crack propagation along the low-surface-energy (0001) 
+basal plane, yielding a cleavage-like crack surface (2) process optimization (e.g., scan direction); to promote a single, straight crack front; 
+and (3) operation above the energy threshold, which triggers a phase 
+transition that reduces wafer strength and suppression of micro-crack 
+branching, and facilitates clean, low-stress separation. This demonstrates how the fundamental understanding provided herein translates 
+into tangible manufacturing quality.
+Thirdly, it is necessary to clarify that the formation of 3C-SiC in our 
+process is identified as a direct solid-state phase transition under 
+extreme localized pressure and temperature, rather than recrystallization from a melt. This is evidenced by its specific nucleation at the 
+amorphous/crystalline interface and the similarity in atomic stacking 
+Fig. 17. Temporal evolution of Mises stress, phase structure, and displacement vectors in the polytypic transition region. (a) VonMises stress distribution; 
+(b) Atomic displacement vectors distribution; (c) phase structure change; (d) the schematic and high-resolution transmission electron microscopy (HRTEM) characterization of the polytypic transition from 4H-SiC to 3C-SiC induced by plastic slip.
+Z. Qing et al. International Journal of Machine Tools and Manufacture 215 (2026) 104365
+16Fig. 18. Experimental characterizations showing the lattice rotation induced 4H-to-3C phase transition. (a) Multi-directional plastic slip bands revealed by transmission electron microscopy (TEM) and high-resolution TEM (HRTEM); (b) Strain distribution from geometric phase analysis (GPA); (c) Atomic-scale scanning 
+transmission electron microscopy (STEM) characterization elucidating the formation mechanism of 3C-SiC.
+Fig. 19. Cross-sectional analysis of morphology and stress states in laser-modified 4H-SiC. (a) Morphological features of modified region and transverse crack region; 
+(b) Experimental tensile/compressive stress distribution via Raman peak shift mapping; (c) Simulated hydrostatic stress distribution from Molecular dynamics simulation.
+Z. Qing et al. International Journal of Machine Tools and Manufacture 215 (2026) 104365
+17between 4H and 3C polytypes, which enables a displacive phase transition under the extremely high-temperature and high-pressure internal 
+modification conditions revealed by our MD simulations.
+5. Conclusions
+The third/forth-generation semiconductor substrates are indispensable for high-power and high-frequency electronic devices, yet their 
+extreme hardness and brittleness pose significant challenges in conventional slicing techniques, leading to material waste and surface 
+damage. Laser slicing has emerged as a promising alternative, 
+leveraging controlled internal modification to facilitate crack propagation and wafer separation. Taking 4H-SiC as a case study, this study 
+systematically investigated the mechanisms of phase transitions and 
+transverse crack propagation during nanosecond laser slicing of 4H-SiC 
+wafers, combining advanced experimental characterization with 
+energy-control experiments and MD simulations. The research 
+elucidates the interplay among laser fluence, laser-induced thermal 
+stress, polytypic phase transitions, and crack propagation dynamics, 
+with the aim of optimizing slicing parameters to minimize damage and 
+maximize yield. The key findings are summarized as follows. 
+(1) Energy-dependent Processing Quality: Experiments and MD 
+simulations reveal that laser fluence critically governs modification outcomes. Below a critical threshold (~4.89 J/cm2
+), laser 
+irradiation induces limited amorphization with inefficient crack 
+propagation. Above this threshold, a multistage phase transition 
+occurs, leading to the formation of stacking faults and cubic 3CSiC, accompanied by significant transverse crack propagation, 
+substantially reducing the tensile fracture strength of the wafer 
+and enabling low-stress and high-quality separation.
+(2) Multi-stage Phase Transition Mechanisms: Laser internal modification initiates with the amorphization of 4H-SiC, followed by 
+thermal stress-driven plastic slip at the amorphous-4H-SiC 
+Fig. 20. Temporal evolution of hydrostatic stress fields and atomic displacement vectors in the transverse crack propagation region of laser-modified 4H-SiC.
+Fig. 21. Temperature-dependent crack path selection in 4H-SiC, as probed by tensile fracture morphology across different temperatures. (a) 1600 K; (b) 1000 K; (c) 
+800K; (d) 300 K.
+Z. Qing et al. International Journal of Machine Tools and Manufacture 215 (2026) 104365
+18interface. This process generates stacking faults and 3C-SiC domains, forming a layered structure of amorphous and faulted 
+crystalline regions. The 4H-to-3C polytypic transition is mediated 
+by competing atomic rheology in the amorphous phase, which 
+induce localized structural rotation and govern the nucleation 
+and growth of 3C-SiC.
+(3) Crack Nucleation and Propagation Dynamics: Crack nucleation is 
+driven by tensile stress arising from counter-directional 
+displacement between amorphous and crystalline regions during laser irradiation. Subsequent propagation is controlled by 
+tensile stress concentration at the crack tip during non-uniform 
+cooling. Elevated laser fluence increases the temperature in 
+adjacent crystalline regions, lowering the local fracture strength. 
+Crack propagation exhibits a distinct temperature-dependent 
+crystallographic preference: at higher temperatures, extension 
+occurs predominantly along low-index (0001) planes, whereas 
+upon cooling, the path shifts toward high-index planes (deviating 
+by ~25◦).
+In summary, this study elucidates the atomic-scale mechanisms underlying phase transitions and crack dynamics during laser slicing of 
+anisotropic crystals. Key advances include the identification of an energy threshold that governs competing phase-transition pathways, the 
+atomic-scale mechanism of stress-driven polytypic transformation, and 
+the dynamics of transverse crack nucleation and propagation. This 
+mechanistic understanding facilitates a shift from empirical parameter 
+Fig. 22. Thermo-mechanical analysis of laser-induced fracture under varying laser fluences. (a) Temperature distribution at 600 ps after laser injection. (b) Corresponding von Mises stress field. (c) Resulting crystal structure. (d) Fracture strength of pristine 4H-SiC as a function of temperature, represented by average tensile 
+and maximum von Mises stress–strain curves.
+Z. Qing et al. International Journal of Machine Tools and Manufacture 215 (2026) 104365
+19optimization to a physics-guided approach in process design. While 
+these insights are derived from a 4H-SiC case study, the fundamental 
+mechanisms revealed here provide a physical basis for understanding 
+and designing laser processing strategies for hard-brittle, anisotropic 
+materials more broadly.
+CRediT authorship contribution statement
+Zelong Qing: Writing – review & editing, Writing – original draft, 
+Software, Methodology, Data curation. Bo Liu: Writing – review & 
+editing, Writing – original draft, Methodology, Conceptualization. 
+Yaoen Luo: Visualization, Resources, Investigation. Yi Zhang: Supervision, Project administration, Funding acquisition.
+Declaration of competing interest
+The authors declare that they have no known competing financial 
+interests or personal relationships that could have appeared to influence 
+the work reported in this paper.
+Acknowledgment
+This work is supported by the National Natural Science Foundation 
+of China (Grant No. U23A20630), and the numerical computations were 
+performed using the advanced computing facilities at the computing 
+center in Xi'an, China.
+Appendix A. Supplementary data
+Supplementary data to this article can be found online at https://doi. 
+org/10.1016/j.ijmachtools.2026.104365.
+Data availability
+Data will be made available on request.
+References
+[1] C.R. Eddy, D.K. Gaskill, Silicon carbide as a platform for power electronics, Science 
+324 (5933) (2009) 1398–1400, https://doi.org/10.1126/science.1168704.
+[2] S. Feng, Z. Zheng, Y. Cheng, Y.H. Ng, W. Song, T. Chen, L. Zhang, K. Liu, K. Cheng, 
+K.J. Chen, Strain release in GaN epitaxy on 4◦ off-axis 4H-SiC, Adv. Mater. 34 (23) 
+(2022) 2201169, https://doi.org/10.1002/adma.202201169.
+[3] E.M. Sefene, C.-C.A. Chen, Y.-H. Tsai, A comprehensive review of diamond wire 
+sawing process for single-crystal hard and brittle materials, J. Manuf. Process. 131 
+(2024) 1466–1497, https://doi.org/10.1016/j.jmapro.2024.09.093.
+[4] Z. Li, Y. Cai, Y. Wang, X. Liu, Slurry pressure at the cutting zone in multi-wire 
+sawing: an experimental study, J. Manuf. Process. 106 (2023) 130–138, https:// 
+doi.org/10.1016/j.jmapro.2023.09.061.
+[5] M. Li, D. Mu, Y. Wu, G. Huang, H. Meng, X. Xu, H. Huang, Influence of diamond 
+abrasives on material removal of single crystal SiC in mechanical dicing, J. Mater. 
+Process. Technol. 327 (2024) 118390, https://doi.org/10.1016/j. 
+jmatprotec.2024.118390.
+[6] Z. Dong, Y. Lin, Ultra-thin wafer technology and applications: a review, Mater. Sci. 
+Semicond. Process. 105 (2020) 104681, https://doi.org/10.1016/j. 
+mssp.2019.104681.
+[7] Y. Peng, J. Zeng, X. Xie, C. Chen, Y. Huang, Laser machining of silicon carbide: 
+current status, applications and challenges, Opt. Laser Technol. 191 (2025) 
+113376, https://doi.org/10.1016/j.optlastec.2025.113376.
+[8] A. Henry, U. Forsberg, M.S. Janson, E. Janz´en, The 3838 Å photoluminescence Line 
+in 4H-SiC, J. Appl. Phys. 94 (5) (2003) 2901–2906, https://doi.org/10.1063/ 
+1.1594813.
+Fig. 23. Schematic of energy-dependent phase transition and crack propagation mechanism and its key role in laser slicing of 4H-SiC. (a) Schematic of core damage 
+processes: internal phase transition and transverse crack propagation. (b) Slicing quality as a function of laser fluence, highlighting the critical threshold. (c) Multistage phase transition pathway from amorphization to 3C-SiC formation. (d) Crack propagation controlled by coupled energy and temperature effects.
+Z. Qing et al. International Journal of Machine Tools and Manufacture 215 (2026) 104365
+20[9] H. Han, H. Liu, J. Huang, P. Qiu, J. Li, B. Zhang, S. Xu, Atomic-level insight into 
+sequential evolution of nanocomposite carbon structures in femtosecond laser 
+processing of diamond, Int. J. Mach. Tool Manufact. 206 (2025) 104247, https:// 
+doi.org/10.1016/j.ijmachtools.2025.104247.
+[10] Z.-Z. Li, H. Fan, L. Wang, X. Zhang, X.-J. Zhao, Y.-H. Yu, Y.-S. Xu, Y. Wang, X.- 
+J. Wang, S. Juodkazis, Q.-D. Chen, H.-B. Sun, Super-stealth dicing of transparent 
+solids with nanometric precision, Nat. Photonics 18 (8) (2024) 799–808, https:// 
+doi.org/10.1038/s41566-024-01437-8.
+[11] S. Han, H. Yu, C. He, S. Zhao, C. Ning, L. Jiang, X. Lin, Laser slicing of 4H-SiC 
+wafers based on picosecond laser-induced micro-explosion via multiphoton 
+processes, Opt. Laser Technol. 154 (2022) 108323, https://doi.org/10.1016/j. 
+optlastec.2022.108323.
+[12] Y. Song, S. Zhao, H. He, H. Liang, Z. Dai, X. Lin, G. Zhang, Numerical simulation 
+and experimental investigation of Ps pulsed laser modification inside 4H-SiC 
+material, Photonics 11 (2) (2024) 189, https://doi.org/10.3390/ 
+photonics11020189.
+[13] S. Cao, F. Liu, X. Wang, Y. Zhang, The three-dimensional reconstruction of 
+microstructures within transparent media based on in-Situ incoherent tomographic 
+imaging during laser processing, Opt. Laser Technol. 183 (2025) 112271, https:// 
+doi.org/10.1016/j.optlastec.2024.112271.
+[14] H. Li, W. Wang, Y. Cao, S. Liu, Phase-field modeling fracture in anisotropic 
+materials, Adv. Civ. Eng. 2021 (1) (2021) 4313755, https://doi.org/10.1155/ 
+2021/4313755.
+[15] E. Kim, Y. Shimotsuma, M. Sakakura, K. Miura, 4H-SiC wafer slicing by using 
+femtosecond laser double-pulses, Opt. Mater. Express 7 (7) (2017) 2450, https:// 
+doi.org/10.1364/OME.7.002450.
+[16] Y. Zhang, X. Xie, Y. Huang, W. Hu, J. Long, Internal modified structure of silicon 
+carbide prepared by ultrafast laser for wafer slicing, Ceram. Int. 49 (3) (2023) 
+5249–5260, https://doi.org/10.1016/j.ceramint.2022.10.043.
+[17] W. Wu, X. Yu, B. Li, X. Xiu, Y. Zheng, R. Zhang, Stress and crack dynamics in 
+nanosecond laser slicing of silicon carbide, Appl. Surf. Sci. 697 (2025) 163052, 
+https://doi.org/10.1016/j.apsusc.2025.163052.
+[18] L. Jiang, S. Zhao, S. Han, H. Liang, J. Du, H. Yu, X.C.W. Lin, Laser-assisted splitting 
+of SiC wafer based on modified layer by picosecond laser, Opt. Laser Technol. 174 
+(2024) 110700, https://doi.org/10.1016/j.optlastec.2024.110700.
+[19] J. Du, S. Zhao, X. Lu, L. Jiang, J. Wu, S. Han, H. Yu, S. Yang, X. Lin, Towards finer 
+4H-SiC slicing: a spatiotemporally tailored combined pulse, Opt. Lett. 50 (20) 
+(2025) 6305, https://doi.org/10.1364/OL.575499.
+[20] H. Wang, Q. Cao, T. Wu, Z. Wang, Y. Hou, S. Peng, D. Wang, Experimental 
+investigation on crack evolution and separation strength in 4H-SiC slicing by subnanosecond laser, Opt. Laser Technol. 187 (2025) 112826, https://doi.org/ 
+10.1016/j.optlastec.2025.112826.
+[21] L. Xiangfu, H. Minghui, Heat-assisted pulsed laser processing induced nano-cracks 
+for low kerf-loss and high-surface quality SiC wafer slicing, Opt. Laser Technol. 189 
+(2025) 113040, https://doi.org/10.1016/j.optlastec.2025.113040.
+[22] Y. Shimotsuma, P.G. Kazansky, J. Qiu, K. Hirao, Self-organized nanogratings in 
+glass irradiated by ultrashort light pulses, Phys. Rev. Lett. 91 (24) (2003) 247405, 
+https://doi.org/10.1103/PhysRevLett.91.247405.
+[23] S. Juodkazis, K. Nishimura, S. Tanaka, H. Misawa, E.G. Gamaly, B. Luther-Davies, 
+L. Hallo, P. Nicolai, V.T. Tikhonchuk, Laser-induced microexplosion confined in 
+the bulk of a sapphire crystal: evidence of multimegabar pressures, Phys. Rev. Lett. 
+96 (16) (2006) 166101, https://doi.org/10.1103/PhysRevLett.96.166101.
+[24] B. Zhu, D. Zhao, H. Zhao, A study of deformation behavior and phase 
+transformation in 4H-SiC during nanoindentation process via molecular dynamics 
+simulation, Ceram. Int. 45 (4) (2019) 5150–5157, https://doi.org/10.1016/j. 
+ceramint.2018.10.261.
+[25] S. Zhao, R. Flanagan, E.N. Hahn, B. Kad, B.A. Remington, C.E. Wehrenberg, 
+R. Cauble, K. More, M.A. Meyers, Shock-induced amorphization in silicon carbide, 
+Acta Mater. 158 (2018) 206–213, https://doi.org/10.1016/j.actamat.2018.07.047.
+[26] K.W.K. Leung, Z.L. Pan, D.H. Warner, Atomistic-based predictions of crack tip 
+behavior in silicon carbide across a range of temperatures and strain rates, Acta 
+Mater. 77 (2014) 324–334, https://doi.org/10.1016/j.actamat.2014.06.016.
+[27] W.-W. Xu, F. Xia, L. Chen, M. Wu, T. Gang, Y. Huang, High-temperature 
+mechanical and thermodynamic properties of silicon carbide polytypes, J. Alloys 
+Compd. 768 (2018) 722–732, https://doi.org/10.1016/j.jallcom.2018.07.299.
+[28] I. Choi, H.Y. Jeong, H. Shin, G. Kang, M. Byun, H. Kim, A.M. Chitu, J.S. Im, R. 
+S. Ruoff, S.-Y. Choi, K.J. Lee, Laser-induced phase separation of silicon carbide, 
+Nat. Commun. 7 (1) (2016) 13562, https://doi.org/10.1038/ncomms13562.
+[29] G. Wang, D. Sheng, Y. Yang, H. Li, C. Chai, Z. Xie, W. Wang, J. Guo, X. Chen, Highquality and wafer-scale cubic silicon Carbide single crystals, Energy Environ. 
+Mater. 7 (4) (2024) e12678, https://doi.org/10.1002/eem2.12678.
+[30] M.A. Meyers, K.K. Chawla, in: Mechanical Behavior of Materials, second ed., 
+Cambridge University Press, Cambridge, 2009 https://doi.org/10.1017/ 
+CBO9780511810947.
+[31] S.M. Wiederhorn, Fracture of sapphire, J. Am. Ceram. Soc. 52 (9) (1969) 485–491, 
+https://doi.org/10.1111/j.1151-2916.1969.tb09199.x.
+[32] G. Kumar, J.-W. Chen, H.-H. Ma, X.-F. Huang, M.H. Huang, Facet-Dependent 
+electrical conductivity properties of a 4H-SiC wafer, J. Mater. Chem. C 10 (28) 
+(2022) 10424–10428, https://doi.org/10.1039/D2TC01981G.
+[33] L. Xiangfu, H. Minghui, Micro-cracks generation and growth manipulation by alllaser processing for low kerf-loss and high surface quality SiC slicing, Opt. Express 
+32 (22) (2024) 38758, https://doi.org/10.1364/OE.540604.
+[34] H. Sena, A. Tanaka, Y. Wani, T. Aratani, T. Yui, D. Kawaguchi, R. Sugiura, 
+Y. Honda, Y. Igasaki, H. Amano, Gallium nitride wafer slicing by a sub-nanosecond 
+laser: effect of pulse energy and laser shot spacing, Appl. Phys. A 127 (9) (2021) 
+648, https://doi.org/10.1007/s00339-021-04808-y.
+[35] A.P. Thompson, H.M. Aktulga, R. Berger, D.S. Bolintineanu, W.M. Brown, P. 
+S. Crozier, P.J. In ’T Veld, A. Kohlmeyer, S.G. Moore, T.D. Nguyen, R. Shan, M. 
+J. Stevens, J. Tranchida, C. Trott, S.J. Plimpton, LAMMPS - a flexible simulation 
+tool for particle-based materials modeling at the atomic, meso, and continuum 
+scales, Comput. Phys. Commun. 271 (2022) 108171, https://doi.org/10.1016/j. 
+cpc.2021.108171.
+[36] B. Luo, Y. Li, J. Miao, Z. Jiao, Y. Fu, R. Shu, Research on the material removal 
+mechanism of vibration-assisted nano-scratch on single-crystal GaN by molecular 
+dynamics, J. Mol. Model. 31 (1) (2025) 3, https://doi.org/10.1007/s00894-024- 
+06232-4.
+[37] C. Kunka, A. Trachet, G. Subhash, Interaction of indentation-induced cracks on 
+single-crystal silicon carbide, J. Am. Ceram. Soc. 98 (6) (2015) 1891–1897, 
+https://doi.org/10.1111/jace.13525.
+[38] W.A. De Heer, C. Berger, M. Ruan, M. Sprinkle, X. Li, Y. Hu, B. Zhang, 
+J. Hankinson, E. Conrad, Large area and structured epitaxial graphene produced by 
+confinement controlled sublimation of silicon carbide, Proc. Natl. Acad. Sci. 108 
+(41) (2011) 16900–16905, https://doi.org/10.1073/pnas.1105113108.
+[39] F. Xiong, Z. Liu, A. Kapsiotis, J. Yang, D. Lenaz, P.T. Robinson, Petrogenesis of 
+lherzolites from the purang ophiolite, Yarlung-Zangbo suture zone, Tibet: origin 
+and significance of ultra-high pressure and other ‘Unusual’ minerals in the neotethyan lithospheric mantle, Int. Geol. Rev. 61 (17) (2019) 2184–2210, https:// 
+doi.org/10.1080/00206814.2019.1584771.
+[40] J. Li, I.-M. Chou, X. Wang, Y. Liu, Z. Han, J. Gao, Pressure sensor based on the 
+raman shift of the 128-Cm− 1 band of quartz for pressure measurements in 
+hydrothermal diamond-anvil cells, Chem. Geol. 674 (2025) 122558, https://doi. 
+org/10.1016/j.chemgeo.2024.122558.
+[41] C. Smit, R.A.C.M.M. van Swaaij, H. Donker, A.M.H.N. Petit, W.M.M. Kessels, M.C. 
+M. van de Sanden, Determining the material structure of microcrystalline silicon 
+from Raman spectra, J. Appl. Phys. 94 (5) (2003) 3582–3588, https://doi.org/ 
+10.1063/1.1596364.
+[42] A.C. Ferrari, J.C. Meyer, V. Scardaci, C. Casiraghi, M. Lazzeri, F. Mauri, S. Piscanec, 
+D. Jiang, K.S. Novoselov, S. Roth, A.K. Geim, Raman spectrum of graphene and 
+graphene layers, Phys. Rev. Lett. 97 (18) (2006) 187401, https://doi.org/10.1103/ 
+PhysRevLett.97.187401.
+[43] H. Kiyota, K. Hara, M. Jankowski, M.M. Fejer, Numerical simulation and validation 
+of subsurface modification and crack formation induced by nanosecond-pulsed 
+laser processing in monocrystalline silicon, J. Appl. Phys. 127 (8) (2020) 085106, 
+https://doi.org/10.1063/1.5130701.
+[44] J. Lim, Y. Shim, J. Park, H. Yoon, M. Shim, Y.-G. Kim, D.S. Kim, Molecular 
+dynamics study of silicon carbide using an Ab initio-based neural network 
+potential: effect of composition and temperature on crystallization behavior, 
+J. Phys. Chem. C 127 (46) (2023) 22692–22703, https://doi.org/10.1021/acs. 
+jpcc.3c04224.
+[45] X. Jin, J. Wade-Zhu, Y. Chen, P.M. Mummery, X. Fan, T.J. Marrow, Assessment of 
+the fracture toughness of neutron-irradiated nuclear graphite by 3D analysis of the 
+crack displacement field, Carbon 171 (2021) 882–893, https://doi.org/10.1016/j. 
+carbon.2020.09.072.
+[46] E. Maras, O. Trushin, A. Stukowski, T. Ala-Nissila, H. Jonsson, ´ Global transition 
+path search for dislocation formation in Ge on Si(001), Comput. Phys. Commun. 
+205 (2016) 13–21, https://doi.org/10.1016/j.cpc.2016.04.001.
+[47] G. Winther, Slip systems, lattice rotations and dislocation boundaries, Mater. Sci. 
+Eng., A 483–484 (2008) 40–46, https://doi.org/10.1016/j.msea.2006.08.138.
+[48] G. Winther, Slip systems extracted from lattice rotations and dislocation structures, 
+Acta Mater. 56 (9) (2008) 1919–1932, https://doi.org/10.1016/j. 
+actamat.2007.12.026.
+[49] R. Wang, C. Lu, K.A. Tieu, A.A. Gazder, Slip system activity and lattice rotation in 
+polycrystalline copper during uniaxial tension, J. Mater. Res. Technol. 18 (2022) 
+508–519, https://doi.org/10.1016/j.jmrt.2022.02.110.
+[50] Q. Chen, Y. Yao, J. Zhang, B. Li, L. Che, X. Zhang, H. Fan, J. Tian, Y. Peng, X. Xie, 
+B. Zhang, R. Wang, Effect of nitrogen doping concentration on 4H-SiC laser slicing, 
+J. Am. Ceram. Soc. 108 (8) (2025) e20555, https://doi.org/10.1111/jace.20555.
+[51] F. Liu, S. Cao, B. Li, R. Liang, Y. Zhang, Linearly scaling molecular dynamic 
+modeling to simulate picosecond laser ablation of a silicon carbide crystal, 
+Langmuir 40 (47) (2024) 24978–24988, https://doi.org/10.1021/acs. 
+langmuir.4c03019.
+[52] H. Wang, Y. Hou, Z. Wang, H. Chen, Aberration correction for parallel processing 
+of silicon carbide laser slicing, Opt. Laser Technol. 188 (2025) 112914, https://doi. 
+org/10.1016/j.optlastec.2025.112914.
+Z. Qing et al. International Journal of Machine Tools and Manufacture 215 (2026) 104365
+21

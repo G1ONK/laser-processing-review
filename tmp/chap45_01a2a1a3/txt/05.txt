@@ -1,0 +1,1116 @@
+Dynamic imaging inversion with double deep learning
+networks for cameras
+Jin Li a, Yanyan Liu a,b, Zilong Liu c,⇑
+a Department of Engineering, University of Cambridge, 9 JJ Thomson Avenue, Cambridge CB3 0FA, UK
+b Department of Electronics and Information Engineering, Changchun University Science and Technology, Jinlin 130022, China
+c Division of Optical Metrology, National Institute of Metrology, Beijing 100029, China
+a r t i c l e
+i n f o
+Article history:
+Received 20 September 2019
+Received in revised form 16 May 2020
+Accepted 18 May 2020
+Available online 22 May 2020
+Keywords:
+Dynamic inversion imaging
+High-frequency motion aberration
+Online deep learning networks
+a b s t r a c t
+To achieve high-quality imaging in low-light conditions, a remote sensing camera usually
+adopts a dynamic time-delay-integration imaging approach, which requires an accurate
+matching relationship between the optical image ﬁeld motion and the photo-induced
+charge transfer. High-frequency motion aberrations still exist due to the measurement fre-
+quency limitation of physical attitude and position measurement sensors. However, con-
+ventional inversion imaging methods, such as blind deconvolution, can only measure
+and remove low-frequency motion aberrations. Here, an efﬁcient dynamic inversion imag-
+ing algorithm based on double deep learning networks is proposed, which is able to mea-
+sure and remove high-frequency motion aberrations. To measure high-frequency motion
+aberrations, we constructed two supervised online deep learning networks, a high-
+frequency motion aberration inversion learning network (HMAILN) and an optical ﬂow
+inversion learning network (OFILN). The OFILN can measure the accurate optical ﬂow infor-
+mation, which forms the input training set of the HMAILN. The HMAILN completes the
+measurement
+of
+high-frequency
+motion
+aberrations.
+Finally,
+the
+measured
+high-
+frequency motion aberrations from the HMAILN were used to construct the motion point
+spread function for imaging compensation to remove high-frequency motion aberrations.
+The proposed method was experimentally conﬁrmed, opening the door for the successful
+implementation of dynamic high-resolution imaging without high-frequency motion
+aberrations.
+ 2020 Elsevier Inc. All rights reserved.
+1. Introduction
+Remote sensing optical cameras have become one of the most important tools for Earth observations, such as in mapping,
+environmental monitoring, and resource exploration [1–4]. Low-light-level imaging methods are widely used in remote
+sensing optical cameras based on time-delay-integration (TDI) sensors [5,6]. High-resolution images are acquired utilizing
+a deep fusion multi-sensory method, involving an optical camera, an image sensor, and position-attitude sensors. The
+position-attitude sensors’ data in conjunction with the imaging equations of the camera are used to calculate the image
+motion vector, which in turn is used to control the motion vector of the photogenic charges transfer in image sensors.
+Any mismatch between the calculated image motion vector and photogenic charges transfer motion vector results in a blurry
+image.
+https://doi.org/10.1016/j.ins.2020.05.072
+0020-0255/ 2020 Elsevier Inc. All rights reserved.
+⇑Corresponding author.
+E-mail address: liuzl@nim.ac.cn (Z. Liu).
+Information Sciences 536 (2020) 317–331
+Contents lists available at ScienceDirect
+Information Sciences
+journal homepage: www.elsevier.com/locate/ins
+To obtain high-quality images, two strict restriction conditions must be achieved to dynamically adjust the line-transfer
+frequency of photogenic charges and the drift angle actuators attached to the camera. This must be done in real-time based
+on high-accuracy attitude-position sensors from a satellite platform. The ﬁrst condition involves the high attitude-control
+accuracy of a satellite platform and accurate attitude-transfer matrices between an optical camera and position-attitude sen-
+sors. The second condition involves matching the attitude measurement frequency and line frequency of a TDI sensor. The
+ﬁrst condition depends on the design and fabrication method linked to satellite platforms [7–10]. Traditional satellites com-
+monly adopt a separation model in which the camera and attitude sensors (attached to the platform) are separate. Moreover,
+the rigid connections between the platform and the camera are utilized. As a result, camera precision strongly depends on
+platform precision. Unfortunately, platform precision cannot satisfy the requirements of high-accuracy imaging. Our previ-
+ous work demonstrated the efﬁcacy of employing a high-accuracy deep coupled smart camera integrated with real-time atti-
+tude and position determination sensors. The integrated smart camera design, which included a navigation model with
+attitude-position determination, was shown to improve the payload imaging precision and reduce some of the difﬁculties
+in high-accuracy remote sensing satellite development. To improve the performance of the integrated smart camera, several
+cutting-edge technologies have recently been developed, such as integrated self-calibration methods [11,12] and vibration
+aberration suppression methods [13]. These advanced methods can further ensure high-accuracy imaging and high-quality
+camera development.
+However, the second condition was unachievable because the attitude measurement frequency is far lower than the line-
+transfer frequency of photogenic charges. Therefore, high-frequency motion aberrations exist due to the high-frequency
+motion of the imaging environment within the integration period of photogenic charges. Common methods adopt blind
+deconvolution (BD) [14–17] and modulate transfer functions (MTF) [18–22] to correct optical aberrations produced by an
+optical system, an imaging electronic system, and imaging conditions in the whole imaging link. The BD method does not
+use the prior knowledge of cameras to directly perform the optical aberration correction. Thus, it requires heavy computa-
+tion, has high computational complexity, and yields low compensation performance. The MTF-based approach is non-blind,
+which means it usually uses special targets, such as slant edges, to extract the MTF of a camera [23–27]. The extracted MTF is
+used to mainly compensate for the total degraded factors including the camera’s optical system, the image sensor, electronic
+circuits, the atmosphere itself, the image motion, and the temperature. However, these two methods can only remove low-
+frequency motion aberrations. High-frequency motion aberrations still exist in the imaging link of cameras. Therefore, it is
+important to measure and remove high-frequency motion aberrations in the dynamic TDI imaging process.
+In this work, we demonstrate an efﬁcient dynamic inversion imaging method with double deep learning networks,
+enabling the suppression of high-frequency motion aberrations. The proposed method involves two online supervised learn-
+ing networks. These two networks are the high-frequency motion aberrations inversion learning network (HMAILN) and the
+optical ﬂow inversion learning network (OFILN). First, optical ﬂow information is inverted using the OFILN, which forms the
+training input set for the HMAILN. Second, the HMAILN reconstructs the high-frequency information. Third, the motion point
+spread function is constructed based on the measured high-frequency motion information from the HMAILN. Finally, the
+degraded image is recovered through the measured high-frequency motion PSF.
+The remainder of the paper is organized as follows. The dynamic imaging principle with multi-sensor deep fusion is
+demonstrated in Section 2, which shows the background of the proposed method. The proposed dynamic inversion imaging
+method, including the HMAILNA, the OFILN, and dynamic point spread function reconstruction, is presented in Section 3.
+Finally, experimental results are reported in Section 4.
+2. Dynamic imaging principle with the deep fusion of multi-sensors
+Remote sensing cameras based on TDI sensors need to fuse data from multiple sensors, such as attitude and position sen-
+sors, to complete dynamic imaging. In the on-orbit dynamic imaging process, the imaging quality directly depends on the
+matching accuracy between the optical image motion of the image ﬁeld and the photo-induced charge (PIC) transfer of
+the TDI sensors during the exposure integration time. A mismatch between the image motion on the focal plane and the
+photo-induced charge results in the image motion blur.
+Image motion matching methods widely focus on passive matching using optical correlations [28–30]. However, the
+matching accuracy of such passive methods is relatively low because the motion offset is determined from images. In our
+integrated smart camera, we use a dynamic on-orbit active imaging method. Fig. 1 shows the principle of the integrated
+dynamic active imaging algorithm. The dynamic imaging mainly involves two units: an attitude deep-coupling (ADDC)
+and an integrated image velocity algorithm (IMVA). In the ADDC, the deep fusion algorithm of multiple sensors is imple-
+mented, where a star tracker and a gyroscope provide satellite attitude and angular velocity information, and the GPS pro-
+vides satellite orbit parameters. The real-time position, orbit, angular velocity, and attitude information from the ADDC
+devices form the input for the IMVA. In the IMVA, an imaging equation is constructed using an image-motion method or
+a coordinate transformation approach. The imaging equation can obtain the velocity vector (VP, b), where VP is the image
+motion velocity and b is the camera drift angle. The amplitude of the image motion velocity vector on the focus plane is com-
+posed of a horizontal component (denoted by VPx) and a vertical component (denoted by VPy). Thus, VP = ((VPx)2
+(VPy)2)0.5.
+Accordingly, the drift angle, i.e., the phase of the image motion velocity vector, can be expressed by b = (VPy)/(VPx). The veloc-
+ity vectors of all points on the image plane constitute the optical ﬂow velocity vector ﬁeld of the optical remote sensor. Based
+318
+J. Li et al. / Information Sciences 536 (2020) 317–331
+on the velocity vector (VP, b) of all points, we can perform compensation for the matching between the optical image motion
+and its PIC transfer.
+In the time-delay integration (TDI) push-broom imaging mode, the TDI sensor sequentially scans the same ground tar-
+get and performs photoreception from the highest stage to the ﬁrst stage. Meanwhile, the PIC is gradually transferred and
+accumulated from the previous stage to the current stage. The current PIC is the sum of the previous stages and the cur-
+rent stage. After the integration period of the last stage, the PIC packet accumulated by the multiple TDI stages is trans-
+ferred to a horizontal register, which is output and processed by an analog–digital converter to form a line image. To
+obtain clear images, the matching between the PIC transfer speed and the optical image motion velocity on the focal plane
+is necessary. A mismatch between these motions results in image blurring. On the focal plane, the image motion velocity
+includes vertical and horizontal components (VPx, VPy). Based on the vertical and horizontal components, the velocity value
+and drift angle (VP, b) can be calculated using Eqs. (1) and (2), respectively. The drift angle b represents the direction of the
+motion of the optical image on the focal plane, while the velocity value VP represents the velocity of the motion in the
+current direction. Firstly, a drift adjusting mechanism is used to rotate the optical plane to maintain the vertical motion
+of the optical image on the optical plane, which has the same direction of motion as the PIC. In other words, the drift
+adjustment mechanism can implement motion direction matching between the PIC and the optical image. Using the same
+motion direction, the PIC transfer speed is controlled to synchronously move with the optical image on the optical plane.
+The transfer of the PIC in each stage (in TDI sensor imaging unit) can be controlled using a line-transfer signal from the
+TDI sensor signal processing unit in Fig. 1. The period of the line-transfer signal, representing the time required for an
+optical image to move one line, can be expressed by Tca = (bca*Hca)/(fca*Vp), where fca is the focal length of the remote sens-
+ing camera, bca is the pixel size, Hca is the distance between the ground objective and the camera, and VP is the image
+velocity calculated by Eq. (3). Therefore, the optimum line frequency and line-transfer control information of each TDI sen-
+sor on the focal plane can be calculated and transferred to the TDI-CCD signal processing unit to complete real-time TDI
+sensor driving and scanning integration. The image motion drift angle of the camera can be also calculated, and the drift-
+mechanism can adjust the angle as required. The image motion velocity VP depends on the attitude and angular velocity
+information. Unfortunately, the attitude measurement frequency is far lower than the photogenic charges’ line-transfer
+frequency. Therefore, high-frequency motion aberration exists due to the high-frequency motion of the imaging environ-
+ment within the period of the integration of photogenic charges.
+3. Proposed method
+The existing attitude measurement frequency is far lower than the photogenic charges line-transfer frequency. Therefore,
+high-frequency motion aberration exists due to the high-frequency motion of the imaging environment within the period of
+the integration of photogenic charges. We construct two multiple-layer learning networks to measure high-frequency
+motion aberrations. The measured high-frequency vibration information from the two learning network is used to construct
+the motion point spread function to complete the dynamic inversion imaging. The remainder of this section is organized as
+follows. Section 3.1 introduces a high-frequency vibration learning network to measure high-frequency motion aberrations.
+Section 3.2 describes an optical ﬂow learning network to measure optical ﬂow information. Section 3.3 demonstrates the
+construction of the motion point spread function using measured high-frequency vibration information. Section 3.4 demon-
+strates the whole imaging algorithm involving the discussion of the parameters used in the two learning networks.
+Fig. 1. Dynamic imaging algorithm in conjunction with multiple sensors.
+J. Li et al. / Information Sciences 536 (2020) 317–331
+319
+3.1. High-frequency vibration aberrations inversion learning network
+Based on the TDI imaging principle, we ﬁrst construct the high-frequency motion aberrations inversion learning network
+(HMAILN). In the TDI imaging process, an optical image is repeatedly collected by multiple light-sensing lines, located on the
+image plane of the cameras, to form a row image. The line transfer time of photogenerated charges is the time interval
+between the formations of two rows of the image. Without any abnormal movements, at two different exposure times,
+the same optical image forms two of the same images, located at two different spatial positions on the image plane, without
+motion aberrations. The position shift of the j-th optical image is expressed as (Dxj, Dyj) at two imaging times, tHFV
+j
+and THFV
+j
+.
+The imaging time is expressed by tHFV, tHFV
+j
+ tHFV  THFV
+j
+. The velocity vector (VP, b) can be calculated based on the IMVA and
+ADDC. The position shift of the optical image can be expressed as:
+Dxj ¼
+Z
+THFV
+j
+tHFV j
+VPðtHFVÞcos bðtHFVÞ
+
+
+dtHFV
+ð1Þ
+Dyj ¼
+Z
+THFV
+j
+tHFV j
+VPðtHFVÞsin bðtHFVÞ
+
+
+dtHFV
+ð2Þ
+We use DTHFV
+j
+(k), k = 1,2,. . ., NHFV
+j
+, to express the line transfer time, where NHFV
+j
+represents the image row number of the
+image sensor output during tHFV
+j
+~ THFV
+j
+. The integral form in Eqs. (1) and (2) can be expressed as:
+Dxj ¼
+X
+NHFV
+j
+k¼1
+VPx
+jkDTHFV
+jðkÞ
+ð3Þ
+Dyj ¼
+X
+NHFV
+j
+k¼1
+VPy
+jkDTHFV
+jðkÞ
+ð4Þ
+where VPx
+jk ¼ VP
+jðkÞcos bðkÞ
+ð
+Þ; VPy
+jk ¼ VP
+jðkÞsin bðkÞ
+ð
+Þ.
+When abnormal movements exist during imaging, the actual image position shift is expressed as
+Dx0
+j ¼
+X
+NHFV
+j
+k¼1
+VPx
+jk þ DVPx
+jk
+
+
+DTHFV
+jðkÞ
+ð5Þ
+Dy0
+j ¼
+X
+NHFV
+j
+k¼1
+VPy
+jk þ DVPy
+jk
+
+
+DTHFV
+jðkÞ
+ð6Þ
+Eqs. (5) and (6) can be expressed by a 1D vector form as:
+Dx0
+j ¼ VPx
+jDTHFV
+j þ DVPx
+jDTHFV
+j
+ð7Þ
+Dy0
+j ¼ VPy
+jDTHFV
+j þ DVPy
+jDTHFV
+j
+ð8Þ
+where
+VPx
+j ¼ ½VPx
+j1; VPx
+j2; :::; VPx
+jNj
+ð9Þ
+VPy
+j ¼ ½VPy
+j1; VPy
+j2; :::; VPy
+jNj
+ð10Þ
+DVPx
+j ¼ ½DVPx
+j1; DVPx
+j2; :::; DVPx
+jNj
+ð11Þ
+DVPy
+j ¼ ½DVPy
+j1; DVPy
+j2; :::; DVPy
+jNj
+ð12Þ
+DTHFV
+j ¼ ½DTHFV
+jð1Þ; DTHFV
+jð2Þ; :::; DTHFV
+jðNHFV
+jÞ
+T
+ð13Þ
+When we observe J (J  NHFV
+j
+) optical images, Eqs. (5) and (6) can be expressed by a 2D vector form as:
+Dx0 ¼ V0
+PxDTHFV
+ð14Þ
+320
+J. Li et al. / Information Sciences 536 (2020) 317–331
+Dy0 ¼ V0
+PyDTHFV
+ð15Þ
+where
+V0
+Px ¼ VPx þ DVPx
+ð16Þ
+V0
+Py ¼ VPy þ DVPy
+ð17Þ
+In Eqs. (14) and (15), Dx0 is known and has J elements. V0
+px and V0
+py are unknown and have NHFV
+j
+horizontal elements. Eqs.
+(14) and (15) can be solved by an optimization problem of the form as:
+^V
+0
+Px ¼ min
+V0
+Px
+k Dx0 - V0
+PxDTHFV k
+2
+2
+ð18Þ
+^V
+0
+Py ¼ min
+V0
+Py
+k Dy0 - V0
+PyDTHFV k
+2
+2
+ð19Þ
+We use a supervised learning network (i.e. HVAILN) to complete Eqs. (18) and (19) to invert high-frequency motion infor-
+mation (V0px ,V0py). The motion information (V0px ,V0py) is considered as the synaptic weights of the HVAILN with a multilayer
+perceptron. In the HVAILN, the input stimulus is DTHFV; the desired-response is (Dx0, Dy0). To avoid overtraining and over-
+ﬁtting of the learning network, the loss function of the network can be expressed by adding a weight regularization term into
+Eqs. (18) and (19) as
+^V
+0
+Px ¼ min
+V0
+Px
+k Dx0  V0
+PxDTHFV k
+2
+2 þ kHFVk V0
+Px k
+2
+2
+ð20Þ
+^V
+0
+Py ¼ min
+V0
+Py
+k Dy0  V0
+PyDTHFV k
+2
+2 þ kHFVk V0
+Py k
+2
+2
+ð21Þ
+where kHFV are the regularization parameters. The HVAILN has a multilayer perceptrons structure, which is shown in Fig. 2.
+The HMAILN is composed of the input layer, the hidden layers, and the output layer. The HMAILN involves a forward channel
+and a backward channel. In the HMAILN, adjustments to synaptic weights, (V0px, V0py), of the multilayer perception are per-
+formed on an example-by-example basis DTHFV. The adjustments to synaptic weights are performed in the backward chan-
+nel. The training examples are arranged in the order DTHFV(1), DTHFV(2),. . ., DTHFV(NHFV) in the input layer. In the forward
+channel (from the input layer to the output layer), the ﬁrst example basis DTHFV(1) is presented to the HMAILN, and the posi-
+tion prediction (V0pxDTHFV(1)) is calculated. Then, the backward channel (from the output layer to hidden layers) is performed
+and weight adjustments are also performed with a back-propagation algorithm. Then, the second example DTHFV(2) is pre-
+sented to the HMAILN, and the weights are adjusted further. Other examples, DTHFV(k), perform the same training process.
+3.2. Optical ﬂow inversion learning network
+The optical ﬂow inversion optimization learning network (OFILN) is constructed to form the input set of the HMAILN. To
+construct the OFILN, we use image block registration based on optical ﬂow from the overlap strips captured by TDI sensors to
+extract the input training set of the HMAILN. The principle for the extraction of the input training set of the HMAILN using
+image block registration based on the OFILN is demonstrated as follows. We use two images from two adjacent TDI sensors
+Fig. 2. The schematic of the deep learning network for the high-frequency motion aberrations.
+J. Li et al. / Information Sciences 536 (2020) 317–331
+321
+to extract the motion information. The construction principle of the OFILN is that the overlap area of the two TDI sensors can
+capture the same ground objects at different exposure times. First, we select an image block in an overlapped area from TDI
+sensors1. The image block size is expressed as NOF  NOF. The selected block area is the registration reference template,
+denoted by fOF(xOF, yOF), where (xOF, yOF) is the spatial coordinate. Then, a block registration algorithm is applied to the ref-
+erence template and the image from TDI sensors2 to determine the matched block, f’OF (xOF, yOF), and calculate the shift (DxOF,
+DyOF) of the selected reference image area. The calculated shift (DxOF, DyOF) is the pixel-level shift of the whole block area.
+We use the OFILN to extract the sub-pixel-level shift.
+We transform the reference block to a new reference block, denoted by gOF(xOF, yOF), with the shift (DxOF, DyOF) calculated
+by the block registration method. Between g(xOF, yOF) and f’OF (xOF, yOF), there are (dxOF, dyOF) displacements during time dtOF.
+Based on the optical ﬂow theory, the new reference block and matched block satisfy the following:
+f
+0
+OFðxOF; yOFÞ ¼ gOFðxOF þ dxOF; yOF þ dyOFÞ
+ð22Þ
+The gOF(xOF, yOF) is expanded into a Taylor series as:
+f
+0
+OFðxOF; yOFÞ ¼
+gOFðxOF; yOFÞ þ @gOFðxOF;yOFÞ
+@xOF
+DxOF
+þ
+@gOFðxOF;yOFÞ
+@yOF
+DyOF þ ROF
+ð23Þ
+where ROF denotes the higher-order terms. Eq. (23) can be solved by the following minimization problem:
+min
+DxOF;DyOF
+X
+ðxOF;yOFÞ
+f
+0
+OFðxOF; yOFÞ - gOFðxOF; yOFÞ
+DxOF
+@gOFðxOF;yOFÞ
+@xOF
+ DyOF
+@gOFðxOF;yOFÞ
+@yOF
+ 
+!2
+ð24Þ
+The matrix form of Eq. (24) can be expressed as
+D^xOF; D^yOF
+ð
+Þ ¼
+min
+DxOF;DyOF
+k f
+0
+OF  gOF  DxOF
+@gOF
+@xOF
+ DyOF
+@gOF
+@yOF
+k
+2
+2
+ð25Þ
+Eq. (25) can be expressed using two splitting forms as
+D^xOF ¼ min
+DxOF
+k f
+0
+OF  gOF  DxOF
+@gOF
+@xOF
+k
+2
+2
+ð26Þ
+D^yOF ¼ min
+DyOF
+k f
+0
+OF  gOF  DyOF
+@gOF
+@yOF
+k
+2
+2
+ð27Þ
+We use the OFILN to complete the optimization position shift inversion. The structure principle of the OFILN is the same
+as the HMAILN. In the OFILN, (DxOF, DyOF) is the weight, the input stimulus is gOF and the output response is fOF0. Accordingly,
+the cost function is expressed by adding a weight regularization term into Eqs. (26) and (27),
+D^xOF ¼ min
+DxOF
+k f
+0
+OF  gOF  DxOF
+@gOF
+@xOF
+k
+2
+2
+þ kOFk DxOF k2
+2
+ð28Þ
+D^yOF ¼ min
+DyOF
+k f
+0
+OF  gOF  DyOF
+@gOF
+@yOF
+k
+2
+2
+þ kOFk DyOF k2
+2
+ð29Þ
+where kOF is the regularization parameter.
+3.3. Construction of motion point spread function
+The high-frequency vibration information from the two optimization frameworks is used to reconstruct the VPSF of the
+camera. A remote sensing camera can be considered a linear system and the imaging process of the optical camera can be
+modeled into a convolution operation. We use gcamera(xcam, ycam) to represent the output response of the camera, where (xcam,
+ycam) is the spatial coordinate. The original image is expressed as fcamera(xcam, ycam). The output response of the camera can be
+expressed as:
+gcameraðxcam; ycamÞ ¼
+R1
+1
+R1
+- 1
+f cameraðs1;s2Þhtotalðxcam  s1Þhtotalðycam  s2Þds1ds2 þ ntotal
+¼
+f cameraðxcam; ycamÞ  hcameraðxcam; ycamÞ
+ð30Þ
+where htotal is the impulse response function, i.e., the point spread function (PSF), of the camera. Here, htotal is the total PSF of
+the full imaging link of a camera, which is inﬂuenced and determined by the performance and status of every link. The total
+PSF of the camera can be expressed as:
+htotal ¼ hatmosphere  hvibration  htemperature  hcamera
+ð31Þ
+322
+J. Li et al. / Information Sciences 536 (2020) 317–331
+hcamera ¼ hoptics  hdetector  helectronics  hpushbroom
+ð32Þ
+Here, the hatmosphere is the PSF of the atmosphere. The hatmosphere is produced by atmosphere scatter and absorption, which
+can be efﬁciently removed or reduced by an atmosphere radiometric correction. The hvibration is produced by the vibration of a
+satellite platform. The htemperature depends on the efﬁcient thermal control method on the satellite platform. The hcamera is the
+invariable PSF of cameras in the imaging link, which is produced by the camera itself. The hoptics is the PSF of the optical sys-
+tem. The hdetector is the PSF of the image sensor. The helectronics is the PSF of electronic circuits. The hpush-broom is the PSF of image
+motion. The PSF of each link produces corresponding aberrations. Existing methods have considered the correct optical aber-
+rations caused by hatmosphere, htemperature and hcamera, such as compensating atmospheric interference, temperature control and
+the use of the pixelated focal plane method. Here, we mainly remove vibration aberrations. Eq. (30) can be expressed as
+gcamera ¼ f
+0
+camera  hvibration
+ð33Þ
+f
+0
+camera ¼ f camera  hatmosphere  htemperature  hcamera
+ð34Þ
+where f’camera is the original image without motion aberrations. The VPSF (i.e. hvibration) due to motion can be characterized by
+the probability density function of the relative position of the camera [31]. We use the Stern method [31] to characterize the
+motion VPSF, where the statistical moments of the moment function are used. From Fourier transform aspects, the f’camera(x,
+y) can be expressed as:
+f
+0
+cameraðxcam; ycamÞ ¼
+Z1
+1
+Z1
+1
+F0
+cameraðg  nÞei2p gxcamþnycam
+ð
+Þdgdn
+ð35Þ
+When the original image (i.e. f’camera) is blurred by the motion aberrations in the linear system of the camera, Eq. (33) can
+be expressed as:
+gcamera ¼
+f
+0
+camera  hvibration
+¼
+R1
+1
+R1
+- 1
+F0
+cameraðg; nÞHvibrationðg; nÞei2p gxcam þ nycam
+ð
+Þdgdn
+ð36Þ
+where the ei2p(nx+gy) is the eigenfunction of the camera system, and Hvibration is the frequency representation of the VPSF. The
+Hvibration is the corresponding eigenvalue of the camera system. Eq. (36) can be simpliﬁed as
+gcamera ¼ FT1 FcameraHvibration
+½
+ ¼ f
+0
+camera  FT1 Hvibration
+ð
+Þ
+ð37Þ
+where FT1() is the inverse Fourier transform. The Hvibration can also be expressed as:
+Hvibrationðg; nÞ ¼
+Z1
+1
+Z1
+1
+hplatform vibrationðxcam; ycamÞe2piðgxcamþnycamÞdxcamdycam
+ð38Þ
+The Hvibration can also be expressed by the Maclaurin series as
+Hvibrationðg; nÞ ¼
+Hvibrationð0; 0Þ
+þ
+P
+1
+n¼1
+1
+n! gn @Hvibration
+n
+ð Þðg;nÞ
+@g
+þ nn @Hvibration
+n
+ð Þðg;nÞ
+@n
+
+g ¼ 0
+n ¼ 0
+þ Rn
+ð39Þ
+where Rn is a remainder term. The remainder term Rn is equal to zero in our expression. The partial differential parts (PDP) of
+Eq. (39) can be expressed by the motion probability distribution function (PDF) as follows:
+@nHvibrationðg; nÞ
+@gn
+g ¼ 0
+n ¼ 0
+¼ ð2piÞ
+n
+Z1
+1
+xcam
+nLSFðxcamÞdxcam
+ð40Þ
+@nHvibrationðg; nÞ
+@nn
+g ¼ 0
+n ¼ 0
+¼ ð2piÞ
+n
+Z1
+1
+ycam
+nLSFðycamÞdycam
+ð41Þ
+@nHvibrationðg; nÞ
+@gacam@nbcam
+g ¼ 0
+n ¼ 0
+¼ ð2piÞ
+2
+Z1
+1
+Z1
+1
+xcam
+acamycam
+bcamhvibrationðxcam; ycamÞdxcamdycam
+ð42Þ
+with
+J. Li et al. / Information Sciences 536 (2020) 317–331
+323
+Z1
+1
+xcam
+nLSFðxcamÞdxcam ¼ EXPðxcam
+nÞ ¼ SMxcam
+n
+ð43Þ
+Z1
+1
+ycam
+nLSFðycamÞdycam ¼ EXPðycam
+nÞ ¼ SMycam
+n
+ð44Þ
+R1
+1
+R1
+1
+xcamacamycam
+bcamhvibrationðxcam; ycamÞdycamdxcam ¼ EXPðxcamacamycam
+bcamÞ
+¼ SMxcam;ycam
+acam;bcam
+ð45Þ
+where LSF(xcam) and LSF(ycam) are line spread functions (LSF), and SMxcam
+n
+as well as SMycam
+n
+denote the statistical n-order
+moments of random variable xcam and ycam, respectively. SMxcam;ycam
+acam;bcam
+denotes the (acam + bcam)-order cross moments of random
+variable xcam and ycam. In the time domain, the statistical moment can be expressed by the integral equation as
+EXPðxcam
+nÞ ¼ SMxcam
+n
+¼
+Z1
+1
+xcam
+nðtTPDÞf TPDðtTPDÞdtTPD ¼ 1
+te
+Z
+txcam þte
+txcam
+xcam
+nðtTPDÞdtTPD
+ð46Þ
+EXPðycam
+nÞ ¼ SMycam
+n
+¼
+Z1
+1
+ycam
+nðtTPDÞf TPDðtTPDÞdtTPD ¼ 1
+te
+Z
+tycam þte
+tycam
+ycam
+nðtTPDÞdtTPD
+ð47Þ
+EXPðxcamacamycam
+bcamÞ ¼
+SMxcam;ycam
+acam;bcam
+¼
+R1
+1
+xcamacamðtTPDÞycam
+bcamðtTPDÞf TPDðtTPDÞdtTPD
+¼
+1
+te
+R
+tycam þte
+tycam
+xcamacamðtTPDÞycam
+bcamðtTPDÞdtTPD
+ð48Þ
+where fTPD(tTPD) is the time probability density, which can be calculated by fTPD(tTPD) = 1/te. Here, te denotes the camera expo-
+sure time of an imaging task. Finally, the VPSF in the frequency domain can be expressed as
+Hvibrationðg; nÞ ¼
+Hvibrationð0; 0Þ þ ðiÞðgSMxcam
+1
+þ nSMycam
+1
+Þ
+þ
+1
+2! ðiÞ
+2
+g2SMxcam
+2
+þ n2SMycam
+2
+þ 2gnSMxcam
+1
+SMycam
+1
+
+
+þ
+1
+3! ðiÞ
+3
+g3SMxcam
+2
+þ n3SMycam
+2
+þ 3gn2SMxcam
+1
+SMycam
+2
+þ 3g2nSMxcam
+2
+SMycam
+1
+
+
+þ :::
+ð49Þ
+From Eq. (49), the VPSF in the frequency domain can be characterized by the statistical property of motions. For contin-
+uous motion with expressible functions, the movement functions are applied to Eqs. (43)–(45) to calculate the VPSF. The rel-
+ative motion between targets and image sensors xcam(tTPD) and ycam(tTPD) in the xcam-direction and the ycam-direction can be
+easily measured using the proposed two learning networks. Using the VPSF, the original image can be recovered with con-
+strained least-squares (CLS) ﬁlters.
+3.4. The whole dynamic imaging algorithm with two learning networks
+In Section 3.1, the OFILN is presented to obtain the motion information of dynamic imaging. In Section 3.2, the HMAILN is
+proposed to measure the high-frequency vibration information. The motion information of the OFILN is the input of the
+HMAILN. In Section 3.3, the vibration PSF construction is demonstrated using the high-frequency vibration information from
+the HMAILN. This section summaries the whole algorithm and analyzes the setting parameters involved in the inversion
+algorithm.
+The whole dynamic inversion imaging scheme using two learning networks is shown in Fig. 3. The two learning networks,
+i.e., the vibration inversion learning network and the optical ﬂow learning network, are connected in series. The whole
+dynamic inversion imaging algorithm is composed of three steps. In the ﬁrst step, the optical ﬂow information is measured
+using the optical ﬂow learning network. The optimized optical ﬂow information can be obtained using Eqs. (28) and (29). The
+output of the optical ﬂow learning network is the training input set for the vibration inversion learning network. In the sec-
+ond step, the vibration inversion learning network is performed to invert the high-frequency motion aberrations. The opti-
+mized high-frequency motion aberrations can be calculated using Eqs. (20) and (21). In the third step, the measured high-
+frequency vibration information is used to reconstruct the vibration point spread function (VPSF). The ﬁnal VPSF is recon-
+structed using Eq. (49). Finally, the degraded image is recovered with the measured VPSF using the CLS ﬁlters.
+In the proposed method, the HVAILN and OFILN include two regularization parameters: kOF and kHFV. These regularization
+parameters are set based on our empirical investigations. The OFILN extracts the motion information from the degraded
+324
+J. Li et al. / Information Sciences 536 (2020) 317–331
+image. The parameter kOF depends on the noise level. Based on the ratio of signal and noise variances (SNR), the kOF is set. For
+example, when the SNR of an image is 40 dB, the kOF is equal to 104. Accordingly, when the SNR of an image is 30 dB, the kOF is
+equal to 103. The parameter kHFV can be determined based on the parameter kOF. We ﬁnd that the kHFV = 103 kOF can obtain
+good convergence performance.
+4. Experimental results
+We used a self-developed remote sensing camera to perform simulation imaging. First, we built a theoretical PSF of the
+camera. The aperture diameter was 600 mm, and that of the focal length was 8000 mm, while the F/number of the optical
+system was 13.3. The wavelength was 500 nm–800 nm. A TDI sensor was considered an image sensor and its pixel size was
+8.75 mm  8.75 mm. The spatial sampling frequency was 114.29 line pairs per millimeter (lp/mm), and the Nyquist frequency
+was 57.143 lp/mm. The normalized frequency relative to the optical system of the camera was 0.46. The error of the focusing
+part was 0.01 mm and the defocus caused by the non-coplanar TDICCDs was 0.01 mm. The total defocus was 0.02 mm. The
+motion PSF model was hviration(x,y) = 1/L, if (x2 + y2)0.5  L/2 and x/y = tan(u). Second, we simulated an image with multiple
+sub-images to verify the proposed method (see Fig. 4). Here, we used Hardmard bases as the sub-images. We used seven
+SRFs as ideal imaging objects, i.e., fcamera, (see Fig. 4(a)–(d)), and the corresponding frequency spectrum function of the ideal
+image was F(n, g). To simulate the on-orbit imaging process, the ideal image was ﬁrstly degraded by the theoretical camera
+Fig. 3. Dynamic imaging scheme with two learning networks.
+Fig. 4. Simulated sub-images, (a)–(d) original image with Hardmard basis, (e)–(h) degraded image by camera PSF model, (i)–(l) degraded image by
+vibration PSF model, (m)–(p) reconstructed image by the proposed method, and (d) reconstructed image by the camera PSF.
+J. Li et al. / Information Sciences 536 (2020) 317–331
+325
+PSF model (hcamera) of the actual optical camera as Eq. (32), where the theoretical htemperature and hatmosphere were set to ‘1’. The
+degraded image (Fig. 4(e)–(h)) was obtained based on the theoretical camera, temperature, and atmosphere PSF model,
+where the degraded image was f’camera. Furthermore, the degraded image (Fig. 4(i)–(l)) was obtained based on the theoretical
+vibration PSF. The ﬁnally degraded image was used as an obtained image by the above-mentioned remote-sensor to verify
+the feasibility of the proposed method. Using the same imaging simulation process, degraded images related to all Hardmard
+bases were used as the training data input to perform the optical ﬂow inversion network and to obtain the network weight
+parameters. After obtaining the optimized weight parameters, the selected degraded images (Fig. 4(i)–(l)) passed through
+the double learning network to obtain the motion information. The extracted motion information was applied to the con-
+struction of the PSF that was used to compensate for the degraded images and obtain free-motion images (Fig. 4(m)–(p)).
+Finally, the free-motion images were compensated for by the camera PSF to obtain the original image (Fig. 4(q)–(t)).
+We used a structural similarity index (MSSIM) [32] to evaluate image performance, as shown in Fig. 5. The SSIM of the
+degraded images through the camera PSF and vibration PSF was less than 0.4. Using the proposed method, the MSSIM
+can be improved. After deconvolution using the camera PSF, the original sub-images can be recovered. This indicates the pro-
+posed method has good results for removing motion.
+We also used the standard slant edge image to test our method. The MTF was used to evaluate imaging performance [33–
+35]. We adopted the ISO12233 method [36,37] to extract the MTF from the two reconstructed images with two different
+Fig. 5. MSSIM results measured for different stage sub-images, Hadamard basis 1–4 are from the Fig. 4(a)–(d).
+Fig. 6. MTF results with different compensation approaches.
+Table 1
+MTF values at the Nyquist frequency.
+Methods
+MTF
+Original images
+0.0095
+Inverted image using edge-based reconstruction
+0.0118
+Inverted image using the proposed method
+0.0141
+326
+J. Li et al. / Information Sciences 536 (2020) 317–331
+compensated methods. The extracted MTFs obtained using the two imaging methods are shown in Fig. 6. In comparison to
+the MTF results, the proposed method has a higher MTF value, which means it yields a better compensation result than the
+blind method. Table 1 shows the MTF values at the Nyquist frequency. Compared with the MTF results before and after com-
+pensation, the proposed method can signiﬁcantly improve the assessment value at the Nyquist frequency. As shown in
+Table 2 & Table 3.
+We also used the actual remote sensing image database from IKONOS and Quickbird satellites as test images. The image
+number from the remote sensing image database was 100. The image size was 1024  1024 pixels, and the bit depth was 8
+bits. The vibration PSF (See Fig. 7(a)), which is a platform vibration function with a sin function as its basis, is a motion model
+Fig. 7. Vibration PSF (a), camera PSF (b), the original image (c), degraded image by the vibration and camera PSF (d), reconstructed image using the
+proposed method(e).
+Table 2
+Measured results of image quality using different compensation methods.
+Image type
+MSSIM
+PSNR/dB
+VIFP
+Blurred image
+0.7173
+13.25
+0.3720
+Inverted image using our method
+0.9729
+36.23
+0.7110
+Inverted image using blind reconstruction
+0.8825
+29.09
+0.4953
+Table 3
+Reconstruction image quality comparisons using different methods.
+Methods
+Edge intensity
+Average gradient
+Standard deviation
+Mean value
+MTFC
+41.97
+4.00
+34.06
+91.72
+BD
+34.46
+3.26
+32.92
+91.44
+LRA
+32.63
+3.07
+32.59
+91.36
+IF
+31.59
+2.97
+32.37
+91.30
+WF
+37.57
+3.57
+33.44
+91.57
+Ours
+49.99
+4.97
+35.17
+91.93
+J. Li et al. / Information Sciences 536 (2020) 317–331
+327
+widely used in satellite motion. The general form of the vibration function can be written as YEXP(tEXP) = AEXP sin((2p/TEXP
+0)
+*tEXP + aEXP
+0) + NEXP(tEXP), where AEXP is the peak value, TEXP
+0 is the period, aEXP
+0 is the original phase, and NEXP(tEXP) is random
+noise. The camera PSF (See Fig. 7(b)) was constructed based on the above-mentioned camera. The vibration PSF and the cam-
+era PSF were applied to all images of the remote sensing image database to obtain the learning input sets. Using the learning
+input sets, the double learning networks were implemented to obtain the optimized weight parameters. When a remote
+sensing image (See Fig. 7(c)) was degraded via the vibration PSF and the camera PSF, the simulated image results obtained
+the degraded image (See Fig. 7(c)). When the degraded image passed through the double network, the motion parameters
+were obtained. The motion information was used to construct the motion PSF. The motion PSF was used to recover motion-
+aberrations-free images. The recovered image (See Fig. 7(e)) was obtained using the deep learning method. We used MSSIM,
+PSNR and visual information ﬁdelity (VIF) [38] to evaluate image performance, as shown in Tab.2. From the measured results,
+it can be seen that the proposed method gains better compensation results than the blind-based devolution method.
+Fig. 8. Reconstruction comparison: blur image (a), IF method (b), LRA method (c), BD method (d), WF method (e), MTFC method (f), and the proposed
+method (g).
+328
+J. Li et al. / Information Sciences 536 (2020) 317–331
+Moreover, we compared the reconstructed visual results using six different methods: MTF compensation (MTFC) [39],
+Blind deconvolution (BD) [40], the Lucy-Richardson Algorithm (LRA) [41], Inverse ﬁltering (IF) [42], Wiener ﬁltering (WF)
+[43], and the proposed method. The MTFC method ﬁrstly uses the edges to measure the MTF. Then, an image restoration
+algorithm using total variation (TV) reconstructs the degenerated image. The MTF is reconstructed using a Fermi function
+model; the TV reconstruction method uses the Lagrangian multiplier parameter with a constant number between 0 and 1.
+The BD method directly processes the original image using the regularization method to reconstruct the original image.
+The BD method uses a Gaussian blur ranging from 0 to 11 pixels in size and a regularization parameter with the value
+of 20. The LRA, IF, and WF methods use different ﬁlters, respectively, to process the estimated motion blur and complete
+image reconstruction. The generated motion PSF was used to generate the degenerated image for simulating the imaging
+processing of a camera. The degenerated image was reconstructed through the use of three methods. The test image was
+512  512 pixels, and the bit depth was 8 bits. The reconstruction results are shown in Fig. 8. From the reconstructed
+results, we observe that the proposed method obtains the best visual results compared with the other methods. This indi-
+cates that the proposed method can obtain good performance in removing dynamic motion aberrations in imaging
+processing.
+We also used MTFC, BD, LRA, IF, and WF to perform experiments to compare the objective quality results of the recon-
+structed images. The MTFC method uses the measured MTF (using edges) in connection with a TV-based image restoration
+algorithm to reconstruct the degenerated image. The BD method uses a regularization method to reconstruct the original
+image. The LRA, IF, and WF methods apply estimated motion blur to different ﬁlters for image reconstruction. Test images
+were also taken from the remote sensing image database of the IKONOS and Quickbird satellites. Motion noises were added
+into the test images to simulate remote sensing imaging on a vibration satellite platform. The ﬁve methods were used to
+reconstruct the original images. We used four parameters to analyze the reconstructed image quality of different methods:
+edge intensity, average gradient, standard deviation, and mean value. Tab.3 shows the comparative results of reconstruction
+image quality using the different methods. From the experimental results, it can be seen that the edge intensity and average
+gradient of the reconstruction images are much higher than with other methods, which indicates that the proposed method
+can obtain accurate motion information.
+Finally, we used ﬁve test images from our remote sensing image database to analyze the computational burden of the
+proposed method. The image size was 512  512 and the bit depth was 8 bits. The computational cost of the proposed
+method was mainly based on three models (i.e., HMAILN, OFILN, and vibration PSF construction). Among these three models,
+OFILN requires the most computational resources because it directly determines the motion information from the degener-
+ated images. We used a block matching algorithm [44] to draw comparisons with the OFILN model. The block matching algo-
+rithm is a three-step search strategy. We found that the average computational time for the block matching algorithm was
+110.25 s, while the OFILN utilized 59.01 s. This result indicates that the proposed OFILN can obtain better results in terms of
+computational time. We also tested the computational time of the whole algorithm and used the BD reconstruction algo-
+rithm as the reference method. We found that the whole algorithm of this work uses an average time of 90.94 s, while
+the BD reconstruction algorithm requires 174.68 s. These results demonstrate that the proposed method yields good perfor-
+mance in terms of computational speed. The computational time can be further reduced by optimizing the proposed algo-
+rithm in conjunction with an actual application case.
+5. Conclusion
+High-frequency motion aberration limits imaging performance in low-light conditions due to unmatched motion
+between the image ﬁeld motion and the photo-induced charge transfer. This paper reports a novel dynamic imaging method
+using double deep learning networks. First, the optical ﬂow is inverted using the ﬁrst deep learning network (with regular-
+ization constraints) to obtain the training input set for the second deep learning network. Next, the second deep learning
+network inverts the high-frequency information. Third, the motion point spread function is constructed based on measured
+high-frequency vibration information. Finally, the degraded image is recovered with the measured PSF. This method was
+experimentally conﬁrmed using simulation and actual images. The proposed imaging method opens the door for the suc-
+cessful measurement of high-frequency motion aberrations in dynamic imaging under low-light conditions using double
+deep learning networks. Moreover, the proposed method can provide the foundation for dynamic imaging methods in rela-
+tion to other cameras. For future work, we will use more advanced neural networks [45–47] to further improve dynamic
+imaging performance. Moreover, the proposed method has the potential to be applied to 3D dynamic holographic display
+systems [48], as well as high-accuracy camera calibrations [49] and video out-of-focus blur reconstruction [50].
+CRediT authorship contribution statement
+Jin Li: Conceptualization, Formal analysis, Investigation, Methodology, Resources, Supervision, Writing - original draft,
+Writing - review & editing. Zilong Liu: Conceptualization, Formal analysis, Funding acquisition, Project administration,
+Resources, Supervision, Writing - review & editing. Yanyan Liu: Data curation, Formal analysis, Methodology, Software,
+Validation, Visualization.
+J. Li et al. / Information Sciences 536 (2020) 317–331
+329
+Funding
+Natural Science Foundation of China (Grant 61875180). National Key Research and Development Plan of China (Grant no.
+2017YFF0205103).
+Declaration of Competing Interest
+The authors declare that they have no known competing ﬁnancial interests or personal relationships that could have
+appeared to inﬂuence the work reported in this paper.
+Acknowledgments
+We are grateful for the experimental suggestions of Prof. Guoning Li and Prof. Chong Wang from Chinese Academy of
+Sciences.
+References
+[1] J. Scott Tyo, Dennis L. Goldstein, David B. Chenault, Joseph A. Shaw, Review of passive imaging polarimetry for remote sensing applications, Appl. Opt.
+45 (22) (2006) 5453–5469.
+[2] Jurgen Everaerts, The use of unmanned aerial vehicles (UAVs) for remote sensing and mapping, Int. Arch. Photogramm. Remote Sens. Spat. Inform. Sci.
+37 (2008) (2008) 1187–1192.
+[3] Jin Li, Zilong Liu, Efﬁcient compressed imaging method for a microsatellite optical camera, Appl. Opt. 55 (28) (2016) 8070–8081.
+[4] Jin Li, Fu. Yao, Guoning Li, Zilong Liu, Remote sensing image compression in visible/near-infrared range using heterogeneous compressive sensing, IEEE
+J. Sel. Top. Appl. Earth Obs. Remote Sens. 11 (12) (2018) 4932–4938.
+[5] Gerald Lepage, Jan Bogaerts, Guy Meynants, Time-delay-integration architectures in CMOS image sensors, IEEE Trans. Electron Devices 56 (11) (2009)
+2524–2533.
+[6] Lepage, Gérald, Alex Materne, and Christophe Renard. ‘‘A CMOS image sensor for Earth observation with high efﬁciency snapshot shutter.” In Proc. Int.
+Image Sensor Workshop (IISW). 2013.
+[7] Satellite Imaging Corporation, GeoEye-1 Satellite Sensor, http://www.satimagingcorp.com/satellite-sensors/geoeye-1.
+[8] Satellite Imaging Corporation, Pleiades-1A Satellite Sensor, http://www.satimagingcorp.com/satellite-sensors/pleiades-1.
+[9] Z.K. Feng, D. Shi, W.X. Chen, A.R. Luo, The progress of French remote sensing satellite—From SPOT toward Pleiades, Remote Sens. Interface 4 (2007) 89–
+92.
+[10] Wenya Zhou, Haixu Wang, Zhengwei Ruan, Wu. Zhigang, Enmei Wang, High accuracy attitude control system design for satellite with ﬂexible
+appendages, Mathemat. Prob. Eng. 2014 (2014).
+[11] Jin Li, Zilong Liu, Efﬁcient camera self-calibration method for remote sensing photogrammetry, Opt. Express 26 (11) (2018) 14213–14231.
+[12] Jin Li, Shou-Fu Tian, An efﬁcient method for measuring the internal parameters of optical cameras based on optical ﬁbres, Sci. Rep. 7 (1) (2017) 1–9.
+[13] Jin Li, Zilong Liu, Si Liu, Suppressing the image smear of the vibration modulation transfer function for remote-sensing optical cameras, Appl. Opt. 56
+(6) (2017) 1616–1624.
+[14] Stuart M. Jefferies, Kathy J. Schulze, Charles L. Matson, Kurt Stoltenberg, E. Keith Hege, Blind deconvolution in optical diffusion tomography, Opt.
+Express 10 (1) (2002) 46–53.
+[15] Mads Demenikov, Andrew R. Harvey, Parametric blind-deconvolution algorithm to remove image artifacts in hybrid imaging systems, Opt. Express 18
+(17) (2010) 18035–18040.
+[16] Kwang Eun Jang, Jong Chul Ye, Single channel blind image deconvolution from radially symmetric blur kernels, Opt. Express 15 (7) (2007) 3791–3803.
+[17] Qian Yin, Ping Guo, Hanli Liu, Xin Zheng, Blind deconvolution for astronomical spectrum extraction from two-dimensional multiﬁber spectrum images,
+Opt. Express 25 (5) (2017) 5133–5145.
+[18] Emanuel Marom, Benjamin Milgrom, Naim Konforti, Two-dimensional modulation transfer function: a new perspective, Appl. Opt. 49 (35) (2010)
+6749–6755.
+[19]
+Khan, Muhammad Murtaza, Luciano Alparone, Jocelyn Chanussot, Pansharpening quality assessment using the modulation transfer functions of
+instruments, IEEE Trans. Geosci. Remote Sens. 47 (11) (2009) 3880–3891.
+[20] Dietmar Knipp et al, Vertically integrated thin ﬁlm color sensor arrays for imaging applications, Opt. Express 14 (8) (2006) 3106–3113.
+[21] Françoise Viallefont-Robinet, Edge method for on-orbit defocus assessment, Opt. Express 18 (20) (2010) 20845–20851.
+[22] Françoise Viallefont-Robinet et al, Comparison of MTF measurements using edge method: towards reference data set, Opt. Express 26 (26) (2018)
+33625–33648.
+[23] Jin Li, Zilong Liu, Image quality enhancement method for on-orbit remote sensing cameras using invariable modulation transfer function, Opt. Express
+25 (15) (2017) 17134–17149.
+[24] Jin Li, Zilong Liu, High-resolution dynamic inversion imaging with motion-aberrations-free using optical ﬂow learning networks, Sci. Rep. 9 (1) (2019)
+1–12.
+[25] Jeong-Bin Jo, Jai-Hyuk Hwang, Jae-Sung Bae, Online refocusing algorithm for a satellite camera using stellar sources, Opt. Express 24 (5) (2016) 5411–
+5422.
+[26] Eunsong Oh, Jong-Kuk Choi, GOCI image enhancement using an MTF compensation technique for coastal water applications, Opt. Express 22 (22)
+(2014) 26908–26918.
+[27] Sampo M. Backman et al, Random target method for fast MTF inspection, Opt. Express 12 (12) (2004) 2610–2615.
+[28] Klaus Janschek, V. Tehernykh, Optical correlator for image motion compensation in the focal plane of a satellite camera, IFAC Proc. Volumes 34 (15)
+(2001) 378–382.
+[29] Klaus Janschek et al, Compensation of the attitude instability effect on the imaging payload performance with optical correlators, Acta Astronaut. 9
+(52) (2003) 965–974.
+[30] K. Janschek, Valerij Tchernykh, Serguei Dyblenko, Performance analysis of opto-mechatronic image stabilization for a compact space camera, Control
+Eng. Pract. 15 (3) (2007) 333–347.
+[31] A. Stern, N.S. Kopeika, Analytical method to calculate optical transfer functions for image motion and vibrations using moments, JOSA A 14 (2) (1997)
+388–396.
+[32] Zhou Wang et al, Image quality assessment: from error visibility to structural similarity, IEEE Trans. Image Process. 13 (4) (2004) 600–612.
+[33] Leger, Dominique, et al. ‘‘In-ﬂight refocusing and MTF assessment of SPOT5 HRG and HRS cameras.” Sensors, Systems, and Next-Generation Satellites
+VI. Vol. 4881. International Society for Optics and Photonics, 2003.
+[34] Ferguson, Philip. ‘‘On-Orbit Spacecraft Inertia and Rate Sensor Scale Factor estimation for Microsatellites.” (2008).
+330
+J. Li et al. / Information Sciences 536 (2020) 317–331
+[35] Blanke, Mogens, and Martin Birkelund Larsen. ‘‘Satellite dynamics and control in a quaternion formulation.” (2010).
+[36] Hwang, Hyundeok, et al. ‘‘MTF assessment of high resolution satellite images using ISO 12233 slanted-edge method.” Image and Signal Processing for
+Remote Sensing XIV. Vol. 7109. International Society for Optics and Photonics, 2008.
+[37] Estribeau, Magali, and Pierre Magnan. ‘‘Fast MTF measurement of CMOS imagers at the chip level using ISO 12233 slanted-edge methodology.”
+Sensors, Systems, and Next-Generation Satellites VIII. Vol. 5570. International Society for Optics and Photonics, 2004.
+[38] Hamid R. Sheikh, Alan C. Bovik, Image information and visual quality, IEEE Trans. Image Process. 15 (2) (2006) 430–444.
+[39] Shao, Xiaopeng, Hong Yang, Shaohui Zhang, Zhenhua Jin, and Juan Du. ‘‘High-resolution satellite image recovery by modulation transfer function (MTF)
+compensation method using phase congruency estimation.” In Satellite Data Compression, Communications, and Processing IX, vol. 8871, p. 88710O.
+International Society for Optics and Photonics, 2013.
+[40] Krishnan, Dilip, Terence Tay, and Rob Fergus. ‘‘Blind deconvolution using a normalized sparsity measure.” In CVPR 2011, pp. 233-240. IEEE, 2011.
+[41] Swati Sharma, Shipra Sharma, Rajesh Mehra, Image restoration using modiﬁed Lucy Richardson algorithm in the presence of Gaussian and motion blur,
+Adv. Electron. Electric Eng. 3 (8) (2013) 1063–1070.
+[42] Claudio Narduzzi, Inverse ﬁltering with signal-adaptive constraints, IEEE Trans. Instrum. Meas. 54 (4) (2005) 1553–1559.
+[43] Edgar Sekko, Gérard Thomas, A. Boukrouche, A deconvolution technique using optimal Wiener ﬁltering and regularization, Signal Process. 72 (1)
+(1999) 23–32.
+[44] Reoxiang Li, Bing Zeng, Ming L. Liou, A new three-step search algorithm for block motion estimation, IEEE Trans. Circuits Syst. Video Technol. 4 (4)
+(1994) 438–442.
+[45] Li, Jin, Fei Xing, Yanyan Liu, and Zilong Liu. ‘‘Backward-link computational imaging using batch learning networks.” Neural Computing and
+Applications: 1-13.
+[46] Jun Yu, Min Tan, Hongyuan Zhang, Dacheng Tao, Yong Rui, Hierarchical deep click feature prediction for ﬁne-grained image recognition, IEEE Trans.
+Pattern Anal. Mach. Intell. (2019).
+[47] Yu, Jun, Chaoyang Zhu, Jian Zhang, Qingming Huang, and Dacheng Tao. ‘‘Spatial pyramid-enhanced NetVLAD with weighted triplet loss for place
+recognition.” IEEE transactions on neural networks and learning systems (2019).
+[48] Jin Li, Quinn Smithwick, Daping Chu, Full bandwidth dynamic coarse integral holographic displays with large ﬁeld of view using a large resonant
+scanner and a galvanometer scanner, Opt. Express 26 (13) (2018) 17459–17476.
+[49] Jin Li, Fengdeng Liu, Si Liu, Zhengjun Wang, Optical remote sensor calibration using micromachined multiplexing optical focal planes, IEEE Sens. J. 17
+(6) (2017) 1663–1672.
+[50] Yinting Wang, Zhenyang Wang, Dapeng Tao, Shaojie Zhuo, Xu. Xianghua, Pu. Shiliang, Mingli Song, AllFocus: patch-based video out-of-focus blur
+reconstruction, IEEE Trans. Circuits Syst. Video Technol. 27 (9) (2016) 1895–1908.
+J. Li et al. / Information Sciences 536 (2020) 317–331
+331

@@ -1,0 +1,125 @@
+function jump(id){
+ const p=byID.get(id);
+ return p?'<button class="jump" data-ref="'+id+'">'+nformat(id)+'　'+esc(p.short)+'</button>':'';
+}
+const refrow=s=>'<div class="dynlinks">'+ids(s).map(jump).join('')+'</div>';
+function num(v){return v[2].includes('R²')?v[5].toFixed(4):v[2]==='减薄后表面高度变化'?v[5].toFixed(1):v[5].toString()}
+function val(v){
+ const f=v[4],t=num(v),u=v[3]==='无量纲'?'':(v[3].startsWith('10')?' × ':' ')+v[3];
+ return esc((f==='原值'?t:f.startsWith('±')?t+' '+f:f.startsWith('范围')?f+' '+t:f+' '+t)+u)
+}
+const mdata=n=>metrics.filter(v=>v[0]===n);
+const relevant=n=>audit.filter(v=>ids(v[0]).includes(n));
+function table(th,body){return '<div class="dataTable"><table><thead><tr>'+th.map(k=>'<th>'+esc(k)+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table></div>'}
+function detail(p){
+ const rows=mdata(p.n);
+ let html='<div class="citation"><strong>'+esc(p.title)+'</strong>'+esc(p.authors.join(', '))+'<br>'+esc(p.ref)+'　'+link('doi.org/'+p.doi,'https://doi.org/'+p.doi,'')+'</div>'+
+ '<div class="paperinfo">'+fld('通信作者',p.corr)+fld('单位举例',p.aff)+fld('核对说明',p.note)+fld('工况方法',p.method)+
+ fld('合作线索',(p.fund?p.fund+'。':'')+p.fdetail)+(p.fpage?'<div class="pages">'+paperLink(p,p.fpage,'资助或致谢第 '+p.fpage+' 页','')+'<span class="hint">仅作溯源，不能单独判定鉴定项目归属。</span></div>':'')+
+ '<div class="path">原文件　'+esc(p.file)+'</div></div>';
+ for(const r of data.proc.filter(row=>row[0]===p.n)){
+  html+='<div class="metricTitle">'+esc(r[2])+'</div>'+['样品','光控','时序能量','材料响应','工艺结果','建议用法','引用边界'].map((t,i)=>fld(t,r[3+i],i===6?'bound':i===4?'data':'')).join('')+'<div class="pages">'+paperLink(p,r[11],'看原文第 '+r[11]+' 页','')+'<span class="hint">'+esc(r[10])+'</span></div>';
+ }
+ if(rows.length){
+  html+='<div class="metricTitle">关键数据与限定条件</div>'+table(['指标','数值','组别与条件','引用注意','PDF 页'],rows.map(r=>'<tr><td>'+esc(r[2])+'</td><td class="v">'+val(r)+'</td><td>'+esc(r[6]+'，'+r[7])+'</td><td>'+esc(r[11])+'</td><td>'+paperLink(p,r[9],'第 '+r[9]+' 页','')+'</td></tr>').join(''));
+ }
+ if(p.n===3){
+  html+='<div class="metricTitle">六组减薄试验</div><p class="hint">4H-SiC 的 Si 面，515 ± 2 nm，300 fs，50 kHz，扫描间距 15 μm。Ra 和 MRR 栏均为预测值 / 实测值。</p>'+
+  table(['组别','能量 μJ','功率 W','速度 mm/s','Ra μm','MRR mm³/s'],groups.map(r=>'<tr>'+r.slice(0,4).map(v=>'<td>'+esc(v)+'</td>').join('')+'<td class="'+(r[0]==='IV'?'v':'')+'">'+r[4].toFixed(2)+' / '+r[5].toFixed(2)+'</td><td class="'+(r[0]==='VI'?'v':'')+'">'+r[6].toFixed(2)+' / '+r[7].toFixed(2)+'</td></tr>').join(''))+
+  '<p class="hint">第 IV 组实测 Ra 最低，第 VI 组实测 MRR 最高。参见 '+paperLink(p,5,'表 1','')+'、'+paperLink(p,6,'表 2','')+'。</p>';
+ }
+ const notes=relevant(p.n);
+ if(notes.length)html+='<div class="metricTitle">引用复核</div>'+notes.map(r=>fld(r[1],r[2]+' '+r[3]+'（'+r[4]+'）','bound')).join('');
+ return html;
+}
+function paper(p){
+ let keys=[...new Set([p.jump,...p.ppr.split('、').flatMap(s=>{let [a,b]=s.split('–').map(Number);return Array.from({length:(b||a)-a+1},(_,i)=>a+i)})])].sort((a,b)=>a-b);
+ let pageBar=keys.map(n=>paperLink(p,n,'第 '+n+' 页','')).join('');
+ let flags=tag(p.rank,p.rank==='优先'?'good':'')+tag(p.typ)+tag('主用 '+p.main,'subtle')+(p.extra?tag('兼用 '+p.extra,'subtle'):'')+((state.sec&&state.sec!==p.main)?tag('本节用途　'+p.mapping[state.sec],'warn'):'')+(p.flag!=='常规期刊'?tag(p.flag,'warn'):'');
+ return '<article id="paper-'+p.n+'"><div class="top"><h3><span class="idx">原表 '+nformat(p.n)+'</span>'+esc(p.short)+'</h3><div class="actions">'+paperLink(p,p.jump,'原文第 '+p.jump+' 页','small pdf')+link('DOI','https://doi.org/'+p.doi,'small alt')+'</div></div>'+
+ '<div class="tags">'+flags+'</div>'+
+ fld('建议论点',p.why)+fld('原文结果',p.result,'data')+fld('引用边界',p.limit,'bound')+
+ '<div class="pages"><span class="hint">'+esc(p.fig)+'</span>'+pageBar+'</div>'+
+ '<details '+(state.focus===p.n?'open':'')+'><summary>题录、方法与数据　'+esc(p.authors[0])+' 等　/　'+esc(p.ref)+'</summary>'+detail(p)+'</details></article>';
+}
+function record(v,mode){
+ let head='<div class="top"><h3><span class="idx">'+esc(mode===3?'原表 '+v[0]:v[0])+'</span>'+esc(v[1])+'</h3></div>';
+ let top='<div class="tags">'+tag(v[2],/缺|不同|特定/.test(v[2])?'warn':/实证|实测/.test(v[2])?'good':'')+(v[3]!=='无'?tag('原表 '+v[3],'subtle'):'')+'</div>';
+ if(mode===1)return '<article>'+head+top+fld('现有证据',v[4],'data')+fld('引用建议',v[5],'bound')+fld('原文定位',v[6])+refrow(v[3])+'</article>';
+ if(mode===2)return '<article>'+head+top+['应用需求','工艺难点','光控','热控','材料响应','论文结果','仍需补充','引用边界'].map((t,i)=>fld(t,v[i+4],i===5?'data':i>5?'bound':'')).join('')+refrow(v[3])+'</article>';
+ return '<article>'+head+fld('核对依据',v[2])+fld('引用建议',v[3],'bound')+fld('原文定位',v[4])+refrow(v[0])+'</article>';
+}
+const authorKey=t=>String(t).trim().toLowerCase().replace(/[‐‑–—]/g,'-').replace(/\s+/g,' ');
+const authorSet=new Map();
+for(const p of papers)for(const a of p.authors){
+ const split=a.lastIndexOf(' ');
+ for(const name of [a,a.slice(split+1)+', '+a.slice(0,split),a.slice(split+1)+' '+a.slice(0,split)]){
+  const key=authorKey(name);
+  if(!authorSet.has(key))authorSet.set(key,new Set());
+  authorSet.get(key).add(p.n);
+ }
+}
+function matches(q,nums,source){
+ if(!q)return true;
+ const papersByAuthor=authorSet.get(authorKey(q));
+ if(papersByAuthor)return nums.some(id=>papersByAuthor.has(id));
+ if(/^#?\d{1,2}号?$/.test(q))return nums.includes(Number(q.replace(/\D/g,'')));
+ let hay=normalize(source);
+ return q.trim().split(/\s+/).every(t=>hay.includes(normalize(t)));
+}
+function draw(){
+ const q=el('q').value.trim(),sec=state.sec,mode=state.mode;
+ if(mode===0)el('hint').textContent=authorSet.has(authorKey(q))?'已按完整署名匹配。不同英文拼写分别统计。':'展开题录可查看署名、条件和数据，点页码回查原文。';
+ let list=[papers,claims,cases,audit][mode];
+ let selected=list.filter(v=>{
+  if(mode===0){
+   if(sec&&(!Object.hasOwn(v.mapping,sec)||(state.scope&&v.main!==sec)))return false;
+   if(state.type&&v.typ!==state.type||state.rank&&v.rank!==state.rank||state.flag&&(state.flag==='常规期刊')!==(v.flag==='常规期刊'))return false;
+   const content=[v.n,v.short,v.main,v.extra,v.authors,v.title,v.corr,v.aff,v.flag,v.typ,v.journal,v.year,v.doi,v.ref,v.result,v.why,v.method,v.note,v.limit,v.fig,v.file,v.fund,v.fdetail,...mdata(v.n),...relevant(v.n),...data.proc.filter(r=>r[0]===v.n)].join(' ');
+   return matches(q,[v.n],content);
+  }
+  let nums=ids(v[mode===3?0:3]);
+  if(sec&&(mode===3?!nums.some(n=>byID.get(n)?.mapping[sec]):v[0]!==sec))return false;
+  if(mode===1&&state.verdict&&v[2]!==state.verdict)return false;
+  return matches(q,nums,v.join(' ')+' '+nums.map(n=>byID.get(n)?.short||'').join(' '));
+ });
+ if(mode===0&&sec){
+  let seq=ids(sections.find(t=>t[0]===sec)[2]);
+  const score=p=>seq.includes(p.n)?seq.indexOf(p.n):100+(p.rank==='优先'?0:20)+(p.main===sec?0:6);
+  selected.sort((a,b)=>score(a)-score(b));
+ }
+ el('count').textContent=mode===0?'本次显示 '+selected.length+' 篇　/　优先 '+selected.filter(p=>p.rank==='优先').length+' 篇，补充 '+selected.filter(p=>p.rank==='补充').length+' 篇':'本次显示 '+selected.length+' 项';
+ let html=selected.map(v=>mode===0?paper(v):record(v,mode)).join('');
+ if(!selected.length){
+  const special=sec==='5.1'?'本集未见制冷型红外焦平面探测器加工实证。相机标定和红外图像处理论文已单独核对。':sec==='5.2'&&state.scope?'目前只有 1、3 号的衬底级研究。取消“仅主用”即可查看。':'可清除关键词或放宽筛选条件。';
+  html='<section class="empty"><h3>当前条件下无匹配记录</h3><p>'+special+'</p>'+(sec==='5.1'?'<button class="small" data-mode="2">查看第五章证据缺口</button> ':'')+'<button class="small alt" data-clear>清除筛选</button></section>';
+ }
+ el('results').innerHTML=html;
+}
+function clearFilters(){Object.assign(state,{rank:'',type:'',flag:'',scope:'',verdict:'',focus:0});el('q').value=''}
+function apply(go=false){nav();draw();if(go)window.scrollTo(0,0)}
+function changeMode(mode){clearFilters();state.mode=mode;if((mode===1&&state.sec.startsWith('5'))||(mode===2&&state.sec.startsWith('4')))state.sec='';apply(true)}
+let stack=[];
+function remember(){stack.push({state:{...state},query:el('q').value,y:window.scrollY})}
+function backToList(){const last=stack.pop();if(!last)return;Object.assign(state,last.state);el('q').value=last.query;apply();window.scrollTo(0,last.y)}
+function addReturn(){if(stack.length&&state.focus){el('intro').insertAdjacentHTML('beforeend','<button class="back" data-back>← 回到刚才的核对项</button>')}}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');
+ if(!b)return;
+ if(b.hasAttribute('data-back'))return backToList();
+ if(b.hasAttribute('data-ref')){
+  remember();const n=Number(b.dataset.ref);clearFilters();state.mode=0;state.sec='';state.focus=n;el('q').value='#'+n;apply(true);addReturn();return;
+ }
+ if(b.hasAttribute('data-sec')){
+  stack=[];clearFilters();state.sec=b.dataset.sec;
+  if(state.mode===1&&state.sec.startsWith('5'))state.mode=2;
+  if(state.mode===2&&state.sec.startsWith('4'))state.mode=1;
+  apply(true);b.blur();return;
+ }
+ if(b.hasAttribute('data-mode')){stack=[];changeMode(Number(b.dataset.mode));return}
+ if(b.hasAttribute('data-clear')||b.id==='reset'){stack=[];clearFilters();state.sec='';apply(true)}
+});
+el('filters').addEventListener('change',e=>{state[e.target.dataset.filter]=e.target.value;state.focus=0;draw()});
+el('q').addEventListener('input',()=>{state.focus=0;draw()});
+apply();
+</script></body></html>

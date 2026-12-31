@@ -1,0 +1,1980 @@
+1
+MSSFC-Net: Enhancing Building Interpretation
+with Multi-Scale Spatial-Spectral Feature
+Collaboration
+Dehua Huo, Weida Zhan, Jinxin Guo, Depeng Zhu, Yu Chen, YiChun Jiang, Yueyi Han, Deng Han, and Jin Li
+Abstract—Building interpretation from remote sensing im-
+agery primarily involves two fundamental tasks: building ex-
+traction and change detection. However, most existing methods
+address these tasks independently, overlooking their inherent
+correlation and failing to exploit shared feature representations
+for mutual enhancement. Furthermore, the diverse spectral,
+spatial, and scale characteristics of buildings pose additional
+challenges in jointly modeling spatial-spectral multi-scale features
+and effectively balancing precision and recall. The limited syn-
+ergy between spatial and spectral representations often results in
+reduced detection accuracy and incomplete change localization.
+To address these challenges, we propose a Multi-Scale Spatial-
+Spectral Feature Cooperative Dual-Task Network (MSSFC-Net)
+for joint building extraction and change detection in remote
+sensing images. The framework integrates both tasks within a
+unified architecture, leveraging their complementary nature to
+simultaneously extract building and change features. Specifically,
+a Dual-branch Multi-scale Feature Extraction module (DMFE)
+with Spatial-Spectral Feature Collaboration (SSFC) is designed to
+enhance multi-scale representation learning, effectively capturing
+shallow texture details and deep semantic information, thus
+improving building extraction performance. For temporal fea-
+ture aggregation, we introduce a Multi-scale Differential Fusion
+Module (MDFM) that explicitly models the interaction between
+differential and dual-temporal features. This module refines the
+network’s capability to detect large-area changes and subtle
+structural variations in buildings. Extensive experiments con-
+ducted on three benchmark datasets demonstrate that MSSFC-
+Net achieves superior performance in both building extraction
+and change detection tasks, effectively improving detection accu-
+racy while maintaining completeness.
+Index Terms—Remote sensing, building extraction, change
+detection, multi-scale feature fusion, spatial-spectral cooperation,
+temporal feature interaction.
+I. INTRODUCTION
+This work was supported by the Development Program of the Department
+of Science and Technology of Jilin Province (Project Name: Development
+of Vehicle-Mounted Multi-Band Intelligent Fusion Enhanced Imaging and
+Processing System; Project No. 20240302029GX).
+(Corresponding author: Weida Zhan) Dehua Huo, Weida Zhan, Jinxin
+Guo,
+Depeng
+Zhu,
+Yu
+Chen,
+Yichun
+Jiang
+and
+Yueyi
+Han
+are
+with
+the
+National
+Demonstration
+Center
+for
+Experimental
+Electri-
+cal,
+Changchun
+University
+of
+Science
+and
+Technology,
+Changchun
+130022, China(e-mail: hdh@mails.cust.edu.cn; zhanweida@cust.edu.cn; guo-
+jinxin@mails.cust.edu.cn;
+dp.zhu@cust.edu.cn;
+chenyu@mails.cust.edu.cn;
+jiangyichun@mails.cust.edu.cn; hyy@mails.cust.edu.cn).
+Deng Han is with the Jilin Province Zhixing IoT Research Institute Co.,Ltd.,
+Changchun 130117, China(e-mail: handeng@live.com).
+Jin Li is with the Beihang University, School of Instrumentation and
+Optoelectronic Engineering, Beihang University, Beijing 100191, China(e-
+mail: jl11269@buaa.edu.cn).
+(a) Complex building 
+styles
+(b) Tree shadow 
+occlusion
+(c) Illumination and 
+shadow variations
+(d) Dense small and 
+large-scale buildings
+(a) Complex building 
+styles
+(b) Tree shadow 
+occlusion
+(c) Illumination and 
+shadow variations
+(d) Dense small and 
+large-scale buildings
+Fig. 1.
+Characteristics and challenges of building interpretation in remote
+sensing images, along with corresponding ground-truth segmentation mask
+example image pairs. Non-building areas represent the ”background,” and
+building areas represent the ”foreground.”
+B
+UILDING extraction and change detection are funda-
+mental tasks in urban remote sensing, supporting ap-
+plications such as disaster monitoring, urban planning, and
+land use management [1–5]. Although these tasks differ in
+objectives and processing pipelines, they share the same core
+target—buildings [2, 6]. Both tasks require precise feature
+abstraction, laying the foundation for a joint modeling frame-
+work that could enhance overall performance through shared
+knowledge transfer.
+Currently, most studies tackle building extraction and
+change detection separately. Building extraction methods fo-
+cus on identifying building footprints from single-temporal
+images using advanced dual-branch networks, attention mech-
+anisms, and cross-layer interactions [7–9]. Transformer-based
+approaches further enhance global context modeling, enabling
+large-scale and high-precision building recognition [10, 11].
+Change detection (CD) methods aim to capture structural
+changes in buildings by comparing multi-temporal images,
+focusing on variations such as construction, demolition, and
+modifications [12]. Recent approaches leverage Siamese ar-
+chitectures, multi-scale features, and attention modules [13–
+15]. However, standard Transformer-based CD methods often
+struggle to model the complex spatial-spectral relationships
+critical for detecting subtle changes [16, 17].
+Given the inherent correlation between the two tasks,
+joint learning offers the potential to improve both accuracy
+and completeness. Specifically, building extraction provides a
+baseline for change detection, while change detection supplies
+additional context for refining extraction results [7, 10]. As
+illustrated in Fig. 1, fusing static and dynamic building infor-
+mation leads to more comprehensive and reliable outcomes.
+Despite progress, challenges remain. Scale variations, complex
+arXiv:2504.00759v1  [cs.CV]  1 Apr 2025
+2
+backgrounds, and the spectral richness of remote sensing
+images complicate multi-task learning. While attention mech-
+anisms [18, 19] enhance feature extraction, existing methods
+often neglect explicit spatial-spectral modeling and rely on
+basic operations like feature concatenation or subtraction [20–
+22]. This limits the ability to generate three-dimensional
+attention weights necessary for capturing the interplay between
+spatial and spectral features.
+To address these limitations, we propose MSSFC-Net, a
+spatial-spectral collaborative dual-task network for building
+extraction and change detection. MSSFC-Net unifies both
+tasks within a Transformer-based framework, jointly modeling
+feature extraction and temporal differences. A dual-branch
+multi-scale feature extraction module (DMFE) with spatial-
+spectral feature collaboration (SSFC) is introduced to gener-
+ate 3D spatial-spectral weights via Gaussian modeling, en-
+abling precise multi-scale feature representation. Additionally,
+a multi-scale differential fusion module (MDFM) is designed
+to enhance temporal feature interaction and reduce noise in
+differential features.
+The main contributions of this paper are summarized as
+follows:
+• We propose MSSFC-Net, a unified dual-task framework
+that jointly models building extraction and change de-
+tection, effectively leveraging task synergy for improved
+performance.
+• A novel DMFE-SSFC module is designed to generate
+spatial-spectral 3-D attention weights without introduc-
+ing extra parameters, achieving lightweight and efficient
+multi-scale feature extraction.
+• We develop MDFM to refine dual-temporal feature fu-
+sion, enhancing the model’s capability to capture both
+large-scale changes and fine-grained building variations
+while suppressing noise.
+II. RELATED WORK
+A. Building Extraction in Remote Sensing
+Building extraction [23] is a fundamental task in remote
+sensing, supporting urban planning and land use analysis [6,
+24]. Early CNN-based methods, such as FCN [25] and U-
+Net [26], laid the foundation by modeling pixel-level segmen-
+tation. Extensions like UNet++ [27] and Attention U-Net [28]
+improved multi-scale feature fusion and object boundary pre-
+cision. Recent advances introduce transformer-based models
+for global context modeling. ViT [29] and UFormer [30] en-
+hance large-scale feature perception, while BuildFormer [10]
+further optimizes building extraction with hierarchical fusion.
+However, most existing methods overlook temporal dynamics,
+limiting their robustness in changing scenes. To address this,
+we propose a joint framework integrating building extraction
+and change detection.
+B. Change Detection and Temporal Feature Fusion
+Change detection identifies scene changes from multi-
+temporal imagery. Siamese networks [31] and their vari-
+ants [32, 33] enable paired feature learning but face challenges
+in capturing complex temporal dependencies. Transformer-
+based approaches [17, 34, 35] leverage global attention for
+robust temporal modeling. Recent methods such as APD [22]
+and IDA-SiamNet [12] refine difference representation through
+alignment and adaptive fusion. Despite progress, most models
+rely on static fusion or simple difference operations, limiting
+their ability to capture fine-grained changes. Motivated by
+recent advances in progressive diffusion [36] and conditional
+generation [37, 38], we introduce an adaptive temporal interac-
+tion module to enhance bitemporal feature fusion and change
+localization.
+C. Attention Mechanisms and Conditional Modeling
+Attention mechanisms have become essential in remote
+sensing tasks for capturing long-range dependencies [39].
+Channel and spatial attention models [40, 41] improve fea-
+ture discrimination, while spectral-spatial attention [42, 43]
+enhances change detection. Recent trends explore advanced
+conditioning and memory mechanisms. External attention [44]
+and bipartite-aware learning [8] improve feature matching,
+while rich-contextual conditional diffusion [14] demonstrates
+the potential of integrating dynamic scene priors. Building
+on these insights, our method incorporates adaptive attention
+and temporal conditioning to improve multi-task performance,
+enabling robust building extraction and fine-grained change
+detection in complex urban environments.
+III. PROPOSED METHOD
+A. Overview
+The overall architecture of MSSFC-Net is illustrated in
+Fig. 2. Our framework adopts a weight-sharing Siamese struc-
+ture comprising three key components: an encoder, a decoder,
+and a multi-task segmentation head. The segmentation head
+simultaneously produces three binary masks, corresponding to
+building segmentation at two time points and building change
+detection. Given a pair of pre-aligned bi-temporal images (T1
+and T2), MSSFC-Net first extracts rich spatial-spectral features
+through a dual-branch encoder. The encoder integrates a MSFF
+and a SSFC. Specifically, the MSFF captures hierarchical
+multi-scale representations, while the SSFC enhances spatial-
+spectral dependencies to generate more robust feature embed-
+dings. To effectively model temporal differences, the extracted
+features are further processed by the MDFM, which explicitly
+aggregates dual-temporal features and emphasizes change-
+relevant information, thereby improving change detection ac-
+curacy. In the decoder stage, an efficient multi-task decoder
+is designed to unify building extraction and change detection.
+We introduce three learnable query embeddings, each corre-
+sponding to a specific task branch. These task-specific queries
+interact with the bi-temporal feature maps through a cross-
+attention mechanism, selectively attending to task-relevant
+information. The resulting features are then introduced into
+the segmentation head to generate precise building masks and
+change maps. Overall, MSSFC-Net achieves joint modeling of
+building extraction and change detection by leveraging spatial-
+spectral collaboration and temporal difference fusion, enabling
+robust performance across both tasks.
+3
+MDFM
+MDFM
+MDFM
+MDFM
+Decoder
+Prompt-T1
+Prompt-CD
+Decoder
+1
+diff
+X
+2
+diff
+X
+3
+diff
+X
+4
+diff
+X
+Encoder
+2
+8
+8
+C
+W
+H
+
+
+3
+16
+16
+C
+W
+H
+
+
+4
+32
+32
+C
+W
+H
+
+
+1
+4
+4
+C
+W
+H
+
+
+XT2
+1
+XT2
+2
+XT2
+3
+XT2
+4
+XT1
+1
+XT1
+2
+XT1
+3
+XT1
+4
+Weight Sharing
+Patch Embed
+DMFE with 
+SSFS Block
+Patch Embed
+DMFE with 
+SSFS Block
+Patch Embed
+DMFE with 
+SSFS Block
+Patch Embed
+DMFE with 
+SSFS Block
+1
+ˆF
+CD
+Fˆ
+Prompt-T2
+Decoder
+2
+ˆF
+Encoder
+2
+8
+8
+C
+W
+H
+
+
+3
+16
+16
+C
+W
+H
+
+
+4
+32
+32
+C
+W
+H
+
+
+1
+4
+4
+C
+W
+H
+
+
+Patch Embed
+DMFE with 
+SSFS Block
+Patch Embed
+DMFE with 
+SSFS Block
+Patch Embed
+DMFE with 
+SSFS Block
+Patch Embed
+DMFE with 
+SSFS Block
+H×W×C
+H×W×C
+Pre-change 
+Image-T1
+Post-change 
+Image-T2
+Change Map-CD
+ Segmentation 
+Mask-T1
+Segmentation 
+Mask-T2
+Fig. 2.
+The overall architecture of MSSFC-Net, a model that simultaneously processes dual-temporal imagery, is designed to extract both individual
+buildings and building changes.The model mainly consists of four components: a multi-scale contextual feature extraction module with spatial-spectral
+feature coordination, a multi-scale difference fusion module, a decoder that queries the corresponding semantic mask features based on task cues, and a
+segmentation head that generates the final segmentation results.
+B. Dual-Branch Multi-Scale Feature Extractor with Spatial-
+Spectral Feature Collaboration
+Traditional multi-scale feature extraction methods often
+introduce redundant computational overhead due to repeated
+convolutions or heavy self-attention mechanisms. To address
+this, we propose a Dual-Branch Multi-Scale Feature Extraction
+module enhanced with Spatial-Spectral Feature Collaboration
+(SSFC), which efficiently captures multi-scale contextual in-
+formation while maintaining accuracy. Inspired by the parallel
+design of Inception-v1 [45], we divide the input channels into
+two groups, each processed by distinct contextual aggregation
+branches, as illustrated in Fig. 3.
+Given input feature Xi ∈RHi×W i×Ci
+at stage i, we split
+it channel-wise into Xi
+g ∈RHi×W i× Ci
+2 for the two branches.
+Multi-Scale Contextual Branch: This branch captures
+contextual information at multiple scales via parallel convo-
+lutions with varying kernel sizes,as illustrated in Fig. 4. The
+operations are defined as:
+M i
+l = Conv1×1
+
+Cat
+ Conv1×1(Xi
+l ),
+Conv1×1(Conv3×3(Conv1×1(Xi
+l ))),
+Conv1×1(Conv5×5(Conv1×1(Xi
+l ))),
+Conv1×1(Conv7×7(Conv1×1(Xi
+l )))
+
+.
+(1)
+where Cat(·) denotes channel-wise concatenation. This design
+captures rich multi-scale semantics without significantly in-
+creasing parameters.
+Spatial-Spectral Feature Cooperation (SSFC) Branch:
+Direct fusion of global and local features often overlooks
+spatial-spectral dependencies. To mitigate this, we design
+the SSFC branch that explicitly models such dependencies.
+Specifically, a 1 × 1 convolution generates features M, Q, K,
+and V , where (Q, K, V ) represent the query, key, and value
+for attention computation, and M aggregates multi-channel
+information.
+Average pooling (stride 2, 3 × 3 kernel) and max pooling
+(stride 2, 2 × 2 kernel) are applied to Q and K to produce ¯Q
+and ¯K. The channel-wise average ¯V is computed from Xi
+g.
+Following [46], we extend Nadaraya-Watson kernel regres-
+sion to tensor operations and design a Gaussian kernel-based
+spatial-spectral fusion:
+Y = Sigmoid
+( ¯Q −¯K)2
+2σ2
++ 1
+2
+
+× ¯V .
+(2)
+where σ2 denotes the variance of channel dimensions, reflect-
+ing the contextual richness. The Sigmoid function normalizes
+attention weights, promoting better feature refinement. Un-
+like conventional attention mechanisms [41, 47], our SSFC
+achieves fine-grained enhancement of target boundaries and
+internal structures without introducing additional learnable
+parameters.
+4
+DMFE with SSFC Block
+Input Layer
+Output Layer
+Avg Pool
+Max Pool
+Channel-
+wise mean
+×
+MSFF
+3-D 
+Attention 
+weights
+Relation Modeling
+V
+)
+2
+1
+2
+K
+Q
+(
+2
+2
+
+
+）
+（
++
+ Conv
+1×1
+Channel 
+Split
+SSFC
+δ 
+Sigmoid
+δ 
+×
+Element-wise Multiply
++
+Element-wise Add
+Multi scale feature fusion Module
+MSFF
+Xl
+i
+Xg
+i
+X i
+Ml
+i
+M
+Q
+K
+V
+Q
+K
+V
+Fig. 3. The DMFE with SSFC divides the input features by channels and introduces them into two separate parallel branch context aggregators to obtain
+multi-scale information and spatial-spectral feature information.The SSFC strategy generates 3-D attention weights on the feature maps through heuristic
+computation, without the need for any learnable parameters. Additionally, to improve the efficiency of 3-D attention, relational modeling is performed on the
+¯Q , ¯
+K and ¯V tokens within a channel subset (C/4), enhancing the edges and internal details of dynamic targets in remote sensing images.
+Multi scale feature fusion Module
+Conv 1×1 
+Conv 1×1
+Conv 1×1 
+Conv 1×1 
+Conv 7×7 
+Conv 1×1
+Conv 5×5 
+Conv 3×3 
+Conv 1×1
+Conv 1×1
+C
+Conv 1×1
+Xl
+i
+C
+Concatenation
+C
+Concatenation
+Ml
+i
+Fig. 4. MSFF structure. The multi-scale features are extracted by combining
+multi-branch structures and convolution kernels of different scales. The feature
+information from different branches is aggregated through channel fusion,
+enabling the comprehensive extraction of features across multiple scales.
+C. Multi-Scale Differential Fusion Module (MDFM)
+To enhance temporal difference modeling, we design the
+Multi-Scale Differential Fusion Module (MDFM) that aggre-
+gates multi-level features while capturing contextual change
+cues, as illustrated in Fig. 5. Given dual-temporal features
+Xi
+T1 and Xi
+T2 from stage i, initial differential features Di are
+computed as:
+Di =
+Xi
+T1 −Xi
+T2
+ .
+(3)
+where | · | denotes element-wise absolute difference.
+Each Di undergoes multi-scale processing via convolutional
+filters with varying kernel sizes. Channel attention weights M i
+are computed as:
+M i = σ(M i
+l ).
+(4)
+where σ(·) is the Sigmoid activation.
+Weighted dual-temporal features are obtained by:
+S1
+i = M i × Xi
+T1,
+S2
+i = M i × Xi
+T2.
+(5)
+The final fused differential feature Xi
+diff is derived via
+residual learning and 3 × 3 convolution:
+Xi
+diff = Di + Conv3×3
+ Stack(S1
+i , S2
+i )
+
+.
+(6)
+－
+i
+diff
+X
+Multi-Scale Difference Fusion Module
+C
++
+3×3 conv
+×
+×
+MSFF
+δ δ 
+M i
+S1
+i
+S2
+i
+Di
+XT1
+i
+XT2
+i
+Sigmoid
+δ δ 
+C
+－
+Element-wise Sub
+×
+Element-wise Multiply
++
+Element-wise Add
+Multi scale feature fusion Module
+MSFF
+Concatenation
+－
+i
+diff
+X
+Multi-Scale Difference Fusion Module
+C
++
+3×3 conv
+×
+×
+MSFF
+δ 
+M i
+S1
+i
+S2
+i
+Di
+XT1
+i
+XT2
+i
+Sigmoid
+δ 
+C
+－
+Element-wise Sub
+×
+Element-wise Multiply
++
+Element-wise Add
+Multi scale feature fusion Module
+MSFF
+Concatenation
+Fig. 5.
+The MDFM structure. It is used to fuse the features obtained
+from dual-temporal images, generating differential features with contextual
+information. After generating the initial differential features Di, a multi-scale
+feature learning mechanism is enhanced to fuse the dual-temporal features.
+where Stack(·) denotes channel concatenation. This design en-
+sures robust fusion of temporal differences, preserving subtle
+changes and mitigating noise interference.
+D. Segmentation Head
+We utilize three query embeddings to encode task-specific
+semantic features. These three queries correspond to the
+building extraction tasks at two different time points and the
+associated change detection task, denoted as e1 , e2 , and ecd,
+respectively. The three query embeddings model spatiotem-
+poral relationships for specific tasks through cross-attention
+mechanisms. The detailed procedure is as follows: The three
+prompts are concatenated along the sequence dimension, and
+the predefined position encoding mapping and time encoding
+mapping are concatenated to the corresponding task features to
+form the image feature Ei at the i-th layer. The dual-temporal
+5
+image feature is obtained by flattening the two-dimensional
+features into a one-dimensional feature sequence:
+Ei = ΦCat(e1, e2, ecd).
+(7)
+The symbol ΦCat represents the operation of concatenating
+vectors along the sequence dimension.
+Task-specific dense feature representations are obtained
+through the multi-head self-attention layer, multi-head cross-
+attention layer, and linear projection layer, which are used to
+interpret the corresponding masks:
+Ei = ΦS-attn(Ei−1),
+Ei = ΦC-attn(Ei, T i),
+Ei = Φmlp-proj(Ei).
+(8)
+where ΦS-attn represents the standard multi head self attention
+layer, ΦC-attn represents a multi head cross attention layer,
+Φmlp-proj refers to a linear projection layer.
+A linear projection layer is used to reduce the dimension-
+ality of the task-specific embeddings in the final layer:
+ˆE = Φe-proj(E4),
+ˆe1,ˆe2, ˆecd = ˆE.
+(9)
+where Φe-proj refers to the linear projection layer, which is used
+to reduce the dimensionality of the task-specific embeddings
+at the final layer.
+Einstein summation is employed to obtain the explanatory
+results for various tasks:
+ˆm1 = Φe-sum( ˆF1, ˆe1).
+(10)
+The segmentation mask ˆm1 is obtained by Φe-sum, which
+computes a linear weighted sum of ˆF1 and ˆe1 . It is important
+to note that the derivation processes for ˆm2 and ˆmcd follow
+the same procedure.
+IV. EXPERIMENT AND ANALYSIS
+A. Experimental Datasets and Settings
+In this paper, we conduct experiments on three different
+datasets: a remote sensing segmentation dataset, a change
+detection dataset, and a dual-label dataset. These datasets are
+WHU [48], LEVIR-CD [49], and BANDON [50].
+WHU [48]:The WHU Building Dataset comprises two sub-
+sets: one for satellite imagery and another for aerial imagery.
+This study utilizes the aerial imagery subset, which contains
+8,189 images with a spatial resolution of 0.3 m/pixel. The
+dataset is partitioned into 4,736 training, 1,036 validation,
+and 2,416 test images. Covering an area exceeding 450 km²,
+the aerial subset includes approximately 22,000 annotated
+buildings.
+LEVIR-CD [49]:This dataset consists of 637 bi-temporal
+high-resolution remote sensing image pairs (0.5 m/pixel), each
+sized 1,024 × 1,024 pixels. Binary change annotations focus
+on building construction and demolition, with imagery sourced
+from Google Earth spanning a temporal range of 5 to 14 years.
+Following official guidelines, the dataset is divided into 445
+pairs for training, 64 for validation, and 128 for testing.
+BANDON
+[50]:The
+BANDON
+dataset
+features
+high-
+resolution imagery (0.6 m/pixel) with dual annotations for
+semantic segmentation and building change detection. Data
+sources include Google Earth, Microsoft Virtual Earth, and
+ArcGIS, covering six representative Chinese cities: Beijing,
+Shanghai, Wuhan, Shenzhen, Hong Kong, and Jinan. The
+dataset contains 1,689 training pairs, 202 validation pairs, and
+392 test pairs, with original image dimensions of 2,048 × 2,048
+pixels. For experimental purposes, all images were cropped to
+512 × 512 pixels.
+B. Evaluation Protocol and Metrics
+To evaluate the performance of the proposed method, we
+conducted a comprehensive assessment of the experimental
+results using three widely used evaluation metrics: Intersection
+over Union (IoU), Precision (P), Recall (R), and F1-score (F1).
+These metrics are defined as follows:
+IoU =
+TP
+TP + FP + FN,
+P =
+TP
+TP + FP,
+R =
+TP
+TP + FN,
+F1 = 2 × P × R
+P + R
+.
+(11)
+where TP, FP, and FN denote true positives, false positives,
+and false negatives, respectively [34].
+C. Implementation Details
+To accommodate heterogeneous tasks within a unified
+framework and meet the requirements of both single-image
+building extraction and dual-image change detection tasks,
+we adopted a dual-image input scheme as a compromise. In
+this study, the experiments were conducted using the PyTorch
+framework and an NVIDIA GeForce RTX 4090 GPU for
+training. The input image size was fixed at 512 × 512. Random
+flipping and cropping techniques were employed to augment
+the images of the three datasets. The Adam optimization
+algorithm was used to optimize the model, with the momentum
+set to 0.99 and the weight decay set to 0.0005. During the
+training process, the batch size was set to 16, and the learning
+rate was set to 0.0001. For the loss function, we utilized pixel-
+wise cross-entropy loss to measure the performance of the
+network during training.
+D. Comparison with State-of-the-art Methods
+We evaluated the effectiveness of the MSSFC-Net method
+by comparing it with several state-of-the-art building ex-
+traction and change detection methods. The selected com-
+parison methods encompass both semantic segmentation
+and building extraction techniques, including: U-Net [26],
+DeepLabv3+ [51], HRNet [52], SegFormer [53], MAP-
+Net [54], BOMSC-Net [55], BuildFormer [10], BCTNet [56],
+DSAT-Net [57], SDSNet [58], SAU-Net [59] and CSA-
+Net [60]. For change detection, the methods include: FC-Siam-
+conc [31], FC-Siam-diff [31], BIT [17], ChangeFormer [16],
+6
+TABLE I
+COMPARISON OF BUILDING EXTRACTION PERFORMANCE OF DIFFERENT
+METHODS ON THE WHU TEST SET. OUR MSSFC-NET EFFECTIVELY
+LEVERAGES AND INTEGRATES SHALLOW TEXTURE DETAIL INFORMATION
+AND DEEP SEMANTIC LOCALIZATION INFORMATION, ACHIEVING
+OUTSTANDING PERFORMANCE IN TERMS OF PRECISION (P),
+INTERSECTION OVER UNION (IOU), AND F1 SCORE ON THE WHU(%)
+DATASET. THE BEST RESULTS ARE HIGHLIGHTED IN BOLD.
+Method
+Year
+P
+R
+IoU
+F1
+U-Net [26]
+2015
+93.88
+94.92
+89.15
+94.40
+DeepLabv3+ [51]
+2017
+94.05
+93.78
+89.03
+93.91
+HRNet [52]
+2020
+94.89
+95.34
+89.87
+95.11
+SegFormer [53]
+2021
+94.27
+94.83
+89.32
+94.55
+MAP-Net [54]
+2021
+94.36
+95.39
+90.35
+94.87
+BOMSC-Net [55]
+2022
+95.14
+94.50
+90.15
+94.80
+BuildFormer [10]
+2022
+95.86
+95.21
+91.20
+95.53
+BCTNet [56]
+2023
+95.47
+95.27
+91.15
+95.37
+DSAT-Net [57]
+2023
+96.02
+94.95
+91.74
+95.48
+SDSNet [58]
+2024
+95.29
+94.38
+90.17
+94.83
+SAU-Net [59]
+2024
+95.61
+95.11
+91.12
+95.37
+CSA-Net [60]
+2024
+95.82
+95.51
+89.83
+95.66
+MSSFC-Net (Ours)
+-
+96.30
+95.34
+92.27
+95.82
+TransUNetCD [34], ChangerEx [61], SGNet [62], DGMA2-
+Net [33], LCD-Net [63], and IDA-SiamNet [12]. The perfor-
+mance metrics of these methods are based on the officially
+published results and those obtained from our reimplementa-
+tion using PyTorch.
+1) Quantitative and Qualitative Comparison of Building
+Extraction: In this section, we present the performance of the
+MSSFC-Net method for building extraction tasks and compare
+quantitative metrics, as shown in Tabel I. Compared to U-Net,
+DeepLabv3+, HRNet, SegFormer, MAP-Net, BuildFormer,
+and DSAT-Net, our method achieves improvements in IoU
+of 3.12%, 3.24%, 2.4%, 2.95%, 1.92%, 1.07%, and 0.53%,
+respectively. Unlike the sequential concatenation of attention
+and convolutional layers, our approach integrates both layers
+into a single module to simulate spatial-spectral dependencies.
+Moreover, our method exhibits notable advantages in capturing
+fine-grained details and discriminating building boundaries
+with enhanced precision.
+To identify the causes of this result, we visualized the
+scenarios in the test set, as presented in Fig. 6, which
+illustrates three types of buildings: dense buildings, large-
+scale buildings, and irregular-shaped buildings.Compared to
+models that solely employ multi-scale methods, MSSFC-Net
+incorporates the SSCF spectral-spatial collaboration strategy
+on top of multi-scale techniques, enabling it to capture more
+complex building features. Unlike the simple concatenation
+of low-level features seen in DeepLabv3+, the SSCF strategy
+filters cluttered backgrounds and enhances edges and internal
+details of changed targets in remote sensing images.
+As illustrated in Fig .6(a)-(c), MSSFC-Net effectively recog-
+nizes architectural morphological features at different spatial
+scales through its multi-scale feature fusion mechanism. It
+accurately extracts geometric contours while preserving the
+main structure of the building. Experimental comparisons
+demonstrate that mainstream models suffer from significant
+misclassification in the boundary regions between buildings.
+TABLE II
+PERFORMANCE COMPARISON OF DIFFERENT METHODS ON THE
+LEVIR-CD TEST SET FOR CHANGE DETECTION. OUR MSSFC-NET
+EFFECTIVELY LEVERAGES THE RELATIONSHIP BETWEEN DIFFERENTIAL
+FEATURES AND BI-TEMPORAL FEATURES TO INTEGRATE THE
+BI-TEMPORAL INFORMATION, ACHIEVING OUTSTANDING PERFORMANCE
+IN TERMS OF PRECISION (P), INTERSECTION OVER UNION (IOU), AND
+F1-SCORE ON THE LEVIR-CD(%) DATASET. THE BEST RESULTS ARE
+HIGHLIGHTED IN BOLD.
+Method
+Year
+P
+R
+IoU
+F1
+FC-Siam-conc [31]
+2018
+88.33
+87.81
+78.68
+88.06
+FC-Siam-diff [31]
+2018
+91.32
+85.17
+78.79
+88.14
+BIT [17]
+2021
+89.30
+89.78
+81.06
+89.54
+ChangeFormer [16]
+2022
+94.75
+86.31
+82.36
+90.33
+TransUNetCD [34]
+2022
+92.43
+89.82
+83.67
+91.11
+ChangerEx [61]
+2023
+91.47
+91.00
+83.88
+91.23
+SGNet [62]
+2024
+92.08
+89.92
+83.47
+90.99
+DGMA2-Net [33]
+2024
+93.56
+89.01
+83.87
+91.23
+LCD-Net [63]
+2024
+91.53
+91.49
+84.34
+91.51
+IDA-SiamNet [12]
+2024
+93.21
+90.89
+85.28
+92.03
+MSSFC-Net (Ours)
+-
+94.86
+90.22
+85.78
+92.48
+In contrast, MSSFC-Net reduces the misidentification rate of
+non-building objects through its multi-level feature decou-
+pling strategy. As shown in Fig .6(d)-(e) for irregular-shaped
+buildings, conventional algorithms exhibit blurred boundaries.
+In contrast, the DMFE module integrated into MSSFC-Net
+significantly enhances the feature discrimination capability for
+building targets through its spectral-spatial feature coupling
+analysis mechanism. Results indicate that in spectrally con-
+fusing scenarios, the DMFE module achieves a substantial
+improvement in building recognition accuracy. The core lies
+in the dynamic weight allocation mechanism of the SSFC
+fusion strategy: spatial attention-guided spectral feature re-
+configuration effectively suppresses environmental interfer-
+ence features while boosting the feature response intensity
+of building components. Visual comparisons confirm that this
+module maintains building contour integrity while reducing
+missegmentation rates for complex roof structures. This im-
+provement stems from the module’s deep modeling of spatial
+contextual relationships for building targets to preserve precise
+recognition rates.
+2) Quantitative and Qualitative Comparison of Change
+Detection: In this section, we demonstrate the performance
+of the MSSFC-Net method in the construction of change
+detection tasks and compare quantitative metrics, as shown in
+Tabel II. Compared to FC-Siam-conc, BIT, Change-Former,
+ChangerEx, DGMA2-Net, LCD-Net, and IDA-SiamNet, our
+method achieves an improvement in IoU of 7.1%, 4.72%,
+3.42%, 1.9%, 1.91%, 1.44%, and 0.5%, respectively.This
+improvement stems from two key contributions: First, the
+dual-branch multi-scale feature extraction module generates
+hierarchical representations across spatial scales, thereby sub-
+stantially enhancing the accuracy of building extraction. Sec-
+ond, through hierarchical feature interactions and effective
+exploitation of relationships between difference and temporal
+features, our method refines the capability to capture both
+large-scale regional transformations and subtle architectural
+modifications with unprecedented precision.
+7
+(b)
+(a)
+(c)
+(d)
+(e)
+Image
+U-Net
+DeepLabv3+
+HRNet
+SegFormer
+MAP-Net
+BulidFormer
+DSAT-Net
+CSA-Net
+Ours 
+Groud Truth
+(b)
+(a)
+(c)
+(d)
+(e)
+Image
+U-Net
+DeepLabv3+
+HRNet
+SegFormer
+MAP-Net
+BulidFormer
+DSAT-Net
+CSA-Net
+Ours 
+Groud Truth
+Fig. 6. Visualizes a comparison of the results on the WHU test set, where red represents false positives (FP), blue represents false negatives (FN), white
+denotes true positives, and black denotes true negatives.We present comparison with the best eight existing extraction methods in literature, whose codebases
+are publicly available. The results shows that our method is able to more accurately delineate building extraction areas.
+As shown in Fig .7(a)-(c), MSSFC-Net demonstrates sig-
+nificant accuracy advantages in building change detection
+tasks, with detection error significantly lower than that of
+comparative algorithms. In contrast, other network models ex-
+hibit substantial false positive regions. The visual comparison
+in Fig .7(d) clearly shows that MSSFC-Net can accurately
+capture the distribution characteristics of irregular buildings. In
+contrast, traditional methods exhibit obvious blurring effects in
+representing building boundaries and deformations. Especially,
+in the densely built-up samples shown in Fig .7(e)-(f), MSSFC-
+Net achieves complete extraction of dense building entities.
+Moreover, it demonstrates excellent performance in pixel-
+level edge detection. Experimental data further demonstrate
+that the building contours generated by the proposed network
+exhibit higher topological integrity and geometric fidelity. The
+completeness rate and accuracy rate of the recognition results
+show improvements compared to the baseline model, which
+fully validates the algorithm’s precise recognition capability
+for multi-scale building targets in complex scenarios.
+3) Quantitative and qualitative comparison of the two
+tasks: We conducted extensive evaluations using the BAN-
+DON dataset, which provides annotations for both building
+extraction and change detection tasks. The experimental results
+demonstrate that MSSFC-Net achieves the best performance in
+at least three metrics, with competitive IoU scores of 79.10%
+and 56.38% for each respective task, as shown in Tabel III.
+The results highlight the complementary and representational
+capabilities between the two tasks.
+The visualization results of the dual-task are shown in Fig
+.8. The visualization results demonstrate the dual functions
+of our method: building extraction and change detection.
+Specifically, as shown in Fig .8 (a), the MSSFC-Net method
+performs better than other methods in terms of the accurate
+depiction and representation of building edges. The devia-
+tion between the predicted contour and the actual building
+boundary is relatively small, and it has obvious advantages
+in maintaining the morphological details of buildings. Mean-
+while, it effectively suppresses the pseudo-change regions
+caused by shadow interference factors. As shown in Fig .8
+(b), there are significant differences in the detection effects
+of various methods under different building scales. Although
+most models can identify the general building change regions,
+MSSFC-Net is particularly outstanding in detecting changes
+in densely built areas and can more accurately capture the
+change regions of dense buildings. As shown in in Fig .8
+(c), it demonstrates the advanced ability to accurately identify
+buildings in low-contrast scenes. It can be seen from the
+figure that the recognition error of MSSFC-Net is significantly
+lower than that of other networks, while the false detection
+area of other networks is relatively large. The experimental
+results show that MSSFC-Net can describe the shape and
+location information of buildings relatively clearly, while other
+methods appear relatively blurry when describing the shape
+and edges of buildings after the changes. This result fully
+verifies the advanced ability of MSSFC-Net to accurately
+identify buildings in low-contrast scenes. In addition, MSSFC-
+Net performs particularly well in scenarios with low false
+positive and false negative rates, while the recognition errors
+of other networks are relatively large.
+E. Ablation Studies and Analysis
+In this section, we conduct a series of ablation experiments
+to provide a comprehensive analysis of the proposed MSSFC-
+8
+(b)
+(a)
+(c)
+(d)
+(e)
+(f)
+(b)
+(a)
+(c)
+(d)
+(e)
+(f)
+Pre-change Image Post-change Image
+Groud Truth
+FC-Siam-conc
+FC-Siam-diff
+BIT
+ChangeFormer
+ChangerEx
+DGMA -Net
+LCD-Net
+IDA-SiamNet
+Ours 
+Fig. 7. Visualizes a comparison of the results on the LEVIR-CD test set, where red represents false positives (FP), blue represents false negatives (FN), white
+denotes true positives, and black denotes true negatives.We present comparison with the best eight existing change detection methods in literature, whose
+codebases are publicly available. The results shows that MSSFC-Net is more suitable for detecting change areas with clearly defined boundaries in pre- and
+post-change images.
+Net method, aiming to investigate the underlying logic behind
+its superior performance.
+1) Effects of Model Component:
+Effectiveness of the
+MDFM: In MSSFC-Net, the MDFM module plays a crucial
+role in fusing bi-temporal features and embedding multi-scale
+semantic information into the difference features. Different
+from traditional feature concatenation or simple addition oper-
+ations, this module adopts a strategy combining the calculation
+of the absolute value of feature differences and multi-level
+convolutional fusion. The ablation experiment data (Tabel IV)
+shows that removing the MDFM will lead to a 1.05% decrease
+in the IoU index of the WHU dataset and a 1.63% decrease
+in the F1 value. The performance degradation is even more
+obvious on the LEVIR-CD dataset. Through the parallel pro-
+cessing of multi-scale convolutional kernels (3×3, 5×5, 7×7),
+this module effectively separates the temporal change features
+from the static background information and suppresses the
+noise interference. On the WHU dataset, the IoU of MDFM
+reaches 90.67% and the F1 value reaches 93.61%. Simi-
+larly, MDFM also demonstrates excellent performance in the
+LEVIR-CD dataset. It has successfully achieved the efficient
+fusion of the semantic information of bi-temporal features
+and the difference features, thereby significantly reducing the
+errors and improving the accuracy and robustness of change
+detection.
+Effectiveness of the SSFC: The SSFC strategy generates
+more abundant and discriminative feature maps by model-
+ing the complex relationships between spatial and spectral
+features. Tabel IV presents the ablation experiment results.
+The results indicate that the SSFC strategy we introduced,
+by efficiently modeling the dependencies between spatial and
+spectral features, automatically focuses on the target areas with
+significant changes. It effectively suppresses the redundant
+information in the auxiliary feature maps while retaining
+and enhancing the feature expressions useful for the task.
+The ablation experiment results in the table fully verify the
+effectiveness of the SSFC strategy in the multi-scale feature
+learning mechanism. Experiments show that after adopting
+the SSFC strategy, the performance of the model in the
+change detection task is significantly improved, especially
+the ability to capture subtle changes in complex scenarios is
+evidently enhanced. On the WHU dataset, the IoU after adding
+SSFC reaches 90.67% and the F1 value reaches 94.54%. In
+the LEVIR-CD dataset, the IoU after adding SSFC reaches
+85.02% and the F1 value reaches 92.04%. This indicates
+that the SSFC strategy can effectively distinguish buildings
+from background noise and reduce false positives and false
+negatives. In addition, the SSFC strategy also demonstrates
+the ability to fuse multi-scale features, enabling it to perform
+excellently in target detection at different scales.
+Effectiveness of the DMFE: The DMFE is designed
+to explore the interaction between bi-temporal features and
+difference features, enhance the change regions, and refine
+the difference features. Table IV lists the ablation experiment
+results of DMFE. When DMFE is removed, most of the indica-
+tors decrease. After adding DMFE, the performance improves.
+On the WHU dataset, the IoU after adding DMFE reaches
+92.27% and the F1 value reaches 95.82%. In the LEVIR-CD
+9
+Pre-change Image
+Post-change Image
+Groud Truth(CD)
+BIT
+ChangeFormer
+ChangerEx
+LCD-Net
+IDA-SiamNet
+Ours 
+(a)
+(c)
+(b)
+Pre-change Image
+Post-change Image
+Groud Truth(CD)
+BIT
+ChangeFormer
+ChangerEx
+LCD-Net
+IDA-SiamNet
+Ours 
+Pre-change Image
+Post-change Image
+Groud Truth(CD)
+BIT
+ChangeFormer
+ChangerEx
+LCD-Net
+IDA-SiamNet
+Ours 
+Groud Truth(BX)
+U-Net
+Deeplabv3+
+HRNet
+SegFormer
+DSAT-Net
+Ours 
+Groud Truth(BX)
+U-Net
+Deeplabv3+
+HRNet
+SegFormer
+DSAT-Net
+Ours 
+Groud Truth(BX)
+U-Net
+Deeplabv3+
+HRNet
+SegFormer
+DSAT-Net
+Ours 
+Pre-change Image
+Post-change Image
+Groud Truth(CD)
+BIT
+ChangeFormer
+ChangerEx
+LCD-Net
+IDA-SiamNet
+Ours 
+(a)
+(c)
+(b)
+Pre-change Image
+Post-change Image
+Groud Truth(CD)
+BIT
+ChangeFormer
+ChangerEx
+LCD-Net
+IDA-SiamNet
+Ours 
+Pre-change Image
+Post-change Image
+Groud Truth(CD)
+BIT
+ChangeFormer
+ChangerEx
+LCD-Net
+IDA-SiamNet
+Ours 
+Groud Truth(BX)
+U-Net
+Deeplabv3+
+HRNet
+SegFormer
+DSAT-Net
+Ours 
+Groud Truth(BX)
+U-Net
+Deeplabv3+
+HRNet
+SegFormer
+DSAT-Net
+Ours 
+Groud Truth(BX)
+U-Net
+Deeplabv3+
+HRNet
+SegFormer
+DSAT-Net
+Ours 
+Fig. 8. Visualizes a comparison of the results on the BANDON test set, where red represents false positives (FP), blue represents false negatives (FN), white
+denotes true positives, and black denotes true negatives.
+10
+TABLE III
+COMPARISON OF BUILDING EXTRACTION AND CHANGE DETECTION PERFORMANCE OF DIFFERENT METHODS ON THE BANDON TEST SET. THIS
+HIGHLIGHTS THE DUAL CAPABILITY OF OUR MSSFC-NET METHOD: BUILDING EXTRACTION AND CHANGE DETECTION. IT ACHIEVES OUTSTANDING
+PERFORMANCE ACROSS VARIOUS METRICS ON THE BANDON DATASET. THE BEST RESULTS ARE HIGHLIGHTED IN BOLD.
+Method
+Year
+Building Extraction (%)
+Change Detection (%)
+P
+R
+IoU
+F1
+P
+R
+IoU
+F1
+U-Net [26]
+2015
+85.22
+85.26
+77.12
+85.24
+-
+-
+-
+-
+DeepLabv3+ [51]
+2017
+86.44
+88.68
+78.50
+87.55
+-
+-
+-
+-
+HRNet [52]
+2020
+85.87
+89.59
+78.22
+87.69
+-
+-
+-
+-
+SegFormer [53]
+2021
+86.82
+87.78
+78.02
+87.30
+-
+-
+-
+-
+DSAT-Net [57]
+2023
+88.17
+88.72
+78.38
+88.44
+-
+-
+-
+-
+BIT [17]
+2021
+-
+-
+-
+-
+71.16
+65.66
+51.81
+68.30
+ChangeFormer [16]
+2022
+-
+-
+-
+-
+74.48
+66.22
+53.89
+70.11
+ChangerEx [61]
+2023
+-
+-
+-
+-
+72.55
+68.34
+54.22
+70.38
+LCD-Net [63]
+2024
+-
+-
+-
+-
+74.74
+67.62
+55.04
+71.00
+IDA-SiamNet [12]
+2024
+-
+-
+-
+-
+76.31
+66.75
+55.29
+71.21
+MSSFC-Net (Ours)
+-
+88.89
+89.64
+79.10
+89.26
+76.92
+67.28
+56.38
+71.78
+TABLE IV
+THE IMPACT OF DIFFERENT MODEL COMPONENT DESIGNS (SSFC,
+MDFM, DMFE) WAS EVALUATED. THE PERFORMANCE WAS VALIDATED
+ON THE WHU AND LEVIR-CD TEST SETS.
+MDFM
+SSFC
+DMFE
+WHU(%)
+LEVIR-CD(%)
+IoU
+F1
+IoU
+F1
+×
+×
+×
+89.62
+91.98
+83.58
+90.34
+✓
+×
+×
+90.67
+93.61
+84.39
+91.31
+✓
+✓
+×
+91.08
+94.54
+85.02
+92.04
+✓
+✓
+✓
+92.27
+95.82
+85.78
+92.48
+dataset, the IoU after adding DMFE reaches 85.78% and the
+F1 value reaches 92.48%. This reflects that our DMFE can
+promote the learning of bi-temporal features and difference
+features. The presence of DMFE enables the model to delve
+deeper into the change regions, reducing false positives and
+false negatives. In addition, DMFE can effectively refine
+the features, enhance the change regions, and achieve good
+performance.
+2) Effects of Federated Training: To evaluate the impact of
+each data segment on the model performance, we verified the
+performance enhancement mechanism of heterogeneous data
+modalities on the multi-task model through systematic pre-
+training experiments. In the experimental design, three dataset
+configuration strategies were adopted, which were divided
+into single-task training and dual-task training modes. Specif-
+ically, they included the Building Extraction dataset (BX),
+the Change Detection dataset (CD), and the Basic dataset
+(BX and CD). After the pre-training stage was completed, a
+transfer learning strategy was employed to fine-tune the model
+for downstream task adaptation. As shown in Table V, the
+experimental results on the WHU dataset indicate that: for the
+training improvement effect of the unimodal task dataset, the
+training on the BX dataset increases the IoU of the building
+extraction task by 0.41%, and the training on the CD dataset
+brings a 0.71% gain in the F1-score of change detection. The
+TABLE V
+THE PERFORMANCE WAS VALIDATED ON THE WHU AND LEVIR-CD
+TEST SETS. BX REPRESENTS BUILDING EXTRACTION DATA, WHILE CD
+REFERS TO CHANGE DETECTION DATA.
+Data
+WHU(%)
+LEVIR-CD(%)
+IoU
+F1
+IoU
+F1
+-
+91.45
+94.97
+84.32
+91.87
+BX
+91.86
+95.32
+84.96
+92.05
+CD
+92.03
+95.68
+85.42
+92.29
+BX & CD
+92.27
+95.82
+85.78
+92.48
+jointly trained model achieves the optimal performance in both
+downstream tasks, with the IoU of building extraction reaching
+92.27% and the F1-score of change detection reaching 92.48%.
+In terms of task complementarity, we found that the BX
+modality strengthens the ability to extract spatial features,
+and the CD modality enhances the sensitivity to temporal
+differences. The two modalities achieve feature space sharing
+through the proposed cross-task knowledge distillation mech-
+anism. The data confirms the potential semantic correlation
+between the building extraction and change detection tasks,
+and realizes the joint optimization of task-specific feature
+decoupling and shared parameters through the dynamic weight
+allocation module.
+3) Ablation study of the self-attention mechanism pooling
+layer in the SSFC module: A systematic ablation experiment
+was carried out on the feature aggregation strategy in the
+DMFE module, with a focus on exploring the impact mecha-
+nism of pooling operations on multi-scale feature representa-
+tion and computational efficiency. Combined experiments were
+conducted on the average pooling and max pooling operations
+for the query and key features. In the Query Path, average
+pooling was applied to the query feature map. Through a
+smoothing operation, this helps to suppress high-frequency
+noise and enhance the robustness against minor deformations.
+11
+TABLE VI
+THE ABLATION STUDY OF DIFFERENT POOLING LAYERS IN THE
+SELF-ATTENTION MECHANISM OF THE SSFC MODULE ON THE
+LEVIR-CD DATASET SHOWS THAT THE MODEL ACHIEVES OPTIMAL
+PERFORMANCE WHEN SPECIFIC POOLING STRATEGY COMBINATIONS ARE
+USED. THE CORRESPONDING RESULTS ARE HIGHLIGHTED IN BOLD IN THE
+TEXT.
+Query Features
+Key Features
+LEVIR-CD(%)
+IoU
+F1
+-
+-
+84.85
+91.73
+Avg Pool
+Avg Pool
+85.26
+91.91
+Max Pool
+Max Pool
+85.04
+92.07
+Max Pool
+Avg Pool
+85.32
+92.20
+Avg Pool
+Max Pool
+85.78
+92.48
+In the Key Path, max pooling was used for the key feature map,
+which can strengthen the response intensity of local significant
+features. As shown in Table VI, the experimental results
+indicated that this combined strategy led to a 0.93% increase in
+IoU. Although single pooling strategies, namely pure average
+pooling and pure max pooling, could improve the IoU to
+some extent, they caused a decline in the positioning accuracy
+of edge details. The experimental results demonstrated that
+the hybrid pooling was the optimal solution. The combined
+strategy of average pooling in the query path and max pooling
+in the key path achieved the best performance, with an IoU
+of 85.78% and an F1 - score of 92.48%. By complementing
+frequency-domain features, it reduced the positioning error
+of building boundaries and effectively suppressed noise. The
+experimental results verified that the DMFE module, through
+a differentiated pooling strategy, realizes a collaborative op-
+timization mechanism of global context awareness and local
+significant feature extraction. This provides a new technical
+path for efficient semantic segmentation in complex scenarios.
+4) The necessity of the SSFC strategy: The SSFC strategy
+based on the collaboration of spatial-spectral features adopts
+a feature optimization mechanism. By establishing a spatial-
+spectral correlation model across dimensions, it significantly
+reduces redundant information while maintaining the feature
+expressiveness. Specifically, the SSFC strategy employs an
+adaptive feature selection mechanism. Through establishing a
+multi-dimensional feature correlation matrix, it automatically
+identifies and strengthens the discriminative feature channels,
+and weakens the redundant responses, thus achieving feature
+optimization without adding new learnable parameters. A
+spatial-spectral joint attention model is constructed to enable
+the network to autonomously focus on the regions with sig-
+nificant changes. As shown in Fig .9, in the feature activation
+visualization of the LEVIR-CD test set, the network attention
+guided by SSFC accurately covers the key areas such as the
+changes in building structures. It is embedded into the DMFE
+module to form functional complementarity. On the one hand,
+it captures local details through multi-scale modeling, and
+on the other hand, it realizes global feature optimization.
+By establishing a feature selection mechanism with a clear
+physical meaning, the SSFC strategy not only avoids the
+problem of dimensional explosion caused by simple fusion
+(a)
+(b)
+(c)
+(d)
+(e)
+(a)
+(b)
+(c)
+(d)
+(e)
+Fig. 9. Feature activation after SSFC on the LEVIR-CD test set. (a) Pretem-
+poral image. (b) Posttemporal image. (c) Ground truth. (d) Feature activation
+map.(e) MSSFC-Net. Red and yellow in (c) denote higher attention values.
+but also enhances the model’s perception ability of change
+features. As shown in Fig .9, the visual analysis of the feature
+heatmap further verifies the advantages of the SSFC strategy in
+terms of interpretability, and its attention distribution is highly
+consistent with the change regions interpreted manually.
+V. CONCLUSION
+In
+this
+work,
+we
+propose
+a
+spatial-spectral
+feature
+collaboration-based dual-task remote sensing image building
+extraction and change detection network, integrating both tasks
+into a unified framework. MSSFC-Net effectively integrates
+shallow-layer texture details with deep-layer semantic local-
+ization information, leveraging spectral and spatial features
+for information extraction. Additionally, by exploiting the
+relationship between difference features and bi-temporal fea-
+tures, the network significantly improves building extraction
+accuracy and subtle change detection capabilities. Extensive
+experiments validate the effectiveness of the proposed method.
+The proposed SS-BCNet demonstrates robust performance on
+three challenging benchmarks and achieves state-of-the-art
+results.This research will explore the feasibility of developing
+a lightweight version maintaining comparable performance in
+future studies.
+REFERENCES
+[1] C. Dai, Z. Zhang, and D. Lin, “An object-based bidirectional
+method for integrated building extraction and change detection
+between multimodal point clouds,” Remote sensing, vol. 12,
+no. 10, p. 1680, 2020.
+[2] A. Mohammadian and F. Ghaderi, “Siamixformer: A fully-
+transformer siamese network with temporal fusion for accurate
+building detection and change detection in bi-temporal remote
+sensing images,” International Journal of Remote Sensing,
+vol. 44, no. 12, pp. 3660–3678, 2023.
+12
+[3] W. Lu, L. Wei, and M. Nguyen, “Bi-temporal attention trans-
+former for building change detection and building damage
+assessment,” IEEE Journal of Selected Topics in Applied Earth
+Observations and Remote Sensing, 2024.
+[4] M. Gong, T. Liu, M. Zhang, Q. Zhang, D. Lu, H. Zheng,
+and F. Jiang, “Context–content collaborative network for build-
+ing extraction from high-resolution imagery,” Knowledge-Based
+Systems, vol. 263, p. 110283, 2023.
+[5] Z. Lv, M. Zhang, W. Sun, J. A. Benediktsson, T. Lei, and
+N. Falco, “Spatial-contextual information utilization framework
+for land cover change detection with hyperspectral remote
+sensed images,” IEEE Transactions on Geoscience and Remote
+Sensing, vol. 61, pp. 1–11, 2023.
+[6] M. Wang, K. Chen, L. Su, C. Yan, S. Xu, H. Zhang, P. Yuan,
+X. Jiang, and B. Zhang, “Rsbuilding: Towards general remote
+sensing image building extraction and change detection with
+foundation model,” arXiv preprint arXiv:2403.07564, 2024.
+[7] X. Wang, M. Tian, Z. Zhang, K. He, S. Wang, Y. Liu, and
+Y. Dong, “Sdsnet: Building extraction in high-resolution remote
+sensing images using a deep convolutional network with cross-
+layer feature information interaction filtering,” Remote Sensing,
+vol. 16, no. 1, p. 169, 2024.
+[8] F. Shen, X. Shu, X. Du, and J. Tang, “Pedestrian-specific
+bipartite-aware similarity learning for text-based person re-
+trieval,” in Proceedings of the 31th ACM International Con-
+ference on Multimedia, 2023.
+[9] J. Sun, W. He, and H. Zhang, “G2ldie: Global-to-local dynamic
+information enhancement framework for weakly supervised
+building extraction from remote sensing images,” IEEE Trans-
+actions on Geoscience and Remote Sensing, 2024.
+[10] L. Wang, S. Fang, X. Meng, and R. Li, “Building extraction
+with vision transformer,” IEEE Transactions on Geoscience and
+Remote Sensing, vol. 60, pp. 1–11, 2022.
+[11] H. Huang, J. Liu, and R. Wang, “Easy-net: A lightweight
+building extraction network based on building features,” IEEE
+Transactions on Geoscience and Remote Sensing, 2023.
+[12] Y.-C. Li, S. Lei, N. Liu, H.-C. Li, and Q. Du, “Ida-siamnet:
+Interactive-and dynamic-aware siamese network for building
+change detection,” IEEE Transactions on Geoscience and Re-
+mote Sensing, 2024.
+[13] S. Pang, J. Lan, Z. Zuo, and J. Chen, “Sfgt-cd: Semantic feature-
+guided building change detection from bitemporal remote sens-
+ing images with transformers,” IEEE Geoscience and Remote
+Sensing Letters, 2023.
+[14] F. Shen, H. Ye, S. Liu, J. Zhang, C. Wang, X. Han, and
+W. Yang, “Boosting consistency in story visualization with
+rich-contextual conditional diffusion models,” arXiv preprint
+arXiv:2407.02482, 2024.
+[15] Y. Yang, T. Chen, T. Lei, B. Du, A. K. Nandi, and A. Plaza,
+“Sedanet: A new siamese ensemble difference attention network
+for building change detection in remotely sensed images,” IEEE
+Transactions on Geoscience and Remote Sensing, 2024.
+[16] W. G. C. Bandara and V. M. Patel, “A transformer-based
+siamese network for change detection,” in IGARSS 2022-2022
+IEEE International Geoscience and Remote Sensing Sympo-
+sium.
+IEEE, 2022, pp. 207–210.
+[17] H. Chen, Z. Qi, and Z. Shi, “Remote sensing image change
+detection with transformers,” IEEE Transactions on Geoscience
+and Remote Sensing, vol. 60, pp. 1–14, 2021.
+[18] Y. Shangguan, J. Li, Y. Liu, F. Zhang, and C. Zhang, “Atten-
+tion filtering network based on branch transformer for change
+detection in remote sensing images,” IEEE Transactions on
+Geoscience and Remote Sensing, 2023.
+[19] Z. Lv, J. Liu, W. Sun, T. Lei, J. A. Benediktsson, and X. Jia,
+“Hierarchical attention feature fusion-based network for land
+cover change detection with homogeneous and heterogeneous
+remote sensing images,” IEEE Transactions on Geoscience and
+Remote Sensing, vol. 61, pp. 1–15, 2023.
+[20] M. Zhang, H. Zheng, M. Gong, Y. Wu, H. Li, and X. Jiang,
+“Self-structured pyramid network with parallel spatial-channel
+attention for change detection in vhr remote sensed imagery,”
+Pattern Recognition, vol. 138, p. 109354, 2023.
+[21] M. Noman, M. Fiaz, and H. Cholakkal, “Changebind: A hy-
+brid change encoder for remote sensing change detection,” in
+IGARSS 2024-2024 IEEE International Geoscience and Remote
+Sensing Symposium.
+IEEE, 2024, pp. 8417–8422.
+[22] S. Wang, Y. Li, M. Xie, M. Chi, Y. Wang, C. Wang, and
+W. Zhu, “Align, perturb and decouple: Toward better leverage of
+difference information for rsi change detection,” arXiv preprint
+arXiv:2305.18714, 2023.
+[23] J. Hu, Z. Huang, F. Shen, D. He, and Q. Xian, “A rubust
+method for roof extraction and height estimation,” in IGARSS
+2023-2023 IEEE International Geoscience and Remote Sensing
+Symposium.
+IEEE, 2023.
+[24] L. Huang, B. Jiang, S. Lv, Y. Liu, and Y. Fu, “Deep learning-
+based semantic segmentation of remote sensing images: A
+survey,” IEEE Journal of Selected Topics in Applied Earth
+Observations and Remote Sensing, 2023.
+[25] K. Yan, F. Shen, and Z. Li, “Enhancing landslide segmentation
+with guide attention mechanism and fast fourier transformer,” in
+International Conference on Intelligent Computing.
+Springer,
+2024, pp. 296–307.
+[26] O. Ronneberger, P. Fischer, and T. Brox, “U-net: Convolutional
+networks for biomedical image segmentation,” in Medical image
+computing and computer-assisted intervention–MICCAI 2015:
+18th international conference, Munich, Germany, October 5-9,
+2015, proceedings, part III 18.
+Springer, 2015, pp. 234–241.
+[27] Z. Zhou, M. M. Rahman Siddiquee, N. Tajbakhsh, and J. Liang,
+“Unet++: A nested u-net architecture for medical image seg-
+mentation,” in Deep Learning in Medical Image Analysis
+and Multimodal Learning for Clinical Decision Support: 4th
+International Workshop, DLMIA 2018, and 8th International
+Workshop, ML-CDS 2018, Held in Conjunction with MICCAI
+2018, Granada, Spain, September 20, 2018, Proceedings 4.
+Springer, 2018, pp. 3–11.
+[28] O. Oktay, J. Schlemper, L. L. Folgoc, M. Lee, M. Heinrich,
+K. Misawa, K. Mori, S. McDonagh, N. Y. Hammerla, B. Kainz
+et al., “Attention u-net: Learning where to look for the pan-
+creas,” arXiv preprint arXiv:1804.03999, 2018.
+[29] A. Dosovitskiy, “An image is worth 16x16 words: Trans-
+formers
+for
+image
+recognition
+at
+scale,”
+arXiv
+preprint
+arXiv:2010.11929, 2020.
+[30] Z. Wang, X. Cun, J. Bao, W. Zhou, J. Liu, and H. Li, “Uformer:
+A general u-shaped transformer for image restoration,” in Pro-
+ceedings of the IEEE/CVF conference on computer vision and
+pattern recognition, 2022, pp. 17 683–17 693.
+[31] R. C. Daudt, B. Le Saux, and A. Boulch, “Fully convolutional
+siamese networks for change detection,” in 2018 25th IEEE
+international conference on image processing (ICIP).
+IEEE,
+2018, pp. 4063–4067.
+[32] S. Fang, K. Li, J. Shao, and Z. Li, “Snunet-cd: A densely
+connected siamese network for change detection of vhr images,”
+IEEE Geoscience and Remote Sensing Letters, vol. 19, pp. 1–5,
+2021.
+[33] Z. Ying, Z. Tan, Y. Zhai, X. Jia, W. Li, J. Zeng, A. Gen-
+ovese, V. Piuri, and F. Scotti, “Dgma 2-net: A difference-
+guided multiscale aggregation attention network for remote
+sensing change detection,” IEEE Transactions on Geoscience
+and Remote Sensing, 2024.
+[34] Q. Li, R. Zhong, X. Du, and Y. Du, “Transunetcd: A hybrid
+transformer network for change detection in optical remote-
+sensing images,” IEEE Transactions on Geoscience and Remote
+Sensing, vol. 60, pp. 1–19, 2022.
+[35] W. Gedara, C. Bandara, and V. M. Patel, “A transformer-based
+siamese network for change detection,” pp. arXiv-2201, 2022.
+[36] F. Shen, H. Ye, J. Zhang, C. Wang, X. Han, and W. Yang,
+“Advancing pose-guided image synthesis with progressive con-
+ditional diffusion models,” arXiv preprint arXiv:2310.06313,
+13
+2023.
+[37] F. Shen, X. Jiang, X. He, H. Ye, C. Wang, X. Du, Z. Li,
+and J. Tang, “Imagdressing-v1: Customizable virtual dressing,”
+arXiv preprint arXiv:2407.12705, 2024.
+[38] F. Shen and J. Tang, “Imagpose: A unified conditional frame-
+work for pose-guided person generation,” in The Thirty-eighth
+Annual Conference on Neural Information Processing Systems,
+2024.
+[39] A. Vaswani, “Attention is all you need,” Advances in Neural
+Information Processing Systems, 2017.
+[40] J. Hu, L. Shen, and G. Sun, “Squeeze-and-excitation networks,”
+in Proceedings of the IEEE conference on computer vision and
+pattern recognition, 2018, pp. 7132–7141.
+[41] S. Woo, J. Park, J.-Y. Lee, and I. S. Kweon, “Cbam: Convolu-
+tional block attention module,” in Proceedings of the European
+conference on computer vision (ECCV), 2018, pp. 3–19.
+[42] T. Lei, J. Wang, H. Ning, X. Wang, D. Xue, Q. Wang, and A. K.
+Nandi, “Difference enhancement and spatial–spectral nonlocal
+network for change detection in vhr remote sensing images,”
+IEEE Transactions on Geoscience and Remote Sensing, vol. 60,
+pp. 1–13, 2021.
+[43] Y. Li, J. Ren, Y. Yan, Q. Liu, P. Ma, A. Petrovski, and H. Sun,
+“Cbanet: An end-to-end cross-band 2-d attention network for
+hyperspectral change detection in remote sensing,” IEEE Trans-
+actions on Geoscience and Remote Sensing, vol. 61, pp. 1–11,
+2023.
+[44] M.-H. Guo, Z.-N. Liu, T.-J. Mu, and S.-M. Hu, “Beyond self-
+attention: External attention using two linear layers for visual
+tasks,” IEEE Transactions on Pattern Analysis and Machine
+Intelligence, vol. 45, no. 5, pp. 5436–5447, 2022.
+[45] C. Szegedy, W. Liu, Y. Jia, P. Sermanet, S. Reed, D. Anguelov,
+D. Erhan, V. Vanhoucke, and A. Rabinovich, “Going deeper
+with convolutions,” in Proceedings of the IEEE conference on
+computer vision and pattern recognition, 2015, pp. 1–9.
+[46] T. Lei, X. Geng, H. Ning, Z. Lv, M. Gong, Y. Jin, and A. K.
+Nandi, “Ultralightweight spatial–spectral feature cooperation
+network for change detection in remote sensing images,” IEEE
+Transactions on Geoscience and Remote Sensing, vol. 61, pp.
+1–14, 2023.
+[47] J. Fu, J. Liu, H. Tian, Y. Li, Y. Bao, Z. Fang, and H. Lu, “Dual
+attention network for scene segmentation,” in Proceedings of
+the IEEE/CVF conference on computer vision and pattern
+recognition, 2019, pp. 3146–3154.
+[48] S. Ji, S. Wei, and M. Lu, “Fully convolutional networks for
+multisource building extraction from an open aerial and satellite
+imagery data set,” IEEE Transactions on geoscience and remote
+sensing, vol. 57, no. 1, pp. 574–586, 2018.
+[49] C. Zhang, P. Yue, D. Tapete, L. Jiang, B. Shangguan, L. Huang,
+and G. Liu, “A deeply supervised image fusion network for
+change detection in high resolution bi-temporal remote sensing
+images,” ISPRS Journal of Photogrammetry and Remote Sens-
+ing, vol. 166, pp. 183–200, 2020.
+[50] C. Pang, J. Wu, J. Ding, C. Song, and G.-S. Xia, “Detecting
+building changes with off-nadir aerial images,” Science China
+Information Sciences, vol. 66, no. 4, p. 140306, 2023.
+[51] L.-C. Chen, Y. Zhu, G. Papandreou, F. Schroff, and H. Adam,
+“Encoder-decoder with atrous separable convolution for se-
+mantic image segmentation,” in Proceedings of the European
+conference on computer vision (ECCV), 2018, pp. 801–818.
+[52] J. Wang, K. Sun, T. Cheng, B. Jiang, C. Deng, Y. Zhao, D. Liu,
+Y. Mu, M. Tan, X. Wang et al., “Deep high-resolution repre-
+sentation learning for visual recognition,” IEEE transactions on
+pattern analysis and machine intelligence, vol. 43, no. 10, pp.
+3349–3364, 2020.
+[53] E. Xie, W. Wang, Z. Yu, A. Anandkumar, J. M. Alvarez, and
+P. Luo, “Segformer: Simple and efficient design for semantic
+segmentation with transformers,” Advances in neural informa-
+tion processing systems, vol. 34, pp. 12 077–12 090, 2021.
+[54] Q. Zhu, C. Liao, H. Hu, X. Mei, and H. Li, “Map-net: Multiple
+attending path neural network for building footprint extraction
+from remote sensed imagery,” IEEE Transactions on Geoscience
+and Remote Sensing, vol. 59, no. 7, pp. 6169–6181, 2020.
+[55] Y. Zhou, Z. Chen, B. Wang, S. Li, H. Liu, D. Xu, and C. Ma,
+“Bomsc-net: Boundary optimization and multi-scale context
+awareness based building extraction from high-resolution re-
+mote sensing imagery,” IEEE Transactions on Geoscience and
+Remote Sensing, vol. 60, pp. 1–17, 2022.
+[56] L. Xu, Y. Li, J. Xu, Y. Zhang, and L. Guo, “Bctnet: Bi-branch
+cross-fusion transformer for building footprint extraction,” IEEE
+Transactions on Geoscience and Remote Sensing, vol. 61, pp.
+1–14, 2023.
+[57] R. Zhang, Z. Wan, Q. Zhang, and G. Zhang, “Dsat-net: Dual
+spatial attention transformer for building extraction from aerial
+images,” IEEE Geoscience and Remote Sensing Letters, 2023.
+[58] X. Wang, M. Tian, Z. Zhang, K. He, S. Wang, Y. Liu, and
+Y. Dong, “Sdsnet: Building extraction in high-resolution remote
+sensing images using a deep convolutional network with cross-
+layer feature information interaction filtering,” Remote Sensing,
+vol. 16, no. 1, p. 169, 2023.
+[59] M. Chen, T. Mao, J. Wu, R. Du, B. Zhao, and L. Zhou, “Sau-net:
+A novel network for building extraction from high-resolution
+remote sensing images by reconstructing fine-grained semantic
+features,” IEEE Journal of Selected Topics in Applied Earth
+Observations and Remote Sensing, vol. 17, pp. 6747–6761,
+2024.
+[60] D. Yang, X. Gao, Y. Yang, M. Jiang, K. Guo, B. Liu, S. Li,
+and S. Yu, “Csa-net: Complex scenarios adaptive network for
+building extraction for remote sensing images,” IEEE Journal
+of Selected Topics in Applied Earth Observations and Remote
+Sensing, 2024.
+[61] S. Fang, K. Li, and Z. Li, “Changer: Feature interaction is
+what you need for change detection,” IEEE Transactions on
+Geoscience and Remote Sensing, vol. 61, pp. 1–11, 2023.
+[62] J. Feng, X. Yang, and Z. Gu, “Sgnet: A transformer-based
+semantic-guided network for building change detection,” IEEE
+Journal of Selected Topics in Applied Earth Observations and
+Remote Sensing, 2024.
+[63] W. Liu, J. Li, H. Wang, R. Tan, Y. Fu, and Q. Tian, “Lcd-
+net: A lightweight remote sensing change detection network
+combining feature fusion and gating mechanism,” IEEE Journal
+of Selected Topics in Applied Earth Observations and Remote
+Sensing, 2025.

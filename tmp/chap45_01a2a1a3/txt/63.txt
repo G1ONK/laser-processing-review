@@ -1,0 +1,813 @@
+IEEE TRANSACTIONS ON INSTRUMENTATION AND MEASUREMENT, VOL. 74, 2025
+7006507
+Laser-Frequency Stabilization Using Doppler-Free
+Spectrum of 87Rb D1 Line Produced by
+Bichromatic Circularly Polarized Light
+Pengcheng Du , Xianyang Huo , Feifan Yang , Jiahao Yuan , and Jin Li , Senior Member, IEEE
+Abstract— Coherent population trapping (CPT) magnetome-
+ters are important geomagnetic measurement tools. However,
+the shift and jitter of laser frequencies can seriously interfere
+with the measurement results of CPT magnetometers. A CPT
+magnetometer uses bichromatic light that reacts with alkali metal
+atoms to obtain magnetic field information. Therefore, traditional
+laser-frequency stabilization methods, which are primarily based
+on monochromatic light, are not suitable for CPT magnetometers.
+In this study, we propose a new laser-frequency stabilization
+method based on the Doppler-free spectrum of the 87Rb D1 line
+produced by bichromatic circularly polarized light. First, the
+bichromatic Doppler-free spectrum at the 87Rb D1 line was theo-
+retically analyzed based on the energy level, which revealed that
+the Doppler-free spectrum produced by bichromatic circularly
+polarized light can exhibit a large amplitude in the geomagnetic
+field. Next, we used the bichromatic circularly polarized light
+to construct a self-assembly Doppler-free spectroscopy of the
+87Rb D1 line to verify the proposed laser-frequency stabilization
+method. The experimental results demonstrate that the frequency
+stability within an integration period of 1 s was 5.74 × 10−11.
+When the integration time was 100 s, the frequency stability was
+8.63 × 10−11. These results show that the proposed method is
+promising for ultrahigh-sensitivity CPT magnetometers, ensuring
+accurate measurements in practical applications.
+Index Terms— Bichromatic circularly polarized light, coherent
+population trapping (CPT), Doppler-free spectrum, frequency
+stabilization, geomagnetic field.
+Received 9 August 2024; revised 18 February 2025; accepted 25 March
+2025. Date of publication 4 April 2025; date of current version 16 April
+2025. This work was supported in part by the Open Research Fund of
+Songshan Lake Materials Laboratory under Grant 2023SLABFN10, in part by
+the Aeronautical Science Foundation of China under Grant 20230022051003,
+in part by the Beijing Municipal Natural Science Foundation Youth Project
+under Grant 1254060, in part by the Key Research Project of Sichuan
+Province (Technology Major Project) under Grant 2024YFHZ0016, and in
+part by Zhejiang Provincial Science and Technology Plan Project under
+Grant 2024C01099. The Associate Editor coordinating the review process
+was Dr. Jianbo Yu. (Pengcheng Du and Xianyang Huo are co-first authors.)
+(Corresponding authors: Pengcheng Du; Jin Li.)
+Pengcheng Du and Jin Li are with the School of Instrumentation and
+Optoelectronic Engineering and the Institute of Large-scale Scientific Facil-
+ity and Centre for Zero Magnetic Field Science, Beihang University,
+Beijing 100191, China, also with Beihang Hangzhou Innovation Institute,
+Hangzhou 310052, China, and also with the National Institute of Extremely-
+Weak Magnetic Field Infrastructure, Hangzhou 310051, China (e-mail:
+du_pengcheng@buaa.edu.cn; jl11269@buaa.edu.cn).
+Xianyang Huo, Feifan Yang, and Jiahao Yuan are with the School of
+Instrumentation and Optoelectronic Engineering and the Institute of Large-
+scale Scientific Facility and Centre for Zero Magnetic Field Science, Beihang
+University, Beijing 100191, China, and also with Beihang Hangzhou Innova-
+tion Institute, Hangzhou 310052, China.
+Digital Object Identifier 10.1109/TIM.2025.3557829
+I. INTRODUCTION
+R
+ECENTLY, ultrahigh-sensitivity magnetic field mea-
+surements have attracted attention in various fields,
+including geophysics, military exploration, chemical analysis,
+biomedicine, materials science, and basic physics research [1],
+[2], [3], [4], [5], [6]. Geomagnetic field measurements have
+been developed in many fields, such as ocean monitoring,
+resource exploration, magnetoencephalography (MEG), mag-
+netocardiography (MCG), and earthquake prediction [7], [8],
+[9], [10]. Coherent population trapping (CPT) magnetometers
+are characterized by no measurement dead zone, no directional
+error, vector measurement, and absolute measurement [11],
+[12], [13], [14], [15]. They are suitable for measurements
+in geomagnetic environments. The laser frequency of a CPT
+magnetometer is directly related to the magnetic field mea-
+surement results. The emission spectra of the laser diode beam
+are characterized by narrow linewidth and tunability, making
+the diode suitable as a laser source for atomic magnetometers
+[16]. However, the emission wavelength of the laser diode can
+drift with the changes in the injection current and temperature
+[17], which can adversely affect the measurement accuracy.
+Therefore, frequency stabilization of CPT magnetometers is
+essential. A CPT magnetometer uses bichromatic light that
+reacts with alkali metal atoms to indirectly obtain magnetic
+field information. However, traditional frequency stabiliza-
+tion techniques, such as saturation absorption spectroscopy
+[18], [19], polarization spectroscopy [20], [21], and modu-
+lation transfer spectroscopy [22], [23], are mainly used for
+monochromatic light.
+To lock the laser frequency of a CPT magnetometer,
+the monochromatic light was changed to bichromatic light
+based on the saturation absorption spectrum to obtain the
+Doppler-free absorption spectrum produced by bichromatic
+linearly polarized light. Laser-frequency stabilization using
+the Cs D1 line bichromatic Doppler-free spectrum has been
+reported. The laser-frequency stability within an integration
+period of 1 s is 3 × 10−12 [24], [25]. Compared with Cs,
+Rb atoms are also widely used in laser cooling experi-
+ments, CPT atomic clocks, and quantum optics [26], [27],
+[28]. Zhao et al. [29] reported
+87Rb D1 line bichromatic
+Doppler-free spectrum laser-frequency stabilization using Cs
+atoms. The laser-frequency stability was 6.9 × 10−12 within
+an integration period of 1 s. The bichromatic Doppler-free
+spectrum technology perfectly fits the technical characteristics
+1557-9662 © 2025 IEEE. All rights reserved, including rights for text and data mining, and training of artificial intelligence
+and similar technologies. Personal use is permitted, but republication/redistribution requires IEEE permission.
+See https://www.ieee.org/publications/rights/index.html for more information.
+Authorized licensed use limited to: BEIHANG UNIVERSITY. Downloaded on August 19,2026 at 10:00:45 UTC from IEEE Xplore.  Restrictions apply. 
+7006507
+IEEE TRANSACTIONS ON INSTRUMENTATION AND MEASUREMENT, VOL. 74, 2025
+Fig. 1.
+(a) 87Rb D1 line energy-level structure. (b) CPT effect.
+and frequency stabilization requirements of CPT magnetome-
+ters. However, their experimental data show that when using
+linearly polarized light, the amplitude of the spectrum grad-
+ually decreases with increasing magnetic field. When the
+magnetic field is approximately 30 000 nT, the amplitude is far
+lower than that in the 0-nT magnetic field, which decreases the
+frequency stability. However, there are still some challenges
+facing bichromatic Doppler-free spectrum frequency stabiliza-
+tion in the geomagnetic field.
+To overcome the rapid decrease in the amplitude of the
+bichromatic Doppler-free spectrum with increasing magnetic
+field, we theoretically analyzed the bichromatic Doppler-free
+spectrum at the 87Rb D1 line based on the energy level.
+We found that the Doppler-free spectrum of bichromatic
+circularly polarized light exhibits a large amplitude in the
+geomagnetic field. The feasibility of Doppler-free spectrum
+frequency stabilization of 87Rb D1 line bichromatic circularly
+polarized light in a geomagnetic field was verified through
+experiments, and the laser frequency was locked. The results
+show that the amplitude of bichromatic circularly polarized
+light is significantly higher than that of linearly polarized
+light in the geomagnetic field. The frequency stability was
+also improved. The proposed method broadens the applica-
+tion range of bichromatic Doppler-free spectrum frequency
+stabilization in geomagnetic fields. The proposed method is
+promising for high-accuracy and ultrahigh-sensitivity CPT
+magnetometers.
+II. PROPOSED THEORETICAL PRINCIPLE
+The absorption peak in the bichromatic Doppler-free spec-
+trum can be explained by the CPT effect. As shown in
+Fig. 1(a), the
+87Rb D1 line has two ground-state levels
+|Fg = 1, 2⟩and two excited-state levels |Fe = 1, 2⟩. The
+two ground-state levels and one excited-state level form a
+three-level system of ∧configuration. The CPT effect occurs
+when the bichromatic light interacts with the three-level
+system, and the frequency of the bichromatic light fits the
+transition frequency of the two ground-state levels to the same
+excited-state level. Some atoms are trapped in the coherent
+dark state formed by the ground-state energy level. The
+absorption of light is then reduced, and there is a transmission
+peak in the spectrum [30]. As shown in Fig. 1(b), when two
+linearly polarized lights transfer as pump and detection lights
+in opposite directions, the dark atoms produced by pump light
+are bright to the detection light, and vice versa. The absorption
+of light is enhanced, resulting in a reverse absorption peak.
+The CPT effect gradually weakens with increasing magnetic
+field, resulting in a decrease in the absorption peak amplitude
+[29], [31].
+There is a CPT three-level system that is not affected by
+magnetic fields. In the magnetic field, the 87Rb D1 line energy
+level occurs by Zeeman splitting. The energy of each Zeeman
+level can be expressed by the Breit–Rabi formula
+E(I ± J, m F) = −
+Eh f s
+2(2I + 1) −gIµB B0m F
+± 1
+2 Eh f s
+
+1 + 4m F
+2I + 1x + x2
+1/2
+(1)
+where x = (gJ + gI)µB B0/Eh f s, and Eh f s = hνh f s. There
+are the
+87Rb D1 line parameters: gJ
+=
+2.0023, gI
+=
+−0.000995, µB = 9.274 × 10−24, νh f s = 6.834682 × 109
+is the microwave frequency corresponding to the ground-state
+levels in the absence of an external magnetic field, the nuclear
+spin quantum number I = 3/2, the total angular motion
+quantum number of the electron J = 1/2, Planck constant
+h = 6.626 × 10−34, B0 is the size of the magnetic field in
+which the atom is located, and m F represents the magnetic
+quantum number.
+In a weak magnetic field, the last term in (1) is expanded
+and the higher order term is omitted. The energy of the D1
+line ground-state hyperfine level |Fg, m F⟩of 87Rb atom is
+expressed as follows:
+E
+ Fg, m F
+
+= −
+Eh f s
+2(2I + 1) −gIµB B0m F
++ (−1)Fg 1
+2 Eh f s
+
+1 + 2m F
+2I + 1x
+
+(2)
+where Fg is the total angular momentum quantum number of
+the ground states, Fg = I ± J.
+Therefore, in a weak magnetic field, the energy of each
+Zeeman level in the D1 line of an 87Rb atom has a linear
+relationship with the magnetic field.
+For the ground-state hyperfine level |Fg, m F
+= 0⟩of
+magnetic quantum number, the energy can be expressed as
+follows:
+E(Fg, m F = 0) = −
+Eh f s
+2(2I + 1) + (−1)Fg 1
+2 Eh f s.
+(3)
+The energy result is independent of the magnetic field; thus,
+the ground-state Zeeman level |Fg, m F = 0⟩does not change
+with the magnetic field.
+Authorized licensed use limited to: BEIHANG UNIVERSITY. Downloaded on August 19,2026 at 10:00:45 UTC from IEEE Xplore.  Restrictions apply. 
+DU et al.: LASER-FREQUENCY STABILIZATION USING DOPPLER-FREE SPECTRUM OF 87Rb D1 LINE
+7006507
+Fig. 2.
+CPT three-level system composed of the ground-state hyperfine level
+|Fg, mF = 0⟩.
+Next, we analyze the three-level system formed at the
+ground-state level |Fg, m F = 0⟩.
+As shown in Fig. 2, when left and right bichromatic circular
+polarized lights interact with 87Rb atoms, the two ground-state
+Zeeman energy levels form a three-level system that is not
+affected by the magnetic field. The two systems use the same
+set of ground states; thus, the dark states prepared by the left
+and right circularly polarized light interfere. The electric field
+vector of bichromatic light interacting with the atom can be
+expressed as follows:⃗
+E±
+j = E±
+j⃗µ±
+j e
+−i
+
+ω jt−k±
+j z±
+j +φ±
+j
+
+,
+( j = 1, 2).
+(4)
+The subscript j distinguishes the bichromatic light of different
+frequencies. The positive and negative signs represent the
+left and right circularly polarized lights, respectively. E±
+j
+represents the intensity of the bichromatic photoelectric fields.⃗
+µ±
+j is the unit vector, e is the natural constant (approximately
+2.71828), i is the imaginary unit, ω j is the corresponding
+bichromatic light frequency, and t is the time. k±
+j represents
+two sets of bichromatic light wave vectors. In a vacuum, there
+is k+
+j = k−
+j = k j. z±
+j and φ±
+j represent the optical path and
+initial phase of the light field, respectively.
+The Rabi frequency corresponding to the resonance of
+different light fields at the corresponding energy level can be
+expressed as follows:
+±
+j = −
+E±
+j⃗µ±
+j ·⃗d±
+j
+¯h
+e
+−i
+
+ω jt−k j z±
+j +φ±
+j
+
+(5)
+where⃗d±
+j is the corresponding electric dipole moment and
+¯h = h/(2π) is the reduced Planck constant.
+The dark states at energy levels |Fg = 1⟩and |Fg = 2⟩
+formed by two groups of bichromatic light are expressed as
+follows:
+|D±⟩= ±
+2
+± |1⟩−±
+1
+± |2⟩= F±
+2 |1⟩−F±
+1 |2⟩
+(6)
+where ± = (|±
+1 |2 + |±
+2 |2)1/2, and F±
+j
+= −(E±
+j⃗µ±
+j ·⃗
+d±
+j /(¯h±))e−i(ω jt−k j z±
+j +φ±
+j ).
+For the energy transition of the 87Rb D1 line (see Fig. 2),
+there is,⃗
+µ+
+1 ·⃗d+
+1 = −1/2⟨J = 1/2||er||J ′ = 1/2⟩⃗
+µ−
+1 ·⃗d−
+1 = −1/2⟨J = 1/2||er||J ′ = 1/2⟩⃗
+µ+
+2 ·⃗d+
+2 = +1/2⟨J = 1/2||er||J ′ = 1/2⟩⃗
+µ−
+2 ·⃗d−
+2 = −1/2⟨J = 1/2||er||J ′ = 1/2⟩.
+(7)
+Assuming E+
+2 /E+
+1 = E−
+2 /E−
+1 , there is
+F+
+1 /F+
+2
+F−
+1 /F−
+2
+= −e−i{△z(k1−k2)+[(φ+
+2 −φ−
+2 )−(φ+
+1 −φ−
+1 )]}
+(8)
+where △z
+= z−
+1 −z+
+1
+= z−
+2 −z+
+2
+is the optical path
+difference between the left and right circularly polarized
+bichromatic light. When (F+
+1 /F+
+2 )/(F−
+1 /F−
+2 ) = 1, the CPT
+effect produced by the left and right three-level systems inter-
+feres constructively, and when (F+
+1 /F+
+2 )/(F−
+1 /F−
+2 ) = −1,
+it interferes destructively. Because linearly polarized light can
+be considered left and right circularly polarized light with
+equal proportions, △z = 0 and (φ+
+2 −φ−
+2 ) −(φ+
+1 −φ−
+1 ) = 0,
+and by substituting into (8), we obtain
+F+
+1 /F+
+2
+F−
+1 /F−
+2
+= −e−i{△z(k1−k2)+[(φ+
+2 −φ−
+2 )−(φ+
+1 −φ−
+1 )]} = −1.
+(9)
+Therefore, the CPT effect produced by the left and right
+three-level systems undergoes destructive interference. When
+linearly polarized light reacts with 87Rb atoms, the three-level
+system shown in Fig. 2 does not participate in the genera-
+tion of the 87Rb D1 line bichromatic Doppler-free spectrum
+absorption peak.
+According to (8), when circularly polarized light is used as
+the pump and detection light, the CPT interference produced
+by the two three-level systems in Fig. 2 is related to the optical
+path difference △z, the initial phase difference (φ+
+2 −φ−
+2 ) −
+(φ+
+1 −φ−
+1 ), and the circular polarization state of the pump and
+detected light. Therefore, using circularly polarized light, the
+three-level system shown in Fig. 2 can undergo constructive
+interference with the CPT effect, and the two three-level
+structures significantly contribute to the amplitude of the 87Rb
+D1 line bichromatic circularly polarized light Doppler-free
+spectrum absorption peak. Because the CPT effect produced
+by the ground-state Zeeman level |Fg, m F = 0⟩is not affected
+by the magnetic field, the 87Rb D1 line bichromatic circular
+polarized light Doppler-free spectrum absorption peak has a
+large amplitude in the geomagnetic field.
+The 87Rb D1 line bichromatic Doppler-free spectrum was
+theoretically analyzed based on energy levels. The results
+show that a CPT three-level system is not affected by the
+magnetic field. This system does not participate in the CPT
+effect when linearly polarized light is used. However, using
+circularly polarized light can contribute to the amplitude
+under certain circumstances. Therefore, bichromatic circularly
+polarized light with the Doppler-free absorption spectrum can
+be used for laser-frequency stabilization in a geomagnetic
+field.
+III. PROPOSED LASER-FREQUENCY STABILIZATION
+SYSTEM
+To verify the proposed stabilization method, we designed
+a device with a 20-mm diameter, 5-cm-long cylindrical Rb
+vapor cell without buffer gas (see Fig. 3). The Rb atomic
+vapor cell contains a mixture of natural abundance isotopes
+85Rb and
+87Rb (the ratios are 72.2% and 27.8%, respec-
+tively). The experiment was conducted at room temperature
+(approximately 21 ◦C). The vapor pressure of rubidium was
+Authorized licensed use limited to: BEIHANG UNIVERSITY. Downloaded on August 19,2026 at 10:00:45 UTC from IEEE Xplore.  Restrictions apply. 
+7006507
+IEEE TRANSACTIONS ON INSTRUMENTATION AND MEASUREMENT, VOL. 74, 2025
+Fig. 3.
+Experimental setup for the laser-frequency stabilization system (including an optical path and a frequency stabilizer). ECDL—external-cavity
+diode laser, RF—radio frequency signal source, EOM—electrooptic phase modulator, OI—optical isolator, HWP—half-wave plate, PBS—polarizing beam
+splitter, QWP—quarter-wave plate, NPBS—non-PBS, LIA—lock-in amplifier, PID—proportional–integral–derivative, and PZT—piezoelectric transducer. The
+counter-propagating lights overlap in the vapor cell.
+approximately 2.7 × 10−5 Pa, and the Doppler broadening
+was approximately 500 MHz. The light source in the device
+is an external-cavity diode laser (ECDL), (DL pro, TOPTICA
+Photonics AG, Munich) tuned to the 87Rb D1 line at 795 nm.
+The laser output beam is connected to an electrooptic phase
+modulator (EOM), (NIR-MPX800-LN-05, Bonphot Optoelec-
+tronic Ltd., Suzhou). The laser is changed to space light using
+a collimator. The optical isolators (OIs) prevent backpropa-
+gation of light from causing damaging the laser and EOM.
+A half-wave plate (HWP1) and polarizing beam splitter (PBS)
+are used to adjust the laser light intensity, and HWP2 is
+used to adjust the linear polarization of light. A quarter-wave
+plate (QWP1) converts linearly polarized light into circularly
+polarized light. Non-PBS (NPBS) divides the light into two
+equal beams and does not change the polarization state of
+the light. The splitter changes the light path and makes the
+detection light be received by a photodetector (PD). QWP2
+and QWP3 between the atomic chamber and the mirror change
+the polarization state of the laser. The diameter of the laser
+spot entering the gas chamber is 5 mm, and the light intensity
+is approximately 300 µW. The laser frequency is scanned by
+controlling the piezoelectric transducer (PZT) driver.
+During the 87Rb D1 line bichromatic Doppler-free spec-
+trum experiment, a 795-nm monochromatic linearly polarized
+laser is emitted from the laser. The EOM controlled by the
+radio frequency (RF) signal (νm = 3.417 GHz) converts the
+monochromatic light into bichromatic light. The CPT effect is
+induced by the positive and negative first-order sideband lights
+of the laser. The carrier, second-, and third-order sideband
+lights are ignored. After the light intensity is adjusted, the
+light path is changed by the NPBS, and the light enters into
+the Rb atom cell as pump light. After exiting the atom cell,
+the light is again reflected by the mirror as the detection
+light into the Rb atom cell and finally received by the PD.
+QWP2 can change the linear polarization of the detected light.
+Based on linearly polarized light devices, we added QWP1
+between PBS2 and NPBS to convert linearly polarized light
+into circularly polarized light. QWP3 was also added between
+Fig. 4.
+Variation in the amplitude of the absorption peak with the rotation
+of the angle of the plate under different circumstances. The negative value
+represents the absorption peak, the positive value represents the transmission
+peak, and the absolute value represents the amplitude. The residual magnetic
+field inside the magnetic shield barrel was 0.3 nT.
+QWP2 and the mirror to change the circular polarization state
+of the detected light.
+IV. EXPERIMENTAL RESULT
+A. Bichromatic Doppler-Free Spectrum Experiment in the
+Geomagnetic Field
+To determine the laser polarization state when the bichro-
+matic Doppler-free spectrum has the maximum peak ampli-
+tude, we plotted the 87Rb D1 line bichromatic Doppler-free
+absorption spectrum amplitude versus the polarization state of
+the detected light. When the pump and detection light were lin-
+early polarized, the linear polarization degree of the detection
+light was changed by adjusting QWP2. The position at which
+the polarization difference between the pump and detected
+light was 90◦was considered the initial position of QWP2
+(0◦). The data were recorded from 0◦to 180◦at an interval
+of 5◦. The 87Rb D1 line bichromatic linearly polarized light
+Authorized licensed use limited to: BEIHANG UNIVERSITY. Downloaded on August 19,2026 at 10:00:45 UTC from IEEE Xplore.  Restrictions apply. 
+DU et al.: LASER-FREQUENCY STABILIZATION USING DOPPLER-FREE SPECTRUM OF 87Rb D1 LINE
+7006507
+Fig. 5.
+Comparison of circularly and linearly polarized light. (a) Maximum amplitudes in the geomagnetic field (approximately 20 000 nT) and magnetic
+shield barrel. (b) Maximum amplitudes in a 50 000-nT magnetic field and magnetic shield barrel. To improve the contrast of the amplitudes in both the curves,
+the offsets were overlapped with the lowest points of the curves.
+Doppler-free spectra were collected in the magnetic shield
+barrel and geomagnetic field. When the pump and detection
+light were circularly polarized, the circular polarization state
+of the detection light was changed by adjusting QWP3. The
+pump light was set as the right circularly polarized light,
+and the position where the detection light was left circularly
+polarized was set as the initial position (0◦). The data were
+recorded from 0◦to 180◦at an interval of 5◦. The 87Rb D1
+line bichromatic circularly polarized light Doppler-free spectra
+were collected in the magnetic shield barrel and geomagnetic
+field.
+Fig. 4 shows the experimental results. For linearly polarized
+light, the absorption peak amplitude was maximum when
+the polarization states of the pump and detected light were
+orthogonal. For circularly polarized light, the amplitude of the
+absorption peak was maximum when the pump and detection
+lights were rotated in opposite directions. The maximum
+amplitudes of zero magnetic linearly and circularly polarized
+lights were close (7.65 and 7.25 mV, respectively). The
+maximum amplitudes of the linearly and circularly polarized
+lights decreased at 4.85 and 3.37 mV, respectively. However,
+the maximum value of the circularly polarized light was
+approximately 40% higher than that of the linearly polarized
+light.
+To compare the results, we plotted the maximum amplitudes
+of the circularly and linearly polarized light in different
+magnetic fields [see Fig. 5(a)]. In the geomagnetic field,
+the amplitudes of the 87Rb D1 line bichromatic Doppler-free
+linearly and circularly polarized light decreased. However,
+the amplitude of the circularly polarized light was higher
+than that of the linearly polarized light. To improve the
+contrast between the amplitudes of linearly and circularly
+polarized light, the curves in the 50 000 nT-magnetic field were
+plotted [see Fig. 5(b)]. In the 50 000 nT-magnetic field, the
+maximum amplitude of the 87Rb D1 line bichromatic linearly
+polarized light Doppler-free spectrum significantly decreased.
+However, the spectrum of circularly polarized light showed
+a large amplitude, which can be used as a reference for
+CPT magnetometer frequency stabilization in the geomagnetic
+field.
+B. Frequency Stability
+As shown in Fig. 5, the bichromatic circular polarized light
+Doppler-free absorption peak at the
+87Rb D1 line |Fg =
+1, 2⟩↔|Fe = 2⟩in a 50 000-nT magnetic field is con-
+sidered the frequency stabilization point. After the optical
+signal is converted into an electrical signal by the PD, the
+lock-in amplifier (LIA) converts the electrical signal into
+a first-order differential signal. The first-order differential
+signal is processed by the proportional–integral–derivative
+(PID) and finally input to the laser controller. The laser
+controller changes the current size or piezoelectric ceramic
+voltage and stabilizes the laser frequency. A wavemeter is
+used to measure and collect the laser frequency, which is
+processed with the Allan deviation to express the frequency
+stability. Fig. 6(a) shows the first-order differential signal at the
+frequency locking point. The slope at point O is approximately
+−0.709 MHz/mV. Fig. 6(b) shows the frequency stability of
+free-running, saturated absorption spectrum frequency stabi-
+lization, and bichromatic circular polarized light Doppler-free
+spectrum frequency stabilization. When the laser is free-
+running, the frequency stability within the 1-s integration
+time was 1.43 × 10−10, and the frequency stability within the
+100-s integration time was 5.6 × 10−9. When the saturated
+absorption spectrum frequency stabilization was applied to
+the laser, the frequency stability within the 1-s integration
+time was 8.53 × 10−11, and the frequency stability within the
+100-s integration time was 1.41 × 10−10. When bichromatic
+circularly polarized light Doppler-free spectrum frequency
+stabilization was applied to the laser, the frequency stability
+within 1 s was 5.74 × 10−11, and the frequency stability
+within 100 s was 8.63 × 10−11. The frequency stabilization
+results show that 87Rb D1 line bichromatic circularly polar-
+ized light Doppler-free spectroscopy (BCFS) can be used for
+laser-frequency stabilization in CPT magnetometers.
+Authorized licensed use limited to: BEIHANG UNIVERSITY. Downloaded on August 19,2026 at 10:00:45 UTC from IEEE Xplore.  Restrictions apply. 
+7006507
+IEEE TRANSACTIONS ON INSTRUMENTATION AND MEASUREMENT, VOL. 74, 2025
+Fig. 6.
+(a) First-order differential signal of the absorption peak at |Fg = 1, 2 ↔Fe = 2⟩. Point O corresponds to the lock point of the frequency stabilization
+system. (b) Allan deviation of laser frequency. SAS—saturated absorption spectroscopy and BCFS—bichromatic circularly polarized light Doppler-free
+spectroscopy.
+V. CONCLUSION
+In this study, we developed a laser-frequency stabilization
+method using the 87Rb D1 line bichromatic circularly polarized
+light Doppler-free spectrum. Based on the CPT theory and
+Zeeman effect, the formation mechanism of the 87Rb D1 line
+bichromatic Doppler-free spectrum was qualitatively analyzed.
+Because the energy of ground-state Zeeman |Fg, m F = 0⟩is
+independent of the magnetic field, there are CPT three-level
+systems suitable for reactions in a geomagnetic field. The
+three-level systems were only suitable for circularly polarized
+light, indicating that the amplitude of the bichromatic circu-
+larly polarized light Doppler-free spectrum in the geomagnetic
+field was larger than that of the linearly polarized light. To val-
+idate this result, the laser-frequency stabilization method was
+applied to 87Rb D1 line BCFS. The frequency stabilities were
+5.74 × 10−11 and 8.63 × 10−11 within integration periods
+of 1 and 100 s, respectively. These results indicate that the
+proposed method is effective for laser-frequency stabilization
+for bichromatic light and has a great frequency stabilization
+ability in the geomagnetic field, making it promising for
+practical applications.
+REFERENCES
+[1] T. Khan, K. Kadir, M. Alcm, Z. Fchiihid, and M. S. Mazliham, “Geo-
+magnetic field measurement at Earth surface: Flash flood forecasting
+using Tesla meter,” in Proc. Int. Conf. Eng. Technol. Technopreneurship
+(ICE2T), Sep. 2017, pp. 1–4, doi: 10.1109/ICE2T.2017.8215991.
+[2] Q. Li et al., “Analysis of the influence of the submarine movement
+on magnetic anomaly signal,” in Proc. IEEE 3rd Inf. Technol., Netw.,
+Electron. Autom. Control Conf. (ITNEC), Mar. 2019, pp. 527–531, doi:
+10.1109/ITNEC.2019.8729159.
+[3] S. Wang, T. Peng, J. Chen, J. Shao, L. Liu, and L. Li, “A new method
+for magnetic gain modulation of chemical oxygen iodine laser based on
+flat-top pulsed magnetic field,” IEEE Trans. Power Electron., vol. 38,
+no. 11, pp. 14400–14409, Nov. 2023, doi: 10.1109/TPEL.2023.3304287.
+[4] S. Yamaguchi-Sekino and M. Sekino, “Effects of magnetic field and
+magnetic force on proliferation and differentiation of osteoblast cells,”
+in Proc. IEEE Int. Magn. Conf.-Short Papers (INTERMAG Short
+Papers), May 2023, pp. 1–2, doi: 10.1109/INTERMAGSHORTPA-
+PERS58606.2023.10228769.
+[5] T.
+Mato
+and
+S.
+Noguchi,
+“Microplastic
+collection
+with
+ultra-
+high magnetic field magnet by magnetic separation,” IEEE Trans.
+Appl.
+Supercond.,
+vol.
+32,
+no.
+4,
+pp. 1–5,
+Jun.
+2022,
+doi:
+10.1109/TASC.2021.3135796.
+[6] M. V. Makarova, K. Suzuki, H. Sonobe, T. Matsumura, and H. Saito,
+“High-frequency magnetic field energy imaging of magnetic recording
+head by alternating magnetic force microscopy with superparamag-
+netic tip,” in Proc. IEEE Int. Magn. Conf.-Short Papers (INTERMAG
+Short Papers), May 2023, pp. 1–2, doi: 10.1109/INTERMAGSHORT-
+PAPERS58606.2023.10228808.
+[7] X. Da and Y. Ma, “Statistical characteristics analysis of ambi-
+ent ocean magnetic noise,” in Proc. 6th Int. Conf. Inf. Commun.
+Signal Process. (ICICSP), Sep. 2023, pp. 1097–1101, doi: 10.1109/ici-
+csp59554.2023.10390788.
+[8] D. Kanumuri, R. Sangineni, N. Baruah, and S. K. Nayak, “Study of
+magnetic properties of mineral oil based nanofluids,” in Proc. IEEE
+Int. Conf. Properties Appl. Dielectric Mater. (ICPADM), Jul. 2021,
+pp. 226–229, doi: 10.1109/ICPADM49635.2021.9493922.
+[9] B. Arvinti, R. Stolz, and M. Costache, “Spectral component anal-
+ysis of magnetically unshielded magnetocardiograms,” in Proc. Int.
+Symp. Electron. Telecommun. (ISETC), Nov. 2020, pp. 1–4, doi:
+10.1109/ISETC50328.2020.9301051.
+[10] M. Fan et al., “Exploration of the 2021 mw 7.3 maduo earthquake by
+fusing the electron density and magnetic field data of swarm satellites,”
+IEEE Trans. Geosci. Remote Sens., vol. 62, 2024, Art. no. 2002424, doi:
+10.1109/TGRS.2024.3361875.
+[11] V. Andryushkov, D. Radnatarov, and S. Kobtsev, “Vector magnetometer
+based on the effect of coherent population trapping,” Appl. Opt., vol. 61,
+no. 13, p. 3604, 2022, doi: 10.1364/ao.457087.
+[12] H.-G. Hong et al., “Chip-scale ultra-low field atomic magnetometer
+based on coherent population trapping,” Sensors, vol. 21, no. 4, p. 1517,
+Feb. 2021, doi: 10.3390/s21041517.
+[13] Y. Ai-Lin et al., “High contrast atomic magnetometer based on coher-
+ent population trapping,” Chin. Phys. B, vol. 23, no. 2, Feb. 2014,
+Art. no. 027601, doi: 10.1088/1674-1056/23/2/027601.
+[14] M. Ellmeier et al., “Frequency shift compensation for single and
+dual laser beam pass sensors of a coherent population trapping
+resonance based coupled dark state magnetometer,” Measurement: Sen-
+sors, vol. 25, Feb. 2023, Art. no. 100606, doi: 10.1016/j.measen.2022.
+100606.
+[15] R. Maeda and S. Goka, “High sensitively coherent population trap-
+ping magnetometer with optically pumped degenerate atoms,” in
+Proc. Joint Conf. Eur. Freq. Time Forum IEEE Int. Freq. Control
+Symp. (EFTF/IFCS), Jul. 2017, pp. 300–301, doi: 10.1109/FCS.2017.
+8088874.
+[16] M. Chi, A. Müller, A. K. Hansen, O. B. Jensen, P. M. Petersen,
+and B. Sumpf, “Micro-integrated high-power narrow-linewidth external-
+cavity tapered diode laser at 808 nm,” Appl. Opt., vol. 59, no. 2,
+pp. 295–299, 2020, doi: 10.1364/ao.381439.
+[17] M. Liao, W. Xie, Z. Deng, and J. Li, “A wavelength stabilized
+GaN based laser utilizing distributed Bragg reflector,” in Proc. 16th
+China Int. Forum Solid State Lighting Int. Forum Wide Bandgap
+Semiconductors China (SSLChina: IFWS), Nov. 2019, pp. 273–276, doi:
+10.1109/SSLChinaIFWS49075.2019.9019800.
+Authorized licensed use limited to: BEIHANG UNIVERSITY. Downloaded on August 19,2026 at 10:00:45 UTC from IEEE Xplore.  Restrictions apply. 
+DU et al.: LASER-FREQUENCY STABILIZATION USING DOPPLER-FREE SPECTRUM OF 87Rb D1 LINE
+7006507
+[18] P. Udommai, M. Harvey, and A. J. Murray, “Digitally controlled laser
+frequency stabilization for a ring laser using saturated absorption,”
+Rev. Sci. Instrum., vol. 92, no. 7, Jul. 2021, Art. no. 073004, doi:
+10.1063/5.0050169.
+[19] X. Zhang, K.-K. Huang, H. Xu, Z.-X. Xu, N. Li, and X.-H. Lu, “A
+compact setup of saturated absorption spectroscopy for diode laser
+frequency stabilization,” Chin. Phys. Lett., vol. 29, no. 7, Jul. 2012,
+Art. no. 074206, doi: 10.1088/0256-307x/29/7/074206.
+[20] C. Williams, J. Davila-Rodriguez, K. Bagnell, and P. J. Delfyett,
+“Stabilization of an injection locked harmonically mode-locked laser
+via polarization spectroscopy for frequency comb generation,” in
+Proc. Conf. Lasers Electro-Opt. (CLEO), May 2012, pp. 1–2, doi:
+10.1364/CLEO_AT.2012.JTh2A.50.
+[21] V. Bl¯ums et al., “Laser stabilization to neutral yb in a discharge
+with polarization-enhanced frequency modulation spectroscopy,” Rev.
+Sci. Instrum., vol. 91, no. 12, Dec. 2020, Art. no. 123002, doi:
+10.1063/5.0019252.
+[22] L. Sanglok et al., “Compact modulation transfer spectroscopy module
+for highly stable laser frequency,” Opt. Lasers Eng., vol. 146, May 2021,
+Art. no. 106698, doi: 10.1016/S0031-8914(53)80099-6.
+[23] Z. Xu et al., “Modulation transfer spectroscopy for frequency stabiliza-
+tion of 852 nm DBR diode lasers,” Laser Phys., vol. 30, no. 2, Feb. 2020,
+Art. no. 025701, doi: 10.1088/1555-6611/ab6029.
+[24] D. Brazhnikov et al., “Ultrahigh-contrast saturated-absorption resonance
+to enhance stability of CPT atom clocks,” in Proc. Joint Conf. Eur. Freq.
+Time Forum IEEE Int. Freq. Control Symp. (EFTF/IFCS), Jul. 2017,
+pp. 278–281, doi: 10.1109/FCS.2017.8088867.
+[25] M. A. Hafiz, G. Coget, E. De Clercq, and R. Boudot, “Doppler-free
+spectroscopy on the Cs D1 line with a dual-frequency laser,” Opt. Lett.,
+vol. 41, no. 13, pp. 2982–2985, 2016, doi: 10.1364/ol.41.002982.
+[26] X. Guan et al., “420 nm Faraday optical filter with 2.7 MHz ultra-
+narrow bandwidth based on laser cooled 87Rb atoms,” IEEE Photon.
+Technol. Lett., vol. 35, no. 12, pp. 672–675, Jun. 12, 2023, doi:
+10.1109/LPT.2023.3272005.
+[27] D. Radnatarov, S. Kobtsev, V. Andryushkov, S. Khripunov, E. Baklanov,
+and A. Yakovlev, “Properties of Rb CPT atomic clock at subharmonic
+microwave modulation frequencies,” IEEE Photon. J., vol. 11, no. 4,
+pp. 1–11, Aug. 2019, doi: 10.1109/JPHOT.2019.2925012.
+[28] H.
+K.
+Chau,
+C.
+Bridges,
+and
+P.
+Nisbet-Jones,
+“Portable
+fre-
+quency
+stabilized
+lasers
+for
+quantum
+technologies
+using
+digital
+techniques,” IEEE Trans. Instrum. Meas., vol. 72, pp. 1–6, 2023, doi:
+10.1109/TIM.2023.3285974.
+[29] M. Zhao et al., “Laser frequency stabilization via bichromatic Doppler-
+free spectroscopy of an 87Rb D1 line,” Appl. Opt., vol. 60, no. 17,
+p. 5203, 2021, doi: 10.1364/ao.425694.
+[30] R. Tripathi and G. S. Pati, “Magnetic field measurement using peak-
+locked zeeman coherent population trapping resonance in Rubidium
+vapor,” IEEE Photon. J., vol. 11, no. 4, pp. 1–10, Aug. 2019, doi:
+10.1109/JPHOT.2019.2922831.
+[31] M. Abdel Hafiz et al., “High-contrast sub-Doppler absorption spikes in
+a hot atomic vapor cell exposed to a dual-frequency laser field,” New
+J. Phys., vol. 19, no. 7, Jul. 2017, Art. no. 073028, doi: 10.1088/1367-
+2630/aa7258.
+Pengcheng Du received the Ph.D. degree from the
+Institute of Physics, Chinese Academy of Sciences,
+Beijing, China, in 2019.
+He is currently with the Institute of Large-scale
+Scientific Facility and Centre for Zero Magnetic
+Field Science, Beihang University, Beijing. His
+research interests include quantum precision mea-
+surements, atomic magnetometers, and coherent
+population trapping magnetometer.
+Xianyang Huo received the B.E. degree in mechan-
+ical engineering from Beihang University, Beijing,
+China, in 2021, where he is currently pursuing the
+M.E. degree.
+His research interests include atomic magnetome-
+ters and laser frequency stabilization.
+Feifan Yang received the B.E. degree in detection
+guidance and control technology from the Central
+South University, Changsha, Hunan, China, in 2017.
+He is currently pursuing the Ph.D. degree with
+Beihang University, Beijing, China, as a direct-entry
+doctoral candidate.
+His research interests include atomic magne-
+tometers and vector magnetic field measurement
+techniques,
+particularly
+exploring
+high-precision
+magnetic sensing applications.
+Jiahao Yuan received the B.E. degree in measure-
+ment and control technology and instruments from
+Chongqing University, Chongqing, China, in 2022.
+He is currently pursuing the M.E. degree with Bei-
+hang University, Beijing, China.
+His research interests include atomic magnetome-
+ters and optimization of optical path structure.
+Jin Li (Senior Member, IEEE) received the Ph.D.
+degree in optical engineering from Changchun
+Institute of Optics, Fine Mechanics and Physics,
+Changchun, China, in 2013.
+He currently is a Professor with Beihang Univer-
+sity, Beijing, China. His research interests include
+quantum precision measurements, holography, opti-
+cal imaging, image processing, devices, and sensors.
+Authorized licensed use limited to: BEIHANG UNIVERSITY. Downloaded on August 19,2026 at 10:00:45 UTC from IEEE Xplore.  Restrictions apply. 

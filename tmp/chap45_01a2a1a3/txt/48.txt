@@ -1,0 +1,1360 @@
+Efficient compressed imaging method for a
+microsatellite optical camera
+JIN LI1,2,3,* AND ZILONG LIU1,2,3,4
+1Department of Precision Instrument, Tsinghua University, Beijing 100084, China
+2State Key Laboratory of Precision Measurement Technology and Instruments, Beijing 100084, China
+3Collaborative Innovation Center for Micro/Nano Fabrication, Device and System, Beijing 100084, China
+4Optic Division, National Institute of Metrology, Beijing 100029, China
+*Corresponding author: hljj_tsinghua@163.com
+Received 8 July 2016; revised 1 September 2016; accepted 5 September 2016; posted 7 September 2016 (Doc. ID 270129);
+published 30 September 2016
+Imaging integrated with compression is considered the holy grail of microsatellite photography because it im-
+proves the degree of integration of the camera system, removing the compression system, high capacity storage
+system, and high-speed image transmission system, which consume lots of resources of the satellite platform. In
+this paper, we propose an efficient compressed imaging method for remote sensing photography. We consider
+wavelet coefficients as pixels of a block-wise megapixel sensor (BMPS). We integrate the saliency information
+stage into the BMPS to perform compressed sampling (CS) in order to further improve imaging performance.
+In the compressed sensing process, we use transformed postwavelet coefficients to calculate saliency information
+of images in the postwavelet domain. According to different regions having different saliency information, the
+corresponding sensing resources are allocated to perform CS. CS can obtain the compressed discrete sparse sam-
+ples of the original signal at a much lower sample rate than the Nyquist frequency. The discrete samples signal can
+be reconstructed by a nonlinear recovery algorithm in the ground. Experimental results show that the proposed
+compressed imaging method outperforms the traditional saliency-based methods in terms of multiple assessment
+approaches.
+© 2016 Optical Society of America
+OCIS codes: (170.0110) Imaging systems; (120.4820) Optical systems; (280.4788) Optical sensing and sensors.
+http://dx.doi.org/10.1364/AO.55.008070
+1. INTRODUCTION
+Nowadays, high-resolution Earth observation applications have
+become essential in many fields, such as mapping, environment
+monitoring, and exploration for resources [1,2]. A remote
+sensing optical camera is an important instrument of a satellite
+to complete the Earth observation. Recently, a ground applica-
+tion system makes strict demands on remote sensing images,
+such as submeter-level spatial resolution, revisiting period in
+a day, meter-level image positioning accuracy, and swath. The
+conventional or a single remote sensing small or microsatellite
+is nearly impossible to perform these tasks. The distributed
+formation imaging will become the important direction in
+future small or microsatellite remote sensing technologies. In
+order to meet the requirements on the distributed formation
+imaging of small or microsatellites, remote sensing integrated
+camera technologies are becoming a new research focus in small
+and microsatellite photography [3,4]. The integrated camera
+has many advantages, such as real-time imaging strategy adjust-
+ment, imaging, optimal high-resolution remote imaging, high-
+accuracy image position determination, and so on [3–7]. The
+integrated camera integrates a remote camera and attitude- and
+position-sensitive devices into a new smart payload system.
+However, it still adopts the conventional separation design of
+imaging and compression, and does not complete internal in-
+tegration of the optical camera. In order to reduce system size,
+weight, and power consumption of the camera system for a
+microsatellite, we use the compressed sampling (CS) method
+to complete the integration of imaging and compression to
+improve the degree of integration of a microcamera system.
+Recently, many CS imaging systems have been proposed ac-
+cording to different situations [8–10]. CS is a novel sampling
+theory at a much lower sample rate than Nyquist frequency
+[11,12]. In order to reconstruct signals from significantly fewer
+samples, CS relies on the fact that many natural signals are
+sparse or compressible when expressed in the proper basis. In
+the past few years, a number of theoretical contributions of CS
+have appeared. Goyal et al. [13] discussed a CS-based image
+signal codec in an information-theoretic sense. Wang et al.
+[14] developed a CS-based multiple description coding
+(MDC) for image communication. Wu et al. [15] presented
+8070
+Vol. 55, No. 28 / October 1 2016 / Applied Optics
+Research Article
+1559-128X/16/288070-12 Journal © 2016 Optical Society of America
+a learning-based CS recovery algorithm and used it as a new
+MDC method. Tsaig and Donoho [16] suggested a hybrid
+CS to measure the wavelet coefficients in high-band, while us-
+ing linear reconstruction for the low-band. Marcos et al. [17]
+adopted random convolution to perform CS. Recently, CS has
+been widely used in remote sensing areas [18–20]. Li et al. in-
+tegrated CS into their compression algorithms [21,22]. Jang
+et al. [23] used tunable quantum dots-in-a-well mid-infrared
+detectors to implement multispectral CS. Sheng-liang et al.
+are based on CS to design a phase modulator and subframe
+superimposition to apply CS to remote sensing imagery
+[24]. Wang et al. use an auxiliary image from another sensor
+or another time to reconstruct the current image [25]. These
+methods mainly consider self-situations to implement remote
+sensing CS from an image compression aspect.
+In this paper, we propose a new saliency-based CS scheme from
+an imaging integrated compression aspect. We focus on the trans-
+form domain to calculate the image feature information and
+allocate the corresponding sensing resources to different regions.
+The rest of this paper is organized as follows. Section 2
+presents the principle of the saliency CS. Section 3 presents
+our method. In Section 4, the experimental results are demon-
+strated. Finally, we conclude with the proposed method.
+2. SALIENCY-BASED COMPRESSED IMAGING
+A. Principle
+Remote sensing image interpretation mainly depends on manual
+operation of interpreters. To some extent, remote sensing image
+perceptual quality is influenced by visual attention. Human vision
+pays more attention to salient regions of an image but less atten-
+tion the rest of the image. In [26], Yu et al. proposed a saliency-
+based compressive sampling scheme. The saliency-based CS is
+based on the features of the human visual system, and allocates
+the corresponding sensing resources to different blocks based on a
+saliency map. It allocates more sensing resources to salient regions
+but fewer to nonsalient regions to improve the reconstruction
+quality. In fact, saliency CS can be modeled into a cross-correla-
+tion sampling system, which is shown in Fig. 1.
+An optical signal is simultaneously sampled by a low-reso-
+lution (LR) sensor and a high-resolution block-wise megapixel
+sensor (BMPS). The BMPS is composed of multiple imaging
+units. Each imaging unit is a 16 pixels × 16 pixels image block.
+The LR can capture a LR image. Saliency information is
+detected from the LR image by a pulsed cosine transform
+(PCT) method. The saliency information can be expressed as
+SM  G ⊗absC−1signCX 2;
+(1)
+where X is the LR image, C• is a two-dimensional discrete
+cosine transform (DCT), C−1 is a two-dimensional inverse
+DCT, G represents a two-dimensional Gaussian low-pass filter,
+sign• represents a signum function, ⊗is convolution operation,
+and abs• represents the absolute value function. Based on the
+saliency information map, a saliency controller calculates the num-
+ber of sensing measurements of the corresponding image block,
+and then controls the BMPS to complete sensing sampling.
+B. Analysis of Saliency-based CS
+The saliency-based CS scheme needs to use an LR sensor to
+obtain the saliency information. Based on the saliency informa-
+tion map, the BMPS performs compressed sampling by taking
+16 × 16 blocks as a processing unit. However, the reconstructed
+images produce the blocking effects, which reduce image
+quality. Meanwhile, the PCT method has large error to calcu-
+late saliency information because it only uses the signs of the
+DCT coefficients. We use multiple remote sensing images to
+simulate the saliency-based CS method. The size of the remote
+sensing image is 320 × 320. Images are divided into several
+16 × 16 blocks, which simulates the BMPS. We resize original
+images to 32 × 32 to simulate the LR sensor image. The LR
+sensor image performs a PCT algorithm to calculate a saliency
+information map. The saliency information map performs
+normalization and interpolation operation. We use random
+measurements and the orthogonal matching pursuit (OMP) al-
+gorithm to perform CS. Figure 2 shows the reconstructed im-
+age and saliency information map. The reconstructed image has
+the blocking effects. Meanwhile, the PCT method has large
+error to remote sensing image having abundant texture infor-
+mation. In addition, this method depends on an auxiliary LR
+sensor to perform compressed imaging. The auxiliary LR sensor
+and its following processing and calculating system still increase
+the load of the camera system. In this paper, we integrate the
+saliency information stage into the BMPS to perform CS in
+order to further improve integration level.
+3. SALIENCY COMPRESSED IMAGING BASED
+ON POSTWAVELET TRANSFORM
+Saliency CS uses the BMPS to perform imaging integrated with
+compression. Because the BMPS performs saliency CS taking
+blocks as the processing unit, the reconstructed images have
+serious block effects. Actually, each imaging unit of the BMPS
+is an image block. In this paper, we perform saliency CS based
+Fig. 1.
+Saliency-based CS model.
+Research Article
+Vol. 55, No. 28 / October 1 2016 / Applied Optics
+8071
+on postwavelet transform. In other words, each pixel of the
+BMPS is a wavelet coefficient and it performs saliency CS
+in the postwavelet domain. Figure 3 shows the principle of
+saliency CS based on postwavelet transform. The BMPS in-
+clude three layers, such as an image sampling layer, discrete
+wavelet transform (DWT) layer, and compressed sampling
+layer. The image sampling layer performs photoelectric conver-
+sion and uses an analog-to-digital converter to obtain digitiza-
+tion image data. We define the digitization image data as
+original images. The original images perform DWT transform
+to wavelet subbands in the DWT layer. We define these wavelet
+subbands as BMPS images. The BMPS images perform DCT
+transform to obtain DCT coefficients. Since DCT transform is
+performed in the DWT domain, we define the DCT coeffi-
+cients as postwavelet transformed coefficients. In our method,
+CS is performed in the postwavelet transform domain based
+on saliency information.
+There are two reasons that the DWT coefficients are used as
+the pixels of the BMPS. First, the multilevel DWT coefficients
+have multiresolution features. The DWT is an efficient decom-
+position of an image into lower resolution and details. DWT can
+be viewed as successive low-pass and high-pass filtering of the
+discrete time-domain signal. At each level, the high-pass filter
+produces detailed information [horizontal (H), vertical (V),
+and diagonal (D) information], while the low-pass filter associ-
+ated with scaling function produces the approximate (A) infor-
+mation. The 2D DWT of function f x; y can be expressed as
+W φi1; i2 
+1ﬃﬃﬃﬃﬃﬃﬃﬃ
+I 1I 2
+p
+X
+I2−1
+y0
+X
+I1−1
+x0
+f x; yφi1;i2x; y;
+(2)
+W kψj; i1; i2 
+1ﬃﬃﬃﬃﬃﬃﬃﬃ
+I 1I 2
+p
+X
+I2−1
+y0
+X
+I 1−1
+x0
+f x; yψk
+j;i1;i2x; y;
+k  fH; D; V g;
+(3)
+φi1;i2x; y  φx −i1; y −i2
+
+X
+m
+hφm −2i1
+ﬃﬃ
+2
+p
+φ2x −m
+×
+X
+n
+hφn −2i2
+ﬃﬃ
+2
+p
+φ2x −n;
+(4)
+Fig. 2.
+Reconstructed images based on saliency-based CS with
+M  180. (a) Original image, (b) saliency information map, (c) recon-
+structed image, and (d) magnified part having the blocking effects.
+Fig. 3.
+Principle of saliency CS postwavelet. (a) Imaging system integrated compression, (b) BMPS layers, (c) wavelet transformed image, and
+(d) compressed sampling process based on postwavelet transform.
+8072
+Vol. 55, No. 28 / October 1 2016 / Applied Optics
+Research Article
+ψH
+j;i1;i2x; y  2
+j
+2ψH2jx −i1; 2jy −i2
+ 2
+j
+2
+X
+m
+hψm −2i1
+ﬃﬃ
+2
+p
+ψ2j1x −m
+×
+X
+m
+hψn −2i2
+ﬃﬃ
+2
+p
+ψ2j1x −n;
+(5)
+where φ is called the scaling function. W φi1; i2 coefficients
+define an approximation of f x; y. The W kψj; i1; i2 coeffi-
+cients add horizontal, vertical, and diagonal details. hφ and hψ
+are called wavelet filters. After applying the 2D DWT to an origi-
+nal remote sensing image, we can obtain four subband images
+(A, H, V, D) at each level. Saliency CS is performed in subbands.
+No blocking artifacts are visible on the reconstructed images
+since the DCT transform and CS is performed in each subband
+not in the original image. Second, dependencies remain between
+local neighboring DWT coefficients. DCT transform and CS
+can exploit remaining redundancies between DWT coefficients.
+This is done so that the compression performance can be
+improved.
+In the postwavelet saliency CS, each image block of the
+BMPS, including 4 × 4 wavelet coefficients, is further trans-
+formed using a base to perform saliency compressed sampling.
+The base we can select is DCT, Bandelet, principal component
+analysis, Hadamard transform, and so on. To implement post-
+wavelet saliency compressed sampling, each imaging unit of the
+BMPS, such as LH i, HLi, HH i, i  1; 2; 3, is organized into
+several blocks. Each block is denoted as I, which contains N I
+(N I  256) coefficients. The block I is an imaging unit of
+the BMPS. In the imaging unit of the BMPS, the wavelet co-
+efficients block is divided into 16 coefficient blocks called wave-
+let blocks. Each wavelet block is composed of 4 × 4 wavelet
+coefficients. Actually, when the distance between wavelet coef-
+ficients is larger than 4 pixels, the correlation between coeffi-
+cients is relatively weak. Let f denote a wavelet transform
+block. It includes 16 wavelet coefficients, which are considered
+as N (N  16) vector elements. Therefore, f can also be
+considered as a vector, which has N elements in RN. Let D
+be the postwavelet transform dictionary, in which B denotes
+an orthonormal base. An orthonormal base has N base vectors.
+Let the orthonormal base be ϕn, n ∈1; N. There are
+B  fϕngN
+n1. Let f b be a postwavelet transformed coefficient
+block. The postwavelet transform can be expressed as
+f b 
+X
+16
+n1
+hf ; ϕbni · ϕbn:
+(6)
+In the imaging unit of the BMPS, all wavelet blocks perform
+postwavelet transform. Let F be the transformed postwavelet
+block of the imaging unit of the BMPS. There
+are
+F  ff b
+1; f b
+2;    f b
+N b
+g, where N b (N b  16) are the number
+of transformed postwavelet blocks in F. Let I be the saliency
+map of the BMPS. There are I  fF qgQ
+q1, where Q is the
+number of imaging units in the BMPS.
+Let Γ  fτ1; τ2; …; τM qg denote a sensing measurement
+matrix with M q ≪N I, where M q is the number of sensing
+measurement. M q
+is determined by the saliency map,
+M q ∝F q. Compressed sampling can be expressed as
+Y  ΦF  ΦΨx  Φ0x:
+(7)
+Since M q ≪N I, compression can be achieved. The result-
+ant CS measurements Y are used for the recovery of the original
+signal. Generally, recovery of signal ˜x from the measurements Y
+is an ill-posed problem because of M q ≪N I. However, the
+recovery is possible if the sensing basis Φ and the representation
+basis Ψ are incoherent, that is, any two vectors of Φ and Ψ are
+weakly correlated. With overwhelming probability, the incoher-
+ent sampling matrix Φ0 obeys the restricted isometry property
+(RIP) provided that M q ≫cK longN I∕K , where c is some
+positive constant, K is the sparsity coefficient [27,28]. If the
+RIP is satisfied, the accurate reconstruction signal ˜f can be re-
+constructed via ˜f  Ψ	 ˜x, where ˜x is the solution to the l 1
+norm minimization program:
+˜x  arg min
+x 0
+‖x 0‖l1
+s:t:y  Φ0x 0:
+(8)
+4. SALIENCY INFORMATION CALCULATING
+METHOD
+The saliency-based CS uses the LR senor channel to obtain
+saliency information. In this paper, we calculate saliency infor-
+mation in the postwavelet transform domain of CS in the
+BMPS channel not the LR senor channel to improve integra-
+tion degree. We propose an efficient calculating method of
+saliency information.
+When a two-dimensional image signal performs CS, it first
+performs a sparse representation stage by a group of discrete
+orthogonal basis, such as DCT, fast Fourier transform (FFT),
+and, DWT. We use f to express a two-dimensional BMPS image
+signal. The transformed coefficients matrix can be expressed as
+g  ψf ψT ;
+(9)
+where ψ denotes the discrete orthogonal transform basis matrix.
+ψT is the transpose matrix of the orthogonal matrix. The relation-
+ship between ψT and ψ can be expressed as
+ψ−1  ψT :
+(10)
+Therefore, the relationship between f and g can be ex-
+pressed as
+f  ψT gψ:
+(11)
+The measurement process of CS can be expressed as
+h  Φg  Φψf ψT ;
+(12)
+where Φ denotes the sensing measurement matrix.
+For the image transform stage, the image total energy re-
+mains unchanged before and after transform. Based on the rule,
+there is the equation as
+X
+i
+X
+j
+f i; j2 
+X
+i
+X
+j
+gi; j2:
+(13)
+The above equation also be expressed by a matrix way as
+tracef f T   traceggT ;
+(14)
+where trace• represents a matrix trace operation.
+In order to allocate the sensing resource according the cor-
+responding block information, we build a context decision
+map. CS uses a random sampling method at a much lower sam-
+ple rate than Nyquist frequency to obtain the discrete samples
+Research Article
+Vol. 55, No. 28 / October 1 2016 / Applied Optics
+8073
+of the sparse signal. The discrete samples signal can be recon-
+structed by a nonlinear recovery algorithm. Usually the deriva-
+tive or gradient is a natural basis for the spatial feature of an
+image. In [29], the gradient combined with the Sobel operator
+is used to detect the edge to identify image information. In our
+work, the gradient operation is expressed as
+∇f x; y  f x; y −f x −1; y i
+⇀
+x
+ f x; y −f x; y −1 i
+⇀
+y;
+(15)
+where i
+⇀
+x and i
+⇀
+y are unit vectors in the x- and y-directions. In a
+block, the gradient magnitudes as follows:
+E2 
+1
+I × J ×
+X
+I
+x1
+X
+J
+y1
+j∂f xj2  j∂f yj2;
+(16)
+where ∂f x f x;y−f x −1;y, ∂f y f x;y −f x;y−1.
+In a block, we use ∇f x and ∇f y to express a gradient
+x- and y-component matrix, which is composed of ∂f x and
+∂f y, respectively. We define a factor matrix K , which can be
+expressed as
+K 
+2
+6666666664
+−1
+0
+0
+0
+0
+  
+0
+0
+1
+−1
+0
+0
+0
+  
+0
+0
+0
+1
+−1
+0
+0
+  
+0
+0
+0
+0
+1
+−1
+0
+  
+0
+0
+0
+0
+0
+1
+−1
+  
+0
+0
+0
+0
+0
+0
+1
+  
+0
+0
+0
+0
+0
+0
+0
+  
+−1
+0
+0
+0
+0
+0
+0
+  
+1
+0
+3
+7777777775
+I×J
+:
+(17)
+∇f x and ∇f y can be expressed by the factor matrix as ∇f x 
+f K and ∇f y  K T f . From Eqs. (9) and (11), ∇f x and ∇f y
+can be expressed as
+∇f x  f K  ψT gψψT Pψ  ψT gPψ;
+(18)
+∇f y  K T f  ψT PψT ψT gψ  ψT PT gψ;
+(19)
+where P is the transformed coefficients of K .
+Based on Eqs. (9)–(11), we can obtain the very important
+results from Eqs. (18) and (19). That is, gP, PT g are the trans-
+formed coefficients of ∇f x and ∇f y, respectively. Therefore,
+we can get
+1
+I × J ×
+X
+I
+x1
+X
+J
+y1
+j∂f xj2 
+1
+I × J trace∇f x∇f xT 
+
+1
+I × J tracegPgPT 
+
+1
+I × J tracegPPT gT ;
+(20)
+1
+I × J ×
+X
+I
+x1
+X
+J
+y1
+j∂f yj2 
+1
+I × J trace∇f yT ∇f y
+
+1
+I × J tracePT gT PT g
+
+1
+I × J tracegT PPT g:
+(21)
+From Eqs. (20) and (21), Eq. (13) can be expressed as
+E2 
+1
+I × J tracegPPT gT   tracegT PPT g:
+(22)
+Let Q  PPT . Since P is the transformed coefficients of
+K , Q is a constant matrix. In our imaging integrated with
+compression, we can perform 4 × 4 or 8 × 8 DCT transform
+for each imaging unit in the BMPS sensor. So, Q can be ex-
+pressed as
+Q4×4 
+2
+64
+0
+0
+0
+0
+0
+0.5858
+0
+0
+0
+0
+2
+0
+0
+0
+0
+3.4142
+3
+75
+4×4
+;
+(23)
+Q8×8 
+2
+66666666664
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0.1522
+0
+0
+0
+0
+0
+0
+0
+0
+0.5858
+0
+0
+0
+0
+0
+0
+0
+0
+1.2346
+0
+0
+0
+0
+0
+0
+0
+0
+2.0000
+0
+0
+0
+0
+0
+0
+0
+0
+2.7654
+0
+0
+0
+0
+0
+0
+0
+0
+3.4142
+0
+0
+0
+0
+0
+0
+0
+0
+3.8478
+3
+77777777775
+8×8
+:
+(24)
+From Eqs. (23) and (24), Q is a diagonal matrix. So, Eq. (22)
+can be expressed as
+E2 1
+I ×JtracegQgT tracegT Qg
+ 1
+I ×JtraceQggT traceQgT g
+ 1
+I ×J
+X
+M
+u1
+X
+N
+v1
+Qu;u×gu;v2
+X
+M
+u1
+X
+N
+v1
+Qv;v×gu;v2
+
+ 1
+I ×J
+X
+M
+u1
+X
+N
+v1
+Ru;v×gu;v2
+
+;
+(25)
+8074
+Vol. 55, No. 28 / October 1 2016 / Applied Optics
+Research Article
+where Ru; v is constant matrix, which can be expressed as
+R4×4 
+2
+64
+0
+0.5858
+2.0000
+3.4142
+0.5858
+1.1716
+2.5858
+4.0000
+2.0000
+2.5858
+4.0000
+5.4142
+3.4142
+4.0000
+5.4142
+6.8284
+3
+75
+4×4
+;
+(26)
+R8×8 
+2
+6666666664
+0
+0.1522
+0.5858
+1.2346
+2.0000
+2.7654
+3.4142
+3.8478
+0.1522
+0.3045
+0.7380
+1.3869
+2.1522
+2.9176
+3.5665
+4.0000
+0.5858
+0.7380
+1.7161
+1.8204
+2.5858
+3.3512
+4.0000
+4.4335
+1.2346
+1.3869
+1.8204
+2.4693
+3.2346
+4.0000
+4.6488
+5.0824
+2.0000
+2.1522
+2.5858
+3.2346
+4.0000
+4.7654
+5.4142
+5.8478
+2.7654
+2.9176
+3.3512
+4.0000
+4.7654
+5.5307
+6.1796
+6.6131
+3.4142
+3.5665
+4.0000
+4.6488
+5.4142
+6.1796
+6.8284
+7.2620
+3.8478
+4.0000
+4.4335
+5.0824
+5.8478
+6.6131
+7.2620
+7.6955
+3
+7777777775
+8×8
+:
+(27)
+As Eq. (25) displayed, the information of the block can be
+its transformed coefficients. The saliency information map
+of the block is E2, which is obtained by Eq. (25). Let mi denote
+the i-th block of gradient magnitude. Thus, the i-th element
+of the saliency information map can be expressed as
+mi 
+1
+I × J Ei2:
+(28)
+5. PROPOSED SALIENCY-BASED CS METHOD
+It is shown in Section 3 that the computation of saliency in-
+formation in the sparse representation stage is simple. We first
+obtain the BMPS image. Each pixel of the BMPS image is a
+wavelet coefficient. In the BMPS image, we future perform
+DCT transform to calculate saliency information and com-
+pressed sampling in terms of calculated saliency information.
+We allocate the sensing resource according the built saliency
+information. Figure 4 shows the principle of the proposed CS
+method. The saliency CS mainly includes two parts, such as
+compressed sampling and ground reconstruction. In the com-
+pressed sampling part, a CMOS sensor obtains the image
+layer, the image layer performs three-level wavelet transform
+to obtain the BMPS image. The BMPS image performs
+DCT transform to transformed postwavelet coefficients. A
+saliency information calculation module obtains a saliency
+map based on Eq. (25). The constant matrix displayed in
+Eqs. (26) and (27) is stored into a table of saliency calculation
+parameter. Based on saliency calculation, a sensing controller
+controls the measurement sampling module to perform sens-
+ing sampling.
+The CS process can be expressed as the following steps:
+(1) Each imaging unit of the BMPS is a 16 × 16 image
+block. The image block is divided into subblocks of size
+4 × 4. We use Bi;j to represent the block at the location
+i; j, where i, j denotes the position of image subblock in
+an imaging unit of the BMPS. All image subblocks perform
+4 × 4 DCT transform. Figure 5 shows the process of postwa-
+velet transform.
+(2) Calculate the saliency information of each subblock by
+Eq. (28), denote the results of mi;j by Sali;j, where the subblock
+is one of block in an imaging unit of the BMPS.
+(3) Calculate the saliency information of each imaging unit
+of the BMPS, denote the results by F u;v. F u;v represents the
+imaging unit at the location u; v in the BMPS sensor:
+F u;v 
+X
+I
+i1
+X
+J
+j1
+Sali;j:
+(29)
+(4) Build a saliency map S to record the saliency feature.
+We use the following selection rule:
+Su;v 
+ 1
+F u;v ≥T
+0
+F u;v < T ;
+(30)
+where T is the threshold which is determined by the user. The
+threshold influences the saliency map and reconstructed image
+quality. At the same compression ratio, the smaller the thresh-
+old is, the better the imaging quality is. At the same imaging
+quality, a suitable threshold can obtain the optimal compression
+ratio. In addition, the compression ratio at the same threshold is
+Fig. 4.
+Saliency CS scheme.
+Research Article
+Vol. 55, No. 28 / October 1 2016 / Applied Optics
+8075
+proportional to the imaging quality. In order to improve the
+quality of the reconstructed image, we use the median filter
+to refine saliency information. The refined saliency information
+can be expressed as
+W m;n  1
+3
+X
+m1
+um−1
+X
+n1
+vn−1
+Su;v:
+(31)
+The total saliency information W m;n of each imaging unit of
+the BMPS will be used for further sensing allocation.
+(5) Allocate
+sensing
+resources
+and
+perform
+sensing
+sampling.
+We allocate the sensing resource according to the built
+saliency decision map. The imaging unit of the BMPS is di-
+vided into several subblocks. Each subblock performs sparse
+transform to obtain transformed coefficients. The transformed
+coefficients are used to calculate saliency information to create
+the saliency decision map. Based on the saliency decision map,
+we perform sensing measurements. Since posttransform saliency
+compressed sampling is performed in the postwavelet domain,
+the sensing measurement resources of the imaging unit of the
+BMPS in the DC postwavelet subband allocate the measurement
+number with its sampling number. For other DC postwavelet
+subbands, the CS sensing matrices have different sizes because
+the different imaging units include different information fea-
+tures. Let the number of imaging units of the BMPS be L.
+The CS sensing matrices of each imaging unit are denoted as
+Φp; p  1; 2; …; L. The sensing process can be expressed as
+2
+6664
+Y 1
+Y 2
+...
+Y L
+3
+7775 
+2
+6664
+Φ1
+Φ2
+..
+.
+ΦL
+3
+7775
+2
+6664
+X 1
+X 2
+...
+X L
+3
+7775:
+(32)
+The relationship between before and after the sensing sam-
+pling can be expressed as
+CR ×
+X
+p
+SumX p 
+X
+p
+SumΦ
+κp
+p X p;
+(33)
+where κp is the allocating weight of the sensing resources,
+Sum• is the data calculation function, CR is compression
+ratio. The allocating weight of the sensing resources needs
+to satisfy the following function as
+f κ	  arg min
+κ∈R
+‖ΓY  −ΓX ‖2
+s:t:CR ×
+X
+p
+SumX p 
+X
+p
+SumΦ
+κp
+p X p:
+(34)
+Fig. 5.
+DCT transform of BMPS. (a) Imaging unit of BMPS,
+including
+16 	 16
+image blocks;
+(b) a
+imaging unit
+having
+16 	 16 pixels; and (c) DCT coefficients after each 4 	 4 subblock
+performing 4 	 4 DCT transform.
+Fig. 6.
+BMPS image. (a) Original image and (b) BMPS image.
+8076
+Vol. 55, No. 28 / October 1 2016 / Applied Optics
+Research Article
+Because the different blocks include different information fea-
+tures, the CS sensing matrices have different sizes. We use the
+saliency information map to calculate the allocating weight of
+the sensing sources, which can be expressed as
+κp 
+W m;n
+PN
+n1
+PM
+m1 W m;n
+× CR ×
+X
+p
+SumX p:
+(35)
+(6) Perform quantization, entropy coding and packing, and
+reconstructed images.
+6. EXPERIMENT
+A. Experiment 1
+To verify the feasibility of our approach, we use remote sensing
+images to perform the test experiment. Remote sensing
+images perform wavelet transform to obtain the BMPS image.
+Figure 6 shows the obtained BMPS image. In the BMPS
+image, each imaging unit includes 16 	 16 pixels. The
+BMPS image performs DCT transform to obtain transformed
+postwavelet coefficient blocks. After DCT transform, our
+saliency calculating method is performed to obtain the saliency
+information map. Figure 7 shows the transformed postwavelet
+coefficient blocks and saliency map. After saliency information
+calculating, the transformed postwavelet coefficient blocks per-
+form sensing measurement to obtain sensing measurement im-
+ages. The sampled images perform reconstruction processing by
+using the OMP algorithm [30–32]. The inverse DCT trans-
+form is computed to obtain wavelet transform. Finally, the in-
+verse DWT transform is computed to obtain reconstruction,
+which is shown in Fig. 8. For comparison, we use other
+Fig. 7.
+Saliency information calculation. (a) Transformed postwavelet coefficients and (b) saliency information map.
+Fig. 8.
+Reconstructed image. (a) Reconstructed posttransformed coefficients and (b) reconstructed image.
+Table 1.
+Calculated Average PSNR of the Three
+Methods at Compression Ratio of 0.8125
+Methods
+PSNR(dB)
+CS without saliency
+35.8761
+PCT-CS
+37.3525
+Our method
+40.3641
+Research Article
+Vol. 55, No. 28 / October 1 2016 / Applied Optics
+8077
+algorithms like the PCT-CS method [26] and the CS without
+saliency map method to perform compressed sampling. At com-
+pression ratio 0.8125, the average peak signal-to-noise ratio
+(PSNR) of the three methods is shown in Table 1. The com-
+pression ratio is defined as the ratio between the sampling num-
+ber of the sensing measurement and imaging unit of the BMPS.
+The PSNR is defined as 10log2552/MSE, where MSE is the
+squared error between the original and reconstructed images.
+Fig. 9.
+Reconstructed image comparison. (a) Original image, (b) CS without saliency information, (c) PCT-CS method, and (d) our method.
+Fig. 10.
+PSNR of three different methods.
+Table 2.
+MSSIM and VIF Values at Different
+Compression Ratio
+Methods
+Compressed
+Ratio
+DCT-CS
+PCT-CS
+Our
+Method
+MSSIM
+0.30
+0.3629
+0.4808
+0.8097
+0.38
+0.4876
+0.5748
+0.8278
+0.46
+0.5903
+0.7071
+0.8492
+0.54
+0.6930
+0.7955
+0.8755
+0.62
+0.7758
+0.8545
+0.8990
+0.70
+0.8418
+0.9133
+0.9263
+0.78
+0.8971
+0.9400
+0.9431
+0.86
+0.9341
+0.9646
+0.9615
+VIF
+0.30
+0.1063
+0.1511
+0.4672
+0.38
+0.1753
+0.2076
+0.4882
+0.46
+0.2391
+0.3058
+0.5111
+0.54
+0.3205
+0.3927
+0.5517
+0.62
+0.3974
+0.4662
+0.5843
+0.70
+0.4712
+0.5653
+0.6228
+0.78
+0.5575
+0.6304
+0.6766
+0.86
+0.6316
+0.7123
+0.7248
+8078
+Vol. 55, No. 28 / October 1 2016 / Applied Optics
+Research Article
+The PSNR of our method is 40.3641 dB. The result of the PCT
+saliency CS is more effective than the CS method without using
+saliency information. The processing result of our method is bet-
+ter than that of the other methods. The result of our method is
+higher than the PCT saliency CS because the reconstructed im-
+ages do not have the blocking effects and the saliency calculating
+method is more efficient to monitor saliency information.
+B. Experiment 2
+To efficiently test the performance of our method, we apply the
+multiple reconstructed images of the different methods to
+perform image statistical analysis. First, the multiple remote sens-
+ing image performs three-level wavelet transform to simulate the
+BMPS. And then, the BMPS image performs DCT transform
+and compressed sampling to obtain the compressed image. The
+Fig. 11.
+Experiment devices. (a) Experiment camera and (b) standard target.
+Fig. 12.
+Reconstructed images at different compression ratio: (a) R  0.38, (b) R  0.54, (c) R  0.70, and (d) R  0.86.
+Research Article
+Vol. 55, No. 28 / October 1 2016 / Applied Optics
+8079
+OMP algorithm recovers the compressed sampling image.
+Finally, inverse DCT and DWT obtain the reconstructed
+image. We perform statistical analysis on the restored images.
+Figure 9(a) shows the original image. The different methods are
+employed to calculate the sensing sampling. Figures 9(b)–9(d)
+show the restored images by different sampling methods.
+We use multiple QuickBird satellite images to further
+compare the compressed imaging performance of our method
+with those of the PCT saliency CS method and the CS method
+without saliency information. We use the three methods to
+sensing sampling from a QuickBird satellite testing image.
+The reconstructed images perform PSNR analysis. We used
+different images from the testing image database to measure the
+corresponding PSNRs. The average PSNR is considered as the
+PSNR of the method. The calculated PSNRs of the different
+methods are shown in Fig. 10. We perform other image quality
+assessments by using the mean measure of structural similarity
+(MSSIM) [33] and visual information fidelity (VIF) [34]. The
+MSSIM and VIF are based on the hypothesis that the human
+visual system is highly adopted for extracting the structure in-
+formation. The MSSIM and VIF values at different compressed
+ratios are shown in Table 2. Because we use several key tech-
+nologies, such as the postwavelet to perform compressed sam-
+pling and the transformed coefficients saliency calculation
+method, our method outperforms the traditional saliency-based
+methods.
+C. Experiment 3
+We use a self-developed prototype of an optical camera based
+on saliency compressed sampling to perform an imaging experi-
+ment. We use a standard resolution panel target [see Fig. 11(b)]
+to test our method. The standard target image is acquired by
+our camera in the laboratory in order to imaging performance.
+The testing camera is shown Fig. 11(a). The focus length of the
+camera is 1 m. The spectral bands are 500–900 nm. The BMPS
+is composed of three layers, including the CMOS sensor, wave-
+let transform layer, and compressed sampling layer. The recon-
+structed images at the different compression ratios are shown
+in Fig. 12.
+We make the camera work 15 min to obtain multiple frames
+images. Our camera can output original images and sensing
+measured images. The captured images perform PSNR analysis
+to compare image quality. Figure 13 shows the testing results.
+We use several state-of-the-art assessment methods, such as
+SSIM, VIF, and localized mutual information (LMI) [35],
+to further analyze our method performance. These assessment
+methods measure the agreement between the original and re-
+constructed images. The higher the measured values are, the
+better the quality of the reconstructed image is. Figures 13–16
+show the testing results. As the results displayed from
+Figs. 13–16, the proposed method is superior to the conven-
+tional methods. In addition, as shown in Figs. 13–16, the
+advantages of the proposed method become inconspicuous
+at larger compression ratios (note that compression ratio here
+is a ratio between the compressed image and original image).
+This is due to the fact that the allocated sensing resources for
+each block with and without saliency information are closer at a
+larger CR. The smaller the amount of compression is, the larger
+the CR is. Saliency information allocates the sensing resources.
+Under the smaller CR, the method without saliency informa-
+tion equally allocates the sensing resources. Many zeros areas in
+Fig. 13.
+PSNR performance testing.
+Fig. 14.
+LMI performance testing.
+Fig. 16.
+VIF performance testing.
+Fig. 15.
+MSSIM performance testing.
+8080
+Vol. 55, No. 28 / October 1 2016 / Applied Optics
+Research Article
+postwavelet coefficients waste the sensing resources. The recon-
+structed image without saliency information has lower quality
+than using saliency information. Under the larger CR, the
+allocated sensing resources with and without saliency informa-
+tion are closer. Therefore, they have closer imaging quality.
+Based on the above analysis, we can see that the proposed
+method is effective and it outperforms the traditional saliency-
+based methods in terms of multiple assessment approaches.
+7. CONCLUSION
+In this paper, a new saliency compressed sampling method has
+been proposed in the postwavelet transform domain. We per-
+form saliency compressed sampling in the postwavelet domain
+not the image domain in order to avoid the block effect. We
+proposed an efficient saliency calculation method based on
+postwavelet coefficients. We evaluate the performance of our
+method with various evaluation methods and found that the
+proposed method is effective and it outperforms the traditional
+saliency-based methods.
+Funding.
+National Natural Science Foundation of China
+(NSFC) (61505093, 61505190); National Key Research and
+Development Plan (2016YFC0103600).
+REFERENCES
+1. J. W. Figoski, “Quickbird telescope: the reality of large high-quality
+commercial space optics,” Proc. SPIE 3779, 22–30 (1999).
+2. C. Han, “Recent earth imaging commercial satellites with high reso-
+lutions,” Chin. J. Opt. Appl. Opt. 3, 202–208 (2010).
+3. J. Li, F. Xing, and Z. You, “Space high-accuracy intelligence payload
+system
+with
+integrated
+attitude
+and
+position
+determination,”
+Instrument 2, 3–16 (2015).
+4. Z. You, C. Wang, F. Xing, and T. Sun, “Key technologies of smart
+optical payload in space remote sensing,” Spacecraft Recovery
+Remote Sens. 34, 35–43 (2013).
+5. C. Wang, Z. You, F. Xing, and G. Zhang, “Image motion velocity
+field for wide view remote sensing camera and detectors exposure
+integration control,” Acta Opt. Sin. 33, 88–95 (2013).
+6. C. Wang, F. Xing, H. Wang, and Z. You, “Optical flow method for light-
+weight agile remote sensor design and instrumentation,” Proc. SPIE
+8908, 1–10 (2013).
+7. C. Wang, Z. You, F. Xing, B. Zhao, B. Li, G. Zhang, and Q. Tao,
+“Optical flow inversion for remote sensing image dense registration
+and sensor’s attitude motion high-accurate measurement,” Math.
+Probl. Eng. 2014, 431613 (2014).
+8. K. He, M. K. Sharma, and O. Cossairt, “High dynamic range coherent
+imaging using compressed sensing,” Opt. Express 23, 30904–30916
+(2015).
+9. B. T. Bosworth, J. R. Stroud, D. N. Tran, T. D. Tran, S. Chin, and M. A.
+Foster, “High-speed flow microscopy using compressed sensing with
+ultrafast laser pulses,” Opt. Express 23, 10521–10532 (2015).
+10. J. Huang, M. Sun, K. Gumpper, Y. Chi, and J. Ma, “3D multifocus
+astigmatism and compressed sensing (3D MACS) based superreso-
+lution reconstruction,” Biomed. Opt. Express 6, 902–917 (2015).
+11. D. L. Donoho, “Compressed sensing,” IEEE Trans. Inf. Theory 52,
+1289–1306 (2006).
+12. E. J. Candès, J. Romberg, and T. Tao, “Robust uncertainty principles:
+exact signal reconstruction from highly incomplete frequency informa-
+tion,” IEEE Trans. Inf. Theory 52, 489–509 (2006).
+13. V. K. Goyal, A. K. Fletcher, and S. Rangan, “Compressive sensing and
+lossy compression,” IEEE Signal Process. Mag. 25(2), 48–56 (2008).
+14. L. J. Wang, X. L. Wu, and G. M. Shi, “A compressive sensing
+approach of multiple descriptions for network multimedia communica-
+tion,” in IEEE Workshop on Multimedia Signal Processing (IEEE,
+2008), pp. 445–449.
+15. F. Wu, G. Shi, W. Dong, and X. Wu, “Learning-based recovery of
+compressive sensing with application in multiple description coding,”
+in IEEE International Workshop on Multimedia Signal Processing
+(IEEE, 2009), pp. 1–5.
+16. Y. Tsaig and D. L. Donoho, “Extensions of compressed sensing,”
+Signal Process. 86, 533–548 (2006).
+17. D. Marcos, T. Lasser, A. López, and A. Bourquard, “Compressed im-
+aging by sparse random convolution,” Opt. Express 24, 1269–1290
+(2016).
+18. J. W. Ma, “Single-pixel remote sensing,” IEEE Geosci. Remote Sens.
+Lett. 6, 199–203 (2009).
+19. J. Ma and M. Y. Hussaini, “Extensions of compressed imaging: flying
+sensor, coded mask, and fast decoding,” IEEE Trans. Instrum. Meas.
+60, 126–136 (2011).
+20. L. Zhang and K. Wang, “New region of interest image coding and its
+applications for remote sensing image,” Chin. Opt. Lett. 4, 76–79 (2006).
+21. J. Li, F. Xing, T. Sun, and Z. You, “Multiband CCD image compression
+for space camera with large field of view,” J. Appl. Math. 2014, 1–8
+(2014).
+22. J. Li, F. Xing, and Z. You, “An efficient image compressor for charge
+coupled devices camera,” Sci. World J. 2014, 1–20 (2014).
+23. W.-Y. Jang, M. M. Hayat, S. E. Godoy, S. C. Bender, P. Zarkesh-Ha,
+and S. Krishna, “Data compressive paradigm for multispectral sensing
+using tunable DWELL mid-infrared detectors,” Opt. Express 19,
+19454–19472 (2011).
+24. L. Sheng-liang, L. Kun, Z. Feng, Z. Li, X. Long-long, and H. Da-peng,
+“Innovative remote sensing imaging method based on compressed
+sensing,” Opt. Laser Technol. 63, 83–89 (2014).
+25. L. Wang, K. Lu, and P. Liu, “Compressed sensing of a remote sensing
+image based on the priors of the reference image,” IEEE Geosci.
+Remote Sens. Lett. 12, 736–740 (2015).
+26. Y. Yu, B. Wang, and L. Zhang, “Saliency-based compressive sam-
+pling for image signals,” IEEE Signal Process. Lett. 17, 973–976
+(2010).
+27. E. Candès and T. Tao, “Near optimal signal recovery from random
+projections: Universal encoding strategies,” IEEE Trans. Inf. Theory
+52, 5406–5425 (2006).
+28. D. L. Donoho, “Compression sensing,” IEEE Trans. Inf. Theory 52,
+5406–5425 (2006).
+29. B. Li, R. Yang, and H. Jiang, “Remote-sensing image compression
+using two-dimensional oriented wavelet transform,” IEEE Trans.
+Geosci. Remote Sens. 49, 236–250 (2011).
+30. X. L. Wu and X. J. Zhang, “Model-guided adaptive recovery of com-
+pressive
+sensing,”
+in
+Proceedings
+of
+the
+Data
+Compression
+Conference (2009), pp. 123–132.
+31. L. H. He and L. Carin, “Exploiting structure in wavelet-based Bayesian
+compressive sensing,” IEEE Trans. Signal Process. 57, 3488–3497
+(2009).
+32. D. Venkatraman and A. Makur, “A compressive sensing approach to
+object-based
+surveillance
+video
+coding,”
+in
+IEEE
+International
+Conference on Acoustics, Speech, and Signal Processing (IEEE,
+2009), pp. 3513–3516.
+33. Z. Wang, A. Bovik, H. Sheikh, and E. Simoncelli, “Image quality as-
+sessment: From error visibility structural similarity,” IEEE Trans.
+Image Process. 13, 600–612 (2004).
+34. H. Sheikh and A. Bovik, “Image information and visual quality,” IEEE
+Trans. Image Process. 15, 430–444 (2006).
+35. M. Hossny, S. Nahavandi, D. Creighton, and A. Bhatti, “Image fusion
+performance metric based on mutual information and entropy driven
+quadtree decomposition,” Electron. Lett. 46, 1266–1268 (2010).
+Research Article
+Vol. 55, No. 28 / October 1 2016 / Applied Optics
+8081

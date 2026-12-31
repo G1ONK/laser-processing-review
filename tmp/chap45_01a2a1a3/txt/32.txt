@@ -1,0 +1,563 @@
+Optimizing repetition rate and fluence for improved groove depth in 
+femtosecond laser processing of silicon
+Siwei Zhang a, Yuhang Li a
+, Shunshuo Cai a, Zhe Zhang b
+, Kunpeng Zhang a
+, Haiyan Shi b,  
+Misheng Liang c, Rui You c, Yiling Lian d, Yu Hou a,*, Zichen Zhang b,e,**
+a Microelectronics Instruments and Equipment R&D Center, Institute of Microelectronics, Chinese Academy of Sciences, 3 Beitucheng West Road, Beijing, 100029, China
+b School of Integrated Circuit Science and Engineering, Beihang University, Beijing, 100191, China
+c Laboratory of Intelligent Microsystems, School of Instrument Science and Optoelectronics Engineering, Beijing Information Science and Technology University, Beijing, 
+100192, China
+d Department of Mechanical Engineering, The University of Hong Kong, Pokfulam Road, Hong Kong Special Administrative Region of China
+e Shanxi Key Laboratory of Advanced Semiconductor Optoelectronic Devices and Integrated Systems, 048000, Shanxi, China
+A R T I C L E I N F O
+Keywords:
+Silicon groove
+Femtosecond laser
+Plasma
+Phase transition
+A B S T R A C T
+Femtosecond laser processing allows controlled modification of the optical, electrical, and chemical properties of 
+silicon microstructures, expanding their functional range. However, the fabrication of high–aspect ratio features 
+remain difficult due to incomplete understanding of the interaction between laser parameters and material 
+response. Herein, we processed silicon using femtosecond lasers at different fluences (2.32, 5.03, and 10.06 J/ 
+cm2) and repetition rates (1, 10, and 50 kHz). The optimal condition of 10 kHz and 2.32 J/cm2 enabled sig­
+nificant structural improvement, multiple scans increased groove depth from 4 μm to 18 μm relative to a single 
+scan, while simultaneously enhancing edge sharpness and suppressing recast layer formation. Transient reflec­
+tivity and plasma emission analyses revealed that material removal at a laser fluence of 2.32 J/cm2 proceeds via 
+a non-thermal phase transition, whereas higher fluences trigger pronounced phase explosion. Morphological 
+evolution of the processed surfaces further suggests that at 10 kHz, cumulative thermal effects enhance ablation 
+efficiency without inducing the plasma shielding observed at higher repetition rates. Under the proposed 
+parameter conditions, repeated scanning increases the contact angle from 126◦to 136◦, demonstrating the 
+effectiveness of this approach in tailoring surface functionality. This study provides a systematic understanding 
+of silicon structuring dynamics and establishes a practical strategy for fabricating high-quality, application- 
+relevant structures.
+1. Introduction
+Femtosecond laser processing enables high-precision fabrication in 
+semiconductors [1–5], with minimal thermal damage due to its ultra­
+short pulse duration and high peak intensity. In silicon photonics, 
+laser-fabricated waveguides [6,7] and optical interconnects [8–10] are 
+essential for efficient light propagation [11]. In sensor applications, 
+laser-induced microgrooves [12] can significantly enhance sensitivity. 
+Femtosecond lasers also allow direct fabrication of functional micro­
+structures such as microgears and springs [13] for high-performance 
+actuators, where the precision and structural integrity of silicon com­
+ponents are critical to device reliability. For surface patterning, 
+pre-structured substrates facilitate the formation of highly regular, 
+bifurcation-free periodic features under wide-area irradiation without 
+scanning [14].
+To achieve high-precision and high-quality structures, researchers 
+have focused on optimizing laser parameters. Kamlage et al. [15] 
+observed that during femtosecond laser drilling of micro-holes in metals, 
+particles with a lower optical breakdown threshold are ejected and can 
+scatter or absorb incoming laser energy, thereby reducing ablation ef­
+ficiency. Furthermore, increased pulse overlap may lead to material 
+accumulation on the surface, reducing the effectiveness of subsequent 
+pulses [16]. By tuning the repetition rate from kHz to the MHz range, the 
+accumulated temperature increases from about 300 K to over 1200 K 
+* Corresponding author.
+** Corresponding author. School of Integrated Circuit Science and Engineering, Beihang University, Beijing, 100191, China.
+E-mail address: zz241@buaa.edu.cn (Z. Zhang). 
+Contents lists available at ScienceDirect
+Journal of Materials Research and Technology
+journal homepage: www.elsevier.com/locate/jmrt
+https://doi.org/10.1016/j.jmrt.2025.12.173
+Received 2 July 2025; Received in revised form 31 August 2025; Accepted 16 December 2025  
+Journal of Materials Research and Technology 40 (2026) 799–807 
+Available online 17 December 2025 
+2238-7854/© 2025 The Authors. Published by Elsevier B.V. This is an open access article under the CC BY-NC-ND license ( http://creativecommons.org/licenses/by- 
+nc-nd/4.0/ ). 
+[17], indicating a pronounced thermal effect. In the GHz regime, the 
+deepest holes are obtained in burst mode, reaching depths of nearly 1 
+mm with diameters of 35 μm, corresponding to an aspect ratio of 27 
+[18]. In the BiBurst mode, where bursts occur at a repetition rate of 64 
+MHz and each burst contains multiple pulses at 5 GHz, air ionization can 
+be effectively suppressed [19]. Under optimized conditions, the ablated 
+volume can be up to 4.5 times greater than that achieved in single-pulse 
+mode [20]. Additional strategies, such as external field assistance, have 
+also shown promise in improving processing outcomes. Under ultralow 
+fluence and high repetition rates, uniform oxide layers can form on the 
+silicon surface, which subsequently serve as effective etching masks 
+[21]. By combining femtosecond laser processing with anisotropic 
+chemical etching, structured silicon surfaces such as inverted pyramids, 
+V-grooves, and positive pyramid arrays have been successfully fabri­
+cated. The structured arrays exhibit superhydrophilic behavior, 
+achieving a contact angle as low as 4.556◦[22]. Silicon surface struc­
+turing in liquid was achieved using a time-delayed pair of 
+Gaussian-shaped femtosecond laser pulses. The first pulse generates a 
+microbubble near the molten silicon surface, which transiently scatters 
+the second pulse. This dynamic interaction modulates the spatial in­
+tensity distribution of the second pulse, resulting in ripple patterns with 
+unusually high surface-relief contrast, well-defined subsurface annular 
+nanocavities, and smooth interfacial morphology [23].
+Tuning processing parameters and the surrounding environment can 
+significantly enhance energy absorption, modify material removal 
+mechanisms, and promote mass ejection. However, in silicon, phase 
+transition dynamics and its removal processes remain complex and 
+poorly understood. [24–26]. At low fluence, the material undergoes 
+surface modification rather than removal. While thermal damage re­
+mains minimal [27], the ablation rate is low, resulting in limited pro­
+cessing efficiency. At higher fluence, femtosecond laser irradiation leads 
+to substantial material removal, primarily through the ejection of 
+overheated liquid clusters [28] or isolated atoms [29,30]. Despite the 
+increased ablation efficiency, this regime tends to generate significant 
+recast and thermal damage [31], limiting the structural precision.
+Whereas earlier studies emphasized MHz/GHz bursts or etching- 
+assisted approaches, this work focuses on the kilohertz regime to 
+reduce pulse–pulse interactions and establish a systematic correlation 
+between fluence and removal mechanisms. To investigate the influence 
+of laser parameters on silicon surface structuring, we selected a fluence 
+range spanning the transition from surface modification to full ablation 
+and used repetition rates of 1, 10, and 50 kHz to examine pulse–pulse 
+interaction effects. Consistent spot overlap was ensured by precisely 
+controlling the scanning speed and the number of passes. The ultrafast 
+surface phase transition and material removal process was characterized 
+by using transient reflectivity imaging [30,32] and plasma emission 
+imaging [33]. The results show that at a fluence of 2.32 J/cm2, material 
+removal is primarily driven by Coulomb explosion and remains largely 
+unaffected by surface pre-patterning. A repetition rate of 10 kHz enables 
+effective thermal accumulation without triggering plasma shielding. 
+Under these conditions, the groove depth increased by more than 250 % 
+relative to a single pass., accompanied by improvements in edge quality 
+and reduced recast layer formation. When applied to large-area array 
+scanning, ten high-speed passes at 10 kHz increase the surface contact 
+angle by 10◦compared to a single scan, demonstrating the potential of 
+this method for fabricating hydrophobic surfaces.
+2. Experimental setup
+Ultrafast laser imaging and processing. Ultrafast reflectivity 
+changes induced by femtosecond laser ablation were observed using a 
+pump-probe imaging system. A YactoCrystal-FL-10 laser with a 1030 nm 
+wavelength, 140 fs pulse duration, and 1 mJ pulse energy was 
+employed. The laser pulse was split into a pump pulse, focused at a 58◦
+angle on the sample, and a probe pulse, passed through a BBO crystal 
+and a bandpass filter to produce a 515 nm probe. The probe pulse was 
+captured with a 20 × objective and recorded by a camera synchronized 
+with a 1 ms exposure time to minimize ambient light effects. Laser flu­
+ence was calculated by dividing pulse energy by the spot area.
+The focused laser spot was measured using a beam profiler (Newport, 
+SP932U). In the pump–probe configuration, the pump spot size was 26 
+× 42 μm. Since the pixel size of the beam profiler is 3.45 μm, this value 
+Fig. 1. Single-spot ablation morphology and depth on silicon under femtosecond laser irradiation. (a), (b), and (c) show the surface morphology after applying 2, 5, 
+and 10 pulses at repetition rates of 1 kHz, 10 kHz, and 50 kHz, respectively. (d), (e), and (f) present the corresponding ablation depths for (a), (b), and (c). The results 
+indicate that ablation depth and morphology are strongly dependent on pulse number and repetition rate.
+S. Zhang et al.                                                                                                                                                                                                                                   
+Journal of Materials Research and Technology 40 (2026) 799–807 
+800 
+can be regarded as the measurement accuracy. The transmitted power 
+after the focal lens was recorded with a power meter (Newport, 843R- 
+818SL/DB), yielding pulse energies of 19.9, 43.1, and 86.2 μJ, which 
+were used to calculate fluences of 2.32, 5.03, and 10.06 J/cm2. For laser 
+processing, a 10 × objective lens (NA = 0.3) was used to focus the beam. 
+Based on the diffraction formula d = 1.22λ/NA, the spot diameter was 
+estimated to be 4.19 μm. Under this condition, the measured pulse en­
+ergies were 0.32, 0.70, and 1.39 μJ. The laser was operated in external 
+trigger mode, where a high-level signal from a function generator was 
+used to control the number of pulses at different repetition rates. For 
+example, a 2 ms high-level signal produced two pulses at 1 kHz, while a 
+200 μs signal generated two pulses at 10 kHz. During laser direct 
+writing, scanning speeds were adjusted according to the repetition rate 
+to maintain consistent spot overlap. For instance, at 1 kHz, a single pass 
+at 0.02 mm/s was matched by ten passes at 0.2 mm/s or fifty passes at 1 
+mm/s. As the repetition rate increased, the scanning speed was pro­
+portionally scaled to maintain equivalent pulse overlap per unit length.
+Material characterization. Scanning electron microscopy (SEM, 
+HITACHI SU8220) operated at 20 kV was employed to characterize the 
+ablation features and surface composition of silicon. Before SEM imag­
+ing, the samples were ultrasonically cleaned in ethanol. The cleaned 
+surfaces are shown in Fig. S1. Surface three-dimensional (3D) 
+morphology and cross-sectional profiles were analyzed using a laser 
+scanning confocal microscope (Olympus OLS5100). After laser surface 
+treatment, the samples were ultrasonically cleaned for 5 min in a mixed 
+solution of deionized water and anhydrous ethanol (1:1 by volume) to 
+Fig. 2. Ultrafast reflective imaging under different laser fluences and pulse numbers. Relative reflectance images at fluences of (a) 2.32 J/cm2, (b) 5.03 J/cm2, 
+and (c) 10.06 J/cm2. The results show that reflectivity contrast increases with higher fluence and pulse number.
+S. Zhang et al.                                                                                                                                                                                                                                   
+Journal of Materials Research and Technology 40 (2026) 799–807 
+801 
+remove debris generated during ablation. They were then subjected to 
+an additional 3 min ultrasonic rinse in deionized water to eliminate 
+residual solution. The cleaned specimens were placed in a vacuum oven 
+and dried at 50 ◦C under vacuum for 30 min to remove any remaining 
+surface moisture. For surface modification, a fluorinated solution was 
+prepared by dissolving 2 mg of trichloro(1H,1H,2H,2H-perfluorooctyl) 
+silane (98 % purity) into 50 mL of ethanol using a magnetic stirrer for 
+~30 min until homogeneous. The samples were immersed in this solu­
+tion at room temperature for 1 h. Following treatment, they were rinsed 
+with ethanol and then annealed in a furnace at 100 ◦C for 60 min. When 
+conducting contact angle measurements, the droplet volume used was 3 
+μL. Photos of the contact angle were taken 20 s after the droplet was 
+placed on the surface. By this time, the droplet has reached a stable state 
+and no longer spreads, allowing for an accurate measurement of how it 
+interacts with the surface.
+3. Results and discussions
+Fig. 1(a–c) shows ablation craters produced at 1, 10, and 50 kHz. 
+Pulse–pulse interactions scale with repetition rate: strong at 50 kHz, 
+moderate at 10 kHz, and minimal at 1 kHz, where the surface largely 
+recovers between pulses [34,35]. At 2.32 J/cm2, crater diameters are 
+similar across repetition rates: with 2, 5, and 10 pulses, they are ~5 μm, 
+~14 μm, and ~17 μm. With 10 pulses, craters at 1 kHz display pro­
+nounced ripples; at 10 kHz, the central ripples disappear; at 50 kHz, a 
+central recast layer forms. At 5.03 J/cm2 (10 pulses), the crater center 
+shows melt-resolidified ripples at 1 kHz; higher repetition rates break 
+these ripples and produce irregular protrusions. At 10.06 J/cm2, mor­
+phologies are largely similar across repetition rates. At low fluence, 
+higher repetition rates amplify thermal effects; at high fluence, the 
+single-pulse thermal load dominates and repetition rate differences are 
+small. Fig. S2 show cross-sectional depth maps: for fixed fluence and 
+pulse count, lateral size changes little with repetition rate, whereas 
+depth varies. Fig. 1(d–f) plot the centerline depth, which increases with 
+pulse number. For 10 pulses, depths exceed 100 nm at 2.32 J/cm2, 500 
+nm at 5.03 J/cm2, and 1.2 μm at 10.06 J/cm2; at 10 kHz, the depth 
+reaches 1.5 μm, compared with 1.2 and 1.3 μm at 1 and 50 kHz.
+As shown in Fig. 2(a), at a fluence of 2.32 J/cm2, surface reflectivity 
+begins to rise as early as 0.4 ps after laser irradiation, appearing as a 
+brightening of the initially flat surface. The reflectivity continues to 
+increase up to 2 ps, accompanied by slight expansion of the laser affected 
+zone. At longer delay times, both the reflectivity and the laser affected 
+zone remain stable. Upon subsequent pulses, the evolution of reflectivity 
+and the affected region closely mirror that of the first pulse. The ultrafast 
+reflectivity dynamics remain consistent across the third and fourth 
+pulses, indicating good reproducibility. However, with increasing pulse 
+number, a progressive darkening emerges at the edges of the irradiated 
+spot within a few picoseconds, significantly earlier than the onset of 
+surface melting. This effect is likely attributed to diffraction caused by 
+the formation of volcano-like protrusions at the periphery. At a higher 
+fluence of 5.03 J/cm2 (Fig. 2(b)), the initial reflectivity response is 
+similar, but the central region darkens around 5 ps, marking the onset of 
+melting. This darkened state persists until approximately 100 ps, after 
+which the reflectivity gradually recovers, indicating cooling and reso­
+lidification. At a laser fluence of 10.06 J/cm2 (Fig. 2(c)), the overall 
+reflectivity evolution remains comparable, though the molten region 
+becomes larger and more pronounced.
+The central reflectivity, shown in Fig. 3(a), quickly increases to 
+approximately 0.75 before reaching a plateau, consistent with refractive 
+index enhancement from surface modification. As the number of pulses 
+increases, discrete bright features begin to emerge and intensify, 
+pointing to the gradual development of microscale structures within the 
+irradiated region. At a fluence of 5.03 J/cm2 (Fig. 3(b)), the central 
+reflectivity exhibits a steady decline after each pulse, with the minimum 
+dropping from roughly −0.3 after the first pulse to around −0.5 in 
+subsequent shots. This trend reflects cumulative surface roughening and 
+structural disruption, likely initiated by the initial pulse. These changes 
+enhance optical absorption and promote the formation of a less ordered, 
+near-melting surface state. In Fig. 3(c), the reflectivity falls sharply 
+within the first 30 ps. The initial peak reflectivity across different flu­
+ences remains nearly constant, but the subsequent recovery accelerates 
+with increasing fluence. This suggests that while the peak free-carrier 
+density generated immediately after excitation is comparable across 
+fluences, the subsequent thermal dynamics are fluence-dependent.
+Fig. 4 presents the plasma morphology and transient emission 
+characteristics captured within a 0–10 ns window, using a delay time of 
+5 ns and an exposure duration of 10 ns. At a fluence of 2.32 J/cm2 (Fig. 4
+(a)), plasma brightness increases clearly as the number of pulses grows. 
+Fig. 3. Relative reflectivity curves of laser excited silicon. (a), (b), and (c) show 
+central reflectivity values extracted from Fig. 2 (a), (b), and (c), respectively. 
+The numbers indicate the number of laser pulses applied.
+S. Zhang et al.                                                                                                                                                                                                                                   
+Journal of Materials Research and Technology 40 (2026) 799–807 
+802 
+At 5.03 J/cm2 (Fig. 4(c)), the plasma jet keeps almost the same length 
+over successive pulses, while its width increases gradually. A similar 
+change is seen at 10.06 J/cm2 (Fig. 4(e)), where the plasma shape is 
+close to that at 5.03 J/cm2. Fig. 4(b)–(d) and (f) present the integrated 
+plasma brightness, calculated as the sum of pixel intensities in each 
+image. At a laser fluence of 2.32 J/cm2 (Fig. 4(b)), brightness from a 
+single pulse is approximately 400, marginally above background levels. 
+After two pulses, intensity rises sharply to around 3000 and continues to 
+increase exponentially with further pulses. At a laser fluence of 5.03 J/ 
+cm2 (Fig. 4(e)), a pronounced plasma jet forms after the first pulse, with 
+brightness increasing linearly as pulses accumulate. At the highest flu­
+ence of 10.06 J/cm2 (Fig. 4(f)), plasma intensity exhibits a logarithmic 
+growth pattern with increasing pulse number. After normalization, 
+Fig. 4(g) shows that at 2.32 J/cm2 the plasma emission intensity of the 
+fourth pulse is about 42 times that of the first pulse, whereas in Fig. 4(h) 
+and (i) the increase is only about threefold.
+The observed behavior agrees with the ablation morphologies in 
+Fig. 1 and the reflectivity evolution in Fig. 2. The high reflectivity and 
+intact lattice structure of the surface limit material ejection, so the 
+surface modification mainly enhances removal efficiency without 
+altering ablation mechanism. At a fluence of 5.03 J/cm2, a single pulse 
+induces Coulomb explosion, while subsequent pulses trigger both 
+Coulomb and phase explosion processes. At a laser fluence of 10.06 J/ 
+cm2, single pulses produce phase explosion with sufficient intensity. 
+Although surface pre-structuring improves absorption, roughening 
+caused by earlier pulses leads to strong scattering effects, as shown by 
+the granular features in Fig. 2(b) and (c). As a result, plasma intensity 
+growth slows down with increasing pulse number.
+The scanning speed and the number of passes were adjusted to 
+maintain consistent laser spot overlap. For instance, at a repetition rate 
+of 1 kHz, a single scan at 0.02 mm/s ensures full overlap. Increasing the 
+speed to 0.2 mm/s reduces the pulse density by a factor of ten, requiring 
+10 repeated scans; at 1 mm/s, 50 scans are needed. For higher repetition 
+rates of 10 kHz and 50 kHz, scanning speeds were proportionally 
+increased to preserve the same overlap conditions.
+As shown in Fig. 5(a), at 1 kHz and low scanning speed, a clear 
+modified region appears along the groove edges. With increasing repe­
+tition rate, this region extends farther even though the spot overlap is 
+unchanged. All samples were ultrasonically cleaned, so the material 
+observed along the groove sides is attributed to thermally induced 
+Fig. 4. Plasma emission under multiple laser pulses. (a) Morphology and (b) intensity at 2.32 J/cm2; (c) morphology and (d) intensity at 5.03 J/cm2; (e) morphology 
+and (f) intensity at 10.06 J/cm2. The corresponding normalized emission intensities are shown in (g), (h), and (i), respectively. The results show that plasma intensity 
+and morphology evolve significantly with increasing fluence.
+S. Zhang et al.                                                                                                                                                                                                                                   
+Journal of Materials Research and Technology 40 (2026) 799–807 
+803 
+modified region. High-resolution images show that at 50 kHz, this recast 
+layer can extend up to approximately 10 μm from the edge. However, 
+when the scanning speed is increased by a factor of ten with multiple 
+passes, the recast layer is no longer present, leaving only a narrow 
+thermal zone near the boundary. At a scanning speed of 0.2 mm/s, 
+detailed imaging reveals the formation of self-assembled microholes at 
+the groove bottom. This pattern is likely caused by melt flow driven by 
+temperature-gradient-induced surface tension (Marangoni effect) [36], 
+which plays a role in initiating microhole array formation At repetition 
+rates of 10 kHz and 50 kHz, microholes are no longer observed at the 
+groove edges. This can be attributed to stronger thermal effects at higher 
+repetition rates, which increase material fluidity and may disrupt the 
+formation of microholes. As shown in Fig. 5(b), at a fluence of 5.04 
+J/cm2, the recast layer becomes more visible. However, it can still be 
+significantly reduced through high-speed, multi-pass scanning, leaving 
+only a light modified zone at the groove edges. The grooves formed at 
+10 kHz and 50 kHz are also noticeably deeper and wider. In Fig. 5(c), as 
+the fluence increases further, the overall changes in groove morphology 
+remain consistent. Stronger thermal and shock-related effects [37–39] 
+lead to visible edge degradation around the grooves.
+Fig. 6 shows the cross-sectional profiles of grooves averaged over a 
+200 μm length. At a fluence of 2.32 J/cm2, Fig. 6 (a) reveal a raised 
+feature at the groove bottom after a single scan at 1 kHz, which disap­
+pears after 50 scans, resulting in a well-defined V-shaped profile. At 10 
+kHz, V-shaped grooves consistently form, with groove depth increasing 
+from approximately 4 μm after 10 scans to 18 μm after 50 scans, indi­
+cating a 250 % increase in ablation efficiency. For laser fluence 5.03 J/ 
+cm2 shown in Fig. 6 (b), the groove depth significantly increases after a 
+Fig. 5. SEM images of surface structures after laser direct writing. Surface morphology after processing at laser fluences of (a) 2.32 J/cm2, (b) 5.03 J/cm2, and (c) 
+10.06 J/cm2. Scanning speeds were adjusted according to repetition rate: for 1 kHz, speeds were 0.02 mm/s for one pass, 0.2 mm/s for ten passes, and 1 mm/s for 
+fifty passes. Scanning speeds at 10 kHz and 50 kHz were proportionally increased by factors of ten and fifty, respectively, ensuring a constant number of pulses per 
+unit length across all conditions. The results indicate that both fluence and scanning speed strongly affect the formation of surface structures.
+S. Zhang et al.                                                                                                                                                                                                                                   
+Journal of Materials Research and Technology 40 (2026) 799–807 
+804 
+single scan, decreases slightly after 10 scans, then deepens again after 50 
+scans. However, at a laser fluence of 10.06 J/cm2 in Fig. 6 (c), repeated 
+high-speed scanning produces shallower grooves than a single pass. 
+Fig. 6(d–f) plot groove depth versus scan number for all repetition rates 
+and laser fluences. Interestingly, with increasing fluence the maximum 
+groove depth becomes shallower: in Fig. 6(d) the depth reaches 18 μm, 
+whereas in Fig. 6(e) and (f) the maximum depth is only about 12 μm. 
+Groove depth is controlled by the interplay between pulse energy and 
+thermal accumulation. At low fluences, material removal is mainly 
+driven by Coulomb explosion [40] with negligible thermal effects. 
+Increasing the repetition rate from 1 kHz to 10 kHz induces thermal 
+accumulation, which raises the substrate temperature and enhances 
+ablation efficiency [41]. This thermal buildup softens the surface and 
+promotes ripple formation, but it may also reduce the amount of ma­
+terial removed. When the repetition rate increases further to 50 kHz, 
+thermal effects dominate, increasing material plasticity and causing 
+raised features at the groove bottom that reduce ablation efficiency. At 
+higher fluences, stronger thermal effects result in more substantial 
+ablation, as shown in Fig. 3. However, in high-repetition multi-pass 
+processing, ejected material from earlier pulses may obstruct the laser­
+–material interaction by scattering or absorbing incident energy, 
+thereby decreasing the effective energy deposited on the surface.
+To demonstrate the scalability of repeated scanning, orthogonal 
+scanning (horizontal and vertical) was applied to fabricate large-area 
+periodic groove arrays. Following fluorination [42], the surfaces 
+exhibited hydrophobicity. As the number of scans increased, the groove 
+Fig. 6. Depth of etched micro-grooves under different repetition frequencies and scan numbers, corresponding to Fig. 5, at laser fluences of (a) 2.32 J/cm2, (b) 5.03 
+J/cm2, and (c) 10.06 J/cm2 (d), (e), and (f) show depth–scan number plots corresponding to (a)–(c), measured from the central depth of the cross sections. The results 
+indicate that groove depth depends on both repetition frequency and scan number.
+S. Zhang et al.                                                                                                                                                                                                                                   
+Journal of Materials Research and Technology 40 (2026) 799–807 
+805 
+depth increased from approximately 5 μm in Fig. 7(a)–to 7 μm in 7(b), 
+and to about 15 μm in 7(c), consistent with the results in Fig. 6. Before 
+fluorination, the structure in Fig. 7(a) shows a contact angle of 20◦, 
+while those in Fig. 7(b) and (c) exhibit contact angles of 15◦and 12◦, as 
+shown in Fig. 7(d–f). After fluorination, the structure in Fig. 7(a) reaches 
+a contact angle of 125◦(Fig. 7(g)), whereas Fig. 7(b) and (c) correspond 
+to contact angles of 136◦and 137◦, as shown in Fig. 7(h) and (i). Before 
+fluorination, the laser-processed Si surface is strongly hydrophilic 
+(contact angle <20◦) due to the formation of Si–O bonds and hydroxyl 
+groups, 
+which promote water adsorption. After 
+fluorination, 
+low-surface-energy –CF2/–CF3 groups replace these sites, and the groove 
+structures enhance air trapping, leading to larger contact angles and 
+stable hydrophobicity. This improvement of about 10◦compared with 
+the single-scan case is attributed to the increased aspect ratio of the 
+grooves. Although the change in contact angle is modest, such variations 
+can still influence applications where wettability is critical, such as fluid 
+transport and condensation. The results show that surface properties can 
+be adjusted through this method, and larger changes may be achieved by 
+introducing additional patterning or hierarchical features. Overall, these 
+findings highlight the effectiveness of optimized repetition rate and laser 
+fluence in tailoring the physicochemical properties of silicon surfaces, 
+providing a practical strategy for high-quality and functional micro­
+structure fabrication on a larger scale.
+4. Conclusions
+We systematically explored the parameter space of femtosecond 
+laser processing for silicon groove fabrication, with a focus on opti­
+mizing laser fluence and repetition rate. Optimal results were achieved 
+at a fluence of 2.32 J/cm2 and a repetition rate of 10 kHz under multiple 
+scans, which significantly reduced recast layers and minimized the heat- 
+affected zone. Under these conditions, groove depth increased from 4 
+μm at 1 kHz to 18 μm, highlighting a 250 % improvement in ablation 
+efficiency. Our findings indicate that phase transition mechanisms and 
+inter-pulse interactions shape groove morphology: material removal 
+combining Coulomb and phase explosion produces stronger thermal 
+effects than Coulomb explosion alone; a 10 kHz pulse interval promotes 
+thermal accumulation, softens the substrate, and yields smoother abla­
+tion with uniform surface ripples. At 50 kHz, excess heat accumulation 
+degrades surface integrity and introduces structural irregularities. At 
+elevated fluence, 10 kHz supports efficient energy deposition and 
+enhanced removal, producing deeper, cleaner grooves. The optimized 
+parameters show practical potential for device-level applications such as 
+silicon photonic interconnect fabrication and hydrophobic microfluidic 
+surfaces. Beyond the kilohertz regime, future work will examine MHz/ 
+GHz burst modes and externally assisted schemes, including liquid 
+assisted, thermal assisted, and electrical assisted processing, to further 
+expand the capability of femtosecond laser micromachining.
+Declaration of competing interest
+The authors declare that they have no known competing financial 
+interests or personal relationships that could have appeared to influence 
+the work reported in this paper.
+Fig. 7. Surface morphology and wettability of large-area laser-structured silicon. Three-dimensional surface profiles at a fluence of 2.32 J/cm2 were obtained under 
+different scanning parameters: (a) single scan at 0.2 mm/s, (b) ten scans at 2 mm/s, and (c) fifty scans at 10 mm/s. The corresponding contact angle images before 
+fluorination are shown in (d), (e), and (f), and after fluorination in (g), (h), and (i), respectively. The tesults demonstrate that surface morphology and wettability are 
+closely correlated with scanning parameters.
+S. Zhang et al.                                                                                                                                                                                                                                   
+Journal of Materials Research and Technology 40 (2026) 799–807 
+806 
+Appendix A. Supplementary data
+Supplementary data to this article can be found online at https://doi. 
+org/10.1016/j.jmrt.2025.12.173.
+Data availability
+Data will be available on request.
+References
+[1] Li Y, Zhang Z, Song Q, Shi H, Hou Y, Yue S, Wang R, Cai S, Zhang Z. Surface 
+micromorphology and nanostructures evolution in hybrid laser processes of slicing 
+and polishing single crystal 4H-SiC. J Mater Sci Technol 2024;184:235–44.
+[2] Zhang Y, Jiang Q, Long M, Han R, Cao K, Zhang S, Feng D, Jia T, Sun Z, Qiu J. 
+Femtosecond laser-induced periodic structures: mechanisms, techniques, and 
+applications. Opto-Electron Sci 2022;1. 220005-220001-220005-220021.
+[3] Liu Y, Ding Y, Xie J, Xu L, Jeong IW, Yang L. One-step femtosecond laser irradiation 
+of single-crystal silicon: evolution of micro-nano structures and damage 
+investigation. Mater Des 2023;225:111443.
+[4] Gao L, Zhang Q, Gu M. Femtosecond laser micro/nano processing: from 
+fundamental to applications. Int J Extrem Manuf 2024;7:022010.
+[5] Lin Z, Hong M. Femtosecond laser precision engineering: from micron, submicron, 
+to nanoscale. Ultrafast Sci 2021;2021:9783514.
+[6] Pavlov I, Tokel O, Pavlova S, Kadan V, Makey G, Turnali A, Yavuz ¨O, Ilday F. 
+Femtosecond laser written waveguides deep inside silicon. Opt Lett 2017;42: 
+3028–31.
+[7] Alberucci A, Alasgarzade N, Chambonneau M, Blothe M, K¨ammer H, Matth¨aus G, 
+Jisha CP, Nolte S. In-depth optical characterization of femtosecond-written 
+waveguides in silicon. Phys Rev Appl 2020;14:024078.
+[8] Keeler GA, Nelson BE, Agarwal D, Debaes C, Helman NC, Bhatnagar A, Miller DA. 
+The benefits of ultrashort optical pulses in optically interconnected systems. IEEE J 
+Sel Top Quant Electron 2003;9:477–85.
+[9] Nasu Y, Kohtoku M, Hibino Y, Inoue Y. Waveguide interconnection in silica-based 
+planar lightwave circuit using femtosecond laser. J Lightwave Technol 2009;27: 
+4033–9.
+[10] Wang J, Cai C, Cui F, Yang M, Liang Y, Wang J. Tailoring light on three- 
+dimensional photonic chips: a platform for versatile OAM mode optical 
+interconnects. Adv Photonics 2023;5. 036004-036004.
+[11] Wu J, Shu X. Multifunctional line-by-line tilted waveguide Bragg gratings directly 
+written by femtosecond laser. J Lightwave Technol 2024;42:5639–44.
+[12] Acikgoz S, Yungevis H, Tor N. Fabrication and optical characterization of V-shaped 
+micro/nano-grooves on indium phosphide surface through double cell 
+electrochemical etching. Appl Phys A 2025;131:291.
+[13] Wang D, Xin C, Yang L, Wang L, Liu B, Wu H, Wang C, Pan D, Ren Z, Hu Y. 
+Femtosecond laser fabrication of three-dimensional bubble-propelled microrotors 
+for multicomponent mechanical transmission. Nano Lett 2024;24:3176–85.
+[14] Geng J, Fang X, Zhang L, Yao G, Xu L, Liu F, Tang W, Shi L, Qiu M. Controllable 
+generation of large-scale highly regular gratings on Si films. Light: Adv Manuf 
+2021;2:274–82.
+[15] Kamlage G, Bauer T, Ostendorf A, Chichkov B. Deep drilling of metals by 
+femtosecond laser pulses. Appl Phys A 2003;77:307–10.
+[16] L¨oscher R, Schroeder MC, Omar A, Saraceno CJ. Time-resolved measurements of 
+cumulative effects in gas dynamics induced by high-repetition-rate femtosecond 
+laser filamentation. Appl Phys Lett 2025;126:171106.
+[17] Taylor LL, Qiao J, Qiao J. Optimization of femtosecond laser processing of silicon 
+via numerical modeling. Opt Mater Express 2016;6:2745–58.
+[18] Balage P, Lafargue M, Guilberteau T, Bonamis G, H¨onninger C, Lopez J, Manek- 
+H¨onninger I. Femtosecond laser percussion drilling of silicon using repetitive single 
+pulse, MHz-, and GHz-Burst regimes. Micromachines 2024;15:632.
+[19] Obata K, Caballero-Lucas F, Kawabata S, Miyaji G, Sugioka K. GHz bursts in MHz 
+burst (BiBurst) enabling high-speed femtosecond laser ablation of silicon due to 
+prevention of air ionization. Int J Extrem Manuf 2023;5:025002.
+[20] Caballero-Lucas F, Obata K, Sugioka K. Enhanced ablation efficiency for silicon by 
+femtosecond laser microprocessing with GHz bursts in MHz bursts (BiBurst). Int J 
+Extrem Manuf 2022;4:015103.
+[21] Yin J, Hong M. Seed-guided high-repetition-rate femtosecond laser oxidation for 
+functional three-dimensional silicon structure fabrication. Opt Laser Technol 2024; 
+179:111348.
+[22] Wang Q, Yao P, Chu D, Qu S, He W, Xu X, Zhu H, Zou B, Liu H, Huang C. Array 
+structure of monocrystalline silicon surface processed by femtosecond laser 
+machining assisted with anisotropic chemical etching. Opt Laser Technol 2024; 
+169:110165.
+[23] Romashevskiy SA, Ashitkov SI, Agranat MB. Circular ripple patterns on silicon 
+induced by bubble-diffracted femtosecond laser pulses in liquid. Opt Lett 2020;45: 
+1005–8.
+[24] Chen C, Zhang F, Zhang Y, Xiong X, Ju B-F, Cui H, Chen Y-L. Single-pulse 
+femtosecond laser ablation of monocrystalline silicon: a modeling and 
+experimental study. Appl Surf Sci 2022;576:151722.
+[25] Bonse J, Baudach S, Krüger J, Kautek W, Lenzner M. Femtosecond laser ablation of 
+silicon–modification thresholds and morphology. Appl Phys A 2002;74:19–25.
+[26] Winter J, Rapp S, Spellauge M, Eulenkamp C, Schmidt M, Huber HP. Ultrafast 
+pump-probe ellipsometry and microscopy reveal the surface dynamics of 
+femtosecond laser ablation of aluminium and stainless steel. Appl Surf Sci 2020; 
+511:145514.
+[27] Xie J, Yan J, Zhu D, He G. Atomic-level insight into the formation of subsurface 
+dislocation layer and its effect on mechanical properties during ultrafast laser 
+Micro/Nano fabrication. Adv Funct Mater 2022;32:2108802.
+[28] Lian Y, Jiang L, Sun J, Zhou J, Zhou Y. Ultrafast quasi-three-dimensional imaging. 
+Int J Extrem Manuf 2023;5:045601.
+[29] Yang D, He Z, Zhang M, Liu Y, Li L. Molecular dynamics investigation of 
+femtosecond laser ablation of inconel 718 alloy. J Manuf Process 2024;131: 
+984–1000.
+[30] Lian Y, Jiang L, Sun J, Lin G, Liang M. Atomistic insight on temperature-dependent 
+laser induced ultrafast thermomechanical response in aluminum film. Int J Heat 
+Mass Tran 2024:125809.
+[31] Yan M, Zhao J, Song Y, Dong B, Duan Y, Wang J, Sun Q, Xu Z. Crater-shaped 
+enrichment of VSi color centers in 4H-SiC using single-pulse near-infrared 
+femtosecond laser processing. Appl Phys Lett 2024;125.
+[32] Lian Y, Jiang L, Sun J, Tao W, Chen Z, Lin G, Ning Z, Ye M. Ultrafast dynamics and 
+ablation mechanism in femtosecond laser irradiated Au/Ti bilayer systems. 
+Nanophotonics 2023;12:4461–73.
+[33] Wang M, Jiang L, Wang S, Guo Q, Tian F, Chu Z, Zhang J, Li X, Lu Y. Multiscale 
+visualization of colloidal particle lens array mediated plasma dynamics for 
+dielectric nanoparticle enhanced femtosecond laser-induced breakdown 
+spectroscopy. Anal Chem 2019;91:9952–61.
+[34] Fuentes-Edfuf Y, Garcia-Lechuga M, Solis J, Siegel J. Ultrafast electron dynamics 
+and optical interference tomography of laser excited steel. Laser Photon Rev 2022; 
+16:2200511.
+[35] Spellauge M, Do˜nate-Buendía C, Barcikowski S, G¨okce B, Huber HP. Comparison of 
+ultrashort pulse ablation of gold in air and water by time-resolved experiments. 
+Light Sci Appl 2022;11:68.
+[36] Liu H, Lin W, Lin Z, Ji L, Hong M. Self-organized periodic microholes array 
+formation on aluminum surface via femtosecond laser ablation induced incubation 
+effect. Adv Funct Mater 2019;29:1903576.
+[37] Tang Z, Dong X, Wang K, Geng Y, Gao M, Mei X. An investigation on the effect of 
+change in experimental sequence of warm laser shock peening and laser shock 
+peening on the performance of DD6 nickel-based single-crystal superalloy. Surf 
+Coating Technol 2023;464:129450.
+[38] Ye Y, Feng Y, Lian Z, Hua Y. Plastic deformation mechanism of polycrystalline 
+copper foil shocked with femtosecond laser. Appl Surf Sci 2014;309:240–9.
+[39] Lian Y, Hua Y, Sun J, Wang Q, Chen Z, Wang F, Zhang K, Lin G, Yang Z, Zhang Q. 
+Martensitic transformation in temporally shaped femtosecond laser shock peening 
+304 steel. Appl Surf Sci 2021;567:150855.
+[40] Polyakov D, Yakovlev E. Ultrafast electron transfer through a silicon–vacuum 
+interface induced by the action of an intense femtosecond laser pulse. J Phys Appl 
+Phys 2019;53:055305.
+[41] Fu Q, Qian J, Wang G, Zhao Q. Heat accumulation effects in femtosecond laser- 
+induced subwavelength periodic surface structures on silicon. Chin Opt Lett 2023; 
+21:051402.
+[42] Qiu Z, Chen W, Li D, Wang H, Zhang J, Zhang Y, Wang Y, Yang X, Li Z, Dai B. 
+Preparation of large-area superhydrophobic and anti-icing 3D micro-nano- 
+structures using femtosecond bessel beams with fluorination treatment. Appl Surf 
+Sci 2024;664:160239.
+S. Zhang et al.                                                                                                                                                                                                                                   
+Journal of Materials Research and Technology 40 (2026) 799–807 
+807 

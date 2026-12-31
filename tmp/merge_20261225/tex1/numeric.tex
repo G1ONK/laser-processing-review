@@ -1,0 +1,42 @@
+% 顺序编码。通过 BibTeX 解析文献键，自动排序并压缩连续编号。
+% 保留标准 \cite 用法供单篇或多篇引用。本稿不使用带页码的可选参数。
+\ExplSyntaxOn
+\seq_new:N \l_syst_ids_seq
+\prop_new:N \l_syst_keys_prop
+\int_new:N \l_syst_first_int
+\int_new:N \l_syst_last_int
+\bool_new:N \l_syst_missing_bool
+\bool_new:N \l_syst_sep_bool
+\cs_new_protected:Npn \syst_ref_link:n #1 {
+  \exp_args:Nx \hyperlink {cite.\prop_item:Ne \l_syst_keys_prop {\int_eval:n {#1}}}{\int_eval:n {#1}} }
+\cs_new_protected:Npn \syst_flush: {
+ \bool_if:NT \l_syst_sep_bool {,}
+ \syst_ref_link:n {\l_syst_first_int}
+ \int_compare:nNnT {\l_syst_last_int} > {\l_syst_first_int} {
+  \int_compare:nNnTF {\l_syst_last_int} = {\l_syst_first_int+1} {,}{-}
+  \syst_ref_link:n {\l_syst_last_int} }
+ \bool_set_true:N \l_syst_sep_bool }
+\cs_new_protected:Npn \syst_print:n #1 {
+ \group_begin:
+ \nocite{#1}
+ \seq_clear:N \l_syst_ids_seq \prop_clear:N \l_syst_keys_prop
+ \bool_set_false:N \l_syst_missing_bool
+ \bool_set_false:N \l_syst_sep_bool
+ \clist_map_inline:nn {#1}{
+  \cs_if_exist:cTF {b@##1}{
+   \tl_set:Nx \l_tmpa_tl {\use:c {b@##1}}
+   \seq_put_right:NV \l_syst_ids_seq \l_tmpa_tl
+   \prop_put:NVn \l_syst_keys_prop \l_tmpa_tl {##1}
+  }{ \bool_set_true:N \l_syst_missing_bool } }
+ \seq_remove_duplicates:N \l_syst_ids_seq
+ \seq_sort:Nn \l_syst_ids_seq {\int_compare:nNnTF {##1}>{##2}{\sort_return_swapped:}{\sort_return_same:}}
+ \textsuperscript{\color{linkink}[\bool_if:NTF \l_syst_missing_bool {?}{
+  \int_zero:N \l_syst_first_int
+  \seq_map_inline:Nn \l_syst_ids_seq {
+    \int_compare:nNnTF {\l_syst_first_int} = {0} {\int_set:Nn \l_syst_first_int {##1}}{
+     \int_compare:nNnF {##1} = {\l_syst_last_int+1} {\syst_flush: \int_set:Nn \l_syst_first_int {##1}}}
+    \int_set:Nn \l_syst_last_int {##1} }
+  \syst_flush: }]}
+ \group_end: }
+\AtBeginDocument{\RenewDocumentCommand{\cite}{m}{\syst_print:n{#1}}}
+\ExplSyntaxOff

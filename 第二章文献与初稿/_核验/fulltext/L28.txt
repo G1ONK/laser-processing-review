@@ -1,0 +1,1346 @@
+Full length article
+Mechanistic evolution of femtosecond laser ablation of SiC based on 
+TTM-MD simulations
+Wei Wang a,b,* , Mengkui Wang a,b, Yanlai Wang a,b, Weijun Liu a,b,*, Hongyou Bian a,b, 
+Lili Guo a
+a School of Mechanical Engineering, Shenyang University of Technology, Shenyang 110870, China b Liaoning Provincial Key Laboratory of Laser Surface Engineering Technology, Shenyang 110870, China
+ARTICLE INFO
+Keywords:
+Femtosecond laser
+Silicon carbide
+TTM-MD
+Ablation mechanism
+Laser fluence
+ABSTRACT
+Silicon carbide (SiC) is widely used in aerospace, precision optics, and high-temperature structural components 
+owing to its excellent physicochemical properties. However, its high hardness and brittleness pose significant 
+challenges to conventional mechanical machining. Femtosecond laser, as a high-precision and low damage 
+processing technology, has been widely used in micro nano processing of silicon carbide. Nevertheless, the 
+unclear atomic-scale ablation mechanisms severely limit further technological advancement. In this study, an 
+atomic-scale femtosecond laser ablation model of SiC was established by combining the two-temperature model 
+and molecular dynamics (TTM-MD) method. The dynamic evolution processes under different laser fluences 
+were visualized to analyze the dominant ablation mechanisms. Meanwhile, femtosecond laser ablation experiments were conducted to systematically investigate the material removal behaviors in conjunction with simulation results. The results indicate that the dominant ablation mechanisms of SiC gradually evolve from 
+vaporization to photomechanical spallation and finally to phase explosion with increasing laser fluence. 
+Experimental observations further reveal distinct zonal ablation characteristics under Gaussian laser irradiation. 
+Vaporization dominates at low laser power, while phase explosion becomes predominant at moderate power 
+accompanied by weak edge vaporization. At high power, a coupled ablation mechanism consisting of phase 
+explosion and photomechanical spallation is observed. In addition, the microhardness of the ablated surface 
+decreases due to crystal structure destruction, amorphous oxide formation, surface microcracks, and redeposition 
+of ablation products. These findings provide theoretical and experimental guidance for mechanism identification 
+and parameter optimization in femtosecond laser precision machining of SiC.
+1. Introduction
+As a third-generation wide-bandgap semiconductor and highperformance structural ceramic material, silicon carbide (SiC) possesses outstanding properties including high hardness, high elastic 
+modulus, high thermal conductivity, low thermal expansion coefficient, 
+and excellent chemical stability. Owing to these superior characteristics, 
+SiC has demonstrated significant application potential in aerospace engineering, high-temperature structural components, power electronic 
+devices, precision optical mirrors, and structural components operating 
+under extreme environments [1–3]. However, the intrinsic high hardness, high brittleness, and low fracture toughness of SiC often lead to 
+severe tool wear, machining-induced cracks, edge chipping, and subsurface damage during conventional mechanical processing, which 
+greatly restrict its high-quality precision manufacturing [1,3]. Therefore, the development of high-efficiency and low-damage machining 
+techniques for SiC has become an important research topic in the field of 
+precision manufacturing.
+Femtosecond lasers, characterized by ultrashort pulse durations 
+(~10− 15 s) and extremely high peak power densities, enable “cold” 
+material removal with minimal thermal diffusion and are therefore 
+considered an ideal technique for high-precision micro/nanomachining 
+of hard and brittle materials [4–6]. In addition, femtosecond laser processing can significantly reduce the heat-affected zone and recast layer 
+thickness while improving machining edge quality. Consequently, it has 
+been widely applied in the fabrication of microholes, microgrooves, and 
+complex microstructures on SiC materials in recent years [4,5]. Extensive experimental studies on femtosecond laser machining of SiC have 
+* Corresponding authors at: School of Mechanical Engineering, Shenyang University of Technology, Shenyang 110870, China.
+E-mail addresses: wangwei_me@sut.edu.cn (W. Wang), Wjliu_sad@sut.edu.cn (W. Liu). 
+Contents lists available at ScienceDirect
+Optics and Laser Technology
+journal homepage: www.elsevier.com/locate/optlastec
+https://doi.org/10.1016/j.optlastec.2026.116326
+Received 27 May 2026; Received in revised form 6 August 2026; Accepted 1 September 2026 
+Optics & Laser Technology 203 (2026) 116326
+Available online 9 September 2026
+0030-3992/© 2026 Published by Elsevier Ltd.been carried out by researchers worldwide. Zhang et al. [7] systematically investigated the femtosecond laser micromachining process of 4HSiC and analyzed the effects of pulse energy on ablation crater 
+morphology and machining quality. Yuhua et al. [8] revealed the 
+ablation evolution behavior of SiC surfaces under different laser fluences 
+through femtosecond laser surface modification experiments. Feng et al. 
+[9] conducted femtosecond laser micromachining studies on reactionbonded SiC (RB-SiC), demonstrating the influence of scanning speed 
+and laser power on groove morphology, machining depth, and edge 
+damage. Hua et al. [10] combined experiments and numerical simulations to investigate the femtosecond laser ablation behavior of singlecrystal SiC. Li et al. [11] further reported distinct stage-dependent 
+characteristics in material modification and removal behaviors under 
+different laser fluences. Although considerable progress has been achieved in terms of macroscopic morphology and processing characteristics, femtosecond laser ablation is essentially a nonequilibrium transient 
+process occurring on femtosecond-to-picosecond temporal scales and 
+nanometer spatial scales. Therefore, conventional post-process characterization techniques, such as SEM, EDS, and AFM, are insufficient to 
+directly reveal ultrafast dynamic processes including electron excitation, 
+lattice heating, phase transition, and cluster ejection [5,6]. In particular, 
+for SiC materials possessing both covalent and partially ionic bonding 
+characteristics, the femtosecond laser ablation mechanisms are far more 
+complex than those of metals. The material removal process usually 
+involves the competition and coupling of multiple mechanisms, 
+including vaporization, phase explosion, molten material ejection, and 
+photomechanical spallation [11,12].
+To further elucidate the microscopic mechanisms of femtosecond 
+laser ablation, the coupling method of the Two-Temperature Model 
+(TTM) and Molecular Dynamics (MD) has become an important theoretical approach for investigating ultrafast laser-induced material 
+removal. Anisimov et al. [4] first proposed the Two-Temperature Model, 
+which established the theoretical foundation for describing the 
+nonequilibrium heat transfer behavior between the electron and lattice 
+subsystems under ultrafast laser irradiation. Rethfeld et al. [5] systematically reviewed the multiscale modeling theories of ultrafast laser 
+ablation and demonstrated that the TTM can effectively characterize 
+electron thermal diffusion and electron–lattice coupling processes. 
+Darkins et al. [6] further coupled the TTM with MD and established a 
+TTM-MD framework suitable for analyzing atomic-scale nonequilibrium 
+thermal processes. Based on this method, Wang et al. [13] investigated 
+the femtosecond laser ablation and spallation processes of titanium thin 
+films. Xu et al. [14] numerically analyzed the femtosecond laser ablation 
+behavior of metallic glasses. Ji et al. [15] and Yu et al. [16] further 
+verified the reliability of the TTM-MD approach in ultrafast laser ablation studies from the perspectives of multiscale heat conduction and 
+simplified TTM-MD modeling, respectively.
+In recent years, TTM-MD studies on SiC have gradually attracted 
+increasing attention. Han et al. [12] systematically investigated the 
+femtosecond laser ablation mechanisms of 4H-SiC by combining TTMMD simulations with pump–probe experiments. Their results revealed 
+significant nonequilibrium heat transfer and complex phase transition 
+behaviors during the ablation process, and further demonstrated that 
+the material removal mode is strongly dependent on the local peak laser 
+fluence. However, existing studies still lack systematic investigations 
+into the coupling relationships among multiple ablation mechanisms of 
+SiC under Gaussian laser irradiation, as well as the quantitative 
+threshold relationships governing the transition between different 
+ablation mechanisms. In particular, reports integrating experimental 
+investigations with TTM-MD simulations for femtosecond laser ablation 
+of SiC remain relatively limited.
+Based on the above considerations, a femtosecond laser ablation 
+model of SiC was established in this study using the coupled TTM-MD 
+approach. Atomic-scale dynamic simulations were performed using 
+LAMMPS, while OVITO was employed to visualize the atomic evolution 
+processes, thereby systematically revealing the dominant material 
+removal mechanisms of SiC under different laser fluences. Furthermore, 
+femtosecond laser ablation experiments on SiC were conducted to 
+investigate the ablation morphologies and ablation products, enabling 
+cross-validation between the simulation results and experimental observations. Particular attention was focused on the distribution characteristics of the coupled ablation mechanisms under Gaussian energy 
+distribution conditions and their correlation with the peak laser fluence. 
+The present study provides a theoretical basis for mechanism identification and parameter optimization in high-precision femtosecond laser 
+machining of SiC materials.
+2. Simulation model and experimental Setup
+2.1. Formulation and theoretical foundation of the TTM-MD model
+To elucidate the ultrafast ablation behavior and underlying microscopic mechanisms of silicon carbide under femtosecond laser irradiation, a multiscale computational model based on the coupled twotemperature model and molecular dynamics (TTM-MD) approach was 
+constructed. This integrated methodology simultaneously captures the 
+non-equilibrium energy exchange between the electronic and lattice 
+subsystems during ultrafast laser excitation, alongside the atomistic 
+structural evolution, phase transitions, and ejection behaviors. Consequently, it has become an indispensable theoretical framework for 
+investigating ultrafast laser-matter interactions. The fundamental 
+physical framework of the developed model is schematically illustrated 
+in Fig. 1. Upon the incidence of a femtosecond laser pulse onto the 
+material surface, free electrons are generated and excited via photoionization pathways, establishing a high-temperature electronic subsystem. Subsequently, the energy absorbed by the electrons is 
+transferred to the atomic lattice through electron–phonon coupling. This 
+excitation sequence triggers localized, ultrafast transient heating and a 
+cascade of non-equilibrium phase transitions—such as melting, vaporization, and cluster ejection—ultimately inducing localized thermal 
+instability and subsequent ablation. Finally, the structural instability 
+and atomistic ablation evolution of the material are precisely tracked via 
+molecular dynamics trajectories.
+In this computational framework, the temperature evolutions of the 
+electronic and lattice subsystems are governed by the classical twotemperature model (TTM). The coupled partial differential equations 
+are formulated as follows [17]: 
+Ce
+∂Te
+∂t = ∇(ke∇Te)− G(Te − Tl) + S(z, t) (1) 
+Cl
+∂Tl
+∂t = ∇(kl∇Tl) + G(Te − Tl) (2) 
+Where Ce represents the electronic heat capacity, which is set to 78.3 
+J/
+(
+m3⋅K
+)
+[18]; ke denotes the electronic thermal conductivity, taken as 
+27.3 J/(m⋅K⋅s) [18]; and G signifies the electron–phonon coupling factor, assigned a value of 1.12 × 1017 W/
+(
+m3⋅K
+)
+[18]. The terms Te and Tl 
+are the local electronic and lattice temperatures, respectively, while S(z,
+t) stands for the laser heat source term. Additionally, Cl and kl represent 
+the volumetric heat capacity and thermal conductivity of the atomic 
+lattice, respectively. According to well-established literature, the 
+temperature-dependent variables Cl and kl for silicon carbide can be 
+mathematically formulated as follows [19,20]: 
+Cl = 1.987 × 106 + 354 × Tl − 3.68 × 106 × T− 2
+l (3) 
+kl = 611
+(Tl − 115) (4) 
+Collectively, the aforementioned governing equations comprehensively describe the ultrafast, non-equilibrium energy relaxation process 
+between the electronic and lattice subsystems within the femtosecond 
+W. Wang et al. Optics and Laser Technology 203 (2026) 116326
+2temporal domain.
+To account for the intrinsic Gaussian distribution characteristics of 
+an actual focused femtosecond laser spot, a Gaussian heat source function was implemented to simulate the volumetric laser energy deposition. The mathematical expression of the source term S(z, t) is 
+formulated as follows [21]: 
+S(z, t) = (1 − R)F
+Lp
+⋅ ω2
+0
+ω2(z) (5) 
+where R represents the surface reflectivity of the material. Specialized 
+investigations have demonstrated that the reflectivity evolves dynamically with temperature; thus, this temperature-dependent variable can 
+be mathematically formulated as follows [18,22]: 
+R = 0.1709 + 7.97 × 10− 6 × (Tl − 300) + 4.5 × 10− 9 × (Tl − 300)
+2
++6.26 × 10− 13 × (Tl − 300)
+3
+(6) 
+where Lp represents the ballistic transport depth [18], which is set to 
+1.37 × 10− 9 m; ω0 denotes the laser beam waist radius (i.e., the focal 
+spot radius), assigned a value of 15 µm; and ω(z) signifies the spatial 
+evolution of the beam radius along the Z-axis (propagation direction), 
+which is mathematically defined by Eqs. (7) and (8) [23]: 
+ω(z) = ω0
+(
+1 + z2
+L2
+R
+)1
+2
+(7) 
+LR = u⋅π⋅ω2
+0
+λ (8) 
+where LR represents the Rayleigh length; λ denotes the femtosecond 
+laser wavelength, which is set to 1030 nm; and u signifies the refractive 
+index, assumed to be 1 [23]. Furthermore, F in Eq. (5) represents the 
+peak laser fluence, and its mathematical relationship with the energy E: 
+F = 2E
+π⋅ω2
+0
+(9) 
+Incorporating the exponential decay of laser energy along the depth 
+direction in accordance with the Beer-Lambert law, this model accurately captures the inherently non-uniform energy deposition characteristics of femtosecond lasers at the material surface.
+In the current TTM-MD model, the electronic thermal property parameters are set as constant effective values. Although these parameters 
+theoretically depend on electron temperature and electron density, 
+implementing fully dynamic electronic properties requires additional 
+calculations of the transient electronic states and significantly increases 
+the computational complexity. Since this study focuses on the atomicscale ablation and material removal mechanisms of SiC rather than 
+detailed electron transport behaviors, constant effective parameters 
+were adopted to achieve a balance between physical description and 
+computational efficiency.
+2.2. Simulation cell setup and computational configuration
+In this study, the 3C-SiC lattice structure was adopted to construct 
+the atomic model because it represents a fundamental periodic SiC lattice structure (FCC) and enables efficient large-scale TTM-MD simulations through the selection of stable and reliable interatomic potential 
+functions. Although 4H-SiC is widely used in semiconductor applications, ultrafast laser ablation behavior is primarily governed by Si–C 
+bond characteristics and nonequilibrium thermal processes rather than 
+the stacking sequence of SiC polytypes. [12] Moreover, 3C-SiC and 4HSiC possess the same fundamental Si-C tetrahedral bonding structure. 
+The atomistic silicon carbide model with a zinc-blende crystal structure 
+was constructed utilizing the Large-scale Atomic/Molecular Massively 
+Parallel Simulator (LAMMPS) platform, and the corresponding modeling 
+workflow is schematically illustrated in Fig. 2.
+After determining that the model was constructed based on the facecentered cubic 3C-SiC single-crystal structure, the simulation domain 
+was first created according to the designed model dimensions. 
+Fig. 1. Schematic illustration of the coupled TTM-MD framework and the corresponding energy transfer mechanisms.
+W. Wang et al. Optics and Laser Technology 203 (2026) 116326
+3Subsequently, the standard lattice structure was generated and filled 
+within the simulation domain along the X, Y, and Z directions based on 
+the lattice parameters of 3C-SiC. Finally, a three-dimensional bulk 
+model containing 62,440 atoms with dimensions of 2 nm × 2 nm × 150 
+nm was constructed. The 3C-SiC model structure was constructed using 
+the “lattice custom” command in the LAMMPS software, with a lattice 
+constant of 4.37956 Å. The lattice vectors were arranged along the 
+[100], [010], and [001] crystallographic directions, and the laser 
+irradiation direction was set along the [001] direction. The size of the 
+simulation domain was selected to capture the localized atomic responses during femtosecond laser irradiation.
+To mitigate the boundary effects on the simulation results, a free 
+boundary condition was applied to the upper irradiated surface, whereas 
+periodic boundary conditions were employed along the X- and Y-directions. This configuration allows for the unconstrained thermal 
+expansion of the lattice structure, as well as the unobstructed diffusion 
+and ejection of atoms and clusters during laser ablation. Concurrently, 
+the model was divided along the depth direction into a fixed boundary 
+layer, a thermostat buffer layer, and a Newtonian motion layer. These 
+regions were defined according to their different boundary conditions 
+rather than representing different material phases. The bottom fixed 
+layer was used to eliminate overall rigid-body drift and maintain the 
+mechanical stability of the system. The thermostat layer provided 
+thermal dissipation to absorb the heat and stress waves generated during 
+the laser ablation process. The Newtonian motion layer was used to 
+describe the laser-induced atomic evolution and served as the primary 
+region for ablation response, where the complete dynamic evolution was 
+considered. The gradually stabilized temperature and pressure variations shown in Fig. 4 indicate that the selected boundary conditions did 
+not introduce significant reflection effects during the simulation process. 
+The laser heat source was loaded directly onto the surface absorption 
+zone via normal incidence from the top boundary of the model, as 
+schematically illustrated on the right side of Fig. 2.
+Following the complete construction of the atomistic model, an energy minimization procedure was first executed to eliminate initial 
+atomic overlaps and local stress concentrations. Subsequently, the system was fully relaxed under a canonical ensemble (NVT) to achieve a 
+thermal equilibrium state at 300 K, thereby ensuring the initial structural stability and thermodynamic validity for the subsequent ablation 
+simulations. The Tersoff potential function was employed to describe the 
+interatomic interactions between Si and C atoms, ensuring consistency 
+in the characterization of interfacial interactions. To balance computational accuracy and efficiency, the integration time step was set to 0.1 fs. 
+During the simulation, global thermodynamic parameters—including 
+system temperature, volume, and pressure—were recorded every 
+1,000 steps, while atomistic coordinates and spatial profile data (such as 
+atomic distribution densities and velocities grouped along the Z-axis) 
+were exported every 100 steps to facilitate post-processing visualization 
+and quantitative data analysis. Post-minimization and relaxation, laser 
+energy at varying fluences was deposited into the localized absorption 
+zone of the model. Immediately after the laser deposition, the system 
+was switched to a microcanonical ensemble (NVE). Under this framework, the simulation was continued for 60 ps without external temperature or pressure constraints, allowing the system to undergo 
+unconstrained relaxation to release internal stresses and manifest 
+macroscopic thermal effects, thereby providing a sufficient temporal 
+window to comprehensively analyze the ablation evolutionary mechanisms under diverse laser fluences.
+2.3. Experimental pretreatment and equipment characterization
+In this study, plate-shaped reaction-bonded silicon carbide (RB-SiC) 
+specimens with dimensions of 50 mm × 50 mm × 2 mm, manufactured 
+by a commercial company, were employed. After polishing, the surface 
+roughness of the specimens was Ra = 0.2 µm, and the bulk density was 
+3.2 g/cm3
+. The corresponding microstructure morphology is shown in 
+Fig. 3(b). The experimental material used in this study is RB-SiC, which 
+is generally composed of β-SiC (3C-SiC) and α-SiC phases. The detailed 
+phase composition is shown in the XRD results in Fig. 15(a). The results 
+indicate that the material is mainly composed of the 3C-SiC phase, 
+which is consistent with the lattice structure used in the simulation 
+model. Therefore, the selection of 3C-SiC as the representative atomic 
+model is reasonable and can effectively reveal the intrinsic ablation 
+mechanisms of SiC under femtosecond laser irradiation. Prior to the 
+experiments, the specimens were ultrasonically cleaned in anhydrous 
+ethanol for 15 min using an ultrasonic cleaner, followed by drying in a 
+drying oven to remove residual surface contaminants.
+After cleaning, femtosecond laser ablation was performed using a YL40 pulsed fiber laser system with a pulse duration of 300 fs and a 
+wavelength of 1030 nm. The laser energy density followed a Gaussian 
+Fig. 2. Schematic illustration of the model construction workflow and the corresponding computational domain partitioning.
+W. Wang et al. Optics and Laser Technology 203 (2026) 116326
+4distribution profile. The configuration of the laser system is illustrated in 
+Fig. 3(a). A computer-connected controller was employed to regulate the 
+laser output power and ablation path. The laser beam entered the 
+scanning head through the input aperture, and the mirror–galvanometer 
+system inside the scanning head guided the beam across the XY image 
+field for ablation processing, thereby enabling precise control of the 
+laser irradiation position.
+Although the experimental sample is RB-SiC and the simulation 
+adopts a 3C-SiC crystal model, these two materials serve different purposes in this study. The TTM-MD model aims to capture the intrinsic 
+atomic-scale response of SiC under femtosecond laser irradiation, while 
+the experiments are used to evaluate the actual laser processing 
+behavior of RB-SiC. RB-SiC is mainly composed of the 3C-SiC phase, 
+with a small amount of dispersed grains, residual silicon, and structural 
+defects. These microstructural features may influence macroscopic 
+phenomena, such as heat accumulation and surface morphology evolution. However, the fundamental ultrafast processes occurring within 
+SiC grains, including electron–lattice coupling, lattice melting, and 
+vaporization, are primarily governed by the intrinsic Si–C bonding 
+characteristics.
+It should be noted that the purpose of coupling the simulation with 
+experimental results in this study is not to reproduce the exact 
+morphology of RB-SiC under femtosecond laser irradiation, but rather to 
+establish the mechanistic relationship between the atomic-scale ablation 
+processes and the experimentally observed material removal behaviors. 
+Therefore, the 3C-SiC model provides a simplified representation of the 
+intrinsic response of SiC, and the comparison between simulation and 
+experiment mainly focuses on the evolution of ablation mechanisms 
+rather than the exact crater morphology. The consistency between the 
+simulated ablation mechanisms and experimental observations demonstrates that the proposed model can effectively describe the fundamental 
+physical processes involved in femtosecond laser ablation of RB-SiC.
+During the experiments, a DSX1000 ultra-depth-of-field optical microscope, combined with the OLS5100 analytical software, was 
+employed to observe and measure the ablation morphologies. A 
+SEM3100 scanning electron microscope (SEM) was utilized to characterize the surface microstructures of the ablated regions. In addition, an 
+Actec One energy-dispersive spectroscopy (EDS) system integrated with 
+the SEM was used for localized elemental analysis of the ablated surfaces. An AL-Y3500 X-ray diffractometer (XRD) was further employed to 
+identify the phase compositions of the specimens before and after laser 
+ablation. Meanwhile, the microhardness variations of the specimens 
+before and after ablation were measured using an HVS-1000 Vickers 
+microhardness tester.
+3. Results and discussion
+3.1. Atomistic mechanisms and theoretical analysis of laser ablation
+3.1.1. Parameterized evolutions under varied laser fluences
+Previous studies have reported that the ablation threshold of SiC 
+under similar laser parameters is approximately 0.379 J/cm2 [24]. 
+Therefore, laser fluences within the super-threshold range of 
+0.379–0.490 J/cm2 were selected to simulate and analyze the femtosecond laser ablation process of SiC. The variations in system temperature, pressure, and volume under different laser fluences are presented 
+Fig. 3. Schematic diagram of the laser system and microstructure of the specimen.
+Fig. 4. Evolution of the system temperature, pressure, and volume of the simulation model as a function of simulation time.
+W. Wang et al. Optics and Laser Technology 203 (2026) 116326
+5in Fig. 4. It was found that the overall evolution trends of the system 
+temperature, pressure, and energy-related parameters were generally 
+similar under different laser fluences, whereas significant differences 
+were observed in the volume evolution of the simulation model.
+Visualization of the evolution process of the simulation system 
+revealed a strong correlation between the evolution of model parameters and the corresponding atomic structural changes under different 
+laser fluences. Following femtosecond laser irradiation, the electron 
+subsystem initially absorbs the laser energy and subsequently transfers it 
+to the atomic lattice through electron–lattice coupling, resulting in an 
+instantaneous and sharp increase in system temperature and pressure 
+within the relaxation period. Thereafter, as the absorbed energy diffuses 
+and dissipates among atoms, the system temperature and pressure 
+gradually decrease and eventually approach a stable state, as shown in 
+Fig. 4(a) and (b). Meanwhile, with increasing laser fluence, the peak 
+temperature, peak pressure, and equilibrium temperature of the simulation system increase significantly. This indicates enhanced atomic 
+thermal motion, accompanied by more pronounced lattice expansion 
+and energy accumulation effects within the model. Consequently, a 
+stronger driving force is generated for the separation of the surface 
+structure from the substrate material. The evolution of system temperature and pressure obtained from the TTM-MD simulations provides 
+direct evidence of the transient thermodynamic response during 
+femtosecond laser irradiation. The rapid increase in lattice temperature 
+corresponds to the energy transfer from the excited electron system to 
+the lattice, while the accumulation of transient pressure reflects the 
+generation of laser-induced stress, which contributes to the material 
+removal process during ablation.
+Further examination of Fig. 4(c) reveals that, apart from the volume 
+variation near the ablation threshold, the volume evolution behaviors of 
+the simulation systems exhibit significant differences and can be categorized into three distinct evolution patterns, which are closely associated with the structural evolution of the model. At relatively low laser 
+fluences, the deposited laser energy is limited, and the system volume 
+increases slowly after the relaxation period. Under this condition, the 
+surface lattice mainly undergoes melting accompanied by the escape of 
+small atomic clusters. Meanwhile, pronounced pressure oscillations are 
+observed within the system, indicating the repeated formation and 
+collapse of localized cavitation bubbles. As the laser fluence further 
+increases, cavitation bubbles inside the model continuously expand and 
+merge, eventually leading to obvious fracture and separation within the 
+simulation system. The upper-layer structure gradually detaches from 
+the underlying substrate, resulting in a significant increase in the volume expansion rate. Under even higher laser fluences, the ultrafast 
+deposition of laser energy in the upper region of the model rapidly heats 
+the surface structure to the phase transition temperature. Consequently, 
+a large number of gas–liquid mixed atomic clusters are violently ejected 
+and dispersed outward, causing an explosive increase in the system 
+volume. At this stage, the pressure oscillation phenomenon becomes 
+significantly weaker, exhibiting the characteristic features of phase explosion ablation.
+Based on the above synergistic analysis of the evolution behaviors of 
+system temperature, pressure, and volume under different laser fluences, significant differences in the energy deposition mode, stress 
+release process, and atomic migration behavior within the simulation 
+model can be identified. The simulation data were visualized using 
+OVITO software, and the atomic structures were further characterized 
+through coloration analysis based on the centrosymmetry parameter 
+(CSP). In the visualization results, blue represents intact lattice structures, red indicates lattice distortion, and green corresponds to hightemperature molten states, as illustrated in the subsequent atomic 
+snapshot figures. By observing the evolution processes of the simulation 
+systems under different laser fluences, it can be found that the material 
+removal mode gradually evolves from thermal melting and escape of 
+surface atoms to fracture-induced separation between the upper and 
+lower regions of the model, and finally to high-temperature-driven 
+ejection and stripping of gas–liquid mixed phases. Accordingly, it can 
+be preliminarily concluded that, within the femtosecond laser ablation 
+fluence range of 0.379–0.490 J/cm2
+, the material removal mechanisms 
+of SiC can be classified into three categories. With increasing laser fluence, the dominant ablation mechanisms governing SiC removal successively evolve into vaporization, photomechanical spallation, and 
+phase explosion.
+3.1.2. Thermal vaporization
+Combined with the evolution curves of the simulation parameters at 
+a laser fluence of 0.394 J/cm2 shown in Fig. 5, the ablation process can 
+be divided into three stages: ultrafast energy deposition, continuous 
+vaporization, and plume diffusion. Based on these evolution characteristics, the dominant material removal mechanism under the simulated 
+laser fluence of 0.394 J/cm2 can be identified as vaporization ablation.
+During the initial stage of laser irradiation (0–15 ps), the material 
+surface first undergoes a pronounced nonequilibrium electron-lattice 
+heating process. As shown in the atomic snapshots in Fig. 5(a), during 
+the 0–3 ps stage, the system is mainly characterized by lattice thermal 
+vibrations, while the overall crystal structure of the model remains 
+intact, with only localized volume expansion and slight structural disorder occurring in several regions. As the laser energy absorbed by the 
+electron subsystem is transferred to the lattice, the surface temperature 
+rises rapidly, resulting in lattice melting. During the subsequent 3–15 ps 
+period, the rapid increase in lattice temperature induces the formation 
+of cavitation bubbles within the model. With continuous energy diffusion, the collapse of these cavitation bubbles leads to fluctuations in the 
+model volume. Meanwhile, atoms near the surface gradually escape 
+from the lattice constraints and are ejected outward. However, no 
+obvious structural fracture or liquid-phase jetting is observed within the 
+model. At this stage, the emitted particles mainly consist of individual 
+atoms and small atomic clusters distributed discretely along the normal 
+direction, while the lattice structure inside the substrate remains 
+continuous. These characteristics indicate that material removal is primarily dominated by thermal evaporation of surface atoms rather than 
+large-scale spallation or explosive decomposition. Under low-tomoderate laser fluence conditions, femtosecond laser irradiation preferentially raises the material surface to the vaporization temperature, 
+thereby triggering thermal evaporation instead of directly entering the 
+phase explosion regime [25]. Therefore, this stage can be identified as 
+the initial stage of vaporization ablation.
+During the 15–45 ps period, the system enters the stage of continuous 
+vaporization and ablation plume formation. In this stage, a large number 
+of atoms and small-scale atomic clusters continuously escape from the 
+model surface, forming a low-density plume structure within the vacuum region. Meanwhile, the cluster number evolution shown in Fig. 5(b) 
+indicates that the emitted species are consistently dominated by single 
+atoms and small clusters, without any abrupt increase in cluster population. In addition, the density distribution of the upper region of the 
+model shown in Fig. 5(c) exhibits no significant variation. These characteristics are markedly different from those associated with the phase 
+explosion mechanism. Phase explosion generally requires the material 
+to enter a superheated liquid state near the critical point, accompanied 
+by void nucleation and droplet ejection. In contrast, the material 
+removal process in the present simulation exhibits a continuous and 
+stable surface evaporation behavior throughout the ablation process. 
+Previous studies on ultrafast laser ablation have reported that the typical 
+characteristics of vaporization ablation include continuous evaporation, 
+the absence of droplet ejection, and no obvious phase-separated structures [5]. When the laser fluence remains below the phase explosion 
+threshold, material removal mainly occurs through atomic evaporation 
+rather than the formation of liquid-phase fragmentation structures [25]. 
+Therefore, this stage can be clearly identified as a thermally driven 
+continuous vaporization process.
+After 45 ps, the system gradually enters the plume diffusion stage. At 
+this stage, the number of atoms and clusters detached from the substrate 
+W. Wang et al. Optics and Laser Technology 203 (2026) 116326
+6continues to increase, forming a low-density diffusion plume above the 
+material surface, as shown in Fig. 5(a). The later stage of vaporization 
+ablation is mainly characterized by the free expansion and diffusion of a 
+low-density gaseous plume [26]. Throughout the entire process, no 
+layered fracture, large-scale material spallation, or droplet resolidification phenomena are observed, indicating that the system does not 
+exhibit the characteristic evolution behaviors associated with photomechanical spallation or phase explosion. Therefore, this stage can be 
+identified as the gaseous plume diffusion process during vaporization 
+ablation.
+Based on the comprehensive analyses of atomic evolution, cluster 
+statistics, and density variation, it can be concluded that under the 
+femtosecond laser fluence of 0.394 J/cm2
+, SiC undergoes a complete 
+evolution process from nonequilibrium energy deposition and surface 
+overheating to stable vaporization and particle escape. The material 
+removal behavior is primarily characterized by the continuous evaporation of surface atoms and the formation of a low-density gaseous 
+plume, without obvious phenomena such as droplet ejection, void 
+nucleation, or bulk material spallation. Therefore, the ablation mechanism of SiC under this condition can be identified as a thermally driven 
+vaporization ablation mechanism.
+3.1.3. Photomechanical spallation
+According to the evolution curves of the simulation parameters for 
+femtosecond laser ablation of SiC at a laser fluence of 0.453 J/cm2
+, as 
+shown in Fig. 6, the material removal behavior under this fluence is 
+significantly different from the thermally dominated vaporization 
+ablation observed at lower laser fluences. Instead, the ablation process 
+exhibits pronounced layered fracture characteristics associated with 
+photomechanical spallation.
+During the initial stage of laser irradiation (0–8 ps), the electron 
+subsystem first absorbs the laser energy and rapidly transfers it to the 
+lattice through electron–phonon coupling, resulting in a sharp increase 
+in the surface temperature of the material. Owing to the ultrafast nature 
+of femtosecond laser irradiation, the deposited thermal energy cannot 
+diffuse into the thermostatic layer in time, leading to the formation of a 
+pronounced transient thermal stress field inside the material. This 
+behavior is mainly manifested by the rapid thermal expansion of the 
+upper lattice structure. At this stage, the simulation model still maintains an overall continuous structure, with only localized atomic disorder and slight expansion occurring within the Newtonian motion layer. 
+Meanwhile, local surface uplift and subsurface rarefaction begin to 
+appear in the near-surface region, as shown in Fig. 6(c). By comparing 
+the atomic snapshots at 14 ps, it can be observed that the motion directions of atoms in the upper region of the model exhibit strong consistency, indicating that the material motion is predominantly governed 
+by stress-driven dynamics rather than random thermal motion. Previous 
+studies have demonstrated that when the laser fluence approaches the 
+ablation threshold, a pronounced stress-confinement state can develop 
+inside the material, where thermally induced tensile stress preferentially 
+triggers photomechanical spallation instead of thermal evaporation 
+[27]. Therefore, the model in this stage already exhibits characteristic 
+response features associated with photomechanical spallation.
+During the 14–27 ps period, the propagation and unloading effects of 
+stress waves within the model become progressively enhanced. Distinct 
+low-density voids begin to form in the subsurface region and subsequently evolve into laterally expanding crack structures. As shown in 
+Fig. 6(a), an obvious layered structure has already developed inside the 
+model at 14 ps, while a clear fracture interface forms between the upper 
+layer and the substrate at 20 ps. Notably, the detached layer remains 
+relatively intact and does not transform into gaseous or droplet-like 
+ejection structures. This evolution behavior, characterized by void formation, crack propagation, and eventual layered separation, is highly 
+consistent with the photomechanical spallation mechanism. Typical 
+features of photomechanical spallation include subsurface void nucleation, integral ejection of large-scale clusters, and the formation of 
+layered fracture interfaces, whereas phase explosion is generally 
+accompanied by the generation of a large number of high-temperature 
+Fig. 5. Evolution of simulation parameters at a laser fluence of 0.394 J/cm2: (a) atomic snapshots, (b) evolution of cluster quantity, and (c) density distribution of the 
+simulation model.
+W. Wang et al. Optics and Laser Technology 203 (2026) 116326
+7droplets and randomly distributed vapor plumes [28]. In the present 
+simulation, no obvious large-scale droplet-like ejection is observed. 
+Instead, the material removal behavior is dominated by the detachment 
+of relatively intact large-sized clusters. Meanwhile, the cluster evolution 
+results shown in Fig. 6(b) indicate that the number of clusters increases 
+significantly during this stage and exhibits a stepwise growth behavior. 
+This further demonstrates that the material removal process is primarily 
+governed by integral spallation rather than continuous thermal vaporization characterized by gradual cluster population growth. In addition, 
+Fig. 6(c) shows that the low-density regions inside the model continuously expand and gradually penetrate the interface between the spallation layer and the substrate, further confirming the formation of a 
+layered fracture structure within the model.
+During the 27–58 ps period, the spallation behavior of the model 
+surface becomes further intensified. The detached layer is ejected outward at high velocity as an integral structure, accompanied by the 
+separation of a small number of fragmented clusters, indicating that a 
+pronounced layered spallation structure has already formed at this 
+stage. The segmented velocity distributions shown in Fig. 6(d) reveal 
+that the motion direction of the detached layer exhibits strong consistency. Moreover, the average velocity near the surface region is significantly higher than that in the deeper regions, resulting in an obvious 
+velocity gradient throughout the model. These results indicate that the 
+shock wave generated inside the model is reflected at the free surface, 
+producing strong tensile stress that drives the collective ejection of the 
+surface layer, while several small atomic clusters near the fracture 
+interface subsequently fall back toward the substrate. Photomechanical 
+spallation is generally characterized by the high-speed ejection of intact 
+thin layers, subsurface void formation, and directional velocity distributions [29]. Therefore, based on the material ejection morphology, 
+velocity distribution characteristics, and internal structural evolution 
+behaviors, the material removal mechanism at this stage can be identified as gradually transforming from thermally driven vaporization under 
+low laser fluence conditions to stress-induced mechanical fracture.
+Based on the comprehensive analyses of structural evolution, cluster 
+number variation, density distribution, and velocity distribution 
+Fig. 6. Evolution of simulation parameters at a laser fluence of 0.453 J/cm2: (a) atomic snapshots, (b) evolution of cluster quantity, (c) density distribution of the 
+simulation model, and (d) segmented velocity evolution of the model during the last 10 ps.
+W. Wang et al. Optics and Laser Technology 203 (2026) 116326
+8characteristics, it can be concluded that the femtosecond laser ablation 
+process of SiC at a laser fluence of 0.453 J/cm2 exhibits typical features 
+of photomechanical spallation. These features mainly include the formation of distinct low-density voids and layered fracture interfaces inside the model, the layer-by-layer detachment of the surface structure 
+from the substrate, the pronounced directional consistency of the detached block-like clusters, and the fact that material removal primarily 
+occurs within the subsurface region rather than through simple surface 
+evaporation. These characteristics are highly consistent with the dynamic spallation behavior dominated by transient tensile stress during 
+femtosecond laser ablation of SiC. Therefore, the dominant ablation 
+mechanism under this laser fluence can be identified as photomechanical spallation.
+3.1.4. Phase explosion
+After processing the simulation results of femtosecond laser ablation 
+of SiC at a laser fluence of 0.490 J/cm2
+, the evolution curves of the 
+corresponding simulation parameters shown in Fig. 7 were obtained. 
+Analysis of the evolution behaviors demonstrates that the dominant 
+ablation mechanism under this condition can be identified as phase 
+explosion.
+During the initial stage of laser irradiation, the model first undergoes 
+an evident ultrafast heating and surface destabilization process. At 0 ps, 
+the system still maintains an intact and dense structure. By 10 ps, 
+however, significant atomic disorder appears in the upper region of the 
+model, while cavitation bubbles continuously nucleate, expand, and 
+merge within the interior of the system. Meanwhile, the model volume 
+begins to expand while still preserving structural continuity. These 
+phenomena indicate that the material response during this stage is 
+mainly dominated by rapid temperature rise, localized melting, and 
+initial thermal expansion following laser energy deposition.
+As shown in Fig. 4(a), the equilibrium temperature of the system 
+reaches 3656 K, which exceeds 0.9Tt (Tt = 3973 K, the thermodynamic 
+critical equilibrium temperature of SiC [18]). This suggests that the 
+near-surface region is rapidly heated and melted within an extremely 
+short time, forming a high-temperature molten layer that remains at an 
+elevated temperature during the subsequent evolution process. Previous 
+studies have demonstrated that, under ultrafast laser irradiation, the 
+surface of hard and brittle materials initially develops a nonequilibrium 
+thermally excited region and molten layer, while the subsequent ablation behavior is governed by the destabilization pathway of the molten 
+layer under coupled temperature and pressure effects [30]. Moreover, 
+the laser ablation process is generally determined by the combined effects of energy deposition, lattice melting, thermal expansion, and 
+Fig. 7. Evolution of simulation parameters at a laser fluence of 0.490 J/cm2: (a) atomic snapshots, (b) segmented velocity distributions derived from the atomic 
+snapshots, (c) evolution of cluster quantity, and (d) density distribution of the simulation model.
+W. Wang et al. Optics and Laser Technology 203 (2026) 116326
+9subsequent thermodynamic instability [31]. Therefore, it can be 
+concluded that, during this stage, the model surface has completed the 
+transition from a solid state to a high-temperature molten layer, thereby 
+providing the thermodynamic conditions for the subsequent violent 
+ablation process.
+As the evolution time progresses to 10–23 ps, the system transitions 
+from a purely melting-dominated stage into a pronounced internal 
+destabilization stage. At 10 ps and 13 ps, distinct voids and fracture 
+bands have already formed beneath the surface region inside the model. 
+Correspondingly, obvious subsurface low-density bands also appear in 
+Fig. 7(d), and these regions gradually expand outward with time, indicating that density reduction is induced by void nucleation within the 
+high-temperature molten layer. The segmented velocity distributions 
+shown in Fig. 7(b) further demonstrate that the average velocity of the 
+upper region increases significantly during this stage, suggesting that 
+synchronous separation and expansion have already begun inside the 
+atomic clusters. Previous studies have reported that when a material is 
+heated into a superheated metastable state, voids and foam-like structures initially nucleate inside the molten layer and subsequently evolve 
+into a phase explosion removal process [32]. Therefore, the occurrence 
+of internal voids, low-density regions, and local velocity surges observed 
+during this stage clearly indicates the destabilization characteristics of a 
+superheated metastable state, suggesting that the ablation process is 
+transitioning from thermal melting toward phase decomposition.
+During the 23–58 ps period, the ablation process further evolves into 
+a stage characterized by explosive decomposition and plume formation. 
+As shown in Fig. 7(a), after 23 ps, the upper structure of the model 
+gradually expands and undergoes significant fragmentation. By 33 ps, a 
+pronounced foam-like structure has already formed. During the subsequent 40–58 ps period, the foam-like structure decomposes into a large 
+number of discrete atoms, small clusters, and high-density fragments, 
+which are continuously ejected into the vacuum region. Correspondingly, the cluster evolution results shown in Fig. 7(c) indicate that the 
+number of clusters begins to increase after approximately 15 ps and 
+exhibits a pronounced accelerated growth trend after 35 ps. This 
+behavior suggests that the ejected products have evolved into a mixed 
+structure consisting of numerous clusters and liquid-like fragments. 
+Previous studies have demonstrated that the massive formation of 
+droplets, clusters, and fragments during laser ablation is generally 
+associated with more violent thermally decomposed ablation processes 
+rather than simple surface vaporization [30]. Meanwhile, Fig. 7(d) 
+shows that the low-density regions continuously expand during the 
+middle and late stages of evolution, eventually forming a wide-range 
+rarefied density distribution with only several localized high-density 
+regions remaining. This behavior is highly consistent with the gradual 
+rupture evolution of a foamed molten layer. It has been reported that 
+pronounced nanoscale phase decomposition and heterogeneous density 
+distributions can occur during laser ablation, and such nonuniform 
+density structures are important characteristics of thermodynamically 
+driven phase decomposition [33]. Furthermore, the velocity fluctuation 
+distributions shown in Fig. 7(b) demonstrate that the average velocity of 
+the ejected layer increases significantly during the middle and late 
+stages and maintains a relatively high outward velocity over a broad 
+spatial range. This indicates that the plume propagation is not governed 
+by a single smooth interface, but rather consists of a highly nonuniform 
+high-speed expansion region composed of multiple fragments, clusters, 
+and vapor species.
+Based on the comprehensive simulation results obtained under this 
+laser fluence, it can be concluded that the ablation process of SiC at 
+0.490 J/cm2 initially undergoes ultrafast heating and melting, resulting 
+in the formation of a superheated molten layer. Subsequently, under 
+rapid expansion and unloading effects, the molten layer enters a thermodynamically metastable state, leading to subsurface void nucleation 
+and density reduction, which further evolve into a foam-like structure. 
+Finally, the foam-like structure becomes globally unstable and ruptures, 
+producing high-speed ejection in the form of mixed atoms and clusters. 
+Therefore, the dominant ablation mechanism in the present simulation 
+can be identified as phase explosion rather than simple vaporization, 
+photomechanical spallation, or Coulomb explosion.
+In this section, the ablation mechanisms of SiC under the femtosecond laser irradiation were systematically investigated, and the 
+dominant roles of vaporization, photomechanical spallation, and phase 
+explosion under different laser fluences were clarified. Under laser fluence conditions exceeding the ablation threshold, the dominant material 
+removal mechanism of SiC evolves sequentially with increasing laser 
+fluence, from vaporization to photomechanical spallation characterized 
+by bulk material removal, and finally to phase explosion, in which the 
+detached material is violently ejected in the form of a gas–liquid mixed 
+phase.
+3.2. Morphological characterization and underlying ablation mechanisms
+Single-point femtosecond laser ablation experiments with a duration 
+of 10 s and gradually decreasing laser power were conducted on 50 × 50 
+mm SiC specimens in a matrix arrangement with a spacing of 5 mm, 
+resulting in the ablation morphologies shown in Fig. 8. Observation and 
+comparison of the ablation pits using an ultra-depth-of-field optical 
+microscope revealed significant differences in both the size and structural characteristics of the ablation pits under different laser powers. 
+With increasing laser power, the ablation radius of the pits gradually 
+increases, while the pit morphology evolves from an initially protruded 
+structure into a typical “crater-like” morphology characterized by a 
+depressed center and elevated surrounding edges. Although the ablation 
+mechanisms predicted by the simulation only represent the fundamental 
+material removal processes occurring during each individual laser pulse, 
+the morphology obtained after 10 s of experimental irradiation is the 
+cumulative effect of repeated ultrafast ablation events, including pulse 
+overlap and heat accumulation effects. These cumulative effects can 
+amplify the evolution of the ablation mechanisms, making them more 
+observable and easier to analyze. Therefore, although the experiments 
+were conducted under continuous 10 s laser irradiation, the observed 
+morphological evolution is still qualitatively consistent with the simulated ablation behaviors.
+Under relatively low laser energies, the absorbed energy is insufficient to generate a high-temperature and high-density plasma plume. 
+However, it can still induce rapid heating and expansion of the material 
+surface, and even trigger thermal melting and evaporation, thereby 
+producing protruded structures on the ablated surface. When the laser 
+energy significantly exceeds the ablation threshold, the surface material 
+undergoes rapid melting and thermal decomposition and is subsequently 
+ejected outward in the form of a gas–liquid mixed phase. Under such 
+conditions, the material removal process is predominantly governed by 
+the phase explosion mechanism. During the phase explosion process, the 
+material is rapidly removed, while the ejected material continues to 
+interact with the subsequent laser irradiation and mixes with the sublimated and vaporized species, forming a high-temperature and highdensity plasma plume above the material surface [34]. The plasma 
+plume generated by phase explosion subsequently splashes outward in 
+the surrounding directions. After cooling and resolidification, the 
+redeposited ablation products accumulate around the ablation pit, 
+forming protrusions that are significantly higher than the original substrate surface, thereby resulting in the characteristic “crater-like” 
+morphology.
+SEM observations of the ablation morphologies reveal significant 
+differences under different laser powers. When the laser fluence approaches the ablation threshold of the material, the ablation degree 
+remains relatively weak, and the material removal volume is limited. As 
+shown in Fig. 9(a) and (a1), when the laser power is 4.40 W, corresponding to a laser fluence of 0.379 J/cm2
+, the ablated surface only 
+exhibits slightly protruded white structures. These structures are formed 
+by rapid laser-induced melting of the surface layer, followed by thermal 
+expansion and subsequent cooling of the material surface. This feature is 
+W. Wang et al. Optics and Laser Technology 203 (2026) 116326
+10consistent with the thermally induced expansion behavior observed in 
+the upper region of the substrate during the simulation process. To 
+determine whether ablation damage occurred under this laser power, 
+the elemental distribution on the material surface was analyzed using 
+energy-dispersive spectroscopy (EDS). The results indicate that oxygen 
+elements are concentrated within the ablated region, as shown in Fig. 9
+(a2) and (a3). Therefore, it can be inferred that under this laser power, 
+the material mainly undergoes surface chemical reactions and volumetric thermal expansion rather than significant ablation removal.
+When the laser power is increased to 13.20 W, the ablation degree on 
+the material surface becomes significantly more severe, and the ablation 
+morphology evolves into a typical pit-like structure. Meanwhile, the 
+ablation pit diameter increases from 19.65 μm at 5.5 W to 36.65 μm. In 
+addition, the condensed particles deposited inside the ablation pit 
+exhibit a gradual decrease in size from the center toward the radial 
+direction. Previous studies have reported that the femtosecond laser 
+ablation morphology of SiC can generally be divided into the ablation 
+zone, resolidification zone, and heat-affected zone [10]. With increasing 
+laser power, flocculent condensates generated by the ejection of ablation 
+particles begin to appear in the peripheral regions beyond the laser spot 
+coverage area. As laser energy input continuously increases and hightemperature splashed particles accumulate, the edge regions of the 
+ablation pit are repeatedly heated by these superheated particles, 
+resulting in a continuous temperature increase around the ablation pit. 
+Consequently, a heat-affected zone gradually forms outside the laser 
+spot boundary, and this ablation characteristic is particularly evident in 
+Fig. 9(i).
+As shown in Fig. 9, the ablation morphologies of the SiC surface 
+change significantly with increasing laser power. Overall, the morphological evolution exhibits a gradual transition from simple melting 
+Fig. 8. Schematic illustration of the femtosecond laser ablation experiment.
+Fig. 9. SEM morphologies of ablation features under different laser power conditions and EDS elemental distributions obtained at 4.4 W(0.379 J/cm2).
+W. Wang et al. Optics and Laser Technology 203 (2026) 116326
+11evaporation and surface vaporization/sublimation at relatively low laser 
+powers, to the stripping of fine particles and moderate gas–liquid phase 
+explosive splashing, and finally to severe removal characterized by 
+large-particle detachment in the central region, fine-particle splashing at 
+the periphery, and the sputtering, cooling, and redeposition of flocculent 
+materials. These observations indicate that the material removal 
+mechanism during femtosecond laser ablation of SiC is strongly correlated with the laser fluence. Moreover, under relatively high laser energy conditions, the material removal behavior is governed by multiple 
+coupled ablation mechanisms rather than by a single mechanism alone.
+Fig. 10 presents the SEM and EDS results of the ablation morphologies obtained at laser powers of 4.9 W and 5.5 W. As shown in Fig. 10
+(a) and (a1), under a laser power of 4.9 W (corresponding to a laser 
+fluence of 0.386 J/cm2
+), the ablation morphology exhibits an approximately circular shape with relatively clear boundaries. Dense brightwhite particles and resolidified structures, characterized by the accumulation of fine particles and shallow surface roughening, appear in the 
+central region, while a small amount of splashed debris is scattered 
+around the periphery. The EDS results shown in Fig. 10(a2) and (a3) 
+indicate that oxygen elements are mainly concentrated in the ablated 
+region, suggesting that high-temperature oxidation and redeposition of 
+ablation products occur after laser irradiation. During femtosecond laser 
+processing of SiC, material removal generally involves heat absorption, 
+melting, vaporization, and localized spallation processes, among which 
+vaporization is the dominant removal mechanism under low laser fluence conditions [35]. Considering the Gaussian energy distribution 
+characteristics of the laser beam, the energy density at the beam center is 
+the highest and therefore first reaches the vaporization and decomposition threshold of SiC, resulting in the formation of a shallow central pit 
+and redeposited particles. In contrast, the peripheral regions experience 
+lower energy densities, leading only to surface modification, slight 
+melting, and oxidation. Combined with the simulation results, the 
+ablation morphology obtained at 4.9 W can therefore be identified as a 
+vaporization-dominated ablation process characterized by central 
+vaporization removal and subsequent resolidification deposition after 
+ablation.
+When the laser power is increased to 5.5 W (corresponding to a laser 
+fluence of 0.394 J/cm2
+), the size of the ablation pit increases significantly. The bright-white rough structures in the central region become 
+denser and more prominent, accompanied by more intense particle 
+formation and localized splashing deposition. As shown in Fig. 10(b2), 
+relatively large strip-like and columnar resolidified particles can be 
+observed, while Fig. 10(b3) reveals the presence of numerous fine 
+flocculent structures around the edge of the ablated region, accompanied by a small amount of splashed residues. Meanwhile, the elemental 
+mapping results shown in Fig. 10(b4)–(b7) indicate that the Si signal 
+remains generally distributed throughout the region, whereas the C 
+signal becomes relatively weaker inside the ablated zone, while O exhibits significant enrichment in the ablation center. These results suggest that under this laser power, not only does rapid SiC removal occur, 
+but it is also accompanied by intense oxidation reactions, plasma plume 
+condensation, and redeposition of oxygen-containing ablation products.
+Compared with the morphology obtained at 4.9 W, the critical difference at 5.5 W is not only the increase in ablation radius, but also the 
+transition of the central region from fine-particle vaporization redeposition to more violent explosive ejection and resolidified particle accumulation. Under high laser fluence conditions, phase explosion is 
+characterized by the rapid decomposition of a superheated molten layer, 
+accompanied by the ejection of vapor, droplets, and particle clusters, 
+which subsequently form resolidified particles, protrusions, and splash 
+deposits inside and around the ablation pit [36]. Therefore, it can be 
+inferred that the material in the beam center absorbs substantially 
+higher energy within an ultrashort period, causing the localized molten 
+layer to be heated into a superheated state, followed by rapid gas–liquid 
+mixed-phase ejection, namely phase explosion. Previous studies have 
+demonstrated that the contribution of phase explosion becomes 
+increasingly significant with increasing peak laser fluence [37].
+During femtosecond laser processing of SiC, the high-temperature 
+decomposition, particle aggregation/redeposition, and oxidation 
+induced by phase explosion ablation can generate dense nanostructures 
+within the ablated region [38]. This behavior is highly consistent with 
+the characteristics observed in Fig. 10(b)–(b3), including the dense 
+central particles, oxygen enrichment, and enhanced splash redeposition 
+around the edge regions.
+Therefore, within this laser power range, the ablation removal 
+mechanism of SiC cannot be simply classified as either pure vaporization 
+or pure phase explosion. Instead, it represents a coupled ablation process 
+in which the dominant removal mechanism gradually evolves with 
+increasing laser power. Combined with the simulation results, the formation mechanism of the ablation morphology in this stage can be 
+interpreted as follows: under relatively low laser power, the ablation 
+process is primarily dominated by vaporization. However, due to the 
+continuous accumulation of laser energy in the central region of the 
+laser spot, the local material removal mechanism gradually transforms 
+Fig. 10. SEM morphologies and EDS elemental distributions of the ablation pits obtained at laser powers of 4.9 W(0.386 J/cm2) and 5.5 W(0.394 J/cm2).
+W. Wang et al. Optics and Laser Technology 203 (2026) 116326
+12toward phase explosion. Consequently, the overall ablation behavior 
+exhibits a composite mechanism dominated by vaporization while 
+simultaneously showing a transition tendency toward phase explosion.
+The SEM and EDS results of the ablation morphologies obtained at 
+laser powers of 8.7 W and 10.0 W were further analyzed. As shown in 
+Fig. 11(a), under a laser power of 8.7 W (corresponding to a laser fluence 
+of 0.436 J/cm2
+), the ablation morphology exhibits an approximately 
+circular shape with relatively clear boundaries. Fig. 11(a1), (a2), and 
+(a3) show that a large number of granular resolidified products accumulate in the central ablation region, accompanied by localized molten 
+recast structures. In contrast, the particles near the peripheral region 
+gradually become smaller and more sparsely distributed, while 
+numerous flocculent structures generated by splash cooling can also be 
+observed. These characteristics indicate that the laser spot energy follows a typical Gaussian distribution. The elemental mapping results 
+shown in Fig. 11(a4)–(a7) reveal that the Si signal remains relatively 
+continuous overall, with only slight weakening within the ablated region. In contrast, the C signal becomes significantly weaker inside the 
+ablation zone, whereas O exhibits obvious enrichment in the ablated 
+area. These results indicate that material stripping, carbon loss, and 
+oxidation deposition occur on the material surface after laser 
+irradiation.
+These morphological features cannot be simply attributed to slow 
+surface evaporation, because the pronounced particle accumulation in 
+the ablation center is mainly formed by the ejection of molten surface 
+material followed by fallback and accumulation of residual resolidified 
+particles. This behavior is highly consistent with the characteristics of 
+phase explosion induced by ultrafast laser heating, where locally superheated liquid phases undergo explosive decomposition, ejecting a 
+large number of droplets that rapidly condense around the ablation region. Previous studies have shown that low-energy regions during laser 
+processing may involve thermal melting and related processes, whereas 
+under higher laser fluence conditions, phase explosion, melting, and 
+vaporization jointly contribute to material removal [39]. Therefore, 
+under a laser power of 8.7 W, the ablation behavior in the central region 
+is predominantly governed by phase explosion, while only relatively 
+weak vaporization removal occurs in the peripheral region. Consequently, the resulting morphology exhibits a gradual transition from 
+coarse resolidified particles in the center to fine splashed redeposition 
+structures near the edge regions.
+When the laser power is further increased to 10.0 W (corresponding 
+to a laser fluence of 0.453 J/cm2), Fig. 11(b) shows that the ablation 
+area becomes noticeably larger, while the central particles become 
+coarser and more densely accumulated. In addition, both the splashaffected region and the redeposition area near the edge are significantly enhanced. As observed in Fig. 11(b1), (b2), and (b3), more severe 
+particle agglomeration, central spallation-like depressions, and accumulations of flocculent splash-induced resolidified structures appear 
+around the peripheral region, indicating that the transient temperature 
+rise, pressure gradient, and material ejection intensity in the central 
+region are all substantially increased. Previous studies have demonstrated that during femtosecond laser irradiation of SiC, the laser power 
+is closely related to the mechanisms of SiC melting, ablation, and shockinduced spallation [40]. Similarly, the geometric distribution of ablation 
+pits, elemental variations, and phase transition behaviors are also 
+strongly dependent on the incident laser energy [41].
+The elemental mapping results shown in Fig. 11(b4)–(b7) reveal that 
+the distributions of Si and C do not exhibit significant overall changes, 
+except for local weakening and depletion within the ablated region. In 
+contrast, although the O signal remains enriched throughout the ablation area, its intensity becomes relatively weaker in the center of the 
+ablation pit. These results suggest that under higher laser power conditions, carbon removal and oxidation reactions within the ablation 
+region become more pronounced, while the material removal mechanism in the central region may also undergo a transition. Therefore, the 
+material removal mechanism at 10.0 W can no longer be regarded as 
+simple phase explosion alone; instead, it corresponds to a significantly 
+intensified phase explosion process accompanied by stronger transient 
+thermoelastic stresses and pressure release effects.
+Based on the analysis of the ablation morphologies shown in Fig. 11, 
+Fig. 11. SEM morphologies and EDS elemental distributions of the ablation features obtained at laser powers of 8.3 W(0.436 J/cm2) and 10.5 W(0.453 J/cm2).
+W. Wang et al. Optics and Laser Technology 203 (2026) 116326
+13the ablation process within this laser power range can be identified as 
+follows: owing to the highest energy density at the center of the laser 
+spot, the central region preferentially reaches the conditions required 
+for superheated melting and phase explosion, thereby generating a large 
+number of molten droplets, fragments, and oxidized particles. In 
+contrast, because the laser fluence gradually decreases toward the edge 
+of the laser spot, only weak phase explosion, vaporization, and splashinduced flocculent redeposition occur in the peripheral regions outside 
+the ablation zone. Consequently, the particles near the edge exhibit 
+reduced sizes, lower distribution density, and relatively smoother 
+morphological features. Previous studies have demonstrated that laser 
+power significantly affects the material removal rate, surface quality, 
+and oxidation behavior during laser processing [42]. Combined with the 
+characteristics of particle-like ejection in the central region of the 
+ablation pit, weak ablation removal near the edge, and the enrichment 
+of O together with the depletion of C within the ablated region, it can be 
+concluded that, within this laser power range, the material removal 
+mechanism during the femtosecond laser ablation of SiC is governed by 
+a composite ablation mechanism dominated by phase explosion 
+accompanied by weak peripheral vaporization. Furthermore, with 
+increasing laser power, the intensity of phase explosion in the central 
+region becomes more severe, and certain features of photomechanical 
+spallation-induced bulk material removal begin to appear in the center 
+of the ablation pit.
+The SEM and EDS results of the ablation morphology obtained at 
+11.5 W (corresponding to a laser fluence of 0.473 J/cm2
+), as shown in 
+Fig. 12, were further analyzed. Under femtosecond laser irradiation, 
+Fig. 12(a) shows that the ablation morphology exhibits a circular pit-like 
+structure, accompanied by a white annular heat-affected zone around 
+the edge of the ablated region. Observations from Fig. 12(a1), (a2), and 
+(a3) reveal that the center of the ablation pit is covered by a large 
+number of granular and agglomerated resolidified products, whereas the 
+flocculent structures formed by splash-induced resolidification near the 
+boundary region are significantly reduced. The elemental mapping results shown in Fig. 12(a4)–(a7) indicate that the O signal remains 
+enriched within the ablated region and exhibits certain block-like aggregation characteristics, while the distributions of Si and C do not show 
+significant overall changes. These observations suggest that under this 
+laser power condition, the material removal process is no longer governed by simple surface vaporization, but rather by an explosive ejection 
+process involving localized overheating of the surface layer, instability 
+of the molten layer, and bubble nucleation following ultrafast laser energy deposition. Previous studies have reported that phase explosion 
+ablation morphologies are typically characterized by splash-like nanostructured particle distributions, and that laser power significantly affects the competition among nonequilibrium removal mechanisms such 
+as phase explosion and Coulomb explosion [39,43]. Therefore, the dense 
+particle accumulation and splash-induced redeposition observed in the 
+center of the ablation pit can be primarily attributed to phase explosion 
+ablation. Specifically, the high-energy–density region at the beam center 
+rapidly reaches a superheated liquid or near-critical state, causing the 
+molten SiC to undergo explosive decomposition and eject outward in the 
+form of droplets, clusters, and vapor, which subsequently resolidify inside and around the ablation pit.
+However, considering the localized block-like accumulations, 
+enhanced surface undulations, and partially discontinuous boundary 
+features within the ablation pit, a certain tendency toward tensile stressinduced stripping can also be inferred in the central region. In other 
+words, although phase explosion remains the dominant mechanism, the 
+possibility of photomechanical spallation-induced subsurface material 
+removal also exists under this condition.
+When the laser power is increased to 12.7 W, corresponding to a laser 
+fluence of 0.490 J/cm2
+, the ablation morphology shown in Fig. 12(b) 
+exhibits a further increase in both the ablation pit diameter and the 
+severity of central damage, while the heat-affected zone becomes more 
+pronounced. Fig. 12(b1), (b2), and (b3) reveal that the deposited particles in the center of the ablation pit become significantly coarser and 
+more densely accumulated, accompanied by locally nonuniform morphologies characteristic of block-like material exfoliation. In contrast to 
+the relatively smooth shallow-ablation features observed at lower laser 
+Fig. 12. SEM morphologies and EDS elemental distributions of the ablation features obtained at laser powers of 11.5 W(0.473 J/cm2) and 12.7 W(0.496 J/cm2).
+W. Wang et al. Optics and Laser Technology 203 (2026) 116326
+14powers, the peripheral regions now exhibit obvious particle splashing 
+and resolidification phenomena. The elemental mapping results shown 
+in Fig. 12(b4)–(b7) indicate that the distributions of Si and C do not 
+exhibit significant overall changes, whereas the O signal distribution 
+changes noticeably. Specifically, although oxygen remains generally 
+enriched throughout the ablated region, the O signal becomes relatively 
+sparse in the central region of the ablation pit. This phenomenon is 
+consistent with the rapid bulk stripping of the underlying central material, which exposes a fresh substrate surface and simultaneously 
+removes the oxidized upper-layer products together with the exfoliated 
+layer.
+During femtosecond laser ablation, photomechanical spallation is 
+generally induced by pressure waves and tensile stresses generated by 
+ultrafast energy deposition that exceed the local mechanical strength of 
+the material, thereby causing sheet-like or block-like material exfoliation. In contrast, phase explosion corresponds to stronger thermodynamic superheating and gas–liquid mixed-phase ejection. Owing to the 
+different removal states associated with these mechanisms, the oxidation degree of the underlying substrate also differs significantly. During 
+photomechanical spallation, the highly energized upper layer is rapidly 
+stripped away, leaving insufficient time and conditions for oxidation of 
+the freshly exposed substrate, which results in relatively weak oxygen 
+signals in the underlying region. Conversely, under phase explosion 
+conditions, the material is ejected outward in the form of a hightemperature gas–liquid mixed phase, providing more favorable conditions for high-temperature oxidation and consequently leading to oxygen enrichment within the ablated region. Previous studies have 
+demonstrated that ultrafast laser ablation regions may be formed 
+through either photomechanical spallation or phase explosion, and that 
+these two mechanisms may transform or couple with each other 
+depending on the laser fluence distribution [44]. In addition, significant 
+oxidation effects can occur during femtosecond laser ablation of SiC 
+[41,45]. Therefore, the material removal mechanism under this laser 
+power condition can be identified as a coupled ablation mechanism 
+jointly governed by phase explosion and photomechanical spallation.
+The analysis of the ablation morphologies obtained at laser powers of 
+11.5 W and 12.7 W indicates that the material removal process at this 
+power stage has entered a nonequilibrium removal regime under relatively high laser fluence conditions. Owing to the Gaussian energy distribution of the laser spot, the energy density in the central region 
+reaches the highest value, causing the irradiated center area to preferentially exceed the phase explosion threshold. As a result, the upperlayer material is violently ejected outward in the form of a gas–liquid 
+mixed phase. Under such conditions, the morphology at the center of the 
+ablation pit exhibits distinct characteristics of block-like exfoliation, 
+while the weakly ablated flocculent residues previously observed in the 
+peripheral regions become much less apparent. With further increases in 
+laser power, the incident laser energy substantially exceeds the phase 
+explosion threshold. Consequently, the upper-layer material within the 
+irradiated region is rapidly stripped away through high-speed gas–liquid 
+mixed-phase ejection. Simultaneously, within a certain subsurface depth 
+of the ablation region, the ultrafast heating of the surface layer generates 
+a pronounced temperature gradient between the upper and lower layers, 
+which further induces pressure waves and concentrated tensile stresses. 
+These effects eventually lead to block-like material exfoliation, followed 
+by the formation of morphological features such as block-like accumulations, particle splashing, and resolidified redeposition. Therefore, 
+combined with the simulation analysis presented in the previous section, 
+the material removal mechanism under this laser power range can be 
+identified as a severe coupled ablation mechanism jointly governed by 
+phase explosion and photomechanical spallation.
+Experimental results reveal that the oxygen content on the ablated 
+surface gradually increases with increasing laser power. As shown in 
+Fig. 13, the variation trend of the oxygen elemental fraction on the 
+ablated surface can be divided into two distinct stages. In the 5–10 W 
+range, the oxygen content increases rapidly with laser power, and the 
+relationship can be fitted by a red linear curve with a slope of k1 = 1.858. 
+In contrast, within the 10.5–13.2 W range, the growth rate of the oxygen 
+content becomes significantly slower, and the corresponding relationship can be fitted by an orange linear curve with a slope of k2 = 0.935. 
+Further examination of the EDS results of the ablation morphologies 
+indicates that when the laser power exceeds 10.5 W, the oxygen signal 
+within the ablation pit is no longer uniformly distributed. Instead, 
+localized block-like oxygen enrichment and partial oxygen depletion 
+appear in the central region of the ablation pit, and this phenomenon 
+becomes increasingly pronounced with further increases in laser power. 
+This variation in the growth rate of oxygen content provides experimental evidence that, under relatively high laser power conditions, the 
+material removal mechanism of SiC gradually transitions from simple 
+phase explosion to a coupled composite ablation mechanism involving 
+both photomechanical spallation and phase explosion. It should be 
+noted that, since the current TTM-MD model is performed under vacuum 
+conditions, the oxidation behavior observed in the experiments cannot 
+be directly reproduced. The formation of Si-O bonds requires an oxygencontaining environment and chemical reactions beyond the capability of 
+the current simulation framework. Nevertheless, the temperature evolution obtained from the simulation can still provide insights into the 
+oxidation tendency. The photomechanical peeling process occurs on an 
+extremely short timescale, resulting in instantaneous material removal 
+and limited oxidation. In contrast, phase explosion involves a transient 
+high-temperature molten state, which provides a relatively longer 
+interaction time for oxygen diffusion and Si-O bond formation. Therefore, more significant oxidation is expected in regions dominated by 
+phase explosion. Accordingly, the different variation rates of oxygen 
+content observed in the experimentally obtained ablation morphologies 
+provide indirect evidence for the transition of ablation mechanisms. The 
+oxidation characteristics observed experimentally are therefore consistent with the evolution of ablation mechanisms predicted by the simulation results.
+With increasing femtosecond laser output power, the evolution of the 
+ablation morphology is reflected not only in the gradual enlargement of 
+the ablation radius, but also in the variation of the size and morphology 
+of particles and resolidified products within the central region. Based on 
+the analyses of the ablation morphology evolution under three laser 
+power stages, together with the corresponding simulation results obtained under equivalent laser fluence conditions, it can be concluded 
+that the ablation mechanism of SiC under femtosecond laser irradiation 
+continuously evolves with increasing laser fluence.
+As illustrated in Fig. 14, under relatively low laser power conditions, 
+the laser energy only reaches the ablation threshold of the material. At 
+this stage, the material surface mainly undergoes thermal expansion and 
+vaporization ablation, and the ablated material is removed from the 
+Fig. 13. Variation in the oxygen elemental fraction on the ablation pit surface 
+as a function of laser power.
+W. Wang et al. Optics and Laser Technology 203 (2026) 116326
+15substrate primarily in the form of superheated gaseous species. Under 
+intermediate laser power conditions, the laser energy further increases, 
+resulting in more severe ablation behavior. Due to the Gaussian energy 
+distribution of the laser beam, the energy deposition at the beam center 
+is slightly higher than that in the peripheral regions, causing the ablation 
+degree in the central region to become more severe than that near the 
+boundaries. Consequently, the deposited particles in the center of the 
+ablation pit become larger and exhibit outward splash-like 
+Fig. 14. Schematic illustration of the evolution of ablation pit formation mechanisms under different laser power conditions.
+Fig. 15. XRD patterns and microhardness comparison of the SiC surface before and after femtosecond laser ablation, together with SEM morphologies and EDS 
+elemental distributions of the ablated surface.
+W. Wang et al. Optics and Laser Technology 203 (2026) 116326
+16characteristics. Moreover, the oxidation redeposition morphology is 
+more consistent with the outward splashing behavior of a superheated 
+gas–liquid mixed phase generated by phase explosion. In contrast, the 
+morphological changes in the peripheral regions remain relatively weak 
+after material removal and still exhibit flocculent resolidification characteristics associated with thermal vaporization.
+Under high laser power conditions, the particles inside the ablation 
+pit become significantly coarser, and the morphology gradually exhibits 
+characteristics of block-like exfoliation and agglomerated accumulation, 
+while the flocculent resolidified structures near the edge regions become 
+noticeably reduced. Combined with the weakened O signal distribution 
+observed in the center of the ablation pit, these results indicate that the 
+dominant ablation mechanism in the central region transitions from 
+simple phase explosion to a strengthened coupled ablation mechanism 
+involving both phase explosion and photomechanical spallation. 
+Meanwhile, the peripheral regions still exhibit granular resolidification 
+features, suggesting that the dominant ablation mechanism in these 
+areas remains phase explosion.
+Because the femtosecond laser employed in the experiments exhibits 
+a Gaussian beam energy distribution, the laser intensity varies across 
+different radial regions of the laser spot, resulting in distinct material 
+removal mechanisms within different regions of the irradiated area. 
+Combined with the above analyses of the formation mechanisms of 
+ablation morphologies under different laser power conditions, it can be 
+concluded that the formation of ablation morphologies during femtosecond laser ablation of SiC is strongly correlated with the peak energy 
+of a single laser pulse. Due to the Gaussian energy distribution of the 
+laser beam, energy accumulation in the central region of the ablation 
+spot occurs more rapidly than in the peripheral regions. Meanwhile, the 
+mechanism analysis presented in Section 3.1 demonstrates that, under 
+super-threshold simulation conditions, the laser fluence differences 
+among the three dominant ablation mechanisms are relatively small and 
+can even be considered close to each other. Therefore, it can be inferred 
+that during femtosecond laser ablation of SiC, once the peak energy of a 
+single laser pulse exceeds the phase explosion threshold of SiC, the 
+surface ablation process simultaneously involves multiple ablation 
+mechanisms. These mechanisms do not occur independently; instead, 
+they continuously evolve and coexist in a coupled manner with 
+increasing laser power.
+3.3. Phase evolution and performance characteristics of post-ablation SiC
+To further clarify the changes in surface phase composition and 
+mechanical properties after femtosecond laser ablation of SiC, a full-area 
+ablation treatment over an area of 5 mm × 5 mm was performed using a 
+laser power of 13.0 W. X-ray diffraction (XRD) and Vickers hardness 
+measurements were subsequently conducted on the samples before and 
+after ablation. In addition, scanning electron microscopy (SEM) and 
+energy-dispersive spectroscopy (EDS) were employed to characterize 
+the surface morphology and elemental distributions, respectively, and 
+the corresponding results are presented in Fig. 15.
+As shown in Fig. 15(a), in addition to the original SiC diffraction 
+peaks, new broad diffuse peak features appear on the ablated surface. 
+Femtosecond laser ablation of SiC in an air environment is generally 
+characterized by thermochemical corrosion behavior, in which the 
+temperature and oxygen concentration within the ablation region play 
+critical roles in the formation of surface oxidation products [46]. During 
+the laser ablation process, the laser-irradiated SiC simultaneously undergoes photochemical reactions with oxygen in the ambient atmosphere, and the resulting ablation products mainly consist of SiO2 and 
+plasma-deposited species, thereby leading to the observed oxygen 
+enrichment on the ablated surface [47]. Fig. 15(c6) further shows a 
+large-area distribution of oxygen within the ablated region, indicating 
+that significant oxidation reactions occur during laser irradiation of SiC. 
+Therefore, combined with the standard diffraction reference patterns, 
+the newly appeared diffuse peaks in Fig. 15(a) can be attributed to the 
+destruction of the SiC crystal lattice during ablation and the formation of 
+amorphous SiO2 generated through oxidation reactions with atmospheric oxygen. The dominant reaction can be expressed as follows [48]: 
+2SiC(s) + 3O2(g) → 2SiO2(s) + 2CO(g) 
+SiC(s) + 2O2(g) → SiO2(s) + CO2(g) 
+As shown in Fig. 15(b), the surface microhardness of the material 
+decreases significantly after full-area femtosecond laser ablation. This 
+phenomenon is closely associated with laser-induced surface phase 
+transformation, oxidation product deposition, and microstructural 
+damage. On the one hand, under femtosecond laser irradiation, the SiC 
+surface undergoes transient ultrahigh-temperature heating, rapid 
+melting and resolidification, as well as oxidation processes, resulting in 
+local amorphization and lattice distortion of the original crystalline SiC 
+structure. Meanwhile, the simulation results indicate that the density of 
+the subsurface region decreases significantly after laser ablation. On the 
+other hand, the SiO2 generated through oxidation reactions is predominantly amorphous in nature, and its hardness is substantially lower than 
+that of the SiC substrate, thereby weakening the overall load-bearing 
+capacity of the ablated layer. Previous studies have demonstrated that 
+defects, oxidation products, and laser-induced nanoripple structures 
+generated during femtosecond laser ablation of SiC collectively influence the processed surface quality and consequently alter the surface 
+properties of the material [49].
+Combined with the ablation morphologies shown in Fig. 15(c1), (c2), 
+and (c3), it can be observed that the ablated surface contains obvious 
+microcracks, as well as granular and flocculent redeposited materials. 
+These features indicate that excessively high laser energy causes severe 
+ablation damage to the subsurface region of the specimen. Meanwhile, 
+during the cooling process, part of the exfoliated and dispersed ablation 
+products redeposit onto the material surface, further contributing to the 
+reduction in surface microhardness after ablation.
+Therefore, the decreases in surface microdensity and hardness after 
+laser ablation can be attributed to the combined effects of surface crystal 
+structure destruction, the formation of amorphous SiO2 and amorphous 
+SiC, redeposition of ablation products, and the propagation of surface 
+microcracks induced by femtosecond laser irradiation.
+4. Conclusions
+In this study, an atomic-scale model for femtosecond laser ablation of 
+SiC was established using the TTM-MD coupling method. The evolution 
+of the ablation mechanisms of SiC under different laser fluence conditions was systematically simulated. In addition, ablation experiments 
+under corresponding laser parameters were conducted to investigate the 
+formation mechanisms of the ablation morphologies. Furthermore, the 
+phase composition and property variations of the ablated material were 
+characterized and analyzed. The main conclusions are summarized as 
+follows: 
+1. Under the femtosecond laser irradiation, the ablation mechanism of 
+SiC exhibits a distinct evolution behavior with increasing laser fluence. At a laser fluence of approximately 0.394 J/cm2
+, the material is 
+primarily removed through vaporization-driven outward dissipation. 
+When the laser fluence reaches 0.453 J/cm2
+, the ablated material is 
+removed mainly through photomechanical spallation, exhibiting 
+block-like and layered exfoliation characteristics. As the laser fluence 
+further increases to 0.490 J/cm2
+, the subsurface material undergoes 
+violent outward ejection and expansion dominated by the phase 
+explosion mechanism.
+2. Under the femtosecond Gaussian laser irradiation, the material 
+removal mechanism of SiC is characterized by the coexistence of 
+multiple coupled ablation mechanisms. The dominant ablation 
+behavior strongly depends on the laser fluence. At relatively low 
+laser fluence, the material removal process is dominated by 
+W. Wang et al. Optics and Laser Technology 203 (2026) 116326
+17vaporization-driven outward dissipation. At intermediate laser fluence, the material is removed through a coupled mechanism dominated by phase explosion and assisted by vaporization, resulting in 
+outward splashing and exfoliation. At relatively high laser fluence, 
+the material removal process is governed by a coupled mechanism 
+involving both photomechanical spallation and phase explosion, 
+leading to particulate and block-like exfoliation features.
+3. After femtosecond laser ablation, the residual products on the SiC 
+substrate surface mainly consist of amorphous SiC and amorphous 
+SiO2. Meanwhile, microcrack structures are formed on the ablated 
+surface, and their presence significantly reduces the surface microhardness of the material.
+CRediT authorship contribution statement
+Wei Wang: Writing – review & editing, Methodology, Data curation. 
+Mengkui Wang: Writing – original draft, Resources, Conceptualization. 
+Yanlai Wang: Supervision, Data curation. Weijun Liu: Supervision, 
+Funding acquisition. Hongyou Bian: Supervision, Funding acquisition. 
+Lili Guo: Supervision.
+Declaration of competing interest
+The authors declare that they have no known competing financial 
+interests or personal relationships that could have appeared to influence 
+the work reported in this paper.
+Acknowledgements
+This work was supported by the National Natural Science Foundation 
+of China (No.52375456) and Scientific Research Fund of Liaoning Provincial Education Department (LJ232510142004).
+Data availability
+Data will be made available on request.
+References
+[1] L.L. Snead, T. Nozawa, Y. Katoh, et al., Handbook of SiC properties for fuel 
+performance modeling, J. Nucl. Mater. 371 (1) (2007) 329–377, https://doi.org/ 
+10.1016/j.jnucmat.2007.05.016.
+[2] Tsunenobu K, A. J C. Fundamentals of Silicon Carbide Technology: Growth, 
+Characterization, Devices, and Applications John Wiley & Sons Singapore Pte. Ltd: 
+2014-09-22: http://doi.org/10.1002/9781118313534.
+[3] L.L. Snead, R.H. Jones, A. Kohyama, et al., Status of silicon carbide composites for 
+fusion, J. Nucl. Mater. 233–237 (part-P1) (1996) 26–36, https://doi.org/10.1016/ 
+S0022-3115(96)00318-2.
+[4] S. Anisimov, B.L. Kapeliovich, T. Perelman, Electron emission from metal surfaces 
+exposed to ultrashort laser pulses, J. Exp. Theor. Phys. (1974). https://jetp.ras.ru 
+/cgi-bin/dn/e_039_02_0375.pdf.
+[5] Rethfeld B, Ivanov D S, Garcia M E, et al. Modelling ultrafast laser ablation. 2017. 
+Doi: 10.1088/1361-6463/50/19/193001.
+[6] R. Darkins, M.D. Duffy, Modelling radiation effects in solids with two-temperature 
+molecular dynamics, Comput. Mater. Sci (2018) 147145–147153, https://doi.org/ 
+10.1016/j.commatsci.2018.02.006.
+[7] R. Zhang, C. Huang, J. Wang, et al., Micromachining of 4H-SiC using femtosecond 
+laser, Ceram. Int. 44 (15) (2018) 17775–17783, https://doi.org/10.1016/j. 
+ceramint.2018.06.245.
+[8] H. Yuhua, Z. Yuqi, L. Jinming, et al., Femtosecond laser surface modification of 4HSiC improves machinability, Appl. Surf. Sci. 615 (2023), https://doi.org/10.1016/ 
+j.apsusc.2023.156436.
+[9] Y. Feng, K. Renke, M. Hongbin, et al., Effect of femtosecond laser processing 
+parameters on the ablation microgrooves of RB-SiC composites, Materials 16 (6) 
+(2023) 2536, https://doi.org/10.3390/ma16062536.
+[10] Y. Hua, Z. Zhang, J. Du, et al., Experimental and simulation research on 
+femtosecond laser induced controllable morphology of monocrystalline SiC, 
+Micromachines 15 (5) (2024), https://doi.org/10.3390/mi15050573.
+[11] Z. Li, M. Jin, H. Liu, et al., The ablation behavior and modification mechanism of 
+SiC under different laser energy, J. Mater. Res. Technol. (2024) 308080–308091, 
+https://doi.org/10.1016/j.jmrt.2024.05.125.
+[12] C. Han, L. Han, S. Dong, et al., Femtosecond laser ablation mechanism of 4H-SiC by 
+two-temperature model, molecular dynamic simulations, and pump–probe 
+experiments, J. Appl. Phys. 138 (24) (2025), https://doi.org/10.1063/5.0300926.
+[13] X. Wang, X. Ye, H. Yao, et al., Simulation of femtosecond laser ablation and 
+spallation of titanium film based on two-temperature model and molecular 
+dynamics, J. Laser Appl. 33 (1) (2021) 012047, https://doi.org/10.2351/ 
+7.0000264.
+[14] J. Xu, D. Xue, O. Gaidai, et al., Molecular Dynamics simulation of Femtosecond 
+Laser Ablation of Cu 50 Zr 50Metallic Glass based on Two-Temperature Model, 
+Processes 11 (6) (2023), https://doi.org/10.3390/pr11061704.
+[15] P. Ji, Y. Zhang, Melting and thermal ablation of a silver film induced by 
+femtosecond laser heating: a multiscale modeling approach, Appl. Phys. A 123 (10) 
+(2017), https://doi.org/10.1007/s00339-017-1269-7.
+[16] Z. Yu, W. Di, L. Guohu, et al., Efficient modeling of metal ablation irradiated by 
+femtosecond laser via simplified two-temperature model coupling molecular 
+dynamics, J. Manuf. Process. (2022) 77783–77793, https://doi.org/10.1016/j. 
+jmapro.2022.03.048.
+[17] S.I. Anisimov, B.L. Kapeliovich, T.L. Perelman, Electron emission from metal 
+surfaces exposed to ultra-short laser pulses, Zhurnal Eksperimental'noi i 
+Teroreticheskoi Fiziki 66 (776) (1974) 776–781. https://jetp.ras.ru/cgi-bin/d 
+n/e_039_02_0375.pdf.
+[18] T. Yang, Research on Femtosecond Laser Precision Machining Technology of 
+Silicon Carbide Materials, Ph.D. dissertation, Changchun Institute of Optics, Fine 
+Mechanics and Physics, Chinese Academy of Sciences, 2024 (in Chinese). Doi: 
+10.27522/d.cnki.gkcgs.2024.000031.
+[19] D.G. Tsibidis, L. Mouchliadis, M. Pedio, et al., Modeling ultrafast out-ofequilibrium carrier dynamics and relaxation processes upon irradiation of 
+hexagonal silicon carbide with femtosecond laser pulses, Phys. Rev. B 101 (7) 
+(2020) 075207, https://doi.org/10.1103/PhysRevB.101.075207.
+[20] O. Nilsson, H. Mehling, R. Horn, et al., Determination of the thermal diffusivity and 
+conductivity of monocrystalline silicon carbide (300-2300 K), High TemperaturesHigh Pressures 29 (1) (1997) 73, https://doi.org/10.1068/htec142.
+[21] Z. Yang, P. Ji, Z. Zhang, et al., Fundamental 3D simulation of the femtosecond laser 
+ablation for cooling hole drilling on Ni and Fe based aero-engine components, Opt. 
+Commun. 475 (prepublish) (2020), https://doi.org/10.1016/j. 
+optcom.2020.126237.
+[22] A. R, O. O, B. R. Laser damage in silicon: Energy absorption, relaxation, and 
+transport. Journal of Applied Physics, 2014, 116(5): 053508-053508. Doi: 
+10.1063/1.4891633.
+[23] J. Zhang, Chen, et al., An improved three-dimensional two-temperature model for 
+multi-pulse femtosecond laser ablation of aluminum, 063104–1-063104-5, J. Appl. 
+Phys. 117 (6) (2015), https://doi.org/10.1063/1.4907990.
+[24] R. Zhang, Research on Femtosecond Laser Machining Performance and Material 
+Removal Mechanism of Monocrystalline Silicon Carbide, Ph.D. dissertation, 
+Shandong University, 2021 (in Chinese). Doi: 10.27272/d.cnki. 
+gshdu.2021.005865.
+[25] L.V. Zhigilei, Dynamics of the plume formation and parameters of the ejected 
+clusters in short-pulse laser ablation, Appl. Phys. Mater. Sci. Process. 76 (3) (2003) 
+339–350, https://doi.org/10.1007/s00339-002-1818-5.
+[26] S. Klaus, B. Christian, B. Juris, et al., Femtosecond X-ray measurement of coherent 
+lattice vibrations near the Lindemann stability limit, Nature 422 (6929) (2003) 
+287–289, https://doi.org/10.1038/nature01490.
+[27] S. Ayesha, F. Nazar, W. Mingqing, et al., The role of fluence in determining the 
+response of thin molybdenum films to ultrashort laser irradiation; from laserinduced crystallization to ablation via photomechanical ablation and 
+nanostructure formation, Appl. Surf. Sci. 592 (2022), https://doi.org/10.1016/j. 
+apsusc.2022.153315.
+[28] G. Lin, L. Jiang, P. Ji, et al., Ultrafast melting, spallation, and phase explosion in 
+femtosecond laser processing on nickel film surface investigated by atomistic 
+simulation and transient reflectivity microscopy, Opt. Laser Technol. 180 (000) 
+(2025), https://doi.org/10.1016/j.optlastec.2024.111404.
+[29] Temnov V V, Alekhin A, Samokhvalov A, et al. Nondestructive femtosecond laser 
+lithography of Ni nanocavities by controlled thermo-mechanical spallation at the 
+nanoscale. 2020. Doi: 10.1021/acs.nanolett.0c02574.
+[30] J. Feng, J. Wang, H. Liu, et al., A review of an investigation of the ultrafast laser 
+processing of brittle and hard materials, Materials (Basel, Switzerland) 17 (15) 
+(2024) 3657, https://doi.org/10.3390/ma17153657.
+[31] Danny P, J L L. Ablation of solids under femtosecond laser pulses. Physical Review 
+Letters, 2002, 89(25): 255504. PEREZ D, LEWIS L J. Doi: 10.1103/ 
+PhysRevLett.89.255504.
+[32] V.L. Zhigilei, Z. Lin, S.D. Ivanov, Atomistic modeling of short pulse laser ablation of 
+metals: connections between melting, spallation, and phase explosion, J. Phys. 
+Chem. C. Nanomater. Interfaces 113 (27) (2009) 11892–11906, https://doi.org/ 
+10.1021/jp902294m.
+[33] Y. Sun, C. Chen, J.T. Albert, et al., Dynamics of nanoscale phase decomposition in 
+laser ablation, Commun. Mater. 6 (1) (2025) 69, https://doi.org/10.48550/ 
+arXiv.2407.10505.
+[34] Z. Klaus, E. Martin, L. Pierre, et al., Etching of SiC–SiC-composites by a laserinduced plasma in a reactive gas, Ceram. Int. 48 (1) (2022) 90–95, https://doi.org/ 
+10.1016/j.ceramint.2021.09.084.
+[35] L. Zheng, X. Xu, W. Tao, et al., Characterization of micro-grooves processed using a 
+green femtosecond laser in silicon carbide, Chin. J. Mech. Eng. 38 (1) (2025) 127, 
+https://doi.org/10.1186/s10033-025-01306-7.
+[36] D.V.D. Linde, K. Sokolowski-Tinten, The physical mechanisms of short-pulse laser 
+ablation, Appl. Surf. Sci. (2000) 1541, https://doi.org/10.1016/S0169-4332(99) 
+00440-7.
+[37] G.H. Erik, K. Dorian, R. David, et al., Time-resolved ultrafast laser ablation 
+dynamics of thin film indium tin oxide, Opt. Express 29 (19) (2021) 30062–30076, 
+https://doi.org/10.1364/oe.434515.
+W. Wang et al. Optics and Laser Technology 203 (2026) 116326
+18[38] L. Jiangyou, H. Ziyu, O. Deyi, et al., Formation of dense nanostructures on 
+femtosecond laser-processed silicon carbide surfaces, Surf. Interfaces 28 (2022), 
+https://doi.org/10.1016/j.apsusc.2017.05.094.
+[39] Q. Wang, R. Zhang, Q. Chen, et al., A review of femtosecond laser processing of 
+silicon carbide, Micromachines 15 (5) (2024) 639-, https://doi.org/10.3390/ 
+mi15050639.
+[40] D. Satoh, T. Shibuya, E. Terasawa, et al., Ultrafast pump-probe microscopic 
+imaging of femtosecond laser-induced melting and ablation in single-crystalline 
+silicon carbide, Appl. Phys. A Mater. Sci. Process. 126 (10) (2020), https://doi.org/ 
+10.1007/s00339-020-03976-7.
+[41] H. Quan, R. Wang, W. Ma, et al., Femtosecond laser-induced phase transformation 
+on single-crystal 6H-SiC, Micromachines 15 (2) (2024), https://doi.org/10.3390/ 
+mi15020242.
+[42] J. Zhang, Z. Liu, Y. Zhang, et al., High-power femtosecond laser processing of SiC 
+ceramics with optimized material removal rate, Micromachines 14 (10) (2023) 
+1960-, https://doi.org/10.3390/mi14101960.
+[43] J. Zhao, X. Han, F. Dong, et al., Innovative multiscale simulation with experimental 
+validation of ultrafast laser processing in silicon carbide (4H-SiC), J. Manuf. 
+Process. (2025) 137252–137262, https://doi.org/10.1016/j.jmapro.2025.02.002.
+[44] Y. Jiali, Q. Dalong, L. Hongtao, et al., Exploring femtosecond laser ablation by 
+snapshot ultrafast imaging and molecular dynamics simulation, Ultrafast Sci. 2022 
+(2022), https://doi.org/10.34133/2022/9754131.
+[45] W. Chen, F. Xudong, K. Qiang, et al., Crystal cleavage, periodic nanostructure and 
+surface modification of SiC ablated by femtosecond laser in different media, Surf. 
+Coat. Technol. 424 (2021), https://doi.org/10.1016/j.surfcoat.2021.127652.
+[46] W. Jiayong, Y. Songmei, Z. Jiaqi, et al., Femtosecond laser ablation behavior of 
+SiC/SiC composites in air and water environment, Corros. Sci. 208 (2022), https:// 
+doi.org/10.1016/j.corsci.2022.110671.
+[47] Z. Ning, Y. Songmei, G. Mengxuan, et al., Investigations on the oxidation behavior 
+and removal mechanism of SiC/SiC composites by multi-pulse femtosecond laser 
+ablation, J. Mater. Res. Technol. (2023) 263408–263425, https://doi.org/ 
+10.1016/j.jmapro.2024.06.030.
+[48] Z. Dong, W. Sun, X. Cai, et al., Laser-assisted grinding of RB-SiC composites:Laser 
+ablation behavior and mechanism, Chin. J. Aeronaut. 37 (01) (2024) 362–376, 
+https://doi.org/10.1016/j.cja.2023.10.018.
+[49] Y. Zhaoxuan, L. Qingyan, L. Guoji, et al., Femtosecond laser polishing of SiC/SiC 
+composites: effect of incident angle on surface topography and oxidation, 
+J. Compos. Mater. 55 (11) (2021) 1437–1445, https://doi.org/10.1177/ 
+0021998320972175.
+W. Wang et al. Optics and Laser Technology 203 (2026) 116326
+19

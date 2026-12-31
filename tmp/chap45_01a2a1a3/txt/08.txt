@@ -1,0 +1,673 @@
+Optics & Laser Technology 164 (2023) 109539
+Available online 8 May 2023
+0030-3992/© 2023 The Author(s). Published by Elsevier Ltd. This is an open access article under the CC BY license (http://creativecommons.org/licenses/by/4.0/).
+Full length article 
+Modulation approach of arbitrary linear polarization states of optical fields 
+using single-beam coding for next-generation optical storage in glass 
+Jintao Hong a,1, Jin Li a,b,1, Daping Chu a,* 
+a Centre for Photonic Devices and Sensors, Department of Engineering, University of Cambridge, 9 JJ Thomson Avenue, Cambridge CB3 0FA, United Kingdom 
+b School of Instrumentation and Optoelectronic Engineering, Beihang University, Beijing 100191, China   
+A R T I C L E I N F O  
+Keywords: 
+Holographic images 
+Single beam encoding 
+Phase and polarization modulation 
+A B S T R A C T  
+Laser direct writing in glass is a necessary technology for the next-generation unlimited-lifetime 5D optical 
+storage. The multi-level encoding of both intensity and linear polarization states of laser writing beams can 
+significantly increase the data storage density. Here, we propose an efficient dynamic generation approach based 
+on a single-beam sequential coding all-optics system capable of simultaneously providing arbitrary holographic 
+patterns (i.e., phase modulations) and linear polarization states (i.e., polarization modulations). The single beam 
+is an optical vector beam where its two orthogonally polarized vector bases are sequentially encoded by two 
+hologram carriers (i.e., Liquid-Crystal-on-Silicon Spatial light modulators (LCOS-SLMs)). Here, the desired ho­
+lograms can be fast generated using a computer-generated hologram (CGH) algorithm for the phase and po­
+larization modulation in both directions. The access mechanism of two orthogonally polarized components is a 
+time-delay encoding of holographic patterns. The proposed method allows us to tailor the optical fields endowed 
+with the concurrent arbitrary generations of holographic patterns and linear polarization states. This method 
+paves a more promising way to laser direct writing systems in a glass.   
+1. Introduction 
+Glass is considered a new media for a new optical storage era because 
+it has an ultra-long lifetime that is a very important parameter for the 
+future optical storage technology because it is able to drastically reduce 
+the total power consumption [1–3]. Recently, the five-dimensional (5D) 
+optical storage in glass has made big progress at the University of 
+Southampton [4–5]. The Laser direct writing technology has exhibited 
+merits of high-precision and high-energy in previous optical storage 
+tasks (e.g., 3D processing) [6–8] and it is a necessary tool for the suc­
+cessful implementation of recent 5D optical storage [4–5]. Recent in­
+vestigations have demonstrated that the utilization of the polarization 
+information in conjunction with the intensity encoding can significantly 
+improve the optical recording capacity [9–10]. This is because the 
+combination of these two parameters can increase the data recording 
+capability of each data voxel. In [4], Zhang, J. et al. have demonstrated 
+that the utilization of polarization states of light for the self-assembled 
+nanostructures can improve 2 orders of magnitude in the data 
+recording rate, compared with only using the multilevel intensity 
+encoding approach. The simultaneous implementation of the multi-level 
+intensity of multiple polarization states encoding is an essential step of 
+the laser direct writing generation system in the 5D optical storage. 
+Therefore, an efficient light field generation method with the simulta­
+neous encoding of the multi-level intensity and multiple linear polari­
+zation states is very helpful for the future laser direct writing beam 
+generation systems in the next generation of the 5D optical storage in a 
+glass. 
+Several polarization-modulation methods [11–12] have been 
+developed for different application cases, such as in high-NA microscopy 
+[13], nanofiber waveguide [14], and InP waveguide [15]. In the 
+ultrashort-pulse laser microprocessing, a wavefront and polarization 
+control method is developed to produce vortex wavefronts and radial or 
+azimuthal polarization states [16]. In [17], a liquid–crystal spatial light 
+modulator (SLM) is used to generate a radially or azimuthally polarized 
+vortex beam from a linearly polarized femtosecond laser beam. In [18], 
+Jin et al utilized two SLM and additional waveplates to implement four 
+polarization states (linear horizontal, vertical, radial, and azimuthal 
+states), allowing a ring intensity distribution. In [19], Lam et al. con­
+structed a simple method that can implement a continuously rotating 
+polarization control using a SLM and a quarter wave plate within a laser 
+* Corresponding author. 
+E-mail addresses: jh2101@cam.ac.uk (J. Hong), jl11269@buaa.edu.cn (J. Li), dpc31@cam.ac.uk (D. Chu).   
+1 These authors contributed equally to this work. 
+Contents lists available at ScienceDirect 
+Optics and Laser Technology 
+journal homepage: www.elsevier.com/locate/optlastec 
+https://doi.org/10.1016/j.optlastec.2023.109539 
+Received 5 August 2022; Received in revised form 18 February 2023; Accepted 26 April 2023   
+Optics and Laser Technology 164 (2023) 109539
+2
+beam. The above-mentioned methods can implement the polarization 
+modulations, which can provide some references for the laser direct 
+writing process using ultrashort-pulse approaches. However, dynamic 
+generation of both arbitrary holographic patterns and desired multiple 
+linear polarization states at the same time is not still implemented. 
+In the field of 5D optical storage, an efficient laser direct writing 
+approach was developed based on a single SLM in connection with a 
+half-wave plate matrix (HPM) [20]. This method can implement the 
+multi-level encoding of intensity information and polarization states of 
+light, which has been utilized to write glass samples. Fig. 1 shows the 
+principle of the HPM-based method. A SLM presenting computer- 
+generated holograms (CGHs) is used to implement multilevel encoding 
+of intensity. The light modulated by the SLM passes through the HPM to 
+generate the designed polarization states. The HPM can complete the 
+encoding of polarization states of light. The HPM is composed of an 
+array of half wave-plates. Researchers at the University of Southampton 
+utilized an ultrashort-pulse laser writing technology to fabricate an in­
+tegrated component HPM [20]. This HPM is achieved by imprinting a 
+half-wave matrix on a plate composed of four segments. Each segment 
+has a predefined fast axis direction to generate a polarization vector 
+light. The HPM utilization can save the rotation times of conventional 
+half-wave plates in the laser writing beam processing. The HPM can be 
+considered an enhanced wave plate capable of the simultaneous gen­
+eration of four linear polarization states. As the working way of wave- 
+plates, the user can manually control the angle between the HPM’s 
+fast axis and the incident-beam polarization direction to determine the 
+desired polarization states of the out-going beam. The outgoing beam 
+from the HPM has the encoded intensity and known polarization states 
+and passes through a high NA object lens to image on a glass sample to 
+implement the writing task. Although the HPM can provide four fixed 
+polarization states for the encoded intensity information, a dynamic 
+polarization state modulation still cannot be achieved. 
+In this paper, we propose a holographic encoding method of the 
+single beam that has the capability of the simultaneous implementation 
+of dynamical arbitrary holographic pattern generation (i.e., multi-level 
+intensity coding) and desired linear polarization state modulations (i. 
+e., multiple linear polarization state coding). On the one hand, the 
+proposed method can dynamically generate a desired linear polarization 
+state of an optical vector beam utilizing the phase depth property of 
+SLMs. On another hand, the use of CGHs on LCOS SLM can create 
+arbitrary holographic patterns. Based on these two major merits, our 
+method provides two advantages for laser direct writing. First, this 
+method can provide a good chance to significantly increase the writing 
+capability for improving the information density storage in each voxel of 
+a data page of the glass media. Second, the proposed method also pro­
+vides the possibility that it can only utilize two LCOS SLMs to directly 
+write all voxels on a data page through the same vector direction of 
+polarization light at the same time. 
+2. The proposed method 
+2.1. Principle of the proposed method 
+The proposed method adopts a single-beam sequential coding, which 
+can implement the dynamic generation of phase and polarization in­
+formation of a coherent laser beam at the same time. Fig. 2 demonstrates 
+the overview of the proposed method based on a single-beam all-optical 
+encoding way. In the proposed method, the input beam is a single beam 
+from a coherent laser. Actually, we found that when the two-beams [21] 
+are used, the coding principle is fundamentally different from the single 
+beam. The comparison details of two approaches can be found in Sup­
+plementary. Here, we only adopt a single beam at the following 
+encoding process. When the input beam passes through two holograms 
+loaded on two LCOS SLMs, the phase of the light field is modulated. The 
+modulation results can implement the encoding of the holographic 
+image information. The amplitude information of the vertical (X) and 
+horizontal (Y) components of the linear polarized light are controlled by 
+these two holograms. It is noted that the two components of the vector 
+light are not two independent beams. The proposed method fully utilizes 
+the polarization sensitivity property of the LOCS SLM. When the input- 
+beam polarization angle is set to 45◦, two LOCS SLMs can independently 
+modulate the phase of the vertical and horizontal components of the 
+vector light. 
+After the encoding phase of two components of light, the diffracted 
+light is a far-field type. Therefore, the far-field lights need to be focused 
+into an image plane of a physical lens to form the resultant holographic 
+image and targeted polarization angle for the outgoing beam. During the 
+whole process of the transmission and encoding of the polarized light 
+information from the input to output, the proposed method needn’t 
+Fig. 1. The schematic of the multi-level intensity encoding in conjunction with 
+the HPM-based polarization control of lights in 5D optical storage. 
+Fig. 2. The overview of the proposed method based on the single-beam coding 
+for the simultaneous dynamic modulation of phase and polarization. 
+J. Hong et al.                                                                                                                                                                                                                                    
+Optics and Laser Technology 164 (2023) 109539
+3
+require the physical combination of the single beam in free space, which 
+is fundamentally different from the two-beam case. 
+The same modulation of the light phase and polarization information 
+can be also achieved by encoding two beams in connection with a spatial 
+superposition. It is noted that the proposed method is different from the 
+two-beam encoding approach [21]. Here, we simply demonstrate the 
+modulation principle of the phase and polarization of light through two 
+beams. These two beams are used as the two basis holographic vector 
+beams to perform the encoding and then they are combined into a final 
+single beam. The input has two beams and each beam is related to a basis 
+component. There are two necessary steps. First, the phase and polari­
+zation information of the two beams are independently modulated. The 
+second step is that two modulated beams are spatially combined into 
+one single outgoing beam of the system. The alignment between two 
+modulated beams has a high accuracy requirement due to the spatial 
+combination of double beams. Multiple factors, such as LOCS device 
+assembly, positioning errors of optical elements, etc., can influence the 
+physical alignment accuracy. The proposed method can avoid these 
+strict requirements without the beam combination operation. 
+2.2. The polarization sensitivity of phase-only LCOS SLMs 
+A phase-only LCOS SLM device is a polarization-sensitive component 
+because of its operating principle. The phase-only LCOS SLM has a 
+requirement for the polarization state of the input light [22–24]. If a 
+phase-only LCOS SLM device wants to achieve the maximal modulation 
+efficiency of phase information, the polarization state of the incoming 
+light should be parallel to the alignment direction of the SLM’s liquid­
+–crystal molecules. This rule of the most current LCOS SLM depends on 
+liquid crystal modules because the current LCOS SLM can change the 
+effective refractive index of the incoming light in a plane. Under this 
+case, the alignment direction of the liquid crystal molecules in the LCOS 
+SLM assembly is usually used as the reference for the phase-only LCOS 
+device’s operation direction. 
+There are two cases for the phase modulation of an LCOS SLM. Let 
+the working direction of the LCOS SLM be horizontal (i.e., X-axis). The 
+first case is that the polarization direction of the incoming light is par­
+allel to the X-axis of the SLM. This means that the angle between the 
+working direction of the LCOS SLM and the polarization direction of the 
+incoming light is set to zero degrees. The phase information (i.e., ho­
+logram) of each pixel on the LCOS SLM can be used to encode the 
+incoming light field. In this case, the Jones matrix of the single-pixel 
+outgoing light field modulated by the LCOS SLM can be defined as: 
+E10 =
+[
+A0eiφx
+0
+]
+(1)  
+where A0 A0 is the amplitude of the incoming light of the LCOS SLM and 
+exp{i*φx} eiφx is the phase information encoded by a hologram presented 
+on LCOS SLM. 
+The second case is that the polarization direction of the incoming 
+light is not parallel to the X-axis of the SLM. The angle between the 
+working direction of the LCOS SLM and the polarization direction of the 
+incoming light is set to θ degree. Because of the polarization sensitivity 
+property of the LCOS SLM, the predefined phase information presented 
+on the SLM can only encode the X component of the incoming light field, 
+while Y-component cannot. When the whole active area composing all 
+pixels of the SLM is considered, the phase information should be of eiφx 
+exp{i*φx}, which is also a CGH hologram presented on the SLM. This 
+phase information will tailor the input light field and form the desired 
+holographic image pattern. Accordingly, the corresponding Jones ma­
+trix can be expressed as 
+E10 =
+[
+A0(cosθ)eiφx
+A0(sinθ)
+]
+(2) 
+Based on Eq. (2), we can control the polarization angle of the 
+incoming light to select the encoding of the polarization components. 
+This can be done because a SLM can encode the phase information 
+carried on a CGH to one of two components of the input vector light, 
+while the orthogonal component is not influenced. 
+This property of the SLM allows us to independently modulate the 
+horizontal and vertical components of the single incoming beam by 
+utilizing two independent LCOS SLMs when the working directions of 
+Fig. 3. The principle of the phase and polarization modulation of the proposed 
+method is a single-beam sequential coding way. In this configuration, the LC 
+represents liquid crystals; the HWP is a half-wave plate; the LP is a linear 
+polarizer. The LP can be set to an angle related to the X direction. This angle is 
+also equal to the angle between the polarization vector of the input beam and 
+the LC molecules’ alignment. Here, the angle is 45◦. 
+Fig. 4. The optical configuration of the experimental setup for the concept- 
+proof verification, where the LP represents a linear polarizer, the HWP de­
+notes a half wave-plate, the BS is used to express a beam splitter, and the SF is a 
+spatial filter. 
+Fig. 5. The reconstructed holographic image results. The optical vector beam is 
+encoded by two different phase holograms related to different targeted pat­
+terns. Different image results can be observed when the analyzer is placed at 
+0◦(a); the analyzer is placed at 45◦(b); the analyzer is placed at 90◦(c). 
+J. Hong et al.                                                                                                                                                                                                                                    
+Optics and Laser Technology 164 (2023) 109539
+4
+these two SLMs are orthogonal. Therefore, the specific polarization 
+sensitivity property of the LCOS SLMs is the fundamental principle of the 
+proposed method capable of simultaneously realizing the phase and 
+polarization modulation. 
+2.3. The encoding principle of the single beam 
+Fig. 3 shows the encoding principle proposed by fully utilizing the 
+polarization sensitivity property of the LCOS SLM. A single input line­
+arly polarized is modulated by two LCOS SLMs. The corresponding ho­
+lographic image pattern and amplitude information, controlled by two 
+holograms presented on the SLMs, can be independently encoded onto 
+the horizontal and vertical components of the vector beam. After 
+applying a lens to the diffracted beam to complete the Fourier transform, 
+the holographic image pattern and amplitude information of the out­
+going beam can be obtained. The holographic image pattern and its 
+polarization state related to the outgoing beam can be controlled by 
+CGHs presented on two LCOS SLMs. The generated holographic image 
+with a specific linear polarization state is the final result of this system. 
+In Fig. 3, a necessary configuration is that the working directions of two 
+LCOS SLMs are orthogonal. These two LCOS SLM sequentially (not 
+simultaneous) apply the phase and amplitude information to the hori­
+zontal and vertical components of the utilized beam to generate the final 
+modulated beam. In the proposed method, the angle between the po­
+larization state of the input light and the working direction of each LCOS 
+SLM is set to 45◦. Other angles are also feasible, but, this angle of 45◦can 
+reduce the calculation of the desired phase depth of two holograms in 
+the CGH generation stage. 
+In Fig. 3, the working flow is as follows. The first SLM (i.e., LCOS 
+SLM1) is used to encode the phase and amplitude information of the 
+vertical component of the single beam. The structures of SLMs in Fig. 3 
+are the schematic diagram for demonstrating the working principle. The 
+horizontal component is not encoded. In Fig. 3, the input beam is 
+expressed by the blue color wave. It can be seen that the vertical 
+component of the light is modulated and the color is changed into a 
+yellow wave, which represents the completion of the first modulation. 
+The horizontal part is still blue color representing the unchanged. After 
+the second modulation, the LCOS SLM2 encodes the phase and ampli­
+tude information of the horizontal components of the beam. Finally, the 
+output beam is expressed by the green color, which carried the targeted 
+pattern and final linear polarization state. 
+We use β to express a predetermined angle between the linearly 
+polarized vector (input beam) and working direction vector (parallel to 
+the X-axis of the first SLM). To simplify the expression of Jones matrix, 
+the amplitude of the input beam can be normalized into 1. The Jones 
+matrix equation of the input light can be expressed as: 
+E =
+[
+cosβ
+sinβ
+]
+(3)  
+where the cos β cosβ and sin β sinβ means the amplitude of two 
+orthogonal vector beam components Ex and Ey, respectively. 
+When the input beam passes through the first SLM, the first phase 
+and amplitude modulation is completed. In the first modulation process, 
+a CGH-based hologram integrated with phase depth information is 
+presented on the SLM to simultaneously encode the holographic image 
+and amplitude information for the horizontal component (i.e., Ey) of the 
+vector beam. It is noted that the hologram can only encode the Ey 
+Fig. 6. The targeted holographic image (circle and square): (a) target pattern with five polarization states 0◦,20◦,45◦70◦,90◦. (b) The output holographic image with 
+targeted linear polarization states under a pair of orthogonal analyzers. 
+J. Hong et al.                                                                                                                                                                                                                                    
+Optics and Laser Technology 164 (2023) 109539
+5
+component because the working directional vector of the SLM is hori­
+zontal. The vertical component (Ex) of the vector beam is not modu­
+lated. Let G(x) G(x) represent the holographic pattern information to 
+encode the X direction component of the light. The G(x) can be denoted 
+into a phase form in CGH as G(x) = exp{i*φx}G(x) = eiφx. Moreover, the 
+corresponding amplitude information (i.e., Ax) can be encoded by the 
+phase depth of the hologram. The Jones matrix of the outgoing beam 
+from the SLM can be expressed as: 
+E =
+[
+Ax(cosβ)eiφx
+(sinβ)
+]
+(4)  
+It can be seen that the Y component of the light is not modulated and it 
+hasn’t any phase information (i.e., holographic pattern information and 
+phase depth information) because of the aforementioned polarization 
+sensitivity property of the LCOS SLM. The X component light carried the 
+phase information encoded by a Fourier hologram. The encoded light 
+field carrying the targeted holographic pattern and amplitude infor­
+mation would be imaged as the diffraction way at an infinite distance. 
+However, the Y component of light doesn’t form any diffraction pattern. 
+This working principle is the key to the proposed method using a single 
+vector beam, allowing us to independently encode phase information for 
+two components in sequence. 
+To complete the encoding of phase information for the Y component 
+of light, the second SLM adopts a horizontal working direction vector. In 
+the system assembly process, the SLM working direction is aligned with 
+the Y component direction. At this point, the second hologram presented 
+on the second SLM can directly encode the phase information (both 
+pattern and depth) to the Y component of the light. The X component is 
+not influenced. This feature can make sure that the original phase in­
+formation (encoded in the first modulation stage) of the X component of 
+the light is preserved. Let G(y) be the holographic pattern information 
+used for the Y component of the light. G(y) is related to the second 
+hologram presented on the second SLM, which can be expressed into a 
+phase value, i.e., G(y) = exp{i*φy}. The corresponding amplitude in­
+formation denoted by Ay can be controlled by the phase depth of the 
+second hologram. When the light passes through the second SLM, the 
+Jones matrix of the outgoing beam can be expressed as 
+E =
+[
+Ax(cosβ)eiφx
+Ay(sinβ)eiφy
+]
+(5) 
+When the completely same targeted pattern is utilized to generate 
+two holograms (but different phase depths) for the two SLMs, there is G 
+(x) = G(y), i.e., exp{i*φx} = exp{i*φy} = exp{i*φx,y}. In this case, Eq. (4) 
+becomes as: 
+E =
+[
+Ax(cosβ)eiφx,y
+Ay(sinβ)eiφx,y
+]
+(6) 
+Taking out the holographic image information of X and Y compo­
+nents from the Jones matrix in Eq. (6), it can be expressed as 
+E =
+[ Ax(cosβ)
+Ay(sinβ)
+]
+eiφx,y
+(7) 
+As the aforementioned polarization state of the input beam, the β is 
+set to 45◦. We can obtain the relationship of sin(β) = cos(β). Accordingly, 
+Eq. (7) further becomes as 
+Fig. 7. The targeted reconstructed holographic images (arrows): (a) five target polarization states 0◦, 20◦, 45◦, 70◦, and 90◦. (b) The output holographic images have 
+the different linear polarization states when a pair of orthogonal analyzers is used in the experiment. 
+J. Hong et al.                                                                                                                                                                                                                                    
+Optics and Laser Technology 164 (2023) 109539
+6
+E =
+[ Ax
+Ay
+]
+eiφx,y
+(8) 
+From Eq. (8), it can be seen that the Jones matrix of the outgoing 
+beam only involved three terms: Ax, Ay, Ay and exp{i*φx,y}eiφx,y. The 
+term exp{i*φx,y} is the phase information including the holographic 
+pattern. The corresponding holographic image can be reconstructed 
+when a physical or virtual lens is used to perform a Fourier transform for 
+the modulated light field. The terms Ax Ax and Ay Ay are related to 
+amplitude information encoded by the phase depth of holograms. 
+Obviously, when the ratio between Ax Ax and Ay Ay, the linear polari­
+zation state of the outgoing vector beam is controlled, we can implement 
+the modulation function. 
+The horizontal and vertical components of the light of a pixel of SLMs 
+are encoded using the same phase value. The phase shift between the X 
+and Y components of the light keep the same as the input vector beam. 
+The input vector beam is a linear polarization light with an angle of 45◦. 
+Accordingly, the output vector beam is also a linear polarization light 
+and the polarization angle can be determined by the ratio of Ax Ax and 
+Ay Ay. In the proposed method, three terms Ax Ax,Ay Ay and eiφx,y exp 
+{i*φx,y} can be encoded by CGHs presented on two SLMs. Therefore, the 
+modulation of phase and polarization of the outgoing beam is dynamic 
+only through controlling CGHs. The final outgoing beam can generate 
+the targeted image pattern and a linear polarization state customized by 
+users. 
+3. Experimental Results 
+3.1. Experimental concept-of-proof setup 
+Fig. 4 shows the configuration of the experimental setup of the 
+concept-of-proof system. The details of the setup can be found in the 
+Supplementary. Two LCOS SLMs utilized in the setup are reflective 
+types, which are fabricated and assembled by ourselves in the CPDS 
+(Center for Photonic Devices and Sensors) of the University of Cam­
+bridge). The beam source is from a coherent laser connecting to two 
+lenses (Lens1 and Lens2) that are used to expand and collimate this 
+coherent laser beam to generate a collimated beam with a wide area 
+enabling it to cover the active area of two SLMs. Then, the collimated 
+and expanded beam passes through a linear polarizer (LP) that can 
+change the incoming beam into a linearly polarized beam with a desired 
+polarization angle. To set a polarization angle of 45◦, we need to adjust 
+the LP’s fast axis related to the directional vector of the LC molecules in 
+the first SLM. 
+The outgoing beam of the LP (with a linearly polarized state) passes 
+through a beam splitter (BS) to hit the first SLM. A CGH presented on the 
+SLM encodes the horizontal component of the optical vector beam with a 
+linear polarization state. The reflected vector beam modulated by the 
+SLM passes through the BS again and it is rotated by 90◦as a perpen­
+dicular propagation direction. The used hologram is a Fourier hologram 
+calculated using an improved algorithm based on the desired image 
+pattern. The outgoing beam from the first BS passes through a half wave- 
+plate (HWP) to interchange the two components of the optical vector 
+beam. Then, the vector beam passes through a 4f relay system and the 
+second BS and then hits the second SLM. A hologram presented on the 
+second SLM encodes the horizontal component. The holographic pattern 
+is generated by an FFT lens, then, imaged via a 4f-relay optic structure. 
+Finally, the holographic image is captured by a CMOS sensor. 
+3.2. Encoding of optical vector beam using different holograms at two 
+basis components 
+Using the aforementioned experimental setup introduced in section 
+A, several effective experiments are performed to demonstrate the 
+capability of encoding targeted holographic image information on two 
+orthogonal components of the polarized light using two phase-only 
+LCOS SLMs. 
+First, an experiment, in which, two different targeted images are 
+utilized to code the two components of the input beam, is performed to 
+effectively verify that the two components of the input vector beam 
+could be independently controlled by two holograms presented on the 
+LCOS SLMs. Holograms can be generated using a Gerchberg-Saxton (GS) 
+algorithm, improved GS version [25], or other advanced methods [26]. 
+In previous investigations, we have developed several computer- 
+generated hologram generation approaches and their application sys­
+tems [27–29]. 
+In this experiment, an improved Gerchberg-Saxton (GS) algorithm 
+based on a holographic lens is used to complete the hologram calcula­
+tion. In this algorithm, the maximum phase depth (i.e., the grey level is 
+255) is applied to two CGHs to implement the highest quality of holo­
+graphic images during the light modulation process. The corresponding 
+Jones equation using two different targeted images is expressed in Eq. 
+(4). When the two holograms adopt the maximum phase depth, after the 
+encoding of the input beam with the polarization state of 45◦, the Jones 
+matrix of the outgoing beam from the first SLM can be expressed as 
+E =
+[
+1 × eiφx
+1 × eiφy
+]
+(9) 
+Using an improved GS algorithm, the generated phase holograms are 
+the types of the Fourier transform. The targeted holographic images can 
+be directly reconstructed by a Fourier transform. In a practical optical 
+transmission, far-field diffraction can be considered as the process of the 
+Fourier transform of the light field. In the actual optical setup, a physical 
+converging lens can be used to implement a Fourier transform to focus 
+the light to form the targeted images at a finite distance. The targeted 
+holographic images are located on the focal plane of this physical lens. 
+The Jones matrix of the total diffracted light field can be expressed as 
+E =
+[
+1
+0
+]
+× eiφx +
+[
+0
+1
+]
+× eiφy
+(10) 
+In Eq. (10), two parts represent a vertically and a horizontally 
+polarized beam, which is split due to the independence of the two 
+diffraction processes. Each vector beam has its own holographic images 
+related to the targeted phase holograms. Here, an actual experiment is 
+performed, where a Lego pattern and a grating pattern are used as two 
+targeted images to calculate the phase holograms used in the encoding 
+of X and Y components of the light. In this experiment, a linear polari­
+zation analyzer is placed in front of the CMOS sensor to check the po­
+larization state of the outgoing beam. The reconstructed holographic 
+patterns are shown in Fig. 5. In Fig. 5, it can be seen that when the 
+analyzer is placed at different angles (blue double-end arrows in Fig. 5), 
+the different holographic images from these two beams can be observed. 
+From the results demonstrated in Fig. 5, we found that the Lego 
+pattern has a vertical polarization state on the focal plane of the Fourier 
+lens. It can be seen that the grating pattern has a horizontal polarization 
+state, which is different from the Lego pattern. This experiment reflected 
+that the X and Y components of the incoming beam of the system can be 
+independently encoded with different holograms calculated by the 
+different targeted pattern information. 
+3.3. Holographic pattern generations 
+Finally, we demonstrate the experimental results of the recon­
+structed holographic images, which can directly reflect the effectiveness 
+of the proposed method for phase and polarization modulation at the 
+same time. From the aforementioned equations, the proposed method 
+can generate arbitrary holographic patterns with a tunable linear po­
+larization state. We used the aforementioned two-step algorithm to 
+calculate holograms. The input beam polarization state is 45◦. We use 
+the maximum phase depth modulation mode (M = 1) in an SLM, while 
+another is set to a different phase depth. 
+J. Hong et al.                                                                                                                                                                                                                                    
+Optics and Laser Technology 164 (2023) 109539
+7
+The output vector beam passes through a Fourier transform lens to 
+form a targeted holographic image with a desired polarization state on 
+the focal plane. As shown in Eq.6, two holograms related to the same 
+targeted image information encodes the two components of the vector 
+beam, the Jones matrix of the output vector beam can be expressed as 
+Eq. (7). In Eq. (7), the ratio (i.e., Ax/Ay) can control the polarization 
+angle of the final outgoing beam, and exp{iφx,y} eiφx,y is related to the 
+targeted image pattern. 
+Based on the modulation principle of the LOCS SLMs, the amplitude 
+(Ax and Ay) of X and Y components of the outgoing light modulated by 
+the LCOS SLM can be controlled by the phase depth modulation. We can 
+construct a look-up table storing the mapping of 1st order diffraction 
+amplitude versus the grey level of holograms. Using this look-up table in 
+conjunction with the desired polarization angle, we can use a specific 
+grey level based on the two-LCOS-SLMs’ property to acquire the targeted 
+amplitude ratio of two orthogonal components of the outgoing modu­
+lated light. Accordingly, the targeted polarization angle of the final 
+output vector can be obtained. 
+When the same hologram is loaded on the two SLMs, the two com­
+ponents of the single optical vector beam are encoded. A polarization 
+analyzer is used to observe different linear polarization states. The 
+CMOS sensor captured the corresponding holographic patterns. The 
+Figs. 6 and 7 show the reconstructed holographic patterns, which are 
+obtained when the analyzer is rotated using different angles. Moreover, 
+the specific differences in the phase depths of the two SLMs are set. We 
+found that the brightest holographic images are observed at the position 
+of a polarization angle, while the darkest images come out at the 
+orthogonal-angle position. These results indicate that the desired holo­
+graphic pattern can be generated with a targeted linear polarization 
+state by controlling the phase depth and holograms related to the tar­
+geted pattern. We also confirm that each holographic pattern designed 
+by the experiment has a polarization state that is expected in the 
+experiments. 
+4. Conclusion 
+We demonstrated a new method that utilizes holograms presented 
+LOCS SLM to encode a single beam to implement the simultaneous 
+modulation of the desired phase information and linear polarization 
+states. The proposed method has two key features. First, the two 
+orthogonal components of the input beam with a fixed linear polarized 
+state are independently modulated by holograms. Second, the CGHs 
+presented on two LOCS SLMs can simultaneously encode the informa­
+tion of holographic targeted image and amplitude. In this proposed 
+method, we can control the diffraction efficiency of the first-order in­
+formation to achieve amplitude modulation. Moreover, in the proposed 
+method, the pixel-level alignment accuracy can be achieved without any 
+external alignment calibrations because the modulation doesn’t influ­
+ence the status of the single beam while the reconstructed holographic 
+image can be formed using a Fourier lens. The proposed method pro­
+vides a new possibility of the compact and plug-in technology for the 
+laser direct writing beam generation, especially useful for the 5D optical 
+data storage in a glass. 
+Declaration of Competing Interest 
+The authors declare that they have no known competing financial 
+interests or personal relationships that could have appeared to influence 
+the work reported in this paper. 
+Data availability 
+No data was used for the research described in the article. 
+Appendix A. Supplementary material 
+Supplementary data to this article can be found online at https://doi. 
+org/10.1016/j.optlastec.2023.109539. 
+References 
+[1] Zhang, J., ˇCerkauskait˙e, A., Drevinskas, R., Patel, A., Beresna, M., & Kazansky, P. 
+G. (2016, November). Current trends in multi-dimensional optical data storage 
+technology. In Asia Communications and Photonics Conference (pp. AF1J-4). 
+Optical Society of America. 
+[2] P. Anderson, R. Black, A. Cerkauskaite, A. Chatzieleftheriou, J. Clegg, C. Dainty, 
+M. Yang, Glass: A new media for a new era?. In 10th USENIX Workshop on Hot 
+Topics in Storage and File Systems (HotStorage 18), 2018. 
+[3] M. Gu, X. Li, Y. Cao, Optical storage arrays: a perspective for future big data 
+storage, Light Sci. Appl. 3 (5) (2014) e177–e. 
+[4] Zhang, J., ˇCerkauskait˙e, A., Drevinskas, R., Patel, A., Beresna, M., & Kazansky, P. 
+G. (2016, March). Eternal 5D data storage by ultrafast laser writing in glass. 
+In Laser-based Micro-and Nanoprocessing X (Vol. 9736, p. 97360U). International 
+Society for Optics and Photonics. 
+[5] A. Royon, K. Bourhis, M. Bellec, G. Papon, B. Bousquet, Y. Deshayes, L. Canioni, 
+Silver clusters embedded in glass as a perennial high capacity optical recording 
+medium, Adv. Mater. 22 (46) (2010) 5282–5286. 
+[6] J.A. Squier, M. Müller, Third-harmonic generation imaging of laser-induced 
+breakdown in glass, Appl. Opt. 38 (27) (1999) 5789–5794. 
+[7] P. Zijlstra, J.W. Chon, M. Gu, Five-dimensional optical recording mediated by 
+surface plasmons in gold nanorods, Nature 459 (7245) (2009) 410–413. 
+[8] E.N. Glezer, M. Milosavljevic, L. Huang, R.J. Finlay, T.H. Her, J.P. Callan, E. Mazur, 
+Three-dimensional optical storage inside transparent materials, Opt. Lett. 21 
+(1996) 2023–2025. 
+[9] A. Podlipensky, A. Abdolvand, G. Seifert, H. Graener, Femtosecond laser assisted 
+production of dichroitic 3D structures in composite glass containing Ag 
+nanoparticles, Appl. Phys. A 80 (8) (2005) 1647–1652. 
+[10] C. Hnatovsky, V. Shvedov, W. Krolikowski, A. Rode, Revealing local field structure 
+of focused ultrashort pulses, Phys. Rev. Lett. 106 (12) (2011), 123901. 
+[11] I. Moreno, J.A. Davis, T.M. Hernandez, D.M. Cottrell, D. Sand, Complete 
+polarization control of light from a liquid crystal spatial light modulator, Opt. 
+Express 20 (1) (2012) 364–376. 
+[12] A. Pe˜na, M.F. Andersen, Complete polarization and phase control with a single 
+spatial light modulator for the generation of complex light fields, Laser Phys. 28 (7) 
+(2018), 076201. 
+[13] F. Kenny, D. Lara, O.G. Rodríguez-Herrera, C. Dainty, Complete polarization and 
+phase control for focus-shaping in high-NA microscopy, Opt. Express 20 (13) 
+(2012) 14015–14029. 
+[14] M. Joos, A. Bramati, Q. Glorieux, Complete polarization control for a nanofiber 
+waveguide using the scattering properties, Opt. Express 27 (13) (2019) 
+18818–18830. 
+[15] S. An, O.K. Kwon, Active control of polarization state of the light in InP waveguide, 
+Opt. Express 27 (26) (2019) 37806–37815. 
+[16] O.J. Allegre, Y. Jin, W. Perrie, J. Ouyang, E. Fearon, S.P. Edwardson, G. Dearden, 
+Complete wavefront and polarization control for ultrashort-pulse laser 
+microprocessing, Opt. Express 21 (18) (2013) 21198–21207. 
+[17] O.J. Allegre, W. Perrie, S.P. Edwardson, G. Dearden, K.G. Watkins, Laser 
+microprocessing of steel with radially and azimuthally polarized femtosecond 
+vortex pulses, J. Opt. 14 (8) (2012), 085601. 
+[18] Y. Jin, O.J. Allegre, W. Perrie, K. Abrams, J. Ouyang, E. Fearon, G. Dearden, 
+Dynamic modulation of spatially structured polarization fields for real-time control 
+of ultrafast laser-material interactions, Opt. Express 21 (21) (2013) 25333–25343. 
+[19] B. Lam, J. Zhang, C. Guo, Generation of continuously rotating polarization by 
+combining cross-polarizations and its application in surface structuring, Opt. Lett. 
+42 (15) (2017) 2870–2873. 
+[20] J. Zhang, M. Geceviˇcius, M. Beresna, P.G. Kazansky, Seemingly unlimited lifetime 
+data storage in nanostructured glass, Phys. Rev. Lett. 112 (3) (2014), 033901. 
+[21] J. Hong, J. Li, D. Chu, Dynamic Phase and Polarization Modulation Using Two- 
+Beam Parallel Coding for Optical Storage in Transparent Materials, Sensors 22 (22) 
+(2022) 901. 
+[22] Z. Zhang, Z. You, D. Chu, Fundamentals of phase-only liquid crystal on silicon 
+(LCOS) devices, Light Sci. Appl. 3 (2014) e213. 
+[23] L. Wu, X. Wang, C. Xiong, Z. Huang, R. Zhuo, J. Rao, Q. Tan, Polarization- 
+independent two-dimensional beam steering using liquid crystal optical phased 
+arrays, Chin. Opt. Lett. 15 (10) (2017), 101601. 
+[24] Y. Li, S.T. Wu, Polarization independent adaptive microlens with a blue-phase 
+liquid crystal, Opt. Express 19 (9) (2011) 8045–8050. 
+[25] T. Zhao, Y. Chi, Modified Gerchberg-Saxton (GS) Algorithm and Its Application, 
+Entropy 22 (12) (2020) 1354. 
+[26] T. Ichikawa, T. Yoneyama, Y. Sakamoto, CGH calculation with the ray tracing 
+method for the Fourier transform optical system, Opt. Express 21 (26) (2013) 
+32019–32031. 
+[27] Liu, S. C., Li, J., & Chu, D. (2019, May). Calculating real-time computer-generated 
+holograms for holographic 3D displays through deep learning. In Digital 
+J. Hong et al.                                                                                                                                                                                                                                    
+Optics and Laser Technology 164 (2023) 109539
+8
+Holography and Three-Dimensional Imaging (pp. Tu4A-7). Optical Society of 
+America. 
+[28] J. Li, Q. Smithwick, D. Chu, Holobricks: modular coarse integral holographic 
+displays, Light Sci. Appl. 11 (2022) 57. 
+[29] J. Li, Q. Smithwick, D. Chu, Scalable coarse integral holographic video display with 
+integrated spatial image tiling, Opt. Express 28 (7) (2020) 9899–9912. 
+J. Hong et al.                                                                                                                                                                                                                                    

@@ -1,0 +1,864 @@
+Optics and Lasers in Engineering 176 (2024) 108079
+Available online 15 February 2024
+0143-8166/© 2024 Elsevier Ltd. All rights reserved.
+Anti-noise light field depth measurement using specular highlight removal 
+Wei Wu a,b, Longxu Jin a, Biao Qi a, Guoning Li a, Jin Li c,d,* 
+a Changchun Institute of Optics, Fine Mechanics and Physics, Chinese Academy of Sciences, Changchun 130033, China 
+b The University of Chinese Academy of Sciences, Beijing 100049, China 
+c School of Instrumentation and Optoelectronic Engineering, Beihang University, Beijing 100191, China 
+d Hangzhou Innovation Institute, Beihang University, Hangzhou 310000, China   
+A R T I C L E I N F O  
+Keywords: 
+Computational imaging 
+Light field 
+Depth reconstruction 
+Specular highlight removal 
+Anti-noise 
+A B S T R A C T  
+Due to their ability to simultaneously record spatial and angular information about the scene within a single shot, 
+light field cameras have a distinct edge in depth measurement. Both specular highlight and noise make it difficult 
+to measure the depth of the light field. To address this problem, we propose an alpha hybrid method based on the 
+dichromatic reflection model (DRM) and scene prior to remove specular reflection components and optimizing 
+the cost using a noise-aware strategy. The quantitative results demonstrate that compared with the best per­
+formance Shen, our method can reduce the MSE by 40.68 %, increase the PSNR and SSIM by 9.65 % and 28.18 
+%, respectively, in the highlight challenging noisy scenes of HCI datasets. The qualitative results show that we 
+can restore the highlight and preserve various fine structures of the real light field. Therefore, our method has 
+significant advantages in high-noise scenes and can better deal with depth measurement in non-Lambert scenes.   
+1. Introduction 
+For non-Lambert scenes, specular reflection can make the color and 
+texture information of the object weaken or even disappear. Therefore, 
+it is important to separate the highlight from the diffuse reflection 
+component. Highlight removal helps improve performance for many 
+visual tasks, such as image segmentation [1], 3D reconstruction [2–4], 
+and 3D scene understanding [5–7]. In terms of the number of input 
+images, the methods for specular highlight removal are divided into 
+multiple exposures and single exposures. 
+Multiple exposures utilized complementary information from mul­
+tiple perspectives, which were derived from multi-perspective stereo 
+matching. Nayar et al. [8] used color information obtained from 
+different polarization angles to remove the highlight component, but the 
+diffuse reflection color pixels in the vicinity of the highlight pixel would 
+limit the removal of the highlight. Liu et al. [9] used different exposure 
+times to shoot specular highlight areas, but they could only solve the 
+problem of information saturation. Peng et al. [10] proposed a sparse 
+low-rank decomposition model designed to match two-layer stereo and 
+multiple-depth measurements, but it could not guarantee the quality of 
+the recovery layer. Sinha et al. [11] recovered the highlight reflection 
+layer, but they ignored the fact that the reflection layer could be inac­
+curate, with small fractions and low intensity. Guo et al. [12] removed 
+highlight by processing video sequences, but the computation was heavy 
+and required a lot of iteration and optimization. Kobayashi et al. [13] 
+used multispectral to remove the highlight component, but it required 
+hardware equipment to process it. Wang et al. [14] proposed a polari­
+zation method based on global energy minimization to eliminate spec­
+ular highlight in noisy scenes, but it required a strictly controlled light 
+source. Because of the difficulty of hardware acquisition, the multiple 
+exposure method occupied a large storage space, which limited the 
+applicability of its performance. 
+Although the image acquisition complexity of a single exposure was 
+low, its recovery algorithm was more challenging. Early methods were 
+often based on color segmentation [15,16], but they did not handle 
+scenes with complex textures well. To solve this problem, Tan et al. [17] 
+proposed a chrominance model that did not over-rely on segmentation 
+but had a high computational cost of iteration. Yang et al. [18] intro­
+duced bilateral filtering to accelerate the method. Yoon et al. [19] ob­
+tained a two-band image without specular reflection (SF) by subtracting 
+the minimum RGB value from each channel of each pixel. Shen et al. 
+[20] proposed the concept of modified specular reflection (MSF) images 
+to reduce the influence of noise on chromaticity. Kim et al. [21] pro­
+posed a dark channel prior optimization algorithm based on local 
+characteristics. Akashi and Okatani [22] proposed another optimization 
+method that formulated the separation into non-negative matrix 
+* Corresponding author at: School of Instrumentation and Optoelectronic Engineering, Beihang University, Beijing 100191, China. 
+E-mail address: jl11269@buaa.edu.cn (J. Li).  
+Contents lists available at ScienceDirect 
+Optics and Lasers in Engineering 
+journal homepage: www.elsevier.com/locate/optlaseng 
+https://doi.org/10.1016/j.optlaseng.2024.108079 
+Received 22 September 2023; Received in revised form 17 January 2024; Accepted 28 January 2024   
+Optics and Lasers in Engineering 176 (2024) 108079
+2
+factorization. Son et al. [23] modeled both the edgewise perception 
+smoothness of the diffuse reflection components and the sparsity of the 
+edgewise-independent smoothness of the specular reflection compo­
+nents. The specular highlight could be well restored even in natural 
+scenes, but only under the assumption of uniform illumination. ElMasry 
+et al. [24] proposed a non-iterative method based on DRM and principal 
+component analysis to remove specular reflection components, but the 
+computational efficiency of this method was low. The single exposure 
+method was not universal for the prior assumptions of known light 
+sources or other scenes, and the iterative method was slow to process. 
+The light field camera could obtain a multi-view image sequence 
+with only one exposure, breaking through the bottleneck of traditional 
+multiple and single exposures. Removal of specular highlight enabled 
+3D reconstruction to obtain better image quality. Tao et al. [25] used the 
+DRM to recover the unsaturated highlights, but the saturated highlight 
+of the light field could not be recovered. Further, Tao et al. [26] pro­
+posed to indirectly estimate the color of the light source to remove the 
+highlight based on the point-line consistency of the light field camera. 
+Wang et al. [27] could accurately remove complex light field highlight 
+while maintaining color consistency, but the effect was not good on 
+mirrors or highly mirrored surfaces. Feng et al. [28] used the tristimulus 
+integration of DRM and total variation (TV) optimization to remove 
+specular highlight. Alperovich et al. [29] proposed a full-convolution 
+auto-encoder to separate the light field into the inherent components 
+of diffuse and specular reflection and parallax estimation. Zhou et al. 
+[30] could eliminate the effect of highlights caused by the specular re­
+gion under controlled polarization angles, but they were unable to do 
+anything about the large area of high reflection, and the imaging system 
+was complex. In summary, we used a handheld light field camera to 
+obtain multiple views, which could avoid the imaging complexity of 
+traditional multi-image specular reflection removal methods. Similarly, 
+the combination of light field and polarization technology required strict 
+control of the installation position of the polarizer, which undoubtedly 
+increased the complexity of the imaging system. 
+In this paper, we propose a method of specular highlight removal 
+based on DRM and scene prior. The pre-detected specular pixels are 
+classified by the threshold method and refined by the modified Poisson 
+mixing method. Finally, the noise-aware strategy is used to filter out the 
+noise of the scene and obtain the reconstructed depth map. The exper­
+iment is evaluated based on the synthetic datasets [31] and the real 
+scene captured by Lytro [32] and Illum cameras [33,34]. For quantita­
+tive evaluation, mean square error (MSE), peak signal-to-noise ratio 
+(PSNR), and structural similarity (SSIM) are used. Experimental results 
+demonstrate that our proposed method is significantly better than other 
+traditional methods, especially for specular highlight areas and noisy 
+scenes. 
+We note that Feng et al. [28] also utilized DRM to remove specular 
+highlight of the light field. However, the proposed method is completely 
+different in two aspects of obtaining specular-free images and 
+optimizing denoising. Feng et al. [28] used the nonlinear least squares 
+method to fit a spatial straight line, and obtained specular-free images 
+with noise in highlight regions through the tristimulus integration (TI) 
+analysis between DRM and light field. We modified the diffuse reflection 
+component by using scene prior and the modified Poisson mixing 
+method to obtain specular-free images. Finally, Feng et al. [28] designed 
+a TV optimization model based on the local noise window, which 
+regarded the occlusion of the texture region as noise to remove the 
+texture aliasing and obtained the optimized denoising image. While we 
+adopted the combined filtering strategy to optimize the depth map. 
+The main contributions of this paper are as follows: 1) The threshold 
+method is used to classify specular pixel candidates, which can greatly 
+improve the operating efficiency compared with iteration; 2) Scene prior 
+and the modified Poisson mixing method are used to correct diffuse 
+reflection components to avoid the appearance of black color blocks and 
+background color distortions; 3) In different noisy environments, we can 
+retain the details of the light field to the maximum. 
+The rest of the paper is organized as follows. The introduction of the 
+light field image and our general approach are presented in Section 2. 
+Section 3 describes our algorithm in detail, and Section 4 describes 
+quantitative evaluation methods. The results and details are provided in 
+Section 5. Finally, the conclusion is given in Section 6. 
+2. Our approach 
+2.1. Light field image 
+Owing to the advantage of "shooting first and focusing later" of the 
+light field camera, the multi-position relationship of the light field shear 
+can be used to obtain the clustering of multiple perspectives of a specific 
+point. As shown in Fig. 1, we utilize L(u, v, s, t) light field parameteri­
+zation. (u, v) is the angular coordinate and (s, t) is the spatial coordinate. 
+Each pixel in the input light field L0(u, v, s, t) can be remapped to the 
+shear light field Lα(u, v, s, t) based on the candidate depth label α, and the 
+shearing process is as follows. 
+Lα(u, v, s, t) = L0
+(
+u, v, s + u
+(
+1 −1
+α
+)
+, t + v
+(
+1 −1
+α
+))
+(1) 
+In terms of the unique nature of the center view, when the angular 
+coordinate satisfies (u,v) = (0,0), the offset of the center view does not 
+change with α changing in the refocusing process and always remains 0. 
+In other words, regardless of the depth of the object point, the center 
+pixel of all angle domain images comes from the target object point. The 
+center view Ic(s, t) formula for depth label α is as follows. 
+Ic(s, t) = Lα(0, 0, s, t)
+(2)  
+2.2. Principle 
+Our method is shown in Fig. 2. Light field raw image is decoded by 
+LFToolbox [35] to obtain the refocused light field Lα(u, v, s, t)and the 
+center view Ic(s, t). The threshold method based on DRM is used to 
+extract the candidate specular reflection component from Ic(s,t), and the 
+diffuse reflection component Id,i
+′(p) is obtained from the candidate 
+component by secondary separation. Then, Id,i
+′(p) is corrected by using 
+the modified alpha mixing method based on the scene prior, and the 
+highlight restored image I3 is obtained by color refining. For the refo­
+cused light field Lα(u, v, s, t), the multi-orientation partial angular 
+coherence method (LF_PAC) [36] is used to get the initial depth map. I3 
+is brought into LF_PAC again as a new central view, and the noise-aware 
+strategy is used to optimize the cost volume. From this, we can accu­
+rately reconstruct the depth information of the multiple perspectives 
+after the removal of the highlight to obtain the final depth map. 
+Fig. 1. Light field parameterization.  
+W. Wu et al.                                                                                                                                                                                                                                     
+Optics and Lasers in Engineering 176 (2024) 108079
+3
+3. Specular highlight removal method 
+In this section, threshold segmentation based on DRM is used to 
+extract candidates for specular reflection components. Next, the pixel 
+values in the color space of the light field are analyzed, and the diffuse 
+reflection components are separated from the candidate components. 
+Then, the diffuse reflection components are corrected using a scene prior 
+and modified alpha mixing method. Finally, noise-aware optimization is 
+used to restore the highlight area with noise. 
+3.1. Candidates for specular reflection components 
+Assuming that the color camera operates in a linear manner, the high 
+reflective surface of the center view I of the light field contains both 
+diffuse and specular reflection. So DRM is defined as follow. 
+I = Id + Is
+(3) 
+The concept of SF image refers to the image without specular 
+reflection components, which was first proposed by Tan et al. [17]. In 
+this paper, we generate SF images by subtracting the minimum RGB 
+value of each pixel. The formula for ISF at pixel p is as follows. 
+Fig. 2. The visualization pipelines of our method.  
+Fig. 3. The visualization pipelines of LF_MDR.  
+Fig. 4. Noise-aware optimization comparison: The first row is Pens and the second row is Museum; (a) GT; (b) Without optimization; (c) With optimization.  
+W. Wu et al.                                                                                                                                                                                                                                     
+Optics and Lasers in Engineering 176 (2024) 108079
+4
+ISF = Ii(p) −Imin(p)
+(4)  
+where, Imin(p) = min{Ii(p)}. The actual diffuse reflection of the SF image 
+and the center view can have the following relationship according to 
+Eqs. (3) and (4). 
+Id(p) = I(p) −Is(p) = ISF(p) + Imin(p) −Is(p) = ISF(p) + w(p)
+(5)  
+where w(p) = Imin(p) −Is(p) is the offset of pixel p. The exact value of the 
+offset w(p) is unknown until the components separation, but w(p) is 
+related to Is. The current ISF color is darker than the original image. In 
+order to make SF and the original diffuse reflection closer, we bring the 
+offset τ(p) to modify SF image (MSF): 
+IMSF,i = ISF,i(p) + τ(p)
+(6)  
+where the offset τ(p) is not a constant, but is pixel dependent. i = 1, 2, 3 
+corresponds to the response of RGB channel. Then, the chromaticity of 
+the ith channel for IMSF is calculated as 
+cMSF,i(p) =
+IMSF,i
+∑
+i
+IMSF,i
+=
+ISF,i(p) + τ(p)
+∑
+i
+ISF,i(p) + 3τ(p)
+(7)  
+where τ(p) is determined based on the threshold of pixels that can 
+distinguish highlight. Let thre represent the threshold, which is calcu­
+lated as follows: 
+thre = μp + χσp
+(8)  
+τ(p) =
+{
+thre,
+Imin(p) > thre
+Imin(p),
+otherwise
+(9)  
+where μp and σp are the mean and standard deviation of all pixels Imin(p). 
+χ is related to the degree of specular reflection components. If the 
+minimum value of a pixel is less than thre, the pixel should be a diffuse 
+pixel; Otherwise, it is considered as a specular candidate. Specular 
+candidates are pixels with relatively large RGB values, but some of them 
+may not contain specular reflections. In the following calculation, the 
+specular composition for each specular candidate is determined. 
+3.2. Separation of specular reflection components (LF_SSR) 
+If we assume that the IMSF is similar to Id, so cMSF,i(p) ≈cd,i(p). Ac­
+cording to Eqs. (4) and (7), the following relationship can be obtained: 
+cd,i(p) =
+Ii(p) −̂ I s(p)
+∑
+i
+Ii(p) −3̂I s(p)
+(10)  ̂
+I s(p) = Imin(p) −τ(p)
+(11)  
+where ̂Is(p) is related to a constant threshold thre, it should be similar to 
+the actual specular component but is not the same. More specifically, the 
+specular component is actually Is′(p) = κ̂Is(p). κ is the specular reflection 
+ratio at pixel p, which can make the diffuse reflection component ob­
+tained smooth and natural on the entire image. The diffuse reflection 
+component of pixel p is calculated as 
+Id,i
+′(p) = Ii(p) −κ̂I s(p)
+(12) 
+In terms of Eqs. (11) and (12), find the largest highlight area and 
+mark it as the main area. Enlarge the main area by φ pixels to get the 
+surrounding area. Then, the mean diffuse colors of the dominant and the 
+surrounding region are set to be equal under the criterion of smooth 
+color transition. 
+Idom,i −κ̂I s,dom = Isur,i −κ̂I s,sur
+(13)  
+where Idom,i and Isur,i are the mean intensities of dominant and sur­
+rounding regions of the ith channel, respectively. ̂Is,dom and ̂Is,sur are the 
+mean specular component of the dominant and the surrounding region, 
+respectively. When all three channels (RGB) are considered, the specular 
+scale κ can be easily calculated by the least-squares technique. Then, the 
+diffuse reflection component Id,i
+′(p) of the central view can be obtained 
+according to Eq. (12). However, the obtained Id,i
+′(p) may have visual 
+defects such as black color patches and background color distortions, 
+which need to be further corrected. 
+3.3. Correction of diffuse reflection component (LF_MDR) 
+Inspired by Afifi et al. [37], we use a scene prior and modified alpha 
+mixing method to correct the diffuse reflection component Id,i
+′(p). The 
+processing flow in this section is shown in Fig. 3. The central view Ic(s, t)
+of the light field is taken as the target image H of LF_MDR, and the 
+diffuse reflection component Id,i
+′(p) is taken as the source image O of 
+Table 1 
+Quantitative Evaluation of HCI Datasets (red = best).  
+W. Wu et al.                                                                                                                                                                                                                                     
+Optics and Lasers in Engineering 176 (2024) 108079
+5
+LF_MDR. The prior mask is the highlight area that we manually split. 
+Firstly, LF_MDR mixes the complement of the scene prior mask in the 
+target image H with the pixels of the source image O to create a com­
+posite image I1. I1 is used as the source image in the second step of the 
+LF_MDR, and the LF_MDR performs Poisson blending as usual using an 
+uninverted mask to generate image I2. Finally, LF_MDR uses alpha 
+mixing to combine I1 and I2 into the composite image I3. 
+Next, the specific mathematical model is described. To interpolate 
+pixels over the boundary in the composited image, the following func­
+tion minimization is performed: 
+min
+f|Z
+∑
+<m,n>∩Z∕=0
+(fm −fn −ϕmn)2
+(14) 
+For all m ∈∂Z, fm = fμm, where fμ is the scalar function of the target 
+image H and ϕ is the divergence of the image I1, given by the following 
+minimization problem: 
+min
+f2|Z′
+∑
+<m,n>∩Z′∕=0
+(f2m −f2n −φmn)2
+(15) 
+For all m ∈∂Z′, f2m = fνm, where fν is the scalar function of the image 
+I1 and φ is the divergence of the target image H. Intensities of pixels in 
+the source image O are represented by the scalar function fν, and Z′ is the 
+inverse of the unknown region specified by the given binary mask. 
+In terms of P´erez et al. [38], to minimize Eq. (14), the following 
+equation is used: 
+Δfm = ∇ϕm, m ∈Z
+(16) 
+While to minimize Eq. (15), the following equation is used: 
+Δf2m = ∇φm, m ∈Z′
+(17) 
+Therefore, the intensity of each pixel in the composited image is 
+determined by the following equations: 
+|Γm|fm −
+∑
+n∈Γm∩Z
+fn =
+∑
+n∈Γm∩∂Z
+fμn +
+∑
+n∈Γm
+ϕmn
+(18)  
+|Γm|f2m −
+∑
+n∈Γm∩Z′
+f2n =
+∑
+n∈Γm∩∂Z′
+fνn +
+∑
+n∈Γm
+φmn
+(19)  
+where Γm is the current pixel’s set of four-connected neighbors. Solving 
+these equations using Gaussian elimination gives the intensities of the 
+pixels in the unknown region Z′ of image I1. The Laplacian of the scalar 
+function of the image I1 is used in Eq. (18) to find the intensities of the 
+composited image I2 within the unknown region Z. As shown in Eqs. 
+(18) and (19), we use the balance dependence of fν and fμ to represent 
+the intensity of the boundary pixels in the source image and the target 
+image, respectively. The use of boundary pixels between the target 
+image and the source image reduces the artifacts that appear in the 
+composite image I2. 
+To solve the color infiltration problem, we use the generated images 
+I1 and I2 to prevent the source image color from being dominated by the 
+target image color in the composite image I3. We use an alpha blending 
+step given by the following equation: 
+I3 = MAI1 + (1 −MA)I2
+(20)  
+where MA is a binary mask generated from the target image H and the 
+composite image I2 by the following equation: 
+Is(x, y) = |I2(x, y) −IH(x, y)|
+(21)  
+where IH(x, y) is the intensity of the target image H, I2(x, y) is the in­
+tensity of the composite image I2, and Is(x, y) is the intensity of the 
+difference image S. We determine the binary mask of the filtering pro­
+cess given by the following equation: 
+MA(x, y) =
+{
+0,
+Is(x, y) ≤ξ
+1
+otherwise
+(22)  
+where Is(x, y) is generated by quantifying the colors in the difference 
+image S using the median cut algorithm, and ξ is a predefined threshold 
+determined by experiment. Undesired holes in MA are filled by using 
+morphological operations. Then, the average kernel is used to create a 
+new mask M′A: 
+M′
+A = (MA⋅Λ) ∗Π
+(23)  
+where Λ is a symmetric structuring element, ⋅ is a closed operation. Π is 
+the ha × ha arithmetic mean kernel used in the convolution process. The 
+final alpha mask MA is created by applying a symmetric Gaussian low- 
+pass filter G of size n1 × n2 with standard deviation σa as follows: 
+G(n1, n2) = gA(n1, n2)
+∑
+n1
+∑
+n2gA
+(24)  
+gA(n1, n2) = exp
+(
+−(n12 + n22)
+2σ2
+a
+)
+(25) 
+Therefore, we can get the diffuse reflection component I3 after the 
+correction of the central view. 
+Fig. 5. Comparison of the synthetic light fields: From top to bottom are Vinyl, 
+Pens, Kitchen and Museum scenes; (a) GT; (b) LF_PAC; (c) Shen; (d) Shen; (e) 
+Shen; (f) Yoon; (g) Yang; (h) Akashi; (i) Ours. 
+W. Wu et al.                                                                                                                                                                                                                                     
+Optics and Lasers in Engineering 176 (2024) 108079
+6
+3.4. Noise-aware optimization 
+The background of the light field image often contains a lot of noise, 
+and the reconstruction depth map obtained by using only I3 is of poor 
+quality. Now, we adopt a variety of noise-aware strategies to optimize 
+cost quantity, such as edge-preserving filter (EPF) [39], graph cut (GC) 
+[40], weighted median filter (WMT) [41], and noise-aware filter (NAF) 
+[42]. Further, improve the accuracy of the depth map. 
+Experimental results demonstrate that synthetic and real light field 
+data require different optimization schemes. Most synthetic data uses 
+GC+NAF, and only Vinyl is optimized for GC+WMT*2. Real data works 
+best with EPF+NAF. As shown in Fig. 4, in the de-noising comparison 
+before and after the optimization of Pens and Museum synthetic data, 
+GC+NAF is adopted in both optimization schemes. With optimization, 
+we can effectively remove the scene noise and retain the details of the 
+scene to the greatest extent. 
+4. Quantitative evaluation method 
+We use the mean square error (MSE) and the formula is as follows. 
+MSE = 1
+N
+∑
+p⃒⃒⃒
+GT(p) −α
+(
+p)|2
+(26)  
+where GT(p) and α(p) are the ground truth (GT) and computed depth 
+Table 2 
+Quantitative Evaluation of Four Scenes (red = best).  
+Fig. 6. Comparison of MSE, PSNR and SSIM for different noise levels in HCI datasets (variance=0, 0.1, 0.15, 0.2, 0.25, 0.3); The first row is MSE, the second row is 
+PSNR and the third row is SSIM; (a) Vinyl; (b) Pens; (c) Kitchen; (d) Museum. 
+W. Wu et al.                                                                                                                                                                                                                                     
+Optics and Lasers in Engineering 176 (2024) 108079
+7
+label of pixel p, respectively. In this paper, the depth resolution of the 
+datasets is 75. 
+The peak signal-to-noise ratio (PSNR) is calculated by the MSE be­
+tween the image pixel to be evaluated and the reference image pixel. In 
+this paper, RGB is converted into YCbCr format, and the PSNR of Y 
+component is calculated as follows: 
+PSNR = 10log10
+(
+(2n −1)2
+MSE
+)
+(27)  
+where, n = 8. The larger the PSNR value, the smaller the difference 
+between the two images. 
+The structural similarity index (SSIM) compares the similarity of 
+brightness, structure, and contrast. It is somewhat more in line with 
+human visual perception. The calculation formula is as follows: 
+SSIM(x, y) =
+(
+2μxμy + C1
+)(
+2σxy + C2
+)
+(
+μ2
+x + μ2
+y + C1
+)(
+σ2
+x + σ2
+y + C2
+)
+(28)  
+where, μx, μy are the mean of x,y; σ2
+x, σ2
+y are the variance of x,y; C1, C2 are 
+constant. Within the range of SSIM value [0, 1], the larger the SSIM 
+value, the higher the similarity between the two images. 
+5. Experimental results 
+The proposed algorithm was implemented on an Intel i7 8700 @ 3.2 
+GHz with 16 GB RAM. In terms of center view Ic(s, t) removal highlight, 
+we compared it with the latest techniques based on a single exposure, 
+including Shen [20], Shen [43], Shen [44], Yoon [19], Yang [18] and 
+Akashi [22]. The experiment was evaluated based on the HCI synthetic 
+datasets [31] and the real scenes shot by Lytro [32] and Illum cameras 
+[33,34]. 
+5.1. Synthetic light fields 
+To compare the performance of different algorithms in recovering 
+highlight, four challenging scenes were selected: Vinyl, Pens, Kitchen, 
+and Museum. Table 1 showed the quantitative evaluation results of 
+different algorithms in HCI datasets. Fig. 5 corresponded to Table 1, 
+showing the depth maps. We used the depth map of LF_PAC as the initial 
+depth map without removing the highlight. 
+According to the results of the recovering highlight, the top three 
+algorithms were Ours, Shen, and Shen. In order to further compare the 
+performance of the three algorithms in anti-noise and recovering high­
+lights, we conducted a follow-up experiment. 
+We generated the synthetic noisy light field images using Gaussian 
+noise with variances from 0.1 to 0.3 and an interval of 0.05. The average 
+values of MSE, PSNR, and SSIM were shown in Table 2. The processing 
+results of four scenes under different noise levels were shown in Fig. 6 
+for details. It could be seen that the proposed method could still main­
+tain the minimum MSE, maximum PSNR, and maximum SSIM with an 
+increase in noise level. 
+Fig. 7 demonstrated the comprehensive data cost parallax map after 
+optimization for clean and noisy scenes (variance = 0.1). The red and 
+green boxes marked the enlarged local results. For Vinyl, the depth map 
+reconstructed by the proposed method obtained the clearest iron bar 
+outline and the smoothest side of the disc after restoring the highlight. 
+For Pens, the proposed method recovered the highlight of the pencil in 
+the green frame correctly, while other methods had holes. In the red 
+frame, the proposed method was more robust against noise, while other 
+methods had noise, which made the outline of the two pens incomplete. 
+In the green frame of Kitchen, the lemons and iron wires recovered by 
+the proposed method were the clearest. In the red frame, the shape 
+reconstruction of the runner and metal rod bend recovered by the pro­
+posed method was the most complete, while the other methods all had 
+the missing metal rod structure. In Museum, the proposed method 
+correctly restored the light in the green frame and the side edge of the 
+glass display table in the red frame. Other methods incorrectly recon­
+structed the area of the lamp in the glass reflection in the red frame as a 
+lamp and failed to fully restore the detailed structure of the two glass 
+displays in the green frame. In summary, the proposed method was more 
+robust to noise and recovered highlights than LF_PAC, Shen, and Shen 
+data costs. 
+Fig. 7. Comparison of HCI datasets after optimization: From top to bottom are Vinyl, Pens, Kitchen and Museum scenes; (a) is the center view, (b)-(e) are the clean 
+light field, and (f)–(i) are the noisy light field(variance=0.1); (b), (f) are LF_PAC; (c), (g) are Shen; (d), (h) are Shen; (e), (i) are Ours. 
+W. Wu et al.                                                                                                                                                                                                                                     
+Optics and Lasers in Engineering 176 (2024) 108079
+8
+5.2. Real light fields 
+The real light field was captured by the Lytro and Illum cameras, and 
+the scene contained a lot of noise due to the small size of the sensors. Due 
+to the lack of ground truth, we could not evaluate this section quanti­
+tatively, only qualitatively. Fig. 8 showed the comparison results of the 
+depth maps of different methods. Because of the data cost optimization 
+of LF_PAC, the processing effect under real light fields was poor, as 
+shown in Fig. 8(a). If LF_PAC was directly combined with six contrast 
+methods for removing highlights, the effect would be poor and the 
+comparison significance would be lost. In Fig. 8(b)–(g), the noise-aware 
+optimization strategy proposed in this paper was used to de-noise the 
+real light field. 
+Fig. 9 was the local amplification comparison of Fig. 8. In the red 
+berry scene, the proposed method could restore the outline of the car in 
+the green frame to the greatest extent. Among the other methods, only 
+Shen and Shen had the same effect as us, and the rest had poor effects. In 
+the red frame, only the proposed method correctly restored the contour 
+of the berry and the relative depth relationship between the berry and 
+the branch. In the oval window scene, only the proposed method and 
+Akashi could better restore the structure of the two window frames. But 
+Akashi had more noise. In the open window scene, the circle in the green 
+frame was the indoor ceiling light. The proposed method could restore 
+the light in the green frame and the detailed structure of the side of the 
+window to the greatest extent. The red frame was the cross structure of 
+the window; the proposed method and Shen processing effect were the 
+best; the rest of the structure was not clear; or the depth relationship was 
+not correct. In the crown scene, it was obvious that the proposed method 
+had the best effect of restoring highlight. The central view of the light 
+field could not clearly distinguish the letters on the crown. The proposed 
+method strengthened the contrast between the crown and the back­
+ground and made the crown outline more prominent. Thus, the letters 
+could be easily recognized. For the comparison of details in the red and 
+green frames, Shen and the proposed method handled them the best. In 
+summary, the proposed method was robust enough to highlight recovery 
+in real-world noisy scenes and could recover various details of the depth 
+map to the greatest extent. 
+5.3. Scene intensity distribution 
+In addition to the above experiments, light field images could also be 
+used to analyze depth information and intensity distributions recon­
+structed before and after using our method. In general, the highlight 
+pixels would drown out the depth information, resulting in a sudden 
+change in depth. The first four lines in Fig. 10 were from the HCI 
+datasets; five or six lines were captured by the Lytro camera; and the last 
+Fig. 8. Comparison of the real light fields: The first two lines are Lytro scenes and the last two are Illum scenes; (a) LF_PAC; (b) Shen; (c) Shen; (d) Shen; (e) Yoon; (f) 
+Yang; (g) Akashi; (h) Ours. 
+W. Wu et al.                                                                                                                                                                                                                                     
+Optics and Lasers in Engineering 176 (2024) 108079
+9
+two lines were captured by the Illum camera. Fig. 10(b) and (c) were 
+reconstructed depth maps before and after the removal of specular 
+highlight using LF_PAC [36], respectively. The depth map of the high­
+light areas in Fig. 10(c), such as the marked red rectangle, was sharper 
+than the outline of the original depth, correcting the discontinuous 
+depth values and effectively removing scene noise. Similarly, the in­
+tensity distribution of the highlight demonstrated a more concentrated 
+situation. It was noticed that the irregular shape and high intensity of the 
+highlight distribution in Fig. 10(d). However, after using the proposed 
+method, the detected highlight peaks easily became flat and were 
+consistent with the surrounding environment in Fig. 10(e). 
+In the literature review, the recently proposed work [28] used the 
+similar idea to remove specular highlight. Here, we used the HCI data­
+sets with true depth maps for the first four rows in Fig. 10 for compar­
+ison. As shown in Table 3, we compared the percentages of MSE, PSNR, 
+and SSIM improvement based on the depth reconstruction of the original 
+image with the proposed method and [28]. We took the mean of var­
+iance=0.1, 0.15, 0.2, 0.25, and 0.3 for the noisy scene. Because the TV 
+optimization model of [28] was designed to de-noise the window pixels 
+around the highlight, it did not deal with the noise present in the 
+non-highlight regions. And our noise-aware optimization was designed 
+for the whole scene. Therefore, the proposed method had better per­
+formance in improving the performance of MSE. Moreover, with the 
+increase in noise, the proposed method still maintained a certain per­
+formance improvement in the three quantitative metrics. 
+5.4. Prior mask 
+The prior mask should contain the highlight regions of interest in the 
+specular reflection component Is′(p). The center view and prior mask of 
+the light field scene were shown in Fig. 11. The first row was the syn­
+thetic light fields, and the second row was the real light fields. The red 
+berry and the oval window were captured by Lytro, and the open win­
+dows and the crown were captured by Illum. 
+For Vinyl, the mask should include the horizontal and vertical poles 
+of the record player, as well as the sides. For Pens, the mask should 
+include the metal sheet of the pencil and the highlight on the side of the 
+pen holder. For Kitchen, the mask should include the metal rod and base 
+side of the coffee maker, as well as the glass shade of the blender. For 
+Museum, the mask should include the overhead light area of the two 
+display cases. In the red berry scene, the mask should include the entire 
+berry branch area. In the red berry scene, the mask should include the 
+entire berry branch area. In the oval window scene, the mask should 
+include the entire window area. In the open window scene, the mask 
+should include two specular reflection areas on the glass window. In the 
+crown scene, the mask should include the area where the crown had 
+diamonds. 
+In the LF_MDR phase, the prior mask needed to contain at least the 
+highlight regions of our interest in the specular reflection component 
+Is′(p). If the segmentation threshold was too small, it could not effec­
+tively remove the highlight from the center view Ic(s,t); If the segmen­
+tation threshold was too large, an incorrect operation might be 
+performed on the non-highlighted area of Ic(s, t). Therefore, only a 
+moderate threshold selection could obtain the highlight recovery image 
+I3. Then, we could accurately reconstruct the depth information of the 
+multiple perspectives after the removal of the highlight to obtain the 
+final depth map. 
+5.5. Limitations and future work 
+The proposed method performs well in anti-noise and highlight re­
+covery but still cannot deal with large areas of high reflection. At pre­
+sent, the scene prior is required by manually splitting the highlight area. 
+In the future, the structure of the light-field camera should be improved 
+to expand its baseline and reduce its occlusion effect to handle large 
+bright spots with huge occlusion. At the same time, adaptive segmen­
+tation algorithms should be developed to replace manual segmentation. 
+6. Conclusion 
+In this paper, we propose a method of specular highlight removal 
+based on DRM and scene prior. Because the traditional DRM of removing 
+highlight can cause black color blocks and background color distortions. 
+Therefore, we use the scene prior and the modified Poisson mixing 
+Fig. 9. The local amplification comparison of Fig. 8; The first two lines are Lytro scenes and the last two are Illum scenes; (a) The center view; (b) LF_PAC; (c) Shen; 
+(d) Shen; (e) Shen; (f) Yoon; (g) Yang; (h) Akashi; (i) Ours. 
+W. Wu et al.                                                                                                                                                                                                                                     
+Optics and Lasers in Engineering 176 (2024) 108079
+10
+method to correct the diffuse reflection component. The noise-aware 
+optimization strategy is used to remove the scene noise of the light 
+field, and the details of the light field are preserved to the maximum 
+extent. The experimental results show that state-of-the-art performance 
+is achieved in terms of depth measurement accuracy and calculation 
+speed. 
+CRediT authorship contribution statement 
+Wei Wu: Investigation, Methodology. Longxu Jin: Investigation, 
+Methodology. Biao Qi: Validation. Guoning Li: Investigation, Super­
+vision. Jin Li: Conceptualization, Supervision. 
+Fig. 10. Depth reconstruction and scene intensity distribution of the light field image; (a) The center view; (b) LF_PAC; (c) Ours; (d) and (e) are the brightness 
+distribution of the image in the red rectangular frame of (a) before and after the highlight removal. 
+Table 3 
+The Improvement of Quantitative Evaluation (%) [28].  
+(Ours clean means clean light field; Ours noisy means noisy light field, variance=0.1, 0.15, 0.2, 0.25, 0.3; Red = best). 
+W. Wu et al.                                                                                                                                                                                                                                     
+Optics and Lasers in Engineering 176 (2024) 108079
+11
+Declaration of competing interest 
+The authors declare that they have no known competing financial 
+interests or personal relationships that could have appeared to influence 
+the work reported in this paper. 
+Data availability 
+Data will be made available on request. 
+Acknowledgments 
+Jin Li would like to thank National Natural Science Fund for Excel­
+lent Young Scientists Fund Program (Overseas) and the Qianjiang 
+Distinguished Researcher Program. 
+References 
+[1] Zhang B, Zhao H, Si M, Cui W, Zhou Y, Fu S, Wang H. RC-Net: a region-level 
+context network for hyperreflective dots segmentation in retinal OCT images. Opt 
+Lasers Eng 2023;172:107872. https://doi.org/10.1016/j.optlaseng.2023.107872. 
+[2] Li J, Smithwick Q, Chu D. Holobricks: modular coarse integral holographic 
+displays. Light Sci Appl 2022;11(1):57. https://doi.org/10.1038/s41377-022- 
+00771-2. 
+[3] He Z, Zhou P, Zhu J, Zhang J. Improved shape-from-focus reconstruction for high 
+dynamic range freedom surface. Opt Lasers Eng 2023;170:107784. https://doi. 
+org/10.1016/j.optlaseng.2023.107784. 
+[4] Chen X, Zhong S, Hou Y, Cao R, Wang W, Li D, Dai Q, Kim D, Xi P. Superresolution 
+structured illumination microscopy reconstruction algorithms: a review. Light Sci 
+Appl 2023;12:172. https://doi.org/10.1038/s41377-023-01204-4. 
+[5] Li J, Smithwick Q, Chu D. Bandwidth utilization improvement methods of Coarse 
+Integral Holographic video displays. Digital holography and three-dimensional 
+imaging. Optica Publishing Group, DTh3D-6; 2018. https://doi.org/10.1364/ 
+DH.2018.DTh3D.6. 
+[6] Li Y, Li N, Wang D, Chu F, Lee S, Zheng Y, Wang Q. Tunable liquid crystal grating 
+based holographic 3D display system with wide viewing angle and large size. Light 
+Sci Appl 2022;11:188. https://doi.org/10.1038/s41377-022-00880-y. 
+[7] Lv S, Qian K. Modeling the measurement precision of Fringe Projection 
+Profilometry. Light Sci Appl 2023;12:257. https://doi.org/10.1038/s41377-023- 
+01294-0. 
+[8] Nayar S, Fang X, Boult T. Separation of reflection components using color and 
+polarization. Int J Comput Vis 1997;21(3):163–86. https://doi.org/10.1023/A: 
+1007937815113. 
+[9] Liu G, Liu X, Feng Q. 3D shape measurement of objects with high dynamic range of 
+surface reflectivity. Appl Opt 2011;50(23):4557–65. https://doi.org/10.1364/ 
+AO.50.004557. 
+[10] Peng Y, Ganesh A, Wright J, Xu W, Ma Y. RASL: robust alignment by sparse and 
+low-rank decomposition for linearly correlated images. IEEE Trans Pattern Anal 
+Mach Intell 2012;34(11):2233–46. https://doi.org/10.1109/TPAMI.2011.282. 
+[11] Sinha S, Kopf J, Goesele M, Scharstein D, Szeliski R. Image-based rendering for 
+scenes with reflections. ACM Trans Graph 2012;31(4):1–10. https://doi.org/ 
+10.1145/2185520.2185596. 
+[12] Guo X, Cao X, Ma Y. Robust separation of reflection from multiple images. In: 
+Proceedings of the conference on computer vision and pattern recognition (CVPR); 
+2014. https://doi.org/10.1109/CVPR.2014.281. 
+[13] Kobayashi N, Okabe T. Separating reflection components in images under 
+multispectral and multidirectional light sources. In: Proceedings of the 
+international conference on pattern recognition (ICPR); 2016. https://doi.org/ 
+10.1109/ICPR.2016.7900129. 
+[14] Wang F, Ainouz S, Petitjean C, Bensrhair A. Specularity removal: a global energy 
+minimization approach based on polarization imaging. Comput Vis Image Underst 
+2017;158:31–9. https://doi.org/10.1016/j.cviu.2017.03.003. 
+[15] Klinker G, Shafer S, Kanade T. The measurement of highlights in color images. Int J 
+Comput Vis 1988;2(1):7–32. https://doi.org/10.1007/BF00836279. 
+[16] Bajcsy R, Lee S, Leonardis A. Detection of diffuse and specular interface reflections 
+and inter-reflections by color image segmentation. Int J Comput Vis 1996;17(3): 
+241–72. https://doi.org/10.1007/BF00128233. 
+[17] Tan R, Ikeuchi K. Separating reflection components of textured surfaces using a 
+single image. IEEE Trans Pattern Anal Mach Intell 2005;27(2):178–93. https://doi. 
+org/10.1109/TPAMI.2005.36. 
+[18] Yang Q, Wang S, Ahuja N. Real-time specular highlight removal using bilateral 
+filtering. In: Proceedings of the European conference on computer vision (ECCV); 
+2010. https://doi.org/10.1007/978-3-642-15561-1_7. 
+[19] Yoon K, Choi Y, Kweon I. Fast separation of reflection components using a 
+specularity-invariant image representation. In: Proceedings of the international 
+conference on image processing (ICIP); 2006. https://doi.org/10.1109/ 
+ICIP.2006.312650. 
+[20] Shen H, Zhang H, Shao S, Xin J. Chromaticity-based separation of reflection 
+components in a single image. Pattern Recognit 2008;41(8):2461–9. https://doi. 
+org/10.1016/j.patcog.2008.01.026. 
+[21] Kim H, Jin H, Hadap S, Kweon I. Specular reflection separation using dark channel 
+prior. In: Proceedings of the conference on computer vision and pattern recognition 
+(CVPR); 2013. https://doi.org/10.1109/CVPR.2013.192. 
+[22] Akashi Y, Okatani T. Separation of reflection components by sparse non-negative 
+matrix factorization. Comput Vis Image Underst 2016;146:77–85. https://doi.org/ 
+10.1016/j.cviu.2015.09.001. 
+[23] Son M, Lee Y, Chang H. Toward specular removal from natural images based on 
+statistical reflection models. IEEE Trans Image Process 2020;29:4204–18. https:// 
+doi.org/10.1109/TIP.2020.2967857. 
+[24] ElMasry G, Gou P, Al-Rejaie S. Effectiveness of specularity removal from 
+hyperspectral images on the quality of spectral signatures of food products. J Food 
+Eng 2021;289:110148. https://doi.org/10.1016/j.jfoodeng.2020.110148. 
+[25] Tao M, Hadap S, Malik J, Ramamoorthi R. Depth from combining defocus and 
+correspondence using light-field cameras. In: Proceedings of the IEEE international 
+conference on computer vision (ICCV); 2013. https://doi.org/10.1109/ 
+ICCV.2013.89. 
+[26] Tao M, Su J, Wang T, Malik J, Ramamoorthi R. Depth estimation and specular 
+removal for glossy surfaces using point and line consistency with light-field 
+cameras. IEEE Trans Pattern Anal Mach Intell 2015;38(6):1155–69. https://doi. 
+org/10.1109/TPAMI.2015.2477811. 
+[27] Wang H, Xu C, Wang X, Zhang Y, Peng B. Light field imaging based accurate image 
+specular highlight removal. PLoS ONE 2016;11(6):e0156173. https://doi.org/ 
+10.1371/journal.pone.0156173. 
+[28] Feng W, Li X, Cheng X, Wang H, Xiong Z, Zhai Z. Specular highlight removal of 
+light field based on dichromatic reflection and total variation optimizations. Opt 
+Lasers Eng 2022;151:106939. https://doi.org/10.1016/j.optlaseng.2021.106939. 
+[29] Alperovich A, Johannsen O, Strecke M, Goldluecke B. Light field intrinsics with a 
+deep encoder-decoder network. In: Proceedings of the conference on computer 
+vision and pattern recognition (CVPR); 2018. https://doi.org/10.1109/ 
+CVPR.2018.00953. 
+[30] Zhou P, Kong L, Sun X, Xu M. Three-dimensional measurement of specular surfaces 
+based on the light field. IEEE Photonics J 2020;12(5):6901613. https://doi.org/ 
+10.1109/JPHOT.2020.3022923. 
+[31] Honauer K, Johannsen O, Kondermann D, Goldluecke B. A dataset and evaluation 
+methodology for depth estimation on 4D light fields. In: Proceedings of the 13th 
+Asian conference on computer vision (ACCV); 2016. https://doi.org/10.1007/978- 
+3-319-54187-7_2. 
+[32] Li N, Ye J, Ji Y, Ling H, Yu J. Saliency detection on light field. In: Proceedings of 
+the conference on computer vision and pattern recognition (CVPR); 2014. https:// 
+doi.org/10.1109/CVPR.2014.359. 
+[33] Wang T, Zhu J, Hiroaki E, Chandraker M, Efros A, Ramamoorthi R. A 4D light-field 
+dataset and CNN architectures for material recognition. In: Proceedings of the 
+European conference on computer vision (ECCV); 2016. https://doi.org/10.1007/ 
+978-3-319-46487-9_8. 
+Fig. 11. The center view and prior mask of the light field scene: The first row is the synthetic light fields, and the second row is the real light fields; (a) Vinyl; (b) 
+Pens; (c) Kitchen; (d) Museum; (e) The red berry; (f) The oval window; (g) The open window; (h) The crown. 
+W. Wu et al.                                                                                                                                                                                                                                     
+Optics and Lasers in Engineering 176 (2024) 108079
+12
+[34] Kalantari N, Wang T, Ramamoorthi R. Learning-based view synthesis for light field 
+cameras. ACM Trans Graph 2016;35(6):1–10. https://doi.org/10.1145/ 
+2980179.2980251. 
+[35] Dansereau D, Pizarro O, Williams S. Decoding, calibration and rectification for 
+lenselet-based plenoptic cameras. In: Proceedings of the conference on computer 
+vision and pattern recognition (CVPR); 2013. https://doi.org/10.1109/ 
+CVPR.2013.137. 
+[36] Guo Z, Wu J, Chen X, Ma S, Zhu L, Yang P, Xu B. Accurate light field depth 
+estimation using multi-orientation partial angular coherence. IEEE Access 2019;7: 
+169123–32. https://doi.org/10.1109/ACCESS.2019.2954892. 
+[37] Afifi M, Hussain K. MPB: a modified poisson blending technique. Comput Vis 
+Media 2015;1:331–41. https://doi.org/10.1007/s41095-015-0027-z. 
+[38] P´erez P, Gangnet M, Blake A. Poisson image editing. ACM Trans Graph 2003;22(3): 
+313–8. https://doi.org/10.1145/882262.882269. 
+[39] Hosni A, Rhemann C, Bleyer M, Rother C, Gelautz M. Fast cost-volume filtering for 
+visual correspondence and beyond. IEEE Trans Pattern Anal Mach Intell 2012;35 
+(2):504–11. https://doi.org/10.1109/TPAMI.2012.156. 
+[40] Kolmogorov V, Zabin R. What energy functions can be minimized via graph cuts? 
+IEEE Trans Pattern Anal Mach Intell 2004;26(2):147–59. https://doi.org/10.1109/ 
+TPAMI.2004.1262177. 
+[41] Ma Z, He K, Wei Y, Sun J, Wu E. Constant time weighted median filtering for stereo 
+matching and beyond. In: Proceedings of the IEEE international conference on 
+computer vision (ICCV); 2013. https://doi.org/10.1109/ICCV.2013.13. 
+[42] Chan D, Buisman H, Theobalt C, Thrun S. A noise-aware filter for real-time depth 
+upsampling. In: Proceedings of the workshop on multi-camera and multi-modal 
+sensor fusion algorithms and applications-M2SFA2; 2008. 
+[43] Shen H, Cai Q. Simple and efficient method for specularity removal in an image. 
+Appl Opt 2009;48(14):2711–9. https://doi.org/10.1364/ao.48.002711. 
+[44] Shen H, Zhang Z. Real-time highlight removal using intensity ratio. Appl Opt 2013; 
+52(19):4483–93. https://doi.org/10.1364/AO.52.004483. 
+W. Wu et al.                                                                                                                                                                                                                                     

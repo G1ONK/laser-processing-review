@@ -1,0 +1,171 @@
+                                                                  Optics & Laser Technology 192 (2025) 113960
+
+
+                                                                    Contents lists available at ScienceDirect
+
+
+                                                             Optics and Laser Technology
+                                                         journal homepage: www.elsevier.com/locate/optlastec
+
+
+Full length article
+
+Low-damage precision slicing of SiC by simultaneous dual-beam
+laser-driven crack expansion of silicon carbide
+Xiaozhu Xie a,b , Hao Xiong b , Kaijun Lv b, Ziyu He b, Hao Zeng b , Yajun Huang a,b,*
+a
+    Department of Experiment Teaching, Guangdong University of Technology, Guangzhou, Guangdong 510006, China
+b
+    Laser Micro/Nano Processing Lab, School of Electromechanical Engineering, Guangdong University of Technology, Guangzhou, Guangdong 510006, China
+
+
+
+
+A R T I C L E I N F O                                      A B S T R A C T
+
+Keywords:                                                  Silicon carbide (SiC) is a pivotal substrate material for high-power electronics due to its superior thermal and
+Laser slicing                                              mechanical properties, yet achieving low-damage, high-efficiency processing remains challenging. Here, we
+Silicon carbide                                            propose a synchronous dual-beam laser strategy to optimize internal modification in SiC. A numerical model to
+Internal modification
+                                                           simulate the transient temperature field and stress distribution during dual-beam laser interaction within SiC,
+Double beam
+                                                           elucidating the mechanisms of crack propagation and material modification. Experimental results demonstrate
+                                                           that synchronous dual-beam processing significantly enhances crack propagation efficiency compared to con­
+                                                           ventional single-beam asynchronous processing. Specifically, compared to prior studies, the average lateral crack
+                                                           length increases by 88 %, from 162.66 μm to 306.65 μm, and the maximum peel stress is markedly reduced to
+                                                           just 2.738 MPa. This reduction in mechanical stress minimizes subsurface damage, thereby improving the
+                                                           integrity of processed SiC substrates. Our findings offer valuable insights into the interplay between laser pa­
+                                                           rameters and material response, suggesting a potentially scalable strategy for precision laser slicing of SiC wafers
+                                                           with potentially reduced thermal and mechanical defects. Our approach advances the understanding of laser-
+                                                           induced material restructuring in wide-bandgap semiconductors and offers a scalable pathway for industrial
+                                                           applications requiring precision and cost-efficiency.
+
+
+
+
+1. Introduction                                                                                extensively investigated the mechanisms involved in the formation of
+                                                                                               these modified structures. Shimamura et al. [7] employed molecular
+    Silicon Carbide (SiC), a representative of the third-generation semi­                      dynamics simulations to study the mechanism of void formation in
+conductor materials, offers significant advantages for high-power elec­                        crystalline silicon following laser irradiation. They found that voids
+tronic devices and high-frequency applications due to its outstanding                          persist even after the recrystallization process ceases, and that a portion
+physical properties [1–3]. In the fabrication of SiC wafers, the ingot                         of the laser-irradiated region remains amorphous at room temperature.
+must undergo a series of precision machining steps, including slicing,                         Currently, lasers are recognized as a crucial tool for the delamination of
+grinding, polishing, and cleaning, to meet the surface quality and geo­                        SiC wafers. To enhance delamination effectiveness, researchers have
+metric accuracy requirements necessary for semiconductor device                                developed various laser processing techniques and auxiliary delamina­
+manufacturing [4]. Wire sawing technology remains the predominant                              tion methods. Kim et al. [8] employed a dual-pulse femtosecond laser
+process for cutting SiC ingots due to its maturity and cost-effectiveness                      with a wavelength of 780 nm and a pulse duration of 220 fs to induce
+[5]. However, the exceptionally high Mohs hardness of SiC (9.5) pre­                           slicing, successfully delaminating 4H-SiC. Subsequently, Swoboda et al.
+sents technical challenges, such as low processing efficiency, high ma­                        [9] proposed a COLD SPLIT process, which achieves the successful
+terial loss rates, and significant mechanical damage to the wafer surface                      delamination of single-crystal SiC wafers. This method reportedly yields
+during wire sawing. These issues pose potential threats to the stability                       50 % more wafers than state-of-the-art wire sawing technology. Han
+and reliability of subsequent device performance [6].                                          et al. [10] utilized an infrared picosecond laser with a wavelength to
+    Laser slicing is a technique that utilizes laser-induced internal ma­                      successfully delaminate 500 μm-thick 4H-SiC wafers while investigating
+terial modification to achieve low-damage separation of materials                              the effects of etching rate and interval on the tensile stress during
+through the formation of modified structures. Researchers have                                 delamination. Geng et al. [11] combined femtosecond laser irradiation
+
+
+    * Corresponding author at: Department of Experiment Teaching, Guangdong University of Technology, Guangzhou, Guangdong 510006, China.
+      E-mail address: yajunhuang@gdut.edu.cn (Y. Huang).
+
+https://doi.org/10.1016/j.optlastec.2025.113960
+Received 24 April 2025; Received in revised form 8 July 2025; Accepted 16 September 2025
+Available online 22 September 2025
+0030-3992/© 2025 Elsevier Ltd. All rights are reserved, including those for text and data mining, AI training, and similar technologies.
+X. Xie et al.                                                                                                        Optics and Laser Technology 192 (2025) 113960
+
+
+with bandgap-selective photoelectrochemical (PEC) etching to analyze              modulation by the SLM, the beam is reflected into a 4f system. Finally,
+the surface properties after both mechanical and PEC delamination.                the beam is focused through a 50X objective lens (PAL-50-NIR-HR-
+During the PEC etching process, photogenerated holes selectively                  LC00), with a numerical aperture of 0.67. The sample is placed on a
+oxidize and corrode the damaged layer with the assistance of the HF               stepper motor-driven X/Y motion platform. The dual-beam laser mod­
+solution, preserving the upper and lower pristine 4H-SiC regions. Wang            ulation is achieved using a liquid crystal silicon-based reflective spatial
+et al. [12] studied the influence of surface pretreatment on the ultrafast        light modulator (X10468) manufactured by Hamamatsu. In this paper,
+laser cutting of 4H-SiC wafers, using an infrared femtosecond laser with          two laser processing modes will be used: (1) dual-beam parallel pro­
+a wavelength of 1030 nm and a pulse width of 500 fs to separate 1 mm-             cessing is defined as synchronous processing (Fig. 1b), and (2) single-
+thick 4H-SiC wafers. Lv et al. [13] found that ultrasonic vibration               beam laser sequential lap scanning processing is defined as asynchro­
+effectively induces crack propagation and reduces delamination diffi­             nous processing (Fig. 1c). In this case, the distance d between the two
+culty after laser treatment of single-crystal SiC. Jiang et al. [14] first        beams is equal to the single-beam lap distance. The laser-modified
+modified the interior of SiC using a picosecond laser and then employed           samples were affixed to a rectangular substrate using cyanoacrylate
+continuous laser irradiation to achieve direct splitting of a 1 cm × 1 cm         adhesive, and the delamination was tested using a universal testing
+× 500 μm SiC wafer without applying of external force.                            machine (Inspekt Table Blue 5 kN).
+    In summary, most current studies on SiC delamination focus pri­                   The modified 4H-SiC samples are observed using an optical micro­
+marily on investigating processing parameters and auxiliary techniques,           scope (CX40M) to gain an overall understanding of the material. For a
+with limited research on enhancing delamination efficiency through                detailed examination of the microstructure of the vertical cross-section
+beam shaping technology. This paper employs a spatial light modulator             and the delamination surface, a field emission scanning electron mi­
+in combination with dual-beam synchronous slicing of 4H-SiC while                 croscope (SU8220) was employed. Raman spectroscopy is utilized to
+utilizing short-pulse scanning nanosecond laser modulation. By inte­              detect changes in the material within the modified region. Additionally,
+grating a thermal conduction model of dual-beam laser interaction                 a confocal microscope (OLS4110) is used to analyze the morphology of
+within silicon carbide, the structural and crack characteristics are              the separation surfaces of the 4H-SiC. Finally, beam quality measure­
+refined, and a thorough analysis of the formation mechanisms during               ments (genetic-eo/4M) were conducted to assess parameters such as
+the modification process is conducted. This approach provides a novel             spot energy distribution and shape.
+methodology for achieving high-quality slicing of silicon carbide.
+                                                                                  2.2. Modulation of dual-beam laser
+2. Experiment methods
+                                                                                      The modulation method simulating a diffraction grating is employed
+2.1. Experiment setup                                                             to generate parallel dual beams. When the laser beam interacts with the
+                                                                                  diffraction grating, it induces corresponding phase changes, thereby
+    The material used in this experiment is a semi-insulating commercial          concentrating the energy of the incident laser at specific energy levels of
+4H-SiC single-crystal polished substrate produced by Shandong Tianyue             the diffracted light. This physical process can be effectively simulated by
+Advanced Technology Materials Co., Ltd. The substrate has a diameter              loading a phase pattern onto the spatial light modulator, emulating the
+of approximately 100 mm (4 in.) and a thickness of 500 μm. Before the             phase modulation behavior of the diffraction grating. This approach
+experiment, the entire wafer was sliced into several rectangular samples,         facilitates the beam-splitting functionality of the diffraction grating.
+each measuring 5 × 5 mm2.                                                             Fig. 2(a) illustrates the principle of light diffraction by a two-
+    Fig. 1(a) illustrates the schematic diagram of the laser processing           dimensional grating. The normal to the grating plane is denoted as N,
+system. The laser emits a Gaussian beam with a wavelength of 532 nm, a            and the incident light approaches from the left side of N. The width of
+pulse duration of 1 ns, a maximum single pulse energy of 60μJ, and a              the grooves is represented by c, which is also referred to as the grating
+pulse repetition rate of 1 kHz. The beam sequentially passes through a            constant or grating period. The angle between the incident light and N is
+beam expander, a half-wave plate, and a polarizing beam splitter. After           defined as the incident angle α, while the angle between the diffracted
+
+
+
+
+       Fig. 1. (a) Schematic diagram of laser processing system; (b) Schematic diagram of synchronous mode; (c) Schematic diagram of Asynchronous mode.
+
+                                                                              2
+X. Xie et al.                                                                                                             Optics and Laser Technology 192 (2025) 113960
+
+
+
+
+Fig. 2. (a) Schematic diagram of the diffraction principle of a two-dimensional blazed grating to light; (b) Two-dimensional grating grayscale image when d = 60 μm;
+(c) Schematic diagram of the principle of a transmissive SLM modulating a diffraction grating; (d) Energy distribution of the double beam.
+
+
+light and N is defined as the diffraction angle β. The relationship be­              shown in Fig. 2(d), and the energy distribution of the double beams is
+tween the diffraction angles for various orders of diffracted light is given         consistent with circularity of above 90 %. The normalized energy dis­
+by:                                                                                  tribution of the double beams along the X-axis shows that the double
+                                                                                     beams are symmetrically distributed along the center.
+c(sinα ± sinβ) = nλ(n = 0, ±1, ±2, ±3, ...)                                (1)
+                                                                                         A power meter was employed to measure the energy W0 of the
+where n is the order of diffraction, and λ is the wavelength of the inci­            incident beam on the spatial light modulator and the total power Wi of
+dent light. Fig. 2(c) simplifies the reflective spatial light modulator and          the modulated dual focal beams after being focused through a Fourier
+presents it as a transmissive device, although the functional effect re­             lens. The energy relationship between the two is presented in Fig. 3(a).
+mains equivalent.                                                                    The results indicate that the total power Wi of the modulated dual beams
+    In the practical application of simulating diffraction gratings with             is approximately equal to the total power W0 of the incident light before
+spatial light modulators (SLMs), the grating constant c can be adjusted to           modulation, with a diffraction efficiency ranging from 65.2 % to 67.8 %.
+control the diffraction angle β and the spacing d between the ± 1                    To calculate the fluctuation deviation of the dual beam energy, the
+diffraction orders. This is closely linked to the placement angle of the             overall standard deviation between the energy of the left and right
+SLM in the optical path, which determines the light’s angle of incidence.            beams and half of the total power is defined as the dual beam energy
+In the realm of laser processing, blazed gratings are commonly used for              deviation σ . The calculation formula is defined as follows:
+dual-focus beam modulation. However, due to the fill − factor gaps of                     √̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅
+SLMs, residual energy remains at the zeroth order. To address this and                      (Wi1 − Wi /2)2 + (Wi2 − Wi /2)2
+                                                                                     σ=                                                                       (2)
+enhance energy efficiency during dual-focus modulation, the duty cycle                                                    2
+of blazed gratings can be altered and a sine-phase overlay introduced.
+                                                                                     Fig. 3(b) shows the statistical energy deviation σ of the modulated dual
+This approach redirects some beam energy to the zeroth order, effec­
+                                                                                     beams under varying inter-beam spacing d and different incident energy
+tively modulating dual-focus beams. As a result, energy efficiency is
+                                                                                     levels W0. The energy deviation of the dual beams remains within the
+significantly improved while maintaining controllable beam intensity.
+                                                                                     range of 0 to 0.2 mW. Within this range, the variation in laser energy has
+The energy distribution of the double beams after beam modulation is
+
+
+
+
+Fig. 3. (a) The total power of the focus beam corresponding to different input power W0; (b) The energy deviation of the modulated beam calculated at different
+input energies W0.
+
+                                                                                 3
+

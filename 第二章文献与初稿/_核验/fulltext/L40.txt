@@ -1,0 +1,1692 @@
+Nanoscale
+rsc.li/nanoscale
+ISSN 2040-3372
+REVIEW ARTICLE 
+Ye Ding, Lijun Yang et al.
+Review of molecular dynamics simulations in laser-based 
+micro/nano-fabrication 
+Volume 16
+Number 46
+14 December 2024
+Pages 21177-21606Nanoscale
+REVIEW
+Cite this: Nanoscale, 2024, 16, 21189
+Received 11th August 2024,
+Accepted 14th September 2024
+DOI: 10.1039/d4nr03305a
+rsc.li/nanoscale
+Review of molecular dynamics simulations in
+laser-based micro/nano-fabrication
+Hao Liu, † Wanda Xie,† Ye Ding,* Ke Chen, Shuiwang Wang, Haodong Huo and
+Lijun Yang*
+Laser technology is integral to the advancement of micro/nano-fabrication. While laser machining offers
+numerous advantages over alternative micro/nano-fabrication techniques, several challenges and bottlenecks continue to impede its large-scale industrial implementation. In response to these constraints, the
+molecular dynamics (MD) method has emerged as a formidable tool for optimizing the process parameters of laser micro/nano-fabrication and investigating alternative laser-based micro/nano-fabrication
+techniques. In this review, the application of MD in laser-based micro/nano-fabrication is comprehensively examined, including numerical simulations of short-pulse, long-pulse, continued laser and hybrid
+laser machining. The corresponding MD simulation schemes for lasers with different pulse widths are outlined. The mechanisms of laser–material interactions across diverse processing scenarios and the complete process of laser-based micro/nano-fabrication are also elucidated. Furthermore, the prevailing challenges in this domain and potential solutions are discussed, with future research directions being charted
+based on current knowledge and technological advancements.
+Introduction
+Preface
+The evolution of modern manufacturing has imposed increasingly stringent demands on microscale and nanoscale fabrication techniques. Consequently, the diversity of micro/nanofabrication methods, the precision of manufacturing, and productivity have advanced rapidly,1 finding widespread applications across diverse sectors including electronics, telecommunications, automotive, information technology (IT), aerospace, and medical devices.2–6 The commonly used micro/
+nano-fabrication methods include electrochemical machining
+(ECM), electrical discharge machining (EDM), conventional
+mechanical machining, and laser beam machining (LBM),
+among others. However, ECM necessitates an extended preparation period, particularly for designing tool electrodes
+required for complex component fabrication. Furthermore,
+maintaining the precision and stability of ECM poses significant challenges.7 Although EDM can machine materials irrespective of their hardness, its application remains restricted to
+conductive parts.8,9 In conventional mechanical machining,
+the shearing interaction between the tool and the workpiece
+results in rapid tool wear,10 while LBM, as a non-contact,
+thermal-based processing method, is applicable to almost all
+materials and offers advantages including a minimal heataffected zone and high processing efficiency.11,12 In fact, when
+the stability and quality of the beam transmission and optical
+system are elevated, LBM achieves superior accuracy compared
+with other micro/nano-fabrication techniques.13 Consequently,
+laser machining has emerged as a premier micro/nano-fabrication method within modern manufacturing.
+However, with the rapid advancement of modern manufacturing, LBM is increasingly insufficient to meet the rigorous
+demands of cutting-edge precision micro/nano-fabrication.
+Despite its advantages of high productivity, rapid processing
+speed, and wide material applicability, LBM remains constrained by its processing parameters and inherent method
+limitations. LBM is hindered by several drawbacks, including
+low energy efficiency,14 heat-affected zones,15 recast layer
+adhesion,16,17 burrs and debris,18 and taper formation,19,20
+which constrain its range of applications.21 To mitigate these
+limitations, numerous researchers have investigated the underlying mechanisms of laser interactions with materials and
+have implemented a variety of strategies to enhance LBM.
+These improvements focus on optimizing equipment, refining
+processing parameters, and innovating machining techniques.
+Moreover, to surmount the intrinsic limitations of LBM and
+address the requirements of specialized applications, researchers have introduced various laser-based hybrid micro/nanofabrication techniques. These innovations aim to broaden the
+†Co-first authors. applicability of laser machining and encompass methods such
+School of Mechatronics Engineering, Harbin Institute of Technology, Harbin,
+Heilongjiang 150001, China. E-mail: dy1992hit@hit.edu.cn, yljtj@hit.edu.cn
+This journal is © The Royal Society of Chemistry 2024 Nanoscale, 2024, 16, 21189–21215 | 21189
+Published on 01 October 2024 Licence and permissionsas laser-assisted cutting (LAC), laser-assisted grinding (LAG),
+water-jet guided laser (WJGL), and laser electrochemical
+machining (LECM).22–25
+Owing to the intricate nature of laser–material interactions,
+characterizing the LBM process at a microscopic scale remains
+a formidable task. Consequently, enhancing LBM techniques
+or elucidating the mechanisms underpinning hybrid micro/
+nano-fabrication methods from the standpoint of laser–
+material interactions is particularly challenging. Fortunately,
+molecular dynamics (MD), originating the hard-sphere
+model,26 operates at the atomic level and aids in the dynamic
+simulation of laser-based machining processes. This technique
+offers an atomic-scale perspective on the microscopic phenomena occurring during laser machining, which are often challenging to observe experimentally.27
+Background and milestones
+Prior to examining the current landscape of MD simulations
+in laser-based micro/nano-fabrication and outlining future
+research trajectories, it is imperative to review the historical
+context of both laser-based micro/nano-fabrication techniques
+and MD simulations. Understanding the significant discoveries and milestones achieved within this domain is essential.
+The pivotal research advancements in laser-based micro/nanofabrication methods and MD techniques are depicted in
+Fig. 1. Research in this field can be broadly categorized into
+three stages. Stage 1 marks the inception of laser technology
+and MD methods, encompassing the origins of laser technology and the introduction of MD techniques. Stage 2 encompasses the application of MD simulations to laser-based
+micro/nano-fabrication techniques, subdivided into MD simulations of short-pulse laser machining and those of long-pulse
+and hybrid laser machining processes. It is noteworthy that
+since the turn of the 21st century, MD has seen widespread
+application in computer simulations of laser-based micro/
+nano-fabrication techniques, leading to remarkable breakthroughs in this domain. For instance, the integration of the
+two-temperature model (TTM) into the MD led to the development of the TTM-MD method, which is employed for the
+numerical simulation of various short-pulse laser processing
+techniques. Additionally, MD simulations for long-pulse laser
+processing and laser-assisted processing methods have also
+been introduced.
+Review synopsis
+In recent years, extensive research has been undertaken in the
+field of MD simulations of laser-based micro/nano-fabrication.
+The primary research objectives include exploring the interaction mechanisms between lasers and materials, optimizing
+laser machining parameters, elucidating the internal mechanisms of hybrid machining techniques, and providing guidance for the development of novel laser-based micro/nanofabrication methods. We have observed that several review
+articles on MD simulations of laser technology and laser-based
+micro/nano-fabrication have already been published.13,28,29
+However, there is currently a lack of comprehensive reviews on
+MD simulation methods specifically for laser-based micro/
+nano-fabrication technologies. In recent years, the continuous
+advancements in laser-based micro/nano-fabrication technologies and MD methods have ignited significant interest in
+employing MD to study these technologies. This surge in interest has resulted in a substantial body of literature and publications, underscoring the need for a comprehensive review of
+this topic. The primary aim of this review is to serve as a valuable reference for researchers engaged in MD simulations of
+laser-based micro/nano-fabrication technologies, thereby
+establishing a solid foundation for future research efforts. This
+review encompasses several pivotal areas. It begins by tracing
+the development trajectory of laser-based micro/nano-fabrication methods alongside MD simulations. Subsequently, it elucidates the fundamental principles and models that underpin
+MD. This is followed by a comprehensive examination of MD
+simulations as applied to both laser micro/nano-fabrication
+and laser-based hybrid micro/nano-fabrication techniques.
+Finally, the review identifies the current challenges and offers
+forward-looking perspectives on potential future research
+directions in this rapidly evolving field.
+Molecular dynamics simulation
+Principles of MD
+MD simulations amalgamate three core techniques: molecular modelling, computational simulations, and statistical
+mechanics. Rooted in Newtonian mechanics, MD simulations
+are augmented by methods such as density functional theory
+(DFT) and quantum mechanics, thereby bridging microscopic
+simulations with real-world fabrication processes.30,31
+Consider an MD simulation system with N particles, where
+the spatial position of each particle is a function of time r1(t),
+r2(t),..., rN(t), and the velocity is a function of time v1(t),
+v2(t),..., vN(t). The force acting on each particle is specified as
+F1, F2,…, FN. The computational foundation of the simulation
+hinges on the equations of motion derived from Newton’s
+second law:
+Fi ¼ miai ð1Þ
+where m1, m2,…, mN is the mass of each particle, and a1,
+a2,…, aN represents the acceleration of each particle.
+Newton’s equations of motion completely determine the
+classical state of the system at time t. However, obtaining
+numerical solutions to these equations is generally impractical, except in special cases.32 Therefore, to determine the
+motion of particles, namely their final positions ri and velocities vi, finite difference methods are primarily employed
+to integrate the equations of motion. In MD simulations,
+the most commonly used finite difference algorithms
+include the Verlet method and the velocity Verlet
+method.33,34 At present, the velocity Verlet algorithm is the
+most widely utilized method:
+riðt þ ΔtÞ¼ riðtÞ riðt  ΔtÞþ 1
+2
+aiðΔtÞ
+2 ð2Þ
+Review Nanoscale
+21190 | Nanoscale, 2024, 16, 21189–21215 This journal is © The Royal Society of Chemistry 2024viðt þ ΔtÞ¼ viðtÞþ viðtÞΔt þ
+1
+2
+Δt½aiðtÞþ aiðt þ ΔtÞ ð3Þ
+In essence, the magnitude of the force exerted on each particle is predominantly determined by its relative position to
+other particles, representing interatomic interactions. In MD
+simulations, these interactions are modelled using potential
+functions. Different materials necessitate distinct potential
+function parameters or types. In the realm of laser-based
+micro/nano-fabrication techniques, the EAM potential,35
+Tersoff potential36 and Morse potential37 are the most frequently employed. Their respective application ranges and
+characteristics are detailed in Table 1.
+Simulation model of MD
+In the domain of MD simulations for laser machining, the
+Large-scale Atomic/Molecular Massively Parallel Simulator
+Fig. 1 Timeline of the development of laser-based micro/nano-fabrication methods and molecular dynamics.
+Nanoscale Review
+This journal is © The Royal Society of Chemistry 2024 Nanoscale, 2024, 16, 21189–21215 | 21191(LAMMPS),38 which supports a wide range of material states,
+ensembles, and force fields, stands as the most widely adopted
+MD software. Regarding the setup of simulation models, there
+are primarily two approaches to constructing the initial model.
+The first approach involves using the software’s built-in modelling commands. This method is relatively straightforward and
+efficient. However, the built-in tools are generally limited to
+simpler models. For more complex models, other specialized
+tools like Packmol39 and Atomsk40 are necessary. To visualize
+the model and complete the post-processing, OVITO41 and
+VMD42 software is primarily used.
+Given the diversity of laser-based micro/nano-fabrication
+methods, MD simulation models vary accordingly. Hence, a
+comprehensive overview of MD models for laser machining is
+essential. Table 2 showcases the classic MD models derived
+from diverse machining methods or simulation techniques,
+encompassing laser machining of nanoparticles, laser ablation
+for investigating laser–material interaction mechanisms, laser
+drilling, and hybrid laser machining. To investigate the interaction mechanisms between laser and material via the laser
+ablation process, researchers have proposed simplified ablation models and Gaussian laser inputs to conserve computational resources and enhance simulation speed. This is in
+addition to employing complete simulation models and actual
+external laser irradiation. For the simulation models of laser
+machining of nanoparticles, they can be categorized into MD
+models for the production of nanoparticles via laser
+irradiation and those for the sintering of nanoparticles. For
+laser hybrid processing, it includes classic models such as
+laser-assisted cutting and laser-assisted grinding.
+MD simulation of short-pulse laser
+machining
+During laser machining, the interaction mechanisms between
+the laser and the material vary significantly with different
+pulse widths. For short-pulse lasers, they possess extremely
+high peak energy and ultra-short pulse widths, which can
+minimize the heat-affected zone during the processing,
+making them suitable for high-precision micro- and nanoscale processing. Consequently, many researchers have conducted extensive studies on the microscopic phenomena
+occurring in short-pulse laser machining.43,44 This section primarily reviews the MD simulation method based on the
+coupled two-temperature model (TTM) and details the numerical simulation processes for short-pulse laser ablation, nanoparticle fabrication, and drilling employing this approach.
+TTM and MD
+When short-pulse lasers interact with materials, the pulse duration is extremely brief—longer than the electron relaxation
+time but shorter than the lattice relaxation time.
+Consequently, the laser energy initially excites the electrons,
+which absorb the photons from the laser pulse. After a certain
+period, these energized electrons interact with the lattice,
+transferring the energy to it. This phenomenon is described by
+the classic two-temperature model.45 In summary, the prevailing TTM employed in laser–material interactions consists primarily of two coupled Fourier heat conduction equations. One
+equation tracks the temperature evolution of the electron subsystem, while the other monitors the temperature changes in
+the lattice subsystem:
+Ce
+@Te
+@t ¼ ∇½  KeTe GðTe  TlÞþ S ð4Þ
+Cl
+@Tl
+@t ¼ ∇ Kl∇Tl ½ þ GðTe  TlÞð5Þ
+where Ce and Cl denote the electron and lattice heat capacities,
+respectively, while Te and Tl represent the temperatures of the
+electrons and lattice. Ke and Kl correspond to the thermal conductivities of the electrons and lattice, respectively. The electron–phonon coupling coefficient G reflects the energy transfer
+capability, with both the lattice heat capacity Cl and the coupling coefficient G being primarily dependent on the material
+subjected to laser irradiation.46 S represents the external laser
+source.
+In subsequent studies, numerous researchers have continually advanced the TTM, enhancing its accuracy and broadening
+its applicability for simulating short-pulse laser irradiation.
+Chen et al.47 developed an axisymmetric TTM using a fourthorder finite difference algorithm to study the thermal response
+of ultrashort pulse laser interactions with metal thin films.
+This model accounted for both electron and lattice relaxation
+times, enhancing the accuracy of the calculations.
+Subsequently, fully quantum mechanical treatments were
+employed to refine the classical TTM.48 This improvement alleviated the model’s limitations at low temperatures and
+extended its applicability to high electron temperatures,
+thereby obtaining crucial photothermal characteristics, including electron heat capacity, electron relaxation time, and electron thermal conductivity. In the semi-classical TTM,49 the
+Table 1 Common potential functions and their characteristics and
+usage range
+Potential
+function name Characteristics Scope of application
+EAM –
+embedded
+atom method
+Taking into account the
+distribution of electron
+clouds around atoms, the
+pairwise interactions in
+metals and metal alloys
+are computed
+Pure metals and a
+variety of alloys
+Tersoff –
+Tersoff 3-body
+potential
+The empirical interatomic
+potential is introduced,
+facilitating three-body
+interactions between
+atoms
+Diamond, graphite,
+silicon, silicon
+carbide
+Morse – Morse
+potential
+Simple pairwise atomic
+potentials are easy to
+compute and highly
+efficient
+Diamond, graphite,
+silicon, silicon
+carbide, metals and
+alloys
+Review Nanoscale
+21192 | Nanoscale, 2024, 16, 21189–21215 This journal is © The Royal Society of Chemistry 2024Table 2 MD simulation models tailored to various laser machining techniques
+Laser types Simulation types Models Materials Potentials Authors
+Short-pulse laser
+machining
+Laser ablation Complete simulation
+model
+Ni3Al EAM Zhang52
+Actual Gaussian
+laser irradiation
+GaAs Tersoff An53
+Simplified ablation
+models
+Ni EAM Zhou54
+Approximately
+Gaussian laser
+Diamond Tersoff Zhao55
+Laser machining of
+nanomaterials
+Laser-induced
+nanoparticle
+synthesis
+TiO2 Buckingham56 Roodbari58
+Water TIP4P57
+Nanoparticle laser
+sintering
+Al EAM Guo59
+Nanoscale Review
+This journal is © The Royal Society of Chemistry 2024 Nanoscale, 2024, 16, 21189–21215 | 21193impact of electron drift has also been incorporated, becoming
+particularly pronounced under higher laser energy densities.
+An electron–lattice coupling term was introduced into the
+TTM by Christensen et al.,
+50 and a model capable of analyzing
+the ablation rate in high laser energy density regions was proposed. By observing the ablation rate under high laser energy
+densities, it was found that the ablation rate increases linearly
+with energy density. In the wake of this discovery, S.L. Sobolev
+et al.51 identified that the parabolic two-temperature model
+(PTTM) was inadequate for describing the interaction between
+ultrashort pulse lasers and gold or silver due to the effects of
+non-thermalized electron gas. Building on the PTTM and
+addressing the temporal and spatial non-locality, they introduced the hyperbolic two-temperature model (HTTM) and the
+non-local two-temperature model (NTTM), which established a
+hierarchical framework for the non-local heat conduction
+equations governing the interactions between electrons and
+the lattice. In recent advancements, a sophisticated approach
+for developing a purely thermal TTM has been introduced.43
+This approach addresses boundary conditions and grid independence, combining various ablation states with the
+maximum lattice temperature estimated under non-ablation
+conditions. It integrates different ablation mechanisms and
+the Kell effect into the TTM, while also incorporating diffusion
+and cooling models. As a result, this method allows for precise
+calculations of electron and lattice temperatures, ablation
+depth, crater diameter, and the dimensions of the thermal
+affected zone.
+However, while the TTM precisely captures the energy transfer mechanisms during a short-pulse laser irradiation of
+materials, it falls short in representing the microscopic processes, including phase transitions and material flow.54 To
+overcome these limitations, numerous researchers have combined TTM with MD to create the TTM-MD model. This model
+incorporates electronic effects into the MD system by using
+overlapping grids between the MD and TTM frameworks. In
+the early stages, Zhigilei et al.64–66 sought to establish the
+relationship between the electronic temperature and lattice
+temperature within each unit cell and to achieve electron–
+lattice equilibrium. They developed a direct coupling method
+for TTM-MD by incorporating velocity equilibration forces into
+the atomic forces. Eqn (1) can be described as:
+miai ¼ Fi þ ξmivi ð6Þ
+where:
+ξ ¼ Xn
+k¼1
+GVnðTe  TlÞ=n
+XN
+i
+mivi
+2 ð7Þ
+Table 2 (Contd.)
+Laser types Simulation types Models Materials Potentials Authors
+Short-pulse laser
+machining
+Laser drilling Ni EAM Zhang60
+Long-pulse laser
+machining and hybrid
+machining
+Long-pulse laser
+machining
+Laser ablation Diamond Tersoff Tian61
+hybrid machining Laser-assisted
+machining
+Diamond Tersoff Liu62
+Laser-assisted
+grinding
+Diamond Tersoff Li63
+GaN
+Review Nanoscale
+21194 | Nanoscale, 2024, 16, 21189–21215 This journal is © The Royal Society of Chemistry 2024where n signifies the count of finite difference integration
+steps within each MD simulation step, and Vn denotes the
+volume of each computational grid cell. The direct coupling
+method links the lattice and electron temperatures via a coupling coefficient. This approach necessitates calculating both
+temperatures at every simulation step, which can substantially
+hinder computational speed, especially in larger systems. To
+increase the computational efficiency of TTM-MD, Duffy
+et al.67,68 employed a Langevin thermostat69 to connect the
+lattice and electron temperatures, thereby implementing the
+Langevin thermostat coupling method. When integrated with
+the Langevin equation, eqn (1) is expressed as:
+miai ¼ Fi þ γmivi þ p
+ffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffi
+kbTeγmi
+Δt
+r
+ð8Þ
+where:
+γ ¼ GVn
+3Nkb
+ð9Þ
+where p denotes a vector characterized by random magnitude
+and direction, while Kb represents the Boltzmann constant.
+Eqn (4), (8) and (9) form the foundation of the TTM-MD
+method utilizing the Langevin thermostat. This methodology
+considers the effects of electron stopping and electron–ion
+interactions, introducing a stochastic force term to represent
+the energy feedback from excited electrons to the lattice
+system. Fig. 2 presents a schematic diagram of the principles
+underlying the direct coupling and Langevin thermostat coupling methods within TTM-MD. In practical simulations, each
+coupling method offers distinct advantages. Researchers often
+employ the direct coupling method to establish the TTM and
+MD connection when dealing with smaller system models.52,70
+Conversely, the Langevin thermostat is preferred for larger
+system models or when electron cooling effects must be considered to maintain the balance between electrons and the
+lattice.54,59
+The introduction of TTM-MD coupling methods has profoundly enhanced the investigation of microscopic processes
+in short and ultrashort pulsed laser machining. By significantly improving the precision of MD simulations, these
+methods enable the observation of intricate microscopic
+phenomena that are often inaccessible in experimental setups
+due to constraints in temporal and spatial resolution. The
+TTM-MD method enables researchers to delve into the intricacies of laser–material interactions, capturing the dynamic
+responses of materials under laser irradiation. This approach
+reveals critical insights into the thermodynamic and kinetic
+Fig. 2 The fundamental principles underlying the two primary coupling methods employed in TTM-MD simulations.
+Nanoscale Review
+This journal is © The Royal Society of Chemistry 2024 Nanoscale, 2024, 16, 21189–21215 | 21195behaviours of the materials. In summary, the TTM-MD
+method has introduced novel perspectives and methodologies
+to the study of short-pulse laser processing. This advancement
+offers expanded possibilities for optimizing machining parameters, designing innovative materials, and exploring novel
+applications.
+TTM-MD simulation of laser ablation of different materials
+Short-pulse laser ablation finds extensive applications in the
+production of nanoparticles, micro/nano-fabrication, and
+surface modification.71,72 The interaction mechanisms
+between short-pulse lasers and materials are inherently
+complex, with varying responses observed across different
+materials to laser irradiation. Thus, elucidating the interaction
+mechanisms between the materials and short-pulse laser is
+crucial in the exploration of laser ablation processes. The
+TTM-MD method effectively analyses material ablation mechanisms during laser irradiation. This section offers a detailed
+overview of the interaction mechanisms between lasers and
+various materials, including pure metals, alloys, and nonmetals, by examining the distinct ablation behaviours
+observed in each case during laser ablation.
+In pure metallic materials, the process of short-pulse laser
+ablation is predominantly governed by the intrinsic electron–
+phonon coupling effects of the material. The initial application of MD simulations in the study of short-pulse laser ablation dates back to investigations of the ablation process in
+nickel.73 Leveraging MD simulations, researchers were able to
+fully observe the formation of plasma plumes from ablated
+materials. Additionally, increasing the laser energy density
+resulted in an enhanced ablation rate. Nevertheless, this
+research primarily focuses on the velocity of the plasma plume
+and the effects of laser fluence. It does not offer a comprehensive account of the material removal mechanisms involved in
+the laser ablation of nickel targets. Subsequently, Zhigilei
+et al.66 utilized the TTM-MD approach to model the shortpulse laser ablation process of nickel, distinguishing three key
+stages of material removal: the melting and resolidification of
+the surface layer, photomechanical spallation, and the
+decomposition of the overheated surface layer, known as
+phase explosion. Moreover, the TTM-MD method with
+Langevin thermostat coupling has been employed to explore
+the short-pulse laser ablation process of nickel.54 As depicted
+in Fig. 3(a–d), when the laser fluence reaches the ablation
+threshold of 0.35 J cm−2
+, numerous voids develop within the
+Ni target material. Initially, these voids collapse due to
+inadequate tensile stress. However, as the laser fluence
+increases, the tensile stress becomes sufficient to expand the
+Fig. 3 The mechanisms of material ablation in metal targets subjected to short-pulse laser irradiation: (a and b) the complete irradiation process of
+Ni targets under varying laser fluences; (c) the snapshots at 80 ps for Ni targets under differing energy densities; (d) the atomic number derived from
+TTM-MD simulations and the ideal gas law;54 (e–g) the single-pulse laser ablation of Al targets at energy densities of 0.2, 0.5, and 2.0 J cm−2
+;
+75 (h–j)
+the dual-pulse laser ablation of Al targets with pulse delays set at 0, 50, and 100 ps;78 (k and l) the comparison of experimental and theoretical analyses for Au targets irradiated at energy densities of 2.80 and 0.45 J cm−2
+.
+79
+Review Nanoscale
+21196 | Nanoscale, 2024, 16, 21189–21215 This journal is © The Royal Society of Chemistry 2024voids further, transitioning the material’s ablation state from
+melting to fragmentation. With further increases in laser
+fluence, the formation of numerous dispersed atomic clusters
+is observed. At an energy density of 0.55 J cm−2
+, the presence
+of vaporization is evident from the atomic number, indicating
+a transition from fragmentation to phase explosion.
+The short-pulse laser ablation process of aluminum (Al)
+targets has garnered significant interest. Fig. 4 displays the
+temperature–pressure (T–P) phase diagram of Al,74 offering
+valuable insights for simulating ablation processes frequently
+encountering unstable phase transition states. Following this,
+Povarnitsyn et al.75 employed hydrodynamic (HD) modelling,
+which relies on equations of state (EOS) validated by experimental data across a spectrum of thermodynamic parameters,76 alongside the TTM-MD method, to simulate the femtosecond laser ablation of Al blocks under laser fluence from
+0.1 to 20 J cm−2
+. Fig. 3(e–g) illustrates that with increasing
+laser fluence, the molten layer depth progresses from partial
+surface melting to an ablation depth of approximately
+80–100 nm. Comparative analysis with experimental
+results,76,77 excluding the residual pressure work of the plume
+in the actual process, reveals that the ablation depths predicted by both modelling methods closely align with the
+experimental values, thereby validating the accuracy of the
+simulations. Fig. 3(h–j) presents an analysis of the doublepulse laser ablation of Al targets using these two simulation
+methods.78 Researchers identified two critical processes in
+double-pulse ablation: (1) with increased pulse delay, the
+newly generated plume induces a recoil flux, resulting in a
+reduction in the depth of the ablation crater, and (2) during a
+pulse delay of 0–200 ps, the electron temperature rises by two
+to three times due to the pulse’s reheating effect.
+Fig. 3(k and l) illustrates the comprehensive observation of
+the entire short-pulse laser ablation process of Au targets.79
+The application of the CSMUP technique to measure the
+single-pulse femtosecond laser ablation process, alongside
+comparisons with the 3D-TTM-MD method, reveals that at
+lower laser energy densities (0.45 J cm−2
+), material removal in
+Au targets predominantly occurs through photomechanical
+spallation. In contrast, at higher laser energy densities (2.80 J
+cm−2
+), phase explosion becomes the principal mechanism of
+material removal. Notably, at varying laser fluences, the
+dimensions of the dark zones produced through both experimental and simulation approaches are d1 = 40.8 μm (d2 =
+27.5 nm) and d3 = 25.6 μm (d4 = 17.0 nm), respectively. The
+striking consistency of the size ratios, d1/d3 and d2/d4, underscores the high level of correlation between the simulation
+results and experimental observations.
+Alloys
+The ablation of alloy materials presents a higher degree of
+complexity, attributed to the disparate absorption and thermal
+conductivity properties of their constituent elements when
+exposed to laser irradiation. This can lead to the emergence of
+multiphase phenomena during the ablation process. Utilizing
+the TTM-MD method facilitates a deeper investigation into
+this intricate process, elucidating the specific contributions
+and roles of various elements in the ablation dynamics. As
+shown in Fig. 5(a), Zhang et al.52 conducted a detailed study
+on the material properties and ablation mechanisms of Ni3Al
+superalloys under laser irradiation. When the laser fluence is
+controlled at 100 J m−2
+, a uniform melting phenomenon is
+observed at a material depth of 40 nm. At a laser fluence of
+400 J m−2
+, the phenomenon of photomechanical spallation
+emerges, characterized by two primary stages: (1) the nucleation and growth of voids and (2) the ejection of substantial
+liquid layers. Conversely, when the laser fluence increases to
+1300 J m−2
+, the material temperature soars to 8065 K, with a
+melting depth reaching 60 nm. Under these conditions, the
+photomechanical spallation process is absent due to the Ni3Al
+overheating beyond its thermodynamic stability limit, resulting
+in a phase explosion. Notably, within the droplets formed in
+the material ablation zone, the proportion of Al atoms is
+reduced compared with that in the solid compound. This
+phenomenon arises because Al atoms are preferentially
+ablated over Ni atoms under high laser energy densities.80
+Other researchers have also developed a keen interest in Al–Ni
+compounds.81,82 Their studies reveal that standard ablation
+behaviour occurs at low laser fluence just above the ablation
+threshold. However, as the laser energy density continues to
+increase, the ablation mechanism transitions from phase
+explosion to vaporization.
+Moreover, the metallic glass Cu–Zr alloys have garnered
+considerable interest among researchers due to their remarkable corrosion resistance and wear property.83,84 This interest
+particularly focuses on understanding their interaction characteristics with lasers. The TTM-MD method has been applied to
+simulate the laser ablation of Cu50Zr50 alloys under various
+laser pulse energy densities and pulse widths.85 Energy densities of 80, 82, 84, 90, 100, and 160 J cm−2 were used for ablating the Cu50Zr50 alloy. With increasing laser fluence, the target
+material successively exhibits phenomena such as melting,
+cavitation, spallation, material ejection, and phase explosion.
+In addition, it was observed that varying the laser pulse width
+had minimal impact on the fundamental ablation mechanisms, but did induce notable structural changes during the
+process. Furthermore, Iabbaden et al.86 investigated the structural transformations of Cu50Zr50 alloy subjected to shortFig. 4 The T–P phase diagram of Al (arrows and numerical labels delineate the simulated trajectories used to ascertain the coexistence lines).74
+Nanoscale Review
+This journal is © The Royal Society of Chemistry 2024 Nanoscale, 2024, 16, 21189–21215 | 21197pulse laser ablation. As depicted in Fig. 5(b and c), the deposition of laser energy onto the surface of the material induced
+rapid melting. Subsequently, voids and bubbles emerged and
+expanded within the material over time, facilitating ablation.
+In the deeper layers, a martensitic transformation was
+observed. Moreover, extensive studies have been conducted on
+the short-pulse laser ablation of Cu–Zr metallic glasses
+(CuxZr1−x(x = 0.33,0.50,0.67)) and crystalline CuZr2 with the
+C11b (MoSi2) structure.87 These studies reveal that, owing to
+the effects of electron–phonon coupling, crystalline CuZr2 exhibits a slightly elevated ablation threshold. Furthermore, at
+equivalent laser energy densities, the melting depth is shallower compared with other samples, and the resultant heataffected zone is smaller.
+Non-metallic materials
+In the case of non-metallic materials, their distinct electronic
+structures compared with metals lead to differences in the
+simulation of laser ablation processes. For instance, in the
+widely used semiconductor silicon, laser ablation induces the
+excitation of numerous electrons in the valence band of singlecrystal silicon, a phenomenon referred to as photoionization.88
+To ensure the precision of simulations, the energy absorption
+process during the transient interaction of ultrashort laser
+pulses with silicon should incorporate photoionization effects
+within the framework of the conventional TTM.89,90 Research
+indicates that the numerical simulations of the femtosecond
+laser ablation of silicon, which utilize the TTM incorporating
+photoionization effects, yield ablation thresholds that exhibit a
+higher degree of concordance with experimental findings.91
+Subsequently, Liu et al.92 applied the TTM-MD method,
+enhanced with the photoionization equation, to the numerical
+simulation of picosecond laser ablation in single-crystal
+silicon. Fig. 6(a and b) depicts the ablation characteristics of
+the silicon target across varying laser energy densities. When
+the laser energy density is 0.2 J cm−2
+, the surface layer of the
+silicon begins to melt. As the laser energy density increases to
+0.39 J cm−2
+, silicon atoms gradually detach from the liquid
+surface, marking the laser ablation threshold. The experimentally measured ablation threshold is 0.407 J cm−2
+, with an
+error of only 4.18%. At a higher energy density of 0.92 J cm−2
+,
+the formation of numerous bubbles and voids within the
+liquid silicon occurs; under sufficient internal stress, these
+bubbles can penetrate the entire region, leading to material
+spallation. When the laser energy density further increases to
+the phase explosion threshold of 1.53 J cm−2
+, the overheated
+Fig. 5 The mechanisms of material ablation in alloys subjected to short-pulse laser irradiation: (a–c) the irradiation processes of Ni3Al under shortpulse laser irradiation at varying energy densities of 100, 400, and 1300 J m−2
+;
+52 (b) the transformation of Cu–Zr alloy under short-pulse laser
+irradiation, highlighting the development of novel crystalline phase structures in the magnified view; (c) the deformation gradient along the x-direction during the laser irradiation process of the Cu–Zr alloy.86
+Review Nanoscale
+21198 | Nanoscale, 2024, 16, 21189–21215 This journal is © The Royal Society of Chemistry 2024liquid rapidly transforms into a mixture of bubbles and droplets and ejects.
+In addition to silicon, gallium arsenide (GaAs) represents a
+new generation of semiconductor materials and is extensively
+utilized in optoelectronic devices.93,94 To investigate the
+material ablation characteristics of GaAs during pulsed laser
+irradiation, three-dimensional TTM-MD simulations have been
+employed.53 Fig. 6(c) illustrates the sequence of surface
+melting, vaporization, phase explosion, and edge formation
+occurring at a laser fluence of 50 mJ cm−2
+. Initially, the
+surface material rapidly expands and ejects within 3–5 ps,
+leading to the gradual formation of an ablation plume. By
+approximately 10 ps, numerous atoms are expelled from the
+surface. Material removal occurs through the detachment of
+many isolated atoms and small clusters, signifying mechanisms of intense evaporation and explosive decomposition.
+Following the cessation of laser irradiation, a corona-like edge
+becomes visible around the ablated region, attributed to the
+flow of molten material before resolidification. Consequently,
+at elevated laser fluence, the primary mechanism of material
+removal is phase explosion.
+Furthermore, among non-metallic materials, diamond’s
+unique properties establish it as a high-performance semiconductor substrate.95 In order to investigate the laser ablation
+characteristics of diamond, Zhao et al.55 employed MD simulations to examine the impact of femtosecond laser ablation
+Fig. 6 The mechanisms of material removal in non-metals subjected to short-pulse laser irradiation: (a and b) the principles governing short-pulse
+laser ablation of silicon;92 (c) the complete process of GaAs ablation at an energy density of 50 J cm−2
+;
+53 (d and e) the comparative analysis of simulated versus actual dislocation formation in diamond under short-pulse laser ablation; (f) the dislocation formation observed at varying laser energy
+densities; (g) the lattice morphology characteristic of dislocation sites.55
+Nanoscale Review
+This journal is © The Royal Society of Chemistry 2024 Nanoscale, 2024, 16, 21189–21215 | 21199on its internal structure. As depicted in Fig. 6(d–g), following
+laser irradiation, carbon atoms undergo thermal vibrations,
+leading to their displacement from normal lattice sites and
+resulting in the rupture of interatomic bonds. This process
+gives rise to the formation of allotropes and dislocations.
+Fig. 6(f ) illustrates various dislocation types: the blue lines
+indicate 1/2〈110〉 type dislocations, the green lines denote 1/6
+〈112〉 type dislocations, and the red lines signify other dislocation types. Notably, the extent of the dislocation regions
+expands as the laser energy density increases. Beyond singlecrystal diamond, the laser ablation of polycrystalline diamond
+has also been investigated.96 In this context, the non-uniform
+melting of polycrystalline diamond initiates at the grain
+boundaries, which are composed of sp2
+-hybridized carbon
+atoms with elevated potential energy. With rising laser energy
+density, photomechanical spallation and evaporation emerge
+as the dominant mechanisms driving material removal.
+In conclusion, the short-pulse laser ablation processes of
+pure metals and alloys exhibit substantial similarities, primarily due to their composition of metallic elements. For nonmetallic materials, variations in electronic structure, such as
+photoionization effects, can influence the temperature transfer
+process. Nonetheless, the fundamental ablation mechanisms
+are not markedly distinct from those observed in metals and
+alloys. The short-pulse laser ablation process can be broadly
+categorized into three phases: (1) target material melting
+occurring at low laser fluence; (2) the photomechanical spallation phase at moderate laser fluence; and (3) the phase
+explosion removal mechanism activated at high laser fluence.
+TTM-MD simulation of laser-processed nanoparticles
+Nanoparticles find extensive applications across diverse fields
+such as materials science, biomedicine, mechanical engineering, and chemistry.97–101 Consequently, the study of nanoparticle machining has attracted considerable interest. The
+ultra-high peak energy of short-pulse lasers positions them as
+pivotal tools in nanoparticle machining, encompassing the
+synthesis and production of nanoparticles, as well as their
+melting and sintering processes. The TTM-MD method offers
+a robust framework for a mechanistic analysis of the formation, melting, and sintering of nanoparticles.
+Production of nanoparticles
+Experimental and theoretical findings reveal that in the
+process of short-pulse laser ablation of target substrates, nanoparticles predominantly comprise the ejected material following irradiation.102,103 Thus, short-pulse laser ablation emerges
+as a highly effective technique for nanoparticle production.
+Tsakiris et al.104 employed the TTM-MD method to investigate
+the influence of laser parameters on the dynamics and size
+distribution of nanoparticles produced during the ultrashort
+laser ablation of copper targets. Their findings revealed that
+small-sized nanoparticles comprised 90% of the total, with the
+remaining 10% exhibiting a broad size variation. Notably,
+increasing the laser fluence beyond the ablation threshold did
+not lead to significant changes in nanoparticle size.
+Subsequently, Jiang et al.105 employed classical MD simulations in conjunction with TTM to investigate the formation
+process of hollow nanoparticles under two distinct conditions:
+an isolated silver nanoparticle and a silver nanosphere
+embedded within molten silica. As depicted in Fig. 7(a), the
+rapid absorption of laser energy initially induces compressive
+stress within the nanoparticles. Over time, this stress is
+relieved, leading to an increase in the root mean square displacement (RMSD) of the outer regions, which in turn generates
+tensile stress in the central nanostructure. This tensile stress is
+the principal factor driving the formation of hollow nanoparticles. Fig. 7(b) demonstrates the formation of hollow nanoparticles within a molten silica environment. In this scenario,
+when silver nanoparticles are situated in the molten silica
+matrix, the absorbed energy is partially dissipated into the surrounding matrix. This energy dissipation prevents the nanoparticles from rupturing due to overheating, thereby facilitating the formation of stable hollow nanoparticles.
+Beyond utilizing laser ablation in a vacuum to manufacture
+nanoparticles, numerous researchers have discovered that conducting laser ablation in a gaseous environment allows for
+more precise control over the size and structure of the resulting nanoparticles.106,107 Wu et al.108 employed the TTM-MD
+method to examine the process of nanoparticle formation in
+different environments by simulating the laser ablation of the
+aluminum target under vacuum and under 1 atm of argon gas.
+Fig. 7(c and d) illustrates the simulation snapshots and AFM
+images of nanoparticles at 600 ps, comparing these environments. With a laser pulse width of 100 fs and an energy
+density of 0.2 J cm−2
+, it was observed that small clusters at the
+plume’s periphery nearly vanished in the Ar gas setting. This
+is attributed to the interaction between the Ar gas and the clusters, which decelerates the plume’s motion, facilitating particle
+collisions and the coalescence of small droplets.
+Consequently, there is an increase in medium and large
+droplet formation. The AFM images reveal that nanoparticles
+generated in argon exhibit a smooth, flattened morphology,
+contrasting with the rougher profiles seen in vacuum-generated particles.
+Moreover, the synthesis of nanoparticles via pulsed laser
+ablation in liquid environments has increasingly captivated
+the interest of researchers.109–111 Shih et al.112 presented pioneering atomic simulation results for the synthesis of nanoparticles via liquid-assisted laser ablation (LAL) using the
+TTM-MD method. They identified two distinct mechanisms by
+which metal laser ablation in a water medium produces nanoparticles. As depicted in Fig. 7(e), the first mechanism entails
+the interfacial region of water attaining a supercritical state
+due to its interaction with the heated metal, creating a water–
+metal mixture zone where nanoparticles rapidly nucleate and
+grow. This interaction also facilitates the swift cooling of nanoparticles to temperatures conducive to solidification. The
+second mechanism involves the disintegration of the overheated liquid layer itself, generating larger nanoparticles of
+the order of tens of nanometres. This phenomenon is attributed to the Rayleigh–Taylor instability113,114 between the overReview Nanoscale
+21200 | Nanoscale, 2024, 16, 21189–21215 This journal is © The Royal Society of Chemistry 2024heated metal layer and supercritical water. Notably, in the
+simulation setup, the liquid environment is modelled using a
+coarse-grained approach115 to minimize computational costs,
+while the substrate environment’s silica is handled through
+dynamic acoustic impedance matching boundary conditions.116 Subsequently, Saraeva et al.117 employed the
+TTM-MD method alongside experimental approaches to
+explore how varying laser pulse widths affect the nanoparticle
+yield in metal and silicon when exposed to water or isopropanol environments. Their findings revealed that water
+imposes additional resistance on the growth of metal nanoparticles, thereby inhibiting the formation of smaller particles.
+Conversely, the isopropanol environment does not suppress
+the production of small nanoparticles and exhibits a bimodal
+distribution. In the case of silicon, the diameter of nanoparticles in a water medium ranges from a few tens of nanometres to as large as 160 nanometres, also displaying bimodal
+characteristics. However, in an isopropanol environment,
+smaller nanoparticles only form with larger pulse widths. In
+recent studies, Ivanov et al.118 utilized MD techniques to investigate the nanoparticle yield resulting from the laser ablation
+of porous gold targets in liquid environments. Fig. 7(f ) illustrates the simulation results for gold targets with varying porosities, revealing that smaller nanoparticles preferentially
+nucleate in porous samples under laser irradiation. Moreover,
+the study identified that to obtain a refined nanoparticle distribution, it is essential to adjust the parameters to facilitate
+explosive boiling ejection rather than spallation. Fig. 7(g)
+demonstrates that with a laser scanning speed of 870 mm s−1
+,
+which effectively suppresses spallation, the nanoparticles
+Fig. 7 The machining of nanoparticles subjected to short-pulse laser: (a) the formation of individual hollow Ag nanoparticles; (b) the development
+of hollow Ag nanoparticles within a molten silica matrix;105 (c and d) the comparative analysis of Al nanoparticle generation under vacuum versus
+argon environments;108 (e) mechanistic insights into the formation of nanoparticles through laser ablation of metals in aqueous environments;112 (f)
+influence of porosity on nanoparticle production via laser ablation; (g) variation in nanoparticle size distribution across different scanning speeds.118
+Nanoscale Review
+This journal is © The Royal Society of Chemistry 2024 Nanoscale, 2024, 16, 21189–21215 | 21201formed possess a clear unimodal size distribution compared
+with those produced at a scanning speed of 3840 mm s−1
+, with
+the yield being nearly 20 times higher.
+In nanoparticle production research, both experimental
+and theoretical findings suggest that MD simulations integrated with the TTM serve as powerful tools for comprehensively exploring the diverse mechanisms underpinning nanoparticle formation via the short-pulse laser ablation of target
+materials. At present, researchers are mainly focused on elucidating the mechanisms of nanoparticle production and investigating the influence of various laser parameters on nanoparticle yield. The formation of nanoparticles is predominantly
+governed by the explosive boiling of the material, which facilitates nucleation and growth, as well as by the fragmentation of
+the material. The yield of nanoparticles varies based on the
+material and the surrounding environment, each responding
+differently to laser parameters. Consequently, it is crucial to
+select appropriate laser parameters and environments tailored
+to specific materials in practical research.
+Melting and sintering
+Short-pulse lasers are crucial in the melting and sintering of
+nanoparticles. Delving into the laser-induced melting of nanoparticles provides significant insights into the fields of laser
+modification and laser sintering.119–121 Wang et al.122
+employed the TTM-MD computational model to investigate the
+melting behaviour of free gold nanoparticles of varying sizes
+when subjected to short-pulse laser irradiation. Their findings
+reveal that liquid atoms initially emerge at the surface edges
+before the formation of a continuous pre-melted layer, highlighting the pre-melting phenomenon at heterogeneous surfaces. As the process progresses, these liquid regions on the
+surface extend into the internal areas, culminating in complete
+pre-melting. Furthermore, this phenomenon is size-dependent, with smaller nanoparticles exhibiting only partial premelting on their surfaces. Hu et al.123 explored the mechanisms underlying the melting of copper nanoparticles under
+short-pulse laser irradiation using a TTM-MD model, incorporating the effects of internal defects (grain boundaries) and size
+effects on the melting process. Significantly, to simulate polycrystalline structures and account for the influence of grain
+boundaries, they utilized the Voronoi tessellation method,124 a
+widely adopted approach. In terms of size effects, smaller
+nanoparticles exhibit higher specific surface areas, resulting in
+fewer ordered atoms and a reduced fraction of perfect lattice
+structures. This facilitates the melting process in smaller nanoparticles. Regarding internal defects, while grain boundaries
+tend to suppress surface melting, they contribute positively to
+the melting process through heterogeneous melting induced
+around these boundaries. Moreover, a high laser fluence markedly accelerates the melting process.
+The investigation into the short-pulse laser melting of
+nanoparticles has provided a crucial groundwork for advancing research in laser sintering. Compared with long-pulse
+lasers, short-pulse lasers offer enhanced control over the
+melting regions of materials, enabling precise regulation of
+the porosity in sintered components while markedly minimizing thermal damage.121,125 To investigate the dynamic behaviour of nanoparticles during short-pulse laser sintering,
+numerous researchers have employed the TTM-MD model to
+simulate the sintering process. Table 2 presents typical models
+of laser-sintered nanoparticles. Huang et al.126 examined
+factors affecting laser sintering by employing seven stacking
+configurations and Cu nanoparticle powders of varying sizes.
+Fig. 8(a) illustrates the variations in key parameters during the
+sintering process of Cu nanoparticles under varying laser
+energy densities. Their study revealed that when the laser
+fluence falls below a specific threshold, the nanoparticles
+undergo densification. In addition, different types of nanoparticle exhibit varying threshold values. As the laser energy
+density rises, particle coarsening emerges, leading to more
+fully sintered nanoparticles.
+Changes in laser parameters can profoundly affect the sintering process. To investigate how laser fluence and pulse
+width influence short-pulse laser sintering, the TTM-MD
+method is utilized to simulate the complete process.59 Fig. 8(b
+and c) illustrates the melting temperatures of two aluminium
+nanoparticles, each with a diameter of 6 nm, and reveals a sintering time of around 30 ps. Moreover, they found that the
+laser pulse energy density is the predominant factor affecting
+laser sintering, while the laser pulse width has minimal
+impact.
+Indeed, as discussed earlier, while short-pulse laser sintering presents numerous advantages, most current research on
+nanoparticle laser sintering predominantly addresses continuous-wave and nanosecond laser techniques. Studies specifically focusing on short-pulse laser sintering are still relatively
+limited.127 The available data on MD simulations of shortpulse laser sintering remain limited, highlighting a substantial
+opportunity for future research. By employing the TTM-MD
+method to deeply explore the thermal effects and material
+behaviour in short-pulse laser sintering, researchers can significantly advance the understanding of its mechanisms and
+its potential applications in microscale and nanoscale material
+machining.
+TTM-MD simulation of laser drilling
+Recently, short-pulse laser shock drilling has emerged as a
+vibrant research domain. The ultra-brief interaction between
+femtosecond lasers and materials facilitates damage-free
+machining, markedly enhancing the quality of microholes.128–130 To enhance the quality of micro-holes, researchers have increasingly turned to MD simulations alongside
+experimental studies. These simulations offer a detailed
+understanding of the microscopic mechanisms involved in
+femtosecond laser drilling, providing valuable insights into
+the formation and dynamics of ablated clusters. Such insights
+are crucial for further refining and optimizing femtosecond
+laser drilling techniques.66
+MD simulations of short-pulse laser impact drilling were
+initially conducted by Nedialkov et al.131,132 to investigate the
+complete process of femtosecond laser drilling of deep holes
+Review Nanoscale
+21202 | Nanoscale, 2024, 16, 21189–21215 This journal is © The Royal Society of Chemistry 2024in iron. They found that the shape of the holes is influenced
+by interactions between the ablated material and the hole
+walls. These interactions can result in particles produced by
+laser ablation either being expelled from the hole or deposited onto the walls, potentially degrading the quality of
+the micro-holes. The efficiency of this process is predominantly governed by the laser energy density. Indeed, a precise
+control of laser parameters is essential for enhancing microhole quality; otherwise, issues such as excessive taper and
+increased roughness may occur.133–135 In order to elucidate
+the mechanisms behind taper formation in short-pulse laser
+drilling, the TTM-MD method has been employed to provide
+a comprehensive description of cluster behaviour during
+femtosecond laser drilling. This approach facilitates the analysis of conical hole formation and enhances the optimization of the femtosecond laser drilling process.60 Fig. 9(a)
+depicts the progression of conical hole formation. At 20 ps,
+the laser ablation initiates the formation of multiple gaseous
+atoms and small clusters on the surface, with melting occurring within the interior of the processed region. This molten
+metal contains numerous voids, typically arising from photomechanical spallation and phase explosion. By 60 ps, a
+complex ablation plume emerges on the ablated surface,
+comprising gaseous atoms, clusters, and liquid metal. Larger
+clusters struggle to be expelled and linger on the surface for
+an extended duration, eventually resolidifying, which culminates in the creation of the hole’s tapered shape. To reduce
+the taper and minimize the recast layer associated with femtosecond laser drilling, Wang et al.136 utilized physical
+insights derived from MD simulations as a foundational
+dataset for training a machine learning model. By integrating
+support vector regression (SVR) with intermediate variables
+from MD, they developed a predictive framework to elucidate
+the relationship between laser machining parameters and
+the resulting quality and efficiency. This computational strategy led to the proposal of an innovative multi-stage femtosecond laser drilling technique. Fig. 9(b) illustrates the predictions for the recast layer and material removal rate across
+various machining parameters at different hole aspect ratios.
+The result indicates that the optimal configurations cluster
+in the upper right quadrant, signifying enhanced performance in terms of both material removal efficiency and
+reduced recast layer thickness. The parameters of the
+optimal process, depicted in Fig. 9(c), consistently feature
+high power, medium to low frequency, and a short pulse
+width. Fig. 9(d and e) illustrate the average cluster size and
+material removal rate, respectively. The optimal configuration is distinguished by smaller cluster sizes and a higher
+material removal rate. During the ablation process, smaller
+nanoparticles typically exhibit high ejection velocities, aiding
+efficient material removal, while larger particles are more
+challenging to expel and tend to resolidify at the hole’s base,
+contributing to excessive taper. A higher material removal
+rate signifies minimal material retention at the hole’s base,
+which helps in reducing the recast layer and minimizing
+taper. Fig. 9( f and g) present experimental images comparing
+single-pulse laser drilling with optimized multi-pulse drilling. The refined laser parameters significantly mitigate the
+effects of the taper and recast layer compared with singlepulse laser drilling.
+Fig. 8 The dynamics of nanoparticle sintering under short-pulse laser irradiation: (a) the influence of varying laser energy densities on the sintering
+behaviour of Cu nanoparticles;126 (b) the complete process of Al nanoparticle sintering; (c) the evolution of nanoparticle potential energy across a
+range of lattice temperatures.59
+Nanoscale Review
+This journal is © The Royal Society of Chemistry 2024 Nanoscale, 2024, 16, 21189–21215 | 21203MD simulation of long-pulsed laser
+and hybrid machining
+MD simulation of long-pulse width laser and continued laser
+In contrast to short-pulse lasers, long-pulse lasers exhibit
+lower peak power but possess higher energy, making them
+widely utilized in the machining of alloys and brittle
+materials.137,138 Continuous lasers, known for their ability to
+maintain prolonged energy output, find applications in
+specific scenarios.139 Existing studies indicate that long-pulse
+and continuous lasers are considered ideal for laser-assisted
+and laser-hybrid machining processes.140,141 However, given
+the extended temporal scales of long-pulse and continuous
+lasers, the energy transfer between electrons and the lattice, as
+observed in short-pulse laser interactions with materials, need
+not be considered. The interaction between the laser and the
+material is primarily characterized by thermal conduction.
+Conventional MD methods struggle to simulate the physical
+processes occurring on nanosecond timescales and micrometre spatial scales. Thus, specialized techniques are required
+to overcome these challenges.
+To employ MD simulations for a comprehensive understanding of the microscale processes in the nanosecond laser
+ablation of diamond, an approximate method was proposed by
+Tian et al.61 The researchers observed that the thermal
+damage exhibited by diamond under both nanosecond and
+femtosecond laser irradiation shows considerable similarity.
+Hence, by solely considering the thermal effects of the laser,
+the nanosecond laser pulse width is reduced to the femtosecond scale, and the spot radius is minimized to the nanoscale.
+This approach ensures high computational efficiency and
+accuracy in the modeling process. Fig. 10(a and b) demonstrates the temperature field variation during nanosecond
+laser ablation of diamond using MD simulation. During laser
+irradiation, the surface temperature escalates rapidly, enabling
+atoms to overcome the lattice binding forces and eject from
+the surface. As laser irradiation ceases, atoms gradually
+migrate towards and escape from the surface. Over an
+extended period without laser exposure, the thermal affected
+Fig. 9 MD analysis of short-pulse laser drilling: (a) the taper formation process resulting from femtosecond laser drilling. (b) predictions of material
+removal rate and recast layer thickness across different machining conditions; (c) comprehensive specifications of the machining parameters; (d)
+variations in cluster size due to differing processing conditions; (e) material removal rates across various machining conditions; (f) experimental
+results of single-pulse laser drilling; (g) outcomes of optimized multi-pulse laser drilling experiments.60,136
+Review Nanoscale
+21204 | Nanoscale, 2024, 16, 21189–21215 This journal is © The Royal Society of Chemistry 2024zone gradually diminishes and stabilizes. Additionally, the
+process of nanosecond laser ablation of silicon has been
+explored by calculating the absorption depth based on the
+laser absorption coefficient of silicon and simulating heat
+accumulation,142 as shown in Fig. 10(c). Studies indicate that
+unlike short-pulse laser machining, nanosecond laser
+irradiation results in high-temperature impacts on the underlying material. As the shockwave propagates, particles undergo
+intense movement, leading to phenomena such as dislocation
+bands, quasi-melting, pre-melting, and biphasic transformation, as depicted in Fig. 10(d and e).
+In MD simulations, heat transfer mechanisms are frequently employed to replicate the input of continuous or longpulse lasers, a technique extensively utilized in the investigation of laser sintering processes. Table 3 delineates the progression of research conducted by various scientists in this
+domain. Initially, researchers focused on employing MD simulations to elucidate the mechanisms underpinning laser sintering, particularly examining the formation of necks between
+nanoparticles. As the field advanced, investigations expanded
+to encompass the sintering behaviours of complex multielement materials and composites based on specific substrates. Notably, the sintering of AuAgCuNiPd high-entropy
+alloys (HEAs) has been simulated via the principle of laserinduced heating and melting.143 These studies utilized MD
+techniques to trace the diffusion processes in AuAgCuNiPd
+HEAs prompted by pulsed laser heating, as shown in Fig. 10(f–
+k). Findings affirm that pulsed laser-induced alloying of HEAs
+is a feasible process, with MD simulations providing an accurate predictive framework for the formation of AuAgCuNiPd
+HEAs, thereby underpinning the theoretical foundations for
+laser-induced metallurgical techniques in high-entropy alloys.
+The findings of this study indicate that despite the scale
+discrepancies inherent in MD simulations when investigating
+continuous and long-pulse lasers, key physical phenomena
+involved in the interaction between nanosecond lasers, continuous lasers, and materials can still be accurately captured.
+This is achieved by ingeniously introducing approximation
+methods and adjusting simulation parameters. Such advancements offer robust theoretical support for optimizing laser processing technology and open new avenues for exploring the
+laser machining of novel materials and innovative manufacturing techniques.
+MD simulation of LAC
+Laser-assisted mechanical manufacturing (LAM), initially
+introduced by Stephen M. Copley and Michael Bass in the
+1980s,153 represents a significant advancement over traditional
+mechanical processing methods. LAC amalgamates the
+benefits of high-energy beam laser non-contact machining,
+Fig. 10 MD simulation of the long-pulse ablation process: (a and b) the temperature field variation of nanosecond laser ablation of diamond;61 (c)
+the calculation of nanosecond laser absorption depth before and after melting; (d) the atomic configuration views showing temperature and stress
+distributions during the nanosecond laser ablation of silicon; (e) the atomic configuration diagrams illustrating dislocation bands, amorphization,
+pre-melting, and virtual melting phases;142(f–k) Laser metallurgical processes in high entropy alloys.143
+Nanoscale Review
+This journal is © The Royal Society of Chemistry 2024 Nanoscale, 2024, 16, 21189–21215 | 21205characterized by the concentration of energy without exerting
+cutting forces, with the superior quality of micro-milling. This
+method facilitates rapid and precise heating, thereby minimizing subsurface damage and enhancing surface integrity.154,155
+LAC is extensively employed in the machining of engineering
+materials that exhibit high hardness and brittleness.156–158
+Depending on whether the laser preheats the material near
+the cutting surface prior to machining or irradiates the subsurface material through a transparent cutting tool during
+machining, LAC can be categorized into preheating laserassisted cutting (PLAC) and in-process laser-assisted cutting
+(In-LAC).159–161
+In conventional material cutting processes, the precision of
+material removal is typically in the micrometre range, which is
+considerably larger than the tool’s cutting edge radius.
+Consequently, the size effect of the tool edge is often negligible, and classical shear models are frequently employed to
+describe the removal process.162 In contrast, with LAC, the
+deformation mechanisms of the material become more
+complex. The precision of material removal is now of the same
+order of magnitude as the tool edge radius, making the size
+effect of the tool edge significantly influential. Macroscale
+simulation methods are inadequate for fully revealing the
+microscopic dynamical behaviors involved in material
+removal. MD simulations, as a comprehensive physical model,
+are considered an effective tool for exploring material removal
+behavior under multi-field interactions at the microscopic
+scale. These simulations have been utilized to gain insights
+into cutting phenomena at the atomic level.163,164
+Chavoshi et al.165–167 investigated the atomic flow characteristics of single-crystal silicon during nano-cutting processes on
+three principal crystal planes at various cutting temperatures
+through MD simulations. By comparing the atomic flow fields
+under different temperatures and crystal orientations, they elucidated the flow behaviour of solid silicon in the PLAC process
+within the machining zone. Their findings reveal a mapping of
+the material’s shear deformation capability to the subsurface
+deformation depth, providing crucial parameters for the PLAC
+of single-crystal silicon. Furthermore, MD simulations have
+enabled the observation of subsurface damage and phase transitions in single-crystal silicon during laser-assisted nanocutting,168 as depicted in Fig. 11(a)–(d). The findings indicate
+that, when compared with conventional processing methods
+without laser assistance, the dislocation activity in the material
+is enhanced by roughly 8 × 104 times. Additionally, the thickness and stress range of the deformed Si–I subsurface layer are
+reduced. As illustrated in Fig. 11(e–g), Wu et al.169 employed
+MD simulations to analyze structural changes in beryllium
+subjected to tool cutting under high-temperature conditions at
+the atomic scale. Their results demonstrated that the dense
+hexagonal lattice structure of the material remained intact,
+with reduced atomic displacement and elastic deformation on
+the surface of workpieces by PLAC, resulting in a superior
+surface quality. Quartz glass, known for its exceptional hardness and brittleness, has consistently posed challenges in processing. Simulations using MD methods to study the structural
+evolution of quartz glass during PLAC offer significant parameter guidance for the precision machining of quartz glass.170
+During the machining of the glass, the atomic flow exhibited
+distinct characteristics. The results indicated that at 1500 K,
+although the densification range on the quartz glass surface
+was minimally affected, the densification extent near the processing surface significantly decreased at high temperatures.
+In the context of In-LAC, thermal boundary conditions
+and the effects of thermal accumulation significantly influence the efficacy of LAC. Consequently, You et al.171 employed
+Table 3 MD development process of laser sintering
+Laser types Years Author Materials Finding
+Continuous laser or
+long-pulse laser
+2008 Pan144 Au The classical neck growth model has been refined to provide a more accurate analysis of
+the growth process of gold particles.
+2012 Yang145 Au During the sintering process, as the size of a particle increases, the neck width
+correspondingly expands until it reaches a critical value.
+2013 Jiang105 Ag The combination of plastic deformation due to lattice slip in hollow nanoparticles and
+subsequent structural reorganization constitutes a key mechanism in sintering.
+2015 Zhang146 Fe Controlling laser input to achieve higher heating rates can enhance the mechanical
+strength of materials.
+2016 Zhang147 Ni Nanoparticles exhibit distinct twin structures at various heating temperatures.
+2019 Nandy148 AlSi10Mg Nanoparticles of varying sizes sinter faster compared with those of uniform size.
+2020 Liu149 Fe The sintering process is delineated into three stages: neck formation, steady growth, and
+rapid neck expansion driven by viscous flow.
+2020 Yang150 Ag Increasing laser power and reducing scanning speed both contribute to the enhanced
+performance of laser-sintered materials.
+2022 Hao151 Gr/Al In the preparation of graphene-reinforced aluminum-based materials, higher sintering
+temperatures are advantageous for composite densification.
+Short-pulse laser 2018 Paul152 Cu The formation of necks through elastic and plastic deformation of particles is a crucial
+mechanism in sintering, with atomic displacement during sintering directed towards the
+necks of adjacent nanoparticles.
+2020 Huang126 Cu It has been observed that the sintering process of nanoparticles involves three distinct
+stages: densification, coarsening, and further densification.
+2022 Guo59 Al The critical laser energy for sintering has been determined, and it was found that the
+pulse width of the laser has a negligible effect on the sintering process.
+Review Nanoscale
+21206 | Nanoscale, 2024, 16, 21189–21215 This journal is © The Royal Society of Chemistry 2024MD simulations to develop a LAC model for polycrystalline
+tungsten carbide. Fig. 11(h and i) illustrates the surface states
+of the material during cutting under various laser power settings. Through atomic-scale analysis of the simulation results
+across different processing conditions, the optimal laser
+power for in-process laser-assisted cutting was determined.
+This model was further validated via high-temperature nanoindentation experiments, which, from the perspective of the
+cutting force, confirmed that in-process laser-assisted cutting
+techniques substantially enhance the machinability of the
+material.
+Conventional tool wear typically involves mechanisms such
+as tool graphitization and diffusion.172,173 In the realm of LAC,
+it is imperative to gain a deeper understanding of these wear
+mechanisms at the atomic scale to effectively mitigate tool
+wear during the machining process. Niu et al.174 utilized MD
+simulations to analyze the nanometric cutting process of
+monocrystalline silicon under varying surface temperatures,
+ranging from 1 K to 1000 K, induced by laser assistance. Their
+findings reveal that as the workpiece surface temperature
+increases, both cutting force and friction coefficient significantly decrease, which is highly beneficial for reducing
+mechanical wear on the tool. During the nanometric machining of monocrystalline silicon, the wear of diamond tools and
+high-pressure phase transformations (HPPT) in the machining
+zone result in the formation of dangling bonds. Further analysis using MD simulations examined the number of Si–C
+bonds at the tool–workpiece interface under different laser
+power settings, providing insights into the tool wear mechanisms in nanometric cutting.62 As illustrated in Fig. 11( j),
+when the laser fluence is increased from 0 to 150 eV ps−1
+, the
+number of single Si–C bonds on the rake face gradually
+decreases, attributable to the reduction in cutting force. With
+further increases in laser energy, the number of single Si–C
+bonds begins to rise markedly, primarily due to the elevated
+workpiece surface temperature.
+Fig. 11 MD simulations of LAC: (a and b) the snapshots of the silicon cutting process at temperatures of 300 K and 700 K; (c and d) the corresponding dislocation distributions for (a) and (b);168 (e–g) the chip distributions during the beryllium cutting process under three scenarios: without
+laser intervention and with laser energy densities of P = 4 × 107 and 8 × 107 W cm−2
+;
+169 (h and i) the tracking of atomic flow trends and crystal structure states during In-LAC at laser powers of 5 W and 20 W;171 ( j) the Si–C bonds at the tool–workpiece interface at 140 ps across varying laser
+fluences.62
+Nanoscale Review
+This journal is © The Royal Society of Chemistry 2024 Nanoscale, 2024, 16, 21189–21215 | 21207For the clearance surface of the tool, although friction
+diminishes at lower laser powers, the increased temperature in
+the tertiary deformation zone continues to promote the formation of silicon carbide. It is only at sufficiently high laser
+energies that the laser-induced softening effect of the workpiece becomes evident, leading to a pronounced reduction in
+frictional resistance and thereby inhibiting the formation of
+silicon carbide.
+MD simulation of LAG
+Grinding is a multifaceted process, wherein LAG utilizes localized heating by laser beams to induce material structural
+changes, reduce hardness, and enhance the potential for
+plastic removal, thereby achieving superior surface
+consistency.175,176 Given that processing precision has reached
+subnanometer levels, current techniques are inadequate for
+tracking the microstructural evolution during processing.
+Consequently, employing MD simulations to model the dislocation and microstructural changes during LAG at the microscale and nanoscale is crucial for understanding the impact
+on surface integrity.177,178 However, to date, MD simulations of
+LAG remain relatively sparse.
+Research on LAG has predominantly focused on hard and
+brittle materials. Dai et al.,
+179,180 using MD simulations, investigated the grinding force and surface quality during LAG of
+single-crystal silicon. They analyzed the temperature distribution on the material surface and the resulting surface morphology under different pulse laser intensities, as illustrated in
+Fig. 12(a–c). The findings indicate that laser-assisted machining softens the material, significantly reducing the number of
+phase transformation atoms under laser action, thereby
+decreasing the grinding force and friction coefficient, which
+leads to an increased material removal rate and improved
+surface quality. Due to the limitations of detection methods, it
+is challenging to analyze the dynamic material removal and
+damage evolution processes under laser loading using simple
+experimental methods. In contrast, MD simulation can
+provide insights into bond-breaking processes and defect evolution mechanisms, offering valuable information on the formation and expansion of atomic-scale damage.181 Comparing
+the changes in material surfaces with and without laser
+irradiation revealed that laser irradiation directly affects the
+material removal rate and subsurface damage depth of 3C-SiC.
+Increasing the peak temperature in the processing area can
+enhance the removal rate of single-crystal SiC. However, excessive laser power can deteriorate surface quality.
+Li et al.63 conducted MD simulations of conventional grinding and LAG on single-crystal GaN to systematically study the
+effects of laser fluence on grinding force, stress distribution,
+material damage mechanisms, subsurface damage depth, and
+abrasive wear. By comparing the cross-sectional morphologies
+of abrasive particles under different laser fluences, as shown
+in Fig. 12(d–f ), they concluded that appropriate laser fluence
+in LAG reduces grinding force, stress distribution, phase transFig. 12 Temperature distribution and cross-sections of grinding surface morphology at different laser pulse intensities: (a) 106 w cm−2
+, (b) 107 w
+cm−2
+, and (c) 5 × 107 w cm−2 for a laser travel speed of 200 m s−1 and a spot radius of 4 nm.179,180 Cross-sectional morphology of the ground subsurface at different laser energy densities: (d) grinding length of 5 nm, (e) grinding length of 10 nm, (f) grinding length of 15 nm.63 Snapshots of conventional scratches and laser-assisted scratches (with an energy density of 75 eV ps−1
+) at different times: (g) 40 ps, (h) 70 ps, (i) 100 ps.182
+Review Nanoscale
+21208 | Nanoscale, 2024, 16, 21189–21215 This journal is © The Royal Society of Chemistry 2024formation percentage, dislocation loop length, subsurface
+damage depth, and abrasive wear damage. However, excessive
+laser power density results in deeper subsurface damage
+beneath the rake face of abrasive particles and more severe
+amorphous damage, significantly compromising surface
+integrity.
+During the machining of high-strength alloys, the interaction between the tool and the workpiece frequently results
+in surface alterations of various scales, which induce a range
+of surface damage. Monitoring the evolution of the microstructure throughout the machining process is both challenging
+and impractical. However, MD simulations offer a means to
+describe the material’s response and evolution at the microscale and nanoscale, thus enhancing the comprehension of
+the machining process from a microstructural standpoint. He
+et al.182 employed MD simulations to compare the surface formation mechanisms of the high-strength TC17 titanium alloy
+under traditional laser and LAG, as illustrated in Fig. 12(g–i). A
+systematic analysis was conducted on the scratch force during
+LAG, the material removal efficiency based on the scratch
+surface, and the subsurface damage. The findings revealed
+that laser assistance resulted in a reduced scratch force, and
+that optimal laser power could enhance material removal
+efficiency. This study provides crucial parameter guidance for
+understanding the mechanisms of low surface damage in LAG
+of high-strength alloys.
+Future scope and challenge
+Previous sections mainly discussed the MD simulation
+research of laser-based micro/nano-fabrication, summarizing
+the main research areas and the contributions of researchers.
+However, with the rapid development of computer technology
+and artificial intelligence, MD simulations still require significant advancements. This section addresses the challenges
+encountered in MD simulations for laser-based micro/nanofabrication, proposes corresponding measures, and explores
+future research prospects. Fig. 13 succinctly illustrates the prospective development trajectories of laser technology and the
+MD method, with a comprehensive explanation provided
+below.
+Exploration of new materials and complex material systems
+Currently, MD simulations investigating the microscopic
+mechanisms of laser–material interactions focus on common
+single-element or binary materials such as Ni, Al, Au, Ni–Al
+alloys, Si, and diamond. However, in practical applications,
+high-temperature alloys, high-entropy alloys, and various composite materials are more prevalent.183–185 These materials
+often contain multiple metallic or non-metallic elements,
+some of whose interaction mechanisms with lasers remain
+unclear. Due to the different absorption and thermal conductivity properties of various elements under laser exposure, the
+machining of these multi-element materials becomes complex
+and unpredictable. Hence, there is a lack of atomic-level
+mechanism guidance in practical applications, making it challenging to adjust laser machining techniques to improve
+micro-nano-manufacturing quality. Future research should
+focus on simulating new and complex material systems, such
+as multi-element alloys, multiphase materials, and composites, to explore the material ablation behaviour in laser
+machining.
+Development of other laser machining methods
+The advent of attosecond lasers provides new avenues for laser
+micro-nano-fabrication. Utilizing MD methods to simulate
+these processes can serve as a preliminary study for attosecond
+Fig. 13 The future scope of advancements in laser technology and MD simulations.
+Nanoscale Review
+This journal is © The Royal Society of Chemistry 2024 Nanoscale, 2024, 16, 21189–21215 | 21209laser applications.186 Currently, laser-based micro/nano-fabrication methods have a wide range of applications. For
+methods involving only laser machining, such as laserinduced surface modification187 and laser welding,188 there is
+extensive use but still a lack of atomic-level characterization of
+the entire process. Therefore, employing MD simulations to
+study these machining methods is necessary. Furthermore,
+continued exploration of existing machining methods, such as
+laser ablation, laser machining of nanoparticles, and laser drilling, is a future research direction. In addition to the previously mentioned methods, hybrid machining methods like
+LECM189 and WJGL190 have become significant in micro-nanofabrication. Research into the coupling mechanisms of these
+methods and the discovery of other innovative processes are
+urgently needed.
+Enhanced computational capabilities and algorithms
+With the continuous advancement of computer technology,
+the computational scope, capability, and efficiency of MD
+methods have significantly improved on the hardware level.
+These advancements are evident in faster machining speeds,
+greater storage capacities, and the application of parallel
+technologies and high-performance computing (HPC) platforms.191 In the future, MD simulations of larger and more
+complex laser machining systems will be imperative, necessitating advancements on the software level. Future research
+should focus on developing algorithms suitable for more
+complex, larger-scale, and higher computational efficiency
+simulation systems. This includes, but is not limited to, the
+development of more advanced integration algorithms, comprehensive laser description equations, and the optimization
+of existing algorithms for different materials and conditions to
+achieve efficient and accurate simulations in various machining scenarios.
+Application of artificial intelligence and machine learning
+In the context of MD simulations for laser machining, accurate
+material parameter descriptions are crucial for simulating new
+materials or complex material systems, particularly in terms of
+the potential functions that describe material interactions.
+The precision of these potential functions often represents the
+most significant challenge in simulations. Traditional
+methods for constructing potential functions frequently
+require extensive experimental data and complex calculations,
+rendering them less suitable for future simulations involving
+complex materials and laser interactions. With the rapid
+advancements in artificial intelligence (AI), machine learning
+techniques have been employed to predict material potential
+functions. By training models on large datasets, machine
+learning algorithms can learn from existing material data and
+predict material behavior effectively.192 Moreover, the integration of big data with AI technologies facilitates the rapid
+processing and analysis of extensive datasets, contributing to
+improvements in potential function accuracy. Looking ahead,
+AI and machine learning are poised to provide robust tools for
+researching new or complex material systems, with significant
+potential in enhancing the accuracy of potential functions and
+predicting parameters for unknown materials.
+Integration of experimental methods
+In laser-based micro/nano-fabrication, direct observation of
+the interactions between lasers and materials, as well as the
+scales involved in MD simulations, is not feasible with the
+naked eye. Consequently, the accuracy of simulations remains
+to be validated. Future advancements could involve integrating
+in situ experimental techniques, such as high-resolution transmission electron microscopy (HRTEM) and pump–probe spectroscopy,193 with MD simulations. This combination would
+allow for a direct observation of thermodynamic evolution and
+microstructural changes in materials under laser influence at
+the atomic level. By employing such integrative approaches,
+researchers can capture dynamic responses of materials,
+including phase transitions and defect formations, thereby
+validating and refining theoretical models while providing
+real-time feedback on laser machining. The integration of
+in situ experimental techniques with MD simulations promises
+to deepen the understanding of material behaviour under
+laser effects, becoming a powerful tool for research in laserbased micro/nano-fabrication.
+Multiscale simulation
+Although laser–material interactions are transient, laser
+machining typically spans a longer duration. The MD method,
+however, is constrained by its computational scale and limits.
+Hence, developing multiscale research methods is essential.
+By combining different scales of simulation techniques, such
+as finite element analysis (FEA) and phase-field models (PFM),
+simulations can bridge the temporal and spatial gaps from
+atomic to macroscopic levels. Multiscale approaches offer a
+more comprehensive understanding of laser-based micro/
+nano-fabrication. Expanding the simulation scope to include
+multiscale methods will reveal mechanisms of laser machining
+over extended scales and guide practical processing techniques. This expansion will provide researchers with a more
+holistic tool for exploring and optimizing laser machining
+technologies.
+In summary, significant progress is anticipated in the field
+of MD simulations for laser-based micro/nano-fabrication. By
+addressing current challenges and leveraging new technologies, researchers can unlock the full potential of MD simulations, leading to groundbreaking innovations in laser manufacturing and materials science.
+Conclusion
+We are confident that this review will provide not only a comprehensive and systematic understanding of the MD simulation of laser-based micro/nano-fabrication but also offer
+valuable guidance for future research. The conclusions of this
+review are as follows:
+Review Nanoscale
+21210 | Nanoscale, 2024, 16, 21189–21215 This journal is © The Royal Society of Chemistry 20241. In the MD simulation of short-pulse laser machining, the
+energy transfer processes involved in the interaction between
+short-pulse lasers and materials are accurately characterized
+by the TTM-MD method. This method offers critical theoretical and computational tools for advancing research in shortpulse laser machining.
+2. MD simulations of short-pulse laser ablation reveal that
+the energy transfer between the laser and the material is
+affected by the intrinsic properties of different materials.
+However, the variations in performance during actual ablation
+processes are minimal. As the laser fluence increases, the ablation mechanisms of different materials can be broadly classified into three categories: melting, photomechanical spallation, and phase explosion.
+3. The formation of nanoparticles primarily depends on
+their nucleation and growth under laser irradiation, as well as
+the mechanisms of explosive boiling of the material. The
+choice of medium and processing parameters markedly influences nanoparticle formation. In the laser sintering process of
+nanoparticles, the use of short-pulse lasers effectively mitigates thermal damage. However, research in this area remains
+limited, highlighting significant potential for further
+investigation.
+4. In laser drilling, MD methods can be employed to elucidate the formation of holes, including the mechanisms
+behind defects such as conical and recast layers. The results
+reveal that the presence of large ablation particles remaining
+at the bottom of the holes is a primary cause of pore defects.
+By optimizing laser parameters or employing advanced laser
+drilling techniques, such as multi-stage pulse laser drilling,
+the incidence of defects within the holes can be significantly
+mitigated.
+5. Approximate methods have been demonstrated as
+effective solutions for bridging the substantial scale disparities
+in MD simulations of long-pulse and hybrid laser machining.
+By incorporating approximations such as thermal effects, MD
+methods have demonstrated their feasibility for studying the
+complete laser machining procedure and have successfully elucidated the coupling mechanisms in hybrid laser machining.
+6. Looking forward, the future prospects for MD simulation
+research on laser-based micro/nano-fabrication techniques
+appear highly promising. Our understanding and control of
+laser–material interactions will be further enhanced by
+advanced computational techniques, multiscale simulations,
+and artificial intelligence. Investigations into specific materials
+and alternative machining methods will pave the way for customized manufacturing techniques, broadening the scope of
+laser-based micro/nano-fabrication.
+Data availability
+This review article did not generate any new datasets or analysis results. All data and materials cited in this article are
+derived from publicly available literature. Detailed information
+regarding the data and materials can be accessed through the
+respective references. Any further inquiries regarding the data
+should be directed to the original authors.
+Conflicts of interest
+There are no conflicts to declare.
+Acknowledgements
+This work was supported by the National Key R&D Program of
+China (grant (No. 2021YFF0500200 and No. 2023YFB4605102))
+and National Major Science and Technology Project of China
+(No. P2022-A-IV-002-003).
+References
+1 M. Bodnariuk and R. Melentiev, Nanotechnol. Precis. Eng.,
+2019, 2, 61–70.
+2 P. C. Pandey and H. Shan, Modern machining processes,
+Tata McGraw-Hill Education, 1980.
+3 D. Zhan, L. Han, J. Zhang, Q. He, Z.-W. Tian and
+Z.-Q. Tian, Chem. Soc. Rev., 2017, 46, 1526–1544.
+4 M. Packianather, C. Le, D. T. Pham and H. Q. Le,
+6th International Conference on the Development of
+Biomedical Engineering in Vietnam, 2018, vol. 63,
+pp. 637–642, DOI: 10.1007/978-981-10-4361-1_109.
+5 S. Yadav, S. Gangwar and S. Singh, Mater. Today: Proc.,
+2017, 4, 5571–5582.
+6 X. Luo, K. Cheng, D. Webb and F. Wardle, J. Mater.
+Process. Technol., 2005, 167, 515–528.
+7 X. Zhengyang and W. Yudi, Chin. J. Aeronaut., 2021, 34,
+28–53.
+8 N. M. Abbas, D. G. Solomon and M. F. Bahari, Int. J. Mach.
+Tools Manuf., 2007, 47, 1214–1228.
+9 K. Ho and S. Newman, Int. J. Mach. Tools Manuf., 2003, 43,
+1287–1300.
+10 T. Masuzawa, CIRP Ann., 2000, 49, 473–488.
+11 P. Parandoush and A. Hossain, Int. J. Mach. Tools Manuf.,
+2014, 85, 135–145.
+12 A. K. Dubey and V. Yadava, Int. J. Mach. Tools Manuf.,
+2008, 48, 609–628.
+13 A. K. Sahu, J. Malhotra and S. Jha, Opt. Laser Technol.,
+2022, 146, 107554.
+14 X. Wang, A. Michalowski, D. Walter, S. Sommer, M. Kraus,
+J. Liu and F. Dausinger, Opt. Laser Technol., 2009, 41, 148–
+153.
+15 L. Li and C. Achara, CIRP Ann., 2004, 53, 175–178.
+16 W.-T. Chien and S.-C. Hou, Int. J. Adv. Manuf. Technol.,
+2007, 33, 308–316.
+17 S. Marimuthu, M. Antar, J. Dunleavey, D. Chantzis,
+W. Darlington and P. Hayward, Opt. Laser Technol., 2017,
+94, 119–127.
+18 G. Ng and L. Li, Opt. Laser Technol., 2001, 33, 393–402.
+Nanoscale Review
+This journal is © The Royal Society of Chemistry 2024 Nanoscale, 2024, 16, 21189–21215 | 2121119 L. Li, D. Low, M. Ghoreshi and J. Crookall, CIRP Ann.,
+2002, 51, 153–156.
+20 A. Kuar, B. Doloi and B. Bhattacharyya, Int. J. Mach. Tools
+Manuf., 2006, 46, 1301–1310.
+21 A. K. Dubey and V. Yadava, J. Mater. Process. Technol.,
+2008, 195, 15–26.
+22 Z. Ma, Z. Wang, X. Wang and T. Yu, Ceram. Int., 2020, 46,
+921–929.
+23 K. Venkatesan, R. Ramanujam and P. Kuppan, Procedia
+Eng., 2014, 97, 1626–1636.
+24 Y. Liu, M. Wei, T. Zhang, H. Qiao and H. Li, Opt. Laser
+Technol., 2021, 137, 106820.
+25 P. Pajak, A. K. Desilva, D. K. Harrison and J. Mcgeough,
+Precis. Eng., 2006, 30, 288–298.
+26 B. J. Alder and T. E. Wainwright, J. Chem. Phys., 1957, 27,
+1208–1209.
+27 G. Zhang, J. Guo, W. Ming, Y. Huang, X. Shao and
+Z. Zhang, Appl. Surf. Sci., 2014, 290, 359–367.
+28 G. Parris, S. Goel, D. T. Nguyen, J. Buckeridge and
+X. Zhou, Mater. Today: Proc., 2022, 64, 1339–1348.
+29 W. Ming, S. Hu, Z. Xie, F. Zhang, G. Zhang, X. Guo and
+H. Huang, Opt. Laser Technol., 2024, 174, 110618.
+30 D. C. Rapaport, The art of molecular dynamics simulation,
+Cambridge university press, 2004.
+31 S. Goel, X. Luo, A. Agrawal and R. L. Reuben, Int. J. Mach.
+Tools Manuf., 2015, 88, 131–164.
+32 M. E. Tuckerman and G. J. Martyna, Journal, 2000, 104,
+159–178.
+33 W. C. Swope, H. C. Andersen, P. H. Berens and
+K. R. Wilson, J. Chem. Phys., 1982, 76, 637–649.
+34 E. Hairer, C. Lubich and G. Wanner, Acta Numer., 2003,
+12, 399–450.
+35 M. S. Daw and M. I. Baskes, Phys. Rev. B: Condens. Matter
+Mater. Phys., 1984, 29, 6443.
+36 J. Tersoff, Phys. Rev. Lett., 1988, 61, 2879.
+37 P. M. Morse, Phys. Rev., 1929, 34, 57.
+38 A. P. Thompson, H. M. Aktulga, R. Berger,
+D. S. Bolintineanu, W. M. Brown, P. S. Crozier, P. J. In’t
+Veld, A. Kohlmeyer, S. G. Moore and T. D. Nguyen,
+Comput. Phys. Commun., 2022, 271, 108171.
+39 L. Martínez, R. Andrade, E. G. Birgin and J. M. Martínez,
+J. Comput. Chem., 2009, 30, 2157–2164.
+40 P. Hirel, Comput. Phys. Commun., 2015, 197, 212–219.
+41 A. Stukowski, Modell. Simul. Mater. Sci. Eng., 2009, 18,
+015012.
+42 W. Humphrey, A. Dalke and K. Schulten, J. Mol. Graphics,
+1996, 14, 33–38.
+43 V. E. Alexopoulou and A. P. Markopoulos, Opt. Laser
+Technol., 2024, 177, 111062.
+44 S. Song, Q. Lu, P. Zhang, H. Yan, H. Shi, Z. Yu, T. Sun,
+Z. Luo and Y. Tian, Opt. Laser Technol., 2023, 159,
+109001.
+45 S. Anisimov, B. Kapeliovich and T. Perelman, Zh. Eksp.
+Teor. Fiz., 1974, 66, 375–377.
+46 Y. Wang and W. Zhang, Int. J. Adv. Manuf. Technol., 2021,
+112, 1601–1615.
+47 J.-K. Chen, W. Latham and J. Beraun, Numer. Heat
+Transfer, Part B, 2002, 42,1–17.
+48 L. Jiang and H.-L. Tsai, J. Chem. Phys., 2005, 123, 234505.
+49 J. Chen, D. Tzou and J. Beraun, Int. J. Heat Mass Transfer,
+2006, 49, 307–316.
+50 B. H. Christensen, K. Vestentoft and P. Balling, Appl. Surf.
+Sci., 2007, 253, 6347–6352.
+51 S. Sobolev, Int. J. Heat Mass Transfer, 2016, 94, 138–144.
+52 Z. Zhang, Z. Yang, C. Wang, Q. Zhang, S. Zheng and
+W. Xu, Opt. Laser Technol., 2021, 133, 106505.
+53 H. An, J. Wang, F. Fang and J. Jiang, Opt. Laser Technol.,
+2024, 171, 110427.
+54 Y. Zhou, D. Wu, G. Luo, Y. Hu and Y. Qin, J. Manuf.
+Process., 2022, 77, 783–793.
+55 J. Zhao, C. Zhang, F. Liu and G. J. Cheng, Carbon, 2021,
+175, 352–363.
+56 A. Buckingham, P. Fowler and J. M. Hutson, Chem. Rev.,
+1988, 88, 963–988.
+57 J. L. Abascal and C. Vega, J. Chem. Phys., 2005, 123,
+234505.
+58 M. Roodbari, M. Abbasi, S. Arabha, A. Gharedaghi and
+A. Rajabpour, J. Mol. Liq., 2022, 348, 118053.
+59 J. Guo, P. Ji, L. Jiang, G. Lin and Y. Meng, Powder Technol.,
+2022, 407, 117682.
+60 Z. Zhang, Z. Xu, C. Wang, S. Liu, Z. Yang, Q. Zhang and
+W. Xu, Opt. Laser Technol., 2021, 139, 106968.
+61 B. Tian, W. Ma, S. Chen, F. Sun and X. Wang,
+Int. J. Refract. Met. Hard Mater., 2024, 119, 106560.
+62 Z. Liu, B. Lin, X. Liang and A. Du, Diamond Relat. Mater.,
+2020, 109, 108022.
+63 C. Li, Y. Hu, F. Zhang, Y. Geng and B. Meng, Int. J. Mech.
+Sci., 2023, 239, 107856.
+64 D. S. Ivanov and L. V. Zhigilei, Phys. Rev. B: Condens.
+Matter Mater. Phys., 2003, 68, 064114.
+65 L. V. Zhigilei and D. S. Ivanov, Appl. Surf. Sci., 2005, 248,
+433–439.
+66 L. V. Zhigilei, Z. Lin and D. S. Ivanov, J. Phys. Chem. C,
+2009, 113, 11892–11906.
+67 D. Duffy and A. Rutherford, J. Phys.: Condens. Matter,
+2006, 19, 016207.
+68 A. Rutherford and D. Duffy, J. Phys.: Condens. Matter,
+2007, 19, 496201.
+69 R. W. Pastor, B. R. Brooks and A. Szabo, Mol. Phys., 1988,
+65, 1409–1419.
+70 J. Xie, J. Yan and D. Zhu, J. Laser Appl., 2020, 32, 022016.
+71 A. V. Kabashin and M. Meunier, J. Appl. Phys., 2003, 94,
+7941–7943.
+72 L. Cerami, E. Mazur, S. Nolte and C. B. Schaffer, Ultrafast
+Nonlinear Opt., 2013, 287–321.
+73 P. Atanasov, N. Nedialkov, S. Imamova, A. Ruf, H. Hügel,
+F. Dausinger and P. Berger, Appl. Surf. Sci., 2002, 186,
+369–373.
+74 S. Sonntag, C. Trichet Paredes, J. Roth and H.-R. Trebin,
+Appl. Phys. A, 2011, 104, 559–565.
+75 M. E. Povarnitsyn, V. B. Fokin and P. R. Levashov, Appl.
+Surf. Sci., 2015, 357, 1150–1156.
+Review Nanoscale
+21212 | Nanoscale, 2024, 16, 21189–21215 This journal is © The Royal Society of Chemistry 202476 J.-P. Colombier, P. Combis, F. Bonneau, R. Le Harzic and
+E. Audouard, Phys. Rev. B: Condens. Matter Mater. Phys.,
+2005, 71, 165406.
+77 M. Hashida, A. F. Semerok, O. Gobert, G. Petite and
+J.-F. Wagner, Nonresonant Laser-Matter Interaction, 2001,
+4423, 178–185.
+78 V. B. Fokin, M. E. Povarnitsyn and P. R. Levashov, Appl.
+Surf. Sci., 2017, 396, 1802–1807.
+79 J. Yao, D. Qi, H. Liang, Y. He, Y. Yao, T. Jia, Y. Yang,
+Z. Sun and S. Zhang, Ultrafast Sci., 2022, 2022, 9754131.
+80 D. J. Jorgensen, M. S. Titus and T. M. Pollock, Appl. Surf.
+Sci., 2015, 353, 700–707.
+81 D.-M. Rapp, A. Kiselev and J. Roth, arXiv, 2021, preprint,
+arXiv:2107.05415 [cond-mat.mtrl-sci], 10, 48550, DOI:
+DOI: 10.48550/arXiv.2107.05415.
+82 J. Roth, H.-R. Trebin, A. Kiselev and D.-M. Rapp, Appl.
+Phys. A, 2016, 122,1–13.
+83 P. Chaudhari and D. Turnbull, Science, 1978, 199, 11–21.
+84 J. F. Löffler, Intermetallics, 2003, 11, 529–540.
+85 J. Xu, D. Xue, O. Gaidai, Y. Wang and S. Xu, Processes,
+2023, 11, 1704.
+86 D. Iabbaden, J. Amodeo, C. Fusco, F. Garrelie and
+J.-P. Colombier, Phys. Rev. Mater., 2022, 6, 126001.
+87 S. Marinier and L. J. Lewis, Phys. Rev. B: Condens. Matter
+Mater. Phys., 2015, 92, 184108.
+88 K. Sokolowski-Tinten and D. von der Linde, Phys. Rev. B:
+Condens. Matter Mater. Phys., 2000, 61, 2643.
+89 H. Zhang, S. Wolbers, D. Krol, J. Dijkhuis and D. Van
+Oosten, J. Opt. Soc. Am. B, 2015, 32, 606–616.
+90 S. H. Lee, J. S. Lee, S. Park and Y. K. Choi, Numer. Heat
+Transfer, Part A, 2003, 44, 833–850.
+91 D. Korfiatis, K. T. Thoma and J. Vardaxoglou, J. Phys. D:
+Appl. Phys., 2007, 40, 6803.
+92 J. Liu, M. Wu, Z. Sun, Q. Zhang, Y. Zhu and Y. Fu, Appl.
+Surf. Sci., 2024, 661, 160022.
+93 E. Moon, I. Lee, D. Blaauw and J. D. Phillips, Prog.
+Photovoltaics: Res. Appl., 2019, 27, 540–546.
+94 A. Hirohata, K. Yamada, Y. Nakatani, I.-L. Prejbeanu,
+B. Diény, P. Pirro and B. Hillebrands, J. Magn. Magn.
+Mater., 2020, 509, 166711.
+95 S. Lee and Y. Lifshitz, Nature, 2003, 424, 500–501.
+96 Z. Q. Li, J. Wang and T. Sun, Curr. Nanosci., 2013, 9, 804–811.
+97 K. Cho, X. Wang, S. Nie, Z. Chen and D. M. Shin, Clin.
+Cancer Res., 2008, 14, 1310–1316.
+98 K. S. Soppimath, T. M. Aminabhavi, A. R. Kulkarni and
+W. E. Rudzinski, J. Controlled Release, 2001, 70,1–20.
+99 K. Kneipp, H. Kneipp and J. Kneipp, Acc. Chem. Res.,
+2006, 39, 443–450.
+100 C. E. Talley, J. B. Jackson, C. Oubre, N. K. Grady,
+C. W. Hollars, S. M. Lane, T. R. Huser, P. Nordlander and
+N. J. Halas, Nano Lett., 2005, 5, 1569–1574.
+101 F. Monticone and A. Alu, Chin. Phys. B, 2014, 23, 047809.
+102 F. Bourquard, A.-S. Loir, C. Donnet and F. Garrelie, Appl.
+Phys. Lett., 2014, 104, 104101.
+103 T. E. Itina, K. Gouriet, L. V. Zhigilei, S. Noël, J. Hermann
+and M. Sentis, Appl. Surf. Sci., 2007, 253, 7656–7661.
+104 N. Tsakiris, K. Anoop, G. Ausanio, M. Gill-Comeau,
+R. Bruzzese, S. Amoruso and L. Lewis, J. Appl. Phys., 2014,
+115, 243301.
+105 C. Jiang, Y. Mo, H. Wang, R. Li, M. Huang and S. Jiang,
+Comput. Mater. Sci., 2021, 196, 110545.
+106 S. Amoruso, S. Tuzi, D. K. Pallotti, C. Aruta, R. Bruzzese,
+F. Chiarella, R. Fittipaldi, S. Lettieri, P. Maddalena and
+A. Sambri, Appl. Surf. Sci., 2013, 270, 307–311.
+107 I. Umezu, A. Sugimura, M. Inada, T. Makino,
+K. Matsumoto and M. Takata, Phys. Rev. B: Condens.
+Matter Mater. Phys., 2007, 76, 045328.
+108 H. Wu, C. Wu, N. Zhang, X. Zhu, X. Ma and L. V. Zhigilei,
+Appl. Surf. Sci., 2018, 435, 1114–1119.
+109 A. Fojtik and A. Henglein, Ber. Bunsenges. Phys. Chem.,
+1993, 97, 252–252.
+110 F. Mafuné, J.-Y. Kohno, Y. Takeda, T. Kondow and
+H. Sawabe, J. Phys. Chem. B, 2001, 105, 5114–5120.
+111 G. Compagnini, A. A. Scalisi and O. Puglisi, Phys. Chem.
+Chem. Phys., 2002, 4, 2787–2791.
+112 C.-Y. Shih, C. Wu, M. V. Shugaev and L. V. Zhigilei,
+J. Colloid Interface Sci., 2017, 489,3–17.
+113 H.-J. Kull, Phys. Rep., 1991, 206, 197–325.
+114 K. Kadau, T. C. Germann, N. G. Hadjiconstantinou,
+P. S. Lomdahl, G. Dimonte, B. L. Holian and B. J. Alder,
+Proc. Natl. Acad. Sci. U. S. A., 2004, 101, 5851–5855.
+115 L. V. Zhigilei, E. Leveugle, B. J. Garrison, Y. G. Yingling
+and M. I. Zeifman, Chem. Rev., 2003, 103, 321–348.
+116 E. T. Karim, M. Shugaev, C. Wu, Z. Lin, R. F. Hainsey and
+L. V. Zhigilei, J. Appl. Phys., 2014, 115, 183501.
+117 I. Saraeva, S. Kudryashov, A. Rudenko, M. Zhilnikova,
+D. Ivanov, D. Zayarny, A. Simakin, A. Ionin and M. Garcia,
+Appl. Surf. Sci., 2019, 470, 1018–1034.
+118 D. Ivanov, P. Shakhov, G. Tikhonowsky, A. Popov,
+A. Mayorov, I. Zavestovskaya, S. Klimentov and
+A. Kabashin, Appl. Surf. Sci., 2024, 643, 158662.
+119 N. Wang, S. Rokhlin and D. Farson, Nanotechnology, 2008,
+19, 415701.
+120 A. Takami, H. Kurita and S. Koda, J. Phys. Chem. B, 1999,
+103, 1226–1232.
+121 Y. Zhang and J. Chen, J. Appl. Phys., 2008, 104, 054910.
+122 N. Wang, S. Rokhlin and D. Farson, J. Nanopart. Res.,
+2011, 13, 4491–4509.
+123 Y. Hu and J. Li, Int. J. Energy Clean Environ., 2016, 17,1–25.
+124 M. Senechal, Science, 1993, 260, 1170.
+125 J. Noh, J. Ha and D. Kim, Appl. Surf. Sci., 2020, 511,
+145574.
+126 P.-H. Huang, P.-C. Hsu, T.-H. Huang and C.-S. Chou, Appl.
+Phys. A, 2020, 126, 31.
+127 A. Sharif, N. Farid and G. M. O’Connor, Results Eng., 2022,
+16, 100731.
+128 G. Kamlage, T. Bauer, A. Ostendorf and B. Chichkov, Appl.
+Phys. A, 2003, 77, 307–310.
+129 Y. Qi, H. Qi, A. Chen and Z. Hu, Appl. Surf. Sci., 2014, 317,
+252–256.
+130 B. N. Chichkov, C. Momma, S. Nolte, F. Von Alvensleben
+and A. Tünnermann, Appl. Phys. A, 1996, 63, 109–115.
+Nanoscale Review
+This journal is © The Royal Society of Chemistry 2024 Nanoscale, 2024, 16, 21189–21215 | 21213131 N. N. Nedialkov, S. E. Imamova, P. A. Atanasov, P. Berger
+and F. Dausinger, 2005, 5777, 846–849.
+132 N. Nedialkov and P. Atanasov, Appl. Surf. Sci., 2006, 252,
+4411–4415.
+133 M. M. Gurav, U. Gupta and U. Dabade, Mater. Today:
+Proc., 2019, 19, 575–582.
+134 H. Wang, S. Zhu, G. Xu, W. Zhou, L. Li, D. H. Zhang,
+N. Ren, K. Xia and C. Shi, Opt. Laser Technol., 2018, 104,
+133–139.
+135 S. Shin, J.-G. Hur, J. K. Park and D.-H. Kim, Opt. Laser
+Technol., 2021, 134, 106618.
+136 C. Wang, Z. Zhang, X. Jing, Z. Yang and W. Xu, Opt. Laser
+Technol., 2022, 156, 108442.
+137 V. Tangwarodomnukun, J. Wang, C. Huang and H. Zhu,
+Int. J. Mach. Tools Manuf., 2014, 79,1–16.
+138 Z. Zhang, Q. Zhang, Q. Wang, Y. Fu and J. Xu, Opt. Laser
+Technol., 2021, 138, 106839.
+139 H. Rong, R. Jones, A. Liu, O. Cohen, D. Hak, A. Fang and
+M. Paniccia, Nature, 2005, 433, 725–728.
+140 K. You, G. Yan, X. Luo, M. D. Gilchrist and F. Fang,
+J. Manuf. Process., 2020, 58, 677–692.
+141 S. Wang, Y. Ding, Y. Li, C. Ge, W. Xie, H. Huo, L. Yang,
+W. Zhang and Y. Lu, Opt. Laser Technol., 2024, 170,
+110155.
+142 Q. Liu, J. Zhou, Y. Zhao, L. Xiong, T. Shi and Y. Long,
+Comput. Mater. Sci., 2019, 160, 420–429.
+143 G. Lin, J. Guo and P. Ji, Phys. Chem. Chem. Phys., 2021, 23,
+19482–19493.
+144 H. Pan, S. H. Ko and C. P. Grigoropoulos, ASME J. Heat
+Mass Transfer, 2008, 130, 092404.
+145 L. Yang, Y. Gan, Y. Zhang and J. Chen, Appl. Phys. A, 2012,
+106, 725–735.
+146 Y. Zhang, L. Wu, H. El-Mounayri, K. Brand and J. Zhang,
+Procedia Manuf., 2015, 1, 296–307.
+147 Y. Zhang and J. Zhang, J. Mater. Res., 2016, 31, 2233–
+2243.
+148 J. Nandy, N. Yedla, P. Gupta, H. Sarangi and S. Sahoo,
+Mater. Chem. Phys., 2019, 236, 121803.
+149 Z. Liu, Q. Cheng, Y. Wang, Y. Li and J. Zhang, Chem. Eng.
+Sci., 2020, 218, 115583.
+150 Y. Yang, Z. Li, S. Yang, Y. Li and J. Huang, Int. J. Heat
+Mass Transfer, 2020, 159, 120110.
+151 X.-N. Hao and X. Liu, Rare Met., 2022, 41, 3677–3683.
+152 S. Paul, S. Nagahanumaiah, S. Mitra and D. Roy,
+Simulations for Design and Manufacturing, 2018, vol. 10,
+pp. 259–292, DOI: 10.1007/978-981-10-8518-5_10.
+153 M. Bass, D. Beck and S. M. Copley, 4th European ElectroOptics Conference, 1979, vol. 164, pp. 233–240.
+154 J. Chen, Q. An, W. Ming and M. Chen, J. Eur. Ceram. Soc.,
+2021, 41, 5835–5849.
+155 J. Chen, Q. An, Q. Gong, D. Zeng and M. Chen, J. Eur.
+Ceram. Soc., 2023, 43, 1352–1365.
+156 S. A. Tadavani, R. S. Razavi and R. Vafaei, Opt. Laser
+Technol., 2017, 87, 72–78.
+157 H. Song, J. Dan, J. Li, J. Du, J. Xiao and J. Xu, J. Manuf.
+Process., 2019, 38,9–20.
+158 C. Cao, Y. Zhao, J. Meng, D. Dai, Q. Liu, G. Liu, H. Zhou,
+Z. Song, H. Zhang and X. Zhang, Int. J. Adv. Manuf.
+Technol., 2023, 125, 4467–4483.
+159 K.-S. Kim, J.-H. Kim, J.-Y. Choi and C.-M. Lee, Int. J. Precis.
+Eng. Manuf, 2011, 12, 753–759.
+160 J. Navare, D. Kang, D. Zaytsev, C. Bodlapati, D. Ravindra
+and H. Shahinian, Procedia Manuf., 2020, 48, 606–610.
+161 S. Park, Y. Wei and X. Jin, CIRP Ann., 2018, 67, 193–196.
+162 G. Ye, S. Xue, M. Jiang, X. Tong and L. Dai, Int. J. Plast.,
+2013, 40, 39–55.
+163 R. Komanduri and L. Raff, Proc. Inst. Mech. Eng., Part B:
+J. Eng. Manuf., 2001, 215, 1639–1672.
+164 X. Luo, K. Cheng, X. Guo and R. Holt, Int. J. Prod. Res.,
+2003, 41, 1449–1465.
+165 S. Z. Chavoshi, S. Goel and X. Luo, Modell. Simul. Mater.
+Sci. Eng., 2015, 24, 015002.
+166 S. Z. Chavoshi, S. Goel and X. Luo, J. Manuf. Process.,
+2016, 23, 201–210.
+167 S. Z. Chavoshi and X. Luo, Comput. Mater. Sci., 2016, 113,
+1–10.
+168 X. Chen, C. Liu, J. Ke, J. Zhang, X. Shu and J. Xu, Mater.
+Des., 2020, 190, 108524.
+169 X. Wu, X. Tang and F. Qu, Appl. Phys. A, 2024, 130, 248.
+170 C. Liu, J. Chu, X. Chen, J. Xiao and J. Xu, Mol. Simul.,
+2020, 46, 957–965.
+171 K. You, F. Fang and G. Yan, Int. J. Mach. Tools Manuf.,
+2021, 168, 103770.
+172 E. Paul, C. J. Evans, A. Mangamelli, M. L. McGlauflin and
+R. S. Polvani, Precision Eng., 1996, 18,4–19.
+173 R. Narulkar, S. Bukkapatnam, L. Raff and R. Komanduri,
+Comput. Mater. Sci., 2009, 45, 358–366.
+174 Y. Niu, D. Zhao, S. Wang, S. Li, Z. Wang and H. Zhao,
+Mater. Today Commun., 2021, 26, 102042.
+175 Z. Li, F. Zhang, X. Luo, W. Chang, Y. Cai, W. Zhong and
+F. Ding, J. Eur. Ceram. Soc., 2019, 39, 705–717.
+176 Z. Ma, Q. Wang, J. Dong, Z. Wang and T. Yu, Precision
+Eng., 2021, 72, 798–806.
+177 J. Li, Q. Fang, L. Zhang and Y. Liu, Appl. Surf. Sci., 2015,
+324, 464–474.
+178 X. Guo, Q. Li, T. Liu, C. Zhai, R. Kang and Z. Jin, Mater.
+Sci. Semicond. Process., 2016, 51, 15–19.
+179 H. Dai and G. Chen, Mol. Simul., 2017, 43, 42–51.
+180 H. Dai, S. Li and G. Chen, Nucl. Instrum. Methods Phys.
+Res., B, 2018, 414, 61–67.
+181 B. Meng and C. Li, Ceram. Int., 2023, 49, 15349–15356.
+182 Y. He, G. Xiao, S. Zhu, G. Liu, Z. Liu and Z. Deng,
+Int. J. Mach. Tools Manuf., 2023, 186, 104002.
+183 E. Akca and A. Gürsel, Period. Eng. Nat. Sci., 2015, 3, 15–27.
+184 E. P. George, D. Raabe and R. O. Ritchie, Nat. Rev. Mater.,
+2019, 4, 515–534.
+185 T. W. Clyne and D. Hull, An introduction to composite
+materials, Cambridge university press, 2019.
+186 J. Li, J. Lu, A. Chew, S. Han, J. Li, Y. Wu, H. Wang,
+S. Ghimire and Z. Chang, Nat. Commun., 2020, 11, 2748.
+187 Y. Huang, Y. Zhou, J. Li and F. Zhu, Appl. Surf. Sci., 2023,
+615, 156436.
+Review Nanoscale
+21214 | Nanoscale, 2024, 16, 21189–21215 This journal is © The Royal Society of Chemistry 2024188 W. Cai, J. Wang, P. Jiang, L. Cao, G. Mi and Q. Zhou,
+J. Manuf. Syst., 2020, 57,1–18.
+189 M. H. Arshad, K. K. Saxena, S. Huang and D. Reynaerts,
+Int. J. Mach. Tools Manuf., 2024, 200, 104182.
+190 H. Jiao, G. Zhang, P. Huang, C. Lu, Y. Huang, J. Zhou and
+Y. Long, J. Manuf. Process., 2024, 120, 170–191.
+191 G. K. Lockwood, D. Hazen, Q. Koziol and R. S. Canon,
+Lawrence Berkeley Natl. Lab., 2024, 2, 9241–9372.
+192 J. Zeng, D. Zhang, D. Lu, P. Mo, Z. Li, Y. Chen, M. Rynik,
+L. A. Huang, Z. Li and S. Shi, J. Chem. Phys., 2023, 159, 054801.
+193 L. Jiang, A.-D. Wang, B. Li, T.-H. Cui and Y.-F. Lu, Light:
+Sci. Appl., 2018, 7, 17134–17134.
+Nanoscale Review
+This journal is © The Royal Society of Chemistry 2024 Nanoscale, 2024, 16, 21189–21215 | 21215

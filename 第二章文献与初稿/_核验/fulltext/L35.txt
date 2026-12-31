@@ -1,0 +1,864 @@
+Full length article
+Novel coupling model with experimental validation for realistic 
+femtosecond laser processing of 4H-SiC
+Runsheng Zheng a,1, Mengda Wang a,1, Yan Liu b, Qingbo Li a,* , Xiaoqing Liu a, Junlei Wang a, 
+Fapeng Yu a
+, Xian Zhao a,*
+a Center for Optics Research and Engineering, Key Laboratory of Laser & Infrared System, Ministry of Education, Shandong University, Qingdao 266237, China b Liaocheng Science and Technology Development Promotion Center, Liaocheng 252000, Shandong, China
+ARTICLE INFO
+Keywords:
+4H-SiC
+Femtosecond laser
+Processing thresholds
+Novel coupling model
+Interaction mechanisms
+ABSTRACT
+Silicon carbide (SiC) is recognized as a next-generation semiconductor material with transformative potential for 
+applications ranging from integrated circuits to augmented reality (AR) waveguides. Yet its extreme hardness and 
+brittleness severely hinder precision fabrication. To overcome these limitations, we employ femtosecond laser 
+processing technology and develop a new coupled model to capture the realistic interaction between the laser and 
+4H-SiC. The results reveal three fluence-dependent dominant interaction mechanisms and corresponding processing regimes: (i) characteristic modification (0.37–2.65 J/cm2) for property tuning; (ii) a cold processing window (2.65–6.02 J/cm2) for high-quality structural patterning; and (iii) a thermal-dominant regime (>6.02 J/cm2). 
+Notably, this study quantitatively decouples the contributions of non-thermal and thermal effects to the processing 
+morphology in terms of both lateral radius and depth during femtosecond laser processing. The proposed model 
+demonstrates quantitative agreement with experimental thresholds and surface morphologies, thereby establishing 
+a critical roadmap for optimizing the femtosecond laser processing of 4H-SiC.
+1. Introduction
+As a next-generation semiconductor material, 4H‑SiC exhibits superior carrier mobility, a relatively wide bandgap, and a high breakdown 
+electric field, making it a critical material platform for fabricating 
+advanced optoelectronic chips, power MOSFETs, and automotive inverters [1–4]. Furthermore, its high transparency in the visible range, 
+combined with a relatively high refractive index and excellent thermal 
+conductivity, renders it an ideal candidate for augmented‑reality (AR) [5]
+devices and specialized optical components. Nevertheless, the precision 
+processing of 4H-SiC poses formidable challenges due to its exceptional 
+hardness, brittleness, and chemical inertness. Conventional techniques, 
+such as mechanical grinding, often induce brittle fractures and severe tool 
+wear, compromising surface integrity and thereby hindering widespread 
+industrial implementation.
+Recent advances in femtosecond laser-based precision processing offer 
+a promising alternative for achieving high-precision and damage-free 
+machining of 4H-SiC [6,7]. This technology not only enhances surface 
+quality and processing efficiency but also significantly expands the 
+application potential of this material [8]. Some excellent studies have 
+further demonstrated that the highly localized and nonequilibrium energy 
+deposition induced by femtosecond lasers enables precise regulation of 
+transient thermal processes, material transformation, and multiscale 
+structure formation, further highlighting the importance of understanding 
+laser energy deposition in advanced materials processing [9–11]. The 
+realization of high-efficiency and high-quality processing using femtosecond lasers relies critically on the precise control of laser parameters, 
+which in turn necessitates a thorough understanding of the underlying 
+interaction mechanisms between femtosecond laser pulses and 4H-SiC. 
+Therefore, elucidating these mechanisms is essential for improving processing quality and advancing semiconductor manufacturing technologies.
+In recent years, significant progress has been made in studying the 
+interaction mechanism between 4H-SiC and femtosecond lasers, thanks to 
+ultrafast laser processing technology advancements and the rapid emergence of 4H-SiC devices. Early investigations primarily focused on experimental approaches and microstructural characterization [12,13]. 
+Combining experimental studies with computational simulations has 
+proven effective in gaining comprehensive insights into these interactions. 
+* Corresponding author.
+E-mail addresses: liqingbo2016@sdu.edu.cn (Q. Li), xianzhao@sdu.edu.cn (X. Zhao). 1 Contribute Equally.
+Contents lists available at ScienceDirect
+Optics and Laser Technology
+journal homepage: www.elsevier.com/locate/optlastec
+https://doi.org/10.1016/j.optlastec.2026.116521
+Received 26 March 2026; Received in revised form 16 September 2026; Accepted 23 September 2026 
+Optics & Laser Technology 204 (2026) 116521
+Available online 3 November 2026
+0030-3992/© 2026 Elsevier Ltd. All rights are reserved, including those for text and data mining, AI training, and similar technologies.The two-temperature model (TTM) has been extensively adopted as a key 
+theoretical framework for exploring the fundamental processes in femtosecond laser-material interactions [14]. For instance, Wu et al. [15] systematically investigated the ablation threshold and surface structures of 
+4H-SiC induced by femtosecond laser irradiation, employing TTM to account for variations in carrier density and temperature. Huang et al. [16]
+utilized a multi-physics model integrating finite element analysis, molecular dynamics, and TTM to reveal the multi-scale dynamics of laserinduced modification. Zhao et al. [17] combined multi-scale simulations 
+with experimental validation to study the ablation process, reporting a 
+deviation of less than 29% between simulated and experimental results. Liu 
+and Cheng [18] investigated the near-threshold transient dynamics of 4HSiC using a dynamic optical-coupled TTM, achieving a nanoscale ablation 
+depth of ~ 12 nm with a single 515 nm femtosecond pulse. Other models 
+have also been applied: Feng et al. [19] combined experiments with 
+computational fluid dynamics (CFD) to study the remelted layer formation 
+mechanism, while Song et al. [20] employed in situ high-resolution imaging coupled with finite-difference time-domain (FDTD) simulations to 
+dynamically track the evolution of laser-induced surface morphologies. 
+Despite these valuable contributions, capturing the full complexity of 
+physical field coupling in laser-4H-SiC interactions presents ongoing 
+challenges. Current theoretical models still lack the capacity to simultaneously describe transformation thresholds and processing morphologies 
+that consistently align with experimental results. Additionally, the specific 
+roles and relative importance of thermal versus non-thermal effects require 
+more systematic exploration. These gaps suggest that developing an integrated theoretical framework, which explicitly accounts for these coupled 
+effects, is essential to bridge the remaining gap between theory and 
+experiment.
+To overcome the limitations of existing models and experimental 
+validation issues, this work integrates experimental studies with a new 
+coupled modeling framework to systematically clarify the three dominant interaction regimes: structural modification, cold processing, 
+thermal processing, and their corresponding fluence thresholds during 
+single‑pulse femtosecond laser processing of 4H‑SiC. The proposed 
+model incorporates Keldysh theory into the TTM, implemented via a 
+hybrid finite difference method (FDM) and finite element method (FEM) 
+framework. It further provides, for the first time, a quantitative evaluation of the relative roles of thermal and non‑thermal effects in surface 
+processing morphology, including both lateral extension and depth. This 
+combined theoretical and experimental approach provides deeper 
+insight into the realistic interaction between the laser and 4H-SiC, 
+facilitating the advancement of femtosecond laser processing techniques for high-performance micro/nano-devices based on this material.
+2. Methods
+2.1. Experimental
+This experiment aims to investigate the surface modifications of 4HSiC wafers induced by femtosecond laser irradiation, with a focus on the 
+influence of laser energy density on the morphology of ablation pits 
+(depth and diameter). The results will provide crucial experimental data 
+for validating theoretical models. To precisely examine the interaction 
+between a single laser pulse and the material while minimizing thermal 
+accumulation effects from spot overlap, the experiments were conducted 
+using a single-pulse femtosecond laser. The sample used was a 6-inch Ntype conductive 4H-SiC wafer with a thickness of 350 μm, supplied by 
+SICC Co., Ltd. Prior to laser treatment and characterization, the sample 
+was ultrasonically cleaned in anhydrous ethanol and subsequently 
+rinsed with deionized water.
+A UV/Vis/NIR micro-spectrometer (Model PV20/30 from CRAIC 
+Technologies) was employed to acquire reflectance and transmittance 
+spectra of 4H-SiC. A xenon lamp was used to generate broad-spectrum 
+illumination during the measurements. A 10 × microscope objective 
+with a numerical aperture (NA) of 0.2 defined the measurement area, 
+which was approximately 50 μm × 50 μm. Using the Beer-Lambert 
+equation, the absorption coefficient of the sample was calculated to be 
+3208.46 /m.
+A FemtoYL-50 fs laser system (Wuhan Changjiang Sodan Laser Co., 
+Ltd.) was employed for irradiation, with laser parameters adjusted via 
+control software. A Gaussian laser beam with a wavelength of 1030 nm, 
+a pulse duration of 300 fs, and a repetition rate of 25 kHz was adopted. 
+The schematic diagram of the laser irradiation system is shown in Fig. 1. 
+The laser processing was performed using an LMF2020 system equipped 
+with a 50 × objective (NA = 0.45, spot diameter ≈ 2.88 μm). Initial inspection of the sample surface was carried out using optical microscopy 
+(OM). Detailed microstructural and morphological characterization was 
+conducted using a Crossbeam 550 scanning electron microscope (SEM, 
+Zeiss). The surface morphology of a 10 μm × 10 μm area centered on the 
+irradiated region was examined using atomic force microscopy (AFM, 
+SmartSPM-1000 system, AIST) in tapping mode at a scanning speed of 
+0.4 Hz and a resolution of 1024 × 1024 pixels. Raman spectroscopy was 
+conducted using a LabRam HR Evolution system (Horiba Jobin Yvon) 
+with the following parameters: a 532 nm continuous-wave Nd:YAG laser 
+(100 mW) as the excitation source; a 500 nm (1800 grooves/mm) 
+grating; a 100 × objective (N.A. = 0.9); a 200 μm confocal pinhole; and a 
+spectral acquisition range from 150 cm-1 to 1050 cm-1.
+3. Simulation
+In this work, the processing energy thresholds are classified into 
+Fig. 1. Optical path diagram of the laser irradiation system.
+R. Zheng et al. Optics and Laser Technology 204 (2026) 116521
+2three categories: the critical plasma threshold, the non-thermal removal 
+threshold, and the thermal ablation threshold. A FEM model coupled 
+with FDM was developed by COMSOL Multiphysics in conjunction with 
+MATLAB. Although most existing simulations of laser processing in 4HSiC are based on thermal conduction laws and the classical TTM, few 
+computational studies to date have accurately predicted the damage 
+threshold for 4H-SiC. This gap complicates the selection of practical 
+processing parameters for 4H-SiC in engineering applications. Accordingly, a coupled model is designed to simulate the realistic physical 
+processes on the material surface and predict the processing energy 
+thresholds, thereby establishing a reliable numerical framework for 
+investigating femtosecond laser processing of 4H-SiC.
+The laser source was modeled with a Gaussian spatial profile and 
+temporal distribution conforming to the Beer-Lambert law. The 
+expression for the laser source can be described by Eq. (1), while represents the surface heat source with a Gaussian temporal and spatial 
+distribution [21]. 
+I(r, z, t) = 0.94 1 − R(N)
+tp
+Erhoexp(− 2 r2
+w2
+0
+)
+exp(− 2ln4 (t − tc)
+2
+t2
+p
+)
+*exp(−
+∫ z
+0
+(α + θN)dz )
+(1) 
+where tp is the FWHM for the pulse, w0 is the waist radius for the laser, 
+and α is the absorption coefficient at 1030 nm wavelength. θ is the freecarrier absorption parameter. Erho represents the Gaussian laser energy 
+density, as defined in Eq. (2). 
+Erho = 2E
+πw2
+0
+(2) 
+where E is the pulse energy, which can be described withE = Plight
+frep . frep is 
+the repetition frequency. Plight is the laser's average power.
+Under high-power femtosecond laser irradiation, the dielectric constant of the 4H-SiC surface changes, thereby affecting the refractive 
+index and reflectivity of the material surface. Therefore, the Drude–Fresnel model [18,22,23] is introduced in the present model to calculate 
+the reflectivity variation of 4H-SiC under laser irradiation. The reflectivity R(N) of n-type 4H-SiC can be described as: 
+⎧
+⎪⎪⎪⎪⎪⎪⎪⎪⎪⎪⎪⎨
+⎪⎪⎪⎪⎪⎪⎪⎪⎪⎪⎪⎩
+R = (n − 1)
+2 + k2
+(n + 1)
+2 + k2
+n =
+̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅
+ε1 + ̅̅̅̅̅̅̅̅̅̅̅̅̅̅ε2
+1 + ε22
+√
+2
+√
+κ =
+̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅
+− ε1 + ̅̅̅̅̅̅̅̅̅̅̅̅̅̅ε2
+1 + ε22
+√
+2
+√
+(3) 
+here ε1 is the real part of εSiC, ε2 is the imaginary part of εSiC, n is the 
+refractive index of the material, and κ is the extinction coefficient of the 
+material. εSiC will be calculated using Eq. (4): 
+⎧
+⎪⎪⎪⎪⎪⎨
+⎪⎪⎪⎪⎪⎩
+εSiC = εSiC0 − ω2
+p
+ω2(1 + i/(ωτD))
+ωp =
+̅̅̅̅̅̅̅̅̅̅
+e2N
+m*
+eε0
+√ (4) 
+where ωp is the plasma oscillation frequency, e is the elementary charge, 
+N is the carrier density, me* is the effective electron mass, ε0 is the 
+vacuum permittivity, εSiC0 is the dielectric constant of n-type 4H-SiC at a 
+wavelength of 1030 nm under normal conditions which can be calculated by εSiC0 = (n0 + iκ0)
+2
+, n0 is the refractive index at normal conditions, κ0 is the extinction coefficient at normal conditions which can be 
+calculated by κ0 = αλ/4π, ω is the laser angular frequency, and τD is the 
+carrier collision time, which is determined by the carrier drift velocity 
+under an extreme electric field. Detailed laser source and optical parameters are shown in Table 1.
+Femtosecond laser cold processing enables high-precision material 
+modification via predominantly non-thermal mechanisms. Under 
+infrared laser irradiation, the outermost electrons of silicon and carbon 
+atoms are excited through multiphoton absorption and tunneling processes, establishing an initial seed electron density. These seed electrons 
+subsequently initiate collisional ionization, triggering an avalanche 
+ionization process accompanied by electron-hole pair diffusion. The 
+resulting high-frequency plasma formation ultimately induces structural 
+damage in the 4H-SiC crystal. In this study, the Keldysh photoionization 
+theory [25] is employed to model the multiphoton and tunneling ionization mechanisms. The rate of multiphoton ionization is given by: 
+w = 2
+9π2
+Eg
+ℏ
+(mEg
+ℏ2
+)3
+2
+( eℏF
+m
+1
+2Eg
+3
+2
+)5
+2
+× exp{− π
+2
+m
+1
+2Eg
+3
+2
+eℏF
+(
+1 − 1
+8
+mω2Eg
+e2F2
+) }
+(5) 
+The rate of tunnelling ionization is given by: 
+w = 2ω
+9π
+(mω
+ℏ
+)3
+2
+Φ
+[(2 <
+E*
+g
+ℏω + 1 > −
+2E*
+g
+ℏω
+)1
+2 ]
+×
+exp{2 <
+E*
+g
+ℏω + 1 >
+(
+1 − e2F2
+4mω2Eg
+) }( e2F2
+16mω2Eg
+)<
+E*
+g
+ℏω+1>
+(6) 
+And the rate of mix ionization is given by: 
+w = 2ω
+9π
+( ̅̅̅̅̅̅̅̅̅̅̅̅ 1+γ2 √
+γ
+mω
+ℏ
+)
+Q
+(
+γ,
+E*
+g
+ℏω
+)
+×
+exp{− π <
+E*
+g
+ℏω+1 > ×
+[
+K
+(
+γ
+̅̅̅̅̅̅̅̅̅̅̅̅ 1+γ2 √
+)
+− E
+(
+γ
+̅̅̅̅̅̅̅̅̅̅̅̅ 1+γ2 √
+)]
+/E
+(
+1
+̅̅̅̅̅̅̅̅̅̅̅̅ 1+γ2 √
+)}
+(7) 
+Drude collision ionization [26] will handle the avalanche ionization. 
+The process can be described as: 
+WDrude = σcIN
+Eg
+(8) 
+σc = e2
+1 + ω2τ2
+c
+τc
+cε0nm*
+e
+(9) 
+τc = 16πε2
+0
+̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅
+m*
+e
+(
+0.1Eg
+)3
+√
+̅̅̅
+2
+√ e4N (10) 
+Different partial differential equations (PDEs) were employed to 
+model the underlying physical processes. The interaction between a 
+femtosecond laser beam and 4H-SiC induces free electron generation via 
+the ionization of the substrate material. The evolution of free electron 
+Table 1 
+Laser source and optical parameters.
+Parameter Value Unit Description
+λ 1030 nm Wavelength
+ω 1.83 × 1015 1/s Angular Frequency
+frep 25,000 Hz Repetition Frequency
+n0 2.58 − Refractive Index [24](Normal 
+Conditions)
+tp 300 fs FWHM
+w0 1.44 μm Spot Radius
+α 3208.46 1/m Absorption Coefficient
+E 0.1, 0.15, 0.2, 0.3, 0.5, 
+0.7
+μJ Pulse Energy
+R. Zheng et al. Optics and Laser Technology 204 (2026) 116521
+3density is governed by a Fokker-Planck equation (Eq. (11)) [27] and the 
+Eq. (15) effectively captures the critical plasma electron density 
+threshold at which non-thermal damage begins to occur. Simultaneously, a modified two-temperature model (Eqs. (12) and (13)) was 
+applied to characterize the behavior near the laser-induced damage 
+threshold arising from thermal effects during femtosecond laser irradiation. The coupled time-evolution equations for electronic and lattice 
+energies provide a comprehensive framework for understanding the 
+energy transfer dynamics between electrons and the lattice. 
+∂N
+∂t = ∇⋅(D∇N) + WKeldysh + WDrude − γN3 − aN (11) 
+Ce(N)
+∂Te
+∂t = ∇(ke∇Te)− G(Te − Tl) + Q (12) 
+Cl(Tl)
+∂Tl
+∂t = ∇(kl∇Tl) + G(Te − Tl) (13) 
+Q = αI + WKeldysh⋅nℏω + NθI − Eg (Tl)
+∂N
+∂t
+− 3kB
+∂N
+∂t (14) 
+Ncr = 4π2c2meε0
+λ2e2 (15) 
+− →n ⋅
+→q = h(Text − Tl) (16) 
+here Ce(N) = 3NkBrepresents electron capacity, which is determined by 
+carrier concentration N [28]. Te and Tl represent the electron temperature and lattice temperature, respectively. The electron–phonon coupled 
+factor G is defined asG = 3NkB
+τe , where τe denotes the electron–phonon 
+relaxation time in solid 4H-SiC [29]. Eq. (14) represents the multiscale 
+linear and nonlinear factors which can lead to variation of thermodynamics in 4H-SiC. Eq. (16) represents vaporization removal [30]. Other 
+relevant parameters are shown in Table 2.
+Considering the rotational symmetry of the Gaussian beam, a threedimensional axisymmetric FEM model was developed. The FEM model 
+setup is illustrated in Fig. 2, where the center of the Gaussian beam is 
+aligned with the axis of symmetry. In the finite element simulations, a 
+two-dimensional geometry of 3 × 6 μm was adopted, and the threedimensional structure was generated by rotating the rectangular geometry. The minimum mesh size was set to 0.01 μm, with a temporal 
+step size of 10 fs. The simulation concluded after a relaxation period of 
+6000 fs. Details of the mesh- and time-step-independence tests and the 
+corresponding convergence analysis are provided in the Supporting Information S1. The initial temperature of the lattice and electrons is set to 
+300 K.
+4. Results & discussion
+Fig. 3(a)–(f) shows the laser single-pulse irradiation zones observed 
+under a 100 × objective lens. As the pulse energy increases, significant 
+changes in surface morphology are visible under optical microscopy, 
+suggesting that the extent of damage to the crystal structure also escalates with higher pulse energies. To investigate the surface morphology 
+of the laser-irradiated regions in greater detail and to further analyze the 
+correlation between laser pulse energy and surface morphology, we 
+characterized the irradiated areas using higher-resolution SEM, as 
+shown in Fig. 4(a)-(f). Fig. 4(a) and (b) show the surface morphologies of 
+single-pulse irradiation regions at pulse energies of 0.1 μJ and 0.15 μJ, 
+respectively. No splattered nanoparticles are observed; only clean circular pits are visible, indicating the dominance of nonlinear effects 
+Table 2 
+Material parameters of N-type 4H-SiC.
+Parameter Value Unit Description
+kl 1.48 W/ 
+(m⋅K)
+Lattice thermal conductivity 
+[21]
+ke 27.3 W/ 
+(m⋅K)
+Electronic thermal 
+conductivity [21]
+Cl 1.66 × 105 J/ 
+(m3
+⋅K)
+Lattice heat capacity [21]
+N0 5 × 1024 1/m3 Nitrogen doping density
+rho 3210 kg/m3 Density
+a 3.846 × 106 1/s Recombination coefficient 
+[17]
+γ 7 × 10-31 cm6
+/s Auger recombination 
+coefficient [27]
+Eg0 3.26 eV Bandwidth (0 K)
+D 10.68 × 300/Te cm2
+/s Ambipolar diffusion 
+coefficient [31]
+Eg(Tl) Eg0-6.5 × 10-4 × Tl
+2
+/ 
+(Tl + 1300)
+eV Band Width [32]
+k(Tl) 2.67 × 105
+/Tl
+1.26 W/ 
+(m⋅K)
+N-type 4H-SiC thermal 
+conductivity [33]
+Cp(Tl) 0.48 + 0.023 × exp(Tl/ 
+262)
+J/(g⋅K) N-type 4H-SiC crystal heat 
+capacity [33]
+Tm 2973 ~ 3100 K Melting Point [34,35]
+Text 3514 K Evaporation Temperature
+me* 0.42me kg Effective electron mass [36]
+Fig. 2. Graphic model in FEM simulation.
+R. Zheng et al. Optics and Laser Technology 204 (2026) 116521
+4Fig. 3. Surface morphology of the laser-irradiated area, characterized by OM, the scale bar in the figure represents 4 μm. (a)-(f) Surface morphology of the singlepulse irradiated area with pulse energies of 0.1 μJ, 0.15 μJ, 0.2 μJ, 0.3 μJ, 0.5 μJ, and 0.7 μJ., respectively.
+Fig. 4. Surface morphology characterization of the laser-irradiated region using SEM and AFM. (a)-(f) SEM images of single-pulse irradiated regions with pulse 
+energies of 0.1 μJ, 0.15 μJ, 0.2 μJ, 0.3 μJ, 0.5 μJ, and 0.7 μJ. (g)-(l) Corresponding AFM topographic images of the single-pulse irradiated regions with pulse energies 
+of 0.1 μJ, 0.15 μJ, 0.2 μJ, 0.3 μJ, 0.5 μJ, and 0.7 μJ. (m) Depth profile across a single-pulse irradiated region. (n) Relationship between crater depth and pulse energy 
+for the single-pulse irradiated regions.
+R. Zheng et al. Optics and Laser Technology 204 (2026) 116521
+5during irradiation. The diameters of the circular craters at 0.1 μJ and 
+0.15 μJ were 777.78 nm and 1271.22 nm, respectively, both smaller 
+than the laser spot diameter (2.88 μm). This indicates that the laser 
+damage threshold corresponds to the edge fluence of the damage crater 
+formed at 0.1 μJ. Through calculation, the laser fluence at 0.1 μJ is 
+determined to be 3.07 J/cm2
+. Based on the Gaussian beam flux energy 
+distribution, the damage threshold (edge fluence) of 2.65 J/cm2 was 
+calculated, as detailed in the Supporting Information S2. At 0.2 μJ, 
+sputtered nanoparticles began appearing within the circular pits, indicating the melting temperature had just been reached, as shown in Fig. 4
+(c). At 0.3 μJ, sputtered nanoparticles were observed within the pits, 
+with thermal effects becoming more pronounced as energy increased, as 
+depicted in Fig. 4(d). Notably, at pulse energies of 0.5 μJ and 0.7 μJ, 
+melting and extensive recrystallization occur within the crater. These 
+observations indicate that as energy increases, the physical process 
+transitions from a nonlinear effect playing the primary role to a combined action of nonlinear and thermal effects, with thermal effects 
+becoming increasingly dominant at higher energies.
+AFM was employed to characterize the irradiated regions and to 
+further investigate the vertical influence of laser irradiation on the 
+sample. The corresponding results are presented in Fig. 4(g)–(l). With 
+increasing pulse energy, the roughness of the surrounding area progressively increases, and sputtered particles become increasingly 
+evident. Depth profiles measured along the z-axis, as depicted in Fig. 4
+(m), reveal a Gaussian-shaped distribution. The inner wall and surrounding regions remain relatively smooth at lower pulse energies 
+Fig. 5. (a) Raman spectroscopy of the laser-irradiated regions. (b) Dependence of the 777 cm-1 Raman peak intensity on laser pulse energy. (c)-(h) Raman intensity 
+mapping of regions irradiated with 0.1 μJ,0.15 μJ,0.2 μJ,0.3 μJ, 0.5 μJ and 0.7 μJ.
+R. Zheng et al. Optics and Laser Technology 204 (2026) 116521
+6(0.1 μJ and 0.15 μJ). However, at higher energies, burrs become more 
+prevalent on the inner wall, and the surrounding surface exhibits 
+increased roughness. As shown in Fig. 4(n), the depth of the ablation pit 
+increases consistently with pulse energy, demonstrating a direct correlation between ablation depth and laser energy. Furthermore, the increase in crater depth with laser fluence is attributed to heat transfer 
+dynamics. Specifically, the molten zone propagates vertically from the 
+irradiation center, a process governed by viscous flow and subsequent 
+recrystallization.
+Raman spectroscopy was employed to characterize the laser-irradiated 
+regions and to evaluate the laser-induced structural transformation in 4HSiC. As shown in Fig. 5(a), the central region of the irradiated area exhibits 
+characteristic Raman peaks at 204 cm-1 (transverse acoustic, TA mode), 
+777.4 cm-1 (transverse optical, TO mode), and 960 cm-1 (longitudinal optical, LO mode). These key features confirm that the material largely retains 
+the fundamental structural characteristics of 4H-SiC across all tested energy levels. Fig. 5(b) shows the variation in the intensity of the 777 cm-1 
+peak within the single-pulse irradiated region as a function of increasing 
+pulse energy. The gradual decrease in Raman peak intensities with higher 
+pulse energies indicates progressive degradation of the crystalline structure 
+of 4H-SiC. Fig. 5 (c)-(h) present two-dimensional Raman mapping results 
+based on the 204 cm-1 band. At a pulse energy of 0.1 μJ, the irradiated area 
+exhibits minimal structural damage with essentially no thermodynamic 
+phase transition, indicating a predominant nonlinear effect. When the 
+irradiation energy increases to 0.15 μJ, slight structural damage occurs in 
+the irradiated area with a limited impact range, suggesting that nonlinear 
+effects remain dominant. With further increase in irradiation energy, both 
+the extent of structural damage and the overall affected area expand. 
+Distinct green and yellow rings are observed between the blue-damaged 
+crater and the red-undamaged region, suggesting intermediate stages of 
+structural modification without complete ablation. This phenomenon will 
+be further elucidated through theoretical simulations.
+The Keldysh ionization theory is employed to illustrate the photoionization dynamics, a critical component in the laser-4H-SiC interaction 
+mechanism. The Keldysh ionization rate in 4H-SiC under laser irradiation 
+was calculated over the intensity range from 10⁶ to 101
+⁶ W/cm2, as shown 
+in Fig. 6(a). The ionization mechanism is determined by the Keldysh 
+parameter γ. Before γ decreases to 1, the sample predominantly experiences a multiphoton ionization process, during which the laser power 
+density falls within the range characteristic of GW to TW pulsed lasers. 
+Once γ approaches 1, the probability of tunneling ionization increases 
+with rising power density, thereby enhancing the overall photoionization 
+within the crystal. At a power density of 1014 W/cm2
+, the contribution of 
+multiphoton ionization diminishes to zero, while tunneling ionization 
+peaks and becomes the dominant mechanism.
+With further increase in power density, the ionization curve flattens, 
+indicating that the ionization rate saturates and stabilizes. The set of 
+pulsed laser sources used in the simulations is presented in Fig. 6(b). It can 
+be observed from the figure that at 0.1 μJ, the photoionization process is 
+mainly dominated by multiphoton absorption. When the energy exceeds 
+0.15 μJ, the laser intensity reaches the order of 1013 W/cm2
+, and the 
+ionization of 4H-SiC gradually transitions from a multiphoton process to 
+tunneling ionization. In this regime, the physical process of ionization is 
+relatively complex, and the ionization rate further increases.
+High-energy laser irradiation on the surface of semiconductor materials can cause instantaneous reflectivity changes and even lead to 
+permanent changes in the reflectivity of the material surface. As shown 
+in Fig. 6(c), when irradiated by a femtosecond laser, the instantaneous 
+change of surface reflectivity of N-type 4H-SiC can reach the order of 10- 
+1
+. Moreover, with the increase of laser energy, the growth of reflectivity 
+becomes more obvious and considerable. It can be verified that when a 
+high-energy laser irradiates the semiconductor surface, it causes dramatic carrier changes, and the semiconductor then exhibits properties 
+similar to metals. The instantaneous reflectivity increases to hinder the 
+continuous injection of high-energy laser energy, forming the plasma 
+shielding effect.
+To further elucidate the fundamental mechanisms of laser-matter 
+interactions underlying the observed phenomena, a comprehensive 
+approach involves quantifying the radial and axial distributions of 
+Fig. 6. (a)The relationship between photoelectric ionization rate and Keldysh parameter with laser intensity. (b)Laser source time-dependent distribution. (c) 
+Variation of surface reflectance under different fluxes.
+Fig. 7. (a)Visualization of 4H-SiC lattice temperature distribution on the surface. (b) Lattice temperature distribution inside the 4H-SiC.
+R. Zheng et al. Optics and Laser Technology 204 (2026) 116521
+7lattice temperature and carrier concentration induced by laser irradiation. Firstly, the lattice temperature of 4H-SiC induced by the pulse 
+energy above has been quantified and analyzed. As shown in Fig. 7(a) 
+and (b), both radial and axial thermodynamic distributions under 
+infrared femtosecond laser irradiation are presented, highlighting the 
+influence of different laser fluence levels. It can be observed that the 
+temperature variations in 4H-SiC exhibit an approximately linear 
+dependence on laser energy density along both radial and axial directions. Nevertheless, the markedly different gradients reveal differential thermal transport in the radial and axial directions. Fig. 7(a) 
+displays the radial temperature distribution on the material surface. 
+Regions where the temperature exceeds the melting point undergo 
+irreversible thermally driven damage mechanisms, including thermodynamic melting and observable ablation. As indicated in the figures, 
+under the current single-pulse irradiation conditions, the diameter of the 
+thermally affected zone remains within 2.5 μm. In Fig. 7(b), the axial 
+temperature profile follows an approximately linear pattern. The entire 
+influence range of thermodynamics is less than 200 nm. In the axial 
+temperature distributions corresponding to 0.5 μJ and 0.7 μJ, lattice loss 
+can be observed in both cases, indicating that single-pulse laser energy 
+around 0.5 μJ and beyond is sufficient to achieve thermal evaporationbased removal of 4H-SiC. This observation provides a reliable explanation for the intensified particle splattering that occurs at pulse energies 
+above 0.5 μJ in Fig. 4(e).
+The radial and axial carrier distributions under varying single-pulse 
+energy conditions are shown in Fig. 8. In alignment with the distribution 
+characteristics of lattice temperature fields, Fig. 8(a) and (b) depict the 
+laser fluence-dependent spatial profiles of carriers in 4H-SiC under 
+femtosecond laser irradiation, resolving both radial and axial orientations. The analysis reveals that variations in carrier concentration along 
+the radial and axial directions exhibit a monotonic dependence on laser 
+energy density. The discrepancy in gradient coefficients between these 
+dimensions indicates spatially anisotropic carrier transport dynamics. 
+The carrier influence under all experimental laser fluences remains 
+confined within a radial distance of 2.5 μm. Along the axial direction, 
+due to the high transmissivity of 4H-SiC at 1030 nm, carrier effects may 
+penetrate the entire sample. The region where significant impact occurs 
+is constrained within the extent defined by the critical carrier density 
+Ncr. The following section will determine the modification threshold, the 
+non-thermal removal threshold, and the thermal ablation threshold.
+The temporal evolution of carrier density and temperature under 
+various laser fluences was systematically analyzed to determine the 
+threshold conditions for femtosecond laser processing of 4H-SiC. The 
+critical carrier density under femtosecond laser irradiation is determined to be 1.05 × 1027 m-3. When the laser-induced carrier density 
+exceeds the Ncr, the material develops a high-density plasma, leading to 
+significant alterations in its electronic structure. As shown in Fig. 9(a), 
+computational results indicate that a single-pulse energy of 0.012 μJ, 
+corresponding to a laser fluence of 0.37 J/cm2
+, is sufficient to reach the 
+Ncr. Thus, when the single-pulse energy exceeds this value, femtosecond 
+laser irradiation facilitates the characteristic modification of 4H-SiC.
+As mentioned in the experimental section above and in the Supplementary Material, by analyzing crater morphologies generated at a pulse 
+energy of 0.1 μJ, the edge flux level was determined, yielding an experimental damage threshold of 2.65 J/cm2 for N-type 4H-SiC under the 
+given irradiation conditions. Of particular note, this threshold represents 
+the non-thermal removal fluence of the material, marking the transition 
+point from electronic transformation to non-thermal material removal. 
+By incorporating this fluence value into the numerical model, the corresponding electron and lattice temperatures can be derived. As shown in 
+Fig. 9(b), at a single-pulse energy of 0.0863 μJ (corresponding to a fluence 
+of 2.65 J/cm2
+), the lattice temperature reaches 1756 K, while the peak 
+electron temperature surges to 1.26 × 10⁶ K. These values serve as critical 
+benchmarks for estimating the proportion of non-thermal removal. The 
+physical criteria and detailed procedure used to quantitatively distinguish the thermal and non-thermal removal contributions are provided in 
+the Supporting Information S3.
+When the pulse energy reaches approximately 0.2 μJ, as illustrated in 
+Fig. 9(c), the lattice temperature approaches the melting point. Experimental observations confirm that around this energy level, nanoparticle 
+ejection occurs, indicating that 0.2 μJ serves as the threshold dividing nonthermal and thermal ablation mechanisms. Given that the melting point of 
+4H-SiC is approximately 2973 K, further refinement through simulation 
+Fig. 8. (a) The graphical distribution of 4H-SiC carrier density on the surface. 
+(b) Carrier density distribution inside the 4H-SiC.
+Fig. 9. (a) Temporal carrier distribution. (b) Two-temperature temporal distribution. (c) Lattice temperature temporal distribution.
+R. Zheng et al. Optics and Laser Technology 204 (2026) 116521
+8narrows down the thermal ablation threshold to fluences ≥ 6.02 J/cm2 for 
+a 0.196 μJ single pulse. Beyond this value, 4H-SiC exhibits significant 
+thermal ablation features.
+The quantitative separation of thermal and non-thermal removal 
+contributions was established based on the experimentally determined 
+non-thermal removal threshold (2.65 J/cm2
+). This threshold was converted into the corresponding critical electron and lattice temperatures 
+using FEM simulations, which were then used as the criteria for distinguishing different removal regimes. Regions exceeding these critical 
+values but remaining below the melting temperature of 4H-SiC (2973 K) 
+were defined as non-thermal removal regions, whereas regions exceeding 
+the melting temperature were classified as thermal ablation regions. 
+Detailed calculation procedures and definitions of contribution ratios are 
+provided in the Supporting Information.
+A systematic comparative analysis between computational results and 
+experimental observations was conducted along both radial and axial directions. Axially, as illustrated in Fig. 10(a), the simulated axial removal 
+depth as a function of laser energy exhibits excellent consistency with 
+experimental measurements. The computational model demonstrates 
+robust agreement with the data, achieving an approximate predictive accuracy exceeding 82% across all comparisons. The agreement between the 
+simulated and experimental results was quantitatively evaluated using the 
+mean relative deviation. Detailed procedures for evaluating the quantitative agreement between the simulated and experimental results are provided in the Supporting Information S4. A proportional analysis of the 
+removal depth, as illustrated in Fig. 10(b), reveals that the non-thermal 
+removal mechanism accounts for all depth variation prior to a pulse energy of 0.2 μJ. Beyond 0.3 μJ, thermal effects become evident, with their 
+contribution increasing from 31.43% to 42.16%. However, beyond 0.5 μJ, 
+the rate of increase in the thermal contribution slows. This can be attributed 
+to the material having reached its vaporization temperature, at which point 
+thermal ablation has advanced to the highest level of thermal phase 
+transformation. Thus, for 300 fs infrared femtosecond laser processing, 
+thermal effects exhibit a positive correlation with incident power, whereas 
+nonlinear absorption-dominated non-thermal processing mechanisms 
+diminish with increasing fluence. Accordingly, optimization of the interaction between lower fluence levels and appropriate scanning velocities 
+enables nanometer-scale dimensional accuracy in axial material processing. Radially, as illustrated in Fig. 10(c), the calculated values of the 
+removal radius from the model show strong agreement with the experimental data obtained from SEM and AFM measurements, both in trend and 
+magnitude, with an approximate consistency level exceeding 90%. As 
+illustrated in Fig. 10(d), material removal remains exclusively non-thermal 
+at 0.15 μJ. The emergence of thermal ablation at 0.2 μJ indicates that the 
+threshold for the purely non-thermal regime lies within the 0.15–0.2 μJ 
+interval. In contrast to the depth profile, thermal contributions emerge at 
+0.2 μJ, surging to 56.64% at 0.3 μJ before stabilizing at higher energies. 
+Collectively, these results suggest that thermal transport mechanisms exert 
+a significantly more pronounced influence on radial crater expansion than 
+on axial deepening. This anisotropy is attributed to enhanced interfacial 
+Fig. 10. Comparison of experimental and computational data and removal components (a,b)Depth distribution (c,d)Radius distribution. Error bars represent the 
+standard deviation (SD) obtained from five repeated experiments at each pulse energy.
+R. Zheng et al. Optics and Laser Technology 204 (2026) 116521
+9heat convection at air-exposed boundaries, where rapid thermal dissipation effectively suppresses detectable plasma-mediated transformations.
+Expanding on the practical applications of the identified thresholds, 
+high-quality processing using femtosecond lasers relies critically on the 
+precise regulation of laser fluence, which inherently requires a precise 
+quantitative decoupling of the thermal and non-thermal removal mechanisms. As summarized in Fig. 11, threshold analysis demarcates the 
+critical plasma generation point at 0.37 J/cm2
+. Within the intermediate 
+regime (0.37–2.65 J/cm2
+), the 300 fs infrared laser facilitates precise 
+structural modifications—such as defect repair and refractive index 
+tuning—without material removal, as demonstrated in Fig. 11(a) and (b). 
+Transitioning to the precision cold processing window (2.65–6.02 J/ 
+cm2
+), thermal phase transitions are effectively avoided. This window 
+enables deterministic material removal governed primarily by nonthermal removal mechanisms, allowing for high-precision processing of 
+micro/nano structures, such as gratings and waveguides, as shown in 
+Fig. 11(c) and (d). At fluences exceeding 6.02 J/cm2
+, material removal 
+becomes primarily driven by thermal effects. However, in contrast to the 
+extensive thermal damage typical of picosecond or nanosecond pulses, 
+the femtosecond ablation process retains significant nonlinear components, resulting in a comparatively gentle interaction. Consequently, this 
+high-fluence regime remains suitable for robust applications such as highquality wafer dicing, as shown in Fig. 11(e). In summary, this fluencedependent strategy establishes a versatile framework for the comprehensive processing of 4H-SiC devices, covering the entire spectrum from 
+internal property tuning to precision patterning and macroscopic cutting.
+5. Conclusion
+In conclusion, this study establishes a comprehensive framework for 
+elucidating the interaction dynamics between femtosecond lasers and 4HSiC, bridging theoretical simulation with experimental validation. By 
+integrating Keldysh theory into the TTM within the FDM and FEM framework, we successfully reproduced the realistic evolution of surface topography. Comprehensive characterization via OM, SEM, and AFM confirmed 
+that the model achieves excellent agreement with experimental data across 
+a broad energy range (0.1–0.7 μJ). Critically, our analysis reveals three 
+dominant interaction mechanisms governed by the single-pulse energy, for 
+which we identify corresponding processing energy thresholds: a characteristic modification regime (0.37–2.65 J/cm2
+) for internal property tuning, a cold processing window (2.65–6.02 J/cm2) for precision patterning 
+and a thermal-dominant regime (>6.02 J/cm2). For the first time, this 
+study quantitatively decouples the contributions of thermal and nonthermal effects to the processing morphology in terms of both lateral 
+radius and depth during femtosecond laser processing. These findings 
+provide essential theoretical guidelines for deterministic parameter selection in characteristic modification, non-thermal micro-nano patterning, 
+and wafer laser dicing. Looking forward, extending this framework to 
+encompass high-energy and multi-pulse accumulation effects will further 
+enhance its predictive accuracy and broaden its applicability in industrialscale manufacturing.
+CRediT authorship contribution statement
+Runsheng Zheng: Software, Methodology, Formal analysis. Mengda 
+Wang: Writing – original draft, Visualization, Conceptualization. Yan 
+Liu: Validation, Software. Qingbo Li: Writing – review & editing, Data 
+curation. Xiaoqing Liu: Visualization, Conceptualization. Junlei Wang: 
+Supervision. Fapeng Yu: Investigation, Formal analysis. Xian Zhao: 
+Supervision, Resources, Funding acquisition.
+Funding
+This work was supported by the Key Technologies Research and 
+Development Program (GG20210301-1).
+Declaration of competing interest
+The authors declare that they have no known competing financial 
+interests or personal relationships that could have appeared to influence 
+the work reported in this paper.
+Acknowledgment
+This work was supported by the Key Technologies Research and 
+Development Program (GG20210301-1). The authors would like to 
+acknowledge SICC Co., Ltd for providing 4H-SiC samples for research 
+purposes. Thanks to Sen Wang from Core Facilities for Life and Environmental Sciences at the State Key Laboratory of Microbial Technology, 
+Shandong University, China for the assistance provided in scanning electron microscopy sample preparation and imaging.
+Appendix A. Supplementary data
+Supplementary data to this article can be found online at https://doi. 
+org/10.1016/j.optlastec.2026.116521.
+Fig. 11. Processing map of energy density for 4H-SiC irradiated by femtosecond laser, derived from experimental and computational results. [8,37–39].
+R. Zheng et al. Optics and Laser Technology 204 (2026) 116521
+10Data availability
+Data underlying the results presented in this paper are not publicly 
+available at this time but may be obtained from the authors upon 
+reasonable request.
+References
+[1] Z. Cheng, et al., High thermal conductivity in wafer-scale cubic silicon carbide 
+crystals, Nat. Commun. 13 (2022), https://doi.org/10.1038/s41467-022-34943-w.
+[2] Z.-X. He, et al., Robust single modified divacancy color centers in 4H-SiC under 
+resonant excitation, Nat. Commun. 15 (2024), https://doi.org/10.1038/s41467- 
+024-53662-y.
+[3] N. Tilgner, et al., Reversible switching of the environment-protected quantum spin 
+Hall insulator bismuthene at the graphene/SiC interface, Nat. Commun. 16 (2025), 
+https://doi.org/10.1038/s41467-025-60440-x.
+[4] B. Dlubak, et al., Highly efficient spin transport in epitaxial graphene on SiC, Nat. 
+Phys. 8 (2012) 557–561, https://doi.org/10.1038/nphys2331.
+[5] B. Chen, et al., SiC diffractive waveguides for augmented reality: single-layer, fullcolor, rainbow-artifact-free display with vision correction, eLight (2025), https:// 
+doi.org/10.1186/s43593-025-00100-1.
+[6] Q. Zhang, et al., Nanoscale phase transformation in SiC wafer by spatiotemporal 
+tailored ultrafast laser pulses for multiple optical data encryption, J. Manuf. 
+Process. 133 (2025) 130–137, https://doi.org/10.1016/j.jmapro.2024.11.058.
+[7] Y.-C. Chen, et al., Laser writing of scalable single color centers in silicon carbide, 
+Nano Lett. 19 (2019) 2377–2383, https://doi.org/10.1021/acs.nanolett.8b05070.
+[8] Z.-Z. Li, et al., Super-stealth dicing of transparent solids with nanometric precision, 
+Nat. Photonics 18 (2024) 799–808, https://doi.org/10.1038/s41566-024-01437-8.
+[9] J. Xiao, et al., Femtosecond laser atomic-nano-micro fabrication of biomimetic 
+perovskite quantum dots films toward durable multicolor display, ACS Nano 19 
+(2025) 23431–23441, https://doi.org/10.1021/acsnano.5c06945.
+[10] H. Song, et al., Recent advances in femtosecond laser micro/nano processing of 
+perovskites for optical applications, Nanoscale 18 (2026) 5690–5708, https://doi. 
+org/10.1039/d5nr04944j.
+[11] L. Wang, et al., Femtosecond laser synthesis of multiscale high-entropy alloys/ 
+graphene composites for high-performance Joule heating, Nat. Commun. 17 
+(2026), https://doi.org/10.1038/s41467-026-70162-3.
+[12] Z.U. Rehman, K.A. Janulewicz, Structural transformations in femtosecond laserprocessed n-type 4H-SiC, Appl. Surf. Sci. 385 (2016) 1–8, https://doi.org/10.1016/ 
+j.apsusc.2016.05.041.
+[13] C. Wang, et al., SEM, AFM and TEM studies for repeated irradiation effect of 
+femtosecond laser on 4H-SiC surface morphology at near threshold fluence, ECS J. 
+Solid State Sci. Technol. 7 (2018) P29–P34, https://doi.org/10.1149/ 
+2.0421712jss.
+[14] M. Malinauskas, et al., Ultrafast laser processing of materials: from science to 
+industry, Light Sci. Appl. 5 (2016) e16133, https://doi.org/10.1038/lsa.2016.133.
+[15] C. Wu, et al., Crystal cleavage, periodic nanostructure and surface modification of 
+SiC ablated by femtosecond laser in different media, Surf. Coat. Technol. 424 
+(2021), https://doi.org/10.1016/j.surfcoat.2021.127652.
+[16] Y. Huang, Y. Zhou, J. Li, F. Zhu, Femtosecond laser surface modification of 4H-SiC 
+improves machinability, Appl. Surf. Sci. 615 (2023), https://doi.org/10.1016/j. 
+apsusc.2023.156436.
+[17] J. Zhao, X. Han, F. Dong, S. Liu, Innovative multiscale simulation with 
+experimental validation of ultrafast laser processing in silicon carbide (4H-SiC), 
+J. Manuf. Process. 137 (2025) 252–262, https://doi.org/10.1016/j. 
+jmapro.2025.02.002.
+[18] Y.-H.-L.-C.-W. Cheng, 4H-SiC surface modified by a green femtosecond laser at low 
+fluence, J. Laser Micro/Nanoeng. (2023), https://doi.org/10.2961/ 
+jlmn.2023.03.2008.
+[19] S. Feng, et al., An investigation of recast behavior in laser ablation of 4H-silicon 
+carbide wafer, Mater. Sci. Semicond. Process. 105 (2020), https://doi.org/ 
+10.1016/j.mssp.2019.104701.
+[20] J. Song, et al., In-situ study of laser-induced novel ripples formation on SiC surface 
+by an oblique-illumination high-resolution imaging setup, Opt. Laser Technol. 169 
+(2024), https://doi.org/10.1016/j.optlastec.2023.110095.
+[21] L. Wang, C. Zhang, F. Liu, H. Zheng, G.J. Cheng, Ultrafast pulsed laser stealth 
+dicing of 4H-SiC wafer: structure evolution and defect generation, J. Manuf. 
+Process. 81 (2022) 562–570, https://doi.org/10.1016/j.jmapro.2022.06.064.
+[22] A. Rubano, M. Wolf, T. Kampfrath, Terahertz conductivity and ultrafast dynamics 
+of photoinduced charge carriers in intrinsic 3C and 6H silicon carbide, Appl. Phys. 
+Lett. 105 (2014), https://doi.org/10.1063/1.4890619.
+[23] C. Han, L. Han, S. Dong, F. Wang, J. Zhao, Femtosecond laser ablation mechanism 
+of 4H-SiC by two-temperature model, molecular dynamic simulations, and 
+pump–probe experiments, J. Appl. Phys. 138 (2025), https://doi.org/10.1063/ 
+5.0300926.
+[24] S. Wang, et al., 4H-SiC: a new nonlinear material for midinfrared lasers, Laser 
+Photonics Rev. 7 (2013) 831–838, https://doi.org/10.1002/lpor.201300068.
+[25] Keldysh, L. V. Ionization in the field of a strong electromagnetic wave. (WORLD 
+SCIENTIFIC, 2023).
+[26] M. Jup´e, L. Jensen, A. Melninkaitis, V. Sirutkaitis, D. Ristau, Calculations and 
+experimental demonstration of multi-photon absorption governing fs laser-induced 
+damage in Titania, Opt. Express 17 (2009) 12269–12278, https://doi.org/ 
+10.1364/OE.17.012269.
+[27] A. Galeckas, J. Linnros, V. Grivickas, U. Lindefelt, C. Hallin, Auger recombination 
+in 4H-SiC: unusual temperature behavior, Appl. Phys. Lett. 71 (1997) 3269–3271, 
+https://doi.org/10.1063/1.120309.
+[28] G.D. Tsibidis, L. Mouchliadis, M. Pedio, E. Stratakis, Modeling ultrafast out-ofequilibrium carrier dynamics and relaxation processes upon irradiation of 
+hexagonal silicon carbide with femtosecond laser pulses, Phys. Rev. B 101 (2020), 
+https://doi.org/10.1103/PhysRevB.101.075207.
+[29] S. Al Smairat, J. Graham, Vacancy-induced enhancement of electron–phonon 
+coupling in cubic silicon carbide and its relationship to the two-temperature model, 
+J. Appl. Phys. 130 (2021), https://doi.org/10.1063/5.0056244.
+[30] L. Jiang, et al., CW laser-assisted splitting of SiC wafer based on modified layer by 
+picosecond laser, Opt. Laser Technol. 174 (2024), https://doi.org/10.1016/j. 
+optlastec.2024.110700.
+[31] W. Liao, C. He, H. He, S. Tian, Y. Bai, Electron–phonon coupling factor and electron 
+heat capacity of 6H-SiC, Mol. Simul. 48 (2021) 322–329, https://doi.org/10.1080/ 
+08927022.2021.2015067.
+[32] Levinshtein, M. E., Rumyantsev, S. L. & Shur, M. S. Properties of Advanced 
+Semiconductor Materials: GaN, AIN, InN, BN, SiC, SiGe. (2001).
+[33] R. Wei, et al., Thermal conductivity of 4H-SiC single crystals, J. Appl. Phys. 113 
+(2013), https://doi.org/10.1063/1.4790134.
+[34] X. Han, et al., Surface modification and crystal quality improvement of 4H-SiC film 
+via laser treatment: comparison of continuous wave and femtosecond pulse laser, 
+Materials 18 (2025) 1781.
+[35] Y. Deng, Y. Zhou, Y. Zhang, D. Chen, X. Zhou, Numerical and experimental analysis 
+of nanosecond laser ablation of SiC, Mater. Sci. Semicond. Process. 151 (2022), 
+https://doi.org/10.1016/j.mssp.2022.107020.
+[36] N.T. Son, et al., Electron effective masses in 4H SiC, Appl. Phys. Lett. 66 (1995) 
+1074–1076, https://doi.org/10.1063/1.113576.
+[37] Y. Lv, et al., Femtosecond laser-induced refractive index modulation of 2D 
+perovskites for phase-modulated holographic neural networks, ACS Photonics 12 
+(2025) 3618–3625, https://doi.org/10.1021/acsphotonics.5c00478.
+[38] L. Wang, et al., Femtosecond laser ultrafast atomic scale renovating laser-induced 
+graphene, Adv. Funct. Mater. (2025), https://doi.org/10.1002/adfm.202506215.
+[39] X. Yang, et al., Efficient and slurryless ultrasonic vibration assisted electrochemical 
+mechanical polishing for 4H–SiC wafers, Ceram. Int. 48 (2022) 7570–7583, 
+https://doi.org/10.1016/j.ceramint.2021.11.301.
+R. Zheng et al. Optics and Laser Technology 204 (2026) 116521
+11

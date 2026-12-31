@@ -1,0 +1,3476 @@
+Optik
+ 139
+ (2017)
+ 407–414
+Contents
+ lists
+ available
+ at
+ ScienceDirect
+Optik
+j
+ ourna
+ l
+ ho
+ me pa
+ ge:
+ www.elsevier.de/ijleo
+Original
+ research
+ article
+An
+ efﬁcient
+ remote
+ sensing
+ image
+ compensation
+ method
+based
+ on
+ assessed
+ modulated
+ transfer
+ function
+Jin
+ Li a,∗, Meng
+ Wei b
+a Department
+ of
+ Precision
+ Instrument,
+ Tsinghua
+ University,
+ Beijing
+ 100084,
+ China
+b Beijing
+ Jinghang
+ Institute
+ of
+ Computing
+ Communication,
+ Beijing
+ 100074,
+ China
+a r t i c
+ l e 
+i n
+ f
+ o
+Article
+ history:
+Received
+ 16
+ September
+ 2016
+Accepted
+ 25
+ March
+ 2017
+Keywords:
+Image
+ compensation
+MTF
+Second
+ ﬁltering
+a b
+ s t r a
+ c t
+In the acquisition
+ process
+ of a remote
+ sensing
+ image,
+ remote sensing
+ image
+ quality degra-
+dation
+ is caused by fuzzy and noise.
+ However,
+ how to compensate
+ the image degradation
+remains
+ a crucial
+ but unsolved
+ issue
+ until now. In this work,
+ we propose
+ an efﬁcient remote
+sensing
+ image
+ compensation
+ method
+ based on assessed
+ modulated
+ transfer
+ function
+ (MTF).
+First,
+ the MTF is assessed
+ from multiple
+ edge sub-images.
+ We use homomorphic
+ ﬁlter algo-
+rithm
+ to enhance
+ the local sub-image
+ because
+ the MTF extraction
+ process
+ needs high
+ quality
+image.
+ The added enhancement
+ ﬁlter makes
+ the assessed
+ MTF not consistent
+ with the orig-
+inal
+ one. Based
+ on this condition,
+ we adopt
+ a second-ﬁlter
+ algorithm
+ to perform
+ the
+ image
+compensation.
+ Experiments
+ conﬁrm
+ that the proposed
+ method
+ is enough
+ good, and it can
+obtain
+ the better
+ detailed
+ information
+ and visual effect than before
+ compensation.
+©
+ 2017 Elsevier
+ GmbH.
+ All rights
+ reserved.
+1.
+ Introduction
+During
+ the
+ acquisition
+ process
+ of
+ a
+ remote
+ sensing
+ image,
+ it
+ is
+ subject
+ to
+ the
+ inﬂuence
+ of
+ various
+ links,
+ such
+ as
+ optical
+system,
+ atmospheric
+ environment,
+ imaging
+ system,
+ satellite
+ platform
+ and
+ so
+ on
+ and
+ therefore,
+ appears
+ fuzzy
+ image
+ and
+noise
+ which
+ would
+ cause
+ the
+ quality
+ reduction
+ of
+ image
+ [1–4].
+Recently,
+ the
+ compensation
+ of
+ remote
+ sensing
+ image
+ is
+ generally
+ solved
+ by
+ the
+ two
+ most
+ common
+ used
+ methods.
+ One
+is
+ to
+ compensate
+ the
+ image
+ through
+ a
+ degradation
+ model
+ and
+ knowledge
+ and
+ the
+ other
+ is
+ to
+ compensate
+ the
+ image
+ under
+the
+ unknown
+ situation
+ of
+ the
+ degradation
+ model,
+ therefore
+ it
+ is
+ also
+ called
+ blind
+ compensation
+ [5–8].
+ Blind
+ compensation
+methods
+ do
+ not
+ need
+ many
+ priori
+ knowledge
+ to
+ directly
+ invert
+ compensated
+ images
+ [9,10]. However,
+ the
+ most
+ of
+ this
+algorithm
+ exist
+ many
+ weaknesses,
+ such
+ as
+ complex
+ algorithm,
+ large
+ amount
+ of
+ calculation
+ and
+ slow
+ rate
+ of
+ convergence.
+The
+ most
+ common
+ methods
+ adopted
+ in
+ the
+ knowledge-based
+ compensation
+ are
+ based
+ on
+ the
+ modulated
+ transfer
+ function
+(MTF).
+ Therefore,
+ accurate
+ and
+ rapid
+ estimation
+ method
+ of
+ MTF
+ plays
+ an
+ important
+ role
+ in
+ the
+ image
+ compensation
+ ﬁeld.
+ The
+estimation
+ method
+ of
+ MTF
+ can
+ be
+ obtained
+ through
+ either
+ calculation
+ of
+ model
+ method
+ or
+ extraction
+ method
+ of
+ on-track
+image
+ [11–15]. The
+ model-based
+ MTF
+ estimation
+ methods
+ can
+ accurately
+ calculate
+ the
+ degradation
+ model
+ of
+ imaging
+ system,
+optical
+ system
+ and
+ satellite
+ platform
+ that
+ are
+ taken
+ by
+ remote
+ sensing
+ image
+ in
+ laboratory.
+ However,
+ it
+ is
+ inﬂuenced
+ by
+uncertain
+ factors
+ during
+ the
+ shooting
+ process,
+ such
+ as
+ atmospheric
+ environment,
+ defocusing
+ and
+ mismatch
+ of
+ displacement.
+Therefore,
+ MTF
+ error
+ of
+ image
+ is
+ usually
+ big
+ and
+ the
+ compensated
+ image
+ also
+ exists
+ big
+ deviation.
+ For
+ the
+ on-track
+ image
+extraction
+ method,
+ the
+ commonly
+ used
+ methods
+ include
+ tilt
+ knife-edge
+ method
+ of
+ IS012233
+ standard
+ [16].
+ Because
+ it
+ is
+∗Corresponding
+ author
+ at:
+ Department
+ of
+ precision
+ instrument,
+ Tsinghua
+ University,
+ Beijing
+ 100084,
+ China.
+E-mail
+ address:
+ hljj2tsinghua@gmail.com
+ (J.
+ Li).
+http://dx.doi.org/10.1016/j.ijleo.2017.03.118
+0030-4026/©
+ 2017
+ Elsevier
+ GmbH.
+ All
+ rights
+ reserved.
+408
+ 
+J.
+ Li,
+ M.
+ Wei
+ /
+ Optik
+ 139
+ (2017)
+ 407–414
+based
+ on
+ on-track
+ image,
+ the
+ calculation
+ process
+ includes
+ all
+ the
+ factors
+ that
+ the
+ satellite
+ exerts
+ on
+ the
+ image
+ when
+ the
+satellite
+ is
+ on-track
+ operation,
+ therefore,
+ MTF
+ is
+ more
+ accurate
+ and
+ the
+ compensated
+ image
+ can
+ achieve
+ better
+ effect
+ at
+image
+ compensation.
+ However,
+ because
+ the
+ tilt
+ knife-edge
+ method
+ has
+ higher
+ requirement
+ of
+ the
+ image
+ which
+ limits
+ the
+use
+ of
+ this
+ method,
+ and
+ at
+ the
+ remote
+ sensing
+ image
+ with
+ larger
+ noise,
+ the
+ MTF
+ that
+ is
+ acquired
+ by
+ this
+ method
+ exists
+ bigger
+error.
+In
+ this
+ paper,
+ we
+ propose
+ a
+ second-ﬁltering
+ method
+ to
+ compensate
+ remote
+ sensing
+ image
+ based
+ on
+ assessed
+ modulated
+transfer
+ function
+ (MTF).
+ Our
+ method
+ try
+ to
+ improve
+ the
+ traditional
+ method
+ and
+ gets
+ better
+ effect
+ in
+ order
+ to
+ make
+ the
+compensation
+ method
+ based
+ on
+ MTF
+ perform
+ well.
+2.
+ Compensation
+ principle
+ of
+ remote
+ sensor
+The
+ imaging
+ process
+ including
+ all
+ degradation
+ factors
+ can
+ be
+ abstracted
+ as
+ a
+ system
+ degradation
+ function
+ H
+ and
+ the
+original
+ image
+ f (x, y) produces
+ a
+ degradation
+ image
+ g (x, y) through
+ system
+ degradation
+ function
+ H,
+ which
+ can
+ be
+ displayed
+as
+ the
+ following
+ formula
+g (x,
+ y) =
+ H
+ ∗
+ f (x, y)
+(1)
+If
+ considering
+ the
+ inﬂuence
+ of
+ additive
+ noise
+ n (x,
+ y),
+ then
+ the
+ degradation
+ image
+ can
+ be
+ displayed
+ as
+ the
+ following
+ formula
+g (x,
+ y) =
+ H
+ ∗
+ f (x, y) +
+ n (x, y)
+(2)
+To
+ compensate
+ the
+ image
+ based
+ on
+ this
+ model
+ is
+ a
+ process
+ that
+ acquires
+ one
+ approximate
+ estimation
+ f ′ (x,
+ y) of
+ f (x, y) on
+the
+ basis
+ of
+ a
+ given
+ G
+ =
+ H (s) ∗ F
+ +
+ N
+ image
+ degradation
+ function
+ H
+ and
+ additive
+ noise
+ item
+ n (x,
+ y).
+ The
+ degradation
+ function
+is
+ usually
+ unknown
+ in
+ reality
+ and
+ the
+ approximate
+ degradation
+ function
+ directly
+ in
+ the
+ time
+ domain
+ exists
+ much
+ difﬁcult.
+Therefore,
+ make
+ Fourier
+ transform
+ to
+ the
+ two
+ sides
+ of
+ Formula
+ (2)
+ and
+ change
+ the
+ image
+ from
+ the
+ time
+ domain
+ to
+frequency
+ domain,
+ which
+ is
+ shown
+ as
+ Formula
+ (3), at
+ this
+ time,
+ the
+ system
+ function
+ H
+ also
+ converts
+ to
+ the
+ frequency
+ domain.
+It
+ can
+ be
+ seen
+ from
+ Formula
+ (3)
+ that
+ this
+ system
+ would
+ be
+ a
+ linear
+ unchangeable
+ system
+ if
+ ignoring
+ the
+ noise
+ item.
+G
+ =
+ H (s) ∗ F
+ +
+ N
+ 
+(3)
+We consider
+ an
+ extreme
+ special
+ situation
+ according
+ to
+ Formula
+ (1).
+ Supposing
+ on
+ the
+ real
+ condition
+ of
+ the
+ earth’s
+ surface
+which
+ is
+ represented
+ by
+ g (x, y),
+ a
+ bright
+ spot
+ (pixel)
+ about
+ the
+ size
+ of
+ sensor
+ element
+ at
+ a
+ homogenous
+ dark
+ background
+ (for
+example
+ the
+ water
+ body
+ of
+ visible
+ optical
+ band)
+ would
+ exist,
+ and
+ this
+ pixel
+ is
+ located
+ in
+ the
+ position
+ of
+ (m,
+ n),
+ which
+ can
+ be
+expressed
+ by
+ the
+ mathematical
+ expression:
+ı(x,
+ y)
+ =
+
+1
+x
+ =
+ m,
+ y
+ =
+ n
+0
+x
+ /= m,
+ y
+ /=
+ n
+(4)
+According
+ to
+ Formula
+ (1), at
+ this
+ time,
+ we
+ can
+ use
+ the
+ value
+ within
+ the
+ neighborhood
+ range
+ of
+ this
+ point
+ at
+ the
+ sensor
+image
+ f (x,
+ y) centered
+ as
+ the
+ position
+ (m,
+ n)
+ to
+ approximately
+ display
+ the
+ response
+ of
+ system
+ to
+ the
+ unit
+ pulse,
+ usually
+ we
+can
+ use
+ this
+ function
+ to
+ characterize
+ the
+ distribution
+ of
+ this
+ pulse
+ response,
+ which
+ is
+ called
+ PSF.
+ And
+ at
+ this
+ time,
+ the
+ Formula
+(1)
+ can
+ be
+ written
+ as
+PSF
+ =
+ H
+ ∗
+ ı
+ 
+(5)
+We can
+ know
+ that
+ the
+ degradation
+ function
+ of
+ the
+ system
+ can
+ be
+ acquired
+ through
+ accurate
+ calculation
+ of
+ PSF
+ value
+ by
+Formula
+ (5). However,
+ PSF
+ can
+ be
+ acquired
+ through
+ accurate
+ estimation
+ of
+ MTF.
+3.
+ The
+ extraction
+ of
+ MTF
+As
+ a
+ key
+ problem
+ of
+ image
+ compensation,
+ many
+ estimation
+ methods
+ have
+ been
+ put
+ forward
+ during
+ the
+ development
+process
+ of
+ PSF.
+ The
+ iterative
+ image
+ restoration
+ algorithm
+ which
+ is
+ put
+ forward
+ based
+ on
+ Contourlet
+ conversion,
+ the
+ image
+restoration
+ of
+ hidden
+ Markov
+ Tree
+ Model
+ which
+ is
+ put
+ forward
+ based
+ on
+ wavelet
+ domain
+ and
+ the
+ obscure
+ estimation
+ and
+image
+ restoration
+ which
+ is
+ discussed
+ based
+ on
+ the
+ least
+ square
+ criterion
+ all
+ exist
+ weaknesses,
+ for
+ example,
+ large
+ amount
+of
+ calculation
+ and
+ complex
+ algorithm.
+ The
+ method
+ that
+ is
+ discussed
+ at
+ this
+ paper
+ is
+ to
+ estimate
+ PSF
+ by
+ taking
+ use
+ of
+ the
+relationship
+ between
+ MTF
+ and
+ PSF
+ on
+ the
+ basis
+ of
+ estimation
+ of
+ image
+ MTF.
+The
+ traditional
+ PSF
+ estimation
+ method
+ based
+ on
+ MTF,
+ for
+ example,
+ calculates
+ MTF
+ at
+ the
+ single
+ direction
+ and
+ then
+ extends
+to
+ two
+ dimensions.
+ However,
+ considering
+ the
+ shooting
+ environment,
+ remote
+ sensing
+ image
+ is
+ shooting
+ image
+ at
+ the
+ relative
+motion
+ of
+ satellite
+ and
+ earth.
+ Inﬂuenced
+ by
+ the
+ satellite’s
+ speed,
+ the
+ imaging
+ cannot
+ satisfy
+ with
+ the
+ complete
+ same
+ vertical
+track
+ direction
+ and
+ along
+ track
+ direction
+ of
+ MTF.
+ Targeting
+ on
+ this
+ problem,
+ the
+ reference
+ [17]
+ comes
+ up
+ with
+ the
+ method
+that
+ calculates
+ along
+ track
+ direction,
+ vertical
+ track
+ direction
+ and
+ also
+ 45◦direction
+ of
+ MTF
+ and
+ then
+ make
+ interpolation
+ that
+expands
+ one
+ dimension
+ of
+ MTF
+ to
+ two
+ dimensions.
+ However,
+ because
+ PSF
+ is
+ the
+ image
+ that
+ is
+ mapping
+ by
+ point
+ light
+ source
+through
+ imaging
+ system,
+ therefore
+ it
+ has
+ the
+ feature
+ of
+ symmetry,
+ and
+ as
+ the
+ model
+ of
+ PSF,
+ MTF
+ also
+ has
+ the
+ same
+ feature
+as
+ PSF,
+ therefore,
+ this
+ paper
+ improves
+ the
+ existing
+ method
+ and
+ makes
+ comparative
+ calculation
+ through
+ estimating
+ MTF
+ of
+J. Li,
+ M. Wei
+ /
+ Optik
+ 139
+ (2017)
+ 407–414
+ 
+409
+Fig.
+ 1.
+ MTF
+ calculating
+ ﬂow
+ chart.
+Fig.
+ 2.
+ Remote
+ sensing
+ image
+ compensation
+ algorithm.
+different
+ directions
+ of
+ image
+ and
+ then
+ ﬁts
+ PSF
+ according
+ to
+ symmetric
+ feature,
+ and
+ in
+ this
+ way,
+ it
+ not
+ only
+ considers
+ the
+inﬂuence
+ of
+ MTF
+ of
+ different
+ directions,
+ but
+ also
+ meets
+ the
+ symmetry
+ of
+ PSF.
+The
+ extraction
+ process
+ of
+ remote
+ sensing
+ image
+ MTF
+ is
+ operated
+ in
+ the
+ following
+ steps,
+ which
+ is
+ shown
+ as
+ Fig.
+ 2:
+ ﬁrstly
+determine
+ the
+ accurate
+ position
+ of
+ edge
+ point
+ of
+ sub-pixel;
+ then
+ ﬁt
+ the
+ straight
+ line
+ by
+ least
+ square
+ criterion
+ and
+ adjust
+ the
+position
+ of
+ edge
+ point
+ to
+ the
+ straight
+ line
+ position
+ of
+ ﬁtting;
+ and
+ then
+ make
+ spline
+ interpolation
+ for
+ three
+ times
+ to
+ each
+ line
+of
+ image
+ by
+ a
+ certain
+ interpolation
+ resolution
+ and
+ in
+ such
+ way,
+ the
+ data
+ points
+ of
+ each
+ line
+ are
+ enough
+ and
+ the
+ gray
+ level
+distribution
+ of
+ each
+ line
+ can
+ acquire
+ an
+ edge
+ spread
+ function,
+ take
+ an
+ average
+ value
+ of
+ the
+ edge
+ spread
+ function
+ and
+ regard
+the
+ average
+ line
+ spread
+ function
+ as
+ the
+ edge
+ spread
+ function
+ that
+ is
+ ﬁnally
+ acquired;
+ derivate
+ the
+ edge
+ spread
+ function
+ once
+and
+ acquire
+ the
+ line
+ spread
+ function;
+ ﬁnally,
+ make
+ Fourier
+ transform
+ to
+ the
+ line
+ spread
+ function
+ and
+ make
+ normalization
+processing
+ and
+ then
+ acquire
+ the
+ ﬁnal
+ MTF
+ curve
+ [18–20].
+4.
+ Compensation
+ algorithm
+The
+ remote
+ sensing
+ compensation
+ can
+ be
+ separated
+ into
+ the
+ following
+ several
+ steps:
+ pre-treatment
+ of
+ the
+ image,
+ esti-
+mation
+ of
+ degradation
+ model
+ (MTF
+ extraction)
+ and
+ acquisition
+ of
+ the
+ image
+ after
+ compensation
+ after
+ calculation
+ by
+ using
+compensation
+ algorithm.
+ In
+ order
+ to
+ achieve
+ the
+ high-accuracy
+ MTF,
+ the
+ method
+ of
+ this
+ paper
+ enhances
+ the
+ local
+ image
+ by
+homomorphic
+ ﬁlter
+ algorithm.
+ The
+ MTF
+ which
+ is
+ obtained
+ by
+ added
+ enhancement
+ ﬁlter
+ directly
+ is
+ not
+ consistent
+ with
+ the
+source.
+ Used
+ in
+ the
+ restoration,
+ the
+ degradation
+ model
+ is
+ not
+ accurate.
+ In
+ order
+ to
+ avoid
+ this
+ effect,
+ we
+ propose
+ a
+ second
+compensation
+ method.
+ This
+ method
+ is
+ simple
+ and
+ effective
+ to
+ achieve
+ the
+ best
+ effect
+ of
+ image
+ restoration.
+ The
+ restoration
+process
+ is
+ shown
+ as
+ Fig.
+ 2.
+The
+ compensation
+ algorithm
+ can
+ be
+ summarized
+ the
+ following
+ steps.
+The
+ ﬁrst
+ step
+ extracts
+ a
+ knife-edge
+ sub-image
+ from
+ a
+ remote
+ sensing
+ captured
+ by
+ a
+ remote
+ sensor.
+The
+ second
+ step
+ enhances
+ the
+ sub-image.
+ Enhancing
+ image
+ is
+ to
+ make
+ the
+ knife-edge
+ of
+ the
+ sub-image
+ of
+ extraction
+ more
+highlighting
+ and
+ the
+ contrast
+ ratio
+ of
+ the
+ two
+ sides
+ of
+ the
+ edge
+ higher
+ and
+ therefore
+ it
+ is
+ more
+ applicable
+ to
+ extract
+ MTF
+ by
+using
+ knife-edge
+ method.
+ Targeting
+ on
+ this
+ purpose,
+ this
+ paper
+ enhances
+ the
+ local
+ image
+ by
+ adopting
+ homomorphic
+ ﬁlter
+which
+ can
+ improve
+ the
+ image
+ by
+ compressing
+ the
+ gray
+ level
+ image
+ and
+ also
+ simultaneously
+ increasing
+ contrast
+ ratio.
+ The
+process
+ of
+ homomorphic
+ ﬁltering
+ enhancement
+ method
+ is
+ shown
+ as
+ Fig.
+ 3.
+Among
+ which,
+ the
+ H(u,
+ v)
+ during
+ the
+ enhance
+ process
+ is
+ given
+ by
+ Formula
+ (6).
+H(u,
+ v)
+ = (H −
+ L)
+
+1
+ −
+ e−c(D2(u,v))/D2
+0
+
++
+ L
+(6)
+Among
+ which,
+ L =
+ 0.5,
+ H =
+ 2.0,
+ c
+ is
+ the
+ normal
+ number
+ between
+ L and
+ H.D0 means
+ the
+ cut-off
+ frequency
+ and
+ D (u,
+ v)
+is
+ the
+ distance
+ from
+ the
+ original
+ point
+ of
+ Fourier
+ transform.
+410
+ 
+J.
+ Li,
+ M.
+ Wei
+ /
+ Optik
+ 139
+ (2017)
+ 407–414
+Fig.
+ 3.
+ Homomorphic
+ ﬁltering
+ enhancement
+ method.
+Fig.
+ 4.
+ Remote
+ sensing
+ image
+ from
+ different
+ cameras.
+ (a)
+ is
+ image
+ from
+ SPOT-4,
+ (b)
+ is
+ image
+ from
+ CBERS-1.
+The
+ third
+ step
+ extracts
+ the
+ MTF
+ from
+ the
+ ﬁltered
+ sub-image
+ based
+ on
+ our
+ method.
+The
+ fourth
+ step
+ adopts
+ Wiener
+ ﬁltering
+ to
+ compensate
+ the
+ image.
+ Adopting
+ principle
+ of
+ least
+ mean
+ square
+ error
+ and
+introducing
+ regularization
+ parameter
+ K,
+ Wiener
+ ﬁltering
+ overcomes
+ the
+ sick
+ problem
+ of
+ image
+ restoration
+ under
+ the
+ noise
+condition
+ which
+ plays
+ an
+ inhibition
+ role
+ to
+ the
+ noise.
+ˆF(u,
+ v)
+ = H∗(u,
+ v)G(u,
+ v)
+|H(u,
+ v)|2 +
+ K
+(7)
+The
+ * in
+ the
+ formula
+ means
+ to
+ take
+ the
+ conjugation
+ and
+ K
+ is
+ the
+ normal
+ number
+ which
+ is
+ usually
+ taken
+ the
+ reciprocal
+ of
+image
+ signal
+ to
+ noise
+ ratio.
+ When
+ the
+ K
+ is
+ zero,
+ the
+ image
+ degradation
+ is
+ the
+ inverse
+ ﬁltering.
+The
+ ﬁfth
+ step
+ performs
+ inverse
+ ﬁltering
+ to
+ complete
+ second
+ the
+ compensation.
+ The
+ MTF
+ which
+ is
+ obtained
+ by
+ added
+enhancement
+ ﬁlter
+ directly
+ is
+ not
+ consistent
+ with
+ the
+ source.
+ Used
+ in
+ the
+ compensation,
+ the
+ degradation
+ model
+ is
+ not
+accurate.
+ In
+ order
+ to
+ avoid
+ this
+ effect,
+ the
+ inverse
+ ﬁltering
+ compensation
+ is
+ used.
+ Under
+ the
+ situation
+ of
+ not
+ considering
+ noise
+image,
+ the
+ relationships
+ among
+ the
+ degraded
+ image
+ g(x,
+ y),
+ system
+ PSF
+ h(x,
+ y),
+ original
+ image
+ f(x,
+ y)
+ and
+ its
+ Fourier
+ transform
+G(u,
+ v),
+ H(u,
+ v)
+ and
+ F(u,
+ v)
+ from
+ degraded
+ model
+ of
+ the
+ image,
+ therefore,
+ it
+ can
+ obtain
+ such
+ a
+ result
+ that
+ when
+ H(u,
+ v)
+ /= 0,
+ the
+estimationˆF(u,
+ v) of
+ Fourier
+ transform
+ of
+ the
+ original
+ image
+ is
+ˆF(u,
+ v)
+ = G(u,
+ v)
+H(u,
+ v)
+(8)
+Because
+ the
+ system
+ function
+ H(u,
+ v) exerts
+ the
+ inﬂuence
+ of
+ inverse
+ ﬁltering,
+ therefore,
+ it
+ is
+ called
+ inverse
+ ﬁltering
+ restora-
+tion.
+ When
+ using
+ inverse
+ ﬁltering
+ to
+ compensate
+ the
+ image,
+ because
+ H(u,
+ v)appears
+ at
+ the
+ denominator,
+ This
+ method
+ can
+achieve
+ better
+ effect
+ and
+ enhance
+ tiny
+ details.
+5.
+ Experimental
+ results
+5.1.
+ MTF
+ extraction
+ experiment
+First,
+ we
+ extract
+ the
+ MTF
+ from
+ a
+ remote
+ sensing
+ image.
+ This
+ experiment
+ selects
+ the
+ same
+ images
+ which
+ were
+ respectively
+taken
+ by
+ BERS-1
+ and
+ SPOT-4
+ cameras,
+ and
+ then
+ calculates
+ the
+ MTF
+ of
+ the
+ along-track
+ direction
+ or
+ the
+ vertical
+ track
+ direction
+according
+ to
+ the
+ ﬂowing
+ chart
+ of
+ Fig.
+ 1. Because
+ SPOT-4
+ is
+ the
+ camera
+ with
+ high
+ resolution,
+ therefore
+ the
+ image
+ MTF
+ which
+ is
+taken
+ by
+ SPOT-4
+ can
+ be
+ approximate
+ to
+ the
+ true
+ image
+ and
+ respectively
+ extract
+ the
+ MTF
+ images
+ of
+ the
+ vertical
+ track
+ or
+ along-
+track
+ direction
+ which
+ are
+ taken
+ by
+ CBERS-1
+ (camera
+ with
+ medium
+ and
+ low
+ resolution)
+ and
+ compare
+ with
+ the
+ approximate
+true
+ value
+ (image
+ from
+ SPOT-4).
+ the
+ experimental
+ images
+ are
+ shown
+ in
+ Fig.
+ 4.
+Extract
+ MTF
+ of
+ the
+ two
+ images
+ and
+ compare
+ the
+ MTF
+ of
+ along
+ track
+ direction
+ and
+ vertical
+ track
+ direction
+ after
+ extraction.
+The
+ extraction
+ results
+ are
+ shown
+ in
+ Fig.
+ 5. Extract
+ MTF
+ of
+ the
+ two
+ images
+ and
+ compare
+ the
+ MTF
+ of
+ along
+ track
+ direction
+ and
+vertical
+ track
+ direction
+ after
+ extraction.
+ Among
+ which,
+ the
+ red
+ line
+ is
+ the
+ MTF
+ of
+ picture
+ from
+ SPOT-4
+ and
+ the
+ blue
+ line
+ is
+ the
+MTF
+ of
+ picture
+ from
+ CBERS-1.
+ It
+ can
+ be
+ seen
+ that
+ the
+ value
+ of
+ along
+ track
+ direction
+ is
+ closer
+ to
+ the
+ approximate
+ true
+ value
+from
+ the
+ comparative
+ result.
+ Because
+ MTF
+ is
+ the
+ model
+ after
+ Fourier
+ transform
+ of
+ PSF,
+ therefore
+ the
+ two
+ dimensions
+ MTF
+J. Li,
+ M. Wei
+ /
+ Optik
+ 139
+ (2017)
+ 407–414
+ 
+411
+Fig.
+ 5.
+ MTF
+ Comparison.
+ (a)
+ is
+ along
+ track
+ direction,
+ (b)
+ is
+ vertical
+ track
+ direction.
+Fig.
+ 6.
+ Remote
+ Sensing
+ Image.
+can
+ be
+ compensated
+ according
+ to
+ its
+ symmetry
+ and
+ make
+ PSF
+ estimation
+ by
+ extending
+ MTF
+ along
+ track
+ direction
+ to
+ the
+ two
+dimensions.
+5.2.
+ Compensation
+ experiment
+Take
+ a
+ remote
+ sensing
+ image
+ and
+ calculate
+ PSF
+ and
+ MTF
+ by
+ using
+ the
+ method
+ of
+ this
+ paper
+ and
+ then
+ restore
+ the
+ image.
+The
+ testing
+ image
+ is
+ shown
+ in
+ Fig.
+ 6.
+Extract
+ the
+ local
+ image
+ with
+ edge
+ and
+ enhance
+ the
+ image
+ by
+ using
+ homomorphic
+ ﬁltering
+ method.
+ The
+ extracted
+ edge
+sub-image
+ and
+ enhanced
+ edge
+ are
+ shown
+ in
+ Fig.
+ 7.
+Based
+ our
+ extraction
+ method,
+ the
+ extracted
+ MTF
+ is
+ shown
+ in
+ Fig.
+ 8. The
+ blue
+ line
+ in
+ the
+ ﬁgure
+ is
+ MTF
+ after
+ enhancement
+and
+ the
+ red
+ line
+ is
+ MTF
+ before
+ enhancement
+ and
+ from
+ Fig.
+ 7,
+ we
+ can
+ see
+ MTF
+ increases
+ after
+ enhancement.
+Restore
+ PSF
+ by
+ using
+ the
+ extracted
+ MTF
+ after
+ enhancement
+ (shown
+ as
+ Fig.
+ 9) and
+ compensate
+ the
+ image
+ by
+ using
+ Wiener
+ﬁltering.
+Do
+ inverse
+ ﬁltering
+ to
+ the
+ image
+ after
+ the
+ compensation
+ of
+ Wiener
+ ﬁltering
+ and
+ the
+ H(u,
+ v)
+ in
+ the
+ inverse
+ ﬁltering
+ formula
+ is
+given
+ by
+ Formula
+ (11).
+ The
+ compensated
+ image
+ that
+ is
+ ﬁnally
+ acquired
+ after
+ inverse
+ ﬁltering
+ is
+ shown
+ as
+ Fig.
+ 10(a).
+ In
+ order
+to
+ compare
+ the
+ algorithm
+ of
+ this
+ paper
+ and
+ traditional
+ image
+ compensation
+ algorithm,
+ compensate
+ the
+ remote
+ sensing
+image
+ of
+ Fig.
+ 9
+ by
+ using
+ traditional
+ method,
+ and
+ the
+ image
+ is
+ shown
+ as
+ Fig.
+ 10(b)
+ after
+ compensation.It
+ can
+ be
+ seen
+ from
+the
+ compensation
+ image
+ of
+ Fig.
+ 11
+ that
+ the
+ compensated
+ image
+ by
+ the
+ method
+ of
+ this
+ paper
+ has
+ improved
+ in
+ contrast
+ ratio
+and
+ becomes
+ richer
+ at
+ detailed
+ information
+ compared
+ with
+ the
+ compensated
+ image
+ by
+ traditional
+ method.
+ Seeing
+ from
+ the
+(a)(b)
+ partial
+ enlarged
+ drawings
+ of
+ Fig.
+ 11, we
+ can
+ conclude
+ that
+ the
+ compensated
+ image
+ by
+ the
+ method
+ of
+ this
+ paper
+ has
+richer
+ details
+ and
+ is
+ clearer
+ than
+ the
+ compensated
+ image
+ by
+ traditional
+ method.
+In
+ order
+ to
+ prove
+ the
+ effectiveness
+ of
+ algorithm
+ from
+ an
+ objective
+ perspective,
+ MTF
+ curves
+ of
+ the
+ compensated
+ image
+ by
+the
+ method
+ of
+ this
+ paper
+ and
+ the
+ compensated
+ image
+ by
+ traditional
+ method
+ are
+ respectively
+ calculated
+ in
+ this
+ experiment
+412
+ 
+J.
+ Li,
+ M.
+ Wei
+ /
+ Optik
+ 139
+ (2017)
+ 407–414
+Fig.
+ 7.
+ Homomorphic
+ ﬁltering
+ enhancement.
+ (a)
+ is
+ local
+ image,
+ (b)
+ is
+ local
+ image
+ enhancement.
+Fig.
+ 8.
+ MTF
+ of
+ local
+ image.
+Fig.
+ 9.
+ Point
+ spread
+ function.
+and
+ MTFA
+ that
+ these
+ two
+ MTF
+ curves
+ include
+ are
+ compared.
+ Fig.
+ 9
+ shows
+ the
+ MTF
+ curves
+ of
+ the
+ compensated
+ image
+ by
+ the
+method
+ of
+ this
+ paper
+ and
+ the
+ compensated
+ image
+ by
+ traditional
+ method
+ and
+ MTFA
+ of
+ the
+ restored
+ image
+ by
+ the
+ method
+of
+ this
+ paper
+ is
+ larger
+ which
+ is
+ easily
+ to
+ conclude.
+ The
+ low
+ frequency
+ part
+ mainly
+ determines
+ the
+ contrast
+ of
+ image
+ and
+ the
+high
+ frequency
+ part
+ mainly
+ determines
+ the
+ sharpness
+ of
+ image
+ through
+ the
+ analysis
+ of
+ MTF,
+ therefore,
+ the
+ area
+ that
+ MTF
+curve
+ includes
+ is
+ larger
+ which
+ explains
+ that
+ the
+ image
+ has
+ better
+ contrast
+ and
+ higher
+ sharpness.
+Therefore,
+ the
+ compensation
+ process
+ of
+ the
+ remote
+ sensing
+ image
+ of
+ this
+ paper
+ has
+ completed
+ the
+ image
+ compensation
+ in
+ a
+better
+ way
+ and
+ compared
+ with
+ the
+ traditional
+ image
+ compensation
+ method,
+ the
+ experimental
+ result
+ proves
+ the
+ effectiveness
+of
+ the
+ image
+ compensation
+ method
+ of
+ this
+ paper
+ both
+ from
+ subjective
+ and
+ objective
+ aspects.
+J. Li,
+ M. Wei
+ /
+ Optik
+ 139
+ (2017)
+ 407–414
+ 
+413
+Fig.
+ 10.
+ Restored
+ image
+ Comparison.
+ (a)
+ is
+ restored
+ image
+ by
+ the
+ method
+ of
+ this
+ paper,
+ (b)
+ is
+ Restored
+ image
+ by
+ traditional
+ method.
+Fig.
+ 11.
+ Partial
+ enlarged
+ image.
+ (a)
+ is
+ traditional
+ method,
+ (b)
+ is
+ method
+ of
+ this
+ paper.
+6.
+ Conclusion
+Because
+ of
+ the
+ complex
+ shooting
+ condition,
+ the
+ remote
+ sensing
+ image
+ has
+ appeared
+ many
+ degradations
+ which
+ are
+ hard
+to
+ be
+ described
+ by
+ a
+ simple
+ known
+ model
+ during
+ the
+ acquisition
+ process,
+ therefore,
+ this
+ paper
+ extracts
+ MTF
+ to
+ build
+ the
+degraded
+ model
+ from
+ the
+ perspective
+ of
+ remote
+ sensing
+ image
+ itself
+ and
+ improves
+ the
+ image
+ quality
+ and
+ adds
+ the
+ local
+image
+ to
+ enhance
+ on
+ the
+ basis
+ of
+ MTF
+ extraction
+ and
+ PSF
+ restoration,
+ and
+ ﬁnally
+ eliminates
+ the
+ degradation
+ of
+ artiﬁcial
+introduction
+ by
+ using
+ second
+ compensation
+ algorithms.
+ From
+ the
+ experimental
+ result,
+ we can
+ see
+ that
+ the
+ algorithm
+ of
+ this
+paper
+ has
+ performed
+ well
+ at
+ compensation
+ of
+ remote
+ sensing
+ image
+ and
+ the
+ image
+ after
+ compensation
+ has
+ richer
+ detailed
+information
+ and
+ the
+ visual
+ effect
+ has
+ improved.
+References
+[1]
+ T.
+ Dresner,
+ L.
+ Freier,
+ T.T.
+ Chien,
+ et
+ al.,
+ Design
+ of
+ space
+ telescope
+ for
+ vibration
+ controll,
+ SPIE
+ 2264
+ (1994)
+ 82–92.
+[2]
+ M. Toyoshim,
+ Y.
+ Takayama,
+ H.
+ Kunimori,
+ In-orbit
+ measurements
+ of
+ spacecraft
+ micro-vibrations
+ for
+ satellite
+ laser
+ communication
+ link,
+ Opt.
+ Eng.
+ 49
+(8)
+ (2010)
+ 1–10.
+[3]
+ J.
+ Li,
+ F.
+ Xing,
+ Z.
+ You,
+ Space
+ high-accuracy
+ intelligence
+ payload
+ system
+ with
+ integrated
+ attitude
+ and
+ position
+ determination,
+ Instrument
+ 2
+ (1)
+ (2015)
+3–16.
+[4]
+ P.
+ Blanc,
+ G.
+ Monroig,
+ Numerical
+ line
+ of
+ sight
+ stabilization
+ for
+ high
+ resolution
+ earth
+ observation
+ from
+ high-orbits,
+ in:
+ Conf.
+ on
+ space
+ optics,
+ ESTEC,
+Noodwijk,
+ The
+ Netherlands,
+ 2006,
+ pp.
+ 27–30.
+[5]
+ Xue-jun
+ Guo,
+ Xiao-lin
+ Liu,
+ Chen
+ Ni,
+ Bo
+ Liu,
+ Shi-ming
+ Huang,
+ Mu Gu,
+ Improving
+ image
+ quality
+ of
+ x-ray
+ in-line
+ phase
+ contrast
+ imaging
+ using
+ an
+ image
+restoration
+ method,
+ Opt.
+ Express
+ 19
+ (2011)
+ 23460–23468.
+[6]
+ X.
+ Li,
+ X.
+ Gu,
+ Q.
+ Fu,
+ T.
+ Yu,
+ H.
+ Gao,
+ J.
+ Li,
+ L.
+ Liu,
+ Removing
+ atmospheric
+ MTF
+ and
+ establishing
+ an
+ MTF,
+ 2017.
+[7]
+ Eunsong
+ Oh,
+ Jong-Kuk
+ Choi,
+ GOCI
+ image
+ enhancement
+ using
+ an
+ MTF
+ compensation
+ technique
+ for
+ coastal
+ water
+ applications,
+ Opt.
+ Express
+ 22
+ (2014)
+26908–26918.
+414
+ 
+J.
+ Li,
+ M.
+ Wei
+ /
+ Optik
+ 139
+ (2017)
+ 407–414
+[8]
+ Y.-L.
+ You,
+ M.
+ Kaveh,
+ Anisotropic
+ blind
+ image
+ restoration,
+ in
+ Image
+ Processing,
+ Proceedings,
+ International
+ Conference
+ On,
+ Vol.
+ 1,
+ 1996
+ vol.
+ 2
+ (1996)
+461–464.
+[9]
+ L.
+ Rudin,
+ S.
+ Osher,
+ E.
+ Fatemi,
+ Nonlinear
+ total
+ variation
+ based
+ noise
+ removal
+ algorithms,
+ Phys.
+ D
+ 60
+ (1992)
+ 259–268.
+[10]
+ T.
+ Chan,
+ C.-K.
+ Wong,
+ Total
+ variation
+ blind
+ deconvolution,
+ IEEE
+ Trans.
+ Image
+ Process.
+ 7
+ (3)
+ (1998)
+ 370–375.
+[11]
+ J.
+ Li,
+ F.
+ Xing,
+ T.
+ Sun,
+ et
+ al.,
+ Efﬁcient
+ assessment
+ method
+ of
+ on-board
+ modulation
+ transfer
+ function
+ of
+ optical
+ remote
+ sensing
+ sensors,
+ Opt.
+ Express
+ 23
+(5)
+ (2015)
+ 6187–6208.
+[12]
+ Choi
+ Taeyoung,
+ Xiaoxiong
+ Xiong,
+ On-Orbit
+ lunar
+ modulation
+ transfer
+ function
+ measurements
+ for
+ the
+ moderate
+ resolution
+ imaging
+spectroradiometer,
+ IEEE
+ Trans.
+ Geosci.
+ Remote
+ Sens.
+ 52
+ (1)
+ (2014)
+ 270–277.
+[13]
+ Z.
+ Wang,
+ X.
+ Xiong,
+ VIIRS
+ on-orbit
+ spatial
+ characterization
+ using
+ the
+ Moon,
+ IEEE
+ Geosci.
+ Remote
+ Sens.
+ Lett.
+ 11
+ (6)
+ (2013)
+ 1116–1120.
+[14]
+ A.M.
+ Pozo,
+ A.
+ Ferrero,
+ M.
+ Rubino,
+ J.
+ Campos,
+ A.
+ Pons,
+ Improvements
+ for
+ determining
+ the
+ modulation
+ transfer
+ function
+ of
+ charge-coupled
+ devices
+ by
+the
+ speckle
+ method,
+ Opt.
+ Express
+ 14
+ (2006)
+ 5928–5936.
+[15]
+ D.
+ Leger,
+ J.
+ Duffaut,
+ F.
+ Robinet,
+ MTF
+ measurement
+ using
+ spotlight,
+ in:
+ Proceedings
+ of
+ IEEE
+ International
+ Geoscience
+ and
+ Remote
+ Sesning
+ Symposium,
+Pasadena,
+ CA,
+ USA,
+ 1994,
+ pp.
+ 2010–2012.
+[16]
+ Hyundeok
+ Hwang,
+ Youngwan
+ Choi,
+ Sunghee
+ Kwak,
+ et
+ al.,
+ MTF
+ assessment
+ of
+ high
+ resolution
+ satellite
+ images
+ using
+ ISO
+ 12233
+ slanted-edge
+ method,
+SPIE 7109
+ (2008)
+ 710905.
+[17]
+ H.F.
+ Gu,
+ X.Y.
+ Li,
+ X.J.
+ Min,
+ On-orbit
+ MTF
+ estimation
+ and
+ MTF
+ compensation
+ of
+ CCD
+ camera
+ in
+ CBERS-02
+ satellite,
+ Sci.
+ China.
+ Ser.
+ E
+ Inf.
+ Sci.
+ 35
+ (2005)
+26–40.
+[18]
+ Mattia
+ Crespi,
+ Laura
+ De
+ Vendictis,
+ A
+ procedure
+ for
+ high
+ resolution
+ satellite
+ imagery
+ quality
+ assessment,
+ Sensors
+ 9
+ (2009)
+ 3289–3313.
+[19]
+ F.
+ Viallefont-Robinet,
+ D.
+ Léger,
+ Improvement
+ of
+ the
+ edge
+ method
+ for
+ on-orbit
+ MTF
+ measurement,
+ Opt.
+ Express
+ 18
+ (4
+ Issue
+ 4)
+ (2010)
+ 3531–3545.
+[20]
+ Li
+ Tiecheng,
+ Tao
+ Xiaoping,
+ Feng
+ Huajun,
+ et
+ al.
+ MTF
+ calculation
+ and
+ image
+ restoration
+ based
+ on
+ slanted-edge
+ method,
+ Acta
+ Opt.
+ Sin.
+ 30
+ (10)
+ (2010)
+2891–2897.

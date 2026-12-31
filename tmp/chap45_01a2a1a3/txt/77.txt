@@ -1,0 +1,315 @@
+IEEE GEOSCIENCE AND REMOTE SENSING LETTERS, VOL. 16, NO. 11, NOVEMBER 2019
+1703
+On-Orbit Self-Focusing Using Conjugated Optical
+Fiber Waveguides for Space Optical Cameras
+Jin Li
+, Fei Xing, Pawan Kumar Shrestha, Fengyuan Shi
+, and Zilong Liu
+Abstract—High-precision focusing of space optical cameras
+is the prerequisite for capturing high-quality images in earth
+observation applications. On-orbit focusing methods are basically
+based on image-processing algorithms. However, these focusing
+methods have several limitations, such as calculation complexity,
+low reliability, and high susceptibility to noises. We propose
+a real-time self-focusing method using conjugated optical ﬁber
+waveguides, which can measure the focal length of on-orbit
+cameras in real time. We use two conjugated optical ﬁber
+waveguides. At one end of each waveguide, there is a light source
+located external to the camera. The light is guided into the
+focal plane of the camera and it acts as an inﬁnite point target.
+Contrary to image processing algorithm, our method is based on
+the optical components for focusing.
+Index Terms—Optical ﬁber waveguides, remote sensing cam-
+era, self-focusing.
+I. INTRODUCTION
+R
+EMOTE sensing cameras are one of the most signiﬁcant
+payloads in high-resolution earth observation applica-
+tions. Novel remote sensing cameras have been considered in
+different applications [1]. In space missions, image quality is
+one of the most important factors for remote sensing cameras
+[2], [3]. In order to obtain high-quality images, different
+advanced techniques have been considered, such as modulation
+transfer function measurements [4], suppressing vibration [5],
+image recovery with blind deconvolution [6], denoise [7],
+and focusing [8], [9]. External imaging conditions such as
+temperature and vibration can signiﬁcantly change the focal
+length of cameras and thereby inﬂuence the on-orbit dynamic
+imaging performance [10], [11]. Remote sensing cameras need
+to calibrate the focal length before capturing ground targets.
+Remote sensing cameras usually adopt one of the two meth-
+ods of focal length calibration active focusing and automatic
+focusing. In the active focusing method, a camera captures
+and sends the image to a ground operator. Based on the image
+quality, the ground operator sends a command to the optical
+Manuscript
+received
+May
+20,
+2018;
+revised
+November
+5,
+2018;
+accepted April 2, 2019. Date of publication May 8, 2019; date of current
+version October 30, 2019. This work was supported by the National Key
+Research and Development Program of China under Grant 2016YFB0501201.
+(Corresponding author: Fei Xing.)
+J. Li, P. K. Shrestha, and F. Shi are with the Department of Engineering, Uni-
+versity of Cambridge, Cambridge CB2 1TN, U.K. (e-mail: jl918@cam.ac.uk).
+F. Xing is with the Department of Precision Instrument, Tsinghua University,
+Beijing 100084, China, and also with the State Key Laboratory of Preci-
+sion Measurement Technology and Instruments, Tsinghua University, Beijing
+100084, China (e-mail: xingfei@tsinghua.edu.cn).
+Z. Liu is with the Optical Division, National Institute of Metrology, Beijing
+100029, China (e-mail: liuzl@nim.ac.cn).
+Color versions of one or more of the ﬁgures in this letter are available
+online at http://ieeexplore.ieee.org.
+Digital Object Identiﬁer 10.1109/LGRS.2019.2909825
+Fig. 1.
+Proposed simpliﬁed principle for measuring focal length in space
+orbit camera. (a) 3-D schematic diagram and (b) 2-D schematic diagram in
+the horizontal direction.
+camera to adjust the focal length. However, this method has
+low focusing precision and temporal and spatial limitations.
+Therefore, the automatic focusing method is widely used in
+remote sensing cameras. Currently, the automatic focusing
+methods are mainly based on image processing algorithms.
+Based on the captured images, image-processing algorithms
+analyze the image deﬁnition to perform the focusing task.
+Many image focusing evaluation functions, such as power
+spectra, Laplace or Sobel edge detection, information entropy,
+have been reported [12], [13]. However, the image-algorithm
+methods have several drawbacks, such as calculation complex-
+ity, low reliability, and high susceptibility to noise.
+In this letter, a real-time self-focusing method using two
+conjugated optical ﬁbers is proposed. These ﬁbers are installed
+on the optical plane of the camera as shown in Fig. 1. Outputs
+of the two optical ﬁbers act as point sources at the focal plane
+of the camera. Hence, the light passing through the optical
+system is transformed into the parallel light that simulates
+inﬁnite point targets. A CMOS sensor is used to detect the
+output of the ﬁber point sources. The image formed at the
+CMOS by the beam reﬂected back from the dichroic reﬂective
+ﬁlter (DRF) enables the measurement of the focal length of
+the camera.
+II. METHODS
+In the proposed method, additional optical components are
+added to the original. This second set of components is
+1545-598X © 2019 IEEE. Personal use is permitted, but republication/redistribution requires IEEE permission.
+See http://www.ieee.org/publications_standards/publications/rights/index.html for more information.
+Authorized licensed use limited to: BEIHANG UNIVERSITY. Downloaded on August 19,2026 at 05:44:25 UTC from IEEE Xplore.  Restrictions apply. 
+1704
+IEEE GEOSCIENCE AND REMOTE SENSING LETTERS, VOL. 16, NO. 11, NOVEMBER 2019
+Fig. 2.
+Imaging relationship of optical ﬁber. (a) Imaging optical path of
+the point S1 when the optical system is ideal. (b) Imaging optical path
+of the points S1 and S2 and when the optical system has a maladjustments
+of shifting and tilting. (c) Imaging optical path of the points S1 in (b).
+comprised of a dichroic ﬁlter, two optical ﬁbers, beam splitter,
+and a CMOS. In this letter, we use the relative distance shift
+between two image spots on the CMOS to calculate the focal
+length. The change in focal length is produced by the original
+optical components of remote sensing cameras. The objective
+of our paper is to correctly measure this change in order
+to correct the distortion generated by the movement of the
+original camera optics. Fig. 1 illustrates the principle of the
+proposed method. The light coming out of two conjugated
+optical ﬁbers acts as point sources. Light is collimated as it
+passes through the optical system and optical ﬁbers can be
+seen to generate two inﬁnite targets. To complete the self-
+measurement and self-checking of the focal length, our optical
+conﬁguration adopts a DRF. The DRF is composed of two
+planes. The angle of each plane depends on the optical system.
+The dichroic ﬁlter (with the same wavelength as the ﬁber light
+source) reﬂects the collimated light back through the optical
+system to two CMOS sensors. As the light traverse the optical
+system, the displacement of two image points on the CMOS
+sensors can measure the change in the focal length.
+Fig. 2(a) shows the optical plane of the camera without
+any misalignment, located at focal plane I. The optical path
+is collimated. “a” denotes the angle between the dichroic
+ﬁlter plane and the y-axis of the optical system. The image
+position is located on the position S1′ that coincides with S1
+as light coming out of S1 is normal to the dichroic ﬁlter
+plane. In essence, the light emitted from S1 with an angle
+a passes through the optical system and is reﬂected by the
+dichroic ﬁlter. The reﬂected light passes through the optical
+system again and converges on S1′ at the focal plane. The
+position relationship between the object point and the image
+point is given by hi = f × tan(a), where hi is the distance
+between the ﬁber and the optical axis and f is the focal length.
+When the optical camera has misalignment, the ﬁber focal
+plane is located on the position I′ as shown in Fig. 2(b) and
+(c). One possible misalignment of the optical system is shown
+in Fig. 2(b) where the lens is shifted from the original position
+and tilted vertically. Here, l′ denotes the distance between
+S1 and S2 at the position I′′ and l denotes the distance between
+S1 and S2 at the position I. f is the focal length of the optical
+system (when lens is at M). We use f ′ to express the focal
+length at the position I′. At the position I′, images of two point
+sources are located on S1′ and S2′.
+In Fig. 2(c), h denotes the distance between the principal
+axis and the original optical axis. The remote sensing camera
+is usually a long focal length system where focal length of
+the camera is on the order of several meters. Hence, h can
+be neglected. The position of the S1 can be expressed by
+h1 = h + f ′ tan(a1) ≈
+f ′ tan(a1), where a1 is the
+incidence angle of the plane I ′. When the light is incident
+on the DRF surface, the incidence angle is i = a −a1. The
+angle between the DRF outgoing light and the optical axis is
+b = a + i = 2a −a1. Therefore,
+b = a′
+1,
+h′
+1 = f ′ tan a′
+1.
+(1)
+Similarly, S2 also has the above imaging equation relationship.
+The variation in the distance between two image points on the
+CMOS sensors at positions I and I′ can be expressed as
+l = l′ −l = f ′ tan a′
+1 −f ′ tan a′
+2 −2 f tan a.
+(2)
+where a1′ and a2′ can be calculated using (1). When a1′ and
+a2′ are substituted into (2), the following equation results:
+2 tan 2a f ′2 −(4hi + l) f ′ −(2hi + l)hi tan 2a = 0. (3)
+From (3), f can be expressed as
+f = l + 2
+i=1 4hi + B
+8 tan 2a
+(4)
+where
+B =
+2
+
+i=1
+
+(4hi + l)2 + 8hi · (2hi + l) · (tan 2a)2.
+(5)
+Here, a is an angle between the two DRF planes, hi is the
+height of ith point sources, and l is the variation in the
+distance between the two point source images that are captured
+by the CMOS sensors. The shift in f is the result of the total
+shift of individual optical components of the camera rather
+than of the introduced optical components that measure f.
+l is expressed as l = l1 + · · · ln + · · · + lN, where
+l1…lN are produced by an undesired shift of the corre-
+sponding optical components. l is directly used to calculate
+f . Therefore, for the proposed method, one needs to know l
+rather than ln to calculate the ﬁnal f .
+Authorized licensed use limited to: BEIHANG UNIVERSITY. Downloaded on August 19,2026 at 05:44:25 UTC from IEEE Xplore.  Restrictions apply. 
+LI et al.: ON-ORBIT SELF-FOCUSING USING CONJUGATED OPTICAL FIBER WAVEGUIDES
+1705
+TABLE I
+MEASUREMENT DEVIATION
+TABLE II
+MEASUREMENT RESULTS
+III. RESULTS
+In this letter, we use two experiments to test and verify our
+methods. First, we use ZEMAX to simulate a remote sensing
+camera. The remote sensing camera has the F# of 13.33 and
+aperture size of 600 mm. An optical structure is constructed in
+ZEMAX. Two optical ﬁbers are located on the optical plane.
+Light from the optical ﬁbers passes through the optical system
+to the DRF. Light is reﬂected back through the optical system
+and imaged on the optical plane.
+For the experiment, we adjust the secondary mirror as
+this mirror is the key for determining the focal length of
+the camera. We also use an angle measurement method to
+calculate the focal length for comparison. The angle mea-
+surement method with micrometer-level precision has been
+well-documented [14]. We set different maladjustments in the
+optical system, involving the movements along the optical
+axis direction, tilting around the x- and y-directions, shifting
+in the x- and y-directions. In each maladjustment condition,
+two methods measure the focal length of the optical system
+to compare their measurements results. Table I show the
+deviation in results between the two methods. The measured
+error is less than 0.015 mm.
+Second, we use an actual remote sensing camera (F# of
+11.8 and aperture size of 127mm) to test our concept. The
+experimental setup is composed of a camera optical system,
+CMOS image sensor (pixel size of 4μm), and two ﬁbers
+(diameter of 0.1mm). As the light from the optical ﬁbers
+passes through the optical system, it converges on the CMOS.
+The two optical ﬁbers and CMOS sensor are installed on
+the camera optical plane. The centroid extraction algorithm
+is used to obtain the position of two image points from
+the CMOS sensors. In our centroid extraction algorithm, we
+use the mathematical morphological method to extract the
+background. Next, the differences between the original image
+and the background are used to calculate the centroid. Based
+on (4), the focal length can be calculated. The measured focal
+length can be used to adjust the focus of the camera.
+We measure the focal length of the two focal plane positions
+using our method of the experimental camera. We denote the
+original position of the lens as the ﬁrst position. The lens is
+moved along the axis from the original position to the second
+position by 0.2 mm. The camera captures the point images
+of ﬁbers at two position points. We use a centroid algorithm
+to extract the center position, which can be used in (4) to
+calculate the present focal length.
+We also use the aforementioned angle-measurement method
+as the comparison method. Results from two measurement
+methods are given in Table II. The focal plane is located at
+the two different position points. Two methods measure the
+focal length of each position point. The results are in good
+agreement, and the deviation of two methods is just 0.19 and
+−0.07 mm at two positions.
+IV. CONCLUSION
+In conclusion, two conjugated optical ﬁbers are integrated
+with a camera to serve as point sources with which to measure
+the focal length of the camera. Two ﬁbers are located on the
+optical plane that can simulate the targets at inﬁnity. We exper-
+imentally veriﬁed the working principle of this method. Our
+method applies the waveguides to help solve the high-precision
+on-orbit focusing problem for optical cameras and provide
+an alternative to the image focusing method. The proposed
+method has the potential to be used in real-time on-orbit self-
+calibration without space and time limitations.
+REFERENCES
+[1] J. Ma, “Single-pixel remote sensing,” IEEE Geosci. Remote Sens. Lett.,
+vol. 6, no. 2, pp. 199–203, Apr. 2009.
+[2] Y. Xia and Z. Chen, “Quality assessment for remote sensing images:
+Approaches and applications,” in Proc. IEEE Int. Conf. Syst., Man,
+Cybern. (SMC), Oct. 2015, pp. 1029–1034.
+[3] T. Yuan, X. Zheng, X. Hu, W. Zhou, and W. Wang, “A method for the
+evaluation of image quality according to the recognition effectiveness
+of objects in the optical remote sensing image using machine learning
+algorithm,” PLoS ONE, vol. 9, no. 1, Jan. 2014, Art. no. e86528.
+[4] A. M. Pozo, A. Ferrero, M. Rubiño, J. Campos, and A. Pons, “Improve-
+ments for determining the modulation transfer function of charge-
+coupled devices by the speckle method,” Opt. Express, vol. 14, no. 13,
+pp. 5928–5936, Jun. 2006.
+[5] C. Correia, J. P. Véran, and G. Herriot, “Advanced vibration suppression
+algorithms in adaptive optics systems,” J. Opt. Soc. Amer. A, Opt. Image
+Sci., vol. 29, no. 3, pp. 185–194, Mar. 2012.
+[6] W. Dong, H. Feng, Z. Xu, and Q. Li, “A piecewise local regularized
+richardson–lucy algorithm for remote sensing image deconvolution,”
+Opt. Laser Technol., vol. 43, no. 5, pp. 926–933, Jul. 2011.
+[7] P. Liu, F. Huang, G. Li, and Z. Liu, “Remote-sensing image denoising
+using partial differential equations and auxiliary images as priors,” IEEE
+Geosci. Remote Sens. Lett., vol. 9, no. 3, pp. 358–362, May 2012.
+[8] C. Baillard and H. Maitre, “3-D reconstruction of urban scenes from
+aerial stereo imagery: A focusing strategy,” Comput. Vis. Image Under-
+stand., vol. 76, no. 3, pp. 244–258, Dec. 1999.
+[9] M. Subbarao, T. S. Choi, and A. Nikzad, “Focusing techniques,”
+Opt. Eng., vol. 32, no. 11, pp. 2824–2837, Nov. 1993.
+[10] J. Li, Z. Liu, and F. Liu, “Using sub-resolution features for self-
+compensation of the modulation transfer function in remote sensing,”
+Opt. Express, vol. 25, no. 4, pp. 4018–4037, Feb. 2017.
+[11] J. Li and Z. Liu, “Image quality enhancement method for on-orbit remote
+sensing cameras using invariable modulation transfer function,” Opt.
+Express, vol. 25, no. 15, pp. 17134–17149, Jul. 2017.
+[12] V. Desjacques and A. Nusser, “Redshift distortions in one-dimensional
+power spectra,” Monthly Notices Roy. Astronomical Soc., vol. 351, no. 4,
+pp. 1395–1400, Jul. 2004.
+[13] M. Tabet and R. Hornsey, “CMOS image sensor camera with focal plane
+edge detection,” in Proc. Can. Conf. Elect. Comput. Eng., May 2001,
+pp. 1129–1133.
+[14] C. S. Fraser, “Digital camera self-calibration,” ISPRS J. Photogramm.
+Remote Sens., vol. 52, no. 4, pp. 149–159, Aug. 1997.
+Authorized licensed use limited to: BEIHANG UNIVERSITY. Downloaded on August 19,2026 at 05:44:25 UTC from IEEE Xplore.  Restrictions apply. 

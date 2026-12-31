@@ -1,0 +1,1108 @@
+Full length article
+Transition from non-thermal to thermal ablation driven by energy 
+accumulation in multi-pulse femtosecond laser processing of 4H-SiC
+Qingfa Peng a, Jie Hu a,*, Lan Jiang a, Manlou Ye a, Mulin Li a, Wei Liu b, Da Hu c, Yijie Qiao a, 
+Jiaxin Sun d , Chen Li e
+a Laser Micro/Nano Fabrication Laboratory, School of Mechanical Engineering, Beijing Institute of Technology, Beijing, 100081, China b Shaanxi Key Laboratory of Advanced Manufacturing and Health Management for Aviation Components, School of Mechanical Engineering, Shaanxi University of 
+Technology, Hanzhong, 723001, China c College of Mechanical and Control Engineering, Guilin University of Technology, Guilin, 541004, China d School of Mechanical Engineering, Beijing Institute of Petrochemical Technology, Beijing, 102617, China e School of Mechanical Engineering, Tianjin University of Commerce, Tianjin, 300134, China
+ARTICLE INFO
+Keywords:
+4H-SiC
+Multi-pulse femtosecond laser ablation
+Extended two-temperature model (eTTM)
+Incubation effect
+Asymmetric energy accumulation
+Ablation mechanism transition
+ABSTRACT
+Femtosecond laser processing offers high precision and limited thermal damage for silicon carbide (SiC) 
+machining. Although the transition in ablation mechanism under multi-pulse irradiation has been inferred from 
+ablation morphology evolution, effective approaches are still lacking for quantitatively identifying the dominant 
+ablation mechanism and clarifying its underlying physical origin. In this study, an extended multi-pulse twotemperature model (eTTM) incorporating carrier density evolution was established to investigate transient energy evolution and multi-pulse accumulation in 4H-SiC. Experimentally, the surface morphology evolved from 
+flat-bottomed LIPSS to deep V-shaped craters accompanied by a heat-affected zone as the pulse number (N) 
+increased. Simulations showed that the dominant removal mechanism gradually shifted from carrier-driven nonthermal ablation to lattice-temperature-dominated thermal ablation, with a critical transition at approximately 
+N = 100. The predicted ablation profiles agree well with the experiments, suggesting that material removal in the 
+LIPSS-containing and deep-crater regions is predominantly associated with non-thermal and thermal ablation, 
+respectively. This mechanism transition originates from the pronounced asymmetry of energy accumulation, 
+where the lattice temperature continuously accumulates with pulse number and eventually exceeds the critical 
+thermodynamic temperature. Overall, these results clarify how multi-pulse energy accumulation governs the 
+transition in the dominant ablation mechanism and provide a theoretical basis for controllable femtosecond laser 
+processing of semiconductor materials.
+1. Introduction
+Silicon carbide (SiC), as a representative third-generation widebandgap semiconductor, has attracted considerable interest for highpower and high-frequency electronic devices because of its excellent 
+physical and chemical properties [1]. However, the high hardness and 
+chemical inertness make conventional machining difficult and often 
+result in brittle fracture and surface damage [2,3]. Owing to its ultrashort pulse duration and extremely high peak power, femtosecond laser 
+processing enables non-contact, high-precision machining with minimal 
+thermal damage [4,5]. In semiconductor manufacturing, femtosecond 
+laser processing has been successfully applied to laser stealth dicing [6], 
+laser-assisted polishing [7,8], and laser slicing [9,10]. Nevertheless, 
+existing studies have mainly focused on the optimization of processing 
+parameters and the analysis of ablation morphologies [11,12], while the 
+dominant ablation mechanism during femtosecond laser multi-pulse 
+irradiation remains insufficiently understood [13]. Compared with 
+single-pulse irradiation, the multi-pulse process involves not only ultrafast electron excitation, energy deposition, and relaxation, but also 
+complex effects such as the incubation effect and energy accumulation, 
+which make the evolution of the ablation mechanism more complicated 
+[14]. Therefore, understanding the energy evolution and ablation 
+mechanism transition under multi-pulse femtosecond laser irradiation is 
+essential for achieving high-precision and controllable processing.
+* Corresponding author.
+E-mail address: jiehu2@bit.edu.cn (J. Hu). 
+Contents lists available at ScienceDirect
+Optics and Laser Technology
+journal homepage: www.elsevier.com/locate/optlastec
+https://doi.org/10.1016/j.optlastec.2026.116762
+Received 12 May 2026; Received in revised form 4 October 2026; Accepted 18 October 2026 
+Optics & Laser Technology 204 (2026) 116762
+Available online 22 October 2026
+0030-3992/© 2026 Published by Elsevier Ltd.Under multi-pulse femtosecond laser irradiation, increasing laser 
+energy deposition can drive the material removal behavior from nonthermal to thermally dominated ablation [15], as evidenced by 
+pump–probe detection showing a faster rise and higher peak in relative 
+reflectivity at high fluence [16]. Meanwhile, with increasing pulse 
+number, the surface morphology evolves from LIPSS to hole-like structures [17], along with changes in the crater bottom profile [18,19]. 
+These observations indicate a gradual transition in the dominant ablation mechanism under multi-pulse irradiation, as reported in semiconductors and metals [20]. Multi-pulse irradiation also triggers a 
+pronounced incubation effect [21,22], characterized by a progressive 
+decrease in the ablation threshold with increasing pulse number. This 
+phenomenon has been widely observed in metals [23], dielectrics 
+[24,25], and semiconductors [26,27], and is commonly described using 
+empirical fitting formulas [28]. However, previous studies on multipulse ablation mechanisms remain largely limited to experimental observations of morphology evolution [29], and still cannot explain the 
+intrinsic relationship among incubation effect, energy accumulation, 
+and ablation mechanism transition. Therefore, new analysis methods 
+that take the incubation effect into account are still needed to reveal the 
+ablation mechanism transition from the perspective of microscopic energy evolution.
+Finite-element simulations provide an important tool for quantitatively analyzing microscopic energy evolution during femtosecond laser 
+ablation [30,31]. The two-temperature model (TTM) and its extended 
+forms have been widely used to describe the nonequilibrium energy 
+transfer between the electron and lattice subsystems under ultrafast 
+laser irradiation [32,33], providing a theoretical framework for 
+analyzing femtosecond laser ablation mechanisms [34,35]. Previous 
+studies have investigated non-thermal melting [36,37], phase transitions [38], and defect generation [39] under single-pulse irradiation. In 
+addition, the mechanism transition between non-thermal and thermal 
+ablation with increasing laser energy density has been analyzed [40,41]. 
+However, the multi-pulse irradiation process is much more complex, as 
+it involves not only interpulse heat accumulation [42,43], but also 
+surface-state evolution [44] and the enhancement of the incubation effect [45,46]. Existing multi-pulse simulations have been used to predict 
+the ablation depth and diameter of metallic materials [47,48], investigate the formation mechanism of high-spatial-frequency LIPSS on metal 
+surfaces in combination with electromagnetic field distributions 
+[49,50], and analyze oxidation behavior in the SiC ablation region by 
+correlating multi-pulse thermal accumulation with ablation morphology 
+[51,52]. However, systematic analysis of how energy accumulation 
+drives the transition from non-thermal to thermal ablation remains 
+lacking.
+In this work, we aim to investigate the transition from non-thermal to 
+thermal ablation from the perspective of energy accumulation under 
+multi-pulse femtosecond laser irradiation of 4H-SiC. To this end, an 
+extended multi-pulse two-temperature model incorporating carrier 
+density evolution was established, and two-dimensional finite-element 
+simulations were performed in combination with femtosecond laser 
+multi-pulse ablation experiments. First, experiments were conducted to 
+investigate the morphological evolution of the ablated surface, and the 
+ablation thresholds at different pulse numbers were fitted to reveal the 
+incubation effect under multi-pulse irradiation. Second, numerical 
+simulations were performed to analyze the transient energy evolution in 
+the electron and lattice subsystems under single-pulse irradiation, and to 
+determine the critical energy conditions for thermal and non-thermal 
+ablation. Third, the incubation effect was equivalently incorporated 
+into the multi-pulse model to investigate how laser parameters influence 
+energy accumulation, and a pulse-number-fluence window was further 
+introduced to analyze the transition in ablation mechanism. The results 
+demonstrate that the transition in ablation mechanism is governed by 
+the pulse number N and originates from asymmetric energy accumulation between carriers and the lattice. These findings provide a theoretical basis for understanding ultrafast laser interactions with widebandgap semiconductors and practical guidance for high-precision and 
+controllable processing.
+2. Materials and methods
+2.1. Experimental setup
+The femtosecond laser processing system used in this study is shown 
+in Fig. 1a. The laser source (Spectra-Physics) emitted linearly polarized 
+Gaussian pulses with a central wavelength of 800 nm, a pulse duration of 
+60 fs, a maximum output power of 3 W, and a repetition rate of 1 kHz. 
+After passing through an attenuator, an aperture, a mechanical shutter, 
+and a set of mirrors, the beam was normally incident on the sample 
+surface and focused by a plano-convex lens with a focal length of 
+100 mm. The XYZ translation stage had a maximum travel speed of 
+2000 μm/s, and laser processing was monitored in real time using a CCD 
+camera.
+See Fig. 1b shows the spatial intensity distribution near the focal 
+region calculated using an idealized Gaussian propagation model 
+(M2 = 1) with the experimentally fitted beam radius. The intensity 
+distribution is expressed as Eq. (1): 
+I(r, z) = I0
+( w0
+w(z)
+)2
+exp(− 2r2
+w2(z)
+)
+(1) 
+where I0 is the on-axis peak intensity at the beam waist, w0 is the beam 
+waist radius, and r = (x2 + y2
+)
+1/2 is the radial distance from the beam 
+axis. The beam radius w(z) and Rayleigh length ZR are given by Eq. (2)
+and Eq. (3): 
+w(z) = w0
+̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅
+1 +
+( z
+zR
+)2
+√
+(2) 
+zR = πw2
+0
+λ (3) 
+At the focal plane (z = 0), Eq. (1) reduces to Eq. (4): 
+I(r, 0) = I0exp(
+− 2r2
+w2
+0
+)
+(4) 
+Accordingly, the x-y distribution in Fig. 1b represents the focal plane 
+(z = 0), whereas the r-z distribution represents the longitudinal evolution of the Gaussian beam. The beam waist radius w0 was obtained from 
+the experimental fitting results presented in Fig. 3d. Using λ = 800 nm 
+and w0 = 10.54 μm, the Rayleigh length was calculated to be ZR = 436.3 
+μm, corresponding to a focal depth of 2ZR = 872.5 μm and the far-field 
+divergence half-angle of θ = 1.38◦.
+The samples used in the experiments were n-type 4H-SiC singlecrystal substrates supplied by Beijing Tankeblue Semiconductor Co., 
+Ltd. The original wafers had a diameter of 101.6 mm and a thickness of 
+0.52 mm. The wafers were first cut into 10 × 10 mm2 square pieces using 
+a nanosecond laser. In this study, laser irradiation was performed on the 
+Si-face with (0001) orientation. Before femtosecond laser irradiation, 
+the Si-face was polished by chemical mechanical polishing (CMP) to 
+obtain a flat and low-roughness initial surface. The polished surface had 
+a surface roughness Ra of approximately 2 nm and a reflectivity of 
+46.45 % at 800 nm. All samples were ultrasonically cleaned in absolute 
+ethanol for 10 min before and after laser processing to remove surface 
+residues.
+For 4H-SiC with a bandgap of 3.26 eV, a single photon at 800 nm 
+carries an energy of only 1.55 eV, which is insufficient to directly excite 
+electrons across the bandgap. The energy of two photons is slightly 
+below the bandgap of 4H-SiC, whereas three photons provide sufficient 
+energy for direct interband excitation. Nevertheless, two-photon absorption has also been experimentally reported [53] in SiC and is 
+therefore retained in the present model.
+Q. Peng et al. Optics and Laser Technology 204 (2026) 116762
+22.2. Finite-element model
+2.2.1. Extended two-temperature model
+To provide a mechanistic interpretation of the experimental results, 
+an extended two-temperature model (eTTM) for 4H-SiC was established. 
+Based on the framework of the conventional two-temperature model 
+that describes the coupling between the electron temperature (Te) and 
+the lattice temperature (Tl), the extended model further incorporates the 
+Fokker–Planck equation for carrier density evolution (Ne) [54,55]. This 
+treatment enables a more complete description of the nonlinear absorption and energy transfer processes involved in femtosecond laser 
+ablation. The governing equations are given as follows: 
+∂Ne
+∂t = α1I
+hν + α2I
+2
+2hν + α3I
+3
+3hν + δNe − γN3
+e (5) 
+Ce
+∂Te
+∂t = ∇(ke∇Te)− G(Te − Tl) + S(z, t) (6) 
+Cl
+∂Tl
+∂t = ∇⋅(kl∇Tl) + G(Te − Tl) (7) 
+where Ne is the carrier density, and Te and Tl are the electron and lattice 
+temperatures, respectively. Ce and Cl denote the electron and lattice 
+specific heat capacities, while ke and kl are the corresponding thermal 
+conductivities. G is the electron–phonon coupling coefficient, and S(z, t) 
+is the volumetric heat source. α1, α2, and α3 are the single-photon, twophoton, and three-photon absorption coefficients, respectively. δ denotes the impact ionization coefficient, γ is the Auger recombination 
+coefficient, h is the Planck constant, and ν is the optical frequency. Here, 
+Eq. (5) describes the carrier density evolution through multiphoton 
+ionization, avalanche ionization, and Auger recombination [56]. Eq. (6)
+and Eq. (7) govern the electron–lattice energy transfer.
+2.2.2. Femtosecond laser source term
+In the model, the Gaussian spatial and temporal profiles of the 
+femtosecond laser pulse are expressed as follows: 
+Gaussian space(x) = exp(
+− 2 x2
+ω2
+0
+)
+(8) 
+Gaussian time(t) = exp(
+− 4ln2(t − 2tp
+tp
+)2 )
+(9) 
+where x is the lateral distance from the beam center, w0 is the beam 
+waist radius, t is time, and tp is the laser pulse duration.
+Fig. 1. Experimental setup and finite-element model. (a) Schematic of the femtosecond laser processing system. (b) Idealized Gaussian intensity distributions of the 
+femtosecond laser beam in the x-y and r-z planes near the focal region. (c) Two-dimensional geometric model for finite-element simulation. (d-g) Simulated laser 
+intensity distributions at F = 0.64 J/cm2
+. (d) Intensity distribution in the x-z cross-section (y = 0 μm) at t = 120 fs. (e) Intensity distribution on the material surface 
+(z = 0 μm) at t = 120 fs. (f) Temporal intensity profiles at different depths. (g) Spatial intensity profiles along the x direction at different depths at t = 120 fs.
+Q. Peng et al. Optics and Laser Technology 204 (2026) 116762
+3After accounting for reflection at the material surface, the incident 
+laser intensity I(0,t) can be expressed as: 
+I(0, t) = F0(1 − R)
+tp
+̅̅̅̅̅̅̅̅̅̅ 4ln2
+π
+√
+exp(− 2 x2
+ω2
+0
+)
+exp(− 4ln2(t − 2tp
+tp
+)2 )
+(10) 
+where F0 is the laser fluence and R is the surface reflectivity of 4H-SiC.
+Because femtosecond laser processing of 4H-SiC is dominated by 
+nonlinear absorption, both multiphoton absorption and free-carrier 
+absorption are taken into account. Under these conditions, the conventional Beer–Lambert law is insufficient to describe laser propagation 
+within the material [57]. Therefore, laser propagation and absorption in 
+the material are described by the following modified expressions: 
+S(z, t) = − ∂I(z, t)
+∂z − (Eg + 3kBTe)
+∂Ne
+∂t (11) 
+∂I(z, t)
+∂z = − (α1 + α2I + α3I
+2 + θNe)I(z, t) (12) 
+where z denotes the depth from the material surface along the laser 
+propagation direction, Eg is the bandgap energy of 4H-SiC, kB is the 
+Boltzmann constant, and θ is the electron–hole pair absorption crosssection. Here, the volumetric heat source S includes both direct 
+photon energy deposition and the energy associated with carrier excitation and recombination.
+As shown in Fig. 1, the laser intensity calculated from Eq. (10) exhibits a Gaussian distribution on the material surface (Fig. 1e). Under 
+femtosecond laser irradiation, the laser energy rapidly propagates from 
+the surface into the interior of the material. The spatial distribution of 
+laser intensity at different depths inside the material, calculated from 
+Eq. (12), is shown in Fig. 1d. A pronounced central depression in the 
+laser intensity appears beneath the surface, and the peak intensity at the 
+center decreases by 69 % at z = -0.5 μm relative to that at z = 0 μm 
+(Fig. 1g). This central depression results from the stronger intensitydependent absorption in the high-intensity central region of the 
+Gaussian beam. In particular, enhanced multiphoton absorption and 
+free-carrier absorption cause the laser intensity at the beam center to 
+attenuate more rapidly with propagation depth than in the surrounding 
+lower-intensity region. This result indicates that the energy deposition is 
+already strongly nonuniform in space at the initial stage. In contrast, in 
+the temporal domain, the laser intensity inside the material still retains a 
+well-defined Gaussian profile, while pronounced energy attenuation is 
+observed in the subsurface region. At z = -0.5 μm, the peak intensity at 
+the center decreases by 57 % relative to that at z = 0 μm, and the peak 
+shifts to an earlier time (Fig. 1f).
+2.2.3. Numerical modeling and solution settings
+A two-dimensional geometric model with dimensions of 
+30 μm × 10 μm was established in the x-z plane, with the laser irradiation centered at the coordinate origin (0,0) (Fig. 1c). To improve 
+computational efficiency, a non-uniform meshing strategy was adopted, 
+as follows: 
+h(x, z) = 0.2 + 0.2
+̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅
+(x/4)
+2 + (z/2)2
+√
+(13) 
+where h(x, z) represents the local mesh size. This mesh distribution 
+enables local refinement in the central laser-irradiated region while 
+gradually reducing the mesh density toward the outer region. The initial 
+ambient temperature was set to 300 K, and the relative tolerance for the 
+transient solver was set to 0.01. The time-stepping scheme for one pulse 
+interval (t = 1 ms) was defined as follows: 
+range(0, tp/10, 100*tp
+)
+range(100*tp,(1/f)/100, 1/f
+) (14) 
+where f is the laser repetition rate. Specifically, a fine time-step 
+constraint with a minimum step size of tp/10 was applied during each 
+pulse duration, whereas a coarser time step of 1/f was used during the 
+interpulse interval. This strategy ensured both numerical accuracy and 
+computational efficiency. For the two-dimensional simulations, the 
+computation time for each pulse interval was about 2 min. The material 
+parameters of 4H-SiC used in the simulations are summarized in Table 1.
+3. Results and discussion
+3.1. Experiments on femtosecond laser multi-pulse irradiation of SiC
+To clarify the macroscopic ablation behavior of 4H-SiC under 
+femtosecond laser multi-pulse irradiation, systematic ablation experiments were first conducted. By varying the pulse number N at a fixed 
+pulse energy of E = 4.0 μJ, corresponding to a peak laser fluence of 
+F = 2.29 J/cm2
+, the evolution of the surface ablation morphology could 
+be clearly observed (Fig. 2a). The surface morphology evolved successively through three stages: surface modification, LIPSS formation, and 
+deep crater formation. Specifically, at N = 1, only slight surface modification occurred in the irradiated region. When 10 ≤ N ≤ 100, welldefined laser-induced periodic surface structures (LIPSS) formed and 
+became progressively more distinct with increasing N, while remaining 
+perpendicular to the laser polarization direction [67,68]. When N > 100, 
+the LIPSS disappeared and deep ablation craters formed in the irradiated 
+region, accompanied by a pronounced heat-affected zone (HAZ), indicating intense thermal effects and significant material removal.
+The corresponding ablation profiles are shown in Fig. 2b-d. The 
+bottom of the ablation crater remained relatively flat at N = 10 and 100 
+(Fig. 2b, c), whereas a pronounced V-shaped profile was observed at 
+N = 1000 (Fig. 2d). For a Gaussian beam, a parabolic ablation profile is 
+generally expected under the conventional local ablation model [69]. 
+However, the experimental profiles evolved from a relatively flatbottomed morphology to a much deeper V-shaped crater as N 
+increased. This deviation suggests that pulse accumulation progressively 
+alters the material-removal behavior and is associated with a transition 
+Table 1 
+Material parameters of 4H-SiC used in the simulations.
+Parameters (unit) Numerical value
+Electron specific heat capacity Ce 
+(J⋅m− 3⋅K− 1) [58]
+3 × Ne × kB
+Lattice specific heat capacity Cl 
+(J⋅m− 3⋅K− 1) [59]
+1.987 × 106 + 3.54 × 102 × Tl − 3.68 × 106 
+× (Tl)
+-2
+Electronic thermal conductivity Ke 
+(W⋅m− 1⋅K− 1) [60]
+27.3
+Lattice thermal conductivity Kl 
+(W⋅m− 1⋅K− 1) [59]
+611× (Tl − 115)-1
+Electron–phonon coupling coefficient 
+G (W⋅m− 3
+⋅K− 1) [61]
+1.12 × 1017
+Reflectivity R (%) 46.45
+Bandgap Eg (eV) 3.26
+Ambipolar diffusion coefficient D0 
+(cm2⋅s
+− 1
+) [62]
+2.5
+Single-photon absorption coefficient 
+α1 (cm− 1) [63]
+50
+Two-photon absorption coefficient α2 
+(m⋅W− 1) [62]
+0.4 × 10-11
+Three-photon absorption coefficient 
+α3 (m3⋅W− 2)
+1 × 10-28
+Optical frequency v (s− 1) c × λ-1
+Impact ionization coefficient δ (s− 1) 
+[64]
+8 × 106
+Auger recombination coefficient γ 
+(cm6
+⋅s
+− 1
+) [65]
+7 × 10-31
+Electron–hole pair absorption crosssection θ (m2
+) [66]
+4.5 × 10-21
+Initial electron concentration Ne0 
+(cm− 3)
+1 × 1018
+Boltzmann constant kB (J⋅K− 1) 1.380649 × 10− 23
+Planck constant h (J⋅s) 6.626 × 10− 34
+Absorption coefficient α (m− 1) α1 + α2I + α3I
+2 + θNe
+Q. Peng et al. Optics and Laser Technology 204 (2026) 116762
+4in the dominant ablation mechanism during multi-pulse irradiation.
+For quantitative characterization, the ablation area was determined 
+from the plan-view SEM images, while the removed volume was directly 
+obtained from the three-dimensional crater topography measured by 
+confocal laser scanning microscopy. The ablation rate is defined as 
+removed volume per incident pulse. The ablation area increased rapidly 
+with increasing N at first, then its growth slowed markedly after N ≈
+100, and finally approached saturation (Fig. 2e). The removed volume 
+continued to increase with N (Fig. 2f), whereas the ablation rate gradually decreased (Fig. 2g).
+As shown in Fig. 3, when the pulse number was fixed at N = 100 or 
+N = 1000, increasing the laser fluence F mainly increased the ablated 
+area, whereas the overall morphology remained essentially unchanged. 
+LIPSS and deep ablation craters were consistently observed at N = 100 
+and N = 1000, respectively (Fig. 3a, b). These results indicate that the 
+pulse number N is the dominant parameter governing the ablation 
+morphology, whereas laser fluence F primarily affects the ablation size.
+In the experiments, the applied single-pulse energies ranged from 
+E = 2.0 to 4.8μJ, corresponding to peak laser fluences of F = 1.15 to 
+2.75 J/cm2
+. When N was fixed, the ablation area increased approximately linearly with increasing E (Fig. 3c). Using the method proposed 
+by Liu et al. [70], the ablation threshold Fth(N) at different N was 
+determined from the diameter D of the ablated region measured at 
+different pulse energies E. The corresponding expression is given by: 
+D2 = 2ω2
+0ln(E)− 2ω20ln(Eth) (15) 
+Taking N = 100 as an example, the fitting shown in Fig. 3d yielded a 
+beam waist diameter of 2w0 = 21.07 μm, an ablation threshold of 
+Fth(100) = 0.2832 J/cm2
+, and a coefficient of determination of 
+R2 = 0.99. Because the Ti:sapphire femtosecond laser with a repetition 
+rate of 1 kHz was used, the ablation boundaries were well defined and 
+the measurement uncertainty was relatively small. The fitting quality for 
+all pulse numbers satisfied R2 > 0.95, indicating good reliability of the 
+experimental data. The results show that Fth(N) gradually decreases with 
+Fig. 2. Evolution of the ablation morphology and material removal characteristics of 4H-SiC under femtosecond laser irradiation. (a) Surface morphologies at 
+different pulse numbers (N = 1, 10, 100, and 1000) at F = 2.29 J/cm2
+. (b-d) Corresponding ablation profiles at (b) N = 10, (c) N = 100, and (d) N = 1000. (e-g) 
+Variations in (e) ablation area, (f) removed volume, and (g) ablation rate with pulse number N at F = 1.15 and 2.29J/cm2
+. The ablation rate was calculated as the 
+removed volume per incident pulse.
+Q. Peng et al. Optics and Laser Technology 204 (2026) 116762
+5increasing N and then approaches a stable value, exhibiting a typical 
+incubation effect. According to the model proposed by Jee et al. [28], 
+the relationship between the single-pulse ablation threshold Fth(1) and 
+the multi-pulse ablation threshold Fth(N) can be expressed as: 
+Fth(N) = Fth(1)⋅NS− 1 (16) 
+where N is the total pulse number. S is the incubation coefficient, which 
+characterizes the susceptibility of the material to laser-induced structural damage. A smaller S value indicates a more pronounced decrease 
+in the threshold with increasing N. For 4H-SiC, the fitted incubation 
+coefficient was S = 0.8309, which is consistent with the range typically 
+reported for metals and semiconductors, generally between 0.8 and 0.9 
+[71]. Compared with the single-pulse threshold, the ablation threshold 
+decreased by approximately 56 % and 66 % at N = 100 and 1000, 
+respectively (Fig. 3e). These results demonstrate that femtosecond laser 
+multi-pulse irradiation markedly reduces the effective ablation 
+threshold of the material, while the incubation effect gradually approaches saturation beyond N = 100.
+These observations suggest that a transition in the dominant ablation 
+mechanism may occur near N ≈ 100. However, macroscopic experiments alone are insufficient to resolve the underlying microscopic energy transfer mechanism. Therefore, numerical simulations based on the 
+extended two-temperature model are presented in the following section 
+to clarify the physical origin of these phenomena from the perspective of 
+energy evolution.
+3.2. Transient energy evolution under single-pulse irradiation
+To quantitatively characterize the nonequilibrium coupling process 
+described above, the temporal evolution curves at the material surface 
+(z = 0 μm) and in the subsurface region (z = -0.5 μm) were further 
+analyzed (Fig. 4a–c). At z = 0 μm, Ne reaches its maximum at t = 162 fs, 
+rising rapidly on the femtosecond timescale and then decaying on the 
+picosecond timescale (Fig. 4a). The corresponding temporal evolutions 
+of Te and Tl are shown in Fig. 4b. Because the electron heat capacity is 
+much smaller than that of the lattice, Te rises rapidly and reaches a peak 
+value of 1.66 × 105 K at t = 180 fs, whereas Tl is only 779 K at the same 
+moment, indicating a pronounced thermal nonequilibrium between the 
+two subsystems. As electron–phonon scattering proceeds, energy is 
+continuously transferred from the electron system to the lattice system. 
+At t = 3.27 ps, Te and Tl converge to a local thermal equilibrium of 
+approximately 3524 K. This behavior indicates a clear temperature 
+relaxation process between the electron and lattice systems. At z = -0.5 
+μm, laser intensity attenuation significantly weakens both carrier excitation and electron heating, and the time required for the electron and 
+lattice systems to reach thermal equilibrium increases to approximately 
+Fig. 3. Ablation morphology and threshold analysis of the 4H-SiC surface under femtosecond laser irradiation. (a, b) Surface morphologies obtained at different laser 
+fluences F with the pulse number fixed at (a) N = 100 and (b) N = 1000. (c) Ablation area as a function of E. (d) Linear fitting used to determine the ablation 
+threshold at N = 100. (e) Nonlinear fitting of the incubation effect.
+Q. Peng et al. Optics and Laser Technology 204 (2026) 116762
+69.53 ps, with an equilibrium temperature of 907 K (Fig. 4c). These results indicate that electron–lattice energy coupling gradually weakens 
+with increasing depth.
+The differences in energy transfer within the material can be further 
+examined from the depth–time distributions over 0–5 ps (Fig. 4d–f). 
+Owing to the relatively high thermal conductivity of the electron system, 
+the high-temperature region of Te extends to a depth of approximately 
+5 μm (Fig. 4e). In contrast, the lattice system exhibits an appreciable 
+temperature rise only within a shallow surface layer of about 1 μm 
+(Fig. 4f). This indicates that heat transport into the material is primarily 
+mediated by high-energy electrons and is subsequently transferred to 
+the lattice through electron–phonon scattering. The depth distribution 
+of Ne (Fig. 4d) reflects the spatial profile of laser energy absorption and 
+carrier excitation.
+Laser fluence (F) directly controls the intensity of energy deposition 
+within the material and therefore determines whether ablation occurs. 
+By analyzing the dependence of deposited energy on F, the physical 
+criteria for pulsed ablation can be identified and the dominant ablation 
+mechanism can be distinguished. As shown in Fig. 5a–c, increasing F 
+markedly raises the peak values of Ne, Te, and Tl, indicating that higher 
+laser fluence leads to stronger energy deposition.
+During femtosecond laser ablation of 4H-SiC, the carrier density Ne 
+and the lattice temperature Tl are used as the key criteria for nonthermal and thermal ablation, respectively. The present model distinguishes the ablation regimes based on carrier-density and latticetemperature criteria and does not resolve individual non-thermal 
+removal pathways. When the carrier density reaches the critical freecarrier density required for plasma formation, this condition is used in 
+the present model to identify the carrier-mediated non-thermal ablation 
+regime, and the corresponding fluence is taken as the non-thermal 
+ablation threshold. When the lattice temperature approaches the thermodynamic critical temperature, the material enters a highly superheated state and phase explosion can occur, providing a criterion for 
+thermal ablation. The critical carrier density Ncr and critical lattice 
+temperature Tcr are therefore adopted as the corresponding criteria for 
+the two ablation regimes.
+In this study, the critical free-carrier density for plasma formation 
+was determined from the condition wp = w, where the plasma frequency 
+equals the laser angular frequency. Accordingly, 
+Ncr = 4π2c2ε0m*
+e
+e2λ2 (17) 
+Using λ = 800 nm and the effective mass of electron me* =
+0.68 × 9.1 × 10-31 kg, Ncr was calculated to be Ncr = 1.19 × 1021 /cm3 
+[39]. For thermal ablation, Tcr = 0.9Tt was adopted as the phaseexplosion criterion, following the commonly used treatment for highly 
+superheated materials. With Tt = 3973 K, the corresponding critical 
+lattice temperature was Tcr = 3575.7 K [72].
+Based on the variation of the peak values of Ne and Tl with F shown in 
+Fig. 5d, the non-thermal ablation threshold and thermal ablation 
+threshold were determined to be FthNe = 0.53 J/cm2 (Fig. 5e) and 
+FthTl = 0.66 J/cm2 (Fig. 5f), respectively. Therefore, an energy window 
+of approximately 0.13 J/cm2 exists between the two ablation conditions.
+Based on the threshold values above, the ablation behavior can be 
+classified into three fluence regimes (Fig. 5g–i). (1) When F < 0.53 J/ 
+cm2
+, the deposited energy is insufficient to trigger ablation, and no 
+material removal occurs (Fig. 5g). (2) When 0.53 < F < 0.66 J/cm2
+, only 
+Ne reaches Ncr, and the material undergoes non-thermal ablation alone 
+(Fig. 5h). (3) When F > 0.66 J/cm2
+, both ablation criteria are satisfied. 
+Because the response of Ne precedes that of Tl, non-thermal ablation is 
+initiated first, followed by the coexistence of non-thermal and thermal 
+ablation, while the non-thermal contribution remains present 
+throughout the entire removal process (Fig. 5i). The ablation threshold 
+obtained from the single-pulse femtosecond laser experiment was 
+Fth(1) = 0.64 J/cm2
+, which lies between FthNe and FthTl. This indicates 
+that, under the present experimental conditions, single-pulse ablation is 
+dominated by the non-thermal mechanism.
+Further morphological analysis highlights the differences between 
+these ablation mechanisms. With increasing F, regions satisfying 
+Ne > Ncr extend progressively deeper into the material, leading to 
+enhanced non-thermal material removal and larger ablation diameters 
+and depths (Fig. 5j). Likewise, the extent of thermal ablation also increases with increasing F (Fig. 5k). However, even at the same fluence 
+(F = 1.6 J/cm2
+), the predicted ablation profiles differ markedly 
+depending on the criterion adopted. Under the non-thermal ablation 
+criterion, the predicted ablation profile remains relatively flat, with an 
+Fig. 4. Temporal evolution of Ne, Te, and Tl at different depths (F = 0.64 J/cm2). (a) Temporal evolution of the carrier density at z = 0 μm and z = -0.5 μm. (b,c) 
+Electron–lattice coupling at z = 0 μm (b) and z = -0.5 μm (c), respectively. (d–f) Depth–time distributions over t = 0–5 ps of (d) Ne, (e) Te, and (f) Tl.
+Q. Peng et al. Optics and Laser Technology 204 (2026) 116762
+7Fig. 5. Effect of laser fluence F on transient energy evolution and ablation behavior during single-pulse femtosecond laser ablation of 4H-SiC. (a–c) Temporal 
+evolutions of (a) Te, (b) Ne, and (c) Tl under different laser fluences (t = 0–50 ps). (d) Peak values of Ne and Tl as functions of laser fluence F. (e) Spatial distribution of 
+Ne at the non-thermal ablation threshold FthNe
+. (f) Spatial distribution of Tl at the thermal ablation threshold FthTl. (g–i) Temporal responses of Ne and Tl under 
+different laser fluences: (g) 0.4 J/cm2
+, (h) 0.6 J/cm2, and (i) 0.8 J/cm2. (j,k) Spatial distributions of (j) Ne and (k) Tl at different laser fluences.
+Q. Peng et al. Optics and Laser Technology 204 (2026) 116762
+8ablation diameter and depth of 15.2 μm and 0.17 μm, respectively. In 
+contrast, under the thermal ablation criterion, the predicted profile exhibits a pronounced U-shaped morphology, with an ablation diameter 
+and depth of 14.7 μm and 0.24 μm, respectively. Therefore, although the 
+two mechanisms predict similar ablation dimensions, the resulting 
+removal morphologies are clearly different. This suggests that the bottom morphology of the ablation region can serve as an effective 
+macroscopic signature for distinguishing thermal ablation from nonthermal ablation in experiments.
+To investigate energy relaxation between pulses, the long-time 
+evolution of energy over a single pulse interval (1 ms) was analyzed 
+(Fig. 6). Because the ultrafast energy evolution on the femtosecond-topicosecond timescale is highly compressed when plotted over the 
+millisecond timescale, it appears only as a sharp peak, making the 
+detailed evolution difficult to resolve (Fig. 6a, d). Therefore, a logarithmic time axis was introduced to present the full evolution more 
+clearly. The temporal evolutions of both Tl and Ne can be divided into 
+three stages: rise, decay, and equilibrium (Fig. 6b, e). However, their 
+relaxation behaviors differ fundamentally.
+Following laser energy deposition, Tl rises rapidly to a peak value of 
+3404.42 K within several picoseconds, then decreases markedly on the 
+nanosecond timescale, and finally cools more slowly after t = 100 ns, 
+gradually approaching a stable state (Fig. 6b). Notably, at the end of the 
+pulse interval (t = 1 ms), Tl at the material center (0,0) remains at 
+345.99 K, still higher than room temperature (300 K). This indicates that 
+appreciable thermal accumulation remains inside the material before 
+the arrival of the next pulse (Fig. 6c). In contrast, Ne rises rapidly to a 
+peak value of 1.78 × 1021 /cm3 within hundreds of femtoseconds and 
+then decays quickly through Auger recombination. By t = 100 ns, it has 
+already returned to its initial concentration (1.00 × 1018 /cm3
+) and 
+remains at this level thereafter (Fig. 6e). These results indicate that Ne 
+exhibits no interpulse accumulation (Fig. 6f).
+3.3. Energy accumulation under multi-pulse irradiation
+The preceding analysis clarified the energy evolution and coupling 
+mechanism under single-pulse femtosecond laser irradiation of 4H-SiC. 
+However, practical femtosecond laser processing is usually performed 
+with high-repetition-rate laser pulses. When a single pulse is insufficient 
+to induce material removal, the absorbed energy associated with electron excitation is transferred into the material through electron–lattice 
+coupling. As pulse irradiation continues, material removal may eventually be triggered through cumulative energy deposition. Therefore, an 
+appropriate multi-pulse simulation model is required to clarify the energy accumulation effect and the corresponding material removal 
+mechanism under multi-pulse irradiation. In this study, the single-pulse 
+response at a laser fluence of F = 0.44 J/cm2 was selected as the reference. Under this fluence, the peak laser intensity (Imax) reached 
+3.66 × 1016 W/m2 at t = 120 fs, producing a peak carrier density (Ne,max) 
+of 0.84 × 1021 /cm3 and a peak lattice temperature (Tl,max) of 1844 K 
+(Fig. 7a–c).
+In principle, multi-pulse femtosecond laser irradiation can be 
+described as the temporal superposition of a series of independent 
+Gaussian pulses periodically distributed in time. The total laser intensity 
+I(0, t) can therefore be written as the following linear superposition: 
+I(0, t) = F0(1 − R)
+tp
+̅̅̅̅̅̅̅̅̅̅ 4ln2
+π
+√
+exp(
+− 2 x2
+ω2
+0
+) ∑N− 1
+n = 0
+exp
+⎛
+⎜⎜⎜⎝ - 4ln2
+(
+t - 2tp - n
+f
+)2
+t
+2
+p
+⎞
+⎟⎟⎟⎠
+(18) 
+where n denotes the pulse index in the pulse sequence. Simulation results based on Eq. (18) show that, under 10-pulse irradiation, the peak 
+laser intensity (Imax) of each pulse remains unchanged at 3.66 × 1016 W/ 
+m2
+, whereas Ne,max and Tl,max increase approximately linearly with N 
+Fig. 6. Long-time evolution of lattice temperature and carrier density during a single pulse interval (t = 0–1 ms). (a,d) Temporal evolutions of (a) Tl and (d) Ne over a 
+complete pulse interval (F = 0.64 J/cm2
+). (b,e) Logarithmic-time plots of (b) Tl and (e) Ne. (c,f) Spatial distributions of (c) Tl and (f) Ne at the end of the pulse 
+interval (t = 1 ms).
+Q. Peng et al. Optics and Laser Technology 204 (2026) 116762
+9(Fig. 7d–f). At N = 10, they reach 1.43 × 1021 /cm3 and 3356 K, 
+respectively.
+However, in practical multi-pulse processing, a pronounced incubation effect is commonly observed. Pulse accumulation can induce 
+defect accumulation, surface-state evolution, and changes in optical 
+coupling, which collectively contribute to the incubation-induced 
+reduction in ablation threshold. In the present model, these effects are 
+represented phenomenologically by a pulse-number-dependent effective 
+absorptivity A(N). The multi-pulse ablation threshold is correlated with 
+the optical properties of the material [71] and can be expressed as: 
+Fth(N) = ρΩvap
+αA (19) 
+where ρ is the density of 4H-SiC, Ωνap is the specific heat of evaporation, 
+α is the absorption coefficient, and A is the absorptivity, defined as A = 1 
+− R. By combining the multi-pulse ablation threshold expression in Eq. 
+(19) with the incubation-effect relation in Eq. (16), using the experimentally determined incubation coefficient S = 0.8309, the dependence 
+of absorptivity on pulse number N can be obtained as: 
+A(N) = A(1)⋅N1− S (20) 
+where A(1) is the initial absorptivity and A(N) is the effective absorptivity after N-pulse irradiation. Substituting this relation into the laser 
+source term in Eq. (18), the multi-pulse total intensity model incorporating the incubation effect can be written as: 
+I(0, t) = F0(1 − R)N1− S
+tp
+̅̅̅̅̅̅̅̅̅̅ 4ln2
+π
+√
+exp(
+− 2 x2
+ω2
+0
+) ∑N− 1
+n = 0
+exp
+⎛
+⎜⎜⎜⎝ - 4ln2
+(
+t - 2tp - n
+f
+)2
+t
+2
+p
+⎞
+⎟⎟⎟⎠
+(21) 
+In Eq. (21), the fitted incubation coefficient S enters the laser source 
+term through the pulse-number-dependent effective absorptivity A(N), 
+which scales the amplitude of each successive pulse and thereby modifies the deposited energy without changing the spatial or temporal 
+pulse profile.
+Fig. 7. Simulated multi-pulse laser source model based on the incubation effect and the corresponding evolutions of I, Ne, and Tl (F = 0.44 J/cm2). (a–c) Single-pulse 
+irradiation (N = 1): (a) I, (b) Ne, and (c) Tl. (d–f) Multi-pulse irradiation under the linear superposition model (N = 10): (d) I, (e) Ne, and (f) Tl. (g–i) Multi-pulse 
+irradiation under the modified model incorporating the incubation effect (N = 10): (g) I, (h) Ne, and (i) Tl.
+Q. Peng et al. Optics and Laser Technology 204 (2026) 116762
+10Simulation results of the modified model based on Eq. (21) are 
+shown in Fig. 7g–i. Compared with the linear superposition model, the 
+peak values of I, Ne, and Tl in the modified model all show a power-law 
+increase with N (R2 ≈ 1). At N = 10, Imax increases to 4.89 × 1016 W/m2
+, 
+representing an enhancement of approximately 34 % relative to the 
+initial intensity. Correspondingly, Ne,max and Tl,max reach 1.73 × 1021 
+/cm3 and 4036 K, respectively, which are approximately 21 % and 20 % 
+higher than those predicted without considering the incubation effect. 
+This model quantitatively captures the enhancement of energy deposition induced by the incubation effect and provides a theoretical basis for 
+the subsequent analysis of multi-pulse ablation mechanisms.
+Based on the modified model incorporating the incubation effect, the 
+effects of pulse number N and laser fluence F on energy deposition were 
+systematically investigated. To clearly resolve the transient relaxation 
+behavior on the picosecond-to-nanosecond timescale, the data within 
+0–10 ns after each pulse were extracted and assembled to visualize the 
+pulse-to-pulse evolution.
+See Fig. 8a shows the evolutions of Te and Tl within each pulse at 
+F = 0.44 J/cm2
+. With increasing N, the nonequilibrium coupling and 
+relaxation between Te and Tl are repeatedly reproduced in each pulse 
+cycle, while Te,max and Tl,max increase stepwise from pulse to pulse. In 
+particular, Tl,max shows a power-law increase with N (Fig. 8b), rising 
+from 1844 K at N = 1 to 4036 K at N = 10, representing an increase by a 
+factor of approximately 2.2. A similar pulse-number dependence is 
+Fig. 8. Energy evolution under femtosecond laser multi-pulse irradiation (F = 0.44 J/cm2). (a,c) Temporal evolutions of (a) Te and Tl, and (c) Ne during multi-pulse 
+irradiation. (b,d) Variations of the peak values of (b) Tl,max and (d) Ne,max with increasing N. (e,f) Spatial distributions of (e) Tl and (f) Ne at different laser fluences. In 
+panels (a) and (c), the time window for each pulse is 0–10 ns.
+Q. Peng et al. Optics and Laser Technology 204 (2026) 116762
+11observed for Ne (Fig. 8c). Ne,max also shows a power-law increase, rising 
+from 0.84 × 1021 /cm3 at N = 1 to 1.73 × 1021 /cm3 at N = 10, representing an increase by a factor of approximately 2.1 (Fig. 8d). These 
+results indicate that multi-pulse energy accumulation markedly enhances local carrier excitation.
+When F increases from 0.2 J/cm2 to 0.8 J/cm2
+, the region satisfying 
+the thermal ablation criterion (Tl > Tcr) expands markedly (Fig. 8e). At 
+F = 0.8 J/cm2
+, the ablation diameter and depth predicted from the 
+thermal ablation criterion are 14.2 μm and 0.21 μm, respectively. Under 
+the same conditions, the region satisfying the non-thermal ablation 
+criterion (Ne > Ncr) also expands significantly (Fig. 8f). At F = 0.8 J/cm2
+, 
+the ablation diameter and depth predicted from the non-thermal ablation criterion are 13.4 μm and 0.15 μm, respectively. Although the 
+ablation sizes predicted by the two ablation criteria are similar, their 
+morphological characteristics differ fundamentally. Specifically, the 
+bottom region dominated by thermal ablation exhibits a typical V-shaped profile, whereas the region dominated by non-thermal ablation 
+shows a much flatter bottom. This morphological contrast is consistent 
+with the conclusion drawn from the single-pulse analysis and further 
+confirms that the bottom profile of the ablation crater is a reliable 
+macroscopic signature for distinguishing thermal-dominated from nonthermal-dominated ablation mechanisms.
+3.4. Competition and transition of thermal and non-thermal ablation 
+mechanisms
+The peak deposited energy determines the critical condition for 
+triggering ablation and can therefore be used to identify the parameter 
+regimes in which thermal or non-thermal ablation dominates under 
+multi-pulse irradiation. As shown in Fig. 9a, at F = 0.38 J/cm2
+, Ne,max 
+and Tl,max increase approximately linearly with increasing N and successively reach their respective critical values, Ncr and Tcr. This behavior 
+indicates that, with increasing pulse accumulation, the material 
+undergoes a transition from purely non-thermal ablation to thermal 
+ablation, with an intermediate transition window spanning approximately seven pulses.
+At N = 10, Ne,max and Tl,max both increase sharply with laser fluence 
+F. The corresponding non-thermal and thermal ablation thresholds are 
+0.35 J/cm2 and 0.40 J/cm2
+, respectively. The energy window between 
+them is only about 0.05 J/cm2
+, representing a reduction of approximately 62 % relative to the single-pulse window of about 0.13 J/cm2
+. 
+This result indicates that multi-pulse irradiation significantly compresses the parameter range in which purely non-thermal ablation 
+dominates (Fig. 9b). Based on the threshold values at different pulse 
+numbers (Fig. 9c), a pulse-number-fluence window was established to 
+identify the regime distribution and transition boundary between nonthermal and thermal ablation. The multi-pulse ablation behavior can 
+therefore be classified into three typical regimes. (1) When F is lower 
+than both thresholds, the deposited energy is insufficient and no ablation occurs. (2) When F lies between the two thresholds, non-thermal 
+ablation dominates at low pulse numbers (N < 100), whereas thermal 
+ablation becomes dominant at high pulse numbers (N > 100). (3) When 
+F exceeds both thresholds, non-thermal and thermal ablation coexist.
+The pulse-number-dependent transition arises from the different 
+interpulse accumulation behaviors of the carrier and lattice subsystems, 
+which can be clarified by analyzing the stabilized energy values after 
+multi-pulse irradiation. As shown in Fig. 9d, the stabilized lattice temperature Tl,min accumulates continuously with increasing N, whereas the 
+stabilized carrier density Ne,min always returns to its initial level. This 
+indicates that energy accumulation under multi-pulse irradiation is 
+governed by thermal accumulation rather than carrier accumulation. 
+The same conclusion is supported by the dependence of the stabilized 
+lattice temperature Tl,min on laser fluence F (Fig. 9e). Specifically, at 
+F = 0.44 J/cm2
+, Tl,min increases approximately linearly with increasing 
+N, with an average rise of about 37 K per pulse (Fig. 9d). When N increases to 100, Tl,min already exceeds the critical lattice temperature Tcr. 
+Fig. 9. Ablation mechanism transition and interpulse energy accumulation under multi-pulse irradiation. (a-c) Competition and transition of thermal and nonthermal ablation. (a) Variations of the peak values of Ne and Tl with increasing N (F = 0.38 J/cm2
+). (b) Variations of the peak values of Ne and Tl with 
+increasing F (N = 10). (c) Non-thermal and thermal ablation thresholds and the corresponding ablation regimes under different pulse numbers. (d–f) Interpulse 
+accumulation behavior of the stabilized lattice temperature Tl,min and carrier density Ne,min. (d) Variations of Tl,min and Ne,min with increasing N (F = 0.44 J/cm2
+). (e) 
+Variation of Tl,min and Ne,min with increasing F (N = 10). (f) Variation of Tl,min with increasing N over N = 1–1000 (F = 0.4 J/cm2
+).
+Q. Peng et al. Optics and Laser Technology 204 (2026) 116762
+12At N = 1000, Tl,min reaches 3.75 × 104 K, which is about 9.4 times higher 
+than that at N = 100, indicating an extremely pronounced thermal 
+accumulation effect (Fig. 9f). Therefore, once N exceeds 100, strong 
+interpulse thermal accumulation maintains the local material region in a 
+long-term high-temperature state, which constitutes the fundamental 
+physical origin of the transition from non-thermal-dominated to 
+thermal-dominated ablation.
+To further clarify the transient behavior near the critical thresholds, 
+Fig. 10 shows the evolutions of Ne and Tl at the non-thermal and thermal 
+ablation thresholds under different pulse numbers. Under the specified 
+critical F-N conditions, the peak energy reaches the corresponding 
+critical value, Ncr or Tcr. These results clearly highlight the dynamic 
+difference in energy evolution between the two ablation mechanisms. 
+Specifically, the carrier density Ne rapidly relaxes back to its initial state 
+after each pulse, whereas the lattice temperature Tl exhibits pronounced 
+thermal accumulation, characterized by a gradual increase with pulse 
+number N.
+As shown in Fig. 11, under single-pulse femtosecond laser irradiation 
+of 4H-SiC, free carriers are first generated through multiphoton ionization. These electrons then continue to absorb laser energy and are 
+rapidly heated, followed by energy transfer to the lattice through electron–lattice coupling. This process governs the deposition and transfer of 
+laser energy, and therefore the carrier-density peak precedes the latticetemperature peak. Under multi-pulse irradiation, carrier density and 
+lattice temperature exhibit distinctly different accumulation behaviors. 
+Although the carrier density rises sharply within each pulse, rapid carrier relaxation leads to negligible interpulse accumulation. By contrast, 
+the much slower lattice relaxation allows residual heat from the preceding pulse to persist, thereby raising the initial lattice temperature of 
+the subsequent pulse and producing pronounced thermal accumulation.
+In the low-pulse-number regime (N ≤ 100), material removal is 
+predominantly associated with carrier-mediated non-thermal ablation, 
+as indicated by the carrier density reaching or exceeding the critical 
+plasma density. The relatively flat-bottomed profile predicted by this 
+criterion agrees well with the flat-bottomed morphology observed in the 
+experimental LIPSS region, suggesting that material removal in the 
+LIPSS-containing region is predominantly associated with carriermediated non-thermal ablation. Meanwhile, the strong incubation effect significantly lowers the ablation threshold through defect accumulation and changes in surface absorption, thereby enabling a 
+relatively high material removal rate.
+As the pulse number increases into the high-pulse-number regime 
+(N > 100), residual heat progressively accumulates between pulses, 
+causing the lattice temperature to rise continuously. Consequently, the 
+stabilized lattice temperature during subsequent pulses gradually exceeds the critical thermodynamic temperature. Material removal shifts 
+from carrier-mediated non-thermal ablation to lattice-temperaturedominated thermal ablation as the pulse number increases. The deep 
+crater profile predicted by the thermal ablation criterion agrees well 
+with the experimentally observed ablation morphology accompanied by 
+a distinct heat-affected zone. Macroscopically, the surface morphology 
+evolves from LIPSS to a deep ablation crater as the pulse number increases, which is consistent with the predicted transition from nonthermal to thermal ablation. In this stage, the incubation effect gradually saturates, and the material removal rate decreases accordingly.
+4. Conclusions
+In this study, an extended two-temperature model was established, 
+and two-dimensional finite-element simulations were performed in 
+combination with multi-pulse ablation experiments to systematically 
+investigate the incubation effect, transient energy evolution, and energy 
+accumulation behavior during femtosecond laser interaction with 4HSiC, thereby clarifying the mechanism transition from non-thermal to 
+thermal ablation under multi-pulse irradiation. The main conclusions 
+are as follows:
+Fig. 10. Energy evolution at the critical non-thermal and thermal ablation thresholds under different pulse numbers. (a–c) Temporal evolutions of Ne at the nonthermal ablation threshold under (a) F = 0.3989 J/cm2
+, N = 5; (b) F = 0.3470 J/cm2, N = 10; and (c) F = 0.3097 J/cm2, N = 22. (d–f) Temporal evolutions of 
+Tl at the thermal ablation threshold under (d) F = 0.4739 J/cm2
+, N = 5; (e) F = 0.4026 J/cm2, N = 10; and (f) F = 0.3411 J/cm2, N = 22.
+Q. Peng et al. Optics and Laser Technology 204 (2026) 116762
+13(1) The pulse number is the key parameter governing the incubation 
+effect, morphology evolution, and dominant ablation mechanism under 
+multi-pulse irradiation. With increasing N, the ablation threshold decreases significantly and is reduced by 66 % at N = 1000 relative to 
+single-pulse irradiation, while the incubation effect gradually saturates 
+beyond N = 100. Meanwhile, the surface morphology evolves from flatbottomed LIPSS to deep V-shaped ablation craters accompanied by a 
+pronounced heat-affected zone, indicating a transition in the dominant 
+ablation mechanism.
+(2) Under single-pulse irradiation, non-thermal ablation is initiated 
+prior to thermal ablation. A 0.13 J/cm2 energy window exists between 
+the two ablation regimes, within which material removal is governed 
+solely by non-thermal ablation. Under multi-pulse irradiation, the 
+dominant ablation mechanism exhibits clear regime-dependent 
+behavior in the pulse-number–fluence space, and a distinct transition 
+boundary can be identified between non-thermal and thermal ablation.
+(3) The multi-pulse two-temperature model incorporating the incubation effect can effectively predict both non-thermal and thermal 
+ablation behaviors. In the low-pulse-number regime (N ≤ 100), femtosecond laser ablation is dominated by carrier-mediated non-thermal 
+removal, whereas in the high-pulse-number regime (N > 100), it shifts to 
+thermally driven ablation. The corresponding flat-bottomed and Vshaped profiles agree well with the experimentally observed LIPSScontaining and deep-crater regions, suggesting that material removal 
+in these regions is predominantly associated with non-thermal and 
+thermal ablation, respectively.
+(4) The asymmetry of energy accumulation is the fundamental origin 
+of the ablation mechanism transition. During multi-pulse irradiation, 
+negligible carrier accumulation but persistent lattice thermal accumulation causes the dominant mechanism to shift from non-thermal to 
+thermal ablation as the pulse number increases.
+Overall, this work reveals the intrinsic role of asymmetric energy 
+accumulation in governing the transition from non-thermal to thermal 
+ablation during multi-pulse femtosecond laser processing. It further 
+clarifies the competition between non-thermal and thermal ablation and 
+identifies the critical transition near N = 100. These findings not only 
+provide a mechanistic explanation, but also establish a reliable theoretical basis for laser parameter optimization and controllable ablation.
+CRediT authorship contribution statement
+Qingfa Peng: Writing – original draft, Methodology, Investigation, 
+Conceptualization. Jie Hu: Project administration, Funding acquisition. 
+Lan Jiang: Project administration, Funding acquisition. Manlou Ye: 
+Methodology, Conceptualization. Mulin Li: Methodology, Conceptualization. Wei Liu: Methodology, Conceptualization. Da Hu: Resources, 
+Methodology, Formal analysis. Yijie Qiao: Resources, Methodology, 
+Formal analysis. Jiaxin Sun: Resources, Formal analysis. Chen Li: Resources, Formal analysis.
+Fig. 11. Schematic illustration of the transition mechanism of ablation behavior.
+Q. Peng et al. Optics and Laser Technology 204 (2026) 116762
+14Declaration of competing interest
+The authors declare that they have no known competing financial 
+interests or personal relationships that could have appeared to influence 
+the work reported in this paper.
+Acknowledgments
+This work was supported by the National Key R&D Program of China 
+(Grant No. 2024YFB4609100), the National Natural Science Foundation 
+of China (Grant No. 52235009), the Shaanxi Provincial Natural Science 
+Basic Research Program (Grant No. 2025JC-YBQN-562), the Shaanxi 
+Provincial Youth Talent Support Program (Grant No. 25JP033), the 
+Provincial Key Laboratory Open Fund of Shaanxi University of Technology (Grant No. SLGKFKT202616), the Beijing Nova Program Interdisciplinary Cooperation Project (Grant No. 20240484626), the 
+Doctoral Program of Shaanxi University of Technology (Grant No. 
+SLGRCQD2308), and the Chongqing Natural Science Foundation of 
+China (Grant cstc2021jcyj-cxttX0003).
+Data availability
+Data will be made available on request.
+References
+[1] X. She, A.Q. Huang, O. Lucía, B. Ozpineci, Review of silicon carbide power devices 
+and their applications, IEEE Trans. Ind. Electron. 64 (2017) 8193–8205.
+[2] S.S. Qu, C.X. Wei, Y.Y. Yang, P. Yao, D.K. Chu, Y.D. Gong, D. Zhao, X.P. Zhang, 
+Grinding mechanism and surface quality evaluation strategy of single crystal 4HSiC, Tribol. Int. 194 (2024) 110486.
+[3] W.W. Xu, F.F. Xia, L.J. Chen, M. Wu, T.Q. Gang, Y.F. Huang, High-temperature 
+mechanical and thermodynamic properties of silicon carbide polytypes, J. Alloys 
+Compd. 768 (2018) 722–732.
+[4] G.L. Zhao, B. Zhao, W.F. Ding, L.J. Xin, Z.W. Nian, J.H. Peng, N. He, J.H. Xu, 
+Nontraditional energy-assisted mechanical machining of difficult-to-cut materials 
+and components in aerospace community: a comparative analysis, Int. J. Extreme 
+Manuf. 6 (2024) 022007.
+[5] H. An, Y.F. Qian, Z.Y. Zhang, H. Huang, J.W. Yan, Abnormal wetting behavior 
+transformation in RB-SiC composite induced by laser irradiation and annealing 
+treatment, Chem. Eng. J. 499 (2024) 155902.
+[6] F. Liu, J. Xu, S.Y. Yan, Y.B. Zhou, Y. Zhang, Mechanism and regulation of thermal 
+damage on picosecond laser modification dicing of SiC wafer, Chem. Eng. J. 493 
+(2024) 152737.
+[7] X.Z. Xie, Q.F. Peng, G.P. Chen, J.G. Li, J.Y. Long, G.S. Pan, Femtosecond laser 
+modification of silicon carbide substrates and its influence on CMP process, Ceram. 
+Int. 47 (2021) 13322–13330.
+[8] J.Y. Long, Q.F. Peng, G.P. Chen, Y.L. Zhang, X.Z. Xie, G.S. Pan, X.F. Wang, 
+Centimeter-scale low-damage micromachining on single-crystal 4H-SiC substrates 
+using a femtosecond laser with square-shaped flat-top focus spots, Ceram. Int. 47 
+(2021) 23134–23143.
+[9] X.F. Liu, M.H. Hong, Micro-cracks generation and growth manipulation by all-laser 
+processing for low kerf-loss and high surface quality SiC slicing, Opt. Express 32 
+(2024) 38758–38767.
+[10] S.F. Han, H.J. Yu, C.J. He, S.S. Zhao, C.Y. Ning, L. Jiang, X.C. Lin, Laser slicing of 
+4H-SiC wafers based on picosecond laser-induced micro-explosion via multiphoton 
+processes, Opt. Laser Technol. 154 (2022) 108323.
+[11] H.S. Quan, R.S. Wang, W. Li, D.Z. Zheng, W.Q. Zhao, Z.H. Wu, K.M. Xu, 
+Investigation of the morphology and structural transformation of 6H-SiC induced 
+by a single femtosecond laser pulse, Opt. Laser Technol. 176 (2024) 111015.
+[12] I. Choi, H.Y. Jeong, H. Shin, G. Kang, M. Byun, H. Kim, A.M. Chitu, J.S. Im, R. 
+S. Ruoff, S.Y. Choi, K.J. Lee, Laser-induced phase separation of silicon carbide, Nat. 
+Commun. 7 (2016) 13562.
+[13] Z.X. Yan, X.S. Mei, W.J. Wang, Z.J. Fan, A.F. Pan, Q.Z. Zheng, Theoretical 
+investigation of multipulse femtosecond laser processing on silicon carbide: 
+Ablation, shielding effect, and recast formation, Opt. Laser Technol. 181 (2025) 
+111976.
+[14] S.Y. Song, L. Jiang, P.F. Ji, Phenomenological modeling for femtosecond laser 
+processing of fused silica, J. Manuf. Process. 120 (2024) 365–377.
+[15] L. Qi, K. Nishii, M. Yasui, H. Aoki, Y. Namba, Femtosecond laser ablation of 
+sapphire on different crystallographic facet planes by single and multiple laser 
+pulses irradiation, Opt. Lasers Eng. 48 (2010) 1000–1007.
+[16] W. Tao, J. Sun, S. Li, B. Gao, Y. Deng, Z. Ding, Y. Lian, R. Zhang, Y. Yang, L. Jiang, 
+Growth and application of MAPbI3 single-crystal films through LIPSS on an ITO 
+surface, J. Phys. Chem. Lett. 16 (2025) 6645–6660.
+[17] H.X. Huang, S.J. Song, Y. Liu, Z.Y. Liu, Z.F. Xiao, Y.Y. Li, Y. Wang, R.F. Li, Q. 
+R. Zhao, X.D. Wang, Y. Chen, L. Wang, Z.S. Hou, P.L. Zhang, Y.L. Sun, Near-fieldregulated ultrafast laser supra-wavelength structuring directly on ultrahard 
+metallic glasses, Adv. Mater. 36 (2024) 2405766.
+[18] H.L. Han, H. Liu, J.X. Huang, P. Qiu, J. Li, B. Zhang, S.L. Xu, Atomic-level insight 
+into sequential evolution of nanocomposite carbon structures in femtosecond laser 
+processing of diamond, Int. J. Mach. Tools Manuf 206 (2025) 104247.
+[19] Y.A. Liu, Y. Ding, J.C. Xie, L.L. Xu, I.W. Jeong, L.J. Yang, One-step femtosecond 
+laser irradiation of single-crystal silicon: Evolution of micro-nano structures and 
+damage investigation, Mater. Des. 225 (2023) 111443.
+[20] J. Yang, Y. Zhao, N. Zhang, Y. Liang, M. Wang, Ablation of metallic targets by highintensity ultrashort laser pulses, Phys. Rev. B 76 (2007) 165430.
+[21] J. Yin, Z. Lin, L. Ji, M. Hong, Femtosecond laser micro/nano-processing via 
+multiple pulses incubation, Opto-Electron. Technol. 1 (2025) 250003.
+[22] Z. Wang, Z.K. Xiang, X.W. Li, M.N. Wu, P. Yi, C. Zhang, Y.H. Yan, X.B. Li, X. 
+Y. Zhang, A.D. Wang, L.L. Huang, Dual-control of incubation effect for efficiently 
+fabricating surface structures in fused silica, Nanophotonics 13 (2024) 4057–4065.
+[23] D.W. Müller, S. Losslein, ¨ C. Pauly, M. Briesenick, G. Kickelbick, F. Mücklich, Multipulse agglomeration effects on ultrashort pulsed direct laser interference 
+patterning of Cu, Appl. Surf. Sci. 611 (2023) 155538.
+[24] F.A. Sfregola, R. De Palo, C. Gaudiuso, F.P. Mezzapesa, P. Patimisco, A. Ancona, 
+A. Volpe, Influence of working parameters on multi-shot femtosecond laser surface 
+ablation of lithium niobate, Opt. Laser Technol. 177 (2024) 111067.
+[25] R. De Palo, A. Volpe, C. Gaudiuso, P. Patimisco, V. Spagnolo, A. Ancona, Threshold 
+fluence and incubation during multi-pulse ultrafast laser ablation of quartz, Opt. 
+Express 30 (2022) 44908–44917.
+[26] K.T. Paula, H.J.L. Clabel, E.V.M. Vieira, V.R. Mastelaro, J.D. Vollet, C. 
+R. Mendonça, Femtosecond laser-induced damage threshold incubation in SrTiO3 
+thin films, Appl. Surf. Sci. 680 (2025) 161340.
+[27] K.T. Paula, H.I. Lin, F. Yang, J.D. Vollet, T. Gu, J. Hu, C.R. Mendonça, Femtosecond 
+laser processing of amorphous silicon films, J. Manuf. Process. 128 (2024) 50–59.
+[28] Y. Jee, M.F. Becker, R.M. Walser, Laser-induced damage on single-crystal metal 
+surfaces, J. Opt. Soc. Am. B 5 (1988) 648–659.
+[29] Y.F. Wang, J. Hu, X.X. Zhang, Z.Z. Chu, B.Y. Ren, C.X. Yue, B. Jiang, X.L. Liu, 
+Influence of femtosecond laser pulse sequence on the morphology and roughness of 
+titanium surface micro-patterns, J. Manuf. Process. 97 (2023) 248–259.
+[30] C. Wang, Y.K. Cai, J.H. Li, K.X. Tang, Q.H. Song, B. Wang, Z.Q. Liu, Numerical 
+simulation and experimental study of femtosecond laser ablation of copper: a twotemperature model with temperature-dependent properties and multiple phase 
+transitions, Opt. Laser Technol. 171 (2024) 110335.
+[31] J. Zhou, W. Zhu, Y.J. Xie, Y.D. Yu, Z.P. Guo, Q.Q. Zhang, Y.T. Liu, Y. Deng, Rapid 
+selective ablation and high-precision patterning for micro-thermoelectric devices 
+using femtosecond laser directing writing, ACS Appl. Mater. Interfaces 14 (2022) 
+3066–3075.
+[32] J.K. Liu, Q.L. Jiang, J. Yan, J. Geng, L.P. Shi, Femtosecond pulse train-facilitated 
+periodic nanostructuring on tin films via laser-oxidation, Opt. Laser Technol. 177 
+(2024) 111189.
+[33] L.Y. Xie, Y.H. Li, F. Wang, C.Z. Yao, X.D. Yuan, Molecular dynamics simulation 
+study on the ablative copper forming process at the atomic level by femtosecond 
+laser, J. Manuf. Process. 150 (2025) 38–47.
+[34] J. Liu, M.T. Wu, Z.Y. Sun, Q.L. Zhang, Y.D. Zhu, Y.C. Fu, The picosecond laser 
+ablation mechanism of monocrystalline silicon by coupling two-temperature model 
+(TTM)-molecular dynamic (MD), Appl. Surf. Sci. 661 (2024) 160022.
+[35] Y. Lian, M. Liang, R. You, J. Huang, J. Li, W. Liang, H. Shi, H. Huang, Z. Zhang, 
+Y. Lu, Probing ultrafast laser-induced structural transformation in diamond, Sci. 
+China Technol. Sci. 69 (2026) 1420301.
+[36] Q.Q. Zhang, Y.F. Yue, Z.L. Zeng, Z.H. Zhang, J.K. Zhou, X.Y. Chen, N.N. Yu, 
+H. Wang, X.W. Wang, Internal nonthermal melting of 4H-SiC induced by 
+femtosecond laser pulses, ACS Appl. Electron. Mater. 7 (2025) 6402–6410.
+[37] S. Yang, Y.X. Lan, G.M. Li, B. Peng, H. Guo, Study of photoinduced nonthermal 
+melting of 4H-SiC under femtosecond pulse laser irradiation based on timedependent density functional theory simulations, J. Appl. Phys. 136 (2024) 
+245701.
+[38] Y. Zhou, D. Wu, G.H. Luo, Y.X. Hu, Y. Qin, Efficient modeling of metal ablation 
+irradiated by femtosecond laser via simplified two-temperature model coupling 
+molecular dynamics, J. Manuf. Process. 77 (2022) 783–793.
+[39] L.F. Wang, C. Zhang, F. Liu, H. Zheng, G.J. Cheng, Ultrafast pulsed laser stealth 
+dicing of 4H-SiC wafer: Structure evolution and defect generation, J. Manuf. 
+Process. 81 (2022) 562–570.
+[40] J.G. Zhao, X. Han, F. Dong, S. Liu, Innovative multiscale simulation with 
+experimental validation of ultrafast laser processing in silicon carbide (4H-SiC), 
+J. Manuf. Process. 137 (2025) 252–262.
+[41] C.N. Han, L.W. Han, S.H. Dong, F.F. Wang, J.H. Zhao, Femtosecond laser ablation 
+mechanism of 4H-SiC by two-temperature model, molecular dynamic simulations, 
+and pump-probe experiments, J. Appl. Phys. 138 (2025) 243102.
+[42] Z.X. Wang, I.M. Kislyakov, X. Cao, N.N. Dong, J. Wang, Heat accumulation and 
+phase transition induction in a VO2 thin film by a femtosecond pulse-periodic 
+radiation, Opt. Lett. 49 (2024) 210–213.
+[43] G. Schnell, H. Lund, S. Bartling, C. Polley, A. Riaz, V. Senz, A. Springer, H. Seitz, 
+Heat accumulation during femtosecond laser treatment at high repetition rate - a 
+morphological, chemical and crystallographic characterization of self-organized 
+structures on Ti6Al4V, Appl. Surf. Sci. 570 (2021) 151115.
+[44] G.D. Tsibidis, The influence of dynamical change of optical properties on the 
+thermomechanical response and damage threshold of noble metals under 
+femtosecond laser irradiation, J. Appl. Phys. 123 (2018) 14.
+[45] L. Omenaca, ˜ S.M. Olaizola, A. Rodríguez, M. Gomez-Aranzadi, I. Ayerdi, 
+E. Castano, ˜ Experimental findings and 2 dimensional two-temperature model in the 
+Q. Peng et al. Optics and Laser Technology 204 (2026) 116762
+15multi-pulse ultrafast laser ablation on stainless steel considering the incubation 
+factor, Opt. Laser Technol. 180 (2025) 111507.
+[46] H. Liang, S.S. Zhao, H.Y. Wang, Z.Y. Zhang, Z.Y. Dong, Y. Zhou, X.C. Lin, The 
+ablation threshold and incubation effect in picosecond laser surface treatment of 
+CFRP, Opt. Laser Technol. 177 (2024) 111055.
+[47] L. Omenaca, ˜ S.M. Olaizola, A. Rodríguez, M. Gomez-Aranzadi, I. Ayerdi, 
+E. Castano, ˜ Experimental study and numerical modelling on multi-pulse laser 
+ablation of aluminium with femtosecond laser, Opt. Laser Technol. 184 (2025) 
+112481.
+[48] J.P. Zhang, Y.P. Chen, M.N. Hu, X.F. Chen, An improved three-dimensional twotemperature model for multi-pulse femtosecond laser ablation of aluminum, 
+J. Appl. Phys. 117 (2015) 063104.
+[49] M.L. Li, P.F. Ji, B.H. Gao, X.W. Li, Electromagnetic, thermal and hydrodynamic 
+investigation of LIPSS formation on Ti6Al4V induced by femtosecond laser 
+processing, Opt. Laser Technol. 187 (2025) 112825.
+[50] L.K. Khorashad, A. Reicks, A. Erickson, J.E. Shield, D. Alexander, A. Laraoui, 
+G. Gogos, C. Zuhlke, C. Argyropoulos, Unraveling the formation dynamics of 
+metallic femtosecond laser induced periodic surface structures, Opt. Laser Technol. 
+171 (2024) 110410.
+[51] L. Gao, C. Liu, J.J. Liu, Multi-pulse femtosecond laser ablation of SiC/SiC 
+composites: Morphological evolution, oxidation mechanisms and component 
+characterization, J. Manuf. Process. 124 (2024) 316–333.
+[52] Z.Y. Zhai, C. Wei, Y.C. Zhang, Y.H. Cui, Q.R. Zeng, Investigations on the oxidation 
+phenomenon of SiC/SiC fabricated by high repetition frequency femtosecond laser, 
+Appl. Surf. Sci. 502 (2020) 144131.
+[53] X. Guo, Z. Peng, P. Ding, L. Li, X. Chen, H. Wei, Z. Tong, L. Guo, Nonlinear optical 
+properties of 6H-SiC and 4H-SiC in an extensive spectral range, Opt. Mater. Express 
+11 (2021) 1080–1092.
+[54] L. Jiang, H.L. Tsai, A plasma model combined with an improved two-temperature 
+equation for ultrafast laser ablation of dielectrics, J. Appl. Phys. 104 (2008) 
+093101.
+[55] S.I. Anisimov, B.L. Kapeliovich, T.L. Perel'man, Electron emission from metal 
+surfaces exposed to ultrashort laser pulses, Sov. Phys. JETP 39 (1974) 375–377.
+[56] K. Gu Kang, S. Hyuk Lee, Y. Ki Choi, H.-S. Ryou, J. Sik Lee, S. Park, Fokker–Planck 
+approach to laser-induced damage in dielectrics with subpicosecond pulses, 
+Nanoscale Microscale Thermophys. Eng. 10 (2006) 217–232.
+[57] K.K. Kumar, G.L. Samuel, M.S. Shunmugam, Theoretical and experimental 
+investigations of ultra-short pulse laser interaction on Ti6Al4V alloy, J. Mater. 
+Process. Technol. 263 (2019) 266–275.
+[58] R. Zhang, Q.J. Wang, C.Z. Huang, J. Wang, A.J. Tang, W.B. Zhao, Energy transfer 
+between femtosecond laser and silicon carbide, JOM 75 (2023) 4047–4058.
+[59] G.D. Tsibidis, L. Mouchliadis, M. Pedio, E. Stratakis, Modeling ultrafast out-ofequilibrium carrier dynamics and relaxation processes upon irradiation of 
+hexagonal silicon carbide with femtosecond laser pulses, Phys. Rev. B 101 (2020) 
+075207.
+[60] J. Hohlfeld, S.S. Wellershoff, J. Güdde, U. Conrad, V. J¨ahnke, E. Matthias, Electron 
+and lattice dynamics following optical excitation of metals, Chem. Phys. 251 
+(2000) 237–258.
+[61] A. Ravichandran, M. Mehta, A.A. Woodworth, J.W. Lawson, Molecular dynamics 
+simulations of ultrafast radiation induced melting at metal–semiconductor 
+interfaces, J. Appl. Phys. 129 (2021) 215304.
+[62] N.A. Mahadik, R.E. Stahlbush, P.B. Klein, A. Khachatrian, S. Buchner, S.G. Block, 
+Carrier lifetime variation in thick 4H-SiC epilayers using two-photon absorption, 
+Appl. Phys. Lett. 111 (2017) 221904.
+[63] P. Molian, B. Pecholt, S. Gupta, Picosecond pulsed laser ablation and 
+micromachining of 4H-SiC wafers, Appl. Surf. Sci. 255 (2009) 4515–4520.
+[64] K. Neimontas, T. Malinauskas, R. Aleksiejunas, M. Sudzius, K. Jarasiunas, 
+L. Storasta, J.P. Bergman, E. Janzen, The determination of high-density carrier 
+plasma parameters in epitaxial layers, semi-insulating and heavily doped crystals 
+of 4H-SiC by a picosecond four-wave mixing technique, Semicond. Sci. Technol. 21 
+(2006) 952–958.
+[65] P. Scajev, V. Gudelis, K. Jarasiunas, P.B. Klein, Fast and slow carrier recombination 
+transients in highly excited 4H- and 3C-SiC crystals at room temperature, J. Appl. 
+Phys. 108 (2010) 023705.
+[66] A. Galeckas, J. Linnros, M. Frischholz, K. Rottner, N. Nordell, S. Karlsson, 
+V. Grivickas, Investigation of surface recombination and carrier lifetime in 4H/6HSiC, Mater. Sci. Eng. B 61 (1999) 239–243.
+[67] W. Liu, L. Jiang, W.N. Han, J. Hu, X.W. Li, J. Huang, S.H. Zhan, Y.F. Lu, 
+Manipulation of LIPSS orientation on silicon surfaces using orthogonally polarized 
+femtosecond laser double-pulse trains, Opt. Express 27 (2019) 9782–9793.
+[68] M. Huang, F.L. Zhao, Y. Cheng, N.S. Xu, Z.Z. Xu, Origin of laser-induced nearsubwavelength ripples: Interference between surface plasmons and incident laser, 
+ACS Nano 3 (2009) 4062–4070.
+[69] D. Redka, S. Vela, M. Spellauge, J. Minar, ´ M. Morales, C. Molpeceres, H.P. Huber, 
+Improved prediction of ultrashort pulse laser ablation efficiency, Opt. Laser 
+Technol. 189 (2025) 113103.
+[70] J.M. Liu, Simple technique for measurements of pulsed Gaussian-beam spot sizes, 
+Opt. Lett. 7 (1982) 196–198.
+[71] J. Byskov-Nielsen, J.M. Savolainen, M.S. Christensen, P. Balling, Ultra-short pulse 
+laser ablation of metals: Threshold fluence, incubation coefficient and ablation 
+rates, Appl. Phys. A Mater. Sci. Process. 101 (2010) 97–101.
+[72] T. Mizunami, N. Toyama, ArF-excimer-laser annealing of 3C–SiC films—diode 
+characteristics and numerical simulation, Opt. Laser Technol. 35 (2003) 451–456.
+Q. Peng et al. Optics and Laser Technology 204 (2026) 116762
+16

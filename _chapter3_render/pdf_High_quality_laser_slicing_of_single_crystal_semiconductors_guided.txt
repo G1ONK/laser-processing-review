@@ -1,0 +1,170 @@
+                                                   International Journal of Machine Tools & Manufacture 215 (2026) 104365
+
+
+                                                                    Contents lists available at ScienceDirect
+
+
+                               International Journal of Machine Tools and Manufacture
+                                                         journal homepage: www.elsevier.com/locate/ijmactool
+
+
+Research Article
+
+High-quality laser slicing of single-crystal semiconductors guided by
+energy-dependent phase transition and crack propagation: A 4H-SiC
+case study
+Zelong Qing a,b , Bo Liu a,b,* , Yaoen Luo a,b, Yi Zhang a,b,**
+a
+    State Key Laboratory of Advanced Design and Manufacturing Technology for Vehicle, Hunan University, Changsha, 410082, PR China
+b
+    Key Laboratory for Intelligent Laser Manufacturing of Hunan Province, Hunan University, Changsha, 410082, PR China
+
+
+
+
+A R T I C L E I N F O                                      A B S T R A C T
+
+Keywords:                                                  Laser internal modification slicing has emerged as a high-efficiency, low-damage technique for slicing single-
+Laser slicing                                              crystal semiconductor substrates like 4H-SiC. However, its widespread adoption has been hindered by a
+Molecular dynamics simulation                              limited mechanistic understanding of how laser energy couples with material response to govern phase transi­
+Internal modification
+                                                           tions and crack propagation, especially at the atomic scale. In particular, the roles of nanosecond laser thermal
+Polytypic phase transition
+                                                           effects in driving controllable phase transformation and the underlying crack dynamics remain unclear, making
+Crack propagation
+                                                           process optimization largely empirical. Here, by combining energy-controlled experiments with molecular dy­
+                                                           namics (MD) simulations, we elucidate an energy-dependent, multistage phase transition pathway in laser-sliced
+                                                           4H-SiC. This pathway progresses from initial amorphization with Si/C precipitation to thermal-stress-induced
+                                                           plastic slip that generates stacking faults and cubic 3C-SiC at the amorphous–crystalline interface. A critical
+                                                           energy threshold is identified that dictates the transition between distinct modification regimes and governs
+                                                           corresponding crack propagation behavior. Atomistic simulations further reveal the mechanisms of thermal
+                                                           stress-driven crack nucleation and propagation, along with a temperature-dependent fracture strength and shift
+                                                           in crystallographic cracking preference—from low-index planes under high temperature to high-index planes
+                                                           during cooling. The insights presented in this work bridge laser processing parameters with intrinsic material
+                                                           behavior, offering a mechanistic foundation for the rational design of laser-based slicing processes and achieving
+                                                           optimized processing quality. While demonstrated on 4H-SiC, the underlying energy- and stress-governed
+                                                           principles are applicable to a wider class of hard-brittle, anisotropic semiconductors, advancing the transition
+                                                           from empirical tuning to physics-informed manufacturing.
+
+
+
+
+1. Introduction                                                                                high hardness and brittleness of these materials pose significant chal­
+                                                                                               lenges for mechanical slicing. Taking SiC as an example, with a Mohs
+    Driven by demands for high-temperature and high-frequency per­                             hardness of 9.2–9.5, the diamond wire sawing process results in a ma­
+formance in applications from 5G networks to new-energy vehicles,                              terial loss—known as "kerf loss"—as high as 40 %, alongside low pro­
+third- and fourth-generation wide-bandgap semiconductors like SiC,                             cessing efficiency and high surface roughness [5]. Furthermore, the
+GaN, and diamond are supplanting their silicon-based counterparts [1,                          trend toward larger wafers (exceeding 8 inches in diameter) and
+2]. These materials offer exceptional properties, such as chemical                             ultra-thin profiles (<100 μm), which are mechanically more vulnerable,
+inertness and high thermal conductivity, but also present significant                          further limits the applicability of traditional slicing methods [6].
+manufacturing challenges. A key bottleneck is wafer slicing, a critical                            Laser slicing has emerged as a viable alternative for high-efficiency
+production step that remains dependent on contact-based machining                              fabrication of brittle and hard semiconductor substrates, offering ad­
+methods like diamond wire and slurry wire sawing [3,4]. However, the                           vantages in precision, low damage, low material loss, and broad
+
+
+ * Corresponding author. State Key Laboratory of Advanced Design and Manufacturing Technology for Vehicle, Hunan University, 2, South Lushan Road, Yuelu
+District, Changsha, 410082, Hunan, PR China.
+ ** Corresponding author. State Key Laboratory of Advanced Design and Manufacturing Technology for Vehicle, Hunan University, 2, South Lushan Road, Yuelu
+District, Changsha, 410082, Hunan, PR China.
+    E-mail addresses: boliu@hnu.edu.cn (B. Liu), zy@hnu.edu.cn (Y. Zhang).
+
+https://doi.org/10.1016/j.ijmachtools.2026.104365
+Received 10 September 2025; Received in revised form 31 December 2025; Accepted 3 January 2026
+Available online 6 January 2026
+0890-6955/© 2026 Elsevier Ltd. All rights are reserved, including those for text and data mining, AI training, and similar technologies.
+Z. Qing et al.                                                                                 International Journal of Machine Tools and Manufacture 215 (2026) 104365
+
+
+
+
+                                     Fig. 1. Schematic of laser slicing and mechanical stretching for semiconductor ingot.
+
+
+material applicability [7]. By utilizing a laser wavelength exceeding the              Short-pulse nanosecond lasers overcome these limitations by
+material's photoluminescence peak, the laser beam penetrates the                   leveraging moderate thermal effects to induce volumetric expansion
+crystal surface to generate internal modifications via materials phase             through multi-phase transformations [17]. This approach facilitates
+transitions. These phase transitions induce transverse crack along pre­            crack propagation over lengths more than five times those achievable
+determined slicing planes, enabling separation of qualified substrates             with ultrafast lasers [18,19], reducing the separation strength to below
+through subsequent mechanical stretching [8], as illustrated in Fig. 1.            2 MPa and enabling low-stress wafer separation via ultrasonic vibration
+Critically, the quality of laser slicing is governed by two interdependent         [20].
+processes: the laser-induced phase transition within the modified region               However, the thermal input of nanosecond lasers also renders the
+and the subsequent propagation of transverse cracks. The microstruc­               resulting phase transitions highly complex, involving processes such as
+ture and extent of the transformed phases directly influence the me­               resolidification, oxidation, and graphitization, particularly in carbon-
+chanical strength of the modified layer, which dictates the cleaving force         containing wide-bandgap materials like SiC and diamond [21]. These
+required for wafer separation. Concurrently, the orientation, size, and            phase transitions and the associated crack propagation are critically
+connectivity of the transverse cracks directly determine the final surface         dependent on laser input parameters, with single-pulse energy being the
+quality. Therefore, minimizing material loss hinges on the precise con­            dominant factor [22,23]. This dependence arises from the significant
+trol of both phenomena. Although prior research has correlated laser               variations in thermal and stress distributions induced by different laser
+parameters with general phase transition outcomes, the fundamental                 irradiation intensities. This correlation is evidenced by studies on
+mechanisms driving these phase transitions and crack propagation be­               hard-brittle materials under various thermo-mechanical loads. For
+haviors in polymorphic semiconductors like SiC and GaN remain poorly               example, under high-strain-rate laser shock loading, the 4H-to-3C
+understood. This knowledge gap currently impedes the effective opti­               transition in SiC is suppressed in favor of amorphization, whereas
+mization of the slicing process to minimize material loss.                         slow mechanical indentation readily activates the 4H-to-3C transition
+    Previous studies have established that key laser parameters—such as            via dislocation glide [24,25]. Similarly, while the basal plane is the
+pulse duration and single-pulse energy—provide precise control over                preferred crack path in SiC and GaN, variations in ambient temperature
+the spatiotemporal profile of energy deposition, thereby governing                 and tensile strain rate can induce crack path deviations that adversely
+phase structure, distribution, and crack nucleation. Ultrafast lasers (e.g.,       affect slicing quality [26].
+femtosecond and picosecond pulses) exemplify this through "cold pro­                   Beyond processing parameters, the inherent structural complexity of
+cessing," which relies on nonlinear multiphoton absorption [9,10]. This            these semiconductors further complicates the phase transition pathways
+mechanism induces localized micro-explosions that create amorphous                 and crack propagation behaviors. Their structural polymorphism pro­
+phases with high residual stress and minimal thermal damage [11,12].               vides multiple potential transformation routes. For instance, SiC pos­
+However, the limited thermal accumulation and low strain energy                    sesses over 250 polytypes (e.g., 3C, 4H, 6H) with similar stacking
+release rate inherent to this approach confine phase transitions to                sequences, enabling inter-polytype transitions (e.g., from 4H-SiC to 3C-
+discrete, isolated zones [13,14]. Consequently, the formation of                   SiC) under laser irradiation as an additional pathway to amorphization
+continuous transverse cracks is inhibited, preventing efficient wafer              or graphitization [27–29]. Concurrently, crack propagation is governed
+separation via mechanical stretching—a critical limitation for slicing             by crystallographic anisotropy. In crystals like SiC and GaN, cracks
+ultra-thin wafers [15]. While increasing the pulse energy or overlap               propagate preferentially along low-surface-energy planes [30]. This was
+ratio in ultrafast lasers could theoretically enhance thermal effects, such        exemplified by the study of Wederhorn et al. on sapphire, which
+strategies risk introducing detrimental nonlinear effects like Kerr                demonstrated that cracks predominantly extend along (-1012) and
+self-focusing, which narrows the useable process window and can                    (10-10) planes due to their lower surface energies [31]. The (0001) basal
+exacerbate material loss [16].                                                     plane in 4H-SiC or GaN (wurtzite), with its relative low surface energy, is
+
+
+                                                                               2
+Z. Qing et al.                                                                                     International Journal of Machine Tools and Manufacture 215 (2026) 104365
+
+
+
+
+Fig. 2. Schematic of the optical path setup in laser slicing 4H-SiC wafers and mechanical stretching setup. (a) Optical path setup for laser slicing; (b) Gluing wafers
+before mechanical stretching; (c) Mechanical stretching setup; (d) Separated wafers after mechanical stretching.
+
+
+typically the primary path for transverse cracks [32–34].                              of 4 ns was employed for the laser slicing experiments. The laser beam
+    Therefore, to achieve high-quality, low-loss slicing of hard-brittle               was focused using a 50x objective lens (NA = 0.67, Sigma) onto the
+semiconductors like SiC and GaN, a fundamental understanding of the                    target slicing plane at a depth of 250 μm beneath the sample surface,
+mechanisms governing phase transitions and crack propagation is                        aligned along the [000-1] crystallographic direction. The processing was
+essential. This understanding must explicitly account for the critical                 conducted in an ambient air environment with the following parame­
+roles of laser parameters and intrinsic material characteristics. To this              ters: a laser fluence in the range of 2.54–7.62 J/cm2, a repetition rate of
+end, our study employs 4H-SiC—an application-relevant and structur­                    3 kHz, and a scanning pitch of 200 μm. This fluence range represents the
+ally representative material—as a model system to investigate these                    actual energy delivered at the focal depth of 250 μm, accounting for
+mechanisms during nanosecond laser slicing. Through an integrated                      losses due to surface reflection and material absorption. The details of
+approach of molecular dynamics (MD) simulations and laser slicing                      the energy attenuation calculation are provided in the "supporting in­
+experiments, an energy-dependent, multi-stage phase transition process                 formation" document. Reciprocating scans were performed within the
+governed by a critical energy threshold is identified. Below this                      (0001) plane along either the [1-100] or [-1100] crystallographic
+threshold, amorphization dominates, resulting in discrete and inefficient              orientation to promote wafer separation through transverse crack
+crack propagation. Above it, a multi-stage polytype transition occurs,                 propagation. The scanning speed was maintained at 10 mm/s, with the
+which facilitates continuous transverse cracks and enables high-quality                initial scan path positioned outside the wafer edge. The scanning speed
+wafer separation. The analysis, integrating crystal phase evolution, re­               of 10 mm/s was selected based on a comprehensive parameter sensi­
+sidual stress, and atomic rheology, reveals the microscopic mechanism                  tivity study (see Fig. S1). This speed yielded an optimal crack propa­
+underlying this multi-stage transformation. Furthermore, through                       gation ratio, ensuring effective process control while maintaining high
+atomic stress calculations, a quantitative, energy-associated criterion                processing efficiency. Subsurface damage characterization required
+rooted in strength-based failure conditions is established to interpret                surface mechanical cutting followed by three-point bending to expose
+crack propagation behavior. These findings establish a physics-guided                  cross-sections. Fig. 2 below illustrates the laser slicing setup.
+approach in process design for optimizing the laser slicing of hard-                       Mechanical stretching: Before mechanical stretching, the laser-
+brittle materials, including diamond, SiC, GaN, and Ga2O3 wafers.                      sliced SiC wafers were are glued (Ergo5210, Kisling AG) in the middle
+                                                                                       of the designed fixture, as illustrated in Fig. 2. A universal testing ma­
+2. Materials and methods                                                               chine (UTM 5605X) mechanically stretched wafers to separate along
+                                                                                       modified slicing planes, operating a loading speed of 2 mm/min and a
+2.1. Laser slicing and mechanical stretching conditions                                strain rate of 6.7 × 10− 2 s− 1, thereby yielding samples for separated
+                                                                                       surface analysis.
+   Laser slicing: The 4H-SiC wafers, provided by Shanxi Semicore                           Characterized conditions: The laser-sliced wafer samples were
+CRYSTAL Co., Ltd., were semi-insulating type with 4-inch diameter.                     systematically characterized using multiple advanced microscopy and
+Prior to processing, these wafers were diced into 11 mm × 10 mm × 500                  spectroscopy techniques. Macroscopic examination of the sliced surfaces
+μm samples and subjected to ultrasonic cleaning in anhydrous ethanol                   was performed using an optical microscope (Nikon LV100NPOL) in
+and deionized water to remove surface contaminants. A nanosecond-                      bright-field mode. For detailed microstructural analysis, both cross-
+pulsed 1064 nm infrared laser source (IPG, USA) with a pulse duration                  sectional and separated surfaces were investigated using scanning
+
+
+                                                                                   3
+

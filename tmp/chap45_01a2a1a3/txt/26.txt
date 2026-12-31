@@ -1,0 +1,1456 @@
+Knowledge-Based Systems 214 (2021) 106719
+Contents lists available at ScienceDirect
+Knowledge-Based Systems
+journal homepage: www.elsevier.com/locate/knosys
+Non-blind post-processing algorithm for remote sensing image
+compression
+Jin Li a,1,∗, Yanyan Liu b,1
+a Engineering Department, University of Cambridge, Cambridge, CB3 0FA, UK
+b Department of Electronics and Information Engineering, Changchun University Science and Technology, Jinlin 130022, China
+a r t i c l e
+i n f o
+Article history:
+Received 22 July 2020
+Received in revised form 15 November 2020
+Accepted 19 December 2020
+Available online 31 December 2020
+Keywords:
+Blind post-processing
+Non-blind post-processing
+Remote sensing image
+Compression
+a b s t r a c t
+High-efficiency compression of remote sensing images (RSIs) is very necessary after images are
+acquired because the on-orbit transmission bandwidth and memory capacity are limited. Wavelet-
+based compression methods have been widely used in on-orbit image compressors for optical cameras.
+However, wavelet transforms have low sparse representation capability for edges (i.e., high-frequency
+information) in RSIs. A lot of wavelet coefficients of edges have high magnitude because spatial redun-
+dancies between these coefficients still exist, which is not suitable for the subsequent compression.
+In this paper, we propose a non-blind post-processing approach in the wavelet domain. The non-
+blind post-processing uses a high-frequency detection algorithm to establish a high-frequency map,
+which is used to directly guide the allocation of post-transform resources (e.g., multi-basis dictionary
+post transform and the rate–distortion estimation). Post-transform resources can be allocated to high-
+frequency areas but not to low-frequency areas because the smooth areas need not be performed by
+the post-processing, while detailed areas need more post-processing resources. The best transform
+estimators are only performed to determine the best transform at the high-frequency areas, while
+need not at low-frequency areas. The proposed method can improve the post-processing efficiency
+and compression performance because the post-transform exploits the redundancies among wavelet
+coefficients and removes large-amplitude coefficients of high-frequency areas in the wavelet domain.
+The proposed method is confirmed and experimental results demonstrate that the proposed method
+obtains a high calculation efficiency and high compression performance compared with the blind
+post-processing. The proposed method is suitable for the compression of RSIs and other images.
+© 2020 Elsevier B.V. All rights reserved.
+1. Introduction
+Remote sensing images are acquired when a visible-light imag-
+ing instrument (i.e. optical cameras) located on spacecraft plat-
+forms leaves the ground and works in outer space [1–5]. Re-
+mote sensing image acquisition process usually uses a store-and-
+forward processing mode because the camera imaging position is
+usually away from the available ground-receiving station [6,7].
+After remote sensing images are captured by optical cameras,
+they have to be temporarily stored in the on-orbit memories.
+After the completion of imaging tasks, the stored remote sens-
+ing images are transmitted to ground receiving stations at a
+proper time and on a special spacecraft spatial position. Current
+remote sensing optical cameras are developing towards high
+spatial resolution, high temporary resolution, high radiometric
+resolution, wide swath, and large field of view, which lead to an
+∗Corresponding author.
+E-mail addresses:
+jl918@cam.ac.uk (J. Li), liuyy306@163.com (Y. Liu).
+1 All authors reviewed the manuscript.
+increasing image data volume. For example, the French SPOT4,
+SPOT5, and PLEIADES can provide a spatial resolution of 10 m,
+2.5 m, and 0.7 m, which have a data rate of 32 Mbps, 128 Mbps,
+and 4.5 Gbps, respectively [8]. Unfortunately, the current on-orbit
+memory storage capacity and downlink bandwidth are limited.
+Therefore, compression technology is an efficient solution for the
+limited transmission bandwidth and memory capacity of satellite
+platforms.
+Remote sensing image compression methods have been de-
+veloped from differential pulse code modulation (DPCM), block
+truncation coding (BTC), Rice Coding, JPEG-LS, discrete cosine
+transform (DCT), and discrete wavelet transform (DWT) [9–11].
+Currently, remote sensing images widely use DWT-based meth-
+ods, such as SPIHT [12,13] and EZW [14], because the DWT
+provides sparse multi-resolution representations of remote sens-
+ing images. Two typical compression methods, i.e. JPEG2000 and
+Consultative Committee for Space Data Systems-Image Data Com-
+pression (CCSDS-IDC), also use the DWT [15,16]. Wavelet trans-
+forms have a strong sparse-representation capability on smooth
+areas (i.e. low-frequency information) in remote sensing images.
+https://doi.org/10.1016/j.knosys.2020.106719
+0950-7051/© 2020 Elsevier B.V. All rights reserved.
+J. Li and Y. Liu
+Knowledge-Based Systems 214 (2021) 106719
+However, wavelet transforms have low sparse representation
+capability on edges [17,18] (i.e. high-frequency information) in
+remote sensing images. The wavelet coefficients of edge areas
+have high magnitude and spatial redundancies of these coeffi-
+cients still exist [19,20]. The redundant sparse representations are
+bad for image compression [21,22]. To compensate for the DWT’s
+defects on edge areas, post-processing methods are used to ex-
+plore the residual redundancies hidden in the wavelet domain.
+Conventional post-processing methods adopt a smart entropy
+coder to remove residual redundancies between wavelet coeffi-
+cients of edge areas. JPEG2000 uses an Embedded Block Coding
+with Optimal Truncation (EBCOT) encoder [23–25], where the
+significance propagation pass is used to remove the redundancies
+of wavelet coefficients of edge areas. The CCSDS-IDC uses a Bit
+Plane Encoder (BPE) [26–28] to achieve the same results.
+Different from smart entropy encoders, Peyre and Mallat pro-
+posed a new post-processing method, i.e., Bandelet transform,
+which has a strong sparse representation capability to the edges
+[29–33]. However, the Bandelet transform has a high calculation
+complexity. Peyre et al. proposed a new low-complexity post-
+processing approach, i.e. post-transform, to remove the resid-
+ual redundancies of wavelet coefficients of edge areas [34]. The
+post-transform is from the grouping bandelet, where small-area
+wavelet blocks are transformed using a dictionary with multi-
+ple bases. After that, the best transform is determined by the
+minimization of a rate–distortion cost function. Delaunay et al.
+fully explained and investigated the post-transforms from sev-
+eral aspects [35–39]. The first is that dictionaries of bases are
+developed from the bandelet transform grouping, PCA basis, and
+standard bases. The second is that the best post-transform selec-
+tion methods based on l1-norm and rate–distortion criterion have
+been investigated. Finally, the entropy coding methods of post-
+transformed coefficients based on BPE and adaptive arithmetic
+coders have been considered. Currently, the post-transform in
+conjunction with Tucker Decomposition and Compressive sensing
+has been used to Multi-band Charge Coupled Device (CCD) image
+compression [40,41]. An improved post-transform from the bit-
+rate control aspect has been reported [42]. Based on these deep
+investigations, the post-transform is very promising to become
+a remote sensing compression standard. However, the existing
+post-processing method is blind post-processing in the wavelet
+domain because wavelet sub-blocks are firstly transformed using
+a multi-basis dictionary and then a rate–distortion or l1-norm
+algorithm estimates whether the post-transform is performed
+and which is the best post-transform. The blind post-processing
+has low efficiency, specifically for the smooth areas where the
+post-transform need not be performed.
+In this paper, we propose a non-blind post-processing method
+in the wavelet domain. The non-blind post-processing firstly
+uses a high-frequency detection algorithm to establish a high-
+frequency map, which is used to directly guide the allocation
+of the post-processing resources. Post-transform resources are
+allocated to high-frequency areas but very few to low-frequency
+areas. The best transform estimators are only performed to de-
+termine the best transform at the high-frequency areas, while
+need not at low-frequency areas. The proposed method can yield
+the post-transform efficiency and compression performance in
+both directions because the non-blind processing can reduce the
+post-transform resources, while the high-frequency area post-
+transform in the wavelet domain can exploit the redundan-
+cies among wavelet coefficients and removes large-amplitude
+coefficients.
+The rest of this paper is organized as follows. In Section 2
+the post-transform processing theory for image compressions is
+introduced. In Section 3, the proposed concept of the non-blind
+post-processing is explained. Section 4 demonstrates the experi-
+mental results. Section 5 summarizes the proposed method.
+2. Post-transform processing theory
+In the wavelet domain, the spatial redundancies between
+wavelet coefficients still exist in the high-frequency areas. These
+residual redundancies hidden in the wavelet domain can produce
+a lot of large-amplitude coefficients. The residual redundancies
+occupy a lot of compression bitrates, which results in low com-
+pression performance. The post-processing compression methods
+can explore the residual redundancies hidden in the wavelet
+domain to improve compression performance. Currently, multi-
+ple post-processing approaches have been considered, such as
+EBCOT of JPEG2000. The post-transform is a very promising post-
+processing method because it has low calculation complexity. The
+post-transform-based compression frame proposed by Delaunay
+et al. includes four steps [35–39]. First, remote sensing images
+are transformed using a DWT. The wavelet sub-bands except
+the LL sub-band are grouped into several sub-blocks and each
+sub-block has 4×4 wavelet coefficients. Second, sub-blocks of
+4×4 wavelet coefficients are further transformed using a basis
+(such as bandelet, DCT basis, and principal component analysis
+(PCA)) in a dictionary. Let f express a wavelet sub-block with
+4×4 coefficients. Let D express a dictionary, which includes ND
+different orthonormal bases. Delaunay et al. use grouping 12 Ban-
+delet directional bases [43], a DCT basis, and two Haar bases or
+grouping 12 PCA bases to form the dictionary D of post-transform.
+Let Bb express an orthonormal basis in the D, where 1≤b≤ND.
+The Bb is composed of M basis vectors. The M is equal to the size
+of a wavelet sub-block. Let φm
+b express a basis vector, 1≤m≤M,
+1≤b≤ND. Let fb denote a post-transformed representation of f
+using a Bb. The wavelet sub-block f is transformed by the ND
+orthonormal bases, respectively. The fbcan be expressed as:
+f b =
+M
+∑
+m=1
+⟨
+f , φb
+m
+⟩
+· φb
+m=
+M−1
+∑
+m=1
+ab [m] φb
+m
+(1)
+with
+ab [m] =
+⟨
+f , φb
+m
+⟩
+(2)
+where ab[m] is the post-transformed coefficients, < · > denotes
+the dot product operation. Then, the post-transformed represen-
+tations are quantized using a Uniform Scalar Quantizer (USQ). Let
+fq
+b express a quantized post-transformed representation when
+the quantization step is q. Here, fq
+b=Qq(f b), where Qq(.) is a scalar
+quantizer; q is the quantization step. Since the ND orthonormal
+bases are applied to the f, the best quantized, post-transformed
+representation should be selected from the ND post-transformed
+representations {fq
+1, fq
+2,..., fq
+b,..., fq
+N D}.
+Let fb∗denote the best post-transformed representation, where
+the b* is an identifier of the best basis index. The best post-
+transformed representation is determined using a Lagrangian
+rate–distortion-based minimization method as
+f b∗
+q
+= arg minf b
+q ,1≤b≤ND
+L(f b
+q )
+s.t.
+L(f b
+q ) = D(f b
+q ) + λ · R(f b
+q )
+(3)
+where fq
+b is the Lagrangian rate–distortion cost function; λ is a
+Lagrangian multiplier; D(fq
+b) is a distortion term. Based on several
+bit-rate investigates [44–46], the Lagrangian multiplier λ at the
+low bit-rate and high bit-rate case can be calculated respectively.
+To improve calculation speed, Delaunay et al. used l1-norm-based
+minimization to replace the Lagrangian rate–distortion-based
+method. Accordingly, Eq. (3) can be replaced as
+f b∗
+q
+= arg min
+f b,1≤b≤ND
+f b
+1
+(4)
+with
+f b
+1 =
+M
+∑
+m=1
+|ab [m]|
+(5)
+2
+J. Li and Y. Liu
+Knowledge-Based Systems 214 (2021) 106719
+The index b* is used as the side information of this wavelet
+sub-block, which identifies the post-transform basis. When b*
+= 0, the post-transform is not performed. The best-transform
+is the wavelet sub-block. When b*>0, the post-transform is not
+performed and the best-transform is from the post-transform
+representation using the bth basis in the dictionary D. When
+the dictionary just includes a single basis, b* = 1 indicates the
+wavelet sub-block is post-transformed. Each wavelet sub-block
+has a side information b*. The side information of all the wavelet
+sub-blocks can form a 2D side information map. Finally, the
+best, quantized, post-transformed coefficients are encoded by an
+entropy coder. The side information map is also be encoded by an
+entropy encoder. The encoded post-transform coefficients and the
+side information map are embedded to form the final compressed
+bit-stream.
+3. Proposed non-blind post-processing
+In this section, we firstly introduce the concept of the on-
+blind post-processing method and then present a post-processing
+side-information map measurement algorithm to guide the post-
+processing. After that, we demonstrate the compression scheme
+using the non-blind post-processing.
+3.1. Concept of the non-blind post-processing
+The blind post-processing is that all wavelet sub-blocks are
+firstly post-transformed using a basis dictionary. The best post-
+transform blocks of each wavelet sub-blocks constitute the post-
+transformed coefficients. The basis index of all best-transform
+blocks forms the post-processing side map. The side information
+map of the blind post-processing is established after the post-
+transform operations. The non-blind post-processing concept is
+that the post-processing side map is firstly established before
+the post-transform operation using a side information extraction
+algorithm. After that, the post-transform is selectively applied to
+wavelet sub-blocks based on the post-processing side map. When
+the best transform is performed, the post-processing side map is
+updated with the basis index. In the non-blind post-processing,
+the post-transform resources are controlled allocation based on
+the side information map. The side information map of the non-
+blind post-processing is established before the post-transform
+operations. After the post-transform operations, the side informa-
+tion map is just updated. It is very astounded that the non-blind
+post-processing does not add the extra post-processing side infor-
+mation and avoid the post-transform computation consumption
+of smooth areas in images.
+Fig. 1 shows the non-blind post-processing principle. The non-
+blind post-processing is composed of a post-processing side map
+measurement model and a non-blind post-transform model. In
+the post-transform side map model, the post-transform side map
+is directly established from the wavelet sub-bands based on edge
+features (i.e. high-frequency information). We propose a post-
+transform side map extraction algorithm based on the wavelet
+zero-three structure. We first measure the post-transform side
+information of the grandchildren sub-bands (HL1, HH1, and LH1),
+which can locate the position of the high-amplitude grandchil-
+dren coefficients (indicating high-frequency information of re-
+mote sensing images). Based on the zero tree structure of the
+wavelet sub-bands, the post-transform side information map of
+other wavelet sub-bands (HH3, HL3, LH3, HH2, HL2, and LH2)
+can be obtained by resampling the grandchildren sub-band side
+map. The part B of Section 3 introduces this algorithm in detail.
+The post-transform side information map includes two statuses:
+significant and non-significant. When the statue is significant, the
+sub-block is a high-amplitude area (edge area or high-frequency
+block). When the statue is insignificant, the sub-block is a low-
+amplitude area (a smooth area or low-frequency block). Since the
+post-transform side information map is used to guide the post-
+transform, a status position in the edge map represents the status
+(high-frequency or low frequency) of a wavelet sub-block with
+4×4 coefficients. When a wavelet sub-block is an edge area (high-
+frequency), the status of the corresponding position in the edge
+map is set to ‘‘1’’ (significant). When a wavelet sub-block is not
+an edge area, the status of the corresponding position in the edge
+map is set to ‘‘0’’ (significant).
+In the non-blind post-processing model, the wavelet sub-
+blocks are selectively post-transformed by a post-transform con-
+troller based on the post-transform side map. When the status
+of a position in the post-processing side map is significant, the
+related wavelet sub-block is an edge area. The wavelet sub-block
+is performed and the best-transformed block is selected based on
+the l1-norm method. The post-processing side map is updated.
+The status of the position of the post-processing side map is
+replaced by the best basis index b*. When the status of a position
+in the post-processing side map is insignificant, the related to
+wavelet sub-block is not an edge area and the wavelet sub-block
+is not post-transformed. The wavelet sub-block is seen as the
+best-transformed block and the inside information state need
+not be updated. When the dictionary of the post-transform only
+includes a single basis, the post-processing side information map
+need not be updated in the two cases. In this case, the measured
+side map is the same as the final side-map.
+The
+non-blind
+post-processing
+firstly
+extracts
+the
+post-processing side information map based on high-frequency
+information (high-amplitude wavelet coefficients of edges) of re-
+mote sensing images in the wavelet domain. The post-processing
+side map is used to guide the post-transform. The best transform
+basis index updates the measured post-transform side infor-
+mation map. After all wavelet sub-blocks are post-transformed,
+the post-transformed blocks and the updated post-processing
+side information map is obtained. Since the final post-processing
+side information map is updated by the basis-index, the mea-
+sured post-processing side information map can be seen as the
+initialized post-processing side information map.
+3.2. Estimation of post-processing side map
+We propose a post-processing side information estimation
+method using the wavelet orientation structure. Fig. 2 shows
+the proposed estimation principle. We use the same three-level
+wavelet transform method recommended by the CCSDS-IDC
+method. A remote sensing image is transformed using a 3-level
+DWT to obtain a low sub-band (i.e. scaling coefficients or DC
+coefficients), LL, and nine high sub-bands (i.e. wavelet coefficients
+or AC coefficients), HH3, HL3, LH3, HH2, HL2, LH2, HH1, HL1,
+and LH1. Wavelet coefficients in high sub-bands have the ori-
+entation tree structure. AC coefficients have three kinds of tree
+structures. AC coefficients from HL1, HL2, HL3 form the first tree
+structure. AC coefficients from HH1, HH2, HH3 form the second
+tree structure. AC coefficients from LH1, LH2, LH3 form the third
+tree structure. Each kind of tree structure is composed of multiple
+trees. To estimate the post-transform side information, wavelet
+coefficients are organized into tree-blocks and each tree block
+is an orientation tree. A tree block has 64 coefficients, which
+corresponds to the 8×8 original image block. Each tree block
+has a coefficient of LL3; three coefficients from HL3, LH3, and
+HH3; three sets (each set has four coefficients) from HL2, LH2,
+and HH2; and three coefficients from HL3, LH3, and HH3; three
+sets (each set has 16 coefficients) from HL1, LH1, and HH1. Let d
+express the coefficient of LL3; pi (i = 1,2,3) express the parent
+coefficients; Ci expresses the children set and Gi express the
+3
+J. Li and Y. Liu
+Knowledge-Based Systems 214 (2021) 106719
+Fig. 1. Non-blind post-processing principle using a post-processing side information map to guide the post-processing allocation.
+Fig. 2. The principle of post-processing side information map estimation.
+grandchildren set. The tree block can be expressed by WTB =
+{d, p1, p2, p3, C1, C2, C3, G1, G2, G3}. Wavelet coefficients have
+two very important features: (1) A WTB is the wavelet mapping
+of an 8×8 original image block; (2) Based on the wavelet tree
+structure, when a wavelet sub-block in the grandchildren sub-
+bands is an edge area, the corresponding wavelet sub-block in
+the child sub-bands is also an edge area in an orientation tree.
+Based on the above two wavelet features, the post-transform
+side information estimation is performed as the following step.
+First, WTBs are used to calculate high-frequency information of
+the spatial domain. Then, a high-frequency information map is
+established in the spatial domain. Third, the post-processing side
+information map in the wavelet domain is constructed based on
+the high-frequency information map of the spatial domain.
+3.2.1. High-frequency information estimation in the wavelet domain
+In the grandchildren sub-bands, we propose a post-processing
+side-information estimation method in the wavelet domain. One
+of the functions of a post-processing side information map is
+that it can indicate whether a wavelet sub-block will be post-
+transformed. When a wavelet sub-block can perform the post-
+transform in the post-processing stage, the wavelet sub-block has
+the high-amplitude coefficients of an edge area (high-frequency
+components) in remote sensing images. The correlation of neigh-
+boring coefficients in the wavelet sub-block still exists. When
+a wavelet sub-block does not be post-transformed in the post-
+transform stage, the wavelet sub-block is the low-amplitude coef-
+ficients of a smooth area (low-frequency components) in remote
+sensing images. The correlation of neighboring coefficients in the
+wavelet sub-block is relatively weak. Based on this basis-function
+of the post-transform side information map, we use the gradient
+spectrum of neighboring coefficients in the wavelet domain of
+remote sensing images to characterize the post-transform side
+information of a wavelet sub-block. Here, we use the gradient in
+the wavelet domain to estimate the post-processing side infor-
+mation of a wavelet sub-block because the gradient can be used
+to measure the neighboring coefficient correlation information
+which is related to the high-amplitude coefficients in the wavelet
+domain.
+4
+J. Li and Y. Liu
+Knowledge-Based Systems 214 (2021) 106719
+Based on the above analysis, we define the high-frequency
+information in the spatial domain as:
+PSI (∆f ) =∆f 2 = (fx)2 +
+(
+fy
+)2
+(6)
+where f express the image block in the spatial domain; PSI(·) is
+the image high-frequency information in the spatial domain; ∆f
+is the image gradient vector; fx and fy are the gradient in the
+vertical and horizontal gradient information, respectively. ∆f is
+composed of two components fx and fy , which can be calculated
+as:
+∆f =
+[
+fx
+fy
+]
+=
+[
+∂f
+∂x
+∂f
+∂y
+]
+(7)
+where ∂f
+∂x and ∂f
+∂y are the partial derivative of the image f with
+respect x and y, respectively. A wavelet tree block includes 64
+wavelet coefficients, which are related to an image block of 8×8
+block. In an image block with N×N (N = 8) pixels, the vertical
+and horizontal gradient information of the PSI can be expressed
+as:
+(∂f
+∂x
+)2
+=
+1
+N × N
+N
+∑
+x=1
+N
+∑
+y=1
+(f (x, y) −f (x −1, y))2
+(8)
+(∂f
+∂y
+)2
+=
+1
+N × N
+N
+∑
+x=1
+N
+∑
+y=1
+(f (x, y) −f (x, y −1))2
+(9)
+where (x, y) is the spatial coordinate of the image block f. Here,
+we use the wavelet coefficients to directly calculate the post-
+transform side information. To estimate the post-transform side
+information in the wavelet domain, we firstly analyze the map-
+ping relationship between the spatial domain and the wavelet
+domain. Let F express the transformed results of a 2D 1-level
+DWT applying to an image f. F can be expressed as:
+F = WfW T
+(10)
+where W is the wavelet transform orthogonal matrix, WT is the
+transpose of W. Partitioning W = [WL; WH], where WL and WH
+are the low-pass and high-pass filter parameters of the wavelet
+basis matrix. Eq. (10) can be expressed as:
+F =
+[
+WL
+WH
+]
+f
+[
+W T
+L
+W T
+H
+]
+=
+[
+WLfW T
+L
+WLfW T
+H
+WHfW T
+L
+WHfW T
+H
+]
+(11)
+In Eq. (11), WHfWL
+T , WLfWH
+T , and WHfWH
+T form the grandchil-
+dren sub-bands. HfHT performs the 2-level wavelet transform to
+obtain children coefficients using the same method as the 1-
+level wavelet transform. Similarly, a 3-level wavelet transform is
+performed to obtain the parent coefficients. Since the DWT is an
+orthogonal transform, there are W−1 = W T . Thus, the inverse
+DWT can be expressed as
+f = W T FW
+(12)
+In an orthogonal transform, the signal energy in the spatial and
+transform domain is conserved. The energy relationship between
+the spatial and transform domain can be expressed as:
+N
+∑
+x=1
+N
+∑
+y=1
+|f (x, y)|2 =
+N
+∑
+η=1
+N
+∑
+ξ=1
+|F(η, ξ)|2
+(13)
+where (η, ξ) is the frequency coordinate. Eq. (13) can be ex-
+pressed using the matrix trace as:
+Tr
+(
+ff T)
+= Tr
+(
+FF T)
+(14)
+where the Tr(·) is the matrix trace. To use the wavelet coefficients
+to efficiently calculate the post-transform side information, we
+define two intermediate matrices (denoted by a and b) based on
+Eq. (8) and Eq. (9) as
+a =
+⎡
+⎢⎢⎣
+f (1, 2) −f (1, 1)
+· · ·
+f (1, 8) −f (1, 7)
+0
+f (2, 2) −f (2, 1)
+· · ·
+f (2, 8) −f (2, 7)
+0
+...
+· · ·
+...
+0
+f (8, 2) −f (8, 1)
+· · ·
+f (8, 8) −f (8, 7)
+0
+⎤
+⎥⎥⎦
+8×8
+(15)
+b =
+⎡
+⎢⎢⎣
+f (2, 1) −f (1, 1)
+· · ·
+· · ·
+f (8, 1) −f (7, 1)
+...
+· · ·
+· · ·
+...
+f (8, 1) −f (7, 1)
+· · ·
+· · ·
+f (8, 8) −f (7, 8)
+0
+0
+0
+0
+⎤
+⎥⎥⎦
+8×8
+(16)
+Moreover, we define a constant cyclic matrix (denoted by h) as
+h=
+⎡
+⎢⎢⎢⎢⎢⎢⎢⎢⎣
+−1
+0
+0
+0
+0
+0
+0
+0
+1
+−1
+0
+0
+0
+0
+0
+0
+0
+1
+−1
+0
+0
+0
+0
+0
+0
+0
+1
+−1
+0
+0
+0
+0
+0
+0
+0
+1
+−1
+0
+0
+0
+0
+0
+0
+0
+1
+−1
+0
+0
+0
+0
+0
+0
+0
+1
+−1
+0
+0
+0
+0
+0
+0
+1
+0
+⎤
+⎥⎥⎥⎥⎥⎥⎥⎥⎦
+(17)
+Combining Eqs. (15)–(16), the a and b can be expressed using a
+matrix form as
+{
+a=fh
+b=hT f
+(18)
+Based on Eqs. (10) and (12), Eq. (18) can be expressed as:
+{
+a = fh = W T FWW T HW = W T FHW
+b=hT f = W T hT WW T FW = W T HT FW
+(19)
+where H is the wavelet transform of h. Based on Eq. (10) and
+Eq. (12), FH is the wavelet coefficient matrix of a and HT F is
+the wavelet coefficient matrix of b. Combining Eqs. Eq. (14)–(19),
+Eq. (8) and Eq. (9) can be calculated as the matrix trace form as:
+(∂f
+∂x
+)2
+=
+1
+N × N
+N
+∑
+x=1
+N
+∑
+y=1
+(a(x, y))2 =
+1
+N × N
+Tr
+(
+aaT)
+(20)
+(∂f
+∂y
+)2
+=
+1
+N × N
+N
+∑
+x=1
+N
+∑
+y=1
+(b(x, y))2 =
+1
+N × N
+Tr
+(
+bT b
+)
+(21)
+Based on Eq. (23), the matrix trace parts of Eqs. (20) and (21) can
+be expressed as
+{
+Tr
+(
+aaT)
+=Tr
+(
+FH (FH)T)
+=Tr
+(
+FHHT F T)
+Tr
+(
+bT b
+)
+=Tr
+((
+HT F
+)T
+HT F
+)
+=Tr
+(
+F T FF T F
+)
+(22)
+Based on Eq. (22), the final high-frequency information in the
+spatial domain in Eq. (6) can be expressed as:
+PSI (∆f ) =
+1
+N×N
+[
+Tr
+(
+FHHT F T)
++Tr
+(
+F T HHT F
+)]
+=
+1
+N×N
+[
+Tr
+(
+FQF T)
++Tr
+(
+F T QF
+)]
+(23)
+where Q = HHT . According to the aforementioned relationship
+between h and H in connection with Eq. (10) and Eq. (12), the
+matrix Q in Eq. (23) can be expressed as
+Q = HHT = WhW T WhT W T = WhhT W T
+(24)
+5
+J. Li and Y. Liu
+Knowledge-Based Systems 214 (2021) 106719
+Accordingly, Q T = WhhT W T . Thus, Q = QT , which means that Q
+is a diagonal matrix. Based on the trace features of the commu-
+tative matrices, Eq. (23) can be expressed as:
+PSI (∆f ) =
+1
+N × N
+[
+Tr
+(
+QFF T)
++Tr
+(
+QF T F
+)]
+(25)
+Based on Eq. (25), the calculation of the post-processing side
+information in the DWT domain is simple for grandchildren’s
+coefficient sub-bands.
+3.2.2. Post-processing side map
+In the spatial domain, the high-frequency information (edge
+areas) can be directly calculated based on Eq. (25). An 8×8 image
+block in the spatial domain can be mapped into a wavelet tree
+block in the wavelet domain. When an 8×8 image block is an
+edge area, the wavelet coefficients in the corresponding tree
+wavelet block are high-amplitude. The high-frequency informa-
+tion area in the spatial domain can directly determine the high-
+amplitude coefficient area, which needs to be post-transformed.
+Therefore, the high-frequency information map in the spatial
+domain can be used to obtain the post-transform side informa-
+tion map. The post-transform side map generation process is
+composed of the following steps:
+(1) An image in the spatial domain is split into sub-blocks
+with 8×8 pixels. Let an image block be IBi,j in the spatial domain,
+where (i.j) is the block position in the image. In the wavelet do-
+main, wavelet coefficients are organized into wavelet tree blocks
+with 64 coefficients The tree-coefficient block related to Bi,j is de-
+noted by WTBη,ξ, where (η, ξ) is the wavelet tree block position in
+the wavelet domain. The mapping relationship can be expressed
+as
+IBi,j = W8×8
+T (
+WTBη,ξ
+)
+W8×8
+(26)
+where W8×8 is the wavelet transform orthogonal matrix with 64
+elements.
+(2) Based on Eq. (25), the high-frequency information of each
+image block is calculated with the related wavelet tree block. Let
+ISIi,j denote the high-frequency information of an image block.
+The high-frequency information of the image can be denoted as
+Ifrequency =
+⎡
+⎢⎢⎢⎢⎣
+ISI1,1
+ISI1,2
+· · ·
+ISI1, L
+8
+ISI2,1
+ISI2,2
+· · ·
+ISI2, L
+8
+...
+...
+· · ·
+...
+ISI L
+8 ,1
+ISI L
+8 ,2
+· · ·
+ISI L
+8 , L
+8
+4×4
+⎤
+⎥⎥⎥⎥⎦
+L
+8 × L
+8
+(27)
+where L×L is the original image size. In the spatial domain, a
+high-frequency information map is constructed as
+ISIMAPi,j =
+{
+1
+ISIi,j ≥T
+0
+ISIi,j < T
+(28)
+(3) Based on the high-frequency information map in the spa-
+tial domain, combining the tree structure of wavelet coefficients
+and the mapping relationship between the spatial and wavelet
+domain, the post-processing side information map can be ob-
+tained using the following algorithm 1.
+3.3. Compression scheme for remote sensing images with non-blind
+post-processing
+The non-blind post-processing uses a post-processing guiding
+map to guide the post-transform to enhance the rate–distortion
+performance of the encoder. Fig. 3 shows the remote sensing
+image compression scheme using the non-blind post-processing.
+After remote sensing images are transformed by a 2D wavelet,
+all wavelet coefficient sub-blocks are post-transformed based on
+the post-processing guiding map. After that, the post-transformed
+coefficients are quantized. The quantized post-transformed coef-
+ficients are encoding by an entropy coder. An adaptive arithmetic
+coder can be used as an entropy encoder. In the whole com-
+pression procedure (WCP), a remote sensing image with the
+size of L×L is the input of the WCP; the compressed bit-stream
+is the output of the WCP. After a 3-level 2D wavelet trans-
+form of the image is performed, wavelet coefficients are orga-
+nized into wavelet tree blocks (WTB). The WTBs structure has
+four categories of sub-bands: grandchildren sub-bands, children
+sub-bands, parent sub-bands, and LL3 sub-bands. Each sub-band
+adopts a different processing method as follows:
+In grandchildren sub-bands, each WTB perform three pro-
+cessing steps: (1) compute the high-frequency formation of the
+corresponding 8×8 image block; (2) determinate current value of
+the high-frequency formation map of the corresponding current
+8×8 image block; (3) determinate current value of the post-
+transform side formation map of grandchildren sub-blocks of the
+WBT. When the post-transform side value is ‘‘1’’, each basis Bb of
+the D performs:
+6
+J. Li and Y. Liu
+Knowledge-Based Systems 214 (2021) 106719
+Fig. 3. Remote sensing image compression using the non-blind post-processing.
+Step 1: post-transform three grandchildren sub-blocks (each
+sub-block has 4×4 coefficients) (Gi, i = 1,2,3) in WTB using
+Eq. (1);
+Step 2: the post-transformed sub-blocks (G1
+b, G2
+b, and G3
+b) are
+quantized by the Qq (see USQ of Section 2);
+Step 3: Estimate the rate–distortion cost function L(G1,q
+b) ,
+L(G2,q
+b), and L(G3,q
+b) (see Eq. (3));
+Step 4: Minimizing the cost function L(G1,q
+b) , L(G2,q
+b), and
+L(G3,q
+b) to obtain the best post-transform G1,q
+b∗, G2,q
+b∗, and
+G3,q
+b∗;
+Step 5: Update three grandchildren maps b*.
+In Children sub-bands, each four WTBs perform: (1) 9 children
+blocks of four WTBs form 3 wavelet blocks and each wavelet
+block size is 4×4; (2) Determinate current value of the post-
+transform side formation map of wavelet sub-blocks based on
+grandchildren
+post-transform
+side-map.
+When
+the
+post-transform side value is ‘‘1’’, each basis Bb of the D performs:
+Step 1: Post-transform three children sub-blocks;
+Step 2: Minimizing the cost function L(C1,q
+b) , L(C2,q
+b), and
+Step 3: L(C3,q
+b) to obtain the best post-transform C1,q
+b∗, C2,q
+b∗,
+and C3,q
+b∗;
+Step 4: Update three children maps (b*).
+In Parent sub-bands, each 16-WTB performs: (1) 48 parent
+coefficients of 16 WTBs form 3 wavelet blocks, and each wavelet
+block size is 4×4; (2) Determinate current value of the post-
+transform side formation map of wavelet sub-blocks based on
+children post-transform side-map. When the post-transform side
+value is ‘‘1’’, each basis Bb of the D performs:
+Step 1: Post-transform three-parent sub-blocks;
+Step 2: Minimizing the cost function L(P1,q
+b) , L(P2,q
+b), and
+L(P3,q
+b) to obtain the best post-transform P1,q
+b∗, P2,q
+b∗, and P3,q
+b∗;
+Step 3: Update three children maps (b*).
+In LL3 sub-bands, scaling coefficients in the LL3 are quantized
+and encoded by an entropy encoder. The final stage is the entropy
+encoding, where the post-transform side map is encoded by an
+entropy encoder; the quantized post-transformed coefficients are
+encoded by an entropy encoder.
+In the non-blind post-processing, the edge map indicates a
+wavelet sub-block is an edge area or not. When the wavelet sub-
+block is an edge area, the state is set to ‘‘1’’. When the wavelet
+sub-block is not an edge area, the state is set to ‘‘0’’. Therefore,
+the edge map is equal to the side information map because
+when a wavelet sub-block is an edge area, the post-transform
+is performed and the side information is set to ‘‘1’’. The edge
+map need not be coded because the edge map and the inside
+information map is the same. Therefore, the edge map does not
+occupy the bit-rates.
+4. Experimental results
+In this section, the compression experiments on remote sens-
+ing images are performed to verify the proposed method with
+non-blind post-transforms. To demonstrate the performance of
+the proposed method, comparison experiments using different
+wavelet-based compression methods are performed at different
+rates.
+4.1. Test image data set and estimation parameters
+In our experiment, the test image data set are formed by
+the CCSDS image set, SPOT images, Quickbird images, and ER-
+DAS data DVD. The test image data set includes ‘‘lunar’’, ‘‘spot-
+la_panchr’’, ‘‘Landsat −1’’, ‘‘pyramids_pan1’’, ‘‘pyramids_pan2’’,
+‘‘dmtm1’’, ‘‘dmtm2’’, ‘‘ikonos1’’, ‘‘ikonos2’’, and ‘‘ikonos3’’. The bit
+depth of these images is 8bit and the image size is cropped
+to 512×512, which is done to keep the same input image pa-
+rameters in the following comparison experiments. Fig. 4 shows
+part of these test images. We use these images to perform the
+experiments from two aspects, i.e. the visual quality and informa-
+tion quality of reconstruction images, to analyze the performance
+of the proposed method. In visual quality experiments, a Visual
+Information Fidelity (VIF) index is used to objectively evaluate the
+performance of the proposed method. In information quality ex-
+periments, Peak Signal–Noise-Ratio (PSNR) and Mean Structural
+Similarity Index Measure (MSSIM) are adopted to objectively
+analyze the performance of the proposed method.
+4.2. Comparison results with blind post-processing
+To demonstrate the compression performance of the proposed
+method, we use a blind post-processing method and the proposed
+method to perform compression experiments. First, we choose
+the ‘‘pyramids_pan1’’ as the test image input to perform the
+visual comparison experiments. Fig. 5 shows the visual quality
+comparison results of two post-processing methods under differ-
+ent bit-rates. The visual quality observation is mainly influenced
+by the image details. At the low bit-rates, the visual effect is
+evident because more unreconstructed image details are avail-
+able for the observer. From the magnified local areas in Fig. 5(i)
+and (h), we observed that the non-blind post-processing method
+can obtain better visual quality because the more reconstructed
+details can be observed at the low compression bit-rate. The
+visual results indicate that the proposed post-processing method
+can improve quality compared with the blind post-processing
+method.
+Furthermore, we objectively measure the compression perfor-
+mance of the proposed method using the test data. The PSNR, VIF,
+and MSSIM are used as the evaluation parameters. Figs. 6–8 show
+the PSNR, VIF, and MSSIM results using different methods. From
+the PSNR results in Fig. 6, we found that the proposed method is
+higher than the blind post-processing algorithm. The differences
+between the two methods are 0.1–0.8 dB. This result indicated
+that the proposed method can gain higher reconstruction quality
+because high-frequency areas can obtain more post-processing
+resources. From the VIF results in Fig. 7, the proposed method can
+improve the VIF of 0.02–0.08. From the MSSIM results in Fig. 8,
+7
+J. Li and Y. Liu
+Knowledge-Based Systems 214 (2021) 106719
+Fig. 4. Remote sensing images for compression experiments.
+the proposed method can gain the MSSIM of 0.005–0.14. These
+two results indicated that the proposed method can retain more
+image details (i.e. high-frequency information). From the exper-
+imental results, the non-blind post-processing method obtains
+the improvement in these three parameters compared with the
+blind-processing algorithm.
+Finally, we analyze the calculation complexity of the non-
+blind post-processing. Table 1 shows the complexity compar-
+ison of the blind and non-blind post-processing compression
+algorithms. The two methods use the same wavelet transform,
+i.e., 9/7 2D-DWT, where the computation complexity of three-
+level 2D-DWT is O(9I1I2/7) when the image size is I1×I2. The blind
+post-processing method determines the best post-transformed
+wavelet block based on the information content from the mul-
+tiple post-transformed wavelet blocks using multiple bases. The
+computation complexity of the information content of a post-
+transformed wavelet block is O(MN), M is the post-transform
+block size, N the number of the wavelet blocks (each block has the
+size of 4×4). Therefore, the best post-transform determination of
+the blind post-transform processing has the computation com-
+plexity of O(NbMN), where Nb (Nb>1) is the post-transform-basis
+number. The non-blind post-transform processing performs the
+post-transform on the selected wavelet blocks (not all wavelet
+blocks). The non-blind post-transform processing method also
+performs the multiple-bases transform.
+Thus,
+the
+computation
+complexity
+of
+the
+non-blind
+post-processing is O(NbMK), where K (K<<N) is the number
+of the selected wavelet blocks for performing the post trans-
+form. In the post-transform stage, multiple bases process every
+wavelet block. The post-transform computation complexity of a
+post-transform operation using a basis is O(M2). The total compu-
+tation complexity is O(NbM2N). Accordingly, the non-blind post-
+processing has the complexity of O(NbM2K). Based on the above
+analysis, the calculation complexity of the proposed method
+is lower than the blind post-processing because the non-blind
+post-processing method processes smaller wavelet blocks.
+Usually, the compression running time can roughly reflect the
+calculation complexity. In the comparison experiment, the same
+post-processing unit is used, where a Hadamard transform is
+used. We profile the running time of all algorithms using the
+same machine (Intel i4-440 CPU @3.10 GHz and 16 GB memory).
+All the algorithms are implemented by a MATLAB platform. Fig. 9
+shows the compression time of two post-processing methods.
+We observed that the non-blind post-processing methods
+have less compression time than the blind post-processing ap-
+proach. The compression time of experiments is only used to
+perform the evaluations of compression time. The compression
+algorithm is not optimized. Based on the different implement
+platforms (e.g FPGA and DSP), the compression algorithm can
+be optimized to reduce the compression time. In the future, a
+feasible scheme is that on-orbit cameras can construct a compres-
+sor using the proposed algorithm on the FPGA or DSP platform.
+The compressor can utilize the current advanced hardware imple-
+ment methods, such as Ping-Pong-based buffer technologies and
+pipeline operations, to achieve real-time compression processing
+when an orbit camera captures an object scene.
+4.3. Comparison results with other methods
+We perform more comparison experiments using other exist-
+ing famous methods including the SPIHT and JPEG2000 algorithm.
+To compare the compression performance of three methods, we
+optimized the JPEG2000 algorithm by optimizing the wavelet co-
+efficient coding stage to keep the three methods having the same
+level of time consumption. We observed the comparison results
+from the visual quality and objective evaluations. To compare the
+visual quality of three different methods, we choose the ‘‘spot-
+la_panchr’’ as the test image input. As the aforementioned visual
+quality observation, the visual effect is more easily observed at
+the low bit-rates because more unreconstructed image details
+are available for the observer. Fig. 10 shows the visual quality
+comparison results of different methods under different bit-rates.
+From the visual results, we found that the proposed algorithm
+and the JPEG2000 algorithm can observe more image details
+(i.e., high-frequency information); thus, good visual effects can be
+obtained. This means that the proposed algorithm has a good re-
+construction quality, while the SPIHT is the lowest quality. At low
+bit rates, the good visual results represent the good compression
+algorithm compared with the JPEG2000 and SPIHT.
+To objectively compare the compression performance of the
+three different methods, we also use PSNR, VIF, and MSSIM to
+perform the test. Figs. 11–13 show the PSNR, VIF, and MSSIM
+results using different methods, respectively. From the PSNR re-
+sults shown in Fig. 11, the proposed method can gain the PSNR
+of 5.91dB∼2.96 dB compared with the SPIHT at the bit rate
+8
+J. Li and Y. Liu
+Knowledge-Based Systems 214 (2021) 106719
+Fig. 5. Reconstruction image comparisons using different methods; (a)–(c) is non-blind post-processing method; (d)–(f) is blind post-processing method; (i) is the
+magnified local area of (a); (h) is the magnified local area of (d). In (a) and (d), the bit-rate is 0.3 bpp. In (b) and (e), the bit-rate is 0.7 bpp, In (c) and (f), the
+bit-rate is 1.1 bpp.
+Table 1
+Complexity comparisons of different compression algorithms.
+Compression sub-parts
+Blind post-processing
+Non-blind post-processing
+DWT stage
+O(9I1I2/7)
+O(9I1I2/7)
+The best post-transform determination
+O(NbMN)
+O(NbMK), K<<N
+Post-transform stage
+O(NbM2N)
+O(NbM2N), K<<N
+Entropy encoding
+Entropy encoder using an adaptive arithmetic coder
+Entropy encoder using an adaptive arithmetic coder
+range of 0.1 bpp∼0.9 bpp. Compared with the JPEG2000 al-
+gorithm, 1.55 dB∼0.0.95 dB can be improved by the proposed
+method the bit rate range of 0.1 bpp∼0.9 bpp. The PSNR results
+indicate that the proposed method can obtain better reconstruc-
+tion quality than other methods. From the VIF results shown in
+Fig. 12, the proposed method can increase the VIF of 0.014∼0.025,
+0.011∼0.016, respectively, compared with the other two meth-
+ods. We also found that the proposed method from the MSSIM re-
+sults of Fig. 13 can gain the MSSIM of 0.013∼0.008, 0.020∼0.011,
+respectively. The VIF and MSSIM results indicate that the pro-
+posed method can obtain the better performance of retaining
+more image details. From these comparison results of the PSNR,
+VIF, and MSSIM, the proposed method can obtain higher values
+than the SPIHT-based algorithm and the JPEG2000 algorithm. This
+means that the proposed algorithm can obtain better compres-
+sion performance compared with the SPIHT-based algorithm and
+the JPEG2000 algorithm at the same level of time consumption.
+Finally, we also perform an extended experiment, compar-
+ing the performance with the recent SOTA (State of the Art)
+method based on convolutional neural networks (CNN) [47].
+9
+J. Li and Y. Liu
+Knowledge-Based Systems 214 (2021) 106719
+Fig. 6. PSNR results using two post-processing methods at different bit-rates.
+Fig. 7. VIF results using two post-processing methods at different bit-rates.
+The SOTA CNN-based method can be considered a blind post-
+processing approach, which can enhance the rate–distortion per-
+formance of the encoder. We observed that the proposed method
+outperforms the SOTA CNN-based method, gaining the PSNR
+of 1.37 dB∼0.0.71 dB, the VIF of 0.013∼0.023, the MSSIM of
+0.019∼0.010, respectively. In the SOTA CNN-based method, the
+learning process integrates the encoding and decoding, which
+means the decoding end complexity shifts to the encoding end.
+Thus, the computation complexity is higher than the proposed
+method. This extended experiment result indicates that the pro-
+posed algorithm can obtain better compression performance com-
+pared with the SOTA CNN-based method at the same level of time
+consumption.
+Based on the aforementioned comparison results with the
+blind post-processing algorithm, the non-blind post-processing
+method can obtain better compression performance in the PSNR,
+VIF, and MSSIM. Moreover, the non-blind post-processing method
+has also lower calculation complexity and less compression time
+consumption than the blind post-processing approach. From the
+aforementioned comparison results with the JPEG2000 algorithm
+and the SPIHT algorithm, the non-blind post-processing method
+can obtain better compression performance in the PSNR, VIF, and
+MSSIM at the same level computation time consumption.
+Therefore, the proposed method can obtain advantages of
+the compression performance and calculation complexity in both
+Fig. 8. MSSIM results using two post-processing methods at different bit-rates.
+Fig. 9. Compression time evaluations.
+directions. The proposed method has a very potential applica-
+tion for remote sensing cameras. Besides, the proposed method
+provides a very valuable reference method for the compression
+standard framework of remote sensing images.
+5. Conclusion
+In this paper, a new image compression method using non-
+blind post-processing is proposed. The non-blind post-processing
+method uses a post-processing side information map to allocate
+the more post-processing resources to wavelet coefficients of
+edge areas but very few to smooth areas. First, we use the
+mapping relationship between the spatial and wavelet domain to
+calculate the high-frequency information of the spatial domain.
+Then, we use the high-frequency information map in the spatial
+domain to obtain the post-processing side information map based
+on the orientation tree relationship. Finally, wavelet-blocks are
+purposefully post-transformed based on the post-processing side
+information map. The proposed method has a potential reference
+to complete the post-processing-based compression frame. Re-
+cently, the CCSDS has published a new compression approach
+123.0-B-2 based on predictive coding for multi-spectral or hyper-
+spectral images [48]. Valsesia et al. proposed a post-processing
+method using neural networks) to enhance the rate–distortion
+performance of predictive coding for hyper-spectral images [49].
+10
+J. Li and Y. Liu
+Knowledge-Based Systems 214 (2021) 106719
+Fig. 10. Reconstruction image comparisons using different methods, (a)–(b) is
+the proposed method, (c)–(d) is JPEG2000 method, (e)–(f) is SPIHT method; In
+(a), (c), (e), the bit-rate is 0.2 bpp. In (b), (d), (f), the bit-rate is 0.5 bpp.
+Fig. 11. PSNR comparison results using different methods.
+The proposed non-blind post-processing has potential use in
+these current cutting-edge compression method for multispectral
+or hyperspectral images.
+Fig. 12. VIF comparison results using different methods.
+Fig. 13. MSSIM compassion results using different methods.
+CRediT authorship contribution statement
+Jin Li: Designed initial experimental scheme, Suggested the
+directions of the experiments, Performed the experiments, Ana-
+lyzed the experiments data, Wrote the manuscript, Processed and
+analyzed the experiments data. Yanyan Liu: Performed the ex-
+periments, Analyzed the experiments data, Wrote the manuscript,
+Processed and analyzed the experiments data, Analyzed the ex-
+periments data, Revised the manuscript.
+Declaration of competing interest
+The authors declare that they have no known competing finan-
+cial interests or personal relationships that could have appeared
+to influence the work reported in this paper.
+References
+[1] S. Shmilovich, Y. Oiknine, M. AbuLeil, I. Abdulhalim, D.G. Blumberg, A.
+Stern, Dual-camera design for hyperspectral and panchromatic imaging,
+using a wedge shaped liquid crystal as a spectral multiplexer, Sci. Rep.
+(2020) 10.
+[2] A.M.G. Tommaselli, A. Berveglieri, N.N. Imai, G.H. Santos, E.A.S. Moriya,
+F.S.Y. Watanabe, L.S. Neto, Geometric performance of a camera with single
+sensor and multiple heads, Int. Arch. Photogramm. Remote Sens. Spatial
+Inf. Sci. 43 (2020) 389–396.
+11
+J. Li and Y. Liu
+Knowledge-Based Systems 214 (2021) 106719
+[3] J. Li, Z. Liu, Self-measurements of point-spread function for remote sensing
+optical imaging instruments, IEEE Trans. Instrum. Meas. 69 (6) (2019)
+3679–3686.
+[4] J. Li, Z. Liu, Multispectral transforms using convolution neural networks
+for remote sensing multispectral image compression, Remote Sens. 11 (7)
+(2019) 759.
+[5] X. Shen, B. Liu, Y. Zhou, J. Zhao, M. Liu, Remote sensing image captioning
+via Variational Autoencoder and Reinforcement Learning, Knowl.-Based
+Syst. (2020) 105920.
+[6] D. Giggenbach, J. Horwath, B. Epple, Optical satellite downlinks to optical
+ground stations and high-altitude platforms, in: 2007 16th IST Mobile and
+Wireless Communications Summit, IEEE, 2007, pp. 1–4.
+[7] J. Li, A highly reliable and super-speed optical fiber transmission for
+hyper-spectral SCMOS camera, Optik 127 (3) (2016) 1532–1545.
+[8] C. Thiebaut, R. Camarero, CNES studies for on-board compression of high-
+resolution satellite images, in: Satellite Data Compression, Springer, New
+York, NY, 2012, pp. 29–46.
+[9] G. Yu, T. Vladimirova, M.N. Sweeting, Image compression systems on board
+satellites, Acta Astronaut. 64 (9–10) (2009) 988–1005.
+[10] A. Ouahabi, Signal and Image Multiresolution Analysis, ISTE-Wiley, London,
+2012.
+[11] B. Li, R. Yang, H. Jiang, Remote-sensing image compression using two-
+dimensional oriented wavelet transform, IEEE Trans. Geosci. Remote Sens.
+49 (1) (2011) 236–250, http://dx.doi.org/10.1109/TGRS.2010.2056691.
+[12] B.J. Kim, W.A. Pearlman, An embedded wavelet video coder using three-
+dimensional set partitioning in hierarchical trees (SPIHT), in: Proceedings
+DCC’97. Data Compression Conference, IEEE, 1997, pp. 251–260.
+[13] J. Wang, F. Zhang, Study of the image compression based on SPIHT
+algorithm, in: 2010 International Conference on Intelligent Computing and
+Cognitive Informatics, Kuala Lumpur, 2010, pp. 130–133, http://dx.doi.org/
+10.1109/ICICCI.2010.70.
+[14] M.S. Naghmash, N.J. Alhyani, A.M. Kadhim, Optimization of image compres-
+sion and ciphering based on EZW techniques, Telkomnika 18 (1) (2020)
+511–518.
+[15] A. Pandey, B.S. Saini, B. Singh, N. Sood, Quality controlled ECG data
+compression based on 2D discrete cosine coefficient filtering and iterative
+JPEG2000 encoding, Measurement 152 (2020) 107252.
+[16] E. Machairas, N. Kranitis, A 13.3 Gbps 9/7M discrete wavelet transform for
+CCSDS 122.0-B-1 image data compression on a space-grade SRAM FPGA,
+Electronics 9 (8) (2020) 1234.
+[17] E. Le Pennec, S. Mallat, Bandelet image approximation and compression,
+Multiscale Model. Simul. 4 (3) (2005) 992–1039.
+[18] E. Le Pennec, S. Mallat, Sparse geometric image representations with
+bandelets, IEEE Trans. Image Process. 14 (4) (2005) 423–438.
+[19] S.D. Servetto, K. Ramchandran, M.T. Orchard, Image coding based on a
+morphological representation of wavelet data, IEEE Trans. Image Process.
+8 (ARTICLE) (1999) 1161–1174.
+[20] B.B. Chai, J. Vass, X. Zhuang, Significance-linked connected component
+analysis for wavelet image coding, IEEE Trans. Image Process. 8 (6) (1999)
+774–784.
+[21] E.J. Candes, D.L. Donoho, Curvelets: A Surprisingly Effective Nonadaptive
+Representation for Objects with Edges, Stanford Univ Ca Dept of Statistics,
+2000.
+[22] M.N. Do, M. Vetterli, The contourlet transform: an efficient directional
+multiresolution image representation, IEEE Trans. Image Process. 14 (12)
+(2005) 2091–2106.
+[23] X. Delaunay, M. Chabert, G. Morin, V. Charvillat, Bit-plane analysis and
+contexts combining of JPEG2000 contexts for on-board satellite image
+compression, in: 2007 IEEE International Conference on Acoustics, Speech
+and Signal Processing-ICASSP’07, Vol. 1, IEEE, 2007, pp. I–1057.
+[24] A. Ahar, S. Mahmoudpour, O. Watanabe, D. Taubman, P. Schelkens, Param-
+eterization of the quality factor for the high throughput JPEG∼2000, in:
+Optics, Photonics and Digital Technologies for Imaging Applications VI, Vol.
+11353, International Society for Optics and Photonics, 2020, 113530V.
+[25] P.K. Nath, S. Banerjee, A high throughput pass parallel block decoder
+architecture for JPEG 2000 that prevents stalling in the decoding process,
+Integration 71 (2020) 170–182.
+[26] P.S. Yeh, P. Armbruster, A. Kiely, B. Masschelein, G. Moury, C. Schaefer, C.
+Thiebaut, The new CCSDS image compression recommendation, in: 2005
+IEEE Aerospace Conference, IEEE, 2005, pp. 4138–4145.
+[27] L. Li, G. Zhou, B. Fiethe, H. Michalik, B. Osterloh, Efficient implementation
+of the CCSDS 122.0-B-1 compression standard on a space-qualified field
+programmable gate array, J. Appl. Remote Sens. 7 (1) (2013) 074595.
+[28] C. Schwartz, F. da Silva Marques, M. da Silva Pinho, An unequal coding
+scheme for remote sensing systems based on CCSDS recommendations,
+in: 2014 International Telecommunications Symposium (ITS), IEEE, 2014,
+pp. 1–5.
+[29] E. Le Pennec, S. Mallat, Bandelet image approximation and compression,
+Multiscale Model. Simul. 4 (3) (2005) 992–1039.
+[30] G. Peyré, S. Mallat, Discrete bandelets with geometric orthogonal filters,
+in: IEEE International Conference on Image Processing, 2005. (ICIP 2005),
+Vol. 1, IEEE, 2005, pp. 65–68.
+[31] E. Le Pennec, S. Mallat, Sparse geometric image representations with
+bandelets, IEEE Trans. Image Process. 14 (4) (2005) 423–438.
+[32] G. Peyré, S. Mallat, Surface compression with geometric bandelets, in: ACM
+Transactions on Graphics (TOG), Vol. 24, (3) ACM, 2005, pp. 601–608.
+[33] M. Ferroukhi, A. Ouahabi, M. Attari, Y. Habchi, A. Taleb-Ahmed, Medical
+video coding based on 2nd-generation wavelets: Performance evaluation,
+Electronics 8 (2019) 88, http://dx.doi.org/10.3390/electronics8010088.
+[34] G. Peyré, S. Mallat, Discrete bandelets with geometric orthogonal filters,
+in: IEEE International Conference on Image Processing, 2005. (ICIP 2005),
+Vol. 1, IEEE, 2005, pp. 65–68.
+[35] X. Delaunay, E. Christophe, C. Thiebaut, V. Charvillat, Best post-transforms
+selection in a rate–distortion sense, in: 2008 15th IEEE International
+Conference on Image Processing, IEEE, 2008, pp. 2896–2899.
+[36] X. Delaunay, C. Thiebaut, E. Christophe, R. Ruiloba, M. Chabert, V. Charvillat,
+G. Morin, Lossy compression by post-transforms in the wavelet domain,
+in: On-Board Payload Data Compression Workshop, 2008, p. 13.
+[37] X. Delaunay, M. Chabert, V. Charvillat, G. Morin, R. Ruiloba, Satellite image
+compression by directional decorrelation of wavelet coefficients, in: 2008
+IEEE International Conference on Acoustics, Speech and Signal Processing,
+IEEE, 2008, pp. 1193–1196.
+[38] X.
+Delaunay,
+M.
+Chabert,
+V.
+Charvillat,
+G.
+Morin,
+Satellite
+image
+compression
+by
+concurrent
+representations
+of
+wavelet
+blocks,
+Ann.
+Telecommun.-Annales Telecommun. 67 (1–2) (2012) 71–80.
+[39] X. Delaunay, M. Chabert, V. Charvillat, G. Morin, Satellite image compres-
+sion by post-transforms in the wavelet domain, Signal Process. 90 (2)
+(2010) 599–610.
+[40] J. Li, F. Xing, Z. You, Compression of multispectral images with compara-
+tively few bands using posttransform Tucker decomposition, Math. Probl.
+Eng. (2014) 2014.
+[41] J. Li, F. Xing, T. Sun, Z. You, Multiband CCD image compression for space
+camera with large field of view, J. Appl. Math. (2014) 2014.
+[42] J. Li, B. Fu, Z. Liu, Panchromatic image compression based on improved
+post-transform for space optical remote sensors, Signal Process. 159 (2019)
+72–88.
+[43] G. Peyré, S. Mallat, Discrete bandelets with geometric orthogonal filters,
+in: IEEE International Conference on Image Processing, 2005. (ICIP 2005),
+Vol. 1, IEEE, 2005, pp. 65–68.
+[44] S. Mallat, F. Falzon, Analysis of low bit rate image transform coding, IEEE
+Trans. Signal Process. 46 (4) (1998) 1027–1042.
+[45] E. Le Pennec, S. Mallat, Sparse geometric image representations with
+bandelets, IEEE Trans. Image Process. 14 (4) (2005) 423–438.
+[46] Y. Shoham, A. Gersho, Efficient bit allocation for an arbitrary set of
+quantizers (speech coding), IEEE Trans. Acoust. Speech Signal Process. 36
+(9) (1988) 1445–1453.
+[47] F. Jiang, W. Tao, S. Liu, J. Ren, X. Guo, D. Zhao, An end-to-end compression
+framework based on convolutional neural networks, IEEE Trans. Circuits
+Syst. Video Technol. 28 (10) (2017) 3007–3018.
+[48] CCSDS, Low-complexity lossless and near-lossless multispectral and hy-
+perspectral image compression, 2019, Recommended Standard CCSDS
+123.0-B-2 Blue Book.
+[49] D.
+Valsesia,
+E.
+Magli,
+High-throughput
+onboard
+hyperspectral
+image
+compression with ground-based CNN reconstruction, IEEE Trans. Geosci.
+Remote Sens. 57 (12) (2019) 9544–9553.
+12

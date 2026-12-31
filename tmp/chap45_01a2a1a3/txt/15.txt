@@ -1,0 +1,792 @@
+Optics and Lasers in Engineering 137 (2021) 106357 
+Contents lists available at ScienceDirect 
+Optics and Lasers in Engineering 
+journal homepage: www.elsevier.com/locate/optlaseng 
+MEMS light inﬁnite-target micro-generator for camera point-spread 
+function measurements 
+Jin Li a , ∗ , Yanyan Liu a , c , Liu Zilong b 
+a Engineering Department, University of Cambridge, Cambridge, United Kingdom 
+b Division of Optics, National Institute of Metrology, Beijing 100029, China 
+c Department of Electronics and Information Engineering, Changchun University of Science and Technology, Jilin 130022, China 
+a r t i c l e 
+i n f o 
+Keywords: 
+MEMS digital micro-mirror devices 
+Camera 
+Point spread function 
+a b s t r a c t 
+An optical inﬁnite-target generator is a key component utilized in the point-spread function (PSF) measurement 
+of an optical camera. The traditional optical inﬁnite-target generator uses a collimator that adopts an optical focal 
+plane of single-aperture light lead-in. The measurement accuracy is relatively low and only a viewpoint PSF is 
+obtained at a measurement. Moreover, the traditional optical inﬁnite-target generator is diﬃcult to be integrated 
+into cameras. Here, we propose and experimentally demonstrate a MEMS light inﬁnite-target micro-generator 
+(MEMS-LITMG) with an updateable multi-aperture light lead-in, which can be used as the light inﬁnite multiple- 
+target generator for measuring PSF of cameras. The MEMS-LITITG, a dynamically updateable multi-aperture light 
+lead-in device, can measure diﬀerent viewpoints’ PSF by spatially modulating multi-aperture light lead-in. The 
+random error of this measurement system is decreased by the optimized reconstruction with multiple apertures 
+structure. Based on this new construction and implementation method in the design of the new inﬁnite-target 
+generator system, the reliability for high-accuracy PSF measurement of an optical camera is guaranteed. 
+1. Introduction 
+High imaging performance (i.e. high image quality) [1–5] consti- 
+tutes one of the most signiﬁcant functions of an optical camera when 
+working on satellites in high-resolution earth observation applications 
+[6–8] . A point spread function (PSF) of cameras can characterize the de- 
+generation process of a space camera [9–13] . A PSF is the prerequisites 
+of the imaging performance evaluation of an optical camera. Moreover, 
+a PSF is a key to image quality improvement of cameras because the 
+image reconstruction needs the PSF as a kernel in an inversion process 
+[14–19] . The PSF measurement accuracy of a camera strongly inﬂu- 
+ences the accuracy of imaging performance evaluation and improve- 
+ment results. After the development of a camera, the measurement of the 
+PSF of the camera is necessary when working on the ground and orbit 
+case. 
+Many approaches for measuring the PSF of optical cameras exist 
+in diﬀerent application cases [20–25] . For remote sensing cameras, 
+the main measurement methods can be divided into two categories: 
+1) image-based PSF measurement approaches; 2) hardware-based PSF 
+measurement methods. The image-based PSF measurement approaches 
+are achieved using some targets extracted through observed images. 
+This method is mainly used to the on-orbit PSF measurements of cam- 
+eras because there is not a hardware setup to measure the PSF. In the 
+∗ Corresponding author. 
+E-mail address: jl918@cam.ac.uk (J. Li). 
+image-based PSF measurement approaches, the measured PSF using the 
+selected speciﬁc targets in an image is usually used as the overall PSF of 
+the camera to roughly analyze the imaging performance. Currently, the 
+image-based PSF measurement approaches mainly adopt ground targets 
+or artiﬁcial targets that are placed before orbit imaging tasks or exert 
+eﬀort to collect speciﬁc ground targets hidden remote sensing images 
+to measure the PSF [26–35] . The image-based PSF measurement ap- 
+proaches have several drawbacks. First, the external targets hidden re- 
+mote sensing images for measuring PSF are limited by space and time be- 
+cause the availability and access of external targets are infrequently easy 
+when a remote sensor is working on orbit. Second, the measurement 
+viewpoints are uncontrolled. This method only measures the PSF of the 
+target-viewpoint point, while targets are limited. The hardware-based 
+PSF measurement methods are mainly used in the ground measure- 
+ments of cameras. The hardware-based PSF measurement methods usu- 
+ally adopt a collimator as an inﬁnite-target generator. The inﬁnite-target 
+generator usually uses a single aperture light lead-in plane (SALLP) as 
+the optical focal plane of the collimator. An unmeasured optical cam- 
+era captures the parallel lights of the single aperture emitted by a col- 
+limator. The obtained image can be directly used as the PSF of the 
+camera. However, multiple factors, such as assembly error, vibration, 
+temperature, and system noise, may inﬂuence the image point proﬁle. 
+When the captured image point with diﬀerent noises is directly used as 
+the PSF, the PSF measurement results using the SALLP are not correct 
+and the PSF measurement accuracy is relatively unreliable. Besides, this 
+method can only measure a viewpoint PSF. Moreover, the collimator 
+https://doi.org/10.1016/j.optlaseng.2020.106357 
+Received 15 January 2020; Received in revised form 10 July 2020; Accepted 25 August 2020 
+Available online 07 September 2020 
+0143-8166/© 2020 Elsevier Ltd. All rights reserved. 
+J. Li, Y. Liu and L. Zilong 
+Optics and Lasers in Engineering 137 (2021) 106357 
+used in this method cannot be integrated into the remote sensing cam- 
+era because of the large volume and weights. Thus, current hardware- 
+based PSF measurement methods are not suitable for the on-orbit 
+case. 
+An eﬃcient PSF measurement method of remote sensing cameras 
+should meet the following requirements. First, the PSF of diﬀerent view- 
+point positions can be measured because the PSF of an optical camera is 
+diﬀerent at the diﬀerent viewpoint locations [36–37] . Second, the PSF 
+measurement method is robust. Third, the PSF measurement hardware 
+components are easily integrated into a camera, which means they have 
+small size and light weights. In this work, we propose and experimen- 
+tally demonstrate a MEMS light inﬁnite-target micro-generator (MEMS- 
+LITITG) to meet the above-mentioned three requirements. The MEMS- 
+LITITG having an updateable multi-aperture light lead-in can be used 
+as an inﬁnite target, simulating ground objective, to measure the PSF 
+of a remote sensing camera. The MEMS-LITITG can measure diﬀerent 
+viewpoints’ PSF using spatially modulating multi-aperture light lead-in 
+through controlling MEMS-micro-mirrors. The PSF measurement accu- 
+racy can also be improved because of the multiple-aperture structure 
+in the MEMS-LITITG device. Because of its microstructure, it can eas- 
+ily integrate into a remote sensing camera system for on-orbit systems, 
+without the increase of development diﬃculty. This opens the door to 
+on-orbit self-measurement without space and time limitation. This pro- 
+posed method has a potential application for on-orbit and on-ground 
+cameras. 
+The remainder of the paper is organized as follows. In Section 2 , 
+we describe the proposed PSF measurement using MEMS-LITITG. We 
+demonstrate the experimental results in Section 3 . This is followed by a 
+discussion regarding the experimental results in Section 4 . We conclude 
+in Section 5 . 
+2. Proposed MEMS light inﬁnite-target micro-generator for PSF 
+measurements 
+2.1. Principle of MEMS light inﬁnite-target micro-generator 
+In this work, we propose a new micro-device to measure the PSF 
+of a camera. The new micro-device is MEMS light inﬁnite-target micro- 
+generator (MEMS-LITITG) with the spatially selectable multi-aperture 
+light lead-in. The MEMS-LITITG can dynamically produce inﬁnite-points 
+at diﬀerent view positions. Fig. 1 shows the principle of multi-aperture 
+light lead-in, which is a dual-layer structure. Layer 1 is used to dynamic 
+select lights of an observation view micro-area deﬁned by the user to 
+achieve the spatially modulating of multi-aperture light lead-in. Here, 
+Layer 1 is called the “Light selection layer (LSI) ”. The LSI is composed of 
+a square MEMS micro-mirror array. Layer 2 is used to further produce 
+multiple points at the view micro-area selected by the light selection 
+layer. Here, Layer 2 is called the “multi-beam generation layer (MGL) ”. 
+Because the selected view micro-area is very small, it can be considered 
+as a viewpoint. The measured PSF of the micro-area is the overall PSF 
+of this micro-area, which is also considered as the PSF of this area. The 
+MEMS-LITITG is a “V ” shape structure. The angle between the two layers 
+depends on the micro-mirrors of the LSI. 
+The MGL is composed of multiple patterned apertures, where each 
+aperture can pass through lights while other parts cannot. In MGL, the 
+pattern for each viewpoint micro-area is a like-plum-blossom structure. 
+The pattern of each viewpoint micro-area is a ﬁve-point structure, where 
+the center and four corners arrange an aperture, respectively. This is 
+done to keep the smallest aperture number and every two image point 
+is not overlapped. The aperture diameter of the MGL depends on the 
+camera. Each aperture can provide the light which can ensure enough 
+energy captured by a camera larger than the camera itself-noises. We 
+experimentally observed that the aperture diameter can be 10~15 𝜇m 
+for a high-quality CMOS camera. When a camera with low-light imaging 
+(e.g. time delay integrate charge-coupled device camera) is used, the 
+smallest aperture diameter can be set to lower than 10 𝜇m. The distance 
+between every aperture should ensure that the image points captured 
+by the camera are not overlapped. We found that an image point size 
+is 53 𝜇m × 53 𝜇m when an aperture size of the MGL layer is 13 𝜇m. 
+Thus, the distance between every two patterned apertures of the MGL 
+layer should meet dx ( dy ) > 37.5 𝜇m (53 𝜇m/1.41). Accordingly, the view 
+micro-area size should larger than 75 𝜇m × 75 𝜇m. 
+In the LSI, the square micro-mirrors also adopt the ﬁve-point struc- 
+ture. The micro-mirror size depends on the aperture size of MGL. The 
+outgoing light from each patterned micro-mirror of the LSI is diﬀracted. 
+After lights travel to the MGL, the lights diﬀracted by each square micro- 
+mirror should cover the corresponding aperture of the MGL. Based on 
+the diﬀraction theory, a plane beam can be expressed as: 
+𝐸 = 𝐴 exp ( 𝑖 
+⇀
+⇀
+𝑘 
+⇀
+𝑟 ) , 
+(1) 
+where k is the wave vector in the propagation direction; r is the radius 
+vector in the propagation direction; A is the amplitude of the light ﬁled. 
+Let a point on a square micro-mirror of LSI be Q . After the light passing 
+through the micro-mirror travels to the MGL, P expresses an arbitrary 
+point of the diﬀracted small light-area. The light wave of P is expressed 
+as: 
+𝐸( 𝑃 ) = 𝐶 ∫∑𝐾( 𝜃) 𝐸( 𝑄 ) 
+exp ( 𝑖𝑘𝑟 ) 
+𝑟 
+𝑑𝛿, 
+(2) 
+where r is the distance P and Q; C is a constant value; K ( 𝜃) is the in- 
+clination factor; E ( •) is the complex amplitude of lights, k is the wave 
+vector in the light propagation direction. The E ( P ) should cover the cor- 
+responding aperture of MGL. Based on Eq.2, the square micro-mirror 
+size can be determined. The LSI can be implemented MEMS-DMD. For 
+current most MEMS-DMD, the micro-mirror size of the MEMS-DMD is 
+5μm~15 μm, which is matched with the aperture size of the MGL. Here, 
+we combine 3 × 3 micro-mirrors into a large micro-mirror as a square 
+micro-mirror of MGlL. The binning of micro-mirrors of DMD can avoid 
+the inﬂuence of the camera noise. 
+The structure principle of the LSI and MGL is shown in Fig. 1 (c)- 
+(d). The MGL is a self-assembly “sandwich ” multi-layer structure, which 
+is composed of an attenuation layer, gold layer, anti-reﬂection layer, 
+and glass layer. The gold layer and the attenuation layer form the mask 
+layer which prevents lights to pass through. The attenuation layer and 
+anti-reﬂection layer are chromium ﬁlms, which are used to implement 
+the light attenuation. The anti-reﬂection layer completes the ﬁrst at- 
+tenuation of incoming lights and reﬂected lights from the mask layer. 
+The glass layer is used as the substrate. LSI is a MEMS mirror array. 
+We use a MEMS digital micro-mirror device (DMD) as the LSI, which 
+meets all features required by MEMS-LITITG. The MEMS-DMD can se- 
+lect the multiple-aperture array light lead-in. The MEMS-DMD is an op- 
+tical micro-electrical-mechanical system (MEMS) that is composed of 
+an array of highly reﬂective aluminum micro-mirrors. The MEMS-DMD 
+pixel (See Fig. 1 (c)) is an electro-mechanical element in which a micro- 
+mirror has two stable states, i.e. + 12° and –12° These two states can be 
+determined by geometry and electrostatics of the pixel during opera- 
+tion. These two states can determine the light deﬂection direction. The 
++ 12° state is tilted toward the illumination and we can call it the “work- 
+ing state ”. The − 12° state is tilted away from the illumination and we 
+can call it the “idle state ”. Based on the PSF measurement requirements, 
+the micro-mirrors of the required viewpoint position are the “working 
+state ”, while other micro-mirrors the “idle state ”. 
+2.2. The PSF measurement theory using an optical inﬁnite-target generator 
+The traditional collimator can be used as an optical inﬁnite-target 
+generator to measure the PSF of remote sensing cameras. In a collima- 
+tor, a single-aperture focal plane structure is mostly used, as shown in 
+Fig. 2 (a). The lights from the single point are captured by the camera 
+and the corresponding point image is directly used as the PSF of the 
+camera. Usually, the point-image is processed by the adjustment and 
+J. Li, Y. Liu and L. Zilong 
+Optics and Lasers in Engineering 137 (2021) 106357 
+Fig. 1. the “V ” structure of MEMS-LITITG(a), where lights pass through LSI to produce the sub-beam at the selected position; the selected lights pass through the 
+patterned apertures to generated multiple sub-beams. (b) is the aperture structure of two layers. The LSI is a square micro-mirror structure. The MGL is a crossed 
+aperture structure. (c) - (d) are the structure principle of two layers, (c) the MGL with patterned apertures, (d) digital micro-mirror array of LSI. 
+ﬁtting to obtain the ﬁnal PSF of a camera. However, the ﬁtting process- 
+ing accuracy is easily inﬂuenced by multiple noises. These errors will 
+result in low measurement accuracy. Moreover, the traditional optical 
+inﬁnite-target generator with single-aperture can only measure the PSF 
+of the center viewpoint position. The PSF of a camera is spatially shift- 
+invariant at diﬀerent viewpoints. Therefore, the traditional method can- 
+not access the PSF of other viewpoint positions. To address these prob- 
+lems, we here propose and demonstrate a MEMS light inﬁnite-target 
+micro-generator (MEMS-LITITG) concept, which uses a MEMS multi- 
+ple aperture array focal plane to measure the PSF of a remote sens- 
+ing camera. The multiple square arrays structure device is shown in 
+Fig. 2 (b). The MEMS-LITITG is composed of a multiple-square array 
+and a lens. The multiple-square array is located on the optical focal 
+plane. The multiple-square array focal plane is a MEMS feature, which 
+allows the dynamically updatable apertures at diﬀerent viewpoint po- 
+sitions. Each viewpoint position has multiple apertures that can be dy- 
+namically selected based on the PSF requirements. The MEMS multiple- 
+aperture array focal plane can be an optical reﬂection or transmission 
+component. 
+When the MEMS-LITITG performs the PSF measurement, multiple 
+image points are used to reconstruct the ﬁnal PSF. Let f k ( k = 1,2,…, K ) 
+represent the ideal undistorted original point-images of the MEMS 
+multiple-aperture array focal plane, where k is the image number. We 
+use g k to express the degraded point-image when the lights from MEMS- 
+LITITG pass through the imaging link of a remote sensing camera. We 
+use n k to denote the random noise and h to express the PSF of a remote 
+sensing camera. An optical system is a globally shift-invariant system 
+at a small view-area. All point-images of MEMS-LITITG are obtained 
+through the same camera system. Thus, h is identical to all point-images. 
+Based on the imaging theory, the imaging process can be considered as 
+a convolution operation. Each point-image acquisition in the spatial do- 
+main can be modeled using common convolution symbols as: 
+𝑔 𝑘 ( 𝑥, 𝑦 ) = 𝑓 𝑘 ( 𝑥, 𝑦 ) ⊗ℎ ( 𝑥, 𝑦 ) + 𝑛 𝑘 ( 𝑥, 𝑦 ) . 
+(3) 
+J. Li, Y. Liu and L. Zilong 
+Optics and Lasers in Engineering 137 (2021) 106357 
+Fig. 2. PSF measurement schematic for optical cameras of using collimator with single aperture (a) and MEMS-LITITG with multiple squares for light lead-in (b), 
+PSF extraction ﬂow for MEMS-LITITG with multiple apertures (c). 
+In the frequency domain, the imaging equation is a matrix form as: 
+𝐺 𝑘 = 𝐹 𝑘 𝐻 + 𝑁 𝑘 
+(4) 
+where H is the frequency expression of h . Based on Eq. (4) , we use K 
+point-images to perform the inverse calculation to obtain the PSF of the 
+camera. Fig. 2 (c) shows the extraction ﬂow for the PSF reconstruction 
+method. The problem of inverting H from G k is ill-advised because the 
+observed point-images G k is the only known variable, while H, F k , and 
+N k are unknown variables in Eq. (4) . The mathematical inversion prob- 
+lem can be usually solved by minimization methods [38–43] . To imple- 
+ment the problem of Eq.4, we invert an H by solving the minimization 
+of the regularization energy function model as: 
+(̂𝐻 , ̂𝐹 𝑘 
+)= min 
+𝐹 𝑘 ,𝐻 
+𝐸( 𝐻, 𝐹 𝑘 ) = min 
+𝐹 𝑘 ,𝐻 
+( 
+𝑄 ( 𝐻, 𝐹 𝑘 , 𝐺 𝑘 ) + 𝜆1 𝑇 ( 𝐻) 
++ 𝜆2 𝑊 ( 𝐹 𝑘 ) + 𝜆3 𝑅 ( 𝐹 𝑘 , 𝐺 𝑘 ) 
+) 
+(5) 
+where the ﬁrst term Q ( •) is the inversion ﬁdelity term, T ( •), W ( •), and 
+R ( •) are the inversion constraint terms (i.e., regularization terms) with 
+J. Li, Y. Liu and L. Zilong 
+Optics and Lasers in Engineering 137 (2021) 106357 
+Algorithm 1 
+PSF measurement from MEMS-LITITG images. 
+Input: MEMS-LITITG point images { f1, f2,…, fk,…fK }, k = 1,2,.., K . 
+Initialization: the PSF size L , parameters 𝝀1, 𝝀2, 𝝀3. 
+Repeat 
+Performing the H-step: 
+𝐻 ( 𝑗+1) = 𝑠𝑡𝑒𝑝 1( 𝐻 ( 𝑗) 𝐹 𝑘 
+( 𝑗) ) 
+Performing the F- step: 
+𝐹 𝑘 
+( 𝑗+1) = 𝑠𝑡𝑒𝑝 2( 𝐻 ( 𝑗+1) , 𝐹 𝑘 
+( 𝑗) ) 
+Until Convergence conditions are met. 
+Output: return ̂𝐻 = 𝐻 ( 𝑗+1) 
+diﬀerent constrain conditions, 𝜆1 , 𝜆2 and 𝜆3 are the regularization pa- 
+rameters. The Q ( •) is the error between the blurred image HF k (with 
+noiseless) and the observed image G k , which can be expressed as: 
+Q ( 𝐻 , 𝐹 𝑘 ) = 1 
+2 
+𝐾 
+∑
+𝑘 =1 
+‖‖𝐻 𝐹 𝑘 − 𝐺 𝑘 ‖‖
+2 
+2 . 
+(6) 
+The term T ( •) and W ( •) are the regularization of the point spread 
+function and every original point-image, which are total variations and 
+able to force the solution to have a sparse image gradient. These two 
+terms can be expressed as: 
+𝑇 ( 𝐻) = ||∇ 𝑥 𝐻 ||+ |||∇ 𝑦 𝐻 |||, 
+(7) 
+𝑊 ( 𝐹 𝑘 ) = 
+𝐾 
+∑
+𝑘 =1 
+(
+||∇ 𝑥 𝐹 𝑘 ||+ |||∇ 𝑦 𝐹 𝑘 
+|||
+)
+. 
+(8) 
+The term R ( F k , G k ) is the regularization term to constrain the re- 
+lationship between the point spread function and every original point- 
+image. In noiseless case, we considerate a relationship between the point 
+spread function and every original point-image as 
+{ 
+𝑔 1 ⊗𝑓 2 = 
+(𝑓 1 ⊗ℎ 
+) ⊗𝑓 2 = 
+(𝑓 1 ⊗𝑓 2 
+) ⊗ℎ 
+𝑔 2 ⊗𝑓 1 = 
+(𝑓 2 ⊗ℎ 
+) ⊗𝑓 1 = 
+(𝑓 1 ⊗𝑓 2 
+) ⊗ℎ 
+. 
+(9) 
+Based on Eq.9, the term R ( •) can be expressed as: 
+𝑅 ( 𝐹 𝑘 , 𝐺 𝑘 ) = 1 
+2 
+∑
+1 ≤ 𝑖 ≤ 𝑗≤ 𝐾 
+‖‖‖𝐺 𝑖 𝐹 𝑗 − 𝐺 𝑗 𝐹 𝑖 
+‖‖‖
+2 
+2 . 
+(10) 
+The 𝜆1 , 𝜆2, and 𝜆3 are the regularization weights to balance the con- 
+strained terms. To implement the fast calculation of the PSF based on 
+the Eq.5, Eq.5 can be divided into two steps: 
+F-Step: ̂
+𝐹 𝑘 = min 
+𝐹 𝑘 
+𝐸 1 ( ̂𝐻 , 𝐹 𝑘 ) = min 
+𝐹 𝑘 
+( 
+𝑄 ( ̂𝐻 , 𝐹 𝑘 , 𝐺 𝑘 ) + 𝜆2 𝑊 ( 𝐹 𝑘 ) 
++ 𝜆3 𝑅 ( 𝐹 𝑘 , 𝐺 𝑘 ) 
+) 
+. 
+(11) 
+H-Step: ̂
+𝐻 = min 
+𝐻 
+𝐸 2 ( 𝐻, ̂𝐹 𝑘 ) = min 
+𝐹 𝑘 
+(𝑄 ( 𝐻, ̂𝐹 𝑘 , 𝐺 𝑘 ) + 𝜆1 𝑇 ( 𝐻) 
+). 
+(12) 
+The whole PSF measurement algorithm can be shown in Algorithm 1 . 
+Based on the above PSF extraction algorithm, the MTF is recon- 
+structed when an image of MEMS-LITITG is input. After performing a 
+Fourier transform of the measured MTF, the PSF is obtained. 
+2.3. Fabrication of MEMS light inﬁnite-target micro-generator 
+To eﬃciently fabricate the MEMS-LITITG, we adopt surface micro- 
+machining technologies [44–48] to establish a self-assembly fabrication 
+procedure. The self-assembly of the MEMS-LITITG is shown in Fig. 3 . 
+First, spin coating is used to deposit negative photoresist thin ﬁlms onto 
+the glass substrate. Secondly, a photolithography source illuminates a 
+photomask. The outgoing lights from the photomask illuminate the pho- 
+toresist to complete the photoresist exposure. Thirdly, we move the sam- 
+ple to establish a new alignment relationship between the sample and 
+the mask. This is done to generate the “plum blossom ” pattern. Fourth, 
+the same photolithography processing is performed. Fifth, a chromium 
+layer is plated on the glass substrate with the exposed photoresist pat- 
+tern. This layer is the anti-reﬂection layer of the lights from the mask 
+layer. The chromium ﬁlm with a thickness of 75 nm can attenuate most 
+of the lights. Sixth, a gold layer is plated on the chromium layer; this 
+layer is used as the mask layer to attenuate the part of the lights. This 
+layer has a thickness of 200 nm. Seventh, a chromium layer is plated 
+on the gold layer to completely attenuate the part of the lights. Eighth, 
+the development is performed to form the “plum blossom ” pattern on 
+the glass layer, where the exposed photoresist is removed via the de- 
+veloper. The apertures generated by the development stage can pass 
+through lights, while other areas cannot because two chromium layers 
+and a gold layer can attenuate the incoming lights. Finally, the MGL is 
+installed on a base platform. Then, the LSI and MGL are packaged to 
+form the MEMS-LITITG. 
+2.4. Microsystems of PSF measurements using MEMS light inﬁnite-target 
+micro-generators 
+In this works, the MEMS-LITITG is composed of a DMD and a pat- 
+terned multi-aperture focal plane. The DMD can select lights of diﬀerent 
+viewpoints. However, the DMD is not suitable as the optical focal plane 
+of the optical inﬁnite-target generation system because the light out- 
+going direction vector is not perpendicular to the target plane of the 
+DMD. When the target plane of the DMD as the focal plane, extra opti- 
+cal components are needed to ensure the light outgoing direction vector 
+is parallel to the optical axis of the optical inﬁnite-target generation sys- 
+tem. This process will introduce extra optical aberrations. The patterned 
+multi-aperture focal plane can be used as the focal plane to produce mul- 
+tiple sub-beams. However, it cannot select a speciﬁc viewpoint beam. 
+The combination of the DMD and patterned multi-aperture focal plane 
+in the MEMS-LITITG can implement the PSF measurements at diﬀerent 
+viewpoint positions without extra aberrations. Other simple aperture ar- 
+ray and convention MTF measurement targets (e.g. edge targets) cannot 
+meet the requirements of the PSF measurement at diﬀerent viewpoint 
+positions without extra aberrations. 
+We construct an optical inﬁnite-target generation micro-system for 
+PSF measurements by enclosing a laser, a MEMS-LITITG, and optics, 
+which can ﬂexibly produce the diﬀerent multiple sub-beams. For an op- 
+tical system to be optical inﬁnite-targets, the MEMS-LITITG should be 
+located on the focal plane of the optical system. The collimated thin 
+beams from the MEMS-LITITG should be produced. Moreover, the opti- 
+cal focal plane of a MEMS-LITITG can dynamically select diﬀerent view- 
+point positions. Fig. 4 (a) and (b) show the structure of the PSF measure- 
+ment micro-system module. The lights from a laser are expanded and 
+collimated. The collimated beam illuminates the whole target plane of 
+a MEMS-DMD. Here, the MEMS-DMD can be also considered as a spa- 
+tial light modulator. The beam is modulated to select a thin beam at a 
+viewpoint position deﬁned by the user. The modulated thin beam passes 
+through the patterned multi-aperture focal plane to produce multiple 
+thin sub-beams. After that, the sub-beams pass through an imaging lens 
+and become the collimated thin beams. Fig. 4 (b) shows the installa- 
+tion coordinate relationship between the MEMS-LITMG and the imaging 
+lens. The patterned multi-aperture focal plane is located on the optical 
+J. Li, Y. Liu and L. Zilong 
+Optics and Lasers in Engineering 137 (2021) 106357 
+Fig. 3. The fabrication processing the MEMS-LITITG. 
+plane of the lens of MEMS-LITMG. The lights from the MEMS-DMD are 
+collimated light. This means the multiple apertures can be considered 
+as the inﬁnite targets in the PSF measurements. 
+The MEMS-LITITG can dynamically measure the PSF of a viewpoint 
+position through the control of micro-mirrors in the LSI. Fig. 4 (c)-(d) 
+show the working schematic of the MEMS-LITITG for two view-point 
+positions, i.e., center viewpoint and upper right corner. The MGL’s pixel 
+is composed of a micro-mirror attached using a Via attached to a hidden 
+torsional hinge. Each micro-mirror in the MEMS-DMD connects with a 
+memory cell that is dual CMOS memory elements. The working state of 
+the dual CMOS memory elements is dependent. When one CMOS mem- 
+ory element is logical 1, then the other element is logical 0. The state of 
+the CMOS memory cell is a part to determine the mechanical position 
+of the micro-mirror. In other words, when we load an image (digital 
+pattern) into the CMOS memory cell, the mechanical state of the micro- 
+mirror isn’t automatically changed. When the MEMS-DMD pixel receives 
+a "mirror clocking pulse" signal, the state of the CMOS memory will be 
+transferred to the mechanical position of the micro-mirror. When an 
+image with a single square point at a center or upper-right corner posi- 
+tion is loaded into the CMOS memory, the corresponding micro-mirrors 
+work at the working state while other mirrors are the idle state. The 
+beam selected by the DMD passes through the Layer 2 to produce mul- 
+tiple sub-beams. This working is equal to the forming of several micro- 
+apertures on the optical focal plane. When lights illuminate these micro- 
+mirrors selected by the DMD and the corresponding muti-apertures 
+on the patterned focal plane are also illuminated, the point-image is 
+formed. When an image (with a single point at diﬀerent speciﬁc view- 
+point positions) is loaded into the DMD, the corresponding point image 
+is formed (See Fig. 4 (c)-(d)). Algorithm 1 is applied to the point images 
+captured by the camera to measure the PSF of the diﬀerent viewpoint 
+positions. 
+3. Experimental results 
+We use a camera and a MEMS-LITITG to construct an experimental 
+setup to verify our concept. Fig. 5 (a) shows the schematic of the exper- 
+imental setup. The experimental setup is composed of a laser, a laser 
+optical conﬁguration, a MEMS-LITITG, an imaging lens, other optics. 
+The laser is a point laser (FLEXPOINT, FP- d -635–5-C-F) of 5 mW and 
+the wavelength is 635 nm. The laser has a circular beam. The laser op- 
+tical conﬁgurations adopt a collimating and expanding structure with a 
+lens (L1) of 15 mm (L1092A) and 150 mm (L2, l1374A). A MEMS-DMD 
+(ViALUX GmbH V-7000 VIS) is used in the MEMS-LITITG. The fabri- 
+cated MGL of MEMS-LITITG is located on the optical focal plane of an 
+imaging lens (L3). The DMD has 1024 × 768 micro-mirrors of a 13.7 𝜇m 
+pitch and an active mirror array area of 14 × 10.5 mm 2 . The maximum 
+global switching rate of the DMD can achieve a frame rate of 22,272 Hz, 
+for a full bandwidth of 17.5 Gbit/s. In the MEMS-LITITG, we also use a 
+linear polarizer (P1) and an analyzer (P2) to avoid the eﬀects of stray 
+lights and external lights. The test camera with a focal length of 55 mm, 
+a maximum aperture of f/5.6, and a pixel size of 4.77um observes the 
+point image. The image sensor of the camera is a CMOS detector; the 
+spectral range is 400–1000 nm. 
+First, an image with ﬁve square grids is loaded into the CMOS mem- 
+ory cell of the MEMS-DMD. The image size is 1024 × 768 and each 
+square grid size is 3 × 3 micro-mirrors. The pixel value of each square 
+grid is set to “1 ″ . Other pixels’ value of the image is set to “0 ″ . When 
+the laser beam illuminates the DMD of MEMS-LITITG, lights modulated 
+J. Li, Y. Liu and L. Zilong 
+Optics and Lasers in Engineering 137 (2021) 106357 
+Fig. 4. Optical inﬁnite-target generation micro-system using MEMS-LITITG for PSF measurements (a), the coordinate relationship of optical components (b), the 
+PSF measurement example at the center view-point position (c), and upper right corner (d). 
+by the DMD pass through the MGL to form ﬁve sub-beams. When the 
+camera collects the ﬁve sub-beams from the MEMS-LITITG, a pattern im- 
+age with the ﬁve-point image is obtained by the CMOS sensor. Fig. 5 (b) 
+shows the image captured by the camera. A point image is shown in 
+Fig. 5 (c). The experimental results indicate that the point image size is 
+11 × 11 pixels. After the obtained the ﬁve-point images, point images 
+are extracted. We use the reconstruction algorithm (i.e., Algorithm 1 ) to 
+extract the PSF. The point images are the input of Algorithm 1 . Fig. 5 (d)- 
+(f) shows the reconstructed PSF using the proposed method. The results 
+indicate that the extracted PSF occupies 7 × 7 pixels. The PSF distribu- 
+tion is a similar Gaussian distribution. 
+Furthermore, we perform the reconstruction experiments using the 
+measured PSF. We use a target as the imaging object and the target 
+image (See Figs. 6 (a), (c), and (e)) is obtained. After that, the measured 
+PSF is used the reconstruct the target image. A reconstruction method 
+based on a Wiener ﬁlter in conjunction with the measured PSF is used. 
+Figs. 6 (b), (d), and (f) show the reconstructed target image. The results 
+show that the reconstructed image has a better performance in the image 
+contrast, which also indicates that the blurring eﬀect is removed. 
+Finally, we analyze the PSF measurement accuracy of the proposed 
+method. We use the single-aperture method (emitted by a collimator) as 
+the reference method. First, we perform the simulation to compare the 
+single-aperture and multi-aperture method. We use the Eq.1 as the imag- 
+ing theory model, where the PSF model as the imaging blur kernel is 
+composed of an optical system PSF, an image sensor PSF, a motion PSF, 
+and an electronics PSF. An image including ﬁve points is degraded by the 
+PSF to simulate the imaging process. We use an 8 × 8 Hadamard basis 
+vector as the simulation test image. From the degraded Hadamard im- 
+age, the PSF is estimated by using the single aperture and multi-aperture 
+methods, respectively. We observe the error between the reconstructed 
+PSF and the original PSF model to analyze the measurement accuracy. 
+The measurement results of PSF at the diﬀerent iterations are shown in 
+Fig. 7 (a). We found that the single aperture method has the PSF mea- 
+surement error of 0.09% at the iteration 60 times, while the proposed 
+method achieves 0.004%. Second, we use the optical setup in Fig. 5 (a) 
+to perform the actual experiment of the PSF accuracy measurement. 
+We use the two methods, i.e. single-aperture and multiple-aperture de- 
+vices, to measure the PSF of the optical camera. We use the single aper- 
+ture plane to replace the MEMS-LITITG to complete the single aperture 
+method. To keep the same experiment condition, the proposed method 
+selects the center view-point position. The captured images of the two 
+methods are used to measure the PSF. The PSFs measured by the two 
+methods are used to calculate the corresponding MTFs (Fourier trans- 
+forms of the PSFs) and to reconstruct the images. We analyze the MTF 
+J. Li, Y. Liu and L. Zilong 
+Optics and Lasers in Engineering 137 (2021) 106357 
+Fig. 5. Schematic diagram of the experimental system (a), L1~L3 are the lens, P1 is the linear polarizer (POL), and P2 is the analyzer. (b) is the captured images 
+and (c) is a point shape. (d) is the extracted PSF with the multiple aperture method, (e) is the contour form of the PSF, and (f) is the 3D form of the PSF. 
+value at the Nyquist frequency and the reconstructed image quality to 
+invert the PSF measurement performance of the proposed method. The 
+MTF measurement results are shown in Fig. 7 (b). We found the single- 
+aperture method has the MTF of 0.11 at the frequency of 0.5. The pro- 
+posed method can obtain the MTF of 0.14. This means the proposed 
+method can improve the MTF measurement of 27%. 
+4. Discussion 
+In Fig. 5 , we use the proposed MEMS-LITITG to obtain the ﬁve-point 
+original image. The reconstructed PSF results are shown in Fig. 5 . We ob- 
+jectively compare the proposed method with the single aperture method 
+from the PSF reconstruction errors and the MTF at the diﬀerent fre- 
+quencies. In Fig. 7 , we observed that the proposed method has a high 
+accuracy of the PSF reconstructions. The proposed method has the re- 
+construction error of 0.004% at the iteration 60 times and the MTF of 
+0.14 at the Nyquist frequency. In Fig. 6 , we also analyze the recon- 
+structed image quality using the measured PSF. We found that the use 
+of the PSF has a much clearer reconstructed image than the original 
+image. Furthermore, we compare the reconstructed image quality using 
+the diﬀerent PSF measurement methods. The reconstructed image qual- 
+ity is estimated by three image features, i.e. standard deviation (SD), 
+average gradient (AG), edge intensity (EI), in human visual or machine 
+perception [49–51] . Three evaluation parameters can indirectly reﬂect 
+the PSF extraction performance of the proposed method. Table 1 shows 
+the reconstructed image evaluation results. From Table 1 , the recon- 
+structed images yield the visual information using the PSF measured by 
+two methods. Moreover, the proposed method obtained better recon- 
+Table 1 
+comparisons of reconstruction images of diﬀerent methods. 
+Methods 
+Original image 
+Single aperture 
+Our method 
+SD 
+17.34 
+18.83 
+19.06 
+AG 
+0.98 
+1.56 
+1.64 
+EI 
+10.15 
+14.29 
+15.62 
+struction images, where the proposed method improves the EI of 14% 
+and AG of 8%. This means the PSF measured by the proposed method 
+is more accurate. 
+5. Conclusions and future works 
+In this paper, we propose a MEMS-LITITG for measuring the PSF 
+of optical cameras to improve the measurement accuracy. The tradi- 
+tional measurement method utilizing a collimator, which is an optical 
+focal-plane of single-aperture light lead-in, can availably measure the 
+camera’s PSF, but the measurement accuracy is easily inﬂuenced by 
+noises. We prepare a MEMS-LITITG as the optical inﬁnite-target gen- 
+erator to measure the PSF of an optical camera. The MEMS-LITITG is a 
+dynamic multi-aperture light lead-in device, enabling measurement of 
+the diﬀerent viewpoints’ PSF. The experimental results indicate the pro- 
+posed method can improve the MTF measurement of 27% at Nyquist fre- 
+quency. The reconstruction image quality of the proposed method yields 
+the improvements of the EI of 14% and AG of 8%. The proposed method 
+has the application potential for remote sensing cameras working at on- 
+orbit and on-ground cases. In the future, our research directions include 
+J. Li, Y. Liu and L. Zilong 
+Optics and Lasers in Engineering 137 (2021) 106357 
+Fig. 6. The reconstructed image using the measured PSF, (a) directly captured image, (b) reconstructed image with the PSF, (c) the gray form of the directly captured 
+image, (d) the gray form of reconstructed image with the PSF, (e) and (f) is the 3D forms of directly captured and reconstructed image, respectively. 
+Fig. 7. PSF reconstruction results at diﬀerent iterations using diﬀerent methods (a), MTF measurement results at the diﬀerent normalized frequency using diﬀerent 
+methods (b). 
+three aspects. First, we will investigate the integration methods of the 
+MEMS-LITITG and a remote sensing camera. Fig. 8 (a)-(b) shows a possi- 
+ble integration application scheme of a MEMS-LITITG for on-ground and 
+on-board applications of a remote sensing camera. When a camera works 
+at the on-ground platform, the MEMS-LITITG is directly placed in the 
+front of the camera ( Fig. 8 (a)). A turntable is used to keep the proper po- 
+sitional relationship between the camera and the MEMS-LITITG. When 
+a camera works at the on-orbit platform, the MEMS-LITITG can directly 
+integrate into the camera. An oﬀ-axis three-mirror structure is widely 
+used in a remote sensing optical camera. A camera optical system rep- 
+resented in Fig. 8 (b) is comprised of ﬁve mirrors. The optical plane of 
+the camera is composed of an interleaving CCD assembly. A three-mirror 
+structure combined with an interleaving CCD assembly is a widely used 
+architecture in remote sensing cameras. In our case, we place the MEMS- 
+J. Li, Y. Liu and L. Zilong 
+Optics and Lasers in Engineering 137 (2021) 106357 
+Fig. 8. Future integration scheme of the MEMS-LITITG in a remote sensing camera on-ground application (a) and on-orbit application (b. 
+LITITG near the second mirror as depicted in Fig. 8 (b). The exact in- 
+stallation position of the head of MEMS-LITITG is determined by the 
+corresponding optical system. The second direction is a self-fabrication 
+MEMS-DMD to replace current DMD, where the gaps between micro- 
+mirrors will use low-reﬂection materials. The third direction is that we 
+will apply deep learning [52–55] to the MEMS-LITITG-based measure- 
+ment to construct a PSF learning network to explore new measurement 
+approaches. 
+Contributions 
+J.L. and Z. L. designed initial experimental scheme, and suggested 
+the directions of the experiments. J.L. and Y.Y. L. performed the exper- 
+iments, analyzed the experiments data, and wrote the manuscript. Z.L. 
+and Y.Y. L.analyzed the experiments data and revised the manuscript. 
+All authors reviewed the manuscript. 
+Declaration of Competing Interest 
+The authors declare no conﬂict of interest. 
+References 
+[1] Laitinen J . Eﬀect of charge transfer eﬃciency on image quality in CCD line 
+scan-based web inspection. Opt Lasers Eng 1998;29(6):385–401 . 
+[2] Fiete R D , Tantalo T A , Calus J R , Mooney J A . Image quality of sparse aperture 
+designs for remote sensing. Opt Eng 2002;41(8):1957–70 . 
+[3] Li J , Xing F , Sun T , You Z . Eﬃcient assessment method of on-board modulation trans- 
+fer function of optical remote sensing sensors. Opt Express 2015;23(5):6187–208 . 
+[4] Fiete RD . Image quality and [lambda] FN/p for remote sensing systems. Opt Eng 
+1999;38(7):1229–41 . 
+[5] Greslou D , de Lussy F , Amberg V , Dechoz C , Lenoir F , Delvit JM , Lebègue L . 
+Pleiades-HR 1A&1B image quality commissioning: innovative geometric calibration 
+methods and results. Proc SPIE 2013:8866 886611 . 
+[6] Li J , Liu Z . Optical focal plane based on MEMS light lead-in for geometric camera 
+calibration. Microsyst Nanoeng 2017;3:17058 . 
+[7] Li J , Fu B , Liu Z . Panchromatic image compression based on improved post-transform 
+for space optical remote sensors. Signal Processing 2019;159:72–88 . 
+[8] Li J , Fu Y , Li G , Liu Z . Remote sensing image compression in visible/near-infrared 
+range using heterogeneous compressive sensing. IEEE J Selected Topics in Appl Earth 
+Observations and Remote Sensing 2018;11(12):4932–8 . 
+[9] Leger D , Viallefont F , Hillairet E , Meygret A . In-ﬂight refocusing and MTF assessment 
+of SPOT5 HRG and HRS cameras. Proc SPIE 2013;4881:224–32 . 
+[10] Mouroulis P Z , Thomas D A . Compact low-distortion imaging spectrometer for re- 
+mote sensing. Proc SPIE 1998;3438:31–8 . 
+[11] Karel W , Ghuﬀar S , Pfeifer N . Quantifying the distortion of distance observations 
+caused by scattering in time-of-ﬂight range cameras. Int Arch Photogrammetry, Re- 
+mote Sensing and Spatial Info Sci 2010;38 Part 5 . 
+[12] Enguita J M , Álvarez I , González R C , Cancelas J A . Multi-kernel deconvolution for 
+contrast improvement in a full ﬁeld imaging system with engineered PSFs using 
+conical diﬀraction. Opt Lasers Eng 2018;100:161–9 . 
+[13] Guo X , Li Y , Suo T , Liu H , Zhang C . Dynamic deformation image de-blurring 
+and image processing for digital imaging correlation measurement. Opt Lasers Eng 
+2017;98:23–30 . 
+[14] Yang L , Ren J . Remote sensing image restoration using estimated point spread func- 
+tion. In: Proc IEEE International Conference in Information Networking and Automa- 
+tion (ICINA), 1; 2010. p. V1–48 . 
+[15] Dong W , Feng H , Xu Z , Li Q . A piecewise local regularized Richard- 
+son–Lucy algorithm for remote sensing image deconvolution. Opt Laser Technol 
+2011;43(5):926–33 . 
+[16] Sindelar O , Sroubek F . Image deblurring in smartphone devices using built-in inertial 
+measurement sensors. J Electron Imaging 2013;22(1):011003 . 
+[17] Nayar S K , Ben-Ezra M . Motion-based motion deblurring. IEEE Trans Pattern Anal 
+Mach Intell 2004;26(6):689–98 . 
+[18] Reulke R , Becker S , Haala N , Tempelmann U . Determination and improvement of 
+spatial resolution of the CCD-line-scanner system ADS40. ISPRS J Photogramm Re- 
+mote Sens 2006;60(2):81–90 . 
+[19] Li J , Liu Z , Liu F . Using sub-resolution features for self-compensation of the modu- 
+lation transfer function in remote sensing. Opt Express 2017;25(4):4018–37 . 
+[20] Takano H , Suzuki Y , Uesugi K , Takeuchi A , Yagi N . PSF measurement of imaging 
+detectors with an X-ray microbeam. Proc SPIE 2001;4499:126–34 . 
+[21] Chen Z , Ning R . Three-dimensional point spread function measurement of 
+cone-beam computed tomography system by iterative edge-blurring algorithm. Phys 
+Med Biol 2004;49(10):1865 . 
+[22] Brauers J , Seiler C , Aach T . Direct PSF estimation using a random noise target. Proc 
+SPIE 2010;7537:75370B . 
+[23] Robson M D , Gore J C , Constable R T . Measurement of the point spread function in 
+MRI using constant time imaging. Magn Reson Med 1997;38(5):733–40 . 
+[24] Claxton C D , Staunton R C . Measurement of the point-spread function of a noisy 
+imaging system. JOSA A 2008;25(1):159–70 . 
+[25] Li J , Liu Z . Self-measurements of point-spread function for remote sensing optical 
+imaging instruments. IEEE Trans Instrum Meas 2019;69(6):3679–86 . 
+[26] Viallefont-Robinet F , Léger D . Improvement of the edge method for on-orbit MTF 
+measurement. Opt Express 2010;18(4):3531–45 . 
+[27] Viallefont-Robinet F . Edge method for on-orbit defocus assessment. Opt. Express 
+2010;18(20):20845–51 . 
+[28] Hwang H , Choi Y W , Kwak S , Kim M , Park W . MTF assessment of high 
+resolution satellite images using ISO 12233 slanted-edge method. Proc SPIE 
+2008;7109:710905 . 
+[29] Yitzhaky Y , Dror I , Kopeika N S . Restoration of atmospherically blurred images 
+according to weather-predicted atmospheric modulation transfer function. OptEn 
+1997;36(11):3064–72 . 
+[30] Li J , Liu Z . Image quality enhancement method for on-orbit remote sensing cameras 
+using invariable modulation transfer function. Opt Express 2017;25(15):17134–49 . 
+[31] Li J , Liu Z , Liu S . Suppressing the image smear of the vibration modulation transfer 
+function for remote-sensing optical cameras. Appl Opt 2017;56(6):1616–24 . 
+[32] Shen H , Zhao W , Yuan Q , Zhang L . Blind restoration of remote sensing images by 
+a combination of automatic knife-edge detection and alternating minimization. Re- 
+mote Sens (Basel) 2014;6(8):7491–521 . 
+[33] Lee J , Chun J , Lee D . MTF compensation algorithm based on blind deconvolution 
+for high-resolution remote sensing satellite. Proc SPIE 2012;8399:83990R . 
+J. Li, Y. Liu and L. Zilong 
+Optics and Lasers in Engineering 137 (2021) 106357 
+[34] Helde D., Choi J., Anderson C. On-orbit modulation transfer function (MTF) 
+measurements for IKONOS and Quick Bird. 2007; https://ntrs.nasa.gov/archive/ 
+nasa/casi.ntrs.nasa.gov/20070038252.pdf . 
+[35] Choi T , Xiong X , Wang Z . On-orbit lunar modulation transfer function measurements 
+for the moderate resolution imaging spectroradiometer. IEEE Trans Geosci Remote 
+Sens 2013;52(1):270–7 . 
+[36] Wang C , Xing F , Wang H , You Z . Optical ﬂows method for lightweight agile remote 
+sensor design and instrumentation. Proc SPIE 2013;8908:89081H . 
+[37] Janout P , Páta P , Skala P , Bednář J . PSF estimation of space-variant ultra-wide ﬁeld 
+of view imaging systems. Appl Sci 2017;7(2):151 . 
+[38] Chen X., Zhou W. Convergence of reweighted l1 minimization algorithms and unique 
+solution of truncated lp minimization.2010. https://www.polyu.edu.hk/ama/ 
+staﬀ/xjchen/IRL1-4-8.pdf . 
+[39] Shalev-Shwartz S , Tewari A . Stochastic methods for l 1-regularized loss minimiza- 
+tion. The J Mach Learning Res 2011;12:1865–92 . 
+[40] Li Y , Osher S . Coordinate descent optimization for l 1 minimization with appli- 
+cation to compressed sensing; a greedy algorithm. Inverse Problems & Imaging 
+2009;3(3):487 . 
+[41] Wang S , Liu Q , Xia Y , Dong P , Luo J , Huang Q , Feng D D . Dictionary learn- 
+ing based impulse noise removal via L1–L1 minimization. Signal Processing 
+2013;93(9):2696–708 . 
+[42] Wen Z , Yin W , Zhang H , Goldfarb D . On the convergence of an active-set method 
+for 𝓁1 minimization. Optimization Methods and Software 2012;27(6):1127–46 . 
+[43] Osher S , Solé A , Vese L . Image decomposition and restoration using total variation 
+minimization and the h. Multiscale Model Simul 2003;1(3):349–70 . 
+[44] Rudolf F , Bergqvist J . Silicon micromachining for sensor applications. In: IEEE ESS- 
+DERC’91: 21st European Solid State Device Research Conference; 1991. p. 399–
+406 . 
+[45] Levenson M D , Viswanathan N S , Simpson R A . Improving resolution in 
+photolithography with a phase-shifting mask. IEEE Trans Electron Devices 
+1982;29(12):1828–36 . 
+[46] Revzin A , Russell R J , Yadavalli V K , Koh W G , Deister C , Hile D D , Mellott M B , 
+Pishko M V . Fabrication of poly (ethylene glycol) hydrogel microstructures using 
+photolithography. Langmuir 2001;17(18):5440–7 . 
+[47] Qin D , Xia Y , Black AJ , Whitesides GM . Photolithography with transparent reﬂective 
+photomasks. J Vacuum Sci Technol B 1998;16(1):98–103 . 
+[48] Miyajima H , Mehregany M . High-aspect-ratio photolithography for MEMS applica- 
+tions. J Microelectromech Syst 1995;4(4):220–9 . 
+[49] Wang Z , Bovik AC , Sheikh HR , Simoncelli EP . Image quality assessment: from error 
+visibility to structural similarity. IEEE Trans Image Process 2004;13(4):600–12 . 
+[50] Tsai D Y , Lee Y , Matsuyama E . Information entropy measure for evaluation of image 
+quality. J Digit Imaging 2008;21(3):338–47 . 
+[51] Yuan T , Zheng X , Hu X , Zhou W , Wang W . A method for the evaluation of image 
+quality according to the recognition eﬀectiveness of objects in the optical remote 
+sensing image using machine learning algorithm. PLoS ONE 2014;9(1):e86528 . 
+[52] Li J, Liu Z. Camera geometric calibration using dynamic single-pixel illumina- 
+tion with deep learning networks. IEEE Trans Circuits Syst Video Technol 2019. 
+https://ieeexplore.ieee.org/abstract/document/8758358 . 
+[53] Li J , Liu Y , Liu Z . Dynamic imaging inversion with double deep learning networks 
+for cameras. Inf Sci (Ny) 2020;536:317–31 . 
+[54] Bianco V , Mazzeo P L , Paturzo M , Distante C , Ferraro P . Deep learning assisted 
+portable IR active imaging sensor spots and identiﬁes live humans through ﬁre. Opt 
+Lasers Eng 2020;124:105818 . 
+[55] Ceruso S , Bonaque-González S , Pareja-Ríos A , Carmona-Ballester D , Trujillo–
+Sevilla J . Reconstructing wavefront phase from measurements of its slope, an adap- 
+tive neural network based approach. Opt Lasers Eng 2020;126:105906 . 

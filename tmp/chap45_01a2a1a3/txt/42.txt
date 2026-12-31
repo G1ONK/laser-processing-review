@@ -1,0 +1,1210 @@
+Li et al. 2025 | https://doi.org/10.34133/adi.0094
+1
+REVIEW ARTICLE
+Progress in Atomic-Scale Computational 
+Simulations for Carbon Nanotube Materials 
+and Devices
+Yuhang  Li1, Zhe  Zhang2, Xurui  Peng2, Qi  Song1, Siwei  Zhang1, 
+Haiyan  Shi1, Donghai  Wu3, Dongwei  Jiang3, and Zichen  Zhang2,4*
+1Microelectronics Instruments and Equipment R&D Center, Institute of Microelectronics, Chinese Academy 
+of Sciences, Beijing 100029, China. 2School of Integrated Circuit Science and Engineering, Beihang 
+University, Beijing 100191, China. 3Key Laboratory of Optoelectronic Materials and Devices, Institute 
+of Semiconductors, Chinese Academy of Sciences, Beijing 100083, China. 4Shanxi Key Laboratory of 
+Advanced Semiconductor Optoelectronic Devices and Integrated Systems, Jincheng 048000, China.
+*Address correspondence to: zz241@buaa.edu.cn
+Carbon nanotubes (CNTs), as low-dimensional quantum materials, exhibit a unique structure where atoms 
+are constrained along the axial dimension, granting them exceptional mechanical, electrical, and thermal 
+properties. CNTs are widely regarded as promising candidates for next-generation microelectronics, 
+composite materials, and various other applications. However, practical CNT preparation often results in 
+inconsistent morphology and property distribution, with variations in tube diameter, spatial symmetry, and 
+defect types, which severely limit the controllability and scalability of CNT assembly processes. In contrast 
+to experimental characterization, atomic-scale computational simulations provide an efficient and accurate 
+means of analyzing the migration of electronic states and the evolution of band structures in CNTs. These 
+simulations can reveal the microscopic mechanisms governing CNT materials and devices, assess the impact 
+of impurities and structural defects on CNT properties, predict mechanical and thermal transport behaviors 
+in complex environments, and offer theoretical insights into interface and composite material interactions. 
+This paper reviews recent atomic-scale computational studies on CNT nucleation and growth mechanisms, 
+surface adsorption, mechanical properties, polymer interactions, and fluidic transport characteristics. These 
+simulations provide valuable insights into the mass and energy transfer processes involved in CNT synthesis, 
+micro–nano manufacturing, and assembly. The computational studies lay a strong theoretical foundation 
+for optimizing CNT synthesis methods, improving device performance, and guiding the industrial-scale 
+application and commercialization of carbon-based nanoelectronics technologies.
+Introduction
+ With the emergence of the post-Moore era and the rapid advance-
+ment of mobile internet and wearable flexible electronics, the 
+transmission, processing, and storage of optoelectronic informa-
+tion are poised to demand unprecedented scales and speeds. This 
+evolution necessitates continuous enhancements in the integra-
+tion density, functionality, and performance of semiconductor 
+devices to satisfy the stringent requirements for ultrasmall size, 
+ultrahigh speed, ultrahigh efficiency, and ultralow power con-
+sumption in optoelectronics technologies [ 1 , 2 ]. Consequently, 
+materials are undergoing a substantial transformation from 
+3-dimensional bulk forms to low-dimensional quantum struc-
+tures, including 2-dimensional superlattices, quantum wells, 
+1-dimensional quantum wires, and 0-dimensional quantum dots. 
+These low-dimensional quantum materials are innovative semi-
+conductor substances that are artificially designed and fabricated 
+to provide enhanced functional characteristics for optoelectronic 
+devices, such as improved optical absorption rates, extended 
+carrier lifetimes, and accelerated carrier transport speeds. As a 
+result, these materials present extremely promising application 
+prospects in future nanoelectronics, optoelectronics, photonics, 
+and optoelectronic integration, establishing themselves as one of 
+the most challenging and influential fields in high technology.
+ As typical representatives of low-dimensional quantum 
+structure materials, carbon-based nanoelectronic materials, 
+particularly 2-dimensional graphene and 1-dimensional car-
+bon nanotubes (CNTs), are considered ideal materials for seiz-
+ing the strategic high ground in next-generation semiconductor 
+technology and driving the technological transformation and 
+optimization upgrade of the information electronics industry. 
+Among these, CNTs have become one of the focal points of 
+both academic and industrial interest since their discovery in 
+1991 [ 3 ], owing to their uniform lattice and band structure; 
+exceptional mechanical, chemical, electronic, optical, and ther-
+mal properties; and highly symmetric characteristics between 
+conduction and valence bands in low-energy states. Based on 
+the number of rolled graphene layers, CNTs can be classified 
+Citation: Li Y, Zhang Z, Peng X, 
+Song Q, Zhang S, Shi H, Wu D, Jiang D, 
+Zhang Z. Progress in Atomic-Scale 
+Computational Simulations for 
+Carbon Nanotube Materials and 
+Devices. Adv. Devices Instrum. 
+2025;6:Article 0094. https://doi.
+org/10.34133/adi.0094
+Submitted 28 November 2024  
+Revised 10 March 2025  
+Accepted 13 March 2025  
+Published 4 December 2025
+Copyright © 2025 Yuhang Li et al. 
+Exclusive licensee Beijing Institute 
+of Aerospace Control Devices. No 
+claim to original U.S. Government 
+Works. Distributed under a Creative 
+Commons Attribution License 
+(CC BY 4.0).
+Downloaded from https://spj.science.org on August 18, 2026
+Li et al. 2025 | https://doi.org/10.34133/adi.0094
+2
+into single-walled carbon nanotubes (SWCNTs) and multi-
+walled CNTs.
+ Over the past decade, global CNT production has primarily 
+focused on low-cost multiwalled CNTs, with most products 
+achieving industrial-scale and commercial production. However, 
+the industrial applications of SWCNTs remain limited, with one 
+key barrier being the heterogeneity in structure and properties 
+present in current SWCNT products. SWCNTs were first syn-
+thesized by Iijima [ 4 ] and Bethume et al. [ 5 ] in 1993, typically 
+having diameters between 0.6 and 2.0 nm and lengths ranging 
+from several nanometers to centimeters. The strong covalent 
+carbon–carbon bonds along the tube axis can generate stiffness 
+up to 1 TPa and tensile strength approaching 100 GPa, while sp 2 
+hybridization enables them to exhibit excellent electrical behavior. 
+As a result, SWCNTs have long served as the material foundation 
+for studying novel physical phenomena such as the Aharonov–
+Bohm effect [ 6 ], quantum Hall effect [ 7 ], and Coulomb blockade 
+effect [ 8 ]. The Aharonov–Bohm effect refers to the phenomenon 
+where an electron is influenced by an electromagnetic potential, 
+even in regions with zero magnetic field, illustrating the impor-
+tance of potentials in quantum mechanics [ 6 ]. The quantum Hall 
+effect is a quantum mechanical phenomenon where the Hall 
+conductance of a material exhibits quantized plateaus when sub-
+jected to a strong magnetic field at low temperatures, providing 
+insights into the topological phases of matter [ 7 ]. Additionally, 
+the Coulomb blockade effect is observed when the charging 
+energy of small conductive islands prevents electron flow, leading 
+to discrete energy levels and suppressed current at low voltages 
+in nanostructures [ 8 ].
+ As optoelectronic device systems evolve from homogeneous 
+to heterogeneous, linear to nonlinear, and equilibrium to non-
+equilibrium states, achieving controllable growth of defect-free 
+CNTs at atomic, molecular, or nanoscales with precise control 
+over their size, shape, density, and ordered distribution, as well 
+as achieving desired characteristics such as structural uniformity, 
+high carrier mobility, strong light–matter interaction, tunable 
+bandgap, and flexibility, remains a major challenge in developing 
+next-generation electronic-grade carbon-based optoelectronic 
+devices [ 1 , 9 ]. Given the vast design space of CNT materials and 
+devices, relying solely on preparing device samples with different 
+structures and conducting microscopic characterization would 
+be time-consuming, labor-intensive, and inefficient [ 10 , 11 ], hin-
+dering the scale-up production and industrial application of 
+novel CNT products. Notably, in recent years, atomic-scale theo-
+retical calculation methods based on material computation and 
+simulation have achieved significant progress and gained wide-
+spread application in materials science and engineering [ 12 , 13 ]. 
+These cutting-edge approaches based on atomic-scale theoretical 
+calculations provide new pathways for deeply understanding the 
+microscopic mechanisms of CNTs and guiding their product 
+design optimization and industrial production.
+ Therefore, based on the unique advantages of carbon-based 
+electronics technology in the post-Moore era, this paper outlines 
+the core scientific issues and latest research progress in CNT 
+technology development, proposes specific optimization strate-
+gies for future work, and demonstrates the applications and 
+development trends of atomic-scale studies based on theoreti-
+cal calculations and numerical simulations in revealing CNTs’ 
+nucleation and growth mechanisms, surface adsorption char-
+acteristics, mechanical properties, interactions with polymers, 
+and kinetic properties in fluids. The paper analyzes the scientific 
+issues and technical challenges involved in the industrialization 
+of carbon-based electronics technology and, on this basis, pres-
+ents perspectives on the future development prospects and appli-
+cation frontiers of carbon-based electronics technology. 
+Progress in Atomic-Scale Computational 
+Simulations
+Nucleation and growth mechanisms
+ The nucleation and growth mechanisms of CNTs are primarily 
+investigated using 2 methods: molecular dynamics (MD) simu-
+lations and density functional theory (DFT) calculations. These 
+methods comprehensively elucidate a series of physicochemical 
+processes, including carbon source gas dissociation, carbon 
+atom adsorption and diffusion on catalyst surfaces, nucleation 
+and aggregation, formation of cap-shaped carbon chain tip 
+structures, atomic layer-by-layer accumulation of tube walls, 
+and termination of wall growth [ 14 , 15 ]. Atomic-scale (~10−9 m, 
+~10−9 to 10−6 s) computational simulation, based on quantum 
+mechanics and MD theoretical foundations, can further deter-
+mine the kinetic parameters of carbon source dissociation and 
+adsorption, key factors affecting nucleation, geometric and elec-
+tronic structures of tube wall growth, and activation pathways 
+for growth termination. Figure  1 illustrates the classification of 
+atomic-scale computational simulations in CNT materials and 
+devices, encompassing computational simulation and charac-
+terization methods across different spatial and temporal scales. 
+These methods involve both bonded and nonbonded interac-
+tions between atoms and atomic clusters, primarily including 
+the Monte Carlo method, MD simulation, molecular structural 
+mechanics, DFT, and atomic-scale finite element method, with 
+commonly used software tools including LAMMPS, NAMD, 
+and GROMACS [ 9 , 16 – 20 ]. Through these multiscale computa-
+tional and theoretical methods, detailed mechanisms of CNT 
+nucleation and growth can be thoroughly revealed. 
+ It should be noted that due to the diversity in the structure 
+and properties of SWCNTs, controlled structure and uniform 
+properties are required for high-end applications such as high-
+performance optoelectronic integrated circuits and biological 
+imaging. Minute differences in the atomic arrangements of 
+SWCNTs can lead to substantial differences in bandgap struc-
+ture, resulting in variations in electrical and optical properties 
+[ 21 ]. The structure of SWCNTs can be represented by a pair of 
+indices (n, m), which define the chiral vector Ch﻿ = na 1 + ma 2, 
+where a 1 and ma 2 are the unit vectors of the graphene lattice. 
+These indices determine the nanotube’s diameter and chirality, 
+which in turn influence its electronic properties. The helical 
+angle (η) between the SWCNT axis and the graphene lattice 
+edge determines its semiconductor or metallic characteristics. 
+When the helical angle η equals 0° or 30°, the single-wall nano-
+tubes are called zigzag (m = 0) and armchair (n = m) nano-
+tubes, respectively, while nanotubes with other helical angles 
+are called chiral SWCNTs (n ≠ m), as shown in Fig.  2 A [ 14 ]. 
+Due to the symmetry of single-wall nanotubes, when the dif-
+ference n − m is a multiple of 3, the SWCNT is metallic; all 
+other tubes are semiconducting, with bandgaps inversely pro-
+portional to their diameters. The nucleation mechanism of 
+SWCNTs generally includes 3 main consecutive stages: incuba-
+tion (including 4 substages), cap nucleation, and continued 
+growth, as shown in Fig.  2 B [ 22 ]. The incubation stage refers 
+to the adsorption and dissociation of carbon source gas mol-
+ecules on the catalyst surface. During the cap nucleation stage, 
+carbon atoms aggregate to form a caplike tube wall structure; 
+Downloaded from https://spj.science.org on August 18, 2026
+Li et al. 2025 | https://doi.org/10.34133/adi.0094
+3
+the growth stage involves continuous wall deposition to gener-
+ate the final CNT tube structure. 
+ To meet the growing demand for high-performance flexible 
+transparent conductive electrodes, Zhang et al. [ 23 ] proposed 
+a programmable multiscale assembly strategy for honeycomb 
+network CNTs, demonstrating the conductivity, transpar-
+ency, and transferability of honeycomb CNT networks through 
+atomic-level MD modeling. Furthermore, through chemical 
+Fig. 1. Computational and simulation methods on different spatial and temporal scales (illustration from Refs. [9,16–20]). Ref. [9] licensed under CC BY 4.0. Copyright (2023) 
+Advanced Science. Ref. [16] reprinted with permission from Physical Review Letters. Copyright (2005) APS. Ref. [17] reprinted with permission from Carbon. Copyright (2018) 
+Elsevier. Ref. [18] licensed under CC BY 4.0. Copyright (2022) Nature Communications. Ref. [19] reprinted with permission from The Journal of Physical Chemistry C. Copyright 
+(2022) ACS. Ref. [20] licensed under CC BY 4.0. Copyright (2019) Nature Communications. XPS, x-ray photoelectron spectroscopy; SEM, scanning electron microscopy; 3D, 
+3-dimensional; 1D, 1-dimensional; MD, molecular dynamics; MC, Monte Carlo; AFM, atomic force microscopy; STM, scanning tunneling microscopy; TEM, transmission electron 
+microscopy; PL, photoluminescence.
+Fig. 2. (A) Chiral index map showing the (n, m) indices of all single-walled carbon nanotubes (SWCNTs) that have been grown with high purity. The color scale indicates the 
+maximum reported abundance for that particular SWCNT [14]. Reprinted with permission from ACS Nano. Copyright (2018) ACS. (B) The nucleation mechanism of SWCNTs [22]. 
+Licensed under CC BY 4.0. Copyright (2015) Nature Communications. (C) Simulated growth evolution. Arrows indicate the growth or elongation direction of the carbon network 
+[31]. Reprinted with permission from The Journal of Physical Chemistry C. Copyright (2011) ACS. (D) Evolution of van der Waals energy between an SWCNT and a metal nanowire 
+at 500 K [13]. Reprinted with permission from Applied Surface Science. Copyright (2020) Elsevier. AlNW, Al nanowire; AuNW, Au nanowire; CuNW, Cu nanowire; PtNW, Pt nanowire.
+Downloaded from https://spj.science.org on August 18, 2026
+Li et al. 2025 | https://doi.org/10.34133/adi.0094
+4
+modification and atomic-scale computational simulation, the 
+interaction strength between CNTs and target molecules or 
+electrons in the environment can be modulated, thereby enhanc-
+ing the device’s detection capability or transport performance 
+for target molecules or electrons. The introduction of functional 
+groups or regulation of charge distribution can improve signal 
+response and sensitivity in devices such as sensors, optoelectronic 
+devices, energy storage devices, and field-effect transistors 
+[ 1 , 24 ]. For example, atomic-scale particles can be captured and 
+trapped at the tips or near the wave nodes of CNTs. This captur-
+ing phenomenon is highly sensitive to changes in the frequency 
+of external driving vibrations, showing potential applications in 
+developing sensitive detection devices by embedding atomic-
+sized particles inside the tubes [ 25 ]. Through simulation of the 
+binding of modified CNTs and carbon fullerenes with the 
+SARS-CoV-2 virus, researchers have studied the possibility of 
+forming multitarget stable complexes, which could provide a 
+theoretical basis for important COVID-19 treatment methods 
+[ 26 ]. By combining CNTs’ excellent adsorption properties with 
+zeolite materials’ regular pore structure, researchers have simu-
+lated the preparation of zeolite-like carbon membranes (Zeo-C), 
+which could potentially extend the service life of membranes 
+used for seawater desalination in areas with scarce freshwater 
+resources [ 27 ]. Additionally, a new artificial joint material com-
+bining CNTs with ultrahigh-molecular-weight polyethylene 
+(UHMWPE) has undergone biosafety evaluation and ISO 
+10993 standard testing. Results show that this material’s wear 
+resistance is comparable to that of cross-linked UHMWPE, 
+while its impact resistance matches that of non-cross-linked 
+UHMWPE [ 28 ].
+ Using MD and DFT simulations to study the nucleation 
+and growth processes of CNTs can reveal key factors affecting 
+their structure and performance. Hisama et al. [ 29 ] conducted 
+atomic-scale simulations using Brenner–Tersoff and Lennard-
+Jones potentials, discovering that carbon atoms’ potential energy 
+strongly depends on the number of C–C and C–M bonds. This 
+dependency explains a series of growth processes, from tip 
+formation and tip lifting to continuous growth of single-walled 
+tube walls. Due to differences in how various potential func-
+tions describe chemical bond cross-linking and geometric con-
+figurations between carbon atoms, Dias and Machado [ 30 ] 
+calculated the thermal conductivity (λ) of SWCNTs using dif-
+ferent empirical potential functions (Tersoff, Rebo, and Airebo) 
+through the Green–Kubo equation based on equilibrium MD 
+simulations, demonstrating the high sensitivity of the calcu-
+lated thermal conductivity to the chosen potential function 
+parameters. Furthermore, Neyts et al. [ 31 ], through hybrid 
+reactive MD and force-biased Monte Carlo simulations, revealed 
+the nucleation mechanism of SWCNTs on a surface-bound 
+nickel nanocluster, as shown in Fig.  2 C. The process includes 
+the dissolution of carbon, the surface aggregation of carbon 
+clusters, the formation of graphitic islands, the generation of 
+SWCNT caps, and continued growth. Additionally, the chirality 
+of the SWCNT cap is observed to change from (11,0) to (9,3), 
+ultimately forming a (7,7) metallic SWCNT. Shariat et al. [ 32 ] 
+used computational simulations to determine suitable ion bom-
+bardment energy ranges in plasma to promote the dissolution 
+and redeposition of carbon source materials onto catalysts, 
+achieving CNT growth at low temperatures of around 500 K. 
+László et al. [ 33 ] found that introducing wall defects through 
+carbon pentagon rings can regulate CNT configuration changes. 
+Cui et al. [ 13 ] studied the interfacial connection behavior and 
+atomic configuration evolution between SWCNTs and metal 
+nanowires through atomic-level simulations, revealing the struc-
+tural evolution patterns between CNTs and different types of 
+nanowire materials, as shown in Fig.  2 D. Among these findings, 
+the hollow tubular structure of CNTs is prone to rapid collapse 
+under load and quickly reconstructs into a wide ribbonlike 
+structure, possibly due to changes in the carbon atom network 
+topology and bonding interactions. 
+Surface adsorption behaviors
+ It should be noted that atomic-scale computational simula-
+tions of CNTs’ surface adsorption properties mainly consider 
+5 mechanisms [ 34 – 36 ]. The first is the local free energy change 
+mechanism, which calculates changes in nonbonded interac-
+tions in CNTs’ local regions under the influence of adsorbate 
+molecules during the adsorption process, affecting local free 
+energy and thus determining overall adsorption behavior. The 
+second is the adsorption site capture mechanism, where specific 
+active sites on the CNT surface can capture and firmly anchor 
+adsorbate molecules, influencing the wall’s adsorption proper-
+ties. The third is the quantum chemical bonding mechanism, 
+where some adsorbate molecules form quantum chemical bonds 
+with CNTs through covalent bonds or bonding interactions, 
+these chemical bonds being crucial in determining CNT adsorp-
+tion mechanisms. The fourth is the adsorbate-induced dielec-
+tric polarization effect, where charge redistribution, dipole 
+moments, and polarization effects occur in the adsorption 
+system, affecting adsorption performance. The fifth is the car-
+bon atom reconstruction effect of the CNTs themselves, where 
+some adsorbate molecules alter the carbon atom bonding net-
+work topology of the CNTs. Previous atomic-scale computa-
+tional simulations have systematically revealed the adsorption 
+performance of CNTs under changing external conditions and 
+intrinsic structures. Compared to single surfactants, mixed 
+ionic surfactants weaken the repulsive interactions between 
+CNTs through charge shielding, thereby promoting their dis-
+persion in water [ 37 ]. Touriño et al. [ 38 ] argued that the mag-
+nitude of electrostatic attraction between alkali metal ions and 
+CNTs determines their adsorption quantity, with simulation 
+results shown in Fig.  3 A. Specifically, Cs+ ions exhibit low 
+adsorption due to weaker electrostatic interactions and higher 
+mobility. 
+ Changes in external conditions such as temperature and elec-
+tric fields, as studied through atomic-scale computational simu-
+lations, have demonstrated the ability to modulate the adsorption 
+characteristics of CNTs; for instance, methanol–water mixtures 
+are difficult to transport through CNT pores, but under electric 
+field driving, the hydrophilicity of CNT surfaces significantly 
+increases [ 39 ]. Zhang et al. [ 40 ] proposed that external electric 
+fields can alter the orientation of molecules adsorbed on the tube 
+walls, enhancing load stability. As the electric field intensity 
+increases, the adsorption of phenolic species on the tube walls 
+increases, and interactions between phenol molecules are 
+strengthened, as shown in Fig.  3 B. Additionally, Han et al. [ 41 ] 
+discovered that external ultrasonic treatment can increase the 
+surface coverage of CNTs and enhance the interaction energy 
+between CNTs and molecules, laying the groundwork for their 
+applications in environmental and energy fields. Furthermore, 
+computational simulation studies reveal that the chirality and 
+structural differences of CNTs lead to variations in adsorption 
+sites and interaction mechanisms, affecting the mode and quan-
+tity of substance adsorption. For instance, most amino acids tend 
+Downloaded from https://spj.science.org on August 18, 2026
+Li et al. 2025 | https://doi.org/10.34133/adi.0094
+5
+to adsorb on chiral and zigzag-edged CNTs [ 42 ]. Dehneshin et al. 
+[ 43 ] discovered that the type and structure of functional groups 
+on CNTs can modulate noncovalent interactions between drug 
+molecules and CNTs, substantially influencing the drug adsorp-
+tion performance of CNTs. Torres et al. [ 44 ] confirmed that the 
+chirality and structural differences of CNTs can alter the distribu-
+tion of adsorption sites, a critical factor determining the adsorp-
+tion capacity of doxorubicin, as shown in Fig.  3 C. Simultaneously, 
+the nonuniform local electronic structure within CNTs leads 
+to different preferential adsorption sites for Ti atoms. This is 
+because carbon atoms on the CNT sidewalls adopt sp 2 hybridiza-
+tion, featuring unsaturated σ electrons, while carbon atoms along 
+the central axis have saturated hybrid orbitals. Consequently, Ti 
+atoms bonding with sidewall carbon atoms can form stronger 
+covalent interactions, release higher binding heat, and achieve 
+more stable doped adsorption structures [ 15 , 45 ].
+ Functionalized CNTs can control the chemical composition 
+of tube ends and walls to optimize interactions with biomac-
+romolecular drugs. Kordzadeh et al. [ 46 ] found that functional-
+ized CNTs can control the chemical composition of tube ends 
+and walls, ensuring optimized interactions between biomacro-
+molecular drugs and CNTs. Chopra et al. [ 47 ] demonstrated 
+that the type of CNT functional groups influences arsenate 
+adsorption performance, with carboxyl-CNTs achieving the 
+highest adsorption quantity due to stronger electrostatic inter-
+actions. Moreover, Zhang et al. [ 48 ] revealed the different inter-
+action mechanisms of electrostatic attraction and van der Waals 
+forces on hydrophilic and hydrophobic surfaces, simultane-
+ously discovering that surfactants can curl around tube walls 
+to form core–shell structures. Furthermore, functional groups 
+can achieve synergistic loading of small molecular drugs through 
+electrostatic interactions, improving the drug-carrying perfor-
+mance of CNTs, as shown in the simulation results in Fig.  3 D 
+[ 49 ]. Furthermore, the internal spacing of CNTs exhibits differ-
+ences in loading capacity and controlled release effects for vari-
+ous small molecular drugs. Taking bilirubin as an example, its 
+self-aggregation is strongest at a 0.4-nm distance, while CNTs 
+can weaken its interaction intensity [ 50 ]. To construct complex 
+CNT devices, research has discovered significant axial space 
+within CNTs, which facilitates the alignment and diffusion of 
+heterogeneous atoms along the axial direction; conversely, the 
+radial direction is constrained by van der Waals forces within 
+the walls, making lateral diffusion of heterogeneous atoms chal-
+lenging [ 51 ]. CNTs also demonstrate varying adsorption affini-
+ties for different types and properties of gases, which can be 
+utilized for gas separation and enrichment. For instance, sulfur 
+dioxide, nitrogen, and their mixed gases exhibit notable com-
+petitive adsorption behaviors on CNTs and graphene surfaces 
+[ 52 ]. Nonlocal continuum medium model results indicate that 
+xenon produces stronger interactions with CNTs, making it 
+the optimal detection substance. This is because xenon atoms 
+possess higher polarizability and dielectric constants, enabling 
+stronger coupling with CNTs, thus achieving higher sensitivity 
+as sensors [ 53 ].
+ Overall, the adsorption performance of CNTs is regulated 
+by multiple comprehensive factors that influence the micro-
+scopic mechanisms of the adsorption process. Atomic-scale 
+computational simulation studies demonstrate that surfactant 
+types, external environmental factors, chirality configurations, 
+and internal structural differences can modify adsorption per-
+formance by affecting adsorption sites, adsorption interac-
+tions, and adsorption stability on CNT surfaces. This provides 
+Fig. 3. (A) Interaction mechanism between metal ions and carboxylate groups on the surface of carbon nanotubes (CNTs) [38]. Reprinted with permission from Computational 
+Condensed Matter. Copyright (2019) Elsevier. (B) An electric field promotes the adsorption behavior of phenol on SWCNTs [40]. Reprinted with permission from Chemical 
+Engineering Journal. Copyright (2019) Elsevier. (C) Complexes of tamoxifen with CNTs on chiral (10,10) CNTs with different quantities of armchair CNTs [44]. Licensed under 
+CC BY 4.0. Copyright (2019) Molecules. (D) Simulated drug delivery performance of CNTs as nanocarriers [49]. Reprinted with permission from Journal of Molecular Liquids. 
+Copyright (2023) Elsevier.
+Downloaded from https://spj.science.org on August 18, 2026
+Li et al. 2025 | https://doi.org/10.34133/adi.0094
+6
+a theoretical foundation for in-depth understanding of CNT 
+adsorption mechanisms and paves the way for their efficient 
+applications in fields such as environmental remediation and 
+energy storage. 
+Mechanical properties
+ The high strength and high rigidity of CNTs primarily origi-
+nate from their unique shell structure. Carbon atoms form σ 
+and π bonds through sp 2 hybridization, constructing a massive 
+quasi-2-dimensional conjugated system, where this unique 
+electron cloud distribution enhances interactions between 
+carbon atoms. Theoretical calculations indicate that SWCNTs 
+can achieve a Young’s modulus of 1 TPa and a tensile strength 
+of up to 100 GPa, with some performance already verified 
+experimentally. These outstanding mechanical properties stem 
+from the advantages of CNTs’ atomic-level microstructure. 
+However, any wall defects can compromise their mechanical 
+performance. Therefore, before device construction, it is nec-
+essary to predict and simulate the performance changes of 
+CNTs under tensile load conditions using atomic modeling, 
+to investigate the mechanisms by which strain regulation, point 
+defects, tube body connections, and functional group modifi-
+cations influence their mechanical and electrical properties. 
+This provides crucial theoretical guidance for effectively con-
+trolling and optimizing CNT performance and expanding 
+their practical applications.
+ Mahboob et al. [ 54 ] systematically investigated the effect of 
+the mechanism of Stone–Wales defects on SWCNT mechanical 
+properties, finding that CNT chirality alters the bonding envi-
+ronment of carbon atoms within graphene walls, thereby 
+influencing overall rigidity; simultaneously, smaller tube diam-
+eters enhance the scattering effect of defects. Stone–Wales 
+defects are structural defects in CNTs, where a 90° rotation of 
+a carbon–carbon bond alters the nanotube’s geometry, modify-
+ing local bond angles and disrupting effective force transmission 
+paths. These defects have more pronounced negative effects on 
+CNTs, accelerating the rate of rigidity reduction as their number 
+increases [ 55 ]. Rafiee and Mahdavi [ 56 ] proposed a continuous 
+medium model to predict the elastic modulus of defective CNTs. 
+Zhou et al. [ 57 ] simulated the structural evolution of curved 
+CNTs under irradiation by constructing different curvature 
+models, discovering that CNTs with a smaller curvature exhibit 
+higher radiation stability. Beyond the inherent excellent proper-
+ties of CNTs, composite materials incorporating CNTs can also 
+demonstrate outstanding characteristics. For instance, introduc-
+ing CNTs into copper nanocomposites can substantially enhance 
+the elastic modulus and yield strength of copper-based compos-
+ites, as shown in Fig.  4 A [ 58 ]. Luo et al. [ 59 ] found that well-
+dispersed and path-aligned CNTs can substantially improve the 
+thermal conductivity of 3-dimensional asphalt/CNT composites, 
+with longer CNTs contributing even more significantly. 
+ For nanoscale heat management and phonon device appli-
+cations, Xu and Buehler. [ 60 ] demonstrated that optimizing 
+molecular structures at interfaces can substantially improve the 
+enormous thermal resistance of CNT junctions, including 
+methods such as enhancing phonon spectrum matching and 
+improving phonon mode coupling. Further, Tian and Guo [ 61 ] 
+simulated the mechanical response of Y-type CNT junctions under 
+tensile load. Results revealed that the presence of 7-membered 
+carbon rings at the junction leads to shear band formation, with 
+Fig. 4. (A) Tensile stress–strain curves of copper and copper reinforced with CNTs of 20.34 Å in diameter [58]. Reprinted with permission from Computational Materials 
+Science. Copyright (2018) Elsevier. (B) Atomic structural evolution of helical CNTs during tensile loading [63]. Reprinted with permission from Diamond and Related Materials. 
+Copyright (2017) Elsevier. (C) Schematic diagram of the stress–strain relations and structural evolution of CNTs under different temperatures, spiral angles, and sizes [65]. 
+Reprinted with permission from Materials Today: Proceedings. Copyright (2020) Elsevier. (D) Analysis of atomic displacements in 2 helical CNTs with different yield strains 
+[67]. Reprinted with permission from The Journal of Physical Chemistry C. Copyright (2021) ACS. (E) Friction shear behaviors of composite materials containing 5, 9, 13, and 
+17 wt% CNTs [68]. Reprinted with permission from Materials Today Communications. Copyright (2023) Elsevier.
+Downloaded from https://spj.science.org on August 18, 2026
+Li et al. 2025 | https://doi.org/10.34133/adi.0094
+7
+these spiral defects effectively dissipating external mechanical 
+energy and improving the overall toughness of CNTs. On the 
+other hand, performance optimization of hydrogenated CNTs 
+can be achieved through wall-internal vacancy defects, based on 
+the mechanism of temperature and tube diameter influence on 
+tensile performance [ 62 ]. Shahini et al. [ 63 ] analyzed the tensile 
+behavior of helical CNTs, finding that Stone–Wales transforma-
+tion is essential for maintaining thermodynamic stability. As 
+temperature increases, mechanical parameters decline, as shown 
+in Fig.  4 B. This is due to the increasingly complex phonon scat-
+tering behavior within CNTs at higher temperatures, with high-
+frequency “breathing mode” phonons contributing significantly 
+to heat conduction. Existing computational results also indicate 
+that chirality affects the microenvironment of carbon atoms 
+within nanotube walls, thereby modulating phonon frequency 
+and mean free path—a crucial mechanism by which chirality 
+influences the thermodynamics of CNTs [ 64 ].
+ Furthermore, Goel et al. [ 65 ] used simulation analysis to 
+elucidate the coupled effects of temperature, helicity, and size 
+on the tensile performance of SWCNTs, providing crucial para-
+metric guidance for optimizing their mechanical properties, 
+as shown in Fig.  4 C. CNT composites filled with ice nano-
+tubes exhibit greater resistance to buckling loads, as spatial 
+constraints suppress local wall collapse through interactions 
+between ice nanotubes and external CNT walls, offering 
+reference for designing carbon-based tubular support mate-
+rials [ 66 ]. It is worth noting that helical CNTs demonstrate 
+enormous application potential in novel nanodevices and 
+energy-absorbing materials due to their unique elasticity and 
+toughness. Multiobjective optimization design achieved an 
+optimal balance of elastic and tensile performance, obtaining 
+exceptional helical CNT structures with stretching deforma-
+tion capabilities up to 400%. Calculations indicate that these 
+optimized helical CNTs can plastically flow through different 
+deformation mechanisms, as shown in Fig.  4 D, highlighting 
+their structural advantages of synergistic elastoplastic enhance-
+ment [ 67 ]. Additionally, Li et al. [ 68 ] revealed the influence 
+laws of CNTs with different contents and lengths on the 
+mechanical and friction properties of butadiene rubber com-
+posites. As the CNT content increases, composite material 
+mechanical properties first increase and then decrease, while 
+the friction coefficient reduces, reaching a balance at 13 wt%, 
+as illustrated in Fig.  4 E. These studies powerfully confirm the 
+critical role of CNTs in enhancing the multifunctional perfor-
+mance of composite materials. 
+Polymer interactions
+ CNTs and polymers primarily interact through physical adsorp-
+tion, chemical bonding, and mechanical anchoring mechanisms. 
+Physical interactions originate from van der Waals forces and π–π 
+stacking effects between the CNT surface and polymer chain seg-
+ments, chemical interactions occur through covalently grafted 
+functional groups reacting with polymers, and mechanical inter-
+actions result from polymer chain segments being trapped or 
+entangled on and within the surface of CNTs [ 69 , 70 ]. These inter-
+actions can effectively transfer loads, enhance the mechanical 
+performance and conductivity of composite materials, regulate 
+their microstructure and network morphology, and demonstrate 
+broad application prospects in fields such as sensors, energy stor-
+age, and biomedical materials.
+ Calculations indicate that the presence of CNTs increases 
+the mechanical anchoring effect between polymers and asphalt, 
+enhances the interface roughness, and forms a more stable 
+network structure in the polymer phase, as shown in Fig.  5 A, 
+thereby strengthening the interfacial bonding between asphalt 
+and polymers [ 71 ]. Moreover, Han et al. [ 72 ] thoroughly inves-
+tigated the impact of different grafting densities on the mechani-
+cal properties of grafted polyethylene, finding that higher grafting 
+densities restrict the oriented arrangement and movement of 
+chain segments due to spatial effects, which is unfavorable for 
+improving the mechanical performance of CNT/polymer com-
+posites. Since excessive crowding causes steric repulsion between 
+polymers and CNTs, reducing device stability, while insufficient 
+adsorption hinders effective polymer coverage, appropriate poly-
+mer molecular packaging density, ordered arrangement, and 
+adsorption amount are necessary conditions for optimizing the 
+self-assembly of polymers on CNT surfaces, as shown in Fig.  5 B 
+[ 73 ]. Zhao et al. [ 74 ] simulated the diffusion behavior of polymer 
+chains of different lengths between SWCNT arrays, revealing that 
+the diffusion coefficient in the CNT gaps decreases following a 
+power-law trend as the polymer chain length increases, resulting 
+from stronger constraints on long-chain polymer movement. By 
+using long-alkyl-chain polymers (such as PF12) to wrap SWCNTs, 
+Gomulya et al. [ 75 ] successfully achieved efficient separation and 
+individualization of semiconducting CNTs with different diam-
+eters (0.8 to 1.4 nm), obtaining high-concentration nanotube 
+dispersions and revealing through MD simulations that long alkyl 
+side chains provide stronger nanotube wall binding and enable 
+multiple wrapping geometries, as shown in Fig.  5 C. 
+ Since CNTs can increase the tortuosity of gas molecule pen-
+etration paths and reduce overall permeability, creating composite 
+structures of CNTs and polymers can effectively enhance the 
+performance of gas separation devices, while assembling them 
+with specific polymers endows the devices with selective perme-
+ability properties [ 76 ]. Furthermore, to expand the application of 
+CNTs in polymer separation and nanodevices, computational 
+results show that moderately increasing the external electric field 
+intensity can improve the transport efficiency of small peptide-like 
+polymers within the nanotubes, while an overly strong electric 
+field would disrupt the stable transport state, as shown in Fig.  5 D 
+[ 77 ]. This is because the single-walled structure is conducive to 
+effective loading of peptide-like polymers and can lower the 
+energy barrier during movement through an external electric 
+field, helping peptide-like polymers to pass through smoothly. 
+Fluidic transport characteristics
+ Based on existing literature and news reports, the primary 
+mechanisms of CNTs’ applications in fluids can be categorized 
+into 4 aspects: altering fluid rheological properties, enhancing 
+heat and mass transfer efficiency, regulating fluid interface mor-
+phology, and achieving direct energy coupling and conversion 
+between fluid motion and nanotube energy. These mechanisms 
+originate from CNTs’ large specific surface area and interfacial 
+effects, ability to provide rapid transmission channels, unique 
+surface chemical properties, and responsiveness to external 
+stimuli. By leveraging these mechanisms, CNTs significantly 
+improve fluid performance, providing crucial references for 
+designing advanced carbon-based fluid devices.
+ Due to the CNT walls’ certain constraints on water structure 
+and movement direction, in CNT-enhanced aqueous media, 
+water molecules outside the tubes diffuse according to Fick’s law, 
+while water molecules constrained within the tubes exhibit non-
+Fickian diffusion behavior [ 78 ], providing a theoretical basis for 
+regulating fluid interface morphology. Fatemi and Foroutan [ 79 ] 
+Downloaded from https://spj.science.org on August 18, 2026
+Li et al. 2025 | https://doi.org/10.34133/adi.0094
+8
+discovered that the interaction between water molecules and 
+CNTs is stronger than that of surfactants, which can inhibit sur-
+factant adsorption on tube walls. However, the volume exclusion 
+and spatial occupation effects of surfactant molecules can accel-
+erate gap formation between CNTs and play a crucial role in 
+promoting dispersion in fluids. Since the outer walls of CNTs 
+provide a smooth flow channel for water molecules and fullerene 
+materials inherently possess salt-repelling properties, the nano-
+channels of fullerene-shell structures coated by CNTs not only 
+demonstrate high water permeation rates but also exhibit sig-
+nificant selective salt ion screening, as shown in Fig.  6 A [ 80 ], 
+providing important references for constructing nanoscale sea-
+water desalination devices. Based on the fine channels provided 
+by CNTs that can alter water and salt flow patterns, moderate 
+spacing can also help reduce fluid bypass phenomena. Shen et al. 
+[ 81 ] used MD simulations to investigate the impact of spacing 
+between array CNTs on membrane desalination fluid effects, 
+finding that optimally designed ordered CNT structures can 
+simultaneously achieve high-flux water molecule penetration 
+and effective salt ion blocking. Additionally, Abbaspour et al. 
+[ 82 ] discovered that introducing specific ionic liquids into CNTs 
+can optimize the balance between water flux and salt retention, 
+providing references for seawater desalination device construc-
+tion, although the comprehensive impacts of charge effects, 
+temperature, and nanotube parameters on salt permeability 
+must be considered. 
+ Svoboda et al. [ 83 ] simulated the structural and motion 
+characteristics of CO2 molecules within SWCNTs in fluid 
+environments, discovering that CO2 is distributed in different 
+layered structures along the axial direction, comprising pure 
+CO2 phases or mixed phases interspersed with water molecules, 
+with structural features changing according to tube diameter, 
+providing important theoretical basis for CNT-based regulation 
+of liquid and gas separation processes. Furthermore, Panahi and 
+Sabour [ 84 ] found that fluorine atom introduction can enhance 
+CNT surface hydrophilicity, reducing water molecule flow resis-
+tance, enabling approximately 1-nm-diameter (8,8) fluorinated 
+CNTs to produce the highest water transport flux, increasing by 
+25% compared to that of untreated CNTs, indicating that nano-
+tube parameter optimization is an effective approach to expand-
+ing fluid transport performance and providing references for 
+designing carbon-based microfluidic devices. Subsequently, to 
+achieve high-speed water treatment and efficient heavy metal 
+removal, Panahi et al. [ 85 ] discovered that compared to original 
+CNTs, fluorinated CNTs not only provide higher water perme-
+ation rates but also demonstrate stronger retention capabilities 
+for Zn2+ heavy metal ions, as shown in Fig.  6 B. Analysts attribute 
+this to fluorine atom introduction increasing wall surface hydro-
+philicity and negative charge, thereby enhancing interactions 
+with water molecules and metal cations.
+ In regulating fluid interface properties, coarser nanotubes 
+with larger internal spaces reduce fluid–wall contact, and con-
+sequently, as the CNT diameter increases, the contact angle 
+decreases, hydrophobicity weakens, and permeation pressure 
+shows a declining trend. Moreover, when transitioning from 
+chiral CNTs to zigzag and armchair configurations, the system’s 
+Fig. 5. (A) Simulation of the mechanical properties of polymer- and carbon-nanotube-modified bitumen composites under different pullout distances [71]. Reprinted with 
+permission from Energy & Fuels. Copyright (2018) ACS. (B) Ordered arrangement mode of polymers on the surface of armchair CNTs [73]. Reprinted with permission from 
+The Journal of Physical Chemistry C. Copyright (2018) ACS. (C) Semiconducting SWCNTs on demand by polymer wrapping [75]. Adapted from Fig. 3(a) of Gomulya et al., 
+licensed under CC BY-NC-SA 2.5 AR (https://creativecommons.org/licenses/by-nc-sa/2.5/ar/). Copyright (2013) Wiley. (D) Transportation process of peptide polymers 
+through SWCNTs and double-walled CNTs under an external electric field [77]. Licensed under CC BY 3.0. Copyright (2021) RSC Advances. SBS, styrene–butadiene–styrene.
+Downloaded from https://spj.science.org on August 18, 2026
+Li et al. 2025 | https://doi.org/10.34133/adi.0094
+9
+contact angle and permeation pressure also slightly decrease 
+[ 86 ]. Bale et al. [ 87 ] revealed the interactions between CNT 
+microstructures and the resulting aggregated phases, providing 
+crucial theoretical guidance for experimentally optimizing high-
+concentration CNT liquid crystal dispersion systems, helping to 
+improve CNT dispersion quality through surface modification 
+or solvent optimization and achieve comprehensive enhance-
+ment of liquid crystal material performance. Additionally, tem-
+perature significantly influences CNTs’ characteristics in fluids; 
+as temperature rises, CNTs’ average potential energy and mean 
+square displacement increase substantially, as shown in Fig.  6 C, 
+indicating weakened interactions between CNTs and liquids and 
+enhanced dispersion state [ 88 ]. Zhang et al. [ 10 ] discovered that 
+while the capillary flow of liquid silicon in CNTs exhibits a clas-
+sical linear behavior, when the CNT diameter is less than 3 nm, 
+tube walls undergo substantial contraction and deformation, 
+causing rapid stagnation of silicon liquid penetration, as shown 
+in Fig.  6 D. This is related to how excessively small diameters 
+restrict effective molecular transport of liquid silicon within the 
+nanochannel. This research demonstrates the decisive role of 
+CNT geometric characteristics on fluid penetration, providing 
+references for designing gate membranes and permeation con-
+trol systems. 
+Conclusion
+ Building on the unique advantages of carbon-based electronics 
+in the post-Moore era, this article reviews the core scientific 
+challenges and recent advancements in CNT technology. It also 
+proposes specific strategies for optimizing future research efforts. 
+Additionally, the article highlights the role of atomic-scale stud-
+ies, supported by theoretical calculations and numerical simu-
+lations, in elucidating CNT nucleation and growth mechanisms, 
+surface adsorption properties, interactions with polymers, and 
+their behavior in fluids.
+ First, atomic-scale computational simulations can clearly 
+reveal the growth dynamics of CNTs, predicting the evolution 
+laws of their structures and properties. This is crucial for under-
+standing the differences between CNT samples obtained through 
+different preparation methods and how to control nanotube 
+structure and composition by optimizing reaction conditions. 
+In recent years, MD simulation methods and first-principles 
+DFT calculations have made substantial progress, enabling mod-
+eling of individual CNTs or their assemblies at the atomic scale 
+and predicting fundamental physical parameters such as elec-
+tronic structure, optical absorption, and carrier transport. These 
+ab initio multiscale models can provide important reference data 
+for experiments.
+ Secondly, atomic-scale computational simulations help unveil 
+the physicochemical principles of CNT stability and degrada-
+tion mechanisms, predicting their long-term stability and safety 
+in complex environments. The constraints of experimental con-
+ditions make it difficult to observe changes in CNTs under 
+extreme conditions, whereas computational simulations can 
+achieve this by establishing various ideal models and introduc-
+ing different degrees of external stimulation. Particularly for 
+Fig. 6. (A) Interaction energy between fullerene and a CNT wall [80]. Reprinted with permission from Applied Surface Science. Copyright (2019) Elsevier. (B) Electrostatic 
+potential distribution map of a fluorinated CNT osmosis system [85]. Reprinted with permission from Journal of Molecular Liquids. Copyright (2019) Elsevier. (C) Positions 
+of CNTs at 373, 700, and 1,000 K [88]. Reprinted with permission from Chemical Physics Letters. Copyright (2019) Elsevier. (D) Permeation simulation of liquid silicon in a 
+2-nm-diameter CNT [10]. Reprinted with permission from Journal of Materials Science & Technology. Copyright (2023) Elsevier. VdW, van der Waals; PCNT, pristine carbon 
+nanotube; FCNT, fluorinated carbon nanotube.
+Downloaded from https://spj.science.org on August 18, 2026
+Li et al. 2025 | https://doi.org/10.34133/adi.0094
+10
+biomedical applications of CNTs, long-term biocompatibility 
+and stability assessments are critical. As a powerful supplement 
+to experimental research, computational simulation can accel-
+erate this process.
+ Finally, ideal computational models can provide quantitative 
+predictions of CNT performance during specific processing and 
+device fabrication by accurately describing the impacts of inter-
+face effects, defect density, and assembly structures. This enables 
+the design of more precise and targeted subsequent treatments, 
+thereby optimizing CNT material performance in actual devices 
+to achieve the desired comprehensive properties, including 
+mechanical stability, electrical conductivity, optical absorption, 
+and chemical stability. For instance, computational results indi-
+cate that Stone–Wales-type structural defects can disrupt cova-
+lent bonds between carbon atoms, reducing CNTs’ rigidity; while 
+temperature and tube diameter parameters influence CNTs’ 
+performance by affecting phonon transmission and scattering 
+processes, subsequently impacting the tensile strength of hydro-
+genated CNTs. Moreover, computational simulations reveal that 
+helical CNTs can achieve axial stretching deformation of up 
+to 400% through reversible plastic flow. These computational 
+results provide crucial support for optimizing the multiobjective 
+performance of CNT materials and advancing their industrial-
+scale application and commercialization processes. 
+Prospects
+ In the future, it is recommended to strengthen the effective 
+docking between methods, material preparation, and device 
+characterization testing in atomic-scale computational simula-
+tions of CNT materials and devices. This initiative will establish 
+a standardized and modular CNT computational simulation 
+system, enhancing the synergistic efficiency across different 
+methodological levels and providing high-quality data support 
+for CNT theoretical mechanism research. Simultaneously, 
+efforts should be dedicated to developing new computational 
+models that consider the quantum effects of CNTs, aiming to 
+predict CNTs’ formation dynamics and stability, which is cru-
+cial for achieving a deep understanding of their microscopic 
+mechanisms.
+ Secondly, it is necessary to establish a new optimization 
+model for CNT processes guided by atomic-scale computational 
+simulations to break through bottleneck issues in industrial pro-
+duction, thereby promoting large-scale applications of CNTs in 
+information, energy, biomedicine, and other fields. For instance, 
+computational simulations can be used to predict optimal reaction 
+temperatures, pressure conditions, and selection of different cata-
+lysts, which will substantially shorten the exploration time on the 
+path to industrialization. Moreover, strengthening the organic 
+combination of instrumentation, detection technologies, and 
+theoretical calculations can make the parameterization of physi-
+cal models more precise and simulation predictions more reli-
+able, thus substantially improving the efficiency of CNT design, 
+preparation, characterization, and application.
+ Finally, consideration should be given to implementing deep 
+industry–academia–research collaboration to construct an 
+autonomous and controllable core technology system for CNTs. 
+This will powerfully promote the development of carbon-based 
+optoelectronics industries in our country. By strengthening the 
+positive interaction between fundamental theories and appli-
+cation needs, we can meet the requirements of achieving 
+major breakthroughs in frontier fields such as carbon-based 
+nanoelectronics, thereby advancing the progress and develop-
+ment of related industries. This requires joint efforts from 
+enterprises, universities, and research institutions, focusing on 
+talent cultivation, infrastructure construction, and achievement 
+transformation from multiple aspects, with the aim of achiev-
+ing systematic progress. 
+Acknowledgments
+ Funding: No funding was received for this work.
+ Author contributions: Y.L. conceptualized and designed the 
+research study, led comprehensive data simulations, performed 
+in-depth analytical work, critically contributed to result inter-
+pretation, and drafted the initial manuscript. Zhe Zhang con-
+ducted supplementary literature review to enrich the discussion 
+and contributed to manuscript preparation and refinement. 
+X.P. analyzed simulation results, provided critical feedback, and 
+assisted with manuscript revisions. Q.S. conducted supplemen-
+tary literature review to enrich the discussion. S.Z. analyzed 
+critical results and participated in manuscript revision. H.S. 
+provided methodological expertise and discussed results. D.W. 
+supported the study design and revised the manuscript. D.J. 
+contributed to study design and revised the manuscript. Zichen 
+Zhang provided strategic leadership, oversaw project design 
+and implementation, secured research funding, and offered 
+critical guidance throughout all research phases.
+ Competing interests:﻿ The authors declare that they have no 
+competing interests. 
+References
+	 1.	 Cao W, Bu H, Vinet M, Cao M, Takagi S, Hwang S, Ghani T, 
+Banerjee K. The future transistors. Nature. 2023;620(7974):501–515.
+	 2.	 Franklin AD, Hersam MC, Wong H-SP. Carbon nanotube 
+transistors: Making electronics from molecules. Science. 
+2022;378(6621):726–732.
+	 3.	 Iijima S. Helical microtubules of graphitic carbon. Nature. 
+1991;354(6348):56–58.
+	 4.	 Iijima S, Ichihashi T. Single-shell carbon nanotubes of 1-nm 
+diameter. Nature. 1993;363(6430):603–605.
+	 5.	 Bethune DS, Kiang CH, De Vries MS, Gorman G, Savoy R,  
+Vazquez J, Beyers R. Cobalt-catalysed growth of carbon 
+nanotubes with single-atomic-layer walls. Nature. 
+1993;363(6430):605–607.
+	 6.	 Matsunaga R, Matsuda K, Kanemitsu Y. Evidence for dark 
+excitons in a single carbon nanotube due to the Aharonov-
+Bohm effect. Phys Rev Lett. 2008;101(14):Article 147404.
+	 7.	 Perfetto E, González J, Guinea F, Bellucci S, Onorato P. 
+Quantum Hall effect in carbon nanotubes and curved 
+graphene strips. Phys Rev B. 2007;76(12):Article 125430.
+	 8.	 Postma HW, Teepen T, Yao Z, Grifoni M, Dekker C. Carbon 
+nanotube single-electron transistors at room temperature. 
+Science. 2001;293(5527):76–79.
+	 9.	 Yu Y, Zhao Y, Li S, Zhao C, Liu W, Wang S, Ding F, Zhang J.  
+Determine the complete configuration of single-walled 
+carbon nanotubes by one photograph of transmission electron 
+microscopy. Adv Sci. 2023;10(15):2206403.
+	10.	 Zhang K, Zhao R, Yang Y, Yin L, Tang S. Capillary infiltration 
+of liquid silicon in carbon nanotubes: A molecular dynamics 
+simulation. J Mater Sci Technol. 2023;144:219–223.
+	11.	 Setaro A, Adeli M, Glaeske M, Przyrembel D, Bisswanger T, 
+Gordeev G, Maschietto F, Faghani A, Paulus B, Weinelt M, et al.  
+Downloaded from https://spj.science.org on August 18, 2026
+Li et al. 2025 | https://doi.org/10.34133/adi.0094
+11
+Preserving π-conjugation in covalently functionalized carbon 
+nanotubes for optoelectronic applications. Nat Commun. 
+2017;8(1):Article 14281.
+	12.	 Wu Y, Zhao X, Shang Y, Chang S, Dai L, Cao A. Application-
+driven carbon nanotube functional materials. ACS Nano. 
+2021;15(5):7946–7974.
+	13.	 Cui J, Ren X, Mei H, Wang X, Zhang J, Fan Z, Wang W, 
+Tohmyoh H, Mei X. Molecular dynamics simulation study on 
+the interfacial contact behavior between single-walled carbon 
+nanotubes and nanowires. Appl Surf Sci. 2020;512:Article 145696.
+	14.	 Rao R, Pint CL, Islam AE, Weatherup RS, Hofmann S, 
+Meshot ER, Wu F, Zhou C, Dee N, Amama PB, et al. Carbon 
+nanotubes and related nanomaterials: Critical advances and 
+challenges for synthesis toward mainstream commercial 
+applications. ACS Nano. 2018;12(12):11756–11784.
+	15.	 Li S, Xiao X, Hu J, Dong M, Zhang Y, Xu R, Wang X, Islam J.  
+Recent advances of carbon-based flexible strain sensors in 
+physiological signal monitoring. ACS Appl Electron Mater. 
+2020;2(8):2282–2300.
+	16.	 Raty JY, Gygi F, Galli G. Growth of carbon nanotubes 
+on metal nanoparticles: A microscopic mechanism from 
+ab initio molecular dynamics simulations. Phys Rev Lett. 
+2005;95(9):Article 096103.
+	17.	 Gorshunov BP, Zhukova ES, Starovatykh JS, Belyanchikov MA, 
+Grebenko AK, Bubis AV, Tsebro VI, Tonkikh AA, Rybkovskiy DV,  
+Nasibulin AG, et al. Terahertz spectroscopy of charge transport 
+in films of pristine and doped single-wall carbon nanotubes. 
+Carbon. 2018;126:544–551.
+	18.	 Zhang X, Gärisch F, Chen Z, Hu Y, Wang Z, Wang Y, Xie L, 
+Chen J, Li J, Barth JV, et al. Self-assembly and photoinduced 
+fabrication of conductive nanographene wires on boron 
+nitride. Nat Commun. 2022;13(1):442.
+	19.	 Mei H, Cui J, He X, Lu Y, Sun X, Xu K, Mei X. Interfacial 
+behavior and atomic structures of femtosecond laser self-
+limiting covalent joining carbon nanotubes. J Phys Chem C. 
+2022;126(31):13388–13398.
+	20.	 Takakura A, Beppu K, Nishihara T, Fukui A, Kozeki T, 
+Namazu T, Miyauchi Y, Itami K. Strength of carbon nanotubes 
+depends on their chemical structures. Nat Commun. 
+2019;10(1):3040.
+	21.	 Blackburn JL, Ferguson AJ, Cho C, Grunlan JC. Carbon-
+nanotube-based thermoelectric materials and devices. Adv 
+Mater. 2018;30(11):1704386.
+	22.	 Khalilov U, Bogaerts A, Neyts EC. Atomic scale simulation of 
+carbon nanotube nucleation from hydrocarbon precursors. 
+Nat Commun. 2015;6(1):10306.
+	23.	 Zhang J, Cui J, Mei H, Wei F, He X, Mei X. A programmable 
+multiscale assembly strategy of carbon nanotubes for 
+honeycomb-like networks. Carbon. 2022;198:110–118.
+	24.	 Monajjemi M, Falahati M, Mollaamin F. Computational 
+investigation on alcohol nanosensors in combination with 
+carbon nanotube: A Monte Carlo and ab initio simulation. 
+Ionics. 2012;19(1):155–164.
+	25.	 Hu ZL, Mårtensson G, Murugesan M, Guo X, Liu J. Molecular 
+dynamics simulation of inertial trapping-induced atomic scale 
+mass transport inside single walled carbon nanotubes. Appl 
+Phys Lett. 2013;102(8):Article 083108.
+	26.	 Skariyachan S, Gopal D, Deshpande D, Joshi A, Uttarkar A, 
+Niranjan V. Carbon fullerene and nanotube are probable 
+binders to multiple targets of SARS-CoV-2: Insights from 
+computational modeling and molecular dynamic simulation 
+studies. Infect Genet Evol. 2021;96:Article 105155.
+	27.	 Meng K, Li X, Niu Y, Zhang C, Yu X, Rong J, Hou H, Chen H. 
+Computational simulation-driven discovery of novel zeolite-
+like carbon materials as seawater desalination membranes. 
+Phys Chem Chem Phys. 2023;25(25):16908–16920.
+	28.	 Sobajima A, Okihara T, Moriyama S, Nishimura N, Osawa T,  
+Miyamae K, Haniu H, Aoki K, Tanaka M, Usui Y, et al. 
+Multiwall carbon nanotube composites as artificial joint 
+materials. ACS Biomater Sci Eng. 2020;6(12):7032–7040.
+	29.	 Hisama K, Yoshikawa R, Matsuo T, Noguchi T, Kawasuzuki T,  
+Chiashi S, Maruyama S. Growth analysis of single-
+walled carbon nanotubes based on interatomic potentials 
+by molecular dynamics simulation. J Phys Chem C. 
+2018;122(17):9648–9653.
+	30.	 Dias FS, Machado WS. The effects of computational time 
+parameter in the thermal conductivity of single-walled carbon 
+nanotubes by molecular dynamics simulation. Computat 
+Condens Matter. 2018;15:21–24.
+	31.	 Neyts EC, Van Duin AC, Bogaerts A. Changing chirality 
+during single-walled carbon nanotube growth: A reactive 
+molecular dynamics/Monte Carlo study. J Am Chem Soc. 
+2011;133(43):17225–17231.
+	32.	 Shariat M, Hosseini SI, Shokri B, Neyts EC. Plasma enhanced 
+growth of single walled carbon nanotubes at low temperature: 
+A reactive molecular dynamics simulation. Carbon. 
+2013;65:269–276.
+	33.	 László I, Gyimesi B, Koltai J, Kürti J. Molecular dynamics 
+simulation of carbon structures inside small diameter 
+carbon nanotubes. Phys Status Solidi B. 2017;254(11): 
+Article 1700206.
+	34.	 Bati AS, Yu L, Batmunkh M, Shapter JG. Recent advances in 
+applications of sorted single-walled carbon nanotubes. Adv 
+Funct Mater. 2019;29(30):Article 1902273.
+	35.	 Momeni K, Ji Y, Wang Y, Paul S, Neshani S, Yilmaz DE, 
+Shin YK, Zhang D, Jiang JW, Park HS, et al. Multiscale 
+computational understanding and growth of 2D materials: A 
+review. npj Comput Mater. 2020;6(1):Article 22.
+	36.	 Fish J, Wagner GJ, Keten S. Mesoscopic and multiscale 
+modelling in materials. Nat Mater. 2021;20(6):774–786.
+	37.	 Sohrabi B, Poorgholami-Bejarpasi N, Nayeri N. Dispersion 
+of carbon nanotubes using mixed surfactants: Experimental 
+and molecular dynamics simulation studies. J Phys Chem B. 
+2014;118(11):3094–3103.
+	38.	 Touriño IL, Barrrios-Bermúdez N, Cerpa-Naranjo A, 
+Rojas-Cervantes ML. Molecular dynamics simulation of 
+the adsorption of alkali metal cations on carbon nanotubes 
+surfaces. Computat Condens Matter. 2019;18:Article e00357.
+	39.	 Gao WX, Wang HL, Li SM. Molecular dynamics simulation 
+study of structural and transport properties of methanol-
+water mixture in carbon nanotubes. Acta Phys -Chim Sin. 
+2014;30(9):1625–1633.
+	40.	 Zhang Q, Han Y, Wu L. Influence of electrostatic field on the 
+adsorption of phenol on single-walled carbon nanotubes: 
+A study by molecular dynamics simulation. Chem Eng J. 
+2019;363:278–284.
+	41.	 Han Y, Wang N, Guo X, Jiao T, Ding H. Influence of ultrasound 
+on the adsorption of single-walled carbon nanotubes to phenol: 
+A study by molecular dynamics simulation and experiment. 
+Chem Eng J. 2022;427:Article 131819.
+	42.	 Az’hari S, Ghayeb Y. Effect of chirality, length and diameter 
+of carbon nanotubes on the adsorption of 20 amino acids: 
+A molecular dynamics simulation study. Mol Simul. 
+2013;40(5):392–398.
+Downloaded from https://spj.science.org on August 18, 2026
+Li et al. 2025 | https://doi.org/10.34133/adi.0094
+12
+	43.	 Dehneshin N, Raissi H, Hasanzade Z, Farzad F. Using 
+molecular dynamics simulation to explore the binding of the 
+three potent anticancer drugs sorafenib, streptozotocin, and 
+sunitinib to functionalized carbon nanotubes. J Mol Model. 
+2019;25(6):159.
+	44.	 Torres C, Villarroel I, Rozas R, Contreras L. Carbon nanotubes 
+having haeckelite defects as potential drug carriers. Molecules. 
+2019;24(23):4281.
+	45.	 Dadgar A, Maleki A, Mahdavian L, Khazali F. Computational 
+and structural study of titanium/carbon nanotube 
+nanocomposite. Diam Relat Mater. 2022;126:Article 109055.
+	46.	 Kordzadeh A, Ramazani SA, Mashayekhan S. Adsorption and 
+encapsulation of melittin on covalently functionalized carbon 
+nanotubes; a molecular dynamics simulation study. Comput 
+Biol Med. 2023;166:Article 107393.
+	47.	 Chopra M, Choudhury N. Adsorption of uranyl ions from 
+its aqueous solution by functionalized carbon nanotubes: 
+A molecular dynamics simulation study. J Mol Liq. 
+2019;294:Article 111569.
+	48.	 Zhang J, Cui J, Cheng Y, Wang W, He X, Mei X. A molecular 
+dynamics study on self-assembly of single-walled carbon 
+nanotubes: From molecular morphology and binding energy. 
+Adv Mater Interfaces. 2019;6(19):1900983.
+	49.	 Begum MY. Co-loading of doxorubicin and gemcitabine 
+on folic acid functionalized carbon nanotubes; a molecular 
+dynamics simulation study. J Mol Liq. 2023;384: 
+Article 122244.
+	50.	 Moghtaderi N, Bozorgmehr MR, Morsali A. The study of 
+self-aggregation behavior of the bilirubin molecules in 
+the presence and absence of carbon nanotubes: Molecular 
+dynamics simulation approach. J Mol Liq. 2015;208: 
+342–346.
+	51.	 Cui J, Yang L, Zhou L, Wang Y. Nanoscale soldering of axially 
+positioned single-walled carbon nanotubes: A molecular 
+dynamics simulation study. ACS Appl Mater Interfaces. 
+2014;6(3):2044–2050.
+	52.	 Kühl FG, Kazdal TJ, Lang S, Hampe MJ. Adsorption of sulfur 
+dioxide and mixtures with nitrogen at carbon nanotubes and 
+graphene: Molecular dynamics simulation and gravimetric 
+adsorption experiments. Adsorption. 2017;23(2–3):293–301.
+	53.	 Ali-Akbari HR, Shaat M, Abdelkefi A. Bridged single-walled 
+carbon nanotube-based atomic-scale mass sensors. Appl Phys 
+A. 2016;122(8):762.
+	54.	 Mahboob M, Islam MZ, Lowe RL, Bechtel SE. Molecular 
+dynamics and atomistic finite element simulation studies 
+of the effect of Stone-Wales defects on the mechanical 
+properties of carbon nanotubes. Nanosci Nanotechnol Lett. 
+2013;5(9):941–951.
+	55.	 Sharma S, Chandra R, Kumar P, Kumar N. Effect of Stone–
+Wales and vacancy defects on elastic moduli of carbon 
+nanotubes and their composites using molecular dynamics 
+simulation. Comput Mater Sci. 2014;86:1–8.
+	56.	 Rafiee R, Mahdavi M. Molecular dynamics simulation of 
+defected carbon nanotubes. Proc Inst Mech Eng L J Mater Des 
+Appl. 2015;230(2):654–662.
+	57.	 Zhou B, Zhang W, Gong WB, Wang S, Ren CL, Wang CB, 
+Zhu ZY, Huai P. Molecular dynamics simulation of damage to 
+coiled carbon nanotubes under C ion irradiation. Chin Phys 
+Lett. 2013;30(11):Article 113402.
+	58.	 Yan Y, Lei Y, Liu S. Tensile responses of carbon nanotubes-
+reinforced copper nanocomposites: Molecular dynamics 
+simulation. Comput Mater Sci. 2018;151:273–277.
+	59.	 Luo L, Liu P, Oeser M. A molecular dynamics simulation 
+study on enhancement of thermal conductivity of bitumen 
+by introduction of carbon nanotubes. Constr Build Mater. 
+2022;353:Article 129166.
+	60.	 Xu Z, Buehler MJ. Nanoengineering heat transfer performance 
+at carbon nanotube interfaces. ACS Nano. 2009;3(9):2767–2775.
+	61.	 Tian L, Guo X. Molecular dynamics simulation on the failure 
+mechanism of Y-junction single-walled carbon nanotubes. 
+Comput Mater Sci. 2013;79:362–367.
+	62.	 Vijayaraghavan V, Dethan JFN, Garg A. Tensile loading 
+characteristics of hydrogen stored carbon nanotubes in PEM 
+fuel cell operating conditions using molecular dynamics 
+simulation. Mol Simul. 2018;44(9):736–742.
+	63.	 Shahini E, Karimi TK, Karimi TA. An investigation on tensile 
+properties of coiled carbon nanotubes using molecular 
+dynamics simulation. Diam Relat Mater. 2017;74:154–163.
+	64.	 Saha S, Talukdar K. Molecular dynamics simulation study of 
+thermal conductivities for twisted and untwisted single-walled 
+carbon nanotubes. Rev Adv Mater Sci. 2016;45:36–41.
+	65.	 Goel M, Harsha SP, Singh S, Sahani AK. Analysis of 
+temperature, helicity and size effect on the mechanical 
+properties of carbon nanotubes using molecular dynamics 
+simulation. Mater Today Proc. 2020;26:897–904.
+	66.	 Ajori S, Ameri A, Ansari R. On the mechanical stability 
+and buckling analysis of carbon nanotubes filled with ice 
+nanotubes in the aqueous environment: A molecular dynamics 
+simulation approach. J Mol Graph Model. 2019;89:74–81.
+	67.	 Shahini E, Rangriz F, Karimi Taheri A, Abdi-Jalebi M. 
+Optimizing structural and mechanical properties of coiled 
+carbon nanotubes with NSGA-II and reactive molecular 
+dynamics simulation. J Phys Chem C. 2021;125(11): 
+6237–6248.
+	68.	 Li C, Liu Z, Huo Y, Li F, Tang L. Molecular dynamics 
+simulation of mechanical and tribological properties of nitrile 
+butadiene rubber with different length and content carbon 
+nanotubes. Mater Today Commun. 2023;36:Article 106693.
+	69.	 Liu F, Chen X, Xi M, Wei N, Bai L, Peng L, Cao Y, Liang X. 
+Comparative study of the extraction selectivity of PFO-BPy 
+and PCz for small to large diameter single-walled carbon 
+nanotubes. Nano Res. 2022;15(9):8479–8485.
+	70.	 Yang F, Wang M, Zhang D, Yang J, Zheng M, Li Y. Chirality 
+pure carbon nanotubes: Growth, sorting, and characterization. 
+Chem Rev. 2020;120(5):2693–2758.
+	71.	 Wang P, Zhai F, Dong ZJ, Wang LZ, Liao JP, Li GR. 
+Micromorphology of asphalt modified by polymer and carbon 
+nanotubes through molecular dynamics simulation and 
+experiments: Role of strengthened interfacial interactions. 
+Energy Fuel. 2018;32(2):1179–1187.
+	72.	 Han Z, Dong Y, Tan Z, Ma J, Yu P. Study on the crystallization 
+behaviour of polyethylene grafted onto carbon nanotubes 
+using molecular dynamics simulation. Mol Simul. 
+2020;46(17):1390–1397.
+	73.	 Wu Q-Y, Tian W-D, Ma Y-Q. Nanopatterns of phospholipid 
+assemblies on carbon nanotubes: A molecular dynamics 
+simulation study. J Phys Chem C. 2018;122(13):7455–7463.
+	74.	 Zhao XT, Yang H, Sheng YZ, Li JY, Sun M. Molecular 
+dynamics simulation on the effect of the distance between 
+SWCNTs for short polymers diffusion among single wall 
+carbon nanotubes. Comput Mater Sci. 2014;95:446–450.
+	75.	 Gomulya W, Diaz Costanzo G, Carvalho EJ, Bisri SZ, 
+Derenskyi V, Fritsch M, Fröhlich N, Allard S, Gordiichuk P, 
+Herrmann A, et al. Semiconducting single-walled carbon 
+Downloaded from https://spj.science.org on August 18, 2026
+Li et al. 2025 | https://doi.org/10.34133/adi.0094
+13
+nanotubes on demand by polymer wrapping. Adv Mater. 
+2013;25(21):2948–2956.
+	76.	 Khalilzadeh Z, Abbaspour M, Zonoz FM. CO2/CH4 gas 
+separation by polyoxometalate ionic liquid confined in carbon 
+nanotubes using molecular dynamics simulation. Ind Eng 
+Chem Res. 2023;62(36):14548–14556.
+	77.	 Li W, Cheng S, Wang B, Mao Z, Zhang J, Zhang Y, Liu QH. 
+The transport of a charged peptide through carbon nanotubes 
+under an external electric field: A molecular dynamics 
+simulation. RSC Adv. 2021;11(38):23589–23596.
+	78.	 Touriño IL, Naranjo AC, Negri V, Cerdán S, Ballesteros P. Coarse-
+grained molecular dynamics simulation of water diffusion in the 
+presence of carbon nanotubes. J Mol Graph Model. 2015;62:69–73.
+	79.	 Fatemi SM, Foroutan M. Study of dispersion of carbon 
+nanotubes by Triton X-100 surfactant using molecular 
+dynamics simulation. J Iran Chem Soc. 2015;12(11):1905–1913.
+	80.	 Foroutan M, Naeini VF, Ebrahimi M. Carbon nanotubes 
+encapsulating fullerene as water nano-channels with 
+distinctive selectivity: Molecular dynamics simulation. Appl 
+Surf Sci. 2019;489:198–209.
+	81.	 Shen JW, Kong Z, Zhang L, Liang L. Controlled interval of aligned 
+carbon nanotubes arrays for water desalination: A molecular 
+dynamics simulation study. Desalination. 2016;395:28–32.
+	82.	 Abbaspour M, Namayandeh JM, Akbarzadeh H. Molecular 
+dynamics simulation of desalination process using 
+polyoxometalate ionic liquid confined in carbon nanotubes.  
+J Mol Liq. 2023;384:Article 122310.
+	83.	 Svoboda M, Brennan JK, Lísal M. Molecular dynamics 
+simulation of carbon dioxide in single-walled carbon 
+nanotubes in the presence of water: Structure and diffusion 
+studies. Mol Phys. 2015;113(9–10):1124–1136.
+	84.	 Panahi A, Sabour MH. Electrokinetics desalination of water 
+using fluorinated carbon nanotubes embedded in silicon 
+membrane: Insights from molecular dynamics simulation. 
+Chem Eng Sci. 2017;173:60–73.
+	85.	 Panahi A, Shomali A, Sabour MH, Ghafar-Zadeh E. Molecular 
+dynamics simulation of electric field driven water and heavy 
+metals transport through fluorinated carbon nanotubes. J Mol 
+Liq. 2019;278:658–671.
+	86.	 Ganjiani SH, Hossein NA. Molecular dynamics simulation 
+of a nanofluidic energy absorption system: Effects of the 
+chiral vector of carbon nanotubes. Phys Chem Chem Phys. 
+2018;20(7):5140–5148.
+	87.	 Bale S, Liyana-Arachchi TP, Hung FR. Molecular dynamics 
+simulation of single-walled carbon nanotubes inside liquid 
+crystals. Mol Simul. 2016;42(15):1242–1248.
+	88.	 Liu Z, Ma L, Tang Y, He Y, Jiang Y, Xu J, Chen H. 
+Molecular dynamics simulation of thermal excitation-
+induced dispersion of carbon nanotubes. Chem Phys Lett. 
+2019;722:104–109.
+Downloaded from https://spj.science.org on August 18, 2026
+Progress in Atomic-Scale Computational Simulations for Carbon Nanotube
+Materials and Devices
+Yuhang Li, Zhe Zhang, Xurui Peng, Qi Song, Siwei Zhang, Haiyan Shi, Donghai Wu, Dongwei Jiang, and Zichen Zhang
+Citation: Li Y, Zhang Z, Peng X, Song Q, Zhang S, Shi H, Wu D, Jiang D, Zhang Z. Progress in Atomic-Scale
+Computational Simulations for Carbon Nanotube Materials and Devices. Adv Devices Instrum. 2025;6:0094.  DOI: 10.34133/
+adi.0094
+Carbon nanotubes (CNTs), as low-dimensional quantum materials, exhibit a unique structure where atoms are
+constrained along the axial dimension, granting them exceptional mechanical, electrical, and thermal properties.
+CNTs are widely regarded as promising candidates for next-generation microelectronics, composite materials, and
+various other applications. However, practical CNT preparation often results in inconsistent morphology and property
+distribution, with variations in tube diameter, spatial symmetry, and defect types, which severely limit the controllability
+and scalability of CNT assembly processes. In contrast to experimental characterization, atomic-scale computational
+simulations provide an efficient and accurate means of analyzing the migration of electronic states and the evolution
+of band structures in CNTs. These simulations can reveal the microscopic mechanisms governing CNT materials and
+devices, assess the impact of impurities and structural defects on CNT properties, predict mechanical and thermal
+transport behaviors in complex environments, and offer theoretical insights into interface and composite material
+interactions. This paper reviews recent atomic-scale computational studies on CNT nucleation and growth mechanisms,
+surface adsorption, mechanical properties, polymer interactions, and fluidic transport characteristics. These simulations
+provide valuable insights into the mass and energy transfer processes involved in CNT synthesis, micro–nano
+manufacturing, and assembly. The computational studies lay a strong theoretical foundation for optimizing CNT
+synthesis methods, improving device performance, and guiding the industrial-scale application and commercialization of
+carbon-based nanoelectronics technologies.
+Image
+View the article online
+https://spj.science.org/doi/10.34133/adi.0094
+Use of this article is subject to the Terms of service
+Advanced Devices & Instrumentation (ISSN 2767-9713) is published by the American Association for the Advancement of Science. 1200
+New York Avenue NW, Washington, DC 20005. 
+Copyright © 2025 Yuhang Li et al.
+Exclusive licensee Beijing Institute of Aerospace Control Devices. No claim to original U.S. Government Works. Distributed under a Creative
+Commons Attribution License (CC BY 4.0).
+Downloaded from https://spj.science.org on August 18, 2026

@@ -1,0 +1,1229 @@
+===== PDF PAGE 1 =====
+Xie et al. Light: Science & Applications          (2025) 14:172 www.nature.com/lsa
+https://doi.org/10.1038/s41377-025-01821-1
+ARTICLE Open Access
+A 3.584 Tbps coherent receiver chip on InP-LiNbO3
+wafer-level integration platform
+Xiaojun Xie1✉,C h a oW e i1,X i n g c h e nH e1, Yake Chen1, Chenghao Wang1,J i h u iS u n1,L i nJ i a n g1,J i aY e1, Xihua Zou1,
+Wei Pan1 and Lianshan Yan1✉
+Abstract
+The rapid advancement of the thin- ﬁlm lithium niobate (LiNbO 3) platform has established it as a premier choice for
+high-performance photonics integrated circuits. However, the scalability and cost-ef ﬁciency of this platform are
+hindered by the reliance on chip-level fabrication and integration for passive and active components, necessitating a
+robust wafer-level LiNbO 3 heterogeneous integration platform. Despite its critical role in enabling ultrahigh-speed
+optical interconnects, as well as optical mmWave/THz sensing and communication, the realization of ultrahigh-speed
+photodiodes and optical coherent receivers on the LiNbO ₃ platform remains an unresolved challenge. This is primarily
+due to the challenges associated with the large-scale integration of direct-bandgap materials. To address these
+challenges, we have developed a scalable, high-speed InP-LiNbO ₃ wafer-level heterogeneous integration platform.
+This platform facilitates the fabrication of ultrahigh-speed photodiodes with a bandwidth of 140 GHz, capable of
+receiving high-quality 100-Gbaud pulse amplitude modulation (PAM4) signals. Moreover, we demonstrate a seven-
+channel, single-polarization I –Q coherent receiver chip with an aggregate receiving capacity of 3.584 Tbit s -1. This
+coherent receiver exhibits a balanced detection bandwidth of 60 GHz and a common mode rejection ratio (CMRR)
+exceeding 20 dB. It achieves receiving capacities of 600 Gbit s -1 λ-1 with a 100-Gbaud 64-QAM signal and 512 Gbit s -1 λ-1
+with a 128-Gbaud 16-QAM signal. Furthermore, energy consumption as low as 9.6 fJ bit -1 and 13.5 fJ bit -1 is achieved
+for 200 Gbit s -1 and 400 Gbit s -1 capacities, respectively. Our work provides a viable pathway toward enabling Pbps
+hyperscale data center interconnects, as well as optical mmWave/THz sensing and communication.
+Introduction
+The rapid development of cloud-based arti ﬁcial intelli-
+gence (AI) services is driving data traf ﬁc in hyperscale
+data center clusters to the Pbps scale 1. This surge in data
+trafﬁc has created a strong demand for ultra-large capa-
+city solutions. High-speed interconnects within a
+hyperscale data center are essential for optimal system
+performance. However, traditional electrical inter-
+connects are constrained by physical limitations, which
+restrict their bandwidth, power ef ﬁciency, and latency in
+hyperscale systems 2. Integrated photonic interconnects
+present a promising alternative, offering higher
+bandwidth, lower latency, and improved energy ef ﬁ-
+ciency3. The performance of electrical-optical (E-O) and
+optical-electrical (O-E) conversions is critical for inte-
+grated photonic interconnects. A 300 Gbaud E-O and
+O-E interface with an analog bandwidth of >150 GHz in
+coherent transceivers is required to meet the require-
+ments of multiple Tbps and Pbps per lane optical inter-
+connect4. In addition to the hyperscale AI clusters, the
+ongoing advancements in 6G communication research
+are driving a signi ﬁcant shift toward higher frequency
+ranges, including the millimeter-wave (mmWave) and
+terahertz (THz) bands 5. This transition is driven by the
+spectrum congestion in lower frequency ranges and the
+vast contiguous bandwidth available in the mmWave and
+THz regimes, which is essential to meet the escalating
+demands for ultra-high data rates and low-latency com-
+munication in next-generation networks. Photonics
+technology offers signi ﬁcant advantages for mmWave and
+© The Author(s) 2025
+Open AccessThis article is licensed under a Creative Commons Attribution 4.0 International License, which permits use, sharing, adaptation, distribution andreproduction
+in any medium or format, as long as you give appropriate credit to the original author(s) and the source, provide a link to the Creative Commons licence,and indicate if
+changes were made. The images or other third party material in this article are included in the article’s Creative Commons licence, unless indicated otherwise in a credit line to the material. If
+material is not included in the article’s Creative Commons licence and your intended use is not permitted by statutory regulation or exceeds the permitted use, you will need to obtain
+permission directly from the copyright holder. To view a copy of this licence, visithttp://creativecommons.org/licenses/by/4.0/.
+Correspondence: Xiaojun Xie ( xxie@swjtu.edu.cn)o r
+Lianshan Yan ( lsyan@home.swjtu.edu.cn)
+1Key Laboratory of Photonic-Electronic Integration and Communication-
+Sensing Convergence, School of Information Science and Technology,
+Southwest Jiaotong University, 611756 Chengdu, China
+These authors contributed equally: Xiaojun Xie, Chao Wei.
+1234567890():,;1234567890():,;
+1234567890():,;
+1234567890():,;
+
+===== PDF PAGE 2 =====
+THz sensing and communication systems, including large
+modulation bandwidth, low-noise mmWave/THz signal
+generation, and true time delay capabilities 6. Figure 1
+illustrates the applications and system architecture of
+optical interconnects and optical mmWave/THz sensing
+and communication.
+However, the typical bandwidths of EO modulation and
+OE detection on photonics integration platforms,
+including silicon on insulator (SOI) 7–9, silicon nitride
+(Si3N4)10–12, and indium phosphide (InP) 13–15, are limited
+to tens of gigahertz. Thin- ﬁlm LiNbO 3 has emerged as a
+high-performance photonics integration platform, parti-
+cularly for high-speed applications, due to its strong
+electro-optic coef ﬁcient, tight mode con ﬁnement, and
+wide transparency window 16–19. The state-of-the-art thin-
+ﬁlm LiNbO 3 I–Q modulator, bene ﬁting from a large
+Pockels coef ﬁcient of 32 pm·V −1, has demonstrated
+exceptional performance with a bandwidth exceeding
+110 GHz and a half-wave voltage ( Vπ) of less than 1 V 20.
+Theoretically, the bandwidth of a thin- ﬁlm LiNbO 3
+modulator is estimated to exceed 300 GHz 21. Besides,
+several electrically-pumped lasers 22–24 and high-speed
+photodiodes25,26 have been demonstrated on thin- ﬁlm
+LiNbO3 platforms using hybrid and heterogeneous tech-
+niques27–32. Despite the signi ﬁcant advancements in
+LiNbO3 integrated devices to date, widespread adoption
+of LiNbO 3 integrated photonics remains limited by
+several key factors. Firstly, the fabrication of these devices
+typically relies on electron beam lithography, a chip-level
+process that poses substantial challenges for large-scale,
+cost-effective production. Secondly, the heterogeneous
+integration of active devices on thin- ﬁlm LiNbO ₃ is also
+predominantly performed at the chiplet level. Developing
+a wafer-level heterogeneous integration process for active
+devices on the LiNbO 3 platform is crucial to enable
+massively scalable thin- ﬁlm LiNbO 3 photonics integrated
+circuits. Thirdly, as a core component for ultra-large
+capacity optical interconnects 33, ultra-high speed photo-
+nics computing 34,35, and high-performance microwave/
+mmWave/THz photonics 36,37, ultrahigh-speed photo-
+diodes and coherent receiver chips have not been repor-
+ted on the thin- ﬁlm LiNbO ₃ integration platform due to
+the absence of a reliable wafer-level heterogeneous inte-
+gration platform. Furthermore, a critical gap remains in
+achieving the monolithic integration of mmWave/THz
+modulators, photodetectors, and coherent receivers on
+the same chip to meet the stringent performance
+requirements of mmWave/THz photonic applications.
+In this article, to the best of our knowledge, we present
+the ﬁrst demonstration of an ultrahigh-speed coherent
+receiver chip and its single-chip integration with high-
+speed modulators on a scalable InP-LiNbO ₃ wafer-level
+integration platform. A single chip with seven-channel
+single-polarization I –Q coherent receivers demonstrates
+Base Station
+RACK
+Data Center
+RACK
+RACK
+T
+R
+x
+IMDD
+IMDD
+RACK
+Data Center
+RACK
+RACK
+T
+R
+x
+IMDD
+IMDDCoherent
+Interconnect
+T
+R
+x
+T
+R
+x
+DSP
+ASIC
+MWP Process Unit
+(Delay/Filter/
+Amplify)
+PD
+ Tx
+Antenna
+Rx
+Antenna
+MZM
+Central Station
+Mobile objects
+TRx
+LN InP-LiNbO3 Fiber Metal
+Base Station
+MWP Process Unit
+(Delay/Filter/
+Amplify)
+PD
+Tx
+Antenna
+Rx
+Antenna
+ MZM
+RACK
+Data Center
+RACK RACK
+TRx
+RACK
+Data Center
+RACK RACK
+TRx
+Coherent
+Interconnect
+LN
+ InP-LiNbO
+3
+ Fiber
+ Metal
+Coherent
+Interconnect
+CoherentInterconnect
+Coherent
+Interconnect
+Fig. 1 System architecture of optical interconnects and optical mmWave/THz sensing and communication. DSP digital signal processor, ASIC
+application-speciﬁc integrated circuit, TRx optical transceiver, IMDD intensity modulation and direct detection, PD photodiode, MZM Mach-Zehnder
+modulator, MWP microwave photonics
+Xie et al. Light: Science & Applications          (2025) 14:172 Page 2 of 12
+
+===== PDF PAGE 3 =====
+an aggregate data capacity of 3.584 Tbit s -1. The I –Q
+coherent receiving chip consists of a compact high-
+performance 2 × 4 90° optical hybrid and a high-speed
+balanced PD array. The single channel coherent receiver
+achieves reception of 128 Gbaud 16-QAM signal
+(512 Gbit s-1) and 100 Gbaud 64-QAM signal (600 Gbit s -
+1) signals. The 100 Gbaud QPSK and 16-QAM signals are
+demodulated successfully after transmissions of 1040 km
+and 25 km, respectively. Notably, ultra-low energy con-
+sumption of 9.6 fJ bit -1 and 13.5 fJ bit -1 is achieved for
+capacities of 200 Gbit s -1 and 400 Gbit s -1, respectively.
+The performance of this single-polarization coherent
+receiver outperforms all previously demonstrated inte-
+grated coherent receiver chips, setting new records in
+bandwidth, capacity, and energy ef ﬁciency. Our work
+provides a potential solution for Pbps hyperscale data
+center interconnects, microwave/mmWave/THz photo-
+nics signal generation and manipulation, and full-
+photonics mmWave/THz integrated sensing and
+communication.
+Results
+Fabrication
+Figure 2a presents the schematic diagram of the wafer-
+level heterogeneous integration platform. Single PDs, PD
+arrays, balanced PDs, optical hybrids, intensity mod-
+ulators, and coherent receivers were designed on a reticle
+with a size of 1 × 1 cm. Compared with our previous
+epitaxial layers 26,38, the epitaxial layers in this work are
+designed to form an n-mesa-down structure after wafer
+bonding. This design aims to reduce the series resistance,
+improve the bandwidth, and increase the output radio
+frequency power. The simulated series resistances of the
+heterogeneous integrated photodiode with an n-mesa-
+down structure and p-mesa-down structures are detailed
+in Supplementary Note 1. The epitaxial layers of the InP/
+InGaAs wafer were grown on a semi-insulating InP sub-
+strate using metal-organic chemical vapor deposition
+(MOCVD), as detailed in Supplementary Note 1.
+The main fabrication process is depicted in Fig. 2b.
+Initially, thin-ﬁlm LiNbO3 waveguides and passive devices
+were fabricated at the wafer level. Low-loss ridge wave-
+guides and high-performance multimode interference
+(MMI) couplers were formed using argon-based dry
+etching. The thin- ﬁlm LiNbO 3 waveguide had a total
+thickness of 600 nm and a slab thickness of 300 nm. False-
+colored microscope images of the fabricated waveguide
+and 1×N MMI couplers are shown in Fig. 2c. Following
+the dry etching of the passive components, the thin- ﬁlm
+LiNbO3 wafer was thoroughly polished and cleaned.
+Subsequently, a 2-inch InP/InGaAs wafer was bonded
+onto the thin- ﬁlm LiNbO 3 wafer. Selective wet etching
+with hydrochloric acid (HCl) was used to remove the InP
+substrate. The wet etching was precisely stopped at the
+InGaAs p-contact layer. The metal was then deposited
+onto the p-contact layer. The PD active region employed a
+double-mesa structure, with the p mesa etched down to
+the n-contact layer using a chlorine-based dry etching
+process. The same dry etching process was used to etch
+the n mesa. N-contact metal deposition was performed
+immediately to prevent any possible oxidation. Wet
+etching was then applied to expose the LiNbO 3 surface,
+preventing potential damage. A 600 nm SiO 2 layer was
+deposited over the entire wafer surface as a passivation
+layer to reduce the dark current and protect the wave-
+guides and passive devices from impurities in the sub-
+sequent processes. The SiO 2 above the p- and n-contact
+metal stacks was dry-etched to form the metal via. Metal
+electrodes were created by electroplating and lift-off. After
+PD fabrication, the SiO 2 passivation layer in the mod-
+ulator region was etched to expose the LN waveguide.
+The metal was deposited on the LN to form a transmis-
+sion line. A SiO 2 cladding layer was deposited on the
+whole wafer, and then the SiO 2 cladding layer on the pad
+region was opened by dry etching. The wafer was then cut
+into 1 × 1 cm chips, which were side-polished to reduce
+coupling loss. More details are provided in the “Methods”
+section.
+Device design and characteristics
+1 × N MMI couplers, operating in self-imaging princi-
+ple, were used to evenly distribute light in the 1 × N PD
+array. The dimensions of the 1 × 2, 1 × 3, and 1 × 4 MMI
+couplers were 6 × 26 µm, 6 × 38 µm, and 6 × 52 µm,
+respectively. The fabrication yield of the wafer-level
+heterogeneous integration is estimated to be greater than
+80% based on the I –V characterization of more than 200
+randomly selected single PDs from the same wafer. Fig-
+ure 2d shows the statistics of the dark currents at a bias
+voltage of −4 V. Most of the devices exhibited dark
+currents below 300 nA, with some having dark currents
+as low as a few nA (see Supplementary Note 2). Figure 2e
+illustrates the schematic diagram and performance of the
+fabricated intensity modulator. Based on the measured S
+parameters, the characteristic impedance and microwave
+effective index were extracted as 45 Ω and 2.15, respec-
+tively. The intensity modulator exhibited a > 50-GHz
+3-dB bandwidth and a 4-V half-wave voltage. More
+details about the intensity modulator can be found in
+Supplementary Note 3.
+The bandwidth and output RF power was measured
+using heterodyne techniques, as detailed in Supplemen-
+tary Note 4. The frequency response of the PDs was
+characterized at a ﬁxed photocurrent using four RF
+probes covering the DC –67 GHz, 75 –110 GHz,
+90–140 GHz, and 110 –170 GHz frequency bands. A
+1.5 × 8 µm single PD exhibited a 3-dB bandwidth of
+140 GHz with 0.4 A W -1 responsivity, as shown in Fig. 2f.
+Xie et al. Light: Science & Applications          (2025) 14:172 Page 3 of 12
+
+===== PDF PAGE 4 =====
+More details about the responsivity can be found in
+Supplementary Note 5. The S-parameters of the device
+were measured using a vector network analyzer with a
+frequency range of DC –67 GHz. By ﬁtting the measured
+S-parameters to the equivalent circuit model (see Sup-
+plementary Note 6), the extracted capacitance and resis-
+tance were 11.5 fF and 12 Ω, respectively. The parasitic
+capacitance was estimated to be 6 fF. The low resistance
+beneﬁts from the n-down epitaxial structure, as previously
+explained. The pad capacitance and inductance were
+estimated to be 8.5 fF and 42 pH, respectively. By opti-
+mizing the pad capacitance (19.5 fF) and inductance
+(65 pH), the 3-dB bandwidth was predicted to reach
+220 GHz. More details are provided in Supplementary
+Note 6. Additionally, a 1 × N PD array was developed to
+enhance the output power. The 1 × 4 PD array exhibited a
+45 GHz 3-dB bandwidth (see Supplementary Note 7).
+Using a heterodyne setup, we ﬁxed the beat frequency
+while varying the optical power fed into the device to
+measure both the photocurrent and RF output power.
+Figure 2g illustrates that the 1 × 4 PD array achieved an
+RF output power of 0.2 dBm at 50 GHz, -1.7 dBm at
+100 GHz, and −8.5 dBm at 150 GHz, all without requiring
+active cooling. This power handling capacity of the pho-
+todiodes satis ﬁes the requirement of coherent optical
+communication and enables RF-ampli ﬁer-free signal
+reception. For the application of microwave/mmWave/
+THz photonics, these high-power and high-speed photo-
+diodes enhance the system performance, including
+improved system gain, noise ﬁgure, and dynamic range 39,
+higher mmWave/THz signal power, and larger sensing
+and communication distance.
+Figure 3a illustrates the fabricated optical coherent
+receiver, which consists of a 90° optical hybrid and a
+balanced PD array. The optical signal and the optical local
+oscillator (LO) are fed into an optical hybrid and subse-
+quently detected by the balanced PD array (the pair
+of PD1-PD2 as the in-phase component and the pair of
+c
+e
+–9
+–6
+–3
+0
+3
+Fit Model Data
+Measured Data
+ba
+Bonded Wafer LN WVG 1 × 2 MMI
+1×4 MMI
+1 × 4 PD Array Balanced PD
+Frequency (GHz)
+0 40 80 120 160 200
+3-dB Bandwidth
+= 140 GHz
+–25
+–20
+–15
+–10
+–5
+0
+5
+Ideal Power
+50 GHz
+100 GHz
+150 GHz
+Photocurrent (mA)
+124 6 1 0 8
+f g
+Bandwidth Saturation
+Normalized Power (dB)
+RF Power (dBm)
+d
+0
+20
+40
+60
+Photocurrent (nA)
+Occurrence
+1 10 100 1000 10000
+Dark Current
+–3
+–2
+–1
+0
+1
+0 1 02 03 04 05 06 0
+EO BW (dB)
+Frequency (GHz)
+0
+1
+2
+01234567
+Output (a.u.)
+MZM Input Voltage (V)
+V/g83 = 4V
+Si SiO2 LN III-V Metal
+SG G
+PD
+SG G
+PD
+SG G
+SG G
+PD
+MZM
+SG G
+SG G MZM
+PD
+MZM
+PD
+LN Modulator
+Single PDs
+Modulators
+1 cm 1 cm
+Coherent Receivers
+Diamete
+r 4 inch
+Balanced PDs
+ModulatorYield across wafer
+SG G
+SG G
+Single PD
+Single PD
+PD Array
+0.82
+0.84
+0.77 0.83 0.8
+0.8
+0.82
+0.81
+0.81
+0.81
+0.79 0.8
+Fig. 2 Wafer-level thin- ﬁlm LiNbO 3 heterogeneous integration platform. a Schematic diagram of the 4-inch wafer-level InP-LiNbO 3
+heterogeneous integration platform. b Fabrication process of the heterogeneous integration platform. c Photographs of a bonded wafer; false-
+colored microscope images of the fabricated thin- ﬁlm LiNbO 3 waveguide (WVG), 1 × N MMI couplers, modulator, single PD, 1 × 4 PD array, and
+balanced PD, respectively. d Dark current distribution statistics of single PDs and the die-location-dependent yield across the wafer. e Schematic
+diagram, the measured electric-optic (EO) response, and half-wave voltage of the fabricated intensity modulator. f Schematic diagram and frequency
+response of a single PD. g Schematic diagram and RF output power of a 1 × 4 PD array
+Xie et al. Light: Science & Applications          (2025) 14:172 Page 4 of 12
+
+===== PDF PAGE 5 =====
+PD3-PD4 as the quadrature component). The generated
+I–Q electrical signals are processed via digital signal
+processing (DSP) to recover the original information. As a
+crucial component in the coherent receiver, the optical
+90° hybrid (Fig. 3c) incorporates a paired-interference-
+based 2 × 4 MMI coupler and a general-interference-
+based 2 × 2 MMI coupler. The compact optical 90° hybrid
+features a 74 µm long 2 × 4 wedge-shaped MMI coupler
+and a 59 µm long 2 × 2 MMI coupler. The symmetry of
+the structure ensures that two adjacent outputs from the
+2 × 4 MMI coupler maintain an in-phase relationship. A
+general-interference-based 2 × 2 MMI coupler was
+implemented to adjust the phase relationship of the pair
+of outputs by 90°. This con ﬁguration ensures four output
+signals with relative phase differences of 0°, 180°, 90°, and
+270°. This eliminates the need for cross-waveguides
+required by conventional 4 × 4 MMI 90° hybrids, mak-
+ing it ideal for compact integrated coherent receiver
+chips40. Optical simulations of the optical 90° hybrid were
+conducted using the Lumerical ﬁnite difference time
+domain (FDTD) solver (Lumerical 2023 R1). Figure 3d, e
+illustrate the simulated optical power evolution of the
+optical 90° hybrid with two optical inputs. The optical
+power is evenly distributed to the four output ports for
+each of the optical inputs. The performance of the com-
+pact wedge-shaped optical 90° hybrid was experimentally
+characterized using a Mach –Zehnder interferometer
+(MZI) (see Supplementary Note 8). The device exhibited a
+phase deviation of less than ±5 degree (Fig. 3g), an excess
+loss of less than 0.5 dB (Fig. 3h), and a CMRR exceeding
+20 dB (Fig. 3i) across the spectral range of 1530 nm to
+1560 nm. The performance is comparable to commercial
+90° optical hybrids 41.
+An optical coherent receiver relies on a balanced PD
+with a large bandwidth and high CMRR to capture high-
+speed electrical signals with an optimal signal-to-noise
+ratio. The bandwidth and CMRR were characterized using
+a heterodyne setup with variable optical delay lines
+(see Supplementary Note 4). Figure 3j illustrates the fre-
+quency responses of a balanced PD in differential and
+common modes, revealing a 3-dB bandwidth of 60 GHz
+and a CMRR exceeding 20 dB. The high-performance
+a b d
+Port 2
+Port 3
+Port 4
+Port 5
+Port 6
+e
+Port 1
+Port 3
+Port 4
+Port 5
+Port 6
+–40
+–20
+0
+1530 1535 1540 1545 1550 1555 1560
+Wavelength (nm)
+–20
+–10
+0
+10
+20
+1530 1540 1550 1560
+C2/C1 C3/C1 C4/C1
+Wavelength (nm)
+0
+0.5
+1
+Excess loss
+Wavelength (nm)
+0
+20
+40
+60
+CMRR1 CMRR2
+Wavelength (nm)
+f
+ghi
+CMRR (dB)
+Excess Loss (dB)
+Phase deviation (°) Transmission (dB)
++5°
+-5°
+CMRR1 CMRR2
+PD 1
+PD 2
+PD 3
+PD 4
+I
+Q
+–42
+–36
+–30
+–24
+–18
+–12
+–6
+0 10 20 30 40 50 60 70
+j
+Frequency (GHz)
+RF Power (dBm)
+3-dB Bandwidth
+= 60 GHzCMRR
+>20 dB
+90° Hybrid
+c
+1 cm
+1 cm
+LO
+Signal
+1530 1540 1550 1560 1530 1540 1550 1560
+Fig. 3 Heterogeneous high-speed coherent receiver integrated on the thin- ﬁlm LiNbO 3 platform. a False-colored microscope image of the
+fabricated coherent receiver. b Comparison of the coherent receiver chip and a coin. c False-colored microscope image of the 90° optical hybrid. d, e
+Simulated optical power evolution of the optical 90° hybrid with two input ports. f Measured transmission spectra of the four output ports of the
+device with the Mach –Zehnder delay interferometer in the C-band range. g Measured phase deviation. h Measured excess loss. i Measured the
+common mode rejection ratio (CMRR). j frequency response of the balanced PD in differential and common modes
+Xie et al. Light: Science & Applications          (2025) 14:172 Page 5 of 12
+
+===== PDF PAGE 6 =====
+balanced PD lays the groundwork for realizing an
+ultrahigh-speed optical coherent receiver. The measured
+CMRR is generally suf ﬁcient to ensure robust signal
+recovery by suppressing common-mode intensity noise
+and maintaining high signal ﬁdelity. Further improvement
+may be necessary for new applications such as quantum
+sensing and communication by minimizing fabrication-
+induced asymmetries in photodiode responsivities, opti-
+mizing electrode design with balanced impedance and
+phase matching, and implementing on-chip optical power
+and phase control 42.
+Intensity modulation direct detection (IMDD)
+To validate the performance of the fabricated devices,
+we applied a single PD in an IMDD system for the
+application of optical interconnect between intra-
+datacenter as shown in Fig. 1b. The experimental setup
+is depicted in Fig. 4a (see “Methods” section). The single
+PD successfully demodulated PAM4 signals with high
+baud rates at a 1550-nm wavelength. Figure 4b–e present
+the eye diagrams and corresponding bit error rates (BERs)
+for back-to-back (B2B) transmissions of 50 Gbaud,
+60 Gbaud, 80 Gbaud, and 100 Gbaud PAM4 signals,
+respectively. All eye diagrams prove high-quality recep-
+tion of the PAM4 signals, with clear delineation of the
+four-level symbols. Speci ﬁcally, the BERs for the 50
+Gbaud, 60 Gbaud, and 80 Gbaud PAM4 signals were
+below the KP-FEC limit of 2 × 10 -4, corresponding to data
+rates of 100 Gbit s -1, 120 Gbit s -1, and 160 Gbit s -1,
+respectively. At a symbol rate of 100 Gbaud (200 Gbit s -1),
+the device achieved high-performance reception with a
+BER of 2.7 × 10 -4, which was lower than the hard-decision
+forward error correction (HD-FEC) limit (3.8 × 10 -3).
+Subsequently, the relationship between the BER and
+received optical power for the 100 Gbaud PAM4 signal
+was characterized by varying the incident optical power,
+as shown in Fig. 4f. When the received optical power
+reached -4 dBm, the BER was lower than the 25% soft-
+decision forward error correction (SD-FEC) limit of
+4×1 0 -2, and when the received optical power was
+−1 dBm, the BER was lower than the HD-FEC limit.
+Coherent detection
+To verify the performance of the single-polarization
+coherent receiver for the application of optical inter-
+connect between inter-datacenter as shown in Fig. 1b, we
+constructed the experimental setup depicted in Fig. 5a.
+The optical signal was modulated by the RF signal
+through an I –Q modulator with a bandwidth of 30 GHz.
+Following mixing in the optical 90° hybrid, the optical
+signal and LO were split into four outputs with relative
+phase differences of 0°, 180°, 90°, and 270°, which were
+80%80%
+ECL
+PC
+BiasTee
+RTO
+256 GSa s–1
+Source
+Meter
+Single PD
+10 ps 8.33 ps
+6.25 ps 5 ps
+–5 –4 –3 –2 –1 0 1 2 3
+Received Optical Power (dBm)
+B2B BER
+a
+bc
+d e
+f
+Optical circuits
+Electric circuits
+MZM
+ EDFA
+AWG
+256 GSa s–1
+50 Gbaud PAM4, BER = 2.5 × 10–6 60 Gbaud PAM4, BER = 4 × 10–6
+25% SD-FEC (4.2 × 10–2)
+HD-FEC (3.8 × 10–3)
+100 Gbaud PAM4
+100 Gbaud PAM4, BER = 2.7 × 10–480 Gbaud PAM4, BER = 2.1 × 10–5
+10–1
+10–2
+10–3
+10–4
+Fig. 4 Experimental demonstration of an IMDD with a single PD. a Experimental setup for the IMDD, ECL: external cavity laser, PC: polarization
+controller, AWG: arbitrary waveform generator, MZM: Mach –Zehnder modulator, EDFA: erbium-doped ﬁber ampli ﬁer, RTO: real-time oscilloscope.
+b–e Eye diagrams and corresponding BERs of 50 Gbaud ( b), 60 Gbaud ( c), 80 Gbaud ( d), and 100 Gbaud ( e) PAM4 signals in B2B transmission.
+f Measured BERs versus the received optical power for the reception of the 100 Gbaud PAM4 signal. SD-FEC: soft-decision forward error correction.
+HD-FEC hard-decision forward error correction
+Xie et al. Light: Science & Applications          (2025) 14:172 Page 6 of 12
+
+===== PDF PAGE 7 =====
+012345678
+B2B BER
+Signal
+I QPC
+BiasTee
+IQM
+LO
+EDFA
+SMF
+Coherent ReceiverBPD Array
+90°
+Hybrid
+PC
+PCBiasTee
+Optical circuits
+Electric circuits
+I
+Q
+Distance = 1040 km Distance = 25 km
+– 3 – 2 – 1 01234567
+10–1
+10–2
+10–3
+10–4
+10–0
+10–5
+Received Optical Power (dBm)
+B2B BER
+ECL
+EDFA
+ab
+cd
+e
+Source Meter
+Source Meter
+Channel Number
+100 Gbaud 32-QAM
+BER: 2.6 × 10–2
+80 Gbaud 64-QAM
+BER: 3.1 × 10–2
+100 Gbaud 64-QAM
+BER: 4.9 × 10–2
+80 Gbaud 32-QAM
+BER: 1.1 × 10–2
+128 Gbaud 16-QAM
+BER: 3.4 × 10–2
+100 Gbaud 16-QAM
+BER: 2.3 × 10–3
+100 Gbaud QPSK
+BER: 0
+128 Gbaud QPSK
+BER: 1.7 × 10–5
+80 Gbaud 16-QAM
+BER: 1 × 10–3
+100 Gbaud QPSK
+BER = 3.9 × 10–2
+7 × 128 Gbaud 16-QAM
+100 Gbaud 16-QAM
+BER = 3.9 × 10–2
+BER: 3.66 × 10–2 BER: 3.63 × 10–2BER: 3.70 × 10–2BER: 3.80 × 10–2BER: 3.22 × 10–2BER: 3.94 × 10–2BER: 3.69 × 10–2
+HD-FEC (3.8 × 10–3)
+25% SD-FEC (4.2 × 10–2)
+25% SD-FEC (4.2 × 10–2)
+100 Gbaund 32-QAM
+100 Gbaud 16-QAM
+100 Gbaud
+ QPSK
+10–1
+10–2
+10–3
+10–4
+10–5
+10–0
+AWG
+256 GS s–1
+RTO
+256 GS s–1
+Fig. 5 Experimental demonstration of coherent detection with an optical coherent receiver. a Experimental setup for coherent detection, IQM
+I–Q modulator, SMF single-mode ﬁber. b Constellation diagrams and corresponding BERs of 100 Gbaud and 128 Gbaud QPSK, 80 Gbaud, 100 Gbaud,
+and 128 Gbaud 16-QAM, 80 Gbaud and 100 Gbaud 32-QAM, 80 Gbaud and 100 Gbaud 64-QAM signals in B2B transmission. c Measured BERs versus
+the received optical power for 100 Gbaud QPSK, 100 Gbaud 16-QAM, and 100 Gbaud 32-QAM signals. d Constellation diagrams and BERs of 100
+Gbaud QPSK and 100 Gbaud 16-QAM signals transmitted 1040 km and 25 km, respectively. e Constellation diagrams and B2B BERs of multichannel
+coherent reception
+Xie et al. Light: Science & Applications          (2025) 14:172 Page 7 of 12
+
+===== PDF PAGE 8 =====
+coherently detected by a balanced PD array. The gener-
+ated I–Q electrical signals were directly fed to a real-time
+oscilloscope (RTO) without the use of RF ampli ﬁers.
+Details of the experimental setup are provided in the
+“Methods” section. We conducted coherent reception
+experiments at 1,550 nm with various symbol rates (80
+Gbaud, 100 Gbaud, 128 Gbaud) and advanced modulation
+formats (QPSK, 16-QAM, 32-QAM, and 64-QAM). The
+received signals were processed by of ﬂine DSP (see
+“Methods” section) to calculate their BERs. Figure 5b
+summarizes the constellation diagrams and BERs mea-
+sured for different symbol rates and modulation formats
+in B2B transmission. For a QPSK signal, error-free
+reception was achieved at a rate of 100 Gbaud
+(200 Gbit s-1). For a QPSK signal with a symbol rate of
+128 Gbaud (256 Gbit s -1), the corresponding BER was
+1.7 × 10-5, which was below the KP-FEC limit. The mea-
+sured BERs for the 80 Gbaud and 100 Gbaud 16-QAM
+signals were 1 × 10 -3 and 2.3 × 10 -3, respectively; both are
+below the HD-FEC limit, and the corresponding data
+rates were 320 Gbit s -1 and 400 Gbit s -1, respectively.
+Moreover, successful reception with BERs below the 25%
+SD-FEC limit was achieved for 128 Gbaud 16-QAM
+(BER = 3.4 × 10-2), 80-Gbaud 32-QAM (BER = 1.1 × 10-2),
+100 Gbaud 32-QAM (BER = 2.6 × 10-2), and 80 Gbaud
+64-QAM signals (BER = 3.1 × 10-2), with the corre-
+sponding highest data rate up to 512 Gbit s -1. Further-
+more, an experimental exploration of the reception of a
+100 Gbaud 64-QAM signal, corresponding to a data rate
+of 600 Gbit s-1, yielded a BER of 4.9 × 10 -2, lower than the
+28% SD-FEC limit (5 × 10 -2)43.
+As shown in Fig. 5c, the relationship between the BER
+and received optical power was determined for 100 Gbaud
+QPSK, 100 Gbaud 16-QAM, and 100 Gbaud 32-QAM
+signals. For 100 Gbaud QPSK signals, when the received
+optical power reached −2 dBm, 0 dBm, and 2 dBm, the
+measured BERs were below the 25% SD-FEC limit, HD-
+FEC limit, and KP-FEC limit, respectively. For the 100
+Gbaud 16-QAM and 100 Gbaud 32-QAM signals, the
+received BERs were below the 25% SD-FEC threshold
+when the incident power of the PD reached 1 dBm and
+6 dBm, respectively.
+Furthermore, we conducted long-distance transmission
+communication experiments using a coherent receiver
+chip. The experimental results are shown in Fig. 5d. After
+1040 km single-mode ﬁber transmission, the BER of the
+received 100 Gbaud QPSK signal was 3.9 × 10 -2. For the
+100 Gbaud 16-QAM signal, the BER was 3.9 × 10 -2 after
+25 km single-mode ﬁber transmission. In the long-
+distance communication experiment, optical ampli ﬁca-
+tion (16 dB gain) was performed every 80 km ﬁber
+transmission (~16 dB loss). Finally, a seven-channel sin-
+gle-polarization I –Q coherent receiving chip was
+employed to perform a multichannel communication
+demonstration in B2B transmission. With the 25% SD-
+FEC limit, 128 Gbaud 16-QAM signals were successfully
+received for all the channels, pushing the total commu-
+nication capacity of a single chip to 3.584 Tbit s -1,a s
+shown in Fig. 5e.
+Discussion
+As presented above, a wafer-level heterogeneous InP-
+LiNbO3 integration platform has been developed,
+enabling large-scale manufacturing with high process
+yield and multifunctionality integration. The single PD
+achieved a record-high bandwidth of 140 GHz on the
+thin-ﬁlm LiNbO 3 heterogeneous integration platform,
+which was attributed to the minimized parasitic capaci-
+tance and series resistance. Through detailed engineering
+of the resonant effect within the PD ’s equivalent circuit,
+we project that the 3-dB bandwidth could exceed
+200 GHz. This advancement opens the door to future
+short-range intensity-modulated direct detection (IMDD)
+optical interconnects with symbol rates surpassing 300
+Gbaud. In addition to the high bandwidth capability, the
+carefully designed epitaxial structure of the PDs enhances
+output RF power, facilitating RF-ampli ﬁer-free direct or
+coherent reception of high-speed signals while enhancing
+the microwave/mmWave/THz photonics system perfor-
+mance. The integration of mmWave/THz modulators and
+photodiodes enables optical interconnects between data
+centers, central stations, and base stations, as well as
+facilitating mmWave/THz signal emission and reception,
+as illustrated in Fig. 1b.
+The thin-ﬁlm LiNbO3 optical coherent receiver, enabled
+by a high-performance 90° optical hybrid and high-speed
+balanced PD array, demonstrates exceptional perfor-
+mance in receiving ultrahigh-speed signals with advanced
+modulation formats. To the best of our knowledge, this is
+the ﬁrst experimental demonstration of an ultrahigh-
+speed coherent receiver on a thin- ﬁlm LiNbO 3 platform.
+Table 1 presents a comparative overview of the state-of-
+the-art on-chip integrated optical coherent receivers
+reported so far 44–49, including monolithic and hetero-
+geneous integration platforms based on materials such as
+InP/InGaAs, SiGe, graphene, and LiNbO 3. Compared
+with other integration platforms, our heterogeneous
+integrated, coherent receiver achieves a 75% improvement
+of 3-dB bandwidth through the careful design of a mod-
+iﬁed uni-traveling-carrier photodiode epitaxy structure
+with an n-mesa-down con ﬁguration.
+In our work, the single-polarization coherent receiver
+chip demonstrates powerful capability in demodulating
+ultrahigh-speed signals with advanced modulation formats.
+It achieved a maximum data rate of 600 Gbit s -1λ-1Pol-1
+(100 Gbaud 64-QAM) in B2B transmission. Multichannel
+coherent reception of a 7 × 128 Gbaud 16-QAM signal
+further underscores its potential for ultra-large capacity
+Xie et al. Light: Science & Applications          (2025) 14:172 Page 8 of 12
+
+===== PDF PAGE 9 =====
+short-range optical coherent interconnects, delivering a
+total data capacity of 3.584 Tbit s-1. Moreover, the coherent
+receiver demonstrates application prospects in long-
+distance optical communication systems, successfully
+receiving 100-Gbaud QPSK signals over 1040 km and 100-
+Gbaud 16-QAM signals over 25 km. It is noteworthy that
+the reception capacity is currently constrained by the
+bandwidth of the available I –Q modulator and AWG.
+Future enhancements could leverage higher bandwidth I–Q
+modulators and more advanced AWG to achieve even
+larger capacity. Lastly but most importantly, the coherent
+receiver achieves these record-large capacities without the
+need for RF ampli ﬁcation, resulting in ultra-low energy
+consumption. Our developed heterogeneous integrated
+coherent receiver consists of two on-chip balanced photo-
+diodes. Only two-channel high-speed electronic compo-
+nents per polarization are required, signi ﬁcantly reducing
+the power consumption and complexity of the electronic
+circuitry. Speci ﬁcally, energy consumption as low as
+9.6 fJ bit-1 (for 200 Gbit s-1) and 13.5 fJ bit-1 (for 400 Gbit s-1)
+highlights its ef ﬁciency in high-speed data transmission
+scenarios (see Supplementary Note 9).
+In conclusion, our proposed thin- ﬁlm LiNbO 3 hetero-
+geneous integrated PD achieves a record-high bandwidth
+of 140 GHz. The optical coherent receiver features a
+balanced detection bandwidth of 60 GHz, a CMRR of
+> 20 dB, and an energy consumption of 9.6 fJ bit -1. This
+capability supports data reception of up to 600 Gbit s -1 per
+polarization channel and achieves a total capacity of
+3.584 Tbit s-1 with seven channels. Compared to existing
+integrated optical coherent receivers, our heterogeneous
+integrated coherent receiver sets new benchmarks with its
+superior bandwidth, ultra-low energy consumption, and
+ultra-large capacity. Furthermore, our InP-LiNbO 3 het-
+erogeneous integration platform has the capability to
+integrate lasers, modulators, and receivers on a single LN
+chip by converging wafer bonding and selective regrowth
+techniques50. The integrated transceiver chip would sig-
+niﬁcantly reduce the package assembly complexity and
+increase the integration density of the entire chip. Beyond
+the high-performance transceiver for hyperscale data-
+center, the multi-function InP-LiNbO 3 wafer-level het-
+erogeneous integration platform has the potential to
+enable microwave/mmWave/THz photonics signal gen-
+eration and manipulation chips and full-photonics THz
+communication and sensing integrated chips.
+Materials and methods
+Device fabrication
+All patterning and alignment throughout the manu-
+facturing process were performed on thin- ﬁlm LiNbO 3
+wafers and bonded wafers using an i-line stepper litho-
+graphy system. Thin- ﬁlm LiNbO3 waveguides and passive
+devices were precisely crafted using inductively coupled
+Table 1 Literature overview of the state-of-the-art integrated optical coherent receivers
+Year/Ref 2020 44 202045 202146 202247 202348 202449 This work
+Material InP SiGe Graphene/SOI SiGe SiGe InP InP/thin- ﬁlm LiNbO 3
+Integration Method Monolithic Monolithic Heterogeneous Monolithic Monolithic Monolithic Heterogeneous
+Optical Band C-band C-band C-band C-band O-band O-band C-band C-band
+Polarization No. 2 2 1 1 2 1 1
+Channel No. 2 1 1 1 1 1 1
+3-dB BW (GHz) 50 (Single PD) 52 (Single PD) > 67 (Single PD) 33 (Single PD) 42 (Single PD) 80 (Single PD) 140 (Single PD) 60 (Balanced PD)
+Symbol Rate (GBaud) 90 96 80 100 60 64 66 128 128 100 100 100 100
+Modulation Format 64 QAM 16 QAM 16 QAM QP SK 16 QAM QPSK 16 QAM 16 QAM 16 QAM 32 QAM 64 QAM QP SK 16 QAM
+Bit Rate (Gbit s -1λ-1Pol-1) 400 384 320 200 240 128 264 512 512 500 600 200 400
+Distance (km) B2B B2B B2B B2B B2B B2B B2B B2B B2B B2B B2B 1040 25
+Xie et al. Light: Science & Applications          (2025) 14:172 Page 9 of 12
+
+===== PDF PAGE 10 =====
+plasma (ICP) with argon to etch 300 nm of LiNbO 3,
+leaving a 300 nm slab layer intact. Prior to bonding, the
+LiNbO3 surface underwent chemical mechanical polish to
+ensure a smooth, uniform surface and to minimize the
+impact of nanoscale waveguide features, which was cri-
+tical for subsequent wafer bonding processes. The 2-inch
+InP/InGaAs photodiode wafer was bonded onto the
+4-inch LNOI wafer. After wafer bonding, InP substrate
+removal involved grinding and selective wet etching with
+HCl/H₂O, carefully stopping at the InGaAs p-contact
+layer. An electron-beam evaporator deposited a p-metal
+stack (Ti/Pt/Au/Ti) to establish ohmic contacts. The
+p-mesa was etched to the n-contact layer by using a Cl ₂-
+based recipe with an ICP etcher. Subsequently, an
+n-contact metal (AuGe/Ni/Au) was deposited via
+electron-beam evaporation and a lift-off process. The
+same Cl ₂-based dry etching process was employed to
+deﬁne the n-mesa, with ﬁnal exposure of the LiNbO 3
+surface achieved through wet etching with HCl/H ₂O. The
+LiNbO3 surface was further treated with diluted hydro-
+ﬂuoric acid to eliminate potential contaminants and sur-
+face damage. A 600 nm SiO 2 layer was deposited across
+the entire wafer surface using plasma-enhanced chemical
+vapor deposition (PECVD) as a passivation layer. This
+layer serves multiple purposes: reducing dark current,
+safeguarding lithium niobate waveguides and passive
+devices, and mitigating the impact of impurity particles.
+Etching of the SiO 2 layer above the p- and n-metal stacks
+was performed using an ICP etching system with CF 4 gas,
+followed by the formation of metal electrodes through
+electroplating and lift-off processes. After completing PD
+fabrication, the SiO 2 passivation layer in the modulator
+region was dry-etched ﬁrst and then wet-etched to expose
+the LN waveguide. The 1-µm-thick metal (Ti/Au) was
+deposited on the LN to form a transmission line. A 900-
+nm SiO2 cladding layer was deposited on the whole wafer
+to protect the waveguide and tune the optical group index
+and then was opened by dry-etch in the RF pad area.
+Finally, the wafer was diced into small chips with size of
+1 × 1 cm. Due to the use of edge coupling, the edges of the
+chips were side-polished.
+Device characterization
+The experimental setup for measuring the bandwidth
+of a single PD is detailed in Supplementary Note 4 Fig.
+S6a. Two external cavity lasers (Keysight 81940A) were
+combined using a 3 dB coupler to generate an optical
+beat signal with 100% modulation depth. The beat signal
+frequency was adjusted by controlling the wavelength
+difference between the lasers. Optical power was
+ampliﬁed using a high-power EDFA and then coupled
+into a LiNbO 3 waveguide via a lensed ﬁber with a 2.5 μm
+spot diameter. The optical signal was detected by a
+single PD. The frequency response of the devices was
+characterized using ground-signal-ground (GSG) probes
+covering the DC –67 GHz, 75 GHz –110 GHz,
+90 GHz–140 GHz, and 110 GHz –170 GHz frequency
+bands. Supplementary Note 4 Fig. S6b, illustrates the
+setup for measuring the frequency response of the
+balanced PD. Optical beat signals were split into two
+paths, each incorporating a variable optical delay line to
+adjust the phase difference between them. Common-
+mode (even multiples of the π phase difference) and
+differential-mode (odd multiples of the π phase differ-
+ence) were obtained by tuning the phase difference.
+Variable attenuators were employed to compensate for
+power imbalances resulting from losses in the optical
+paths. Optical signals from each path were coupled to
+the balanced PD via lensed ﬁbers. A DC –67 GHz RF
+probe was used to measure the bandwidth of the
+balanced PD. For all bandwidth measurements, the bias
+voltage supplied by a source meter (Keithley 2400)
+through a bias tee (SHF BT65R, 65 GHz) was applied to
+the PDs in the DC –67 GHz frequency range. In the
+75–110 GHz, 90 –140 GHz, and 110 –170 GHz frequency
+ranges, internal bias-tees integrated into the waveguide
+RF probes provided the bias voltage to the single PDs.
+The output photocurrent and RF power were measured
+using a source meter and an RF power meter (Ceyear
+2438CA). Calibration accounted for additional losses
+from RF probes, bias tees, and RF cables to ensure
+accurate bandwidth and output power measurements.
+For the characterization of the intensity modulator, a
+vector network analyzer (VNA Ceyear 3672) was used to
+measure the S parameters. The characteristic impedance
+and RF effective index can be extracted through S para-
+meters. The EO response of the intensity modulator was
+measured by an optical measurement setup. A 1550-nm
+laser was used to input light to the chip via a lensed ﬁber
+with a 2.5 μm spot diameter. The output light of the
+modulator was received by a high-speed photodetector
+(Finisar XPDV2120RA). The VNA was used to measure
+the total RF response (DC-50GHz) of the optical link. The
+EO response of the intensity modulator can be obtained
+by de-embedding OE response of the photodiode. The
+half-wave voltage of the modulator was characterized by
+the triangular wave method.
+High-speed data reception for IMDD and coherent
+detection
+In the IMDD experiment, a PAM4 signal with a length
+of 2 20 data cycles was generated from an AWG (Keysight
+M9505A, 256 GSa s -1) and modulated on the signal light
+using an I –Q modulator with a 30 GHz bandwidth
+(EOspace 50 Gbaud I –Q modulator). The polarization
+state of the light in the I –Q modulator was controlled by a
+polarization controller to maximize the output power of
+the I –Q modulator. Subsequently, the modulated light
+Xie et al. Light: Science & Applications          (2025) 14:172 Page 10 of 12
+
+===== PDF PAGE 11 =====
+was ampliﬁed by an EDFA and coupled into the single PD
+via a lensed ﬁber.
+For the coherent reception experiment, RF signals with
+amplitude and phase information from the I and Q channels
+were modulated to the signal light. Both the signal light and
+LO light were ampliﬁed by the EDFAs and coupled into the
+thin-ﬁlm LiNbO 3 coherent receiver chip via lensed ﬁbers
+with a spot size of 2.5 µm. The power of the LO light was
+adjusted to 8 dB higher than that of the signal light. Following
+photonic mixing within the on-chip optical 90° hybrid, the
+lights were split and fed into the balanced PD array, gen-
+erating I and Q electrical signals. Bias voltages for the
+b a l a n c e dP Da r r a yw e r ea p p l i e du s i n gac u s t o m i z e dg r o u n d -
+signal-ground-signal-ground (GSGSG) RF probe covering a
+frequency range from DC to 67 GHz. The electrical signals
+from the balanced PD array were directly sent to a real-time
+oscilloscope (Keysight UXR0594AP, 256 GSa s -1) without
+additional RF ampliﬁcation. The eye diagrams, constellation
+diagrams, and BERs were calculated by an ofﬂine DSP.
+Digital signal processing
+For PAM4 signal processing in DSP, the collected
+samples were ﬁrst resampled by a factor of 4. The Gard-
+ner algorithm was subsequently used to recover the clock,
+followed by decision-directed minimum mean square
+equalization to recover the signal. Finally, BERs were
+calculated through symbol-to-bit mapping. For coherent
+signal processing in DSP, I –Q modulated signals were
+ﬁrst processed using the Schmidt orthogonalization
+algorithm to compensate for the non-orthogonality
+between the two signal paths caused by the modulator
+and the 90° optical hybrid coupler, thereby mitigating the
+associated impairments. Then the signals were resampled
+at two samples per symbol. Clock recovery and constant
+modulus algorithm (CMA) equalization were applied.
+Carrier phase estimation (CPE) was subsequently per-
+formed to remove phase noise from the signal. The
+decision-directed least mean square (DDLMS) algorithm
+was used for equalization to further reduce inter-symbol
+interference. Finally, BERs were computed by aligning the
+received signal with a reference signal.
+Acknowledgements
+This work was supported by the National Key Research and Development
+Program (Grant No. 2022YFB2803800) and the National Natural Science
+Foundation of China (Grant No. U23A20376, 62431024). We sincerely thank Prof.
+Zhongming Zeng (School of Nano Technology and Nano Bionics, University of
+Science and Technology of China) for assistance with chip fabrication, Prof.
+Haijun He for assistance with the optical communication test, and Tengmu
+Chen and Shiyong Peng for assistance with device characterization.
+Author contributions
+X.X. and C.W. contributed equally to th is work. X.X. proposed the original
+concept and designed the PD epi layers and the whole fabrication process.
+C.W. partially designed the fabricati on process and fabricated the wafer by
+hand. Y.C. designed and measured the MMI couplers and 90° optical hybrid.
+X.H. designed the equalization algor ithm for high-speed coherent signal
+reception. C.W., X.H., C.W., and J.S. performed the IMDD and coherent
+communication measureme nts. C.W. and X.X. prepare d the manuscript. L.J.,
+J.Y., X.Z., W.P., and L.Y. revised the manuscript and provided insightful
+comments. X.X. and L.Y. supervised the research.
+Data availability
+The datasets generated in this study are available from the corresponding
+author upon reasonable request.
+Conﬂict of interest
+The authors declare no competing interests.
+Supplementary information The online version contains supplementary
+material available at https://doi.org/10.1038/s41377-025-01821-1.
+Received: 20 August 2024 Revised: 8 March 2025 Accepted: 9 March 2025
+References
+1. Xie, C. J. & Zhang, B. Scaling optical interconnects for hyperscale data center
+networks.Proc. IEEE 110,1 6 9 9–1713 (2022).
+2. Cheng, Q. X. et al. Recent advances in optical technologies for data centers: a
+review. Optica 5,1 3 5 4–1370 (2018).
+3. Rizzo, A. et al. Massively scalable K err comb-driven silicon photonic link.Nat.
+Photon. 17,7 8 1–790 (2023).
+4. Zhou, L. J. et al. Up to 320-GBaud coherent optical system based on broad-
+band segmented TFLN I/Q modulator. Proceedings of the 2024 Asia Com-
+munications and Photonics Conference (ACP) and International Conference on
+Information Photonics and Optical Communications (IPOC).1 –4 (IEEE, Beijing,
+China, 2024).
+5. Zhu, M. et al. Ultra-wideband ﬁber-THz-ﬁber seamless integration commu-
+nication system toward 6G: architecture, key techniques, and testbed imple-
+mentation.Sci. China Inf. Sci. 66, 113301 (2023).
+6. Ummethala, S. et al. THz-to-optical conversion in wireless communications
+using an ultra-broadband plasmonic modulator. Nat. Photon. 13,5 1 9–524
+(2019).
+7. Shu, H. W. et al. Microcomb-d riven silicon photonic systems. Nature 605,
+457–463 (2022).
+8. Moralis-Pegios, M. et al. Perfect lin ear optics using silicon photonics. Nat.
+Commun. 15, 5468 (2024).
+9. Shi, Y. et al. Avalanche phot odiode with ultrahigh gain–bandwidth product of
+1,033 GHz.Nat. Photon. 18,6 1 0–616 (2024).
+10. Shen, B. Q. et al. Integrated turnkey soliton microcombs. Nature 582, 365–369
+(2020).
+11. Liu, J. Q. et al. Monolithic piezoele ctric control of soliton microcombs.Nature
+583,3 8 5–390 (2020).
+12. Lukashchuk, A. et al. Chaotic microcomb-based parallel ranging. Nat. Photon.
+17,8 1 4–821 (2023).
+13. Smit, M., Williams, K. & van der Tol, J. Past, present, and future of InP-based
+photonic integration.APL Photon. 4, 050901 (2019).
+14. Porto, S. et al. Demonstration of a 2 × 800 Gb/s/wave coherent optical
+engine based on an InP monolithic PIC. J. Lightwave Technol. 40,6 6 4–671
+(2022).
+15. Wang, Y., Jiao, Y. Q. & Williams, K. Scalin g photonic integrated circuits with InP
+technology: a perspective.APL Photon. 9, 050902 (2024).
+16. Boes, A. et al. Status and potential of lithium niobate on insulator (LNOI) for
+photonic integrated circuits.Laser Photon. Rev. 12, 1700256 (2018).
+17. Zhu, D. et al. Integrated photonics on thin- ﬁlm lithium niobate. Adv. Opt.
+Photon. 13,2 4 2–352 (2021).
+18. Boes, A. et al. Lithium niobate photonics: unlocking the electromagnetic
+spectrum.Science 379, eabj4396 (2023).
+19. Feng, H. K. et al. Integrated lithium niobate microwave photonic processing
+engine. Nature 627,8 0–87 (2024).
+20. Xu, M. Y. et al. Dual-polarization thin- ﬁlm lithium niobate in-phase quadrature
+modulators for terabit-per-second transmission.Optica 9,6 1–62 (2022).
+21. Liu, X. C. et al. Sub-terahertz ban dwidth capactively-loaded thin-ﬁlm lithium
+niobate electro-optic modulatorsb a s e do na nu n d e r c u ts t r u c t u r e .Opt. Express
+29, 41798–41807 (2021).
+Xie et al. Light: Science & Applications          (2025) 14:172 Page 11 of 12
+
+===== PDF PAGE 12 =====
+22. de Beeck, C. O. et al. III/V-on-lithium niobate ampli ﬁers and lasers. Optica 8,
+1288–1289 (2021).
+23. Shams-Ansari, A. et al. Electrically pumped laser transmitter integrated on thin-
+ﬁlm lithium niobate. Optica 9, 408–411 (2022).
+24. Snigirev, V. et al. Ultrafast tunable lasers using lithium niobate integrated
+photonics.Nature 615,4 1 1–417 (2023).
+2 5 . G u o ,X .W .e ta l .H i g h - p e r f o r m a n c em o d iﬁed uni-traveling carrier photodiode
+integrated on a thin-ﬁlm lithium niobate platform.Photon. Res.10,1 3 3 8–1343
+(2022).
+26. Wei, C. et al. Ultra-wideband waveguide-coupled photodiodes hetero-
+geneously integrated on a thin- ﬁlm lithium niobate platform. Light Adv.
+Manuf. 4,2 6 3–271 (2023).
+27. Churaev, M. et al. A heterogeneously integrated lithium niobate-on-silicon
+nitride photonic platform.Nat. Commun. 14, 3499 (2023).
+28. Yu, Q. H. et al. Heterogeneous photodiodes on silicon nitride waveguides.Opt.
+Express 28, 14824–14830 (2020).
+29. Park, H. et al. Heterogeneous silicon nitride photonics. Optica 7,3 3 6–337
+(2020).
+30. Xiang, C. et al. High-performance lase rs for fully integrated silicon nitride
+photonics.Nat. Commun. 12, 6650 (2021).
+31. Liang, D. & Bowers, J. E. Recent progress in heterogeneous III-V-on-silicon
+photonic integration.Light Adv. Manuf. 2,5 9–83 (2021).
+32. Xiang, C. et al. 3D integration enables ultralow-noise isolator-free lasers in
+silicon photonics.Nature 620,7 8–85 (2023).
+33. Kobayashi, T. et al. Coherent optical transceivers scaling and integration
+challenges.Proc. IEEE 110, 1679–1698 (2022).
+34. Kari, S. R. et al. Realization of an integrated coherent photonic platform for
+scalable matrix operations.Optica 11,5 4 2–551 (2024).
+35. Zhu, Y. et al. Silicon photonic neuromorphic accelerator using integrated
+coherent transmit-receive optical sub-assemblies. Optica 11,5 8 3 –594
+(2024).
+36. Tang, Z. Z. et al. Photonics-based microwave frequency mixing: methodology
+and applications.Laser Photon. Rev. 14, 1800350 (2020).
+37. Gao, Y. R. et al. Ku-band analog photonic down-conversion link with coherent
+I/Q image rejection and digital linearization.Opt. Express31,2 1 3 5–2146 (2023).
+38. Wei, C. et al. High-speed waveguide-coupled photodiode arrays on thin- ﬁlm
+lithium niobate platform.Proceedings of the 2023 International Topical Meeting
+on Microwave Photonics (MWP)1–4 (IEEE, Nanjing, China, 2023).
+39. Zhang, X. et al. Low-loss microwave photonics links using hollow core ﬁbres.
+Light Sci. Appl. 11, 213 (2022).
+40. Chen, Y. K. et al. Compact optical 90° hybrid based on a wedge-shaped 2 × 4
+MMI coupler and a 2 × 2 MMI coupler on a thin-ﬁlm lithium niobate platform.
+Opt. Lett. 49, 1145–1148 (2024).
+41. RAM-TECH. 90° Optical Hybrid .a t https://ram-tech.co.il/ixblue-optical-phase-
+demodulators/(2024).
+42. Tasker, J. F. et al. Silicon photonics int erfaced with integrated electronics for
+9 GHz measurement of squeezed light.Nat. Photon. 15,1 1–15 (2021).
+43. Buchali, F. et al. Implementation of 6 4QAM at 42.66 GBaud using 1.5 samples
+per symbol DAC and demonstration of up to 300 km ﬁber transmission.
+Proceedings of the 2014 Optical Fiber Communications Conference and Exhibi-
+tion (OFC).1 –3 (IEEE, San Francisco, CA, USA, 2014).
+44. Lal, V. et al. 1.6Tbps coherent 2-chan nel transceiver using a monolithic Tx/Rx
+InP PIC and single SiGe ASIC. Proceedings of the 2020 Optical Fiber Commu-
+nications Conference and Exhibition (OFC).1 –3 (IEEE, San Diego, CA, USA, 2020).
+45. Yamanaka, S. et al. Silicon photonics coherent optical subassembly with EO
+and OE bandwidths of over 50 GHz. Proceedings of the 2020 Optical Fiber
+Communications Conference and Exhibition (OFC).1 –3 (IEEE, San Diego, CA,
+USA, 2020).
+46. Wang, Y. L. et al. Ultrahigh-speed graphene-based optical coherent receiver.
+Nat. Commun. 12, 5076 (2021).
+47. Seiler, P. M. et al. Multiband silicon ph otonic ePIC coherent receiver for 64 GBd
+QPSK. J. Lightwave Technol. 40,3 3 3 1–3337 (2022).
+48. Ahmed, A. H. et al. A dual-polarization silicon-photonic coherent receiver
+front-end supporting 528 Gb/s/wavelength. IEEE J. Solid-State Circuits 58,
+2202–2213 (2023).
+49. Gläsel, J. et al. 128 GBaud coherent receiver engine with ﬂat frequency
+response. Proceedings of the 2024 Optical Fiber Communications Conference
+and Exhibition (OFC).1 –3 (IEEE, San Diego, CA, USA, 2024).
+50. Hu, Y. T. et al. III/V-on-Si MQW lasers by using a novel phot onic integration
+method of regrowth on a bonding template. Light Sci. Appl. 8,9 3( 2 0 1 9 ) .
+Xie et al. Light: Science & Applications          (2025) 14:172 Page 12 of 12

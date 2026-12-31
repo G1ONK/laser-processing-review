@@ -1,0 +1,1562 @@
+Image quality enhancement method for on-
+orbit remote sensing cameras using invariable 
+modulation transfer function 
+JIN LI1,2,* AND ZILONG LIU3 
+1Department of precision instrument, Tsinghua University, Beijing 100084, China 
+2Electrical Engineering Division, Department of Engineering, University of Cambridge, Cambridge, 
+UK 
+3Optical Division, National Institute of Metrology, Beijing 100029, China 
+*jl918@cam.ac.uk 
+Abstract: Remote sensing cameras in the visible/near infrared range are essential tools in 
+Earth-observation, deep-space exploration, and celestial navigation. Their imaging 
+performance, i.e. image quality here, directly determines the target-observation performance 
+of a spacecraft, and even the successful completion of a space mission. Unfortunately, the 
+camera itself, such as a optical system, a image sensor, and a electronic system, limits the on-
+orbit imaging performance. Here, we demonstrate an on-orbit high-resolution imaging 
+method based on the invariable modulation transfer function (IMTF) of cameras. The IMTF, 
+which is stable and invariable to the changing of ground targets, atmosphere, and 
+environment on orbit or on the ground, depending on the camera itself, is extracted using a 
+pixel optical focal-plane (PFP). The PFP produces multiple spatial frequency targets, which 
+are used to calculate the IMTF at different frequencies. The resulting IMTF in combination 
+with a constrained least-squares filter compensates for the IMTF, which represents the 
+removal of the imaging effects limited by the camera itself. This method is experimentally 
+confirmed. Experiments on an on-orbit panchromatic camera indicate that the proposed 
+method increases 6.5 times of the average gradient, 3.3 times of the edge intensity, and 1.56 
+times of the MTF value compared to the case when IMTF is not used. This opens a door to 
+push the limitation of a camera itself, enabling high-resolution on-orbit optical imaging. 
+© 2017 Optical Society of America 
+OCIS codes: (110.4100) Modulation transfer function; (110.4850) Optical transfer functions; (280.4788) Optical 
+sensing and sensors. 
+References and links 
+1. 
+C. S. Fraser and M. Ravanbakhsh, “Georeferencing from GeoEye-1 imagery: early indications of metric 
+performance, ” in Proceedings of the ISPRS Hannover Workshop 2009: High-Resolution Earth Imaging for 
+Geospatial Information, C. Heipke, K. Jacobsen, S. Müller, and U. Sörgel, ed. (ISPRS 2009). 
+2. 
+B. Cutler, “Pleiades 1B and SPOT 6 Image Quality status after commissioning and 1st year in orbit, ” in 
+Proceedings of Joint Agency Commercial Imagery Evaluation (JACIE), (JACIE 2014). 
+3. 
+C. Gaudin-Delrieu, J. L. Lamard, P. Cheroutre, B. Bailly, P. Dhuicq, and O. Puig, “The High Resolution Optical 
+Instruments for the Pleiades Earth Observation Satellites, ” in Proceedings of the 7th International Conference 
+on Space Optics (ICSO), (ICSO 2008), pp.14–17. 
+4. 
+M. K. Cook, B. A. Peterson, G. Dial, L. Gibson, F. W. Gerlach, K. S. Hutchins, R. Kudola, and H. S. Bowen, 
+“IKONOS technical performance assessment,” Proc. SPIE 4381, 94–108 (2001). 
+5. 
+R. Ryan, B. Baldridge, R. A. Schowengerdt, T. Choi, D. L. Helder, and S. Blonski, “IKONOS spatial resolution 
+and image interpretability characterization,” Remote Sens. Environ. 88(1), 37–52 (2003). 
+6. 
+M. M. Bronstein, A. M. Bronstein, M. Zibulevsky, and Y. Y. Zeevi, “Blind deconvolution of images using 
+optimal sparse representations,” IEEE Trans. Image Process. 14(6), 726–736 (2005). 
+7. 
+H. Shen, W. Zhao, Q. Yuan, and L. Zhang, “Blind restoration of remote sensing images by a combination of 
+automatic knife-edge detection and alternating minimization,” Remote Sens. 6(8), 7491–7521 (2014). 
+8. 
+J. Lee, J. Chun, and D. Lee, “MTF compensation algorithm based on blind deconvolution for high-resolution 
+remote sensing satellite,” Proc. SPIE 8399, 1–7 (2012). 
+9. 
+J. Li, Z. Liu, and F. Liu, “Using sub-resolution features for self-compensation of the modulation transfer 
+function in remote sensing,” Opt. Express 25(4), 4018–4037 (2017). 
+                                                                                                   Vol. 25, No. 15 | 24 Jul 2017 | OPTICS EXPRESS 17134 
+#297299
+https://doi.org/10.1364/OE.25.017134
+Journal © 2017
+Received 2 Jun 2017; revised 27 Jun 2017; accepted 5 Jul 2017; published 10 Jul 2017
+10. E. Oh and J. K. Choi, “GOCI image enhancement using an MTF compensation technique for coastal water 
+applications,” Opt. Express 22(22), 26908–26918 (2014). 
+11. X. J. Guo, X. L. Liu, C. Ni, B. Liu, S. M. Huang, and M. Gu, “Improving image quality of x-ray in-line phase 
+contrast imaging using an image restoration method,” Opt. Express 19(23), 23460–23468 (2011). 
+12. A. M. Pozo, A. Ferrero, M. Rubiño, J. Campos, and A. Pons, “Improvements for determining the modulation 
+transfer function of charge-coupled devices by the speckle method,” Opt. Express 14(13), 5928–5936 (2006). 
+13. X. Chen, N. George, G. Agranov, C. Liu, and B. Gravelle, “Sensor modulation transfer function measurement 
+using band-limited laser speckle,” Opt. Express 16(24), 20047–20059 (2008). 
+14. J. Li, F. Xing, T. Sun, and Z. You, “Efficient assessment method of on-board modulation transfer function of 
+optical remote sensing sensors,” Opt. Express 23(5), 6187–6208 (2015). 
+15. K. Kohm, “Modulation transfer function measurement method and results for the Orbview-3 high resolution 
+imaging satellite,” in Proceedings of the XXth ISPRS Congress: Geo-imagery Bridging Continents, M. Orhan 
+Altan, ed. (ISPRS 2004), pp. 7–12. 
+16. J. C. Storey, “Landsat 7 on-orbit modulation transfer function estimation,” Proc. SPIE 4540, 50–61 (2001). 
+17. D. Helde, J. Choi, and C. Anderson, “On-orbit modulation transfer function (MTF) measurements for IKONOS 
+and QuickBird,” in Proceedings of the 2006 Civil Commercial Imagery Evaluation Workshop, 
+(NASA/NIMA/USGS Joint Agency Commercial Imagery Evaluation, 2007), 20070038252. 
+18. T. Choi, X. Xiong, and Z. Wang, “On-orbit lunar modulation transfer function measurements for the moderate 
+resolution imaging spectroradiometer,” IEEE Trans. Geosci. Remote Sens. 52(1), 270–277 (2014). 
+19. Z. Wang and X. Xiong, “VIIRS on-orbit spatial characterization using the Moon,” IEEE Geosci. Remote Sens. 
+Lett. 11(6), 1116–1120 (2013). 
+20. P. Liu, F. Huang, G. Li, and Z. Liu, “Remote-sensing image denoising using partial differential equations and 
+auxiliary images as priors,” IEEE Geosci. Remote Sens. Lett. 9(3), 358–362 (2012). 
+21. J. Li, Z. Liu, and S. Liu, “Suppressing the image smear of the vibration modulation transfer function for remote-
+sensing optical cameras,” Appl. Opt. 56(6), 1616–1624 (2017). 
+22. X. Li, X. Gu, Q. Fu, T. Yu, H. Gao, J. Li, and L. Liu, “Removing atmospheric MTF and establishing an MTF 
+compensation filter for the HJ-1A CCD camera,” Int. J. Remote Sens. 34(4), 1413–1427 (2013). 
+23. J. Wang, P. Yu, C. Yan, J. Ren, and B. He, “Space optical remote sensor image motion velocity vector 
+computational modeling, error budget and synthesis,” Chin. Opt. Lett. 3(7), 414–417 (2005). 
+24. T. F. Chan and C.-K. Wong, “Total variation blind deconvolution,” IEEE Trans. Image Process. 7(3), 370–375 
+(1998). 
+1. Introduction 
+Nowadays, remote sensing cameras in the visible/near infrared (IR) range have become an 
+essential tool in earth-observation, deep-space exploration, and celestial navigation [1–5]. The 
+imaging performance of remote sensing cameras directly determines the performance of a 
+spacecraft and it is a crucial factor to the successful completion of a space mission. Here, the 
+imaging performance is the image quality of remote sensing cameras in the visible/near IR 
+range. However, the on-orbit imaging conditions of remote sensing cameras are easily 
+influenced by multiple imaging links, such as solar radiation, atmosphere, vibration, optical 
+system, image sensor and electronic system. The on-orbit imaging link of a remote sensing 
+camera can be summarized into two parts: intra-links and external links. The external links 
+include solar radiation, atmosphere, vibration, etc. The aberration due to external links can be 
+corrected using a radiation correction, a atmospheric correction, and a isolating vibration 
+mechanism. The internal links are produce by the camera itself, including a optical system, a 
+electronic system, and a image sensor. The on-orbit imaging performance is limited by the 
+camera itself, which would result in a reduction of image quality and impede detail 
+identification of ground targets. 
+Blind deconvolution (BD) approaches [6–8] have the potential in pushing the limits of 
+imaging performance due to the camera itself. BD methods have been used to reconstruct 
+remote sensing images for correcting all kinds of aberrations caused by the camera itself, 
+noises, and imaging conditions, such as atmospheric disturbances, defocusing, and relative 
+motion. However, this method has very high computational complexity, which is not suitable 
+for on-orbit application where resources are limited. Recently, modulation transfer function 
+compensation (MTFC) [9–11] has been considered to correct optical aberrations of a full 
+imaging link to improve the image quality and imaging performance of remote sensing 
+cameras. This method first utilizes artificial targets, which are placed prior to the process, or 
+exert effort to collect specific natural targets, in remote sensing images to measure MTF [12–
+                                                                                                   Vol. 25, No. 15 | 24 Jul 2017 | OPTICS EXPRESS 17135 
+19]. However, the external targets for compensating MTF are limited by space and time 
+because the availability and access to external targets are infrequently easy when a remote 
+sensor is working on orbit. Existing MTFC methods are mainly used on ground application. 
+Other methods, such as denoise [20], suppressing vibration [21], compensating atmospheric 
+interference [22], image motion compensation [23], also be used for correct optical 
+aberrations due to different stages, i.e. noise, vibration, atmosphere and image motion, in full 
+imaging link. However, how to push the limitation of the camera itself to on-orbit imaging 
+performance still exists but unsolved issue until now. 
+In this paper, we propose an on-orbit high-resolution imaging method based on invariable 
+modulation transfer function (IMTF). The IMTF is produced by the camera itself, which is 
+stable and invariable to the changing of ground targets, atmosphere, and environment on orbit 
+or ground, describes the imaging performance of the camera itself. Considered the benefits of 
+the IMTF, we firstly measure the IMTF, and then integrate it into an on-orbit camera, which 
+can correct the aberration due to the camera itself. In this paper, we use a pixel optical focal-
+plane (PFP), producing multiple spatial frequency targets, to extract the IMTF at different 
+frequency. The resulted IMTF in combination with a constrained least-squares filter 
+compensates the IMTF for removing the imaging effects limited by camera itself. Figure 1 
+shows the overview sketch of the use of IMTF compensation. Figure 1(a) shows the principle 
+of an optical configure using the IMTF compensation. The optical configuration is composed 
+of PFP sub-system (PFPS) and a remote sensing camera. The PFPS is composed of a light 
+source, a PFP, and a collimator. The lights from the light source pass through the PFP and are 
+modulated into multiple sub-beams. After that, the sub-beams pass through the collimator, 
+which is established by two optical lenses, to produce infinite targets with multiple spatial 
+frequencies. The remote sensing camera is composed of a principal mirror, a secondary 
+mirror, an image sensor, a camera controller, and an IMTF compensation model. The remote 
+sensing camera captures the lights from the PFPS and the images are sensed on the image 
+sensor. The camera controller can transfer the captured images to the IMTF compensator, 
+where the IMTF of the camera is calculated and is stored to an IMTF table memory. When 
+the camera works on a satellite platform, the IMTF compensator performs the image quality 
+enhancement. 
+ 
+Fig. 1. The overview sketch of the principle using IMTF compensation: (a) the optical system 
+of IMTF compensation; (b) PFP structure, which is composed of a glass substrate and a mask 
+layer. 
+Figure 1(b) shows the structure of a PFP. The PFP is a layered structure, which is 
+composed of a glass substrate and a mask layer. The mask layer, fabricated by several metal 
+films, implements the producing of multiple spatial frequency targets. This method pushes the 
+limitation of the camera itself, enabling on-orbit high-resolution imaging. This method has the 
+                                                                                                   Vol. 25, No. 15 | 24 Jul 2017 | OPTICS EXPRESS 17136 
+significant potential in high-accuracy space smart payloads integrated with attitude and 
+position. 
+2. IMTF of remote sensing cameras 
+The imaging link of remote sensing cameras includes atmosphere, satellite platform, optical 
+system, image sensor, and imaging circuits, which is shown in Fig. 2. The light from ground 
+objects passes through atmosphere, and then enters optical system of a camera. The optical 
+signals transformed by the optical system are converted into electrical signals by an image 
+sensor, and digital image are acquired by a series of electronic circuit processing, such as 
+amplifier, analog-digital converter, and non-uniformity correction. 
+ 
+Fig. 2. The imaging link model of a remote sensing camera: (a) on-orbit imaging process of a 
+remote sensing camera in the visible / near IR range; (b) on-orbit imaging model of the camera 
+The image-acquiring process can be modeled into a convolution operation as: 
+ 
+total
+( , )
+( , )
+( , )
+( , )
+g x y
+f x y
+h
+x y
+n x y
+=
+⊗
++
+ 
+(1) 
+where 
+( , )
+g x y is an image captured by a camera, ( , )
+x y is the spatial position of pixels in the 
+image, 
+( , )
+f x y is the original image of a ground object, 
+total( , )
+h
+x y is the total point spread 
+function (TPSF) of the full imaging link of a remote sensing camera, and ( , )
+n x y is the noise 
+of the imaging processing. In Fourier transform domain, Eq. (1) can be expressed as: 
+ 
+total
+( , )
+( , )
+( , )
+( , )
+G
+F
+H
+N
+ξ η
+ξ η
+ξ η
+ξ η
+=
+⋅
++
+ 
+(2) 
+where ( , )
+ξ η is the spatial frequencies in the horizontal direction and vertical direction. The 
+TPSF is influenced and determined by the performance and status of every link. The TPSF 
+can be expressed as: 
+ 
+total
+atmosphere
+platform vibration
+temperature
+optics
+detector
+electronics
+push-broom
+( , )
+( , )
+( , )
+( , )
+( , )
+( , )
+( , )
+( , )
+h
+x y
+h
+x y
+h
+x y
+h
+x y
+h
+x y
+h
+x y
+h
+x y
+h
+x y
+=
+⊗
+⊗
+⊗
+⊗
+⊗
+⊗
+ 
+ 
+(3) 
+where
+optics( , )
+h
+x y is the PSF of the optical system, 
+atmosphere( , )
+h
+x y is the PSF of atmosphere, 
+detector ( , )
+h
+x y is the PSF of the image sensor, 
+electronics( , )
+h
+x y is the PSF of electronic circuits, 
+push-broom( , )
+h
+x y is the PSF of image motion, and ⊗ is a convolution operation. In Fourier 
+transform domain, the total optical transfer function (TOTF) can be expressed as: 
+                                                                                                   Vol. 25, No. 15 | 24 Jul 2017 | OPTICS EXPRESS 17137 
+ 
+total
+atmosphere
+platform vibration
+temperature
+optics
+detector
+electronics
+push-broom
+( , )
+( , )
+( , )
+( , )
+( , )
+( , )
+( , )
+( , )
+H
+H
+H
+H
+H
+H
+H
+H
+ξ η
+ξ η
+ξ η
+ξ η
+ξ η
+ξ η
+ξ η
+ξ η
+=
+⋅
+⋅
+⋅
+⋅
+⋅
+⋅
+ 
+ 
+(4) 
+The TOTF can also be expressed by the total MTF (TMTF) and total phase transfer function 
+(TPTF) as: 
+ 
+total
+atmosphere
+platform vibration
+temperature
+optics
+electron
+detector
+total
+total
+atmosphere
+platform vibration
+temperature
+optics
+detector
+electronics
+push-broom
+i
+i
+H
+MTF
+e
+MTF
+MTF
+MTF
+MTF
+MTF
+MTF
+MTF
+e
+Φ
+Φ
++Φ
++Φ
++Φ
++Φ
++Φ
+=
+=
+×
+×
+×
+×
+×
+×
+×
+ 
+ 
+(
+)
+ics
+push-broom
++Φ
+ 
+(5) 
+where 
+total
+MTF
+ is the TMTF of remote sensing cameras in the full imaging link,
+total
+Φ
+ is the 
+TPTF of remote sensing cameras,
+atmosphere
+MTF
+is produced by atmosphere scatter and 
+absorption, which can be efficiently removed or reduced by a atmosphere radiometric 
+correction. 
+temperature
+MTF
+depends on the efficient thermal control method on the satellite 
+platform. 
+platform vibration
+MTF
+ 
+is produce by the vibration of satellite platform and is suppressed 
+by the vibration isolation. Other parts in the imaging link are produced by camera itself, 
+which 
+is 
+invariable 
+on 
+orbit 
+or 
+ground. 
+We 
+define 
+optics
+detector
+electronics
+push-broom
+MTF
+MTF
+MTF
+MTF
+×
+×
+×
+ as the IMTF of cameras in the imaging link. 
+The existing methods have considered the correct optical aberrations caused by
+atmosphere
+MTF
+, 
+temperature
+MTF
+and 
+platform vibration
+MTF
+ 
+ by means of suppressing vibration, compensating 
+atmospheric interference, temperature controlling. However, camera itself limits the 
+improvement of imaging performance. 
+The IMTF can reflect the imaging performance of a camera itself. In particular, it is 
+invariable to the changing of ground targets, atmosphere, and environment where on orbit or 
+on the ground. In this work, we utilize IMTF to correct the on-orbit imaging distortion due to 
+the camera itself. Edge-based methods are widely used in the rough assessment of on-orbit 
+TMTF of remote sensing cameras, however, unsuitable for accurately measuring of the 
+IMTF. Here, we utilize a surface micromachining method to prepare a pixelated focal plane 
+(PFP), which accurately measures IMTF of a remote sensing camera. The PFP can generate 
+multiple two dimensional (2D) pixelated strips can be used to measure the IMTF of full field 
+of view (FOV) at different imaging modes on the dynamic condition. The measured IMTF 
+can be used to perform the on-orbit or on-ground IMTF compensation because of its 
+invariability. 
+3. Proposed imaging method using IMTF 
+3.1 IMTF measurement based on PFP 
+In general, the IMTF of an optical camera represents transferring capability of the modulation 
+depth from the input to output signal. In order to measure the IMTF at the different spatial 
+frequency, we use a PFP to measure the IMTF of a remote sensing camera. The PFP can 
+produce a target with multiple spatial frequencies, as shown in Fig. 3. 
+                                                                                                   Vol. 25, No. 15 | 24 Jul 2017 | OPTICS EXPRESS 17138 
+ 
+Fig. 3. IMTF measurement: (a) is target signal, where k is the period of the pattern; (b) is the 
+image signal; (a) is the 2D IMTF of a camera (c) is the IMTF of a camera in horizontal 
+direction. 
+The optical energy distribution in the optical FOV can be expressed as: 
+ 
+(1
+( ))
+i
+i
+z
+f x
+α
+β
+=
++
++
+ 
+(6) 
+where 
+( )
+if x is a square wave signal and its frequency is fN/i, fN denotes the Nyquist 
+frequency, i is the positive integer,α denotes the bias and β is the amplitude. The square 
+wave can be expanded into one series mathematic model by using Fourier series as follows. 
+ 
+1
+1
+4
+( 1)
+cos 2 (2
+1)
+2
+1
+k
+N
+i
+k
+f
+f
+k
+x
+k
+i
+π
+π
++
++∞
+=
+−
+
+
+=
+−
+×
+×
+
+
+−
+
+
+∑
+ 
+(7) 
+When the light pass through the optical system, the optical energy distribution at image plane 
+can be expressed as: 
+ 
+( )
+(
+)
+1
+1
+4
+( 1)
+1
+2
+1
+cos 2 (2
+1)
+2
+1
+k
+N
+N
+i
+k
+f
+f
+x
+k
+k
+x
+k
+i
+i
+η
+α
+β
+π
+π
++
++∞
+=
+
+
+−
+
+
+
+
+=
++
++
+Φ
+−
+−
+×
+×
+
+
+
+
+
+
+−
+
+
+
+
+
+
+∑
+ 
+(8) 
+                                                                                                   Vol. 25, No. 15 | 24 Jul 2017 | OPTICS EXPRESS 17139 
+where 
+(
+)
+Nf
+i
+Φ
+ denotes the MTF of camera optical system at 
+Nf
+i . Image sensor of optical 
+camera performs integration and sampling of the optical energy. The maximum and minimum 
+value of the integrated energy on single pixel can be expressed as: 
+ 
+( )
+(
+)
+(
+)
+/2
+max
+/2
+1
+1
+4
+( 1)
+(2
+1)
+2
+1
+sin
+2
+1 (2
+1)
+2
+d
+i
+d
+k
+N
+k
+N
+x dx
+d
+f
+i
+k
+k
+i
+k
+k
+f
+i
+η
+α
+β
+π
+β π
+π
+−
++
++∞
+=
+Γ
+=
+=
++
+−
+−
+
+
+
+
++
+Φ
+−
+
+
+
+
+−
+−
+
+
+
+
+∫
+∑
+ 
+(9) 
+ 
+( )
+(
+)
+(
+)
+3 /2 (
+1)
+min
+/2 (
+1)
+1
+4
+( 1)
+(2
+1)
+2
+1
+sin
+2
+1 (2
+1)
+2
+d
+i
+d
+i
+d
+i
+d
+k
+N
+k
+N
+x dx
+d
+f
+i
+k
+k
+i
+k
+k
+f
+i
+η
+α
+β
+π
+β π
+π
++
+−
+−
++
+−
++∞
+=
+Γ
+=
+=
++
+−
+−
+
+
+
+
++
+Φ
+−
+
+
+
+
+−
+−
+
+
+
+
+∫
+∑
+ 
+(10) 
+where d represents the pixel size of image sensor, fN = 1/2d. Considering the linear feature of 
+the converting of charge-voltage of image sensor, the contrast ratio of image after imaging 
+processing circuits can be expressed as: 
+ 
+max
+min
+out
+max
+min
+-
+=
++
+ξ
+Γ
+Γ
+Γ
+Γ
+ 
+(11) 
+with 
+ 
+(
+)
+1
+max
+min
+1
+4
+(2
+1)
+2( 1)
+-
+=
+2
+1
+sin
+(2
+1)
+2
+2
+1
+k
+N
+k
+N
+f
+i
+k
+k
+i
+k
+f
+i
+k
+π
+β π
+π
++
++∞
+=
+
+
+
+
+
+−
+−
+
+
+
+
+Γ
+Γ
+Φ
+−
+
+
+
+
+
+
+
+
+
+
+
+−
+−
+
+
+
+
+
+
+
+
+
+
+∑
+(12) 
+ 
+(
+)
+max
+min
++
+=2
+d
+α
+β
+Γ
+Γ
++
+ 
+(13) 
+We substitute Eqs. (12) and (13) into Eq. (11). Equation (11) can be expressed as: 
+ 
+(
+)
+(
+)
+1
+out
+1
+(2
+1)
+sin
+4
+( 1)
+2
+=
+2
+1
+(2
+1)
+2
+2
+1
+2
+k
+N
+k
+N
+k
+f
+i
+k
+k
+d
+f
+i
+k
+i
+π
+β
+ξ
+π
+α
+β
+π
++
++∞
+=
+
+−
+
+
+
+
+
+
+
+
+−
+
+
+
+
+
+
+Φ
+−
+
+
+
+
+−
++
+−
+
+
+
+
+
+
+
+
+
+
+∑
+ 
+(14) 
+We substitute fN = 1/2d into Eq. (14). Moreover, we use a Sinc function to simplify Eq. (14). 
+The Sinc (·) is the cardinal Sine function, which is defined by sinc(x) = sin(x)/x and x is its 
+independent variable. Therefore, Eq. (14) can be obtained expressed as: 
+ 
+(
+)
+(
+)
+out
+1
+1
+4
+2
+1
+( 1)
+2
+1
+sinc
+2
+1
+2
+4
+sinc 2
+k
+N
+k
+N
+k
+f
+k
+i
+k
+i
+f
+i
+i
+β
+ξ
+α
+β
+π
+π
+α
+β
+π
+β
+π
++
++∞
+=
+
+
+
+= 
+
+
++
+
+
+
+
+−
+
+
+−
+
+
+×
+Φ
+−
+
+
+
+
+−
+
+
+
+
+
+
++
+
+
+
+
+
+
+≈
+Φ
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+∑
+ 
+(15) 
+The contrast transfer function (CTF) at fN/i can be expressed as: 
+                                                                                                   Vol. 25, No. 15 | 24 Jul 2017 | OPTICS EXPRESS 17140 
+ 
+out
+in
+4
+4
+sin c
+(
+)
+2
+N
+N
+N
+f
+f
+f
+CTF
+MTF
+i
+i
+i
+i
+ξ
+π
+ξ
+π
+π
+
+
+
+
+
+
+
+
+=
+≈
+Φ
+=
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+(16) 
+Based on Eq. (16), the high-accuracy IMTF can be calculated through the CTF. When a 
+remote sensing camera is working on orbit condition, it’s possible to have multiple imaging 
+models because of the drift angle and integration stages variation. The IMTF of field of view 
+(FOV) at different imaging mode is variable. Therefore, a feasible approach is that using PFP 
+measures the IMTF of different FOV points at different imaging model. Then, at least square 
+method is used to fit the high-resolution MTF curve (see Figs. 3(c) and 3(d)). 
+We use the surface micromachining (SM) method to fabricate a PFP and then integrate it 
+into the optical focal plane of a collimator in this study. The width of a pattern in the PFP is 
+determined by the pixel size of the image sensor in a remote sensing camera. The period of 
+the PFP is calculated by 2d0 = 2d*fcollimator/fcamera, where d0 is the width of the pattern, d is the 
+pixel size of the image sensor, fcollimator is the focal length of the PFP optical system, and 
+/fcamera is the focal length of the camera. We set the different period to obtain the different 
+spatial frequencies (fN /i) of the PFP. Moreover, the image of the PFP should at least be equal 
+to the active area of image sensor. Let the active are of the image sensor is L × W, the PFP 
+active area is βL × βW, where β = fcollimator/fcamera. The PFP is mainly composed of the mask 
+that is fabricated by utilizing the SM process, as shown in Fig. 4. The PFP includes a glass 
+substrate and a mask layer. First, the photoresist is poured onto the plated substrate by spin 
+coating. Second, proximity lithography is performed to expose the photoresist through a 
+photomask. Third, the developer is applied to remove the exposed photoresist to form the 
+pattern on the substrate. Fourth, an aluminum membrane, which is mask layer, is plated on 
+the photoresist layer. The part of the aluminum layer is on the surface of the photoresist layer. 
+The part of the aluminum layer is on the surface of the substrate because the exposed 
+photoresist is removed by the developer. A lift-off process removes the photoresist layer. The 
+part of the aluminum layer on the phtotresist is also removed. The etched part in the mask can 
+pass through light, while other parts cannot because they are covered by the aluminum layer. 
+ 
+Fig. 4. SM process to fabricate the PFP 
+3.2 On-orbit imaging using IMTF 
+Because the IMTF is stable and invariable to the changing of ground targets, atmosphere, and 
+environment on orbit or ground, the IMTF can be integrated into a on-orbit camera. When on-
+orbit imaging processing, the IMTF can be used to correct the aberration due to the camera 
+itself. In remote sensing camera system, we introduce an IMTF compensation (IMTFC) unit. 
+Figure 5 shows the working principle of the IMTFC unit. The lights from the PFP, fabricated 
+                                                                                                   Vol. 25, No. 15 | 24 Jul 2017 | OPTICS EXPRESS 17141 
+by Fig. 4, pass through the optical system of the camera and are sensed on the image sensor 
+on the focal plane assembly. Based on Eqs. (11) and (12), the IMTFC unit uses the captured 
+pattern images to calculate the contrast ratio of image. And then, we use Eq. (13) to calculate 
+the IMTF value of the camera. The measured IMTF including different spatial frequency is 
+stored in the IMTF table of IMTFC unite, as shown in Fig. 5(b). When the camera performs 
+an imaging operation, the IMTF controller selects the MTF compensation function. Based on 
+the imaging parameters, the MTF calculation unit (MTFCU) utilizes the IMTF information 
+table to establish the IMTF during image-capturing. The established IMTF is used to perform 
+the compensation in the MTFC processing unit. 
+ 
+Fig. 5. IMTF compensation unit used in a camera, (a) Relationship between MTFC unit and 
+the space camera, (b) Block diagram of MTFC unit and working principle 
+Because the IMTF is some components of the full imaging link of a remote sensing 
+camera, the imaging model based on IMTF can be expressed as 
+ 
+IMTF
+G
+F
+H
+N
+′
+′
+′
+=
+⋅
++
+ 
+(17) 
+where HIMTF is the invariable transfer function value of remote sensing cameras in the full 
+imaging link, F' and G' are the representation in a frequency domain of original image and 
+compensated images, and N' is the noise of the camera. The IMTF compensation is an 
+inversion problem of an imaging process because it use G' to calculate F'. The IMTF 
+compensation is able to remove noise from remote sensing images and recover the original 
+image from one stained by camera itself. It is a crucial issue how to find the optimal 
+                                                                                                   Vol. 25, No. 15 | 24 Jul 2017 | OPTICS EXPRESS 17142 
+degradation model. When the IMTF value is unknown, the blind-based IMTF compensation 
+method generally considers the regularization parameters as a constraint to produce a stable 
+deconvolution. In this paper, we use the PFP to measure the IMTF value HIMTF of the camera. 
+The IMTF compensation process based on Eq. (17) can be expressed as: 
+ 
+-1
+-1
+=
+IMTF
+IMTF
+F
+G H
+F
+N H
+′′
+′
+′
+′
+=
++
+ 
+(18) 
+In Eq. (18), a serious problem is that the noise is amplified by the measured IMTF (HIMTF-1). 
+Therefore, we find a new deconvolution filter Q−1, which is used to perform the IMTFC as: 
+ 
+-1
+-1
+-1
+=
+IMTF
+F
+G Q
+F H
+Q
+N Q
+′′
+′
+′
+′
+=
++
+ 
+(19) 
+The filter requires two conditions: 
+-1
+IMTF
+F H
+Q
+F
+′
+′
+≈
+and 
+-1
+0
+N Q
+′
+≈
+. In this paper, we use a 
+constrained least-squares (CLS) filter as the deconvolution filter because it solve a optimize 
+problem to perform the compensation as: 
+ 
+(
+)
+2
+2
+2
+min (
+)=
+IMTF
+J F
+QF
+G
+H
+F
+N
+λ
+′′
+′′
+′
+′′
+′
++
+−
+−
+ 
+(20) 
+where λ is the Lagrange factor. Solving a minimum operation, the compensated image can be 
+expressed as: 
+ 
+(
+)
+1
+T
+T
+=
+T
+IMTF
+IMTF
+IMTF
+F
+H
+H
+Q Q
+H
+G
+γ
+−
+′′
+′
++
+ 
+(21) 
+where γ = 1/λ. Equation (21) can also be expressed as: 
+ 
+T
+2
+2
+2
+2
+2
+[
+]
+1
+=
+IMTF
+IMTF
+IMTF
+IMTF
+IMTF
+H
+H
+H
+H
+H
+H
+F
+G
+H
+Q
+H
+G
+H
+H
+Q
+γ
+γ
+′′
+′
+=
++
+
+
+
+
+′
+
+
++
+
+
+ 
+(22) 
+where Q is the smoothing matrix, γ is a parameter which controls the strength of the smooth 
+constraint. In this paper, we use the signal noise ratio (SNR) of the remote sensing camera to 
+express QQT, i.e. QQT = 1/SNR, because the SNR can represent the power spectrum of the 
+image and noise. The SNR values can be determined by two methods. One method is that the 
+noise of a camera can be measured on-ground. Another method is that the noise is extracted 
+from a homogenous region of the remote sensing camera. In this paper, we adopt the second 
+method to evaluate the SNR of the camera. 
+4. Experimental Results 
+In order to verify the imaging method using the IMTF compensation, experiments on a 
+remote sensing camera are performed. Figure 6 shows the principle of the experiment setup. 
+The measurement setup includes an integrating sphere, a collimator, a vapor floating 
+platform, etc. The integrating sphere can produce the uniform lights. The collimator provides 
+an infinite target for the experimental system. The different PFP having fixed frequency is 
+installed on the focal plane of a collimator to measure the IMTF of the optical remote sensing 
+camera. Two imaging experiments are performed using the measured IMTF on ground and on 
+orbit. 
+                                                                                                   Vol. 25, No. 15 | 24 Jul 2017 | OPTICS EXPRESS 17143 
+ 
+Fig. 6. Experiment setup 
+After the extraction of an IMTF of the camera using the setup in Fig. 6, we use a testing 
+target to replace the PFP to test our method. The testing target in laboratory is used as the 
+imaging targets. The camera is our self-developed, the aperture diameter was 203.2 mm, and 
+that for the focal length was 2032 mm, and the F/ratio of the optical system was 10. The 
+image sensor was a CMOS detector, and the image resolution was 1280 × 1024 pixels. When 
+the IMTFC controller performs an open operation command of the MTFC (see Fig. 5(b)), the 
+captured image is transferred into the IMTFC unit. The IMTFC unit performs the IMTFC 
+process to obtain a compensated image, which is output to the ground testing device. When 
+the IMTFC controller performs a close operation command of the MTFC (see Fig. 5 (b)), the 
+function of IMTFC is not performed. The captured image is directly output to the ground 
+testing device. Under the different cases, the captured images are shown in Fig. 7. As the 
+displayed results, the, the use of the IMTFC can obtain the better quality than the case without 
+the IMTFC. 
+                                                                                                   Vol. 25, No. 15 | 24 Jul 2017 | OPTICS EXPRESS 17144 
+ 
+Fig. 7. Image on ground, (a) on-ground image without IMTF compensation; (b) on-ground 
+image with IMTF compensation 
+We also use a ground target when a camera on-orbit working to test our method. The 
+remote sensing camera is a high-resolution panchromatic camera. The orbit height is 644 km. 
+The optical system is an on-axis three mirror anastigmatics (TMA). The resolution of this 
+camera is 2m, which is the designed value without IMTFC and without consideration of the 
+imaging condition influence, such as atmosphere, vibration, etc. The spectral band is 
+450nm~900nm. The camera captures a target field on ground, which is shown in Fig. 8(a). 
+Figures 8(b) and 8(c) shows the different results with and without IMTFC. We use the several 
+parameters, such as mean value (MV), standard deviation (SD), contrast ratio (CR), entropy, 
+average gradient (AG), edge intensity (EI), to compare the image quality with and without 
+IMTF compensation. These parameters are suitable for the evaluation of remote sensing 
+images in human visual or machine perception. AG represents remote sensing image clarity 
+and can describe the degree of improvement in the remote sensing image quality and change 
+rate of any minute detail contrast. The larger the AG, the more levels an image has and the 
+image becomes clearer. Image entropy reflects the abundance of information in an image; the 
+image quality is determined by comparing the changes in the amount of information. SD 
+reflects the luminance of a remote sensing image. The experimental results are shown in 
+Tables 1 and 2. The image quality with PFP has the better imaging performance because this 
+method compensates the IMTF of the camera. 
+                                                                                                   Vol. 25, No. 15 | 24 Jul 2017 | OPTICS EXPRESS 17145 
+ 
+Fig. 8. Image on orbit, (a) on-orbit image, (b) on-orbit target part without IMTF compensation; 
+(d) on- orbit target part with IMTF compensation. 
+Table 1. Evaluation of on-ground image with and without IMTF compensation method 
+Methods 
+SD 
+Entropy 
+AG 
+EI 
+Direct imaging 
+54.87 
+7.30 
+4.12 
+46.07 
+IMTF compensation 
+63.84 
+7.45 
+5.19 
+55.04 
+Table 2. Evaluation of on-orbit image with and without IMTF compensation method 
+Methods 
+SD 
+Entropy 
+AG 
+EI 
+Direct imaging 
+51.36 
+6.58 
+3.03 
+32.38 
+IMTF compensation 
+51.80 
+6.69 
+3.97 
+36.22 
+Finally, we also comparison the captured images when a remote sensing camera is 
+working on orbit. The remote sensing camera is also a panchromatic camera. The optical 
+system is a off-axis three mirror anastigmatics(TMA). Figure 9 shows the imaging results. As 
+the display results, the captured image with IMTFC can keep the detail information. 
+                                                                                                   Vol. 25, No. 15 | 24 Jul 2017 | OPTICS EXPRESS 17146 
+ 
+Fig. 9. imaging results, (a) without IMTFC, (b) with IMTFC, (c) magnification of local part 
+without IMTFC, and (d) magnification of local part with IMTFC 
+We also compare the image quality with and without IMTF compension using average 
+gray value, AG and EI. The average gray value reflects the image luminance. AG reflects the 
+image sharpness, and EI reflects the variation of detail information and textural features of a 
+image. Table 3 shows the comparsion results of two images, where experimential resluts 
+indicate that the proposed method increases the average gray by 1.31 (1.46%), the average 
+gradient by 25.6 (6.5 times), and edge intensity by 70.16 (3.3 times) compared to the case 
+when IMTF is not used. The average gray of two methods are basically same. However, for 
+the AG and EI, the latter method is obviously advantage, which represets that using of the 
+IMTFC can obtian the rich texture information of a image. We also extract the MTF of two 
+captured images using a edge-based extraction method. Figure 10 shows the MTF curve of 
+different cases. Table 4 shows the MTF value at Nyquist frequency for different methods. The 
+MTF value with IMTFC at is 0.1061 and 0.0414 without IMTFC, which means this method 
+can improve a 1.56 times of the MTF value. The low frequency part in a MTF curve mainly 
+determintes the image contrast, and high-frequency part mianly determintes the image 
+                                                                                                   Vol. 25, No. 15 | 24 Jul 2017 | OPTICS EXPRESS 17147 
+definition. From the area surrounded by the MTF curve, the area with IMTFC is larger than 
+one wiout IMTFC, which represents the image with IMTFC has a higher contrast and 
+definition. 
+Table 3. Evaluation of image quality with and without IMTF compensation method 
+Methods 
+Average gray 
+AG 
+EI 
+Without IMTFC 
+89.89 
+3.91 
+20.64 
+With IMTFC 
+91.20 
+29.51 
+90.80 
+ 
+Fig. 10. MTF curve with and without IMTFC 
+Table 4. MTF value at Nyquist frequency with and without IMTF compensation 
+Methods 
+MTF 
+Without IMTFC 
+0.0414 
+With IMTFC 
+0.1061 
+Measured MTF of the camera 
+0.288 
+Finally, we test the processing speed of our IMTFC. We use a blind de-convolution 
+method as the reference method. In the blind de-convolution method, we solve the 
+minimization of a convex total variation energy model [24] to compensate remote sensing 
+images. These two methods are implemented on a Xilinx FPGA with a 32-bit MicroBlaze 
+processor. The system working frequency is 100MHz. We use a remote sensing image as a 
+test image. The image size is 830 × 437 pixels and the bit depth is 8 bit per pixel. Table 5 
+shows the comparison results of the different implementation. Our method has the less time-
+consuming, only taking 344.7ms, because our method only needs to read the stored IMTF 
+values and perform a CLS filter, while the blind de-convolution method needs to perform 
+complicated iteration and optimization calculations. Moreover, our method occupies the less 
+hardware resources compared with the blind de-convolution method. The implementation of 
+two methods are only used for the evaluating of calculation process and not optimized. In 
+future applications, our method could be optimized further using some hardware primitive 
+resources of the FPGA. 
+Table 5. Comparisons of processing speed for different methods 
+Methods 
+Processing time/s 
+Occupied key hardware resources 
+IMTFC method 
+0.3447 
+Slices 
+2800/20,000(14%) 
+LCs 
+15360/128,000 (12%) 
+Block RAM 
+81/264 (31%) 
+Blind de-convolution 
+168.6466 
+Slices 
+14400/20,000(72%) 
+LCs 
+81920/128,000(64%) 
+Block RAM 
+213/264(81%) 
+                                                                                                   Vol. 25, No. 15 | 24 Jul 2017 | OPTICS EXPRESS 17148 
+5. Conclusion 
+In this paper, we proposed an image quality enhancement technique for on-orbit operation of 
+remote sensing cameras in the visible / near IR range, based on the IMTFC, is proposed and 
+tested experimentally. The PFP is utilized to generate a difference frequency calibration 
+reference for compensating IMTF of remote sensing cameras. Experiments show that our 
+method is good enough to implement high-resolution imaging using IMTF compensation. We 
+prove that, as demonstrated by our experimental results on an on-orbit panchromatic camera, 
+the use of IMTFC can increase 6.5 times of the average gradient, 3.3 times of the edge 
+intensity, and 1.56 times of the MTF value compared to the case when IMTF is not used. We 
+believe that the IMTF compensation model has the potential in multiple remote sensing 
+cameras. 
+Funding 
+National Natural Science Foundation of China (NSFC) (Grant No. 61505093, 61505190); 
+National Key Research and Development Plan (Grant No. 2016YFC0103600). 
+Acknowledgments 
+The authors would like to express their sincere thanks to Dr. Wei Meng and Prof. Guoning Li 
+for the suggestions of experiments. 
+ 
+                                                                                                   Vol. 25, No. 15 | 24 Jul 2017 | OPTICS EXPRESS 17149 

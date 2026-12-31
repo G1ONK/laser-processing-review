@@ -1,0 +1,656 @@
+1
+Scientific Reports | 7: 12479  | DOI:10.1038/s41598-017-12752-2
+www.nature.com/scientificreports
+An efficient method for measuring 
+the internal parameters of optical 
+cameras based on optical fibres
+Jin Li1 & Shou-Fu Tian2
+In this work, we report an expedient auto-collimating method for self-measuring the internal 
+parameters (IPs) of optical cameras. Several key optical components, including the thin optical fibre 
+(TOF), reflecting prism, and receiver, are introduced into optical cameras. The TOF outgoing end and 
+area-array image receiver are integrated onto the focal-plane assembly of optical cameras. Different 
+wavelengths of light, which are emitted by external sources, are transmitted to the focal plane 
+through optical fibres. Because one optical fibre can transmit different wavelengths of light, the same 
+position on the focal plane can obtain point light sources (PLSs) with different wavelengths. Then, the 
+optical system of the cameras spontaneously transforms the PLSs into auto-collimating lights. The 
+auto-collimating lights are reflected by a two-plane prism, return to the camera optical system, reach 
+the focal plane and are received by the area-array sensor. Finally, the IPs are calculated based on a 
+mathematical model of the imaging relation between fibre light sources and images. The experiment 
+confirms that this method is efficient and has a level of precision of dozens of micrometres for an 
+optical camera with a short focal length and small field of view. Our method is suitable for on-orbit IP 
+measurements for cameras without spatial or temporal limitations.
+The position determination accuracy based on images is an important technique index of space optical cameras. 
+Internal parameters (IPs) are a perquisite for the image position determination of space cameras1–6. However, the 
+IPs are easily affected by the space environment. The drifting of IPs significantly affects the position determination 
+precision. Therefore, an efficient method for measuring IPs is very important for remote sensing optical cameras.
+The current measurement technologies for the IPs of optical cameras are relatively well developed in the lab7–10. 
+In11, G. Wu, et al. adopt an angle measurement method to calculate the IPs in the lab. The angle-based measure-
+ment methods have a very high calibration precision, which can reach the level of several micrometres. However, 
+the lab-measured IPs always significantly change when optical cameras work on satellites. On-orbit calibration 
+technologies are mainly based on a ground control point (GCP) method12. The GCPs generally match the remote 
+sensing images and digital elevation model (DEM) to calibrate the IPs13. The SPOT series satellites mainly adopt 
+the GCP-based method. The IKONOS satellites use the Lunar Lake as calibration targets to measure their internal 
+parameters. The GCP methods require a large number of ground control points. However, the available GCPs are 
+not easily obtained. The Pleiades satellite uses a 180-degree manoeuvring method to replace the GCP method14–16, 
+but this method is limited by space and time. Self-calibration technologies of the internal parameters of cameras 
+have gradually been noticed17. A self-calibrating bundle adjustment is a valuable method for camera calibration, 
+and several reasons are summarized in18. In19, Derek D. Lichti et al. compare three geometric self-calibration 
+methods for rang cameras. The self-calibration bundle adjustment is slightly superior, but the self-calibration 
+bundle adjustment methods suffer from a long computation time20.
+In this paper, we would like to break away from the algorithm-based puzzle and apply a physical method 
+to solve the problem regarding the self-measurement of internal parameters of optical cameras. We propose 
+a high-efficiency self-measurement method for the internal parameters of optical cameras without spatial or 
+temporal limitations. We do not use external reference targets to implement the self-measurement of internal 
+parameters of optical cameras. We introduce several key optical components, including an optical fibre, a reflect-
+ing prism, and an image receiver into an optical camera system.
+1Department of precision instrument, Tsinghua University, Beijing, 100084, China. 2School of Mathematics 
+and Institute of Mathematical Physics, China University of Mining and Technology, Xuzhou, 221116, China. 
+Correspondence and requests for materials should be addressed to J.L. (email: hljj_tsinghua@163.com) or S.-F.T. 
+(email: sftian@cumt.edu.cn)
+Received: 30 January 2017
+Accepted: 15 September 2017
+Published: xx xx xxxx
+OPEN
+www.nature.com/scientificreports/
+2
+Scientific Reports | 7: 12479  | DOI:10.1038/s41598-017-12752-2
+The principle of our method is shown in Fig. 1. Generally, a remote sensing camera is composed of an optical 
+system, a focal plane and an electronic system. Here, the optical system is a coaxial three-mirror-anastigmat 
+(TMA) system, which is composed of the first mirror, second mirror, third mirror, folding mirror, and focusing 
+mirror. The focal plane is composed of multiple charge coupled devices (CCDs) and a mechanical structure. The 
+mechanical structure is used to assemble multiple CCDs into a staggered CCD line array, which is also called the 
+interleaving assembly of CCDs. The staggered CCD line array is the image sensors of the camera. Retaining the 
+original optical system and CCD image sensor of the camera, we introduce the optical fibre and area-array CMOS 
+sensor into the focal plane of the camera to measure the internal parameters.
+We call the CMOS sensor and optical fibre an integration transceiver sensor because it can simultaneously 
+produce and receive light. The integration transceiver sensor is placed on the interleaving area of CCD sensors, 
+adjacent to the CCD sensors. The integrated system merges two coupling optical paths: (1) optical path of the 
+camera and (2) calibration optical path. The camera optical path constitutes the TMA system and CCD sensors. 
+The light (orange line in Fig. 1) of ground target reflection and radiation passes through the TMA system and 
+is sensed by the CCD sensor to complete the on-orbit imaging. The calibration optical path includes an optical 
+fibre, a testing camera optical system, a reflecting prism, and a receiver. The reflecting prism is installed on the 
+truss of the second mirror. The output end of the optical fibre and the area-array CMOS image sensor are installed 
+on the focal-plane assembly of the optical camera. Different wavelength lights, which are emitted by external 
+light-emitting diodes (LEDs) of the camera, are transmitted to the focal plane of the camera as point light sources 
+by the optical fibre. The diameter of the optical fibre is less than 0.1 mm. A complementary metal oxide semicon-
+ductor (CMOS) sensor is used as the receiver. The output end of the optical fibre and CMOS sensor are integrated 
+into an integration transceiver sensor (ITS) of optical resources. The ITS emits lights and spontaneously becomes 
+auto-collimating lights when passing through the camera optical system. The auto-collimating lights (red and 
+blue lines in Fig. 1) are reflected by the two-plane prism and return to the camera optical system. Then, the lights 
+pass through the camera optical system, reach the focal plane and are received by the ITS. The thin optical fibre 
+has multiple merits such as small size, simple installation, high efficiency, and low working power. Because one 
+Figure 1.  Principle of the self-measurement based on optical fibres; (a) optical camera, where the reflective 
+prism is installed on the truss of the second mirror and the CMOS sensor and optical fibre are installed on the 
+focal plane; (b) optical fibre source, which is a two-lead p-n junction diode. After a suitable voltage is applied 
+to the leads, electrons can recombine with electron holes in the narrowed depletion region and release energy 
+in the form of photons. The produced light is collimated via a collimated optical lens and transmitted via the 
+optical fibre; (c) light distribution of the optical fibre source, which is a Gaussian distribution and used as the 
+point source of the calibration method; (d) focal plane of the camera, which is composed a staggered CCD line 
+array, and the transceiver sensor is located on the interleaving area adjacent to the CCDs.
+www.nature.com/scientificreports/
+3
+Scientific Reports | 7: 12479  | DOI:10.1038/s41598-017-12752-2
+optical fibre can transfer different wavelengths of lights, the same position on the focal plane can obtain different 
+point light sources. The reflecting prism has two planes, which have a constant angle α between the normal vec-
+tors. The two planes of the prism are plated by the red and blue filters. The auto-collimating image of two colour 
+points at the same position is recognized by the CMOS image colour.
+Results
+To verify the feasibility of this method, we set up an experimental system. The principle diagram is shown in 
+Fig. 2. The experimental setup includes optical fibres, a fibre source, a turntable, a reflected mirror, a CMOS 
+sensor and an electronic board for image acquisition and processing. The established setup is shown in the sup-
+plementary part. In the experimental setup, the camera optical system uses a coaxial Cassegrain system, which 
+is composed of a primary mirror and a secondary mirror. As shown in Fig. 2, the optical configuration of the 
+camera is different from that of Fig. 1. Different remote sensing cameras generally have different types of optical 
+systems, which do not affect our method. Our method is suitable for measuring different types of remote sensing 
+optical systems. In Fig. 2, we use the coaxial Cassegrain system in the test camera to verify our method. Other 
+optical systems are also suitable for our method. In Fig. 2, the FOV of the camera is 1 degree. f is the nominal 
+focal length, whose nominal value is 1.026 m. The working voltage of the CMOS sensor is 5 V, and the working 
+electronic current is 0.27 A. The image resolution is 1280 × 1024 pixels. The pixel size is 5.3 µm, and the valid 
+receiving size is 6.784 mm × 5.4272 mm. The diameter of the optical fibre is 0.1 mm. The optical fibre source is a 
+halogen light source. The angular position resolution of the turntable is 3.6 arc seconds. The positioning accuracy 
+of the angular position is 5 arc seconds. In our experiment, we use the reflected mirror, which is installed on the 
+precision turntable, to replace two reflecting planes of the two-plane prism through a rotation. After the precision 
+turntable rotates 2a degree around the y-axis, the twice imaging simulates the imaging process, where two colour 
+parallel lights are reflected by the two-plane prism and sensed by the CMOS sensor.
+The installation position of the CMOS sensor on the focal plane is shown in the supplementary part. We take 
+the centre of the focal plane as the original point to define a focal-plane coordinate system. The positive direction 
+of the x-axis points to the left, and the positive direction of the y-axis points upwards. The original point of the 
+CMOS coordinate system is the left corner of the valid part of the CMOS sensor. In the focal-plane coordinate 
+system, the centre of the valid part of the CMOS sensor is at (3.950, 0.685), where the unit is millimetre. Let the 
+position of one pixel be (m, n) in the CMOS coordinate system. Based on the coordinate transforms, the position 
+in the focal-plane coordinate system is (7.342-0.0053*m, 3.3986-0.0053*n). In the experimental setup, the posi-
+tions of five fibre point sources L1, L2, L3, L4, and L5 are (−5.05, −2.5), (−4.55, −2.0), (−5.05, −0.5), (−4.55, 
+0.5) and (−5.05, 1.0), respectively.
+First, one of the fibre sources is lit, and the ITS produces a spot image. The energy distribution of the captured 
+image is shown in Fig. 3. From the image, the optical fibre source can be used as an ideal point light source. 
+Therefore, the optical fibre can transform the external source to a point light source on the optical focal plane, 
+which can be used to measure the internal parameters of the optical camera.
+Second, all fibre sources are lit. The original position of the reflected mirror is adjusted by the turntable to 
+ensure that the images of the point light sources locate on the left part of the CMOS sensor. To precisely extract 
+the centroid and measure the relative parameters in the equation group, we filter the low grey points of the origi-
+nal image and extract the grey centre. We use a correlation algorithm to calculate the centroid of each point. The 
+distribution of the correlation operation results before and after the rotation is shown in Fig. 4. The correlation 
+operation results can be used to determine the corresponding centroid coordinates of the image point. We control 
+the precision turntable to rotate the reflected mirror by 2a = 0.1 degree around the y-axis, which simulates the 
+reflecting prism with a = 1 degree.
+The pixel size of the CMOS sensor is 5.3 µm, and the valid receiving size is 6.784 mm × 5.4272 mm. The origi-
+nal point of the CMOS coordinate system is the top left of the valid part of the CMOS sensor. In two group exper-
+iments, the positions of five point sources in the image sensor coordinate are shown in Table 1.
+Based on the imaging model, we solve Eq. 6 to obtain the calibration value of the IPs. The calculated principal 
+distance and principal point are shown in Fig. 5. We also use a ground method21–24 to calculate the principal 
+distance and principal point. The calibration method and calibration results are discussed in the Supplementary. 
+We refer to the aforementioned camera as 1# camera. We also use the proposed method to calibrate other two 
+optical cameras, known as 2# camera and 3# camera. The calibration results are discussed in the Supplementary. 
+Figure 2.  Principle of the experimental setup, where f is the nominal focal length.
+www.nature.com/scientificreports/
+4
+Scientific Reports | 7: 12479  | DOI:10.1038/s41598-017-12752-2
+In the previous studies25,26, we also calibrate the 2# camera and 3# camera. The calibration results are discussed 
+in the Supplementary.
+Discussion
+To completely analyse the performance of this method, we also discuss its calibration precision. To test the cali-
+bration precision of this method in an approximately on-orbit environment, our experiment was performed at a 
+laboratory with a constant temperature. The experiment turntable used a gas floating vibration isolation platform 
+to avoid vibration disturbances. We used the proposed method to measure the variation of the principal distance 
+and principal point in the static case. We processed tens of thousands of images to calculate the calibration accu-
+racy. Figures 6 and 7 show the relative calibration value in real time. According to the statistical data in Figs 6 and 
+7, we used the mean square error formula to calculate the calibration accuracy. The calibration accuracy formula 
+is shown in the Supplementary. The calibration accuracy of the principal distance is 0.0165 mm, and the calibra-
+tion accuracy of the principal point is 0.0015 mm.
+The experimental results show that the calibrated deviation of the principal distances is +0.06~−0.06 mm. 
+The calibration precision of the principal distance can reach 0.0165 mm (1δ), and the calibration precision of the 
+principal point can reach 0.0015 mm (1δ). The calibration errors include system assembly errors, focal-plane 
+machining and assembly errors, turntable vibration disturbing, and image extracting errors. For the image 
+Figure 3.  Energy distribution of the image.
+Figure 4.  Distribution of the results of the correlation operation before and after rotation. (a) Before rotation. 
+(b) After rotation.
+Image 
+No.
+First group measurement
+Second group measurement
+x′j(mm)
+y′j(mm)
+x″j(mm)
+y″j(mm)
+1
+5.7318
+−1.2501
+2.2551
+−1.2744
+2
+5.2224
+−0.7591
+1.7476
+−0.7782
+3
+5.6709
+0.7493
+2.1964
+0.7308
+4
+5.1887
+2.2625
+1.7130
+2.2526
+5
+5.6544
+2.7809
+2.1804
+2.7662
+Table 1.  Positions of five point sources in the image sensor coordinate.
+www.nature.com/scientificreports/
+5
+Scientific Reports | 7: 12479  | DOI:10.1038/s41598-017-12752-2
+centroid extraction algorithm, the measurement accuracy can reach 1/20 pixels. The pixel size of the CMOS 
+sensor is 5.3 µm in the experiment, so the maximal extraction accuracy is 0.265 µm.We also test the calibration 
+precision of the aforementioned angle measurement method using Eqs 1–4 in the Supplementary. The calibration 
+precision of principal calibration methods of remote sensing cameras were reported in1927. Table 2 summarizes 
+the comparisons between the proposed method and other methods, which shows that our method has better 
+calibration precision than do the other methods. We also analyze the calibration precision with different remote 
+sensing cameras. The analyzed results are discussed in the Supplementary.
+In our method, each calibration requires one image, and the frame frequency of the image sensor is set to 1 f/s. 
+The processing circuit can solve the IPs in real time. The calibration time of IPs is one second, and the update ratio 
+Figure 5.  Measured values of the principal distance and principal point: (a) principal length value; (b) relative 
+variation of the principal length when the first calculation value is a reference; (c) and (d) principal point values 
+in the x- and y-directions.
+Figure 6.  Relative error of calibration results of the principal distance.
+www.nature.com/scientificreports/
+6
+Scientific Reports | 7: 12479  | DOI:10.1038/s41598-017-12752-2
+of the IPs is 1 Hz. The bundle adjustment method uses 200 images to complete each calibration, and the calibration 
+time is approximately120 minutes20. For a complete calibration, the test field method and goniometric method 
+require 8–20 images and more than 100 images, respectively24. Our method has the minimum time consump-
+tion of each calibration. Moreover, our method can perform a calibration without spatial or temporal limitations 
+because it does not use external reference targets. The aforementioned GCP-based method commonly requires 
+many ground control points, whereas the180-degree manoeuvring method must perform a rigorous reciprocating 
+motion in a particular orbit part. The angle measurement-based method must use a turntable to perform multiple 
+measurements at different FOV points. Therefore, this proposed method simplifies the calibration process, is easy 
+to operate, and has less required auxiliary equipment and computation to calibrate remote sensing cameras.
+The calibration accuracy in the experiment is still acceptable for the remote sensing cameras. The typical envi-
+ronment for remote sensing cameras and the estimation of the accuracy of IPs are discussed in the Supplementary. 
+In our experiment, we use a short-focal-distance and small-FOV camera. The assembly of the optical plane is also 
+limited. The assembly errors have some effects on the calibration precision. In reality, remote optical cameras have 
+a long focal distance and a large FOV. For example, the camera with the focal length of 8 m exhibits a 5-m image 
+positioning accuracy. After the error distribution of image positioning, the camera requires less than 0.05-mm 
+calibration accuracy of the principal distance and principal point. Because the assembly space of the focal plane 
+of the long-focal-distance and large-FOV camera is sufficient, the assembly constant error is very small. When the 
+centroid extraction accuracy remains identical, the measurement errors are also very small. The calibration pre-
+cision is further improved. The long-focal-distance and large-FOV camera commonly uses a large pixel size, e.g., 
+8.75 µm. The calibration accuracy is mainly determined by the position accuracy of the spot image. The extraction 
+accuracy can reach 0.4375 µm using the image centroid extraction algorithm of 1/20-pixel accuracy. The accuracy 
+is acceptable for the requirement of errors less than 50 µm. In addition, the optical configurations of this method 
+are easily integrated into a real remote sensing camera, which is discussed in the Supplementary. Therefore, this 
+method is also suitable for remote sensing cameras with long focal distances and large FOVs.
+Method
+To solve the time and space limitations, we propose a high-efficiency method for self-measuring the internal 
+parameters of optical cameras. To obtain the accurate IPs, a geometric imaging model must be established. The 
+existing methods generally use the internal and external orientation parameters of remote sensing cameras at the 
+moment of photographing to build a mathematical model27–29. In our method, optical fibre sources are located in 
+the self-camera. We need a self-calibration mathematical model based on this method.
+Based on the relationship between the fibre sources and their images on the ITS, we establish a mathematical 
+model to obtain the internal parameters of optical cameras. The equivalent optical path is shown in Fig. 8. The left 
+and right planes of the prism reflect red and blue lights that red and blue light point sources emit, respectively. Let 
+n1 and n2 be the unit normal vectors of the two planes of the prism. The angle between two unit normal vectors is 
+α. In the camera coordinate system, we define a normal vector of the benchmark plane of the prism as 
+=
+n
+n
+n
+n
+[
+,
+,
+]
+x
+y
+z
+T.
+Figure 7.  Relative error of the calibration results of the principal point.
+Methods
+Principal distance
+Principal point
+Self-calibration19
+8.164 mm
+0.0039 mm
+Orientation model27
+18.9 pixels
+1.3 pixels
+Angle measurement
+0.0184 mm (3.47 pixels)
+0.0017 mm (0.32 pixels)
+Our method
+0.0165 mm (3.11 pixels)
+0.0015 mm (0.28 pixels)
+Table 2.  Comparison of the calibration precision of different methods.
+www.nature.com/scientificreports/
+7
+Scientific Reports | 7: 12479  | DOI:10.1038/s41598-017-12752-2
+The normal vector of two reflecting planes of the prism is expressed as
+α
+α
+α
+α
+α
+α
+α
+
+
+
+
+←=
+⋅→
+←=
+−
+⋅→
+=
+
+
+
+−
+
+
+
+.
+n
+T
+n
+n
+T
+n
+T
+( )
+(
+)
+,
+( )
+cos
+0
+sin
+0
+1
+0
+sin
+0
+cos
+(1)
+1
+2
+Therefore, the following formula can be obtained:
+
+
+
+
+
+=
+−
+=
+=
++
+
+
+
+
+
+=
++
+=
+= −
++
+.
+n
+Cn
+Sn
+n
+n
+n
+Sn
+Cn
+n
+Cn
+Sn
+n
+n
+n
+Sn
+Cn
+,
+(2)
+x
+x
+z
+y
+y
+z
+x
+z
+x
+x
+z
+y
+y
+z
+x
+z
+1
+1
+1
+2
+2
+2
+Let the centre coordinate of the focal plane, which integrates the fibre light sources and a receiver, be 
+M x
+y
+f
+(
+,
+, )
+0
+0
+. Taking M as the original point, we build a focal-plane coordinate system, which is parallel toall axes 
+of the camera coordinate system. The nominal value of the internal parameters to be calibrated is denoted as 
+⁎
+⁎
+⁎
+⁎
+⁎
+⁎
+x
+y
+f
+n
+n
+n
+,
+,
+,
+,
+,
+x
+y
+z
+0
+0
+. Then, the real values of the internal parameters are expressed as
+=
++ ∆
+=
++ ∆
+=
++ ∆
+⁎
+⁎
+⁎
+x
+x
+x
+y
+y
+y
+z
+f
+f
+,
+,
+,
+(3)
+0
+0
+0
+0
+0
+0
+0
+=
++ ∆
+=
++ ∆
+=
++ ∆
+.
+⁎
+⁎
+⁎
+n
+n
+n
+n
+n
+n
+n
+n
+n
+,
+,
+(4)
+x
+x
+x
+y
+y
+y
+z
+z
+z
+The entire measurement process has three steps. The three steps are discussed in the Supplementary. Based on 
+the three steps, the measurement of the internal parameters can be established. The measurement of the internal 
+parameters can be expressed as
+=
+⋅
+.
+−
+X
+B
+U
+(5)
+T
+1
+where G is a coefficient matrix and U is a constant matrix. In Eq. 5, the sizes of matrices G, U, and B are ×
+6
+m, 
+×
+1
+6, and ×
+1
+m, respectively. The six unknowns are Δx0, Δy0, Δf, Δnx, Δny and Δnz. The constant parameters, 
+including 
+⁎
+x0, ⁎
+y0, ⁎f , ⁎
+nx, ⁎
+ny, and ⁎
+nz , can be obtained based on the design and calibration of cameras, which can be 
+considered as no error. In addition, the coordinate (xi, yi) of the light point source relative to the centre of the focal 
+plane can be obtained based on the design and calibration of cameras, which can also be considered as no error. 
+The coordinate 
+′
+′
+x
+y
+(
+,
+)
+i
+i of each auto-collimating image can be extracted from the centroid of the CMOS image 
+spot. The maximal extraction precision is 0.1 pixels. For Eq. 5, we use the least-square solution to obtain six inter-
+nal parameters
+−
+=
+−
+.
+∈
+⁎
+U B X
+U
+BX
+(
+)
+min
+(6)
+T
+U R
+T
+2
+2
+Conclusions
+In this paper, we propose a new method for self-measuring internal parameters of remote sensing cameras with-
+out spatial or temporal limitations in real time. We introduce several key optical components, such as a thin opti-
+cal fibre, a reflecting prism, and a receiver, into optical camera systems and simply modify the optical cameras. 
+Figure 8.  Principle of the equivalent optical path.
+www.nature.com/scientificreports/
+8
+Scientific Reports | 7: 12479  | DOI:10.1038/s41598-017-12752-2
+Based on the imaging relationship, we built the mathematical calibration model. The experiment results show that 
+the maximal calibration precision of the principal distance and principle point are 0.0165 millimetres (1δ) and 
+0.0015 millimetres (1δ), respectively. In our experiment, we use a short-focal-distance and small-FOV camera. 
+The assembly of the optical plane is limited. In practice, remote optical cameras have long distances and large 
+FOVs. The calibration precision will be further improved. In future work, we will use an integrated design method 
+to design the optical plane of optical fibres to eliminate the assembly errors.
+References
+	 1.	 Li, J., Xing, F. & You, Z. Space high-accuracy intelligence payload system with integrated attitude and position determination. 
+Instrument. 2, 3–16 (2015).
+	 2.	 Li, J., Zhang, Y., Liu, S. & Wang, Z. Self-calibration method based on surface micromaching of light transceiver focal plane for optical 
+camera. Remote Sensing 8, 893 (2016).
+	 3.	 Radhadevi, P. V., Solanki, S. S., Jyothi, M. V., Nagasubramanian, V. & Geeta, V. Automated co-registration of images from multiple 
+bands of Liss-4 camera. ISPRS Journal of Photogrammetry Remote Sens. 64, 17–26 (2009).
+	 4.	 Bauer, M. et al. Geometrical camera calibration with diffractive optical elements. Opt. Express. 16, 20241–20248 (2008).
+	 5.	 Ricolfe-Viala, C. & Sanchez-Salmeron, A. J. Camera calibration under optimal conditions. Opt. Express. 19, 10769–10775 (2011).
+	 6.	 Lin, P. D. & Sung, C. K. Comparing two new camera calibration methods with traditional pinhole calibrations. Opt. Express. 15, 
+3012–3022 (2007).
+	 7.	 Xu, G., Zheng, A, Li, X. & Su, J. A method to calibrate a camera using perpendicularity of 2D lines in the target observations. 
+Scientific Reports. 6, https://doi.org/10.1038/srep34951 (2016).
+	 8.	 Mortensen, K. I. & Flyvbjerg H. “Calibration-on-the-spot”: how to calibrate an EMCCD camera from its images. Scientific reports, 
+6, https://doi.org/10.1038/srep28680 (2016).
+	 9.	 Xu, G., et al. An optimization solution of a laser plane in vision measurement with the distance object between global origin and 
+calibration points. Scientific reports. 5, https://doi.org/10.1038/srep11928 (2015).
+	10.	 Fu, R., Zhang, Y. & Zhang, J. Study on geometric measurement methods for line-array stereo mapping camera. Spacecraft Recovery 
+& Remote Sensing. 32, 62–67 (2011).
+	11.	 Wu, G., Han, B. & He, X. Calibration of geometric parameters of line array CCD camera based on exact measuring angle in lab. 
+Optics and Precision Engineering. 15, 1628–1632 (2007).
+	12.	 Fourest, S. et al. Star-based methods for Pleiades HR commissioning. Paper presented at Proceedings of XXII ISPRS Congress, 
+Remote Sensing and Spatial Information Sciences, Melbourne, Australia. (2012, August 25 – September 01).
+	13.	 Robertson, B., Beckett, K., Rampersad, C. & Putih, R. Quantative geometric calibration and validation of the rapideye constellation. 
+Paper presented at Proceedings of the 2009 IEEE International Geoscience and Remote Sensing Symposium, Cape Town, South 
+Africa. (2009, July 12–17).
+	14.	 Greslou, D. et al. Pleiades-HR 1A&1B image quality commissioning: innovative geometric calibration methods and results. Paper 
+presented at Proceedings of SPIE, Earth Observing Systems XVIII, San Diego, California, United States. (2013, August 25–29).
+	15.	 Greslou, D., De Lussy, F., Delvit, J., Dechoz, C. & Amberg, V. PLEIADES-HR innovative techniques for geometric image quality 
+commissioning. Paper presented at Proceedings of the 2012 XXII ISPRS Congress International Archives of the Photogrammetry, 
+Remote Sensing and Spatial Information Sciences, Melbourne, Australia. (2012, August 25 – September 01).
+	16.	 De Lussy F. et al. PLEIADES HR in-flight geometric calibration: location and mapping of the focal plane. Paper presented at 
+Proceedings of the 2012 XXII ISPRS Congress International Archives of the Photogrammetry, Remote Sensing and Spatial 
+Information Sciences, Melbourne, Australia. (2012, August 25 – September 01).
+	17.	 Yilmazturk, F. Full-automatic self-calibration of color digital cameras using color targets. Optics Express. 19, 18164–18174 (2011).
+	18.	 Fraser, C.S. Photogrammetric camera component calibration: A review of analytical techniques. Calibration and Orientation of 
+Cameras in Computer Vision (ed. Huang, G.) 95–121 (Springer Berlin Heidelberg, 2001).
+	19.	 Lichti, D. D. & Kim, C. A comparison of three geometric self-calibration methods for range cameras. Remote Sensing. 3, 1014–1028 (2011).
+	20.	 Lipski, C., Bose, D., Eisemann, M., Berger, K. & Magnor M. Sparse bundle adjustment speedup strategies. Paper presented at the 
+18th International Conference in Central Europe on Computer Graphics, Visualization and Computer Vision, Plzen, Czech 
+Republic. (2010, February1–4).
+	21.	 Yuan, F. Qi, W. J. & Fang A. P. Laboratory geometric calibration of areal digital aerial camera. Paper presented at the 35th 
+International Symposium on Remote Sensing of Environment, Beijing, China. (2013, April 22–26).
+	22.	 Chen, T., Shibasaki, R. & Lin, Z. A rigorous laboratory calibration method for interior orientation of airborne linear push-broom 
+camera. Photogrammetric Engineering and Remote Sensing 73, 369–374 (2007).
+	23.	 Yuan, F., Qi, W., Fang, A., Ding, P. & Yu, X. Laboratory geometric calibration of non-metric digital camera. Paper presented at the 
+Proc. of SPIE, Remote Sensing Image Processing, Geographic Information Systems, and Other Applications, Wuhan, China. (2013, 
+October 26-27).
+	24.	 Hieronymus J. Comparison of methods for geometric camera calibration. Paper presented at the Proceedings of XXII ISPRS 
+Congress, Remote Sensing and Spatial Information Sciences, Melbourne, Australia. (2012, August 25 – September 01).
+	25.	 Li, J., Xing, F., Chu, D. & Liu, Z. High-accuracy self-calibration for smart, optical orbiting payloads integrated with attitude and 
+position determination. Sensors. 16, 1176 (2016).
+	26.	 Li, J., Liu, F., Liu, S. & Wang, Z. Optical remote sensor calibration using micromachined multiplexing optical focal planes. IEEE 
+Sensors Journal. 17, 1663–1672 (2017).
+	27.	 Zhang, C.S., Fraser, C.S. & Liu, S. J. Interior orientation error modeling and correction for precise georeferencing of satellite imagery. 
+Paper presented at the Proceedings of the 2012 XXII ISPRS Congress International Archives of the Photogrammetry, Remote 
+Sensing and Spatial Information Sciences, Melbourne, Australia. (2012, August 25 – September 01).
+	28.	 Radhadevi, P. V. & Solanki, S. S. In-flight geometric calibration of different cameras of IRS-P6 using a physical sensor model. 
+Photogramm. Rec. 23, 69–89 (2008).
+	29.	 Wang, M., Yang, B., Hu, F. & Zang, X. On-orbit geometric calibration model and its applications for high-resolution optical satellite 
+imagery. Remote sensing. 6, 4391–4408 (2014).
+Acknowledgements
+This work is supported by Natural Science Foundation of China (no. 61505093, no. 11301527), National High 
+Technology Research and Development Program of China (863Program) (Grant no. 2012AA121503), and 
+General Financial Grant from the China Postdoctoral Science Foundation under Grant Nos. 2015M570498 and 
+2017T100413.
+Author Contributions
+J.L. and S.T. designed initial experimental scheme, and suggested the directions of the experiments. S.T. deduced 
+the accuracy measurement method algorithm. J.L. performed the experiments, analyzed the experiments data, 
+www.nature.com/scientificreports/
+9
+Scientific Reports | 7: 12479  | DOI:10.1038/s41598-017-12752-2
+and wrote the manuscript. S.T. processed and analyzed the experiments data and revised the manuscript. All 
+authors reviewed the manuscript.
+Additional Information
+Supplementary information accompanies this paper at https://doi.org/10.1038/s41598-017-12752-2.
+Competing Interests: The authors declare that they have no competing interests.
+Publisher's note: Springer Nature remains neutral with regard to jurisdictional claims in published maps and 
+institutional affiliations.
+Open Access This article is licensed under a Creative Commons Attribution 4.0 International 
+License, which permits use, sharing, adaptation, distribution and reproduction in any medium or 
+format, as long as you give appropriate credit to the original author(s) and the source, provide a link to the Cre-
+ative Commons license, and indicate if changes were made. The images or other third party material in this 
+article are included in the article’s Creative Commons license, unless indicated otherwise in a credit line to the 
+material. If material is not included in the article’s Creative Commons license and your intended use is not per-
+mitted by statutory regulation or exceeds the permitted use, you will need to obtain permission directly from the 
+copyright holder. To view a copy of this license, visit http://creativecommons.org/licenses/by/4.0/.
+ 
+© The Author(s) 2017

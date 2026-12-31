@@ -1,0 +1,871 @@
+Suppressing the image smear of the vibration
+modulation transfer function for remote-sensing
+optical cameras
+JIN LI,1,2,3,* ZILONG LIU,1,2,3,4 AND SI LIU5
+1Department of Precision Instrument, Tsinghua University, Beijing 100084, China
+2State Key Laboratory of Precision Measurement Technology and Instruments, Beijing 100084, China
+3Collaborative Innovation Center for Micro/Nano Fabrication, Device and System, Beijing 100084, China
+4Optical Division, National Institute of Metrology, Beijing 100029, China
+5School of Engineering and Information Technology, University of New South Wales, Canberra 2610, Australia
+*Corresponding author: hanj_lij@163.com
+Received 21 October 2016; revised 1 January 2017; accepted 17 January 2017; posted 17 January 2017 (Doc. ID 279222);
+published 14 February 2017
+In on-board photographing processes of satellite cameras, the platform vibration can generate image motion,
+distortion, and smear, which seriously affect the image quality and image positioning. In this paper, we create
+a mathematical model of a vibrating modulate transfer function (VMTF) for a remote-sensing camera. The total
+MTF of a camera is reduced by the VMTF, which means the image quality is degraded. In order to avoid the
+degeneration of the total MTF caused by vibrations, we use an Mn-20Cu-5Ni-2Fe (M2052) manganese copper
+alloy material to fabricate a vibration-isolation mechanism (VIM). The VIM can transform platform vibration
+energy into irreversible thermal energy with its internal twin crystals structure. Our experiment shows the M2052
+manganese copper alloy material is good enough to suppress image motion below 125 Hz, which is the vibration
+frequency of satellite platforms. The camera optical system has a higher MTF after suppressing the vibration of the
+M2052 material than before.
+© 2017 Optical Society of America
+OCIS codes: (140.3490) Lasers, distributed-feedback; (060.2420) Fibers, polarization-maintaining; (060.3735) Fiber Bragg gratings;
+(060.2370) Fiber optics sensors.
+https://doi.org/10.1364/AO.56.001616
+1. INTRODUCTION
+Nowadays, high-resolution optical remote-sensing cameras are of
+interest for a wide variety of applications, particularly in remote
+sensing. An optical remote-sensing camera is a very powerful tool
+to realize remote sensing on the satellite platform [1–3]. The im-
+age quality of a remote-sensing optical camera is very important to
+successfully complete tasks in space, such as image positioning,
+target identification, etc. [4–8]. In on-board photographing of
+remote-sensing optical cameras, the many moving parts of the
+satellite platform, such as the solar panel and attitude control
+thruster (ACT), result in an in-orbit vibration problem [9–11].
+The satellite platform vibration will produce relative motion
+between the image of the ground target and the charge transfer
+of the imaging sensor, resulting in imagery with geometric distor-
+tions and image blurring, smearing, and so on [12]. This can
+seriously affect the image quality, positioning accuracy, and image
+resolution. By gradually enhancing the image resolution and
+increasing the focal length of the optical camera, the sensitivity
+to image motion produced by platform vibrations is higher.
+Therefore, it is necessary to suppress the image motion produced
+by satellite platform vibrations for high-accuracy optical camera.
+The modulation transfer function (MTF) can comprehen-
+sively evaluate the imaging performance of an on-board camera.
+Most current satellites employ ground modulation transfer
+function compensation (MTFC) to enhance the imaging
+performance of the remote sensor. Filter-based MTF compen-
+sation approaches are extensively used in ground MTF com-
+pensation. This method includes two steps, namely, (1) the
+MTF measurement and (2) filtering using the measured MTF.
+Oh and Choi adopted a pulse source to measure the MTF and
+used a Wiener filter, which considers the MTF value charac-
+terization as a geometric performance of the Geostationary
+Ocean Color Imager to compensate for the MTF and enhance
+the image quality [13].The compensation results for the filter-
+based MTF compensation methods mainly depend on the
+evaluation of the MTF value from remote-sensing images.
+Li et al., introduced an atmospheric MTF compensation filter
+to enhance the radiometric response performance of an HJ-1A
+1616
+Vol. 56, No. 6 / February 20 2017 / Applied Optics
+Research Article
+1559-128X/17/061616-09 Journal © 2017 Optical Society of America
+CCD [14]. Guo et al., performed MTF compensation in the
+wavelet domain combined with a series of denoising processes
+to improve the image quality [15]. These methods considered
+the total MTF to improve the imaging performance from image
+processing aspects. In this paper, we focus on the modeling of the
+vibrating modulate transfer function (VTMF) and suppressing
+the VMTF using a vibration-isolation mechanism (VIM).
+Recently, research has focused on platform vibrations affect-
+ing the image quality, concentrating on the measurement stage
+of vibrations from images [16,17]. The method of suppressing
+image motion produced by platform vibrations has mainly uti-
+lized image compensation or recovery methods on the ground
+from the image processing aspect. In [18], Chong et al., used
+sub-pixel registration method [19] to calculate the image
+motion value. Then, the image motion is compensated. In [20],
+Li et al., used an MTF filter to recover the platform’s vibration
+image. In this paper, we research a damping alloy material to
+suppress the image motion produced by platform vibrations.
+Material damping is considered to be the most direct and
+effective damping method for vibration problems in remote-
+sensing optical camera. Besides the essential high and stable
+damping capacity, the high elastic modulus, strength, and
+excellent workability are also requisite for damping materials
+orientated to remote-sensing optical camera applications.
+Manganese-cuprum (Mn-Cu) damping alloys are well known
+to have a high damping capacity accompanied by satisfactory
+mechanical properties, such as strength and ductility [21,22].
+M2052 has a very strong damping capacity, and the logarithmic
+decrement is 0.72 [23–28]. In this paper, we use the copper
+damping alloy material Mn-20Cu-5Ni-2Fe (M2052) to at-
+tenuate platform vibrations to improve the transfer function
+of an optical camera. The proposed method can also be used
+in the space-integrated payload [29] and space-compressed
+imaging cameras for micro-satellites [30].
+The rest of this paper is organized as follows. Section 2
+presents the principle of the proposed method. In Section 3,
+the experimental results are demonstrated. Section 4 concludes
+the discussion of the proposed method.
+2. PROPOSED SUPPRESSED-IMAGE-MOTION
+METHOD
+A. Mathematical Model of Transfer Function of
+Vibration Image Motion
+The imaging performance of an on-board CCD camera is gen-
+erally described by the MTF. The majority of existing MTF
+estimation methods were developed based on the theoretical
+methods proposed in [31–35]; these studies aimed to calculate
+the MTF from its knife-edge response. These methods are
+frequently used because knife-edge or step profiles can be easily
+found in observed images, such as rooflines, farmlands, road-
+ways, and tarps laid on the ground ahead of time [36,37].
+In this paper, we created a mathematical MTF of vibration
+image motion.
+Optical camera imaging processes can be modeled as a con-
+voluted operation. The imaging targets can be considered as the
+total of infinite point objects. The optical transfer function
+(OTF) of an optical camera can be expressed as
+OTFηξ 
+Z ∞
+−∞
+Z ∞
+−∞
+PSFxye−jηxξydxdy;
+(1)
+where PSFx; y is a point-spread function (PSF). Since PSF is
+non-zero in the finite field and an integral function, OTFη; ξ
+can be solved. The transfer function OTFη; ξ can be ex-
+pressed by a Taylor expansion as
+OTFη;ξOTF0;0
+
+X
+∞
+n1
+1
+n!
+
+η∂OTFηξ
+∂η
+ξ∂OTFηξ
+∂ξ
+nη0
+ξ0
+:
+(2)
+We first discuss the first-order (n  1) partial differential parts
+in Eq. (2):
+∂OTFη; ξ
+∂η
+η0
+ξ0
+ ∂
+∂η
+Z ∞
+−∞
+Z ∞
+−∞
+PSFx; ye−jηxξydxdy
+η0
+ξ0
+ −j
+Z ∞
+−∞
+Z ∞
+−∞
+xPSFx; ydxdy;
+(3)
+∂OTFη; ξ
+∂ξ
+η0
+ξ0
+ ∂
+∂ξ
+Z ∞
+−∞
+Z ∞
+−∞
+PSFx; ye−jηxξydxdy
+η0
+ξ0
+ −j
+Z ∞
+−∞
+Z ∞
+−∞
+yPSFx; ydxdy:
+(4)
+A line object can be considered as the total of infinite point
+objects. Line-spread functions LSFx and LSFy can be ex-
+pressed by the point-spread function PSFx; y as
+LSFx 
+Z ∞
+−∞
+PSFx; ydy;
+(5)
+LSFy 
+Z ∞
+−∞
+PSFx; ydx:
+(6)
+According to the marginal-distribution definition of probability
+theory, LSFx and LSFy are the marginal probability density
+functions of x and y, respectively. They can be written as
+Z ∞
+−∞
+Z ∞
+−∞
+PSFx;ydxdy
+Z ∞
+−∞
+LSFxdx 
+Z ∞
+−∞
+LSFydy1:
+(7)
+Based on Eqs. (5) and (6), Eqs. (3) and (4) can be expressed as
+∂OTFη; ξ
+∂η
+η0
+ξ0
+ −j
+Z ∞
+−∞
+xLSFxdx;
+(8)
+∂OTFη; ξ
+∂ξ
+η0
+ξ0
+ −j
+Z ∞
+−∞
+yLSFydy:
+(9)
+In the same way, the second-order (n  2) parameters in
+Eq. (2) can be expressed as
+∂2OTFη; ξ
+∂η2
+η0
+ξ0
+ −j2
+Z ∞
+−∞
+x2LSFxdx;
+(10)
+∂2OTFη; ξ
+∂ξ2
+η0
+ξ0
+ −j2
+Z ∞
+−∞
+y2LSFydy;
+(11)
+Research Article
+Vol. 56, No. 6 / February 20 2017 / Applied Optics
+1617
+∂2OTFη;ξ
+∂η∂ξ
+η0
+ξ0
+−j2
+Z ∞
+−∞
+Z ∞
+−∞
+xyPSFx;ydydy:
+(12)
+In the same way, the other-order parameters in Eq. (2) can also
+be calculated. For image motion produced by platform vibra-
+tions, the line-spread function can be considered as the motion
+probability distribution function. Equations (8)–(12) can be ex-
+pressed by statistical averages and statistical n-order moments as
+Z ∞
+−∞
+xnLSFxdx  Exn  mxn;
+(13)
+Z ∞
+−∞
+ynLSFydy  Eyn  my
+n;
+(14)
+Z ∞
+−∞
+Z ∞
+−∞
+xjykPSFx; ydydx  Exjyk  mx;y
+j;k;
+(15)
+where mxn and my
+n denote the statistical n-order moments of ran-
+dom variables x and y, respectively. mx;y
+j;k denotes the (i  j)-order
+cross moments of random variables x and y.
+In the time domain, the integral equations can be expressed as
+Exn  mxn 
+Z ∞
+−∞
+xntf tdt  1
+te
+Z txte
+tx
+xntdt;
+(16)
+Eyn  my
+n 
+Z ∞
+−∞
+yntf tdt  1
+te
+Z tyte
+ty
+yntdt;
+(17)
+Exjyk  mx;y
+j;k 
+Z ∞
+−∞
+xjtyktf tdt
+ 1
+te
+Z tyte
+ty
+xjtyktdt;
+(18)
+where f t is the time probability density. Within the camera
+exposure time te, f t  1∕te. The optical camera transfer func-
+tion of the image motion can be expressed as
+OTFη;ξ  OTF0;0
+ −jηmx
+1  ξmy
+1  1
+2!−j2η2mx
+2  ξ2my
+2  2ηξmx
+1my
+1
+ 1
+3!−j3η3mx
+2  ξ3my
+2  3ηξ2mx
+1my
+2  3η2ξmx
+2my
+1  …:
+(19)
+The transfer function of the image motion can be calculated by
+statistical moments of two-dimensional vibrations of the image
+points on the image plane. The statistical moments can be calcu-
+lated by the vibration function during an image-forming exposure.
+The imaging performance of an on-board CCD camera is generally
+described by the MTF. The MTF can be expressed as Eq. (20),
+MTF  jOTFη; ξj  jHξ; ηe−jθξ;ηj  jHξ; ηj:
+(20)
+B. Suppressing-Image-Motion Method
+In this paper, we use a manganese-cuprum (Mn-Cu) damping
+alloy material to suppress the image motion. The inside of the
+Mn-Cu damping alloy is composed of twin crystals. A twinned
+crystal is composed of two or more domains with the same crys-
+tal lattice and composition but different crystal orientations.
+The principle of suppressing the vibrations of the Mn-Cu
+damping alloy material is shown in Fig. 1. Figure 1 illustrates
+the change in the crystal structure across a twin plane with
+external forces. Without external forces, the number of twin
+crystals is given. When there are external forces, the micro-
+structure surface produces movements to generate the twin
+crystals. The twin crystals are separated by twin planes. In the
+movement process, internal friction is transformed into thermal
+energy, which will be dissipated. Therefore, it can transfer out-
+side vibrational energy into thermal energy, which can be dis-
+sipated. The suppression of the vibrations affecting the object
+can be achieved.
+The stronger the transformed ability is, the better the vibration-
+suppression performance is [38]. For the connecting mechanism
+between the optical camera and the platform, we can adopt a
+higher (Mn-Cu) alloy under a certain structural intensity. Figure 2
+shows the relationships of several materials with the damping per-
+formance and structural intensity [39]. The Mn-Cu M2052 alloy
+generally has a 0.35 logarithmic decrement. Under the proper
+conditions, the logarithmic decrement can reach 0.72, which is
+similar to rubber [40]. In addition, M2052 has a similar tensile
+strength to steel materials. Therefore, it is better at suppressing
+vibration perforations.
+In this paper, we use an Mn-Cu M2052 alloy material to
+prepare the connecting mechanism between the camera and
+the platform. The chemical composition of M2052 is
+Mn73Cu20Ni5Fe2. The melting point is 1100°C. Table 1
+shows the main mechanical properties of M2052 and 2A12.
+Material 2A12 is often used in optical camera structures. As
+Table 1 displays, they have similar strengths. However, the
+damping capacity of M2052 is much higher than that of 2A12.
+C. Simulations of the VIM
+To research the M2052 damping performance’s effect on the
+image quality, we simulate three connecting mechanism struc-
+tures. The optical camera system and the three different
+(a)
+(b)
+Fig. 1.
+Principle of suppressing vibrations: (a) without external
+forces and (b) with external forces.
+1618
+Vol. 56, No. 6 / February 20 2017 / Applied Optics
+Research Article
+connecting mechanism structures are shown in Fig. 3. We use
+two different materials, 2A12 and M2052, to simulate the three
+structures.
+We use a random vibration module in the ANSYS work-
+bench to analysis the resulting suppression data. By applying
+a specific power spectral density function to simulate vibra-
+tions, the maximum displacements in the X , Y , and Z direc-
+tions can be obtained. Figure 4 shows the simulation results.
+Tables 2–4 shows the resulting data. As can be seen from the
+displayed results, the maximum displacement of M2052 is
+much lower than that of the Al alloy.
+D. Performance Analysis of the VIM
+In order to verify the vibration-suppression performances of
+the alloy materials, we prepared three connecting mechanisms
+using an Al alloy, M2052, and Q235 steel. The three different
+connecting mechanisms are shown in Fig. 5(a). The three com-
+ponents are machined by the wire-cutting method and have the
+same sizes. We use a vibration exciter to test the vibration-
+suppression performances of the three materials. Figures 5(c)
+and 5(d) shows the experimental setup. The experimental setup
+includes a vibration platform, accelerated velocity sensor, and a
+weight-simulation camera. The three samples are fixed on the
+vibration platform. We use splints to fix the samples on the
+vibration platform. A 10 kg weight is fixed onto the sample.
+Figure 5(b) is the modal simulation analysis of the setup.
+Table 5 shows the fundamental frequencies. The simulation re-
+sults of the fundamental frequencies can be considered as referen-
+ces for those used in the experiment. Using the vibration platform
+Fig. 2.
+Relationships of several materials with the damping perfor-
+mance and structural intensity.
+Table 1.
+Main Mechanical Properties of M2052 and 2A12
+Name
+M2052
+2A12
+E∕GPa
+98.5
+72
+σs∕MPa
+300
+380
+σb∕MPa
+540
+500
+δ
+0.35
+0.006
+μ
+0.272
+0.33
+a∕×10−6∕°C
+22
+22.7
+Fig. 3.
+Optical camera system and three different materials connect-
+ing the mechanism structures.
+Research Article
+Vol. 56, No. 6 / February 20 2017 / Applied Optics
+1619
+and applying a random vibration signal ranging from 0–600 Hz in
+the frequency domain, we input random vibration signals into the
+three connecting mechanisms. The accelerated velocity sensor
+measures the accelerated velocity of the vibration platform and
+the upper surfaces of the three samples. We compare the transfer
+functions of the three samples in the frequency and time domains
+to evaluate their vibration-suppressing performance. The satellite
+vibration frequency mainly ranges from 0–125 Hz. So, we focus
+on the analysis of the low-frequency part.
+In the experimental setup, the magnetic probes of the accel-
+erated velocity sensor absorb the surface vibration platform and
+weight. They are considered to be the input and output of the
+receiver. By controlling the vibration platform with a computer,
+an accelerated velocity signal is input into the vibration plat-
+form. The accelerated velocity signal is modulated, magnified,
+and transformed to become the displacement signal. The dis-
+placement signal is input into the vibration platform and makes
+it do an up-and-down motion. The displacement signal in-
+cludes the frequency domain signal ranging from 0–600 Hz.
+The output of the accelerated velocity sensor collects the
+accelerated velocity signal on the surface of sample. The out-
+put signal can be displayed from two dimensions: the time
+Table 2.
+Simulation Results of Structure 1 (mm)
+Structure 1
+Al
+M2052
+X direction
+0
+0
+Y direction
+4.63
+0.93
+Z direction
+2.69
+0.66
+Fig. 4.
+Simulation results.
+Table 3.
+Simulation Results of Structure 2 (mm)
+Structure 2
+Al
+M2052
+X direction
+74.40
+6.48
+Y direction
+38.3
+11.11
+Z direction
+18.2
+8.56
+Table 4.
+Simulation Results of Structure 3 (mm)
+Structure 3
+Al
+M2052
+X direction
+10.16
+1.51
+Y direction
+7.91
+0.82
+Z direction
+3.91
+0.67
+Fig. 5.
+Experimental setup: (a) three different materials connecting
+the mechanism samples, (b) simulated structure of fixed samples on
+the vibration platform, (c) vibration platform, and (d) input controller
+of vibration platform.
+Table 5.
+Six Resonance Frequencies
+Mode
+Frequency (Hz)
+Mode
+Frequency (Hz)
+First order
+55.575
+Fourth order
+228.22
+Second order
+58.009
+Fifth order
+269.5
+Third order
+130.99
+Sixth order
+615.17
+1620
+Vol. 56, No. 6 / February 20 2017 / Applied Optics
+Research Article
+domain and the frequency domain. The experimental results
+include the amplitude-frequency responses function, the phase-
+frequency response function, and the temporal acceleration
+function. We focus our discussion on the amplitude-frequency
+response function because it reflects the vibration-suppressing
+performance. The amplitude-frequency response function is
+the ratio of the amplitudes of the input and output accelerated
+velocity signal in the complex plane. The amplitude-frequency
+response curves of the three samples are shown in Figs. 6–8.
+Figure 9 compares three amplitude-frequency responses. At
+around 125 Hz, M2052 has a different amplitude fluctuation
+from the other two materials. At 50–190 Hz, M2052 has a
+lower transfer function than the two other materials. Q235
+has a similar mass compared with M2052. The amplitude-
+frequency response function of Q235 clearly exceeds that of
+M2052. The satellite vibration frequency mainly focuses on
+0–125 Hz. The high-frequency vibration is the main factor
+contributing to image motion in the integration time. So,
+M2052 best suppresses the vibrations to reduce image motion.
+In addition, the three connecting mechanisms produced
+obvious resonances at around 73 Hz. The phase-frequency re-
+sponse curve is shown in Fig. 10. In the experimental setup, the
+resonance is produced by the installation components, such as
+the screw fixation and splint fixation, which can produce several
+different resonance frequencies. As the results show, the vibra-
+tion amplitude of the Al alloy is greater than that of the other
+materials at the first-order resonance frequency. Compared with
+the simulation results displayed, the third-order resonance
+frequency is a match between the simulation and the test. The
+first- and second-order resonance frequencies have errors be-
+cause the installation components produce disturbances.
+3. EXPERIMENTS
+To verify the feasibility of our approach, we use a optical camera
+and a VMTF tester to conduct the imaging experiments. The
+VMTF tester is composed of a screen, a collimator, and a turn-
+table. We make a point source by placing a bright light behind a
+Fig. 6.
+Response curve of amplitude frequency of Al alloy.
+Fig. 7.
+Amplitude-frequency response curve of Q235.
+Fig. 8.
+Amplitude-frequency response curve of M2052.
+Fig. 9.
+Comparison of amplitude-frequency response curves among
+the three samples.
+Fig. 10.
+Phase-frequency response curve.
+Research Article
+Vol. 56, No. 6 / February 20 2017 / Applied Optics
+1621
+screen with a pinhole. We use the micro-electro mechanical sys-
+tem method to fabricate a screen with a single aperture. The
+diameter of the pinhole is 0.7 mm. The screen is installed on
+the focal plane of the collimator. The collimator produces parallel
+lights, and the camera obtains a spot image. Figure 11 shows the
+experimental setup. The system includes a collimating device, an
+optical system, an image sensor, and a high-accuracy turntable.
+The image sensor is a CMOS detector, the pixel size is 5.3 μm,
+and the image resolution is 1280 pixels × 1024 pixels. The cam-
+era is installed on a turntable, which simulates a satellite platform
+and vibrates. An optical collimator is used as the imaging target.
+The optical system is a coaxial Schmidt–Cassegrain optical sys-
+tem. The focal length is 1026 mm, and the F-ratio of the optical
+system is 10. The collimator provides an infinite target for the
+test system.
+First, we carried out laboratory testing to measure the VMTF
+of the camera. We take the sine function as a basis on which to
+build the platform vibration function to analyze the relationship
+between the imaging performance and platform vibrations. The
+platform vibration function can be expressed as
+Y t  A sin
+2π
+T 0
+t  α0
+
+ Nt;
+(21)
+where A is the peak value, T 0 is the period, α0 is the original
+phase, and Nt is random noise. The platform vibration func-
+tion is considered as the vibration input signal. During the camera
+exposure time, the image motion is sampled. By calculating stat-
+istical moments of image motion based on Eq. (19), the optical
+transfer function of the image motion can be obtained. The ex-
+posure time of the camera is ∼0.04–3.84 ms. First, the point
+target is lit up, and the image sensor produces a spot image.
+The energy distribution of the image is shown in Fig. 12. Spot
+images are an ideal point image and can be used in the measure-
+ment of the MTF.
+Then, we use a centroid method to calculate the angular
+velocity of the turntable. Based on Eq. (19) in combination
+with the measured angular velocity, we can calculate the
+VMTF. Figure 13 shows the results of the VMTF during
+an exposure time of 3.84 ms. When the vibration angle is larger
+than 0.05”, the VMTF is obviously reduced. The higher the
+vibration frequency is, the worse the image quality is. For the
+satellite platform, the random vibration focuses on frequencies
+of less than 200 Hz and has amplitudes ranging from hundreds
+of microradians to sub-microradians [41].
+Finally, we use camera imaging to test the damping perfor-
+mance. In our experiment, we use a 1 ms integration imaging time
+to simulate a 100 Hz vibration. The MTF can be used to evaluate
+the imaging performance of on-board optical remote-sensing cam-
+eras. The OTF is defined as the Fourier transform of the PSF. The
+OTF is thus readily obtained by acquiring the image of an inco-
+herent point source and applying a two-dimensional discrete
+Fourier transform to the sampled image. We input random vibra-
+tion signals into the turntable. The connection part mounted
+between the camera and turntable is made using different materi-
+als. Figure 14 shows the energy distribution of the images captured
+by the camera with different materials. The image energy of
+M2052 for suppressing vibration is more focused than that of
+the other materials.
+Based on the point-source method, we extract the MTF
+from the captured images. We compare the measured MTF
+in the x-direction and the y-direction. Figure 15 shows the
+Fig. 11.
+Experiment setup, (a) principle of the experiment, and
+(b) experimental setup.
+Fig. 12.
+Energy distribution of the captured image.
+Fig. 13.
+Calculated VMTF at the Nyquist frequency of 94.34 lp/mm.
+1622
+Vol. 56, No. 6 / February 20 2017 / Applied Optics
+Research Article
+measured MTF of the camera in the x-direction and the
+y-direction. The MTFs of the three methods at the Nyquist
+frequency are 0.0236, 0.0100, and 0.0097 in the x-direction.
+The MTFs of the three methods at the Nyquist frequency are
+0.0218, 0.0082, and 0.0076 in the y-direction. The MTF is
+the total MTF of the camera, including the optics, defocus,
+detector, vibration, and electronics [31]. After suppressing the
+vibrations with the M2052 material, the camera has a higher
+MTF. Therefore, the M2052 manganese copper alloy best sup-
+presses the image motion during the integration time for the
+optical camera.
+4. CONCLUSION
+In this paper, we proposed a new image-motion-suppression
+method for in-space optical cameras. First, we built the math-
+ematical MTF of the vibration to analyze the vibrations’ impact
+on the image quality. Second, we use an Mn-Cu M2052 damp-
+ing alloy material to attenuate platform vibrations. When the
+platform vibrations were input into the M2052 damping alloy,
+the micro-structure surface produced movement to generate
+twin crystals. In the movement process, internal friction is
+transformed into thermal dissipated energy to suppress the
+vibrations. The experiments show the MTF of the camera’s
+optical system is higher after suppressing the vibrations with
+the M2052 material.
+Fig. 14.
+Energy distribution of image: (a) Al alloy suppressing
+vibrations, (b) Q235 steel suppressing vibrations, and (c) M2052
+suppressing vibrations.
+Fig. 15.
+Measured total MTF: (a) in the x-direction and (b) in the
+y-direction.
+Research Article
+Vol. 56, No. 6 / February 20 2017 / Applied Optics
+1623
+Funding.
+National Natural Science Foundation of China
+(NSFC) (61505093, 61505190); National Key Research and
+Development Plan (2016YFC0103600).
+Acknowledgment.
+We thank the Optics Laboratory for
+the use of their equipment.
+REFERENCES
+1. K. Sun, L. Huang, X. Cheng, and H. Jiang, “Analysis and simulation
+of the phenomenon of secondary spots of the TDI CCD camera
+irradiated by CW laser,” Opt. Express 19, 23901–23907 (2011).
+2. D. Wang, T. Zhang, and H. Kuang, “Clocking smear analysis and
+reduction for multi-phase TDI CCD in remote sensing system,” Opt.
+Express 19, 4868–4880 (2011).
+3. J. Jeong and M. Y. Kim, “Adaptive imaging system with spatial light
+modulator for robust shape measurement of partially specular
+objects,” Opt. Express 18, 27787–27801 (2010).
+4. Q. Hu, “Input shaping and variable structure control for simultaneous
+precision positioning and vibration reduction of flexible spacecraft with
+saturation compensation,” J. Sound Vib. 318, 18–35 (2008).
+5. B. Cutler, “Pleiades 1B and SPOT 6 Image Quality status after com-
+missioning and 1st year in orbit,” in Proceedings of Joint Agency
+Commercial
+Imagery
+Evaluation
+(JACIE)
+Workshop,
+Louisville,
+Kentucky, 26-28 March, 2014.
+6. C. Gaudin-Delrieu, J. L. Lamard, P. Cheroutre, B. Bailly, P. Dhuicq,
+and O. Puig, “The high resolution optical instruments for the
+PLEIADES
+Earth
+observation
+satellites,”
+paper
+presented
+at
+Proceedings of the 7th International Conference on Space Optics
+(ICSO), Toulouse, France, 14–17 October 2008.
+7. P. Luquet, A. Chikouche, A. B. Benbouzid, J. J. Arnoux, E. Chinal,
+C. Massol, P. Rouchit, and S. D. Zotti, “NAOMI instrument: a product
+line of compact & versatile cameras designed for high resolution mis-
+sions in Earth observation,” in Proceedings of the 7th International
+Conference on Space Optics (ICSO), Toulouse, France, 14–17
+October 2008.
+8. Z.-L. Wang, X.-X. Zhuang, and L.-Q. Zhang, “Effect of image motion
+and vibration on image quality of TDICCD camera,” Appl. Mech.
+Mater. 128–129, 584–588 (2012).
+9. T. L. Dresner, L. J. Freier, T. T. Chien, and J. P. Gilmore, “Design of
+space telescope for vibration control,” Proc. SPIE 2264, 82–92 (1994).
+10. M. Toyoshim, Y. Takayama, H. Kunimori, T. Jono, and S. Yamakawa,
+“In-orbit measurements of spacecraft micro-vibrations for satellite
+laser communication link,” Opt. Eng. 49, 083604 (2010).
+11. J. Li, F. Xing, and Z. You, “Space high-accuracy intelligence payload
+system
+with
+integrated
+attitude
+and
+position
+determination,”
+Instrumentation 2, 3–16 (2015).
+12. P. Blanc and G. Monroig, “Numerical line of sight stabilization for high
+resolution earth observation from high-orbits,” in Conference on
+Space Optics (ESTEC) Noordwijk, The Netherlands, 2006, pp. 27–30.
+13. E. Oh and J.-K. Choi, “GOCI image enhancement using an MTF
+compensation technique for coastal water applications,” Opt. Express
+22, 26908–26918 (2014).
+14. X. Li, X. Gu, Q. Fu, T. Yu, H. Gao, J. Li, and L. Liu, “Removing
+atmospheric MTF and establishing an MTF compensation filter for
+the HJ-1A CCD camera,” Int. J. Remote Sens. 34, 1413–1427 (2013).
+15. X. J. Guo, X. L. Liu, C. Ni, B. Liu, S. M. Huang, and M. Gu, “Improving
+image quality of x-ray in-line phase contrast imaging using an image
+restoration method,” Opt. Express 19, 23460–23468 (2011).
+16. C. Wang, Z. You, F. Xing, and G. Zhang, “Image motion velocity field
+for wide view remote sensing camera and detectors exposure integra-
+tion control,” Acta Opt. Sin. 33, 0511002 (2013).
+17. C. Wang, F. Xing, H. Wang, and Z. You, “Optical flow method for light-
+weight agile remote sensor design and instrumentation,” Proc. SPIE
+8908, 89081H (2013).
+18. C. Wang, Z. You, F. Xing, B. Zhao, B. Li, G. Zhang, and Q. Tao,
+“Optical flow inversion for remote sensing image dense registration
+and sensor’s attitude motion high-accurate measurement,” Math.
+Probl. Eng. 2014, 432613 (2014).
+19. M. Guizar-Sicairos, S. T. Thurman, and J. R. Fienup, “Efficient sub-
+pixel image registration algorithm,” Opt. Lett. 33, 156–158 (2008).
+20. Y. Li and H. Xiao-bin, “Satellite micro-vibration image restoration
+based on MIF filter,” Remote Sens. Inf. 28, 12–18 (2013).
+21. F. Yin, S. Takamori, Y. Ohsawa, A. Sato, and K. Kawahara, “A
+MnCuNiFe damping alloy with superior workability and easiness for
+recycle,” J. Jpn. Inst. Met. 65, 607–613 (2001).
+22. I. G. Ritchie and Z.-L. Pan, “High-damping metals and alloys,” Metall.
+Trans. A 22, 607–616 (1991).
+23. T. Tanji, S. Moriwaki, N. Mio, T. Tomaru, T. Suzuki, and T. Shintomi,
+“Measurement of damping performance of M2052 alloy at cryogenic
+temperatures,” J. Alloys Compd. 355, 207–210 (2003).
+24. F. Yin, Y. Ohsawa, A. Sato, and K. Kawahara, “Characterization of the
+strain-amplitude and frequency dependent damping capacity in the
+M2052 alloy,” Mater. Trans. 42, 385–388 (2001).
+25. F. Yin, S.Takamori, Y. Ohsawa, A. Sato, and K. Kawahara, “The
+effects of static strain on the damping capacity of high damping
+alloys,” Mater. Trans. 43, 466–469 (2002).
+26. M. Fukuhara, F. Yin, and K. Kawahara, “Acoustic characteristics of
+high damping Mn73Cu20Ni5Fe2 alloy,” Phys. Status Solidi A 201,
+454–458 (2004).
+27. M. Fukuhara, F. Yin, Y. Ohsawa, and S. Takamori, “High-damping
+properties of Mn–Cu sintered alloys,” Mater. Sci. Eng. A 442, 439–
+443 (2006).
+28. F. X. Yin, S. Iwasaki, T. Sakaguchi, and K. Nagai, “Susceptibility of
+damping behavior to the solidification condition in the as-cast M2052
+high-damping alloy,” Key Eng. Mater. 319, 67–72 (2006).
+29. J. Li and Z. Liu, “Efficient compressed imaging method for a microsa-
+tellite optical camera,” Appl. Opt. 55, 8070–8081 (2016).
+30. J. Li, F. Xing, D. Chu, and Z. Liu, “High-accuracy self-calibration for
+smart, optical orbiting payloads integrated with attitude and position
+determination,” Sensors 16, E1176 (2016).
+31. Z. Zhou, F. Gao, H. Zhao, L. Zhang, L. Ren, Z. Li, M. U. Ghani, and
+H. Liu, “Monotone spline regression for accurate MTF measurement
+at low frequency,” Opt. Express 22, 22446–22245 (2014).
+32. S. M. Backman, A. J. Makynen, T. T. Kolehmainen, and K. M. Ojala,
+“Random target method for fast MTF inspection,” Opt. Express 12,
+2610–2615 (2004).
+33. F. Viallefont-Robinet, “Edge method for on-orbit defocus assess-
+ment,” Opt. Express 18, 20845–20851 (2010).
+34. K. Masaoka, T. Yamsshita, Y. Nishida, and M. Sugawara, “Modified
+slanted-edge method and multidirectional modulation transfer func-
+tion estimation,” Opt. Express 22, 6040–6046 (2014).
+35. J. Li, F. Xing, T. Sun, and Z. You, “Efficient assessment method of on-
+board modulation transfer function of optical remote sensing sensors,”
+Opt. Express 23, 6187–6208 (2015).
+36. S. Horiuchi, S. Yoshida, and M. Yamamoto, “Simulation of modulation
+transfer function using a rendering method,” Opt. Express 21, 7373–
+7383 (2013).
+37. P. W. Nugent, J. A. Shaw, M. R. Kehoe, C. W. Smith, T. S. Moon, and
+R. C. Swanson, “Measuring the modulation transfer function of an
+imaging spectrometer with rooflines of opportunity,” Opt. Eng. 49,
+103201 (2010).
+38. P. Macioce, “Viscoelastic damping 101,” Sound Vib. Mag. 4, 4–5
+(2003).
+39. K. Kawahara, “Application of high-damping alloy M2052,” Key Eng.
+Mater. 319, 217–224 (2006).
+40. F. X. Yin, “Damping behavior characterization of the M2052 alloy
+aimed for practical application,” Acta Metall. Sin. 39, 1139–1144
+(2003).
+41. M. Wittig, L. Van Holtz, D. E. L. Tunbridge, and H. C. Vermeulen, “In-
+orbit measurements of microaccelerations of ESA’s communication
+satellite OLYMPUS,” Proc. SPIE 1218, 205–214 (1990).
+1624
+Vol. 56, No. 6 / February 20 2017 / Applied Optics
+Research Article

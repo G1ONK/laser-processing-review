@@ -1,0 +1,1734 @@
+===== PDF PAGE 1 =====
+80 | Nature | Vol 627 | 7 March 2024
+Article
+Integrated lithium niobate microwave 
+photonic processing engine
+Hanke Feng1,7, Tong Ge1,7, Xiaoqing Guo1,2, Benshan Wang3, Yiwen Zhang1, Zhaoxi Chen1, 
+Sha Zhu1,4, Ke Zhang1, Wenzhao Sun1,5,6, Chaoran Huang3, Yixuan Yuan1,3 & Cheng Wang1 ✉
+Integrated microwave photonics (MWP) is an intriguing technology for the generation, 
+transmission and manipulation of microwave signals in chip-scale optical systems1,2.  
+In particular, ultrafast processing of analogue signals in the optical domain with high 
+fidelity and low latency could enable a variety of applications such as MWP filters3–5, 
+microwave signal processing6–9 and image recognition10,11. An ideal integrated MWP 
+processing platform should have both an efficient and high-speed electro-optic 
+modulation block to faithfully perform microwave–optic conversion at low power and 
+also a low-loss functional photonic network to implement various signal-processing 
+tasks. Moreover, large-scale, low-cost manufacturability is required to monolithically 
+integrate the two building blocks on the same chip. Here we demonstrate such an 
+integrated MWP processing engine based on a 4 inch wafer-scale thin-film lithium 
+niobate platform. It can perform multipurpose tasks with processing bandwidths of  
+up to 67 GHz at complementary metal–oxide–semiconductor (CMOS)-compatible 
+voltages. We achieve ultrafast analogue computation, namely temporal integration 
+and differentiation, at sampling rates of up to 256 giga samples per second, and deploy 
+these functions to showcase three proof-of-concept applications: solving ordinary 
+differential equations, generating ultra-wideband signals and detecting edges in 
+images. We further leverage the image edge detector to realize a photonic-assisted 
+image segmentation model that can effectively outline the boundaries of melanoma 
+lesion in medical diagnostic images. Our ultrafast lithium niobate MWP engine  
+could provide compact, low-latency and cost-effective solutions for future wireless 
+communications, high-resolution radar and photonic artificial intelligence.
+The rapid expansion of wireless networks, the Internet of Things and 
+cloud-based services is posing pressing challenges for the electronic 
+bandwidth, processing speed and power consumption of the underlying 
+radio-frequency (RF) systems12. The burgeoning artificial intelligence 
+technologies also demand ultra-high-speed, low-latency and low-power 
+processing and computation of analogue signals much beyond those 
+offered by traditional electronic integrated circuits. Microwave photon-
+ics (MWP) provides effective solutions for addressing these challenges 
+by using optical components to generate, transmit and manipulate 
+microwave signals1. Its wide operating bandwidth and low-loss charac-
+teristics also allow ultra-high-speed and long-distance signal analysis 
+and detection1. Recently, the surge of photonic integration technologies 
+has further led to a dramatic reduction in the size, weight and power of 
+MWP systems with enhanced robustness and functionalities, termed 
+integrated MWP2. Impressive demonstrations of integrated MWP appli-
+cations include arbitrary RF waveform generation13,14, true-time delay 
+beamforming15 and instantaneous frequency measurements16.
+Despite the tremendous progress, integrated MWP systems still 
+face substantial challenges in performing ultra-high-speed analogue 
+signal-processing tasks with chip-scale integration, high fidelity and 
+low power at the same time. An ideal photonic platform to meet these 
+demands should support electro-optic modulators with low drive 
+voltages, broad bandwidths and high linearity to faithfully convert 
+microwave signals into optical signals, as well as a versatile low-loss 
+functional toolbox for further processing the converted signals in 
+the optical domain. T o date, most MWP applications have been dem-
+onstrated in silicon photonics7,8,13,14,16 owing to its low-cost, large-scale 
+fabrication readiness and the wide availability of functional devices. 
+However, the free-carrier-based modulation mechanism17 in silicon 
+is intrinsically accompanied with a nonlinear electro-optic response, 
+large carrier-absorption loss, limited response speed and unsatisfac-
+tory power-handling, resulting in critical trade-offs between the signal 
+fidelity, power consumption, operating bandwidth and signal-to-noise 
+ratio that are achievable in silicon MWP systems. Indium phosphide 
+(InP) is another attractive platform for MWP systems due to its potential 
+for monolithic integration of active and passive photonic elements on 
+the same chip4,6. However, the relatively large propagation loss and 
+small index contrast in InP waveguides2, together with yield issues, 
+https://doi.org/10.1038/s41586-024-07078-9
+Received: 20 February 2023
+Accepted: 16 January 2024
+Published online: 28 February 2024
+ Check for updates
+1Department of Electrical Engineering & State Key Laboratory of Terahertz and Millimeter Waves, City University of Hong Kong, Kowloon, China. 2Department of Engineering Science, University 
+of Oxford, Oxford, UK. 3Department of Electronic Engineering, Chinese University of Hong Kong, Shatin, China. 4College of Microelectronics, Faculty of Information Technology, Beijing 
+University of Technology, Beijing, China. 5City University of Hong Kong (Dongguan), Dongguan, China. 6Center of Information and Communication Technology, City University of Hong Kong 
+Shenzhen Research Institute, Shenzhen, China. 7These authors contributed equally: Hanke Feng, Tong Ge. ✉e-mail: cwang257@cityu.edu.hk
+
+===== PDF PAGE 2 =====
+Nature | Vol 627 | 7 March 2024 | 81
+significantly restrict the performance and functionality achievable 
+in the signal-processing section of future large-scale MWP systems. 
+Although silicon nitride (SiN)18,19 is an excellent MWP platform by virtue 
+of its ultra-low propagation loss and high-power-handling ability, the 
+lack of second-order nonlinearity prevents the realization of high-speed 
+electro-optic modulators in a monolithic SiN platform.
+As a result of these material trade-offs, many integrated MWP sys-
+tems have been realized by combining silicon or SiN photonic chips 
+with traditional off-the-shelf lithium niobate (LN) modulators. This 
+approach has enabled advanced computation and information process-
+ing tasks, such as differentiation, integration and Hilbert transforma-
+tion20–26, at the expense of increased bulkiness, system complexity and 
+power consumption. Such signal-processing and computation have 
+also been demonstrated in all-optical circuits6,27,28, which potentially 
+offer processing bandwidths up to several terahertz28. However, the 
+signals processed in these demonstrations are usually limited to simple 
+Gaussian or Gaussian-derived waveforms generated by contemporary 
+all-optical techniques, such as mode-locked lasers, whereas signals 
+urgently in need of high-speed processing are often much more com-
+plicated and arbitrary and can be accessed only from the electronic 
+domain. Another potential solution is heterogeneous technology16,29–31 
+that integrates III-V lasers/photodetectors and silicon modulators with 
+low-loss SiN passive photonics by hetero-epitaxial growth or wafer 
+bonding, although these suffer from additional fabrication costs and 
+complexity.
+The recently developed thin-film LN platform is a promising can-
+didate for addressing these urgent demands and critical challenges 
+as it could potentially integrate efficient electro-optic convertors 
+and low-loss signal processors on the same chip32. The Pockels effect 
+in LN is intrinsically linear, instantaneous and low-loss, making LN 
+ideally suited for realizing high-fidelity microwave-optic signal 
+conversion with low-power consumption and broad bandwidths33. 
+Recently, many miniaturized and high-performance LN modulators 
+have been demonstrated, exhibiting bandwidths covering the entire 
+microwave and millimetre-wave bands34–36. They also have comple-
+mentary metal–oxide–semiconductor (CMOS)-compatible drive 
+voltages37,38 and ultra-high linearity performance39. Moreover, a full 
+range of high-performance and low-loss functional devices can now 
+be fabricated on the same platform, including ultra-high-Q  micro-
+resonators40, programmable filters41, efficient frequency converters/ 
+shifters42 as well as low-loss delay lines 43. Efforts to scale up these 
+elements into LN photonic integrated circuits with low propagation 
+loss and wafer-scale manufacturability have recently further boosted 
+the cost-effectiveness and commercial relevance of such potentially 
+high-performance, large-scale and multipurpose LN MWP systems44,45.
+Here, we fulfil this promise by demonstrating a high-fidelity, broad-
+band and low-power-consumption MWP system leveraging a 4 inch 
+wafer-scale LN platform. The system has multipurpose computational 
+functionalities, including first- and second-order temporal integration 
+and differentiation, with processing speeds of up to 256 giga samples 
+per second (GSa s−1). Building upon these functions, we show three 
+proof-of-concept applications: solving ordinary differential equa -
+tions (ODEs), generating ultra-wideband (UWB) signals and detect-
+ing at high speed edge features in images. Furthermore, we plug the 
+photonics-assisted image edge detector into a neural network-based 
+image segmentation model46 and showcase the effective identification 
+of melanoma lesion outlines in medical diagnostic images.
+Figure 1a is a schematic illustration of our multipurpose MWP system 
+on an LN platform. It consists of an efficient electro-optic modulation 
+section for transferring high-speed microwave signals into the optical 
+domain and a low-loss signal-processing section for implementing 
+the analogue computation, including first- and second-order tempo-
+ral integration and differentiation. The photonic integrated circuits 
+are directly patterned onto a 4 inch thin-film LN wafer (Fig. 1b) using 
+an ultraviolet stepper lithography system (Methods). Our LN MWP 
+platform supports a variety of high-performance device building 
+blocks, including microring resonators with ultra-high intrinsic qual-
+ity (Q) factors of up to 6 million, low-voltage and broad bandwidth 
+(over 67 GHz) intensity/phase modulators with advanced slotted elec-
+trodes47, add-drop microring resonators as temporal integrators, unbal-
+anced Mach–Zehnder interferometers (MZIs) as differentiators, as 
+well as respective cascaded versions for second-order integration and 
+differentiation tasks. Corresponding microscope images of these pho-
+tonic building blocks and their measured critical performance metrics 
+are shown in Fig. 1c. The false-coloured scanning electron microscope 
+images in Fig. 1d highlight the details of the waveguide sidewall, the 
+coupling region of a microring, the cross section of a waveguide, and 
+a multimode interference coupler, respectively. Based on these MWP 
+building blocks, we next discuss two ultra-high-speed microwave signal 
+computation processes, namely temporal integration and differentia-
+tion, as well as their applications.
+High-speed MWP temporal integrator
+Figure 2a illustrates our high-speed MWP temporal integrator, which 
+consists of an MZI intensity modulator and add-drop microring reso-
+nators6,22,27. An integration task in the time domain is equivalent to a 
+frequency response of the system Hω() = jω ω1(− )0  in the frequency domain27, where j =− 1 , ω is the optical angular frequency and ω0 is 
+the carrier frequency of the signal to be processed. The Lorentzian line 
+shape of resonators approximately follows this frequency response 
+within the resonance bandwidth, as shown in Fig.  2c  
+(Methods). This first-order integrator has a measured free spectral 
+range (FSR) of 80 GHz and a loaded Q  factor of approximately  
+0.9 million measured at the drop port, which corresponds to a photon 
+lifetime of 700 ps. We characterized the performance of our LN-based 
+MWP integrator using the experimental set-up shown in Fig.  2b.  
+Notably, the measurements were performed using small signals (peak 
+voltage 500 mV) directly generated from an arbitrary-waveform gen-
+erator (AWG) without the use of microwave amplifiers, which was ena-
+bled by the low-driving voltage and high signal-to-noise ratio of our 
+LN modulators.
+We first tested the basic performance of our first-order integra -
+tor by injecting a Gaussian pulse with a full-width at half-maximum 
+(FWHM) of 90 ps. The output signals in the form of optical intensity 
+in Fig. 2d(i) clearly show a step-like waveform with an integration time 
+of up to approximately 600 ps (defined as the decay time to reach 
+80% of the maximum intensity27). Next, we demonstrated the coher-
+ent integration of more advanced waveforms by injecting in-phase  
+(ii) and out-of-phase (iii) doublet pulses, as well as triplet pulses (iv), the 
+corresponding results of which ar]e shown in Fig. 2d. Specifically, the 
+results for the in-phase doublet pulses (ii) feature a clear double-step 
+function due to the constructive addition of the two waveforms, and 
+the duration of the step profile matches the interval between the 
+two pulses. In contrast, when the two pulses are out of phase (iii), 
+the time integral of the second optical pulse cancels that of the first  
+one, leading to a rapid return to the baseline. Different durations can 
+be obtained by setting the position of the second pulse to realize sig-
+nal memory functions 48. We then input a more complex triplet pulse 
+(iv) to verify the capability of the device in processing complicated 
+RF signals. The results are in good agreement with the ideal output. 
+We further demonstrated the second-order integration function by 
+cascading two microring resonators with aligned resonance peaks 
+(Fig. 2c). When injecting a single Gaussian pulse (FWHM of approxi-
+mately 120 ps), the corresponding output (Fig. 2d(v)) matches well 
+with the ideal prediction, with a much longer rise time than the dura-
+tion of the input pulse.
+We then applied this integrator to showcase our first MWP applica-
+tion, namely solving ODEs for high-speed electronic signals, which is 
+expressed as: ky tx t+( )= ()
+yt
+t
+d( )
+d , where x(t) represents the input RF  
+
+===== PDF PAGE 3 =====
+82 | Nature | Vol 627 | 7 March 2024
+Article
+signal, y(t) is the solution to be determined and k is an arbitrary con-
+stant. The process of solving this ODE in the time domain could be 
+described canonically as an integration function embedded inside a 
+feedback loop, which is equivalent to a Lorentzian frequency response 
+of Hω() = jω ωk1(− )+0  (Fig. 2e). We achieved this Lorentzian frequency response again using an add-drop ring resonator, where the loaded Q 
+factor determines the constant k in the ODE22 (Methods). As a proof of 
+concept, we fabricated and tested three different ring resonators with 
+Q factors of 4.8 × 105, 1.7 × 105 and 0.8 × 105 (Fig. 2f), corresponding to 
+k values of 1.24, 3.49 and 7.44 ns−1, respectively. During the testing, we 
+used 400 ps super-Gaussian pulses as input signals to better distinguish 
+the solutions from the input49. The respective results with different k 
+constants in Fig. 2g show excellent agreement with simulated solutions 
+(dashed lines) obtained by an ideal ODE solver, with an average com-
+putational accuracy of 98.1%. Compared with algorithms in traditional 
+electronics that require several iterations, our MWP system solves an 
+ODE almost instantaneously as photons pass through it, thus signifi-
+cantly improving the processing speed while maintaining excellent 
+computational accuracy.
+ 
+High-speed MWP temporal differentiator
+The second high-speed MWP computational task demonstrated is 
+temporal differentiation, which takes the derivative of the input micro-
+wave signal and the output is in the form of an optical field or intensity. 
+Here, we deployed a frequency-chirp-based differentiation scheme20 
+leveraging an electro-optic phase modulator and an MZI-based dif-
+ferentiator on the LN platform (Methods). The basic working principle 
+is shown in Fig.  3a: the input RF signal x (t) is first loaded onto a 
+continuous-wave optical signal by the phase modulator, leading to an 
+instantaneous optical phase of ω tβ xt+( )0 , where ω0 is the carrier fre-
+quency of the signal and β is the modulation index. This induces an 
+instantaneous frequency chirp of ω β+ xtt0 d( )d , which exactly follows the 
+differentiation of the input signal xttd( )d . The chirped frequency informa-tion is then mapped into an optical field or intensity using a 
+signal-processing unit, namely an unbalanced MZI. Specifically, we 
+achieve field-to-field (field-to-intensity) differentiation by biasing the 
+MZI at the null (quadrature) point, where the output optical field (inten-
+sity) is linearly proportional to the optical frequency20. Figure 3c shows 
+a
+b
+c
+d
+Ring resonator
+Frequency (GHz)
+0 35 70
+–8
+–12
+–20
+–40
+–60
+–80
+–4 –3 dB
+15 comblines15 comblines15 comblines
+0
+Normalized S21Power (dBm)
+Wavelength detuning (nm)
+Second-order differentiator
+Second-order integrator
+First-order integrator
+First-order differentiator
+Wavelength detuning (nm)
+Wavelength detuning (nm)
+Wavelength detuning (pm)
+Wavelength (nm)
+1,579 1,580 1,581
+08 16
+0.10 .2 0.3
+00 .8 1.6
+00 .8 1.6
+1.0
+0
+0.5
+Intensity modulator
+Phase modulator
+500 nm1 μm
+2 μm1 0 μm
+Wavelength detuning (pm)
+Qi ≈ 6 × 106
+~0.5 pm
+01 2–1–2
+Output signal
+1.0
+0
+0.5Output signal
+1.0
+0
+0.5Output signal
+1.0
+0
+0.5Output signal
+1.0
+0
+0.5Output signal
+>67 GHz
+LN wafer
+LN photonic integrated circuits
+Modulator Signal processor
+First-order
+integrator
+First-order
+differentiator
+Second-order
+differentiator
+Second-order
+integrator
+Fig. 1 | Wafer-scale LN-based MWP signal-processing engine and its building 
+blocks.  a, Schematic diagram of LN-based MWP processing engine, consisting 
+of a high-speed electro-optic modulation block and a low-loss, multipurpose 
+photonic processing section. b , Photographs of 4 inch wafer-scale LN photonic 
+integrated circuits patterned using an ultraviolet stepper lithography system. 
+c, Microscope images and key performance metrics of the fundamental 
+building blocks of our high-speed MWP systems, including microresonators 
+with an intrinsic quality factor of approximately 6 × 10 6, low driving voltage and 
+broad bandwidth intensity and phase modulators for signal encoding, add-drop 
+microring resonators as integrators, unbalanced MZIs as differentiators, as well 
+as cascaded rings and MZIs as second-order integrators and differentiators.  
+d, False-colour scanning electron micrographs of the devices, showing the 
+sidewall of a waveguide, the coupling region of a microresonator, the cross-  
+section view of a waveguide and a multimode interference coupler, respectively.
+
+===== PDF PAGE 4 =====
+Nature | Vol 627 | 7 March 2024 | 83
+that the measured optical transmission spectrum of the first- and 
+second-order differentiators are consistent with the intended frequency 
+response within processing bandwidths of 85 and 65 GHz, respectively.
+We first tested the basic differentiation performance by injecting 
+a sequence of RF signals (blue line in Fig. 3d) into the phase modu -
+lator. The red and yellow traces in Fig.  3d show the corresponding 
+measured field-to-field and field-to-intensity differentiation results, 
+respectively. The right panels depict blow-up views of the output 
+waveforms and exhibit good agreement with the simulated ones. T o 
+showcase the unique ultra-high-speed signal-processing capability 
+of our LN MWP system, we directly injected ultra-short sinc pulses 
+with a main-lobe FWHM duration of approximately 9.6 ps (Fig.  3e) 
+and obtained field-to-intensity differentiation results with an average 
+computational accuracy of 98.0% (Methods). The corresponding Fou-
+rier spectrum of the differentiated signal is clearly reshaped from the 
+initial signal, as shown in the bottom right panel in Fig. 3e. We further 
+verified the bandwidth of the LN MWP system by injecting sawtooth 
+signals at different repetition rates and monitoring the optical spectra 
+of the output signals (Fig. 3f). The time-domain differentiation result of 
+a 20-GHz sawtooth signal (bottom left panel) and its optical spectrum 
+(right panel) both show good agreement with the simulated result 
+when considering only the first three harmonics (20, 40 and 60 GHz). 
+Intensity modulator Integrator
+ODE:
+Time
+domain:
+Frequency
+domain:
+First order
+Second order
+MeasuredI deal 
+a
+b c
+x(t)
+x(t) y(t)
++ ky(t) = x(t)
+RF input Output optical signalModulated optical signal
+x(ω) x(ω – ω0)
+( )Timedomain
+Frequency
+domain
+t t
+CW laser
+FPC
+CW laser
+FPC
+EDFA
+t
+τ = –∞
+t
+y(t) =
+t
+e
+Integrator
+dτ
+First order
+ωω ω0 ωω0 ωω0
+PD
+Scope
+1,551.200 1,551.208 1,551.216
+1,568.1 1,568.2 1,568.3
+Wavelength (nm)
+1.0
+0.5
+0
+0
+1.0
+0.5
+Second order
+Transmission
+Output signal Output signal 
+Time (ps)
+de f
+g Measured
+SimulatedInput
+Measured output
+Ideal outputInput (inset)
+Simulated output
+k ≈ 1.24 ns–1
+–k
+( )
+t
+ω
+3.49 ns–1 7.44 ns–1
+Frequency (GHz)
+01 2–1–2
+1.0
+0
+0.5
+0
+0.5
+–0.5
+0.5
+08 00
+Time (ps)–0.5
+(iv)
+0
+1 Second order
+0
+1
+03 00
+(v)
+AWG
+d.c. supply
+.c. supply
+Probe
+AWG
+d
+Probe
+Output signal 
+Measured signal 
+H(ω) = 1
+dy(t)
+dt
+dτ
+1
+0
+0.5
+1.0
+0
+0.5
+1.0
+0
+1.0
+0.5
+0 300 600
+Time (ps)
+0–200 2004 00 6008 00 1,000
+600 ps
+0
+1
+03 00
+Time (ps)
+(i)
+Time (ps)
+0 200 400
+0
+1
+04 00
+Time (ps)
+(ii)
+0
+1 0.5
+04 00
+Time (ps)
+(iii)
+–0.5
+Q ≈ 4.8 × 105
+Q ≈ 1.7 × 105
+Q ≈ 0.8 × 105
+j(ω – ω0)
+y(ω – ω0) =
+x(ω – ω0)
+j(ω – ω0)
+τ = –∞
+x(τ)d τ
+Time (ps)
+0 200 400
+Time (ps)
+0 400 800
+Time (ps)
+0 400 800
+ω0
+τ = –∞
+H(ω) =j(ω – ω0) + k
+Time (ps)
+  tjω0
+∫
+x(t)ejω0t
+1 cm
+Fig. 2 | High-speed MWP temporal integrator. a, Working principle of our MWP 
+temporal integrator. An integration task in the time domain is equivalent to a 
+frequency response of Hω jω ω() =1 /( −) 0 . b, Experimental set-up for measuring 
+the MWP integrator. The inset is a microscope image of the device. c , Measured 
+(solid lines) and ideal (dashed lines) transmission for the first- and second-order 
+integrators. d, Normalized measured temporal responses of the integrator 
+(blue solid lines), together with simulated (red dashed lines) and ideal (green 
+dashed lines) responses, for (i) the first-order integration of a single Gaussian 
+pulse, (ii) the first-order integration of an in-phase doublet pulse, (iii) the 
+first-order integration of an out-of-phase doublet pulse, (iv) the first-  
+order integration of a triplet pulse and (v) the second-order integration of a 
+single Gaussian pulse. Insets, the corresponding input RF waveforms. e , ODE 
+solving system. f , Measured frequency response of ODE solvers with different 
+Q factors corresponding to three different k  coefficients. g , Normalized 
+measured (solid lines) and simulated (dashed lines) ODE solutions of a 400 ps 
+input super-Gaussian pulse (grey line) for different k  coefficients. CW, 
+continuous wave; FPC, fibre polarization controller; PD, photodetector.
+
+===== PDF PAGE 5 =====
+84 | Nature | Vol 627 | 7 March 2024
+Article
+Phase modulator Differentiator
+1 cm
+First order
+Second order
+Differentiator
+UWB signal 
+dx(t)
+dt
+t
+Field-to-/f_ield differentiation
+0
+0.5
+0.5
+1.0
+0–100 100 200–200
+0
+1.0
+0
+1
+0
+1
+CW laser
+FPC
+EDFA PD
+Scope
+Z
+Z
+Z0
+t
+dx(t)
+2
+dt
+PM
+t
+dx(t)
+dt
+Field-to-intensity differentiation
+t
+t
+RF input RF outputFrequency chirp Differentiator
+Z
+Differentiator
+Z
+0
+00.55
+1 0
+Frequency (GHz)
+Frequency (GHz)
+UWB 
+Time (ps)
+Time (ns)
+Measured Ideal
+a
+b
+d
+hi j
+gef
+c
+1.6 2.4 3.1 10.6
+41.3 dBm MHz–1
+0
+0
+1
+1
+0
+1
+0
+PSD
+GPS
+Bluetooth
+i
+i
+ii
+ii
+iii
+iii
+RF input
+Field-to-/f_ield differentiation
+Field-to-intensity differentiation
+x(t)
+AWG
+Probe
+Power (dBm) 6.1 GHz6.1 GHz6.1 GHz
+Frequency (GHz)
+05 10 15
+10 GHz10 GHz10 GHz2.7 GHz2.7 GHz2.7 GHz
+–60
+–80
+–40
+FCC mask–10 dB
+First orderFirst order
+0
+1.0
+0.5
+–200 2000
+1
+Time (ps)
+–200 0 200
+Time (ps)
+–400 400
+Second order
+Second orderSecond orderSecond order
+First orderFirst orderFirst order
+Measured signalMeasured signal
+Measured signal
+Amplitude
+Power (30 dB div−1)
+Power (10 dB div−1)
+Output signal
+Output signal
+–60 –30 0 0 50 100 150 06 03030 60
+Time (ps) Time (ps) Frequency (GHz)
+Simu.
+Frequency (GHz)
+0
+0
+1
+1
+24 6 8
+9.6 ps 
+4008 0
+20 40 60
+4.0
+0
+Time (ns)
+3.7 4.3
+1.0
+0.5
+8.0
+0
+7.9 8.1
+0.6
+0.3
+0.5
+1.0
+0
+0 200–200
+–200 2000
+1
+Time (ps)
+Ideal output 
+3
+Sawtooth pulseSawtooth pulseSawtooth pulseSinc pulseSinc pulseSinc pulse
+DifferentiationDifferentiationDifferentiation DifferentiationDifferentiationDifferentiation
+626262
+Fig. 3 | High-speed MWP temporal differentiator. a, Frequency-chirp-based 
+MWP temporal differentiator. The input RF signal x(t) is first loaded onto an 
+optical carrier by a phase modulator (PM) to induce an instantaneous frequency 
+chirp that follows the differentiation of the input signal. The chirped frequency 
+information is then projected into an optical field or intensity through an 
+unbalanced MZI biased at the null or the quadrature point, respectively.  
+b, Experimental set-up for measuring the MWP differentiator. The inset shows  
+a microscope image of the device. c, Measured and ideal frequency responses 
+for the first- and second-order differentiators. d, Measured field-to-field 
+differentiation response (red) and field-to-intensity differentiation results 
+(yellow) for a sequence of input RF signals (blue). Blow-up panels show the 
+measured and ideal results for a Gaussian pulse and a rectangular pulse.  
+e, Measured field-to-intensity differentiation result (yellow solid line) together 
+with the ideal response (red dashed line) for an ultrafast input sinc pulse.  
+The FWHM of the main lobe is approximately 9.6 ps (blue). Right, corresponding 
+Fourier spectra of the sinc pulse (top) and its differentiation form (bottom) with 
+an analogue bandwidth of 62 GHz. f. Measured (yellow solid line) and simulated 
+(red dashed line) field-to-intensity differentiation result (bottom left) for a 
+20 GHz sawtooth signal (top left). Right, measured (black line) and simulated 
+(red line) optical spectra of the differentiated signal, clearly resolving the first 
+three sidebands. g, Second-order field-to-field differentiation results for a 
+Gaussian input pulse as shown in the inset. h, Illustration of the power spectrum 
+density (PSD) and frequency range of the UWB signal compared with GPS and 
+Bluetooth. i, Measured (yellow solid line) and ideal (red dashed line) UWB 
+monocycle pulse (inset). j, Measured RF spectrum of the generated UWB signal 
+from 0 to 15 GHz. The red dashed line shows the power spectrum mask regulated 
+by FCC. Simu., simulation.
+
+===== PDF PAGE 6 =====
+Nature | Vol 627 | 7 March 2024 | 85
+At even higher frequencies where the third harmonic is beyond the 
+bandwidth of our oscilloscope (62 GHz) for a direct time-domain meas-
+urement, we could still infer and conclude that the reliable processing 
+bandwidth of our MWP processor is at least 67 GHz by monitoring 
+the output harmonic powers (Methods). In addition, we tested the 
+second-order field-to-field differentiation performance by injecting 
+a 120 ps Gaussian pulse into the cascaded MZI device (Fig. 3g), and the 
+results were also in line with what was expected.
+One attractive MWP application based on the differentiator is the 
+generation of UWB signals, an emerging wireless protocol with wide 
+bandwidth (3.1–10.6 GHz) and low power spectral density (less than 
+41.3 dBm MHz−1) for short-range high-throughput wireless commu-
+nications and sensor networks50 (Fig. 3h). Here we demonstrate the 
+generation of UWB carrier pulses by performing field-to-intensity dif-
+ferentiation of Gaussian monocycle pulses with an FWHM of approxi-
+mately 100 ps (Fig. 3i). The differentiation shows an antisymmetric 
+doublet pulse with an average accuracy of 97.4% compared with the 
+ideal response. The corresponding RF spectrum of the output UWB 
+pulse is shown in Fig. 3j, featuring a centre frequency of 6.1 GHz and 
+a 10 dB bandwidth of 7.3 GHz, with a fractional bandwidth of 120%, 
+in accordance with Federal Communications Commission (FCC) 
+regulations50. The generated UWB signal demonstrates that our LN 
+MWP platform could provide compact and cost-effective solutions 
+for next-generation wireless communications and remote-sensing 
+systems with seamless compatibility with optical networks.
+Photonic-assisted image segmentation system
+Finally, we show that our high-speed LN photonic processing engine 
+could enable applications beyond traditional MWP-related scenarios. 
+As an example, we realize a photonic-assisted image edge detector to 
+segment medical images, which could provide a quantitative analysis 
+to help clinicians conduct accurate disease diagnosis and treatment. 
+The extraction of image edge features is realized by performing 
+field-to-field differentiation operations on a time-domain data stream 
+serialized from two-dimensional images (Methods). We first showcase 
+the power of our edge-feature detector by feeding the system with a 
+250 × 250 pixel ‘CityU’ logo, serialized as a 256 GSa s−1 data stream. The 
+temporal differentiation and edge-detection functions were performed 
+‘on-the-fly’ within a short time t(= 250× 250× 1/256G Sa s= 244n s)−1  
+and captured by a real-time oscilloscope. We de-multiplexed the cap-
+tured time-series data back into matrix format to form the recon -
+structed image. The edge features are clearly resolved with 96.6% 
+accuracy compared with the simulated results (Fig. 4a). Importantly, 
+b
+a
+Simulation Raw RawExperiment Experiment
+Simulation 
+Segmentation Simulation Segmentation
+RGB to greyscale 
+ResNet - 101
+Encoder
+Input Prediction
+Ground truth
+Decoder
+ASPP
+1 × 1 Conv
+3 × 3 Conv
+Dice loss
+Photonic-assisted
+edge detection
+Edge-enhanced
+segmentation model 
+Upsample
+by 4 times
+Upsample by 4 times
+Concat
+1×1 Conv
+c
+d
+147.5 148.000
+1
+0
+1
+10050 150 250200
+Input data stream Output data stream
+Time (ns) Time (ns)
+Experiment
+Pixel-level
+classi/f_ier 
+Transmission
+Fig. 4 | High-speed photonic-assisted medical image segmentation.   
+a, Photonic-assisted image edge detection of a 250 × 250 pixel ‘CityU’ logo.  
+b, Flow diagram of the photonic-assisted image segmentation model. The edge 
+features of melanoma legion images are extracted by our LN-based image edge 
+detector and passed through a DCNN-based segmentation model to segment 
+the lesion. c, Schematic diagram of the image segmentation model.  
+d, Examples of melanoma lesion segmentation results showing the original 
+dermoscope images, simulated and experimentally extracted edge features,  
+as well as the lesion regions segmented by our model. Concat, concatenation.
+
+===== PDF PAGE 7 =====
+86 | Nature | Vol 627 | 7 March 2024
+Article
+the demonstrated image processor is three orders of magnitude faster 
+and consumes less energy than an electronic computer running tradi-
+tional algorithms (Methods).
+We then plugged our high-speed photonic-assisted image edge 
+detector into a deep convolution neural network (DCNN)-based 
+image segmentation model. It outlined the boundaries of melanoma 
+lesions in medical diagnostic images with superior processing speed, 
+energy consumption and accuracy. When processing complex and 
+often low-contrast medical images, the fuzzy boundaries between 
+abnormal and normal regions could lead to predictions with compro-
+mised accuracies. This situation could be substantially improved by 
+feeding the DCNN with edge-detected information instead of original 
+images, which can be integrated into an arbitrary encoder–decoder 
+architecture in an end-to-end way for medical image segmentation46. 
+Figure 4b,c illustrates the flow diagram and working principle of the 
+proposed edge-enhanced DCNN segmentation model that takes in raw 
+RGB images and outputs segmentation results (Methods). Figure 4d 
+shows the original melanoma lesion images captured by a dermoscope, 
+simulated and experimentally measured edge features, as well as the 
+lesion regions segmented by our model. The tested average segmen-
+tation accuracy of our edge-facilitated model was 97.3%, proving the 
+effectiveness of the proposed photonic-assisted segmentation model. 
+Most importantly, the demonstrated LN photonic-assisted image edge 
+detector has a much higher computational speed and consumes less 
+energy compared with other photonic platforms as well as traditional 
+electronics (Methods), thus paving the path for high-complexity, 
+high-throughput and real-time medical diagnosis tasks. The functional 
+toolbox of our LN photonic image processing engine could be further 
+expanded and parallelized to leverage the excellent scalability of our 
+platform, leading to more advanced functions like matrix multiplica-
+tion10 and enabling a variety of future photonics-enabled artificial 
+intelligence and computer vision technologies.
+Discussion
+Our LN-based MWP system exhibits significant and all-round perfor-
+mance edges in terms of operating bandwidth, processing speed and 
+energy consumption compared with other on-chip and off-chip MWP 
+platforms. Thus, it may be an efficient and cost-effective engine for 
+future general-purpose analogue signal-processing and computing 
+tasks. The reconfigurability and programmability of our LN-based 
+on-chip MWP signal-processing system could be further enhanced 
+by equipping thermo-optic or electro-optic tuning sections on the 
+processing blocks to allow real-time switching among processing func-
+tions and active tuning of the processing bandwidth for task-oriented 
+applications6,7,9. Adopting several input and output ports with control-
+lable (de-)multiplexers could enable parallel linear processing51 and 
+space-division multiplexing52.
+Importantly, our demonstrated MWP system is highly compatible 
+with other high-performance photonic components available for 
+integrated LN platforms, such as microcombs53 and on-chip stimu-
+lated Brillouin scattering filters54,55, which could be further integrated 
+to provide even more advanced MWP functionalities. Moreover, we 
+expect other components of an MWP system, such as low-noise laser 
+sources, high-power-handling photodetectors, electronic integrated 
+circuits and microwave amplifiers, could be assembled onto the LN 
+platform through heterogeneous integration schemes, leading to 
+highly compact, cost-effective and high-performance integrated 
+MWP systems for next-generation communications and information  
+technologies.
+Online content
+Any methods, additional references, Nature Portfolio reporting sum-
+maries, source data, extended data, supplementary information, 
+acknowledgements, peer review information; details of author contri-
+butions and competing interests; and statements of data and code avail-
+ability are available at https://doi.org/10.1038/s41586-024-07078-9.
+1. Capmany, J. & Novak, D. Microwave photonics combines two worlds. Nat. Photon. 1, 
+319–330 (2007).
+2. Marpaung, D., Yao, J. & Capmany, J. Integrated microwave photonics. Nat. Photon. 13, 
+80–90 (2019).
+3. Shu, H. et al. Microcomb-driven silicon photonic systems. Nature 605, 457–463 (2022).
+4. Fandiño, J. S., Muñoz, P., Doménech, D. & Capmany, J. A monolithic integrated photonic 
+microwave filter. Nat. Photon. 11, 124–129 (2017).
+5. Sancho, J. et al. Integrable microwave filter based on a photonic crystal delay line. Nat. 
+Commun. 3, 1075 (2012).
+6. Liu, W. et al. A fully reconfigurable photonic integrated signal processor. Nat. Photon. 10, 
+190–195 (2016).
+7. Pérez, D. et al. Multipurpose silicon photonics signal processor core. Nat. Commun. 8, 
+636 (2017).
+8. Zhang, W. & Yao, J. Photonic integrated field-programmable disk array signal processor. 
+Nat. Commun. 11, 406 (2020).
+9. Zhang, W. & Yao, J. A fully reconfigurable waveguide Bragg grating for programmable 
+photonic signal processing. Nat. Commun. 9, 1396 (2018).
+10. Feldmann, J. et al. Parallel convolutional processing using an integrated photonic tensor 
+core. Nature 589, 52–58 (2021).
+11. Xu, X. et al. 11 TOPS photonic convolutional accelerator for optical neural networks. 
+Nature 589, 44–51 (2021).
+12. Ilderem, V. The technology underpinning 5G. Nat. Electron. 3, 5–6 (2020).
+13. Khan, M. H. et al. Ultrabroad-bandwidth arbitrary radiofrequency waveform generation 
+with a silicon photonic chip-based spectral shaper. Nat. Photon. 4, 117–122 (2010).
+14. Wang, J. et al. Reconfigurable radio-frequency arbitrary waveforms synthesized in a 
+silicon photonic chip. Nat. Commun. 6, 5957 (2015).
+15. Zhu, C. et al. Silicon integrated microwave photonic beamformer. Optica 7, 1162–1170 (2020).
+16. Tao, Y. et al. Fully on-chip microwave photonic instantaneous frequency measurement 
+system. Laser Photonics Rev., 16, 2200158 (2022).
+17. Rahim, A. et al. Taking silicon photonics modulators to a higher performance level: 
+state-of-the-art and a review of new technologies. Adv. Photonics 3, 024003 (2021).
+18. Roeloffzen, C. G. et al. Silicon nitride microwave photonic circuits. Opt. Express 21, 
+22937–22961 (2013).
+19. Zhuang, L., Roeloffzen, C. G., Hoekman, M., Boller, K.-J. & Lowery, A. J. Programmable 
+photonic signal processor chip for radiofrequency applications. Optica 2, 854–859 (2015).
+20. Dong, J. et al. Compact, flexible and versatile photonic differentiator using silicon Mach–
+Zehnder interferometers. Opt. Express 21, 7014–7024 (2013).
+21. Liu, W., Zhang, W. & Yao, J. Silicon-based integrated tunable fractional order photonic 
+temporal differentiators. J. Lightwave Technol. 35, 2487–2493 (2017).
+22. Slavík, R. et al. Photonic temporal integrator for all-optical computing. Opt. Express 16, 
+18202–18214 (2008).
+23. Xu, X. et al. Microcomb-based photonic RF signal processing. IEEE Photonic Technol. Lett. 
+31, 1854–1857 (2019).
+24. Minasian, R. A., Chan, E. & Yi, X. Microwave photonic signal processing. Opt. Express 21, 
+22918–22936 (2013).
+25. Park, Y., Azaña, J. & Slavík, R. Ultrafast all-optical first-and higher-order differentiators 
+based on interferometers. Opt. Lett. 32, 710–712 (2007).
+26. Zheng, A. et al. Tunable fractional-order differentiator using an electrically tuned 
+silicon-on-isolator Mach–Zehnder interferometer. Opt. Express 22, 18232–18237 (2014).
+27. Ferrera, M. et al. On-chip CMOS-compatible all-optical integrator. Nat. Commun. 1, 29 
+(2010).
+28. Li, M., Jeong, H.-S., Azaña, J. & Ahn, T.-J. 25-terahertz-bandwidth all-optical temporal 
+differentiator. Opt. Express 20, 28273–28280 (2012).
+29. Morton, P. A. et al. High-power, high-linearity, heterogeneously integrated III–V on Si MZI 
+modulators for RF photonics systems. IEEE Photonics J. 11, 1–10 (2019).
+30. Tran, M. A. et al. Extending the spectrum of fully integrated photonics to submicrometre 
+wavelengths. Nature 610, 54–60 (2022).
+31. Xiang, C. et al. Laser soliton microcombs heterogeneously integrated on silicon. Science 
+373, 99–103 (2021).
+32. Boes, A. et al. Lithium niobate photonics: unlocking the electromagnetic spectrum. 
+Science 379, 4396 (2023).
+33. Zhang, M., Wang, C., Kharel, P., Zhu, D. & Lončar, M. Integrated lithium niobate electro- 
+optic modulators: when performance meets scalability. Optica 8, 652–667 (2021).
+34. Zhang, Y. et al. Systematic investigation of millimeter-wave optic modulation 
+performance in thin-film lithium niobate. Photonics Res. 10, 2380–2387 (2022).
+35. Mercante, A. J. et al. Thin film lithium niobate electro-optic modulator with terahertz 
+operating bandwidth. Opt. Express 26, 14810–14816 (2018).
+36. He, M. et al. High-performance hybrid silicon and lithium niobate Mach–Zehnder 
+modulators for 100 Gbit s−1 and beyond. Nat. Photon. 13, 359–364 (2019).
+37. Wang, C. et al. Integrated lithium niobate electro-optic modulators operating at 
+CMOS-compatible voltages. Nature 562, 101–104 (2018).
+38. Ahmed, A. N. R. et al. Subvolt electro-optical modulator on thin-film lithium niobate and 
+silicon nitride hybrid platform. Opt. Lett. 45, 1112–1115 (2020).
+39. Feng, H. et al. Ultra-high-linearity integrated lithium niobate electro-optic modulators. 
+Photonics Res. 10, 2366–2373 (2022).
+40. Zhang, M., Wang, C., Cheng, R., Shams-Ansari, A. & Lončar, M. Monolithic ultra-high-Q 
+lithium niobate microring resonator. Optica 4, 1536–1537 (2017).
+41. Escalé, M. R., Pohl, D., Sergeyev, A. & Grange, R. Extreme electro-optic tuning of Bragg 
+mirrors integrated in lithium niobate nanowaveguides. Opt. Lett. 43, 1515–1518 (2018).
+42. Hu, Y. et al. On-chip electro-optic frequency shifters and beam splitters. Nature 599, 
+587–593 (2021).
+
+===== PDF PAGE 8 =====
+Nature | Vol 627 | 7 March 2024 | 87
+43. Zhou, J. et al. Electro-optically switchable optical true delay lines of meter-scale lengths 
+fabricated on lithium niobate on insulator using photolithography assisted chemo- 
+mechanical etching. Chin. Phys. Lett. 37, 084201 (2020).
+44. Luke, K. et al. Wafer-scale low-loss lithium niobate photonic integrated circuits. Opt. 
+Express 28, 24452–24458 (2020).
+45. Li, Z. et al. High density lithium niobate photonic integrated circuits. Nat. Commun. 14, 
+4856 (2023).
+46. Zhang, M., Yu, F., Zhao, J., Zhang, L. & Li, Q. BEFD: boundary enhancement and feature 
+denoising for vessel segmentation. In Proc. International Conference on Medical Image 
+Computing and Computer-Assisted Intervention (eds Martel, A. L. et al.) 775–785 
+(Springer, 2020).
+47. Kharel, P., Reimer, C., Luke, K., He, L. & Zhang, M. Breaking voltage–bandwidth limits in 
+integrated lithium niobate modulators using micro-structured electrodes. Optica 8, 
+357–363 (2021).
+48. Hill, M. T. et al. A fast low-power optical memory based on coupled micro-ring lasers. 
+Nature 432, 206–209 (2004).
+49. Tan, S. et al. High-order all-optical differential equation solver based on microring 
+resonators. Opt. Lett. 38, 3735–3738 (2013).
+50. Pan, S. & Yao, J. UWB-over-fiber communications: modulation and transmission.  
+J. Lightwave Technol. 28, 2445–2455 (2010).
+51. Perez, D. et al. Silicon photonics rectangular universal interferometer. Laser Photonics 
+Rev. 11, 1700219 (2017).
+52. Wen, H. et al. Few-mode fibre-optic microwave photonic links. Light: Sci. Appl. 6, 17021 
+(2017).
+53. Zhang, M. et al. Broadband electro-optic frequency comb generation in a lithium niobate 
+microring resonator. Nature 568, 373–377 (2019).
+54. Ye, K. et al. Surface acoustic wave stimulated Brillouin scattering in thin-film lithium 
+niobate waveguides. Preprint at https://doi.org/10.48550/arXiv.2311.14697 (2023).
+55. Rodrigues, C. C. et al. On-chip backward stimulated Brillouin scattering in lithium niobate 
+waveguides. Preprint at https://doi.org/10.48550/arXiv.2311.18135 (2023).
+Publisher’s note Springer Nature remains neutral with regard to jurisdictional claims in 
+published maps and institutional affiliations.
+Springer Nature or its licensor (e.g. a society or other partner) holds exclusive rights to this 
+article under a publishing agreement with the author(s) or other rightsholder(s); author self-
+archiving of the accepted manuscript version of this article is solely governed by the terms of 
+such publishing agreement and applicable law.
+© The Author(s), under exclusive licence to Springer Nature Limited 2024
+
+===== PDF PAGE 9 =====
+Article
+Methods
+Design and fabrication of the devices
+The devices were fabricated from a commercially available x-cut 
+LNOI wafer (NANOLN), with a 500 nm LN thin film, a 2 μm buried 
+SiO2 layer and a 500 μm silicon substrate. First, SiO 2 was deposited 
+onto the surface of a 4 inch LNOI wafer as an etching hard mask 
+using plasma-enhanced chemical vapour deposition. Optical wave -
+guides, MZIs and microring resonators were then patterned onto the 
+entire wafer using an ASML ultraviolet stepper lithography system 
+(Nanosystem Fabrication Facility at the Hong Kong University of Sci-
+ence and T echnology) die by die (1.5 cm × 1.5 cm) with a resolution 
+of 500 nm. Next, the exposed resist patterns were transferred first 
+to the SiO 2 layer using a standard fluorine-based dry etching pro -
+cess and then to the LN device layer using an optimized Ar +-based 
+inductively coupled plasma reactive-ion etching process. The LN 
+etch depth was approximately 250 nm, leaving a 250-nm-thick slab. 
+After removal of the residual SiO2 mask and redeposition, the sample 
+was annealed. Next, a second stepper lithographic, metal evapora -
+tion and lift-off process were used to fabricate the microwave elec-
+trodes. The positive and negative electrodes were separated by a gap 
+of 5 μm to ensure strong electro-optic coupling while minimizing 
+metal-induced optical losses. Finally, the chips were carefully cleaved 
+for end-fire optical coupling with a coupling loss of approximately  
+4 dB per facet.
+Characterization of the MWP building blocks
+More details are presented here for the LN building blocks shown 
+in Fig. 1. For the optical characterizations, a continuous-wave pump 
+laser beam (Santec TSL-510) was sent to the devices under test using a 
+lensed fibre after a polarization controller to ensure TE polarization. 
+The output optical signal was collected using a second lensed fibre and 
+sent to a 125 MHz photodetector (New Focus 1811) for low-frequency 
+measurements. The optical transmission of the racetrack resonator 
+(waveguide width of approximately 2 μm) was fitted by a Lorentzian 
+function with a loaded Q factor of approximately 3 million in the critical 
+coupling state (Qi ≈ 6 million), indicating a corresponding propagation 
+loss of approximately 5 dB m−1.
+For the on-chip MZI modulator, the small-signal electro-optic S21 
+response was measured by injecting small RF signals from a vector net-
+work analyser (Keysight N5227B, 67 GHz) into the modulation electrodes 
+through a high-speed probe (GGB Industries, 67 GHz). The output sig-
+nals were captured by a high-speed photodetector (Finisar XPDV412xR, 
+100 GHz) at various frequencies at the other port of the vector network 
+analyser. RF cable losses, probe loss and photodetector response were 
+calibrated and de-embedded from the measured S21 responses, showing 
+3 dB electro-optic modulation bandwidths greater than 67 GHz. The 
+modulator design includes tapered and micro-structured electrodes to 
+fulfil the impedance- and velocity-matching conditions simultaneously 
+while maintaining low RF loss47. The measured low-frequency half-wave 
+voltage (Vπ) was 2.6 V for a modulation length of 1 cm, corresponding 
+to a voltage-length product of 2.6 V cm.
+For the on-chip phase modulator, an optical frequency comb con-
+sisting of 15 comb lines was obtained by driving the modulator with 
+a moderate 18 GHz microwave signal with a power of 630 mW, which 
+corresponds to a total acquired phase shift of approximately 1.05π. 
+The comb spectrum was measured by an optical spectrum analyser 
+(Yokogawa AQ6370).
+T o implement the temporal integration, a symmetrically over -
+coupled add-drop racetrack resonator with FSR ≈ 80 GHz was fabri -
+cated with a loaded Q factor of approximately 9 × 105 and near-unity 
+on-resonance transmission measured at the drop port. For the 
+second-order integration, two cascaded racetrack resonators with 
+different FSRs (80 and 82 GHz) were designed to align the two reso -
+nance peaks by the Vernier effect. The envelope FSR was measured 
+to be 26.24 nm, which is in line with the design value. For the tem -
+poral differentiation, an asymmetrical MZI and cascaded MZIs were 
+designed with FSR ≈ 200 GHz to provide a reasonable balance between 
+operating bandwidth and differentiation slope efficiency. The spiral 
+waveguides were designed with a minimum radius of curvature of 
+approximately 100 μm to minimize the footprint and limit excessive 
+radiation loss.
+Microring-based MWP temporal integrator and ODE solver
+More details are presented here for the principles of the microring-based 
+temporal integrator and ODE solver. The integration results are rep-
+resented as optical intensity changes on top of a d.c. intensity com-
+ponent when the amplitude modulator was biased at the quadrature 
+point through a bias tee. The data were captured by an a.c.-coupled 
+high-speed photodetector. The optical field right after amplitude 
+modulation can be expressed as:
+Et Eβ xt φ() =e cos[ () +] , (1)jω tin 0 00
+where β is the modulation index defined as πVp/Vπ, Vp is the peak voltage 
+applied to the driving electrodes, E0 is the input electric field ampli-
+tude, φ0 is the bias phase of the amplitude modulator, which is −π/4 
+here, ω0 is the optical carrier frequency and x(t) is the normalized input 
+microwave signal. For small-signal modulation (β « 1), the expression 
+can be simplified as:
+Et Eβ xt() ≈ 22 e[ () +1 ]. (2)jω tin 0 0
+After the Fourier transform, the input signal can be rewritten in the 
+frequency domain as:
+
+
+
+
+
+Eω Fβ Ex tE δω ω() = 22 e( )+ 2π (− ). (3)jω tin 00 00
+After going through the integrator/ODE solver with a frequency 
+response of Hω() = jω ωk1(− )+0 , the output signal can be written as:
+Eω Eω Hω Fβ Ex tjω ωk Eδ ωωjω ωk() =( )( )= [( 2/ 2) e( )](− )+ + 2π (− )(− )+ . (4)jω touti n 00 00 00
+When performing integration operations, we use microring resona-
+tors with ultra-high Q factors (k ≈ 0), such that the output signal after 
+the inverse Fourier transform back to the time domain is
+∫
+Et FE ω
+F Fβ Ex tjω ω Eδ ωωk
+βE xt t Ek
+() =[ () ]
+≈ [( 2/ 2) e( )](− ) + 2π (− )
+= 22 e( )d + 22 e.
+(5)
+jω t
+jω tj ωt
+out
+−1
+out
+−1 0
+0
+00
+0
+0
+0
+00
+
+
+
+
+
+
+
+The output current of the photodetector can then be written as:
+∫∫
+∫
+It Et
+E
+k
+βE xt t βEk xt t
+βE
+k xt t
+() ∝( )
+=
+2
++ 12 () d+ () d
+≈( )d ,
+(6)
+outo ut
+2
+0
+2
+2
+2
+0
+2
+2
+0
+2
+0
+2
+R
+R R R
+R
+
+
+
+
+where R is the responsivity of the photodetector. Here the a.c.-coupled 
+photodetector responds only to the third term in equation (6 ) as  
+the first term is time-invariant and the second term is small for small 
+signals. Therefore, the output signal of the photodetector directly 
+
+===== PDF PAGE 10 =====
+corresponds to the integration result ∫It xt t[( )∝ () d]out , which is gen-
+erally the case for all field-to-intensity integration and differentiation 
+results in this work.
+On the other hand, when the internal decay loss of the ring resonator 
+is non-negligible (k ≠ 0), the output signal can be rewritten as:
+∫
+(7)
+Et FE ω
+F Fβ Ex tjω ωk Eδ ωωk
+βE xt t Ek
+() =[ () ]
+≈ [( 2/ 2) e( )](− )+ + (2 /2)( −)
+= 22 ee e( )d + 22 e.
+jω t
+jω tk tk tj ωt
+out
+−1
+out
+−1 0
+0
+00
+0
+− 0
+0
+00
+
+
+
+
+
+
+
+The output photodetector signal is then
+∫∫It Et βEk xt te xt t() ∝( )≈ ee () d∝ e( )d , (8)kt kt kt ktouto ut 2 02 −−R R
+which is the solution of the first-order ODE solved in this work.
+MZI-based MWP temporal differentiators
+More details are presented here for the temporal differentiator. After 
+loading the electronic signal into the LN phase modulator, the electric 
+field can be expressed as:
+Et E() =e , (9)jω tj βx tin 0 +( )0
+where β is the modulation index defined as πVp/Vπ. Here Vπ corresponds 
+to the half-wave voltage of a phase modulator. We achieve field-to-field 
+differentiation when the MZI-based differentiator is biased at the null 
+point with a frequency-domain response of j(ω – ω0). The output signal 
+in the frequency domain can then be written as:
+Eω Eω Hω jω ωE ω() =( )( )= (− )( ). (10)outi n0 in
+Converting the output signal back into time domain through an 
+inverse Fourier transform yields:
+Et FE ω
+Et
+t jω Et
+jβ xtt E
+() =[ () ]
+= d( )d −( )
+= d( )d e.
+(11)
+jω tj βx t
+out
+−1
+out
+in
+0i n
+0
++( )0
+Here, as the output differentiation result is represented as an optical 
+field without a constant d.c. component, the photodetector picks up 
+the output intensity, which represents the square of the calculated 
+derivative:
+RR 
+
+
+It Et βE xtt() ∝( )= d( )d . (12)outo ut 22 02
+2
+As a result, all measured signals for field-to-field differentia -
+tion processes in this work are positive for both rising and falling  
+edges.
+On the other hand, we achieve field-to-intensity differentiation when 
+biasing the MZI at the quadrature point. For simplicity, we assume the 
+slope of the frequency response to be 1, so that in this case, the output 
+signal in the frequency domain can be written as:
+Eω Eω Hω ωω Eω() =( )( )= (− )( ), (13)outi nn in
+where ωn is the null point of the MZI-based differentiator. Convert-
+ing the output signal back into the time domain by an inverse Fourier 
+transform yields:
+Et FE ω
+j Ett ωE t
+ωω β xtt Et
+() =[ () ]
+=− d( )d −( )
+=( −) + d( )d () .
+(14)
+out
+−1
+out
+in
+ni n
+0n in
+
+
+
+
+The output intensity captured by the photodetector is then
+R
+R
+R
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+(15)
+It Et
+ωω β xtt E
+Eω ωβ xtt βω ω xtt
+() ∝( )
+=( −) + d( )d
+=( −) + d( )d +2 (− ) d( )d ,
+outo ut
+2
+0n
+2
+0
+2
+0
+2
+0n
+22
+2
+0n
+where only the third term is effectively picked up by the a.c.-coupled 
+photodetector for small-signal modulation (β  « 1), like the 
+field-to-intensity integration case. Therefore, the expression can be 
+simplified as:
+It βE ωω xtt() ≈2 (− ) d( )d . (16)out0 2 0nR
+Therefore, the field-to-intensity differentiation results are carried 
+by the optical intensity and measured through a homodyne detection, 
+with positive (negative) pulses at the rising (falling) slope of input 
+signals.
+Methodologies of the signal processing experiments
+In our experiment, different analogue signals were pre-encoded by an 
+AWG (Keysight M8199A) and loaded into the LN-based on-chip MWP 
+system using the same high-speed photonic chip measurement set-up 
+as discussed before. A continuous-wave optical carrier from the tun-
+able laser was first amplified using an erbium-doped fibre amplifier 
+(EDFA; Amonics, C-band) before being sent into the chip thanks to the 
+high-power-handling capability of our LN devices, therefore minimiz-
+ing the additional noise from the EDFA when amplifying small signals. 
+The output light of the LN chip was detected by a high-speed photo -
+detector (Finisar XPDV412xR) and sent to a high-speed oscilloscope 
+(Keysight UXR0592AP) for signal analysis. The frequency responses 
+of the link components, including the AWG, cables, probes, adap -
+tors and the oscilloscope, were calibrated and de-embedded up to 
+62 GHz. For the temporal integration experiment, the analogue signals 
+were combined with a d.c. bias voltage through a bias tee to keep the 
+MZI modulator at the quadrature point. The laser wavelength was 
+fine-tuned to align with the corresponding operating wavelengths of 
+the integrators and differentiators. For UWB generation, the output 
+spectrum was measured using a RF spectrum analyser (R&S, FSW43) 
+from 100 MHz to 15 GHz.
+The photonic-assisted image edge detector was based on the 
+field-to-field differentiator, which benefits from the direct intensity 
+detection at the photodetector. The image information was encoded 
+into a time-domain signal by serializing the pixels into a sequence of 
+pulses, which were output at a highest sampling rate of 256 GSa s −1 
+using the AWG.
+Bandwidth analysis of analogue signal processing
+More details are provided here for estimating the actual processing 
+performance of the LN-based MWP system beyond the analogue band-
+width of our oscilloscope, which was done by inputting sawtooth signals 
+at different repetition rates. The ideal Fourier transform of a sawtooth 
+signal (Extended Data Fig. 1a) includes an infinite number of frequency 
+components at integer multiples of the fundamental frequency (or 
+repetition rate). The processing bandwidth of the MWP system can, 
+
+===== PDF PAGE 11 =====
+Article
+therefore, be inferred from the number of harmonics preserved in 
+the final optical spectrum and their relative strengths. In our system, 
+the AWG and electronic accessories (cables, adaptors and probes) 
+can support the generation and delivery to the chip of signals of up to 
+67 GHz, whereas the oscilloscope can record only the differentiated 
+signal in the time domain at up to 62 GHz bandwidth. Moreover, the 
+processing bandwidth of our MWP chip should in principle be beyond 
+70 GHz based on the electro-optic modulation bandwidth measure-
+ment. In Extended Data Fig. 1b, we list the 3 dB bandwidths of these 
+components for reference. Extended Data Fig. 1c,d demonstrates the 
+temporal differentiation results recorded by the oscilloscope and their 
+corresponding optical spectra for sawtooth repetition rates of 20, 22 
+and 24 GHz, respectively. At 20 GHz, the temporal differentiation result 
+shows good agreement with the simulation result (red dashed line) 
+when considering only the first three harmonics, which is consistent 
+with the measured optical spectrum that has three peaks at 20, 40 and 
+60 GHz. At 22 GHz, the temporal result shows a substantial discrepancy 
+(only one small lobe between the peaks) with the simulated result (two 
+small lobes), since the oscilloscope is cut off at 62 GHz and cannot effec-
+tively pick up the third harmonic component at 66 GHz here. However, 
+we can still clearly observe the three harmonics in the optical spectrum 
+with relative strengths in line with the simulated values (red solid line), 
+from which we could infer the actual temporal performance of our dif-
+ferentiator by comparing the spectral responses with the simulation. At 
+an even higher repetition rate of 24 GHz, the third harmonic component 
+is submerged into the noise floor since this 72 GHz component exceeds 
+the analogue bandwidth of the AWG and is not effectively generated 
+in the first place. Extended Data Fig. 1e summarizes the measured the 
+optical power roll-off of the third harmonic component (blue dots) for 
+sawtooth signals at fundamental frequencies from 19 to 24 GHz. This is 
+consistent with the simulation results (red line) at least up to 67 GHz. 
+Further de-embedding the frequency responses of the test equipment 
+and accessories allowed us to infer the on-chip processing performance 
+(red circles), which is in line with the simulated trend up to 70 GHz. 
+Therefore, we conclude that our device can faithfully perform MWP pro-
+cessing tasks for signals with analogue bandwidths up to approximately  
+70 GHz.
+Image segmentation model and training process
+More details are presented here for the principle of image segmen -
+tation model shown in Fig.  4c. We follow the network structure 
+of DeepLabv3+ (ref. 56), which is composed of an encoder and a 
+decoder. The former incorporates a ResNet101 (ref. 57), Atrous Spa-
+tial Pyramid Pooling (ASPP)56 and a 1 × 1 convolutional layer (conv) to 
+extract deep features. The latter aims to recover the original image 
+resolution and produce segmentation results. T o optimize the seg-
+mentation model, we first collected simulated edge data for each 
+medical image, which are concatenated together and then fed into 
+the encoder of the segmentation model, as these emphasize the 
+representations around melanoma boundaries. The deep features 
+extracted from the encoder were then bilinearly up-sampled by a 
+factor of 4 and concatenated with the corresponding low-level fea -
+tures from the ResNet101 backbone, which preserves the detailed 
+texture information, such as edges. These concatenated feature 
+maps were passed through a 3 × 3 convolutional layer followed by 
+a pixel-level classifier and a bilinear up-sampling operator, thereby 
+deriving the segmentation predictions. The predictions obtained are 
+constrained by the dice loss58. By minimizing the dice loss, the opti -
+mized model can outline melanoma lesions given any test dermoscope  
+images.
+For the implementation, we first constructed a training dataset 
+with 1,000 dermoscope images 59, together with the correspond -
+ing simulated edge information and melanoma segmentation 
+ground truths. Each dermoscope image was concatenated with its 
+simulated edge data, and then the concatenated data were passed 
+through the cascaded encoder and decoder of the segmentation 
+model, to obtain a segmentation prediction as the output of the 
+decoder. The resulting prediction was supervised by the corre -
+sponding segmentation ground truth by minimizing the computed 
+dice loss. Our method was implemented with the PyT orch library. 
+The input images were uniformly resized to 250 × 250 for train -
+ing. The stochastic gradient descent optimizer was adopted with 
+an initial learning rate of 10 −5 for the pretrained encoder and 10 −4 
+for the remaining trainable parameters within the segmentation 
+model with random initialization. Polynomial learning rate sched -
+uling was adopted with a power of 0.9. We chose a batch size of 8 
+and the maximum epoch number as 200 to guarantee convergence  
+in training.
+Error analysis and performance evaluation
+All error analyses in this work were performed by calculating the 
+mean absolute error between the experimentally measured results 
+and the ideal ones within the differentiation or integration time. We 
+modelled and analysed the errors mainly from three sources: (i) The 
+limited bandwidth of measurement devices. In our measurement 
+set-up, the oscilloscope does not faithfully capture the high-frequency 
+components of the output signals, resulting in a distortion of the 
+output signal in the time domain, as illustrated in Extended Data 
+Fig. 2a for an 8 ps Gaussian pulse. We expect the mean absolute error 
+to decrease from 5.8% to 1.3% if the ideal test equipment is used.  
+(ii) The possible drift of device operation points. Extended Data Fig. 2b 
+demonstrates the simulated output result where the bias point for 
+field-to-field differentiation drifts slightly by 3 MHz, which clearly 
+exhibits an asymmetric doublet pulse for a 30 ps input Gaussian pulse. 
+(iii) The intrinsic processing bandwidths of the proposed integrator 
+and differentiator devices, which are usually limited by the FSRs of 
+the microring or MZI. As shown in Extended Data Fig. 2c,d, taking a 
+short Gaussian pulse as an example (with the ideal test equipment), 
+the pulse bandwidth is much broader than the FSRs of the ring-based 
+integrator (80 GHz) or the MZI-based differentiator (75 GHz), as 
+illustrated in the right insets, leading to a clear distortion of the  
+processing results.
+In real applications, the proposed high-speed microwave sig -
+nal processor should support accurate signal processing within a 
+broad bandwidth. T o evaluate the error performance over a broad 
+bandwidth, we took the ultra-high-speed differentiation system 
+as an example. The measured frequency response of the device 
+was used for error analysis. The simulated mean absolute errors 
+of the functional devices (Extended Data Fig. 3) at different cutoff 
+frequencies of sinc pulses were first analysed by assuming ideal 
+measured equipment (red curve) and then by considering our cur -
+rent equipment bandwidths, consistent with our measured errors 
+(blue crosses and purple star). Low computation errors of less than 
+4% (dashed line) could be maintained within a broad bandwidth for 
+the differentiator. The proposed MWP signal differentiators can 
+accurately operate up to approximately 100 GHz assuming ideal test  
+equipment.
+Performance comparison with traditional algorithms
+Extended Data Table 1 compares performance in detail between tradi-
+tional electronics-based algorithms (including convolution-based and 
+simple differentiation-based algorithms) and our photonic-assisted 
+segmentation model. The performance metrics include raw lesion 
+edge-detection accuracy (from the edge detectors only, before DCNN), 
+final segmentation accuracy (after DCNN), computation time and 
+energy consumption. The accuracies of lesion edge detection and 
+segmentation were measured using the dice coefficient. Extended Data 
+Fig. 4 shows the raw edge-detection results of an example lesion image 
+using different processing methods, together with the ground truth. 
+Our photonic edge detector shows a better raw edge-detection accuracy 
+
+===== PDF PAGE 12 =====
+(21%) than both convolution-based (18.1%) and differentiation-based 
+(12.8%) algorithms, mainly because it finds fewer false positives inside 
+the lesion region. The final image segmentation accuracies are above 
+95% for all three methods but with drastically different processing 
+times. For edge-feature extraction of a 250 × 250 pixel image, our device 
+has a total computation time of 244 ns, above three orders of magnitude 
+faster than a traditional convolution algorithm on a generic personal 
+computer (380 μs).
+When estimating the energy consumption of electronics-based 
+edge detection, we were faced with the challenge of quantifying the 
+exact power consumption for digital signal processing at the chip 
+level, and so we provide only a lower-bound estimate by calculating 
+the power consumed by the basic multiplication and addition opera-
+tions of the edge-detection algorithms60. The energy consumption was  
+estimated as:
+ET MN EN ET ME=[ +( −1 )] +( −1 ), (17)eleM AA
+where T is the kernel number, which is typically 4 for a convolution 
+algorithm and 2 for a differentiation algorithm. M is the image pixel 
+number, which is 250 × 250 in this case. N is the kernel size, which is 
+9 for the convolution algorithm and 3 for the differentiation algo -
+rithm. We assumed that a 7 nm CMOS node was used for the digital 
+signal-processing chips, which have an energy consumption per 
+multiplication operation E M ≈ 486 fJ b −1 and an energy consump -
+tion per addition operation E A ≈ 60.8 fJ b−1 (ref. 61). Therefore, the 
+estimated total energy consumed by the convolution algorithm 
+is approximately 1,227 nJ and by the differentiation algorithm  
+approximately 201 nJ.
+For our photonic-assisted method, we comprehensively estimated 
+the energy dissipation of our demonstrated MWP system by calculating 
+the energy consumptions of the laser, EDFA, modulator and photo-
+detector37,60–62. The equations used and values estimated are listed in 
+Extended Data Table 2.
+Here, Elaser is the energy consumption of the pump laser, considering 
+an optimized input optical power Plaser = 1 mW and a thermo-electric 
+cooler (to stabilize the laser wavelength) drawing a power of approxi-
+mately 1.3 mW (ref. 63). The wall-plug efficiency η ≈ 0.3, which is defined 
+as the energy conversion efficiency from electrical power into optical 
+power, and t ≈ 244 ns is the processing time for the image edge-detec-
+tion task. Therefore, the consumed energy Elaser = 1.87 nJ. Emod is the 
+energy consumed by the electro-optic modulator, which has a driving 
+peak voltage of Vp = 500 mV (small-signal modulation) and consumes 
+an average power 
+V
+R2
+p
+2
+ of 2.5 mW, where R = 50 Ω is the load impedance 
+of the modulator37, leading to Emod ≈ 0.61 nJ within the processing time. 
+EPD is the energy consumption of the photodetector, which can be  
+estimated as RVp Bbias rec  (ref. 62), where the responsivity of the photo-detector, R ≈ 0.6 A W−1. The photodetector bias voltage V bias ≈ 3 V.  
+The received optical power p rec ≈ 1 mW. The information bit rate 
+B = 256 Gbit s −1. The image pixel number M  = 250 × 250, leading to 
+EPD ≈ 0.44 nJ. For the EDFA, the energy consumption was estimated as 
+PP ηt(− )/
+λ
+λ out
+s
+in
+ss
+p
+ (ref. 64), where the signal wavelength λs ≈ 1,550 nm 
+and the pump wavelength λ p ≈ 1,480 nm. The output signal power 
+Pouts  ≈ 0 dBm, the input signal power Pins  ≈ −20 dBm, and the wall-  
+plug efficiency η ≈ 0.3, leading to EEDFA ≈ 0.84 nJ. Therefore, the total 
+energy consumed by our LN-based MWP system was estimated to be  
+approximately 3.76 nJ.
+Performance comparison with other MWP platforms
+Extended Data Table 3 is a detailed performance comparison among pre-
+viously demonstrated all-optical processors, off-chip modulator-based 
+MWP systems, an estimated all-Si integrated MWP system (since such 
+demonstrations have not been reported) and our LN-based integrated 
+MWP system. The performance metrics include MWP processing band-
+width, shortest processed input pulse length, highest demonstrated 
+sampling rate of analogue signals and estimated energy consumption 
+for image edge-detection tasks. For all-optical signal processors, the 
+input pulses were generated by mode-lock lasers with pulse shapes lim-
+ited to simple Gaussian or Gaussian-derived waveforms, although this 
+makes it hard to realize the complicated and arbitrary signal-processing 
+tasks demonstrated in this work. In other on-chip and off-chip MWP 
+demonstrations, the processing bandwidths are generally limited by 
+the electro-optic modulator (either an off-the-shelf LN modulator or 
+an Si modulator), restricting the shortest processable input pulses to 
+several tens of picoseconds. Furthermore, we estimated the energy 
+consumed by these previously demonstrated systems, assuming similar 
+optical pump power, EDFA power, electro-optic modulation depth and 
+photodetector performance, based on the methodologies and equa-
+tions given in the above section and in Extended Data Table 2. Note that 
+additional d.c. energy consumption is included for Si modulators due 
+to the requirement of a reversed bias voltage65. As can be seen from 
+Extended Data Table 3, our proposed LN-based MWP system, which 
+benefits from the broadband, low-voltage and linear electro-optic 
+responses, together with low optical loss and excellent scalability, 
+represents a significant breakthrough in terms of working bandwidth, 
+processing speed and energy consumption compared with other MWP  
+demonstrations.
+Data availability
+The data used to produce the plots within this paper are available from 
+Zenodo at https://doi.org/10.5281/zenodo.10464317 (ref. 66).
+Code availability
+The code used to produce the plots within this paper is available from 
+Zenodo at https://doi.org/10.5281/zenodo.10463902 (ref. 67).
+ 
+56. He, K., Zhang, X., Ren, S. & Sun, J. Deep residual learning for image recognition. In Proc. 
+IEEE Conference on Computer Vision and Pattern Recognition (eds Bajcsy, R. et al.) 
+770–778 (IEEE, 2016).
+57. Chen, L., Zhu, Y., Papandreou, G., Schroff, F. & Adam, H. Encoder-decoder with atrous 
+separable convolution for semantic image segmentation. In Proc. European Conference 
+on Computer Vision (eds Ferrari, V. et al.) 801–818 (Springer, 2018).
+58. Milletari, F., Navab, N. & Ahmadi, S. A. V-net: fully convolutional neural networks for 
+volumetric medical image segmentation. In Proc. International Conference on 3D Vision 
+565–571 (IEEE, 2016).
+59. Codella, N. C. et al. Skin lesion analysis toward melanoma detection. In Proc. International 
+Symposium on Biomedical Imaging 168–172 (IEEE, 2018).
+60. Wang, B., de Lima, T. F., Shastri, B. J., Prucnal, P. R. & Huang, C. Multi-wavelength 
+photonic neuromorphic computing for intra and interchannel distortion compensations 
+in WDM optical communication systems. IEEE J. Sel. Top. Quantum Electron. 29, 
+7400212 (2022).
+61. Huang, C. et al. A silicon photonic–electronic neural network for fibre nonlinearity 
+compensation. Nat. Electron. 4, 837–844 (2021).
+62. Huang, C. et al. High-capacity space-division multiplexing communications with silicon 
+photonic blind source separation. J. Lightwave Technol. 40, 1617–1632 (2022).
+63. Gao, J., Han, X., Lei, X. & Yu, Y. TEC power consumption in laser array packaging. Opt. 
+Quantum Electron. 49, 1–13 (2017).
+64. Desurvire, E. & Zervas, M. N. Erbium-doped fiber amplifiers: principles and applications. 
+Phys. Today 48, 56–58 (1995).
+65. Siew, S. Y. et al. Review of silicon photonics technology and platform development.  
+J. Lightwave Technol. 39, 4374–4389 (2021).
+66. Feng, H. et al. Integrated lithium niobate microwave photonic processing engine. Zenodo 
+https://doi.org/10.5281/zenodo.10464317 (2024).
+67. Feng, H. et al. Integrated lithium niobate microwave photonic processing engine. Zenodo 
+https://doi.org/10.5281/zenodo.10463902 (2024).
+Acknowledgements We thank H. K. Tsang for the use of the high-speed measurement 
+equipment. We thank C. F. Yeung, S. Y. Lao, C. W. Lai and L. Ho at the Nanosystem Fabrication 
+Facility at the Hong Kong University of Science and Technology for technical support with the 
+stepper lithography and plasma-enhanced chemical vapour deposition process. We thank 
+W. H. Wong and K. Shum at CityU for their help in device fabrication and measurement. This 
+work is supported by the National Natural Science Foundation of China (grant no. 61922092), 
+the Research Grants Council, University Grants Committee (grant nos. CityU 11204820, CityU 
+21208219, N_CityU113/20 and C1002-22Y), the Croucher Foundation (grant no. 9509005), the 
+Innovation and Technology Fund (grant no. ITS/226/21FP) and the City University of Hong Kong 
+(grant nos. 9610402 and 9610455).
+
+===== PDF PAGE 13 =====
+Article
+Author contributions H.F. and C.W. conceived the idea. H.F. designed and fabricated the wafer 
+with the help of Z.C., Y.Z., K.Z. and W.S. T.G. and X.G. performed the numerical simulations. H.F., 
+T.G. and B.W. carried out the high-speed measurements and analysed the data with the help of 
+X.G., S.Z. and Y.Z. H.F. prepared the manuscript with contributions from all authors. C.H., Y.Y. 
+and C.W. supervised the project. H.F. and T.G. contributed equally to this work.
+Competing interests The authors declare no competing interests.
+Additional information
+Supplementary information The online version contains supplementary material available at 
+https://doi.org/10.1038/s41586-024-07078-9.
+Correspondence and requests for materials should be addressed to Cheng Wang.
+Peer review information Nature thanks Jose Azana, Andreas Boes and David Marpaung for 
+their contribution to the peer review of this work. Peer reviewer reports are available.
+Reprints and permissions information is available at http://www.nature.com/reprints.
+
+===== PDF PAGE 14 =====
+Extended Data Fig. 1 | Analog signal processing bandwidth analysis based 
+on sawtooth signal. a Time- and frequency- domain representations of 
+sawtooth signal. b Analog bandwidth limitations of various components in our 
+experiment. c Measured temporal differentiation results (solid) of sawtooth 
+signals at fundamental frequencies of 20, 22, and 24 GHz, in comparison with 
+simulated data (dashed) taking into consideration the first three harmonics.  
+d Measured optical spectra of the differentiated signals, in comparison  
+with the simulated results (red). e Measured (blue dots) optical power of the 
+third-harmonic component of differentiated sawtooth signals at frequencies 
+from 57 to 72 GHz, together with inferred on-chip performances after  
+de-embedding equipment responses (red circles) and simulation results  
+(red curve). Osc., oscilloscope. Lim., limitation. Sim., simulation.
+
+===== PDF PAGE 15 =====
+Article
+-60- 40 -200 20
+8 ps
+40 60
+0
+0.5
+1
+0
+1
+-303 0
+Time(ps)
+Time(ps)
+-120
+0
+0.5
+1
+0
+0.5
+1
+0
+0.5
+1
+30 ps
+0
+1
+-404 0
+Time(ps)
+3 ps
+0
+1
+-101 0Time(ps)
+-80- 40 0
+Time(ps)
+-20- 10 01 02 0
+Time(ps) Time(ps)
+-100 01 00 2003 00 400
+ab
+c d
+10 ps
+0
+1
+-505 0
+Time(ps)
+Pulse Bandwidth Pulse Bandwidth
+Drifting
+F.R.
+Simulated outputInput Ideal output
+F.R.
+F.R.
+Output signal
+Output signal
+Output signal
+Output signal
+Extended Data Fig. 2 | Error analysis under various practical limitations.  
+a–d, Simulated output signals (red) are shown in comparison with the ideal 
+response (blue) when considering the limitation of equipment bandwidth 
+(a), drifting of device operation point ( b), as well as the processing bandwidth 
+limitations of the MZI-based differentiator ( c) and the ring-based integrator (d).  
+F.R., frequency response of the devices.
+
+===== PDF PAGE 16 =====
+Measured
+Simulated (Ideal test equipment)
+Simulated (Current test equipment)
+Measured (Main textĎ
+Mean Absolute Error
+02 04 06 08 01 00
+Cut-off frequency of Sinc pulse (GHz)
+0
+0.04
+0.08
+0.12
+9.6 ps
+4 %
+Extended Data Fig. 3 | Simulated and measured mean absolute errors as functions of the cut-off frequency of Sinc pulse for the temporal differentiator .
+
+===== PDF PAGE 17 =====
+Article
+GroundConvolutionRaw Differentiation truthExperiment
+a b cd e
+Extended Data Fig. 4 | Edge-detection results of a representative melanoma lesion image. a. Raw image. b–d. Edge-extracted images using convolution ( b) 
+and simple differentiation ( c) algorithms in electronic computers, and our photonic-assisted edge detector ( d). e. Ground truth.
+
+===== PDF PAGE 18 =====
+Extended Data Table 1 | Performance comparison with traditional electronics-based algorithms
+* Detection and segmentation accuracies are measured by dice coefficient. 
+† Raw detection accuracy right after edge detection algorithms, before entering DCNN. 
+‡ Electronic computer-based algorithms are processed by Intel Xeon(R) Gold 5215 CPU.
+
+===== PDF PAGE 19 =====
+Article
+Extended Data Table 2 | Estimated energy consumption of the photonic-assisted image edge detector
+
+
+===== PDF PAGE 20 =====
+Extended Data Table 3 | Performance comparison with previous MWP demonstrations
+typ., typical; est., estimated; N/A=Information not available or not applicable.

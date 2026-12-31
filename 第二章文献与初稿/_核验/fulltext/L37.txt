@@ -1,0 +1,777 @@
+communications physics Article
+A Nature Portfolio journal
+https://doi.org/10.1038/s42005-025-02238-3
+Pausing ultrafast melting by timed
+multiple femtosecond-laser pulses
+Check for updates
+Tobias Zier 1,2,3 , Eeuwe S. Zijlstra2,3, Martin E. Garcia 2,3 & David A. Strubbe 1
+An intense femtosecond-laser excitation of a solid induces highly nonthermal conditions. In materials
+like silicon, laser-induced bond-softening leads to a highly incoherent ionic motion and eventually
+nonthermal melting. But is this outcome an inevitable consequence, or can it be controlled? Here, we
+performed ab initio molecular dynamics simulations of crystalline silicon after timed multiple
+femtosecond-laser pulse excitations with fluence above the nonthermal melting threshold. Our results
+demonstrate an excitation mechanism that pauses nonthermal melting and creates a metastable state
+instead, with an electronic structure similar to the ground state. This mechanism can be generalized to
+other materials, potentially enabling structural and/or electronic transitions to metastable phases in
+the high-excitation regime. In addition, our approach could be used to switch off nonthermal
+contributions in experiments, allowing reliable electron-phonon coupling constants to be obtained
+more easily.
+Intense femtosecond-laser excitations of solids lead to a variety of phenomena in both the electronic system and the crystalline structure. The
+extreme non-equilibrium conditions within the electronic system, or
+between the electronic system and the ions, can be used to manipulate solidstate properties and/or induce new ones far from equilibrium. The direct
+interaction of intense light pulses with the electronic system can be used, e.g.,
+to tune the nonlinearity of optical properties by engineering Floquet states1
+,
+to generate high harmonics2–6 or to induce non-equilibrium quantum phase
+transitions7–9
+. In general, laser-induced changes in the electronic system
+have a direct influence on the bonding properties and enable the ions to
+follow pathways that are forbidden or at least hard to reach in thermal
+equilibrium. Recent time-resolved diffraction experiments using X-rays10,11
+and/or electron pulses12, in combination with theoretical works13–16, have
+allowed identification and understanding of ensuing ultrafast structural
+phenomena such as coherent phonons17–20, thermal phonon squeezing21,22,
+ultrafast solid-to-solid phase transitions23–26 and nonthermal or ultrafast
+melting27–35.
+However, it remains still a challenge to distinguish thermal from
+nonthermal contributions to the overall laser-induced phenomenon. It took
+almost 40 years to solve the puzzle of whether the ultrafast laser-induced
+disordering process in silicon is of thermal or nonthermal origin31,32,35–37. In
+the case of pure laser-induced thermal melting30,38, energy is incoherently
+transferred from the highly excited electron system to the ions by electronphonon scattering events, which will heat the ionic system38,39. This increase
+in thermal energy of the ions leads to ions overcoming the interatomic
+bonding and results in a disordering of the crystalline structure30,38. This
+thermal disordering of the structure should be stochastic and independent
+of the heating process itself, as long as an equivalent thermal energy in the
+final state is reached. By contrast, in nonthermal melting the change in
+interatomic bonding due to the non-equilibrated electrons is so extreme that
+irreversible structural changes are induced30,31,37,40 even without incoherent
+energy transfer from the electrons to the ionic system. In such cases, ionic
+coherences can be preserved or even induced, which could be used to control
+and/or modify material properties. After a femtosecond-laser excitation
+both thermal and nonthermal effects are present, e.g., laser-induced melting
+in aluminum was found to be thermal41 in general but could show certain
+nonthermal signatures42. However, the timescales37,43,44 on which both
+effects act has been controversial. It is still a challenge in current research to
+obtain accurate electron-phonon descriptions from first principles45,46 and
+experiments47–49 in order to sufficiently describe incoherent electronphonon energy transfer – in particular, when both thermal and nonthermal
+contributions are present48. As a result, a scheme to pause nonthermal
+contributions, enabling measurement of thermal contributions alone, can
+help unravel this complexity. In this paper, we investigated an excitation
+mechanism (Fig. 1) that allows the pausing of nonthermal melting, using ab
+initio molecular-dynamics (MD) simulations. The excitation scheme
+itself is based on a general physical idea, namely, the oscillating behavior of
+atomic kinetic and potential energy in all materials that show phonon
+squeezing21,22,50 after an ultrashort-laser excitation. Our results indicate that
+a metastable crystalline state can be reached by a timed multiple-pulse
+excitation to a laser-induced electronic temperature at which normally
+nonthermal melting would destroy the crystalline order within a few
+1
+Department of Physics, University of California Merced, Merced, CA, USA. 2Theoretical Physics, University of Kassel, Kassel, Germany. 3Center for Interdisciplinary Nanostructure Science and Technology (CINSaT), Kassel, Germany. e-mail: tzier2@ucmerced.edu; dstrubbe@ucmerced.edu
+Communications Physics | (2025) 8:317 1
+1234567890():,;1234567890():,;hundreds of femtoseconds after excitation. The electronic structure of this
+metastable state remains similar to the ground state but with a smaller band
+gap. Both order and gap would disappear at this electronic temperature if
+induced using only one pulse. Our results show the possibility using higherintensity laser pulses to induce structural and/or electronic transitions, like
+in nonlinear phononics51, without causing disordering. Moreover, pausing
+nonthermal effects offers a route to obtaining reliable incoherent electronphonon coupling from experiments39,48,52, which has been a major challenge
+also in theory53–55.
+Results and discussions
+Ab initio MD simulations
+We established the presented data by performing ab initio MD simulations
+using CHIVES16,56,57. We use an approach in which the femtosecond-laser
+excitation is modeled by an instantaneous increase of the electronic entropy
+Se, which corresponds to an energy absorption on a timescale less than our
+ionic timestep of 2 fs, with no direct laser effect on the ions. On the fly, the
+corresponding electronic temperature Te is computed, as well as its Fermi
+distribution, which is used to determine the electronic occupations. Here, we
+assume that a single equilibrated Fermi distribution is sufficient to describe
+the whole system, rather than a quasi-Fermi level splitting58. In silicon,
+experiments suggest that a common carrier temperature is rapidly established (~4 fs) after an ultrashort-laser pulse excitation59, and theoretical
+results that incorporate Auger recombination and impact ionization indicate that fast thermalization processes limit the temperature difference
+between electrons and holes to 400 K60, negligible compared to our high
+electronic temperatures. In general, the effect of nonequilibrated electrons
+and holes should have little effect on the overall distribution function, if
+kBTe ≫ Egap. Here, the corresponding laser-excited electron temperature is
+between 1.27 and 1.50 eV, which is almost three times the LDA electronic
+band gap of 0.56 eV. Moreover, theoretical works suggest energy absorption
+times to 4–8 fs for 5–10 fs pulse widths, respectively61. In agreement,
+experiments using a sub-5-fs light pulse indicate a carrier thermalization
+time of around 4 fs and a electron-hole gas equilibrates with phonons on a
+timescale of 58 fs59.We note that smearing out the excitation over 50–100 fs,
+resembling a temporal Gaussian excitation with FWHM of 50 fs, has been
+found to lead to the same crystal response despite a temporal offset compared to instantaneous excitation62, which justifies our approximation.
+The electronic system is described in the microcanonical ensemble, in
+which the electronic entropy stays constant after the pulse, allowing the
+electronic temperature to change. The results in this paper capture the
+nonthermal contribution caused by highly excited electrons. Equilibration
+processes between electrons and phonons through incoherent electronphonon energy transfer45,49 are not considered here explicitly. Despite significant progress45,46,48,63,64 in accurately describing incoherent electronphonon coupling in computational models, it remains incomplete due to
+computational expense and a missing ab initio description far from equilibrium. Somewhat simpler theories are often used that involve the crucial
+electron-phonon coupling time at zero excitation density τ0. In silicon
+reported values rangefrom ~60fs59 to ~115fs65 to the often used 240fs66 (for
+electrons 1–2 eV above the band edge). Previous research indicated that
+electron-phonon interactions in Si increase above 17,500 K due to direct
+nonthermal ion acceleration67, which cause a decrease in the electronphonon coupling time. However, our studied excitations are below 17,500 K
+and we intend to stop the ionic motion, so this does not affect our estimate.
+By contrast, there are reports that electron-phonon relaxation should be
+slower at high excitation density due to increasing electronic screening66,68,69
+which was reinforced by recent experiments70. We assume the effect of
+electron screening to be dominant.
+In almost all studies of electron-phonon equilibration after an intense
+femtosecond-laser pulse the results from Sjodin et al.66 or modifications are
+used to include this screening effect on the electron-phonon coupling
+strength68,69. Applying it to our lowest excitation to Te = 14,842 K (Se = 5.05
+mHa K−1
+), this would result in an electron-phonon relaxation time ranging
+between 32.5 ps and 130 ps using τ0 = 60fs or τ0 = 240 fs, respectively, which
+is much longer than our simulation time. Though this is a simple estimate, it
+seems currently the best way to estimate the electronic screening effect70 on
+electron-phonon interactions and is commonly used by the community68,69.
+In addition, results from density-functional-perturbation-theory (DFPT)
+found a very strong and fast coupling to low-q optical phonons45,71,72. Given
+the complexity of detailed electron-phonon simulations, we estimated an
+upper bound on the impact of fast heated optical phonons via velocity
+rescaling73–76. We did not find a substantial influence on the pausing
+mechanism within our simulation time, and found that acoustic phonons
+could even end up being cooled slightly. Further details can be found in
+Methods: Simulation details.
+The computations were performed on a supercell that contains
+N = 1000 silicon atoms near room temperature. All quantities shown in
+this paper, except the PhDOS, are averaged over ten independently initialized runs because of the thermal (315 K) fluctuations. The width of the
+data shown indicates the standard deviations of the averages. In a previous
+study, the analysis of the energy flow in silicon40 shows that for excitations
+close to but above the nonthermal melting threshold, the crystalline structure disorders predominantly in the direction of transverse acoustic phonons near the Γ-point. Based on that knowledge, we designed a double-pulse
+excitation scheme (Fig. 1) that can extract energy from particular phonon
+modes, and in contrast to a single excitation to the same excitation level, the
+destabilization of the crystalline structure within the first picosecond is
+prevented. The analytic solution for an ensemble of harmonic uncoupled
+phonon modes even suggests that such a scheme could stop the phonon
+motion altogether (Supplementary Note 1), which shows the principal idea
+of our approach.
+Timed double-pulse excitation scheme
+In more detail, our excitation scheme consists of a first excitation with an
+absorbed fluence22 around 10.5 mJ cm−2
+, inducing an electronic entropy of
+Se = 5.05 mHa K−1 with a corresponding electronic temperature of
+Te = 14,842 K. This fluence is below the laser-induced nonthermal melting
+threshold77, meaning that no irreversible structural changes are induced by
+the laser, or in other words, criteria for melting like the Lindemann criterion
+are not reached. In a previous work77we found that the nonthermal melting
+threshold for silicon lies between 16,736 K and 17,051 K or 53 and 54 mHa,
+respectively. In bond-softening materials13 such as silicon, a coherent
+oscillatory ionic motion will be induced, called thermal phonon squeezing
+that was already experimentally observed in Ge50 and Bi21. It was found that
+this phenomenon is the precursor to nonthermal melting22 – in particular,
+the same transverse acoustic phonons that cause nonthermal melting are
+Fig. 1 | Excitation scheme. Excitation scheme with simulation snapshots for the
+equilibrium structure (left) and 1 ps after the laser excitation (right). A double pulse
+(right, top) to an initial electronic temperature of Te = 17,251 K leads to a metastable
+state, whereas a single pulse to Te = 17,368 K (right, bottom) with the same electronic
+entropy Se = 6.14 mHa K−1 causes disorder. The time delay is Δt = 126 fs.
+https://doi.org/10.1038/s42005-025-02238-3 Article
+Communications Physics | (2025) 8:317 2predominant. Due to the nature of thermal phonon squeezing, the induced
+oscillations in system quantities are frequency-doubled22 from the underlying phonon frequency. For instance, the first maximum in the meansquare displacement (msd) (see Methods: Mean-square atomic displacement) and first minimum of the Bragg intensity (Fig. 2) are reached after a
+half period, at t2 = 126 fs. By choosing this t2 as the delay time of the second
+pulse, we are able to specifically address these phonons that predominantly
+cause nonthermal melting. Therefore, time t2 = 1/(4ν) coincides with a
+phonon frequency of ν ≈ 2 THz, matching our analytic analysis (Supplementary Note 1). This frequency is the first peak in the phonon density of
+states (PhDOS) of the excited state (Fig. 3a), corresponding to purely
+acoustic phonons. In addition, we chose its corresponding inducedelectronic entropy to be Se = 6.14 mHa K−1
+, which is above the ultrafast
+melting threshold and yet has no lattice instabilities, i.e., repulsive phonon
+directions40. However, the initial kinetic energy is large enough to overcome
+the laser-softened interatomic potential barriers. Those parameters maximize the pausing effect on laser-induced disordering (see Methods: Meansquare atomic displacement). We note that a single-pulse excitation to
+Se = 6.14 mHa K−1 corresponds to an electronic temperature of Te = 17,368
+K. We like to note that our theoretically proposed excitation scheme could
+be adapted to experimental time-resolved pump-pump-probe diffraction
+measurements using either X-Rays or ultrafast electrons. In order to meet
+our assumptions we suggest excitations around the electronic band gap by
+using Gaussian ultrashort-laser pulses with a temporal FWHM of around 10
+fs to capture any ionic motion accurately, with an intensity in the linear
+regime for absorption on the order of 1012 W cm−2
+. Using the absorbed
+energy, we estimated the fluence of both pulses to be 10.5 mJ cm−2 and
+14.5 mJ cm−2 for the reported laser-deposited electronic entropy of
+Se = 5.05 mHa K−1 and 6.14 mHa K−1
+, respectively. Here, we assumed a
+penetration depth of 10 nm for near-ultraviolet light78,79.
+Time-dependent Bragg peak intensities
+The crystalline disordering is accessible in experiment by measuring timedependent Bragg peak intensities. Our computed intensity (Supplementary Note 2 and 4) after the double-pulse excitation scheme shows a clearly
+different time-evolution than the single-pulse excitation with the same
+electronic entropy (Fig. 2). After 1 ps both intensities differ by roughly
+25%. Whereas the system after the single pulse shows a monotonic
+decrease of the Bragg intensity for t > 400 fs, indicating a nonthermal
+disordering process, the double-pulse intensity remains within any stabilization limit, e.g. Lindemann criterion. We note that this main behavior
+of the intensities does not change in the presence of an effective incoherent
+electron-phonon coupling modeled by ultrafast optical phonon heating
+(Supplementary Methods). The phase after the second pulse, while
+diamond-like in short-range order, is also different from the equilibrium
+structure at 315 K, which can be seen by the drop of ~8% in the first
+200–300 fs. The energy difference to an equilibrated system at the same
+conditions for Te, TI is 0.086 eVatom−1 (See Methods: Simulation details),
+comparable to differences between different phases of Si80,81, and between
+crystalline and amorphous Si82,83, which indicates a resemblance to a solidsolid phase transition. Moreover, the pair-correlation function (Supplementary Fig. 9) of the system indicates that the short-range order (below 5
+Å) in this state is comparable to the equilibrium structure, but the longrange order is washed out and loses its fine structure (Supplementary
+Note 3). Similar trends can be seen in the experimentally accessible
+structure function S(q) (Supplementary Fig. 10).
+We find this behavior is explained by the potential-energy surface
+(PES), as computated for different electronic temperatures along the
+transverse acoustic mode at q = (0.2, 0, 0)2π/a, with a the lattice parameter
+(Methods: Simulation details), which mainly drives the disordering
+process40. For every timestep t of our MD simulation we projected the force
+vector F
+!ðtÞ and the displacement vector !r ðtÞ !r 0 from the ideal
+positions in the diamond-like crystal, onto the eigenvector !e j of the j-th
+phonon of the excited state (Te = 17,368 K). This enabled us to connect the
+force F and the ionic displacement u in the direction of the phonon modefor
+every timestep. In summary, we used the ions to probe the effective force in
+the direction of the phonon. In a next step we fitted those data sets of F(u) to
+Fig. 2 | Time-dependent Bragg intensities. Averaged time-dependent (111) Bragg
+intensity for a two-pulse excitation to initially Te = 14,842 K and Te = 17,251 K after
+t = 126 fs (blue), and single-pulse excitations to Te = 14,842 K (green) and Te = 17,368
+K (orange). Vertical widths show standard deviations. (Inset) Mean effective
+interatomic potential along acoustic phonon directions (see subsection Timedependent Bragg peak intensities) for the equilibrium structure at T = 315 K (black
+solid line) and after excitation pulses.
+Fig. 3 | Ionic temperatures. a Phonon density of states of the ground state (GS
+(black) and for Te = 17,368 K (orange), divided into three ranges, namely acoustic
+(red area), mixed (gray area), and optical (purple area). b Ionic temperature evolution for the double-pulse (blue) and single-pulse excitations (green and orange).
+Ionic temperature evolution and decomposition into the three phonon ranges for
+c the double-pulse excitation (total in blue), and d the single-pulse excitation to
+Te = 17,368 K (total in orange).
+https://doi.org/10.1038/s42005-025-02238-3 Article
+Communications Physics | (2025) 8:317 3a third-order polynomial, which is then integrated to obtain the potential
+energy surface in this direction.
+Our results allow direct insights into our MD simulations and go
+beyond previous schematic, static or fitted models22,40,84. In order to obtain
+results that do not depend on the initialized thermal conditions, we averaged
+over all 12 equivalent phonon modes and the ten independent simulation
+runs mentioned above (Supplementary Note 5). The inset of Fig. 2 summarizes those results by showing the mean values of the potential energy for
+all excitations used and the equilibrium structure at 315 K. Whereas the
+single-pulse excitation above the ultrafast melting threshold has one of its
+barriers lowered, the potential energy of the double-pulse excitation retains
+higher and symmetric potential barriers (~0.04 eV), which in the end preserves the short-range order of the crystal and is responsible for the pausing
+of nonthermal melting. As a result, the atomic motion is frozen, which
+means that the atoms are static around their positions !r ðt2Þ (Supplementary Note 7).
+Ionic-temperature
+Moreover, the time evolution of the ionic temperature, computed via the
+equipartition relation hEkini¼ 3
+2 ðÞ N  1 kBTI (Boltzmann constant kB),
+shows that the double-pulse excitation scheme has an energy-extracting
+effect, which we also demonstrated in the harmonic approximation (Supplementary Note 1). For ions with low kinetic energies that are near their
+turning points, the change in potential energy surface due to the second
+pulse prevents them from gaining kinetic energy again, which cools the
+system for longer times (Fig. 3b). For all three studied pulse schemes, the
+ionic temperature drops within ~200 fs. However, only after the doublepulse excitation does it remain constant at ~215 K despite the much higher
+electronic temperature, whereas for both single pulses the temperature
+increases again (Fig. 3b). This temperature increase is attributed to ions
+gaining again kinetic energy after the turning point in an attractive potential
+after an excitation below the nonthermal melting threshold or for excitations above that threshold by ions overcoming the potential barriers softened by the laser. In the latter case, ions are accelerated away from their
+equilibrium positions causing disorder. We note that Fig. 3 shows the
+behavior of the ionic temperature in the presence of only coherent energy
+exchange. Supplementary Figs. 4–6 show how the ionic temperature
+increases in the presence of electron-phonon equilibration processes. Figure 3a shows the phonon density of states (PhDOS) of the ground state as
+well as of the excited state (Te = 17,368 K). The PhDOS22,37 is divided into
+three ranges (acoustic, mixed, and optical) to identify which phonons are
+mostly affected by the changes in the excitation scheme. We computed
+partial kinetic energies by projecting the ionic velocities on the phonon
+eigenvectors of the excited state (Te = 17,368 K) within the corresponding
+ranges. Using again the equipartition relation, we were able to calculate the
+corresponding partial ionic temperatures 3c. The fact that different phonon
+ranges do not share a common temperature during our simulation was seen
+previously22 but the large difference of around 100 K is remarkable. The
+slopes of the temperature curves suggest a phonon-phonon thermalization
+time of about 6 ps (much faster than predicted phonon equilibration times
+of several nanoseconds at lower energy85), suggesting this is the timescale for
+persistence of the controlled phase. Note that this finding is resilient to fast
+optical phonon heating by electron-phonon coupling within the first ps
+(Supplementary Method) and that all phonon-phonon interactions are
+considered in our approach.
+In the single-pulse case (Fig. 3d) a common temperature of the phonon
+subsystem could be reached within the simulation time, mainly caused by
+disordering over-the-barrier motion (Fig. 3d). In contrast, our proposed
+pausing mechanism prevents over-the-barrier ionic motions and therefore
+reheating of acoustic phonon modes. Instead, we created a highly excited
+solid system with cooled phonons.
+Electronic density of states - band gap
+Besides the described structural behavior we also found different but not
+exotic electronic properties, when compared to both the ground state and
+the laser-disordered state (Fig. 4). In the latter case, the band gap disappeared within 600 fs after the excitation, indicating a semiconductor-tometal transition31,74,86. However, after the double pulse, the structure remains
+semiconducting in the time studied. Moreover, the density of states (DOS)
+characteristics of the ground state near the Fermi energy are preserved. For
+example, the “V” shape of the DOS and the small oscillations are comparable to the ground state. However, differences from the ground state are
+noticeable, e.g. the oscillations are less pronounced and the conduction
+bands are shifted down slightly, which decreases the band gap by
+nearly 30%.
+Conclusions
+In summary, we show a paradigm of control using laser-induced bondsoftening effects. This non-typical control mechanism allows us to direct the
+ionic motion on a highly excited potential energy surface by light and is
+general to bond softening materials, as suggested by our analytic study of a
+single laser-excited phonon mode. Moreover, our mechanism is resilient to
+ultrafast optical phonon heating by incoherent electron-phonon coupling
+within our simulation time (Supplementary Method), which makes it
+interestingfor experimental realization.Moreover, our results indicate that a
+pausing effect is still significant up to an electronic temperature of 63 mHa
+(19,894 K) induced by the second pulse (Supplementary Fig. 16). So, the
+effect should be observable at least over an electronic temperature range of
+2500 K. Several physical effects impose an upper limit. (1) With our proposed excitation scheme crystal symmetry loss by nonthermal melting is
+only delayed compared to a single-pulse excitation, but at higher electronic
+temperatures there are increased decoherences and anharmonicities which
+will hinder the stopping of ionic motions by the mechanism we described.
+(2) For much larger electronic excitations, lattice instabilities are induced for
+multiple phonon directions and the potential energy surface may also
+become repulsive, so redirection or pausing of atoms seems unlikely. (3) If
+the first pulse is already well above the nonthermal melting threshold the
+structure will melt anyway, even if a second pulse is applied.
+This proof-of-principle of the proposed excitation mechanism also
+applies to other systems with weak electron-phonon interaction like InSb87.
+To realize pausing in other materials as well, we suggest that the optimal
+timing of the second pulse can be directly obtained by measuring the first
+maximum in the mean-square ionic displacement and/or the first minimum in the corresponding oscillation in the Bragg peak intensity caused by
+the first laser pulse (Fig. 2). In materials with lower symmetry and/or more
+degrees of freedom, it might be possible to generate stable or metastable
+phases by solid-to-solid phase transitions81. Moreover, the application to
+Fig. 4 | Electronic band gap. Time evolution of the Kohn–Sham band gap. The band
+gap decrease induced by a single pulse to Te = 17,368 K (orange) can be paused by
+using two pulses instead (blue), similar to a single pulse to Te = 14,842 K (green).
+(Inset) At 1 ps after the excitation with two pulses, ground-state characteristics (gray,
+covered by green) are retained near the band gap.
+https://doi.org/10.1038/s42005-025-02238-3 Article
+Communications Physics | (2025) 8:317 4more complex systems than silicon might have the potential to create novel
+phases in both structure and electronic properties. For such systems, optimal control approaches88–92 could be used to obtain the number of pulses in a
+train and their polarization, phase and shape for maximal efficiency. In
+addition, our suggested pausing approach could enable time-resolved
+experiments to obtain reliable equilibration times between electrons and
+phonons, and therefore electron-phonon coupling coefficients by measuring the temporal deviation, e.g., in the time-evolution of the Bragg peak
+intensity. In more detail, measuring the slope of a Bragg peak decay after a
+single pulse vs. after our proposed scheme would allow a direct measurement of the incoherent heat transfer to the phonons. In turn, those observed
+values can then be used to improve theoretical descriptions of thermal
+contributions to laser-induced structural changes46. All in all, our proposed
+excitation scheme is a paradigm of material control out of equilibrium and
+could lead to insights in light-matter interactions and improve Floquet
+engineering as well as electron-phonon interaction approaches.
+Methods
+Simulation details
+The finite-temperature DFT code CHIVES uses atom-centered Gaussian
+basis sets and norm-conserving pseudopotentials22,37,40 to describe the
+electronic system. The exchange and correlation energy is calculated in the
+local density approximation93. The excitation by a femtosecond-laser pulse
+can be approximated in CHIVES by running simulations at either constant
+electronic temperature or entropy16,22,57. In the mode of constant electronic
+temperature, which can be realized by a connection to an infinite heat bath,
+the temperature is the input value for the excitation strength. The corresponding Fermi distribution is used to determine the electron occupations.
+In such case, the proper description of the electronic system is the canonical
+ensemble (N, V, T), in which the free energy F = E − TeSe is a constant. This
+simulation mode is a good description of very intense excitations where
+small variations in Te are negligible and/or for very short simulation times of
+a few hundred fs after the excitation in which the electronic temperature
+does not have time to change dramatically. For simulations with constant
+entropy the electronic system is described by the microcanonical ensemble
+(N, V, E). In this case the total energy E is constant but the electronic
+temperature Te can change. This simulation mode is a more physical
+description for longer simulation times and moderate excitations. Here, we
+performed constant entropy simulations. Figure 5 shows the time-evolution
+of the electronic temperatures for the three different excitations described in
+the main text. In particular the excitation to Se = 6.14 mHa K−1 (Te = 17,368
+K) in a single pulse, after which the crystal melts nonthermally, shows a
+significant change in the electronic temperature within our simulation time.
+Using the proposed double-pulse excitation prevents energy transfer from
+the highly excited electronic system, indicated by a more or less constant
+value of Te.
+In addition, we investigated the potential-energy difference of this
+laser-induced transition to a metastable phase after the second pulse. To
+make this comparison, we need two calculations at common TI and Te. We
+use the energies of the ionic snapshots of the system after the second pulse at
+1 ps, with Te = 315 K and TI ≈ 215 K (the average, as shown in Fig. 3c), and
+calculate the total energy difference from a reference system close to the
+equilibrium structure, which was initialized at TI = 215 K and Te = 315 K.
+The result ΔE = 0.086 eV/atom is in the range of energy differences between
+solid phases in silicon80.
+We use a supercell consisting of 5 × 5 × 5 conventional unit cells of 8
+atoms each. The unit cell itself has an internal lattice parameter of 5.3987 Å.
+Due to the large supercell it is enough to perform simulations in the Γ-point
+approximation to obtain convergence. The atomic displacements and
+velocities are distributed according to a Maxwell distribution with
+kBTI = 1 mHa, TI ≈ 315 K by using true random numbers94 and the procedure explained in ref. 22. We generated Nrun = 10 molecular-dynamics
+simulation runs with independent initial ionic conditions. Their trajectories
+are averaged to obtain the presented quantities, e.g., the mean-square atomic
+displacement. The time-evolution of the atomic system is modeled by a
+velocity-Verlet algorithm using a timestep of 2 fs, which was already tested
+in previous studies16,22. For the electronic density of states (EDOS) we used
+the energy eigenvalues of the system, which were smeared by Gaussians with
+a FWHM of 0.2 eV. For all excitations the ionic configuration of the last
+timestep of our simulation (at 1 ps) was considered, respectively. For the
+phonon density of states (PhDOS) we diagonalized the dynamical matrix,
+which was obtained by finite differences with ΔR = 0.001a0 = 0.000529 Å for
+the system at TI = 0 K, with no thermal displacements. The phonon
+eigenvalues are then also smeared by Gaussians with a FWHM of 1 THz.
+The eigenvectors !e j of the phonons were used to compute particular
+phonon contributions to the ionic temperature (see main text) or to compute the effective atomic potential. We computed the phonon eigenvectors
+and values for Se = 5.05 mHa K−1 (Te = 14,842 K) and Se = 6.14 mHa K−1
+(Te = 17,368 K) and found very small differences and basically no different
+results for the projected quantities, i.e. ionic temperature or interatomic
+forces. In addition, we compared those results to the phonon eigenvectors in
+the canonical ensemble at comparable excitation densities (Te = 17,368 K),
+which gave basically same results. Therefore, we show in the main text the
+results projected onto only the eigenvectors corresponding to Se = 6.14
+mHa K−1
+.
+Mean-square atomic displacement
+As mentioned in the main text, our mechanism is determined by three
+parameters: the electronic entropy or temperature induced by the first pulse,
+the timing t2 of the second pulse, and its induced electronic entropy or
+Fig. 5 | Electronic temperature. Time-evolution of the electronic temperature Te for
+the single pulse excitations to Te = 14,842 K (green) and Te = 17,368 K (orange), as
+well as for the double-pulse excitation to Te = 17,251 K (blue).
+Fig. 6 | Mean-square atomic displacement. Time-dependence of the mean-square
+atomic displacement for a single pulse excitation to Te = 14,842 K (Se = 5.05 mHa K−1
+),
+our proposed double-pulse excitation to a final Se = 6.14 mHa K−1 (Te = 17,251 K), and a
+single pulse excitation to Se= 6.14 mHa K−1 (Te= 17,368 K). The vertical thickness of the
+lines shows one standard deviation above and below the mean.
+https://doi.org/10.1038/s42005-025-02238-3 Article
+Communications Physics | (2025) 8:317 5temperature above the ultrafast melting threshold. In order to find a parameter set that shows a large effect on the laser-induced disordering, we
+performed simulations for various sets of electronic temperatures and
+computed the mean-square atomic displacement (msd) (Fig. 6), which is
+calculated using the equation
+msdðtÞ¼ XNrun
+j
+PN
+i
+!r j
+i
+ðtÞ !r 0
+i
+2
+N
+1
+Nrun
+; ð1Þ
+where Nrun = 10 the number of independent runs, N = 1000 the number of
+atoms,!r i
+ðtÞ is the position vector of atom i in run j at time t, and!r 0
+i is the
+ideal silicon structure at T = 0 K. Some of the results are shown in Fig. 7.A
+small and un-changing value of the msd indicates a stopped laser-induced
+non-thermal, ultrafast melting process.
+For our parameters presented in the main text, the msd increases after
+the first pulse but remains constant after the second one. For changes in t2 or
+the induced electronic temperature of the second pulse, we observe that the
+msd instead increases significantly after a few hundreds of fs following the
+double-pulse excitation. The slope at 1 ps in these other cases, as the msd
+continues to grow, implies that our suggested mechanism is not used
+effectively for those other parameters. In such a case the prevention of the
+laser-induced disordering is achieved onlyfor a shorter timescale than by the
+parameters used in the main text. Themsd data shows characteristics similar
+to the Bragg peak intensities, e.g., the time for the first local maximum of the
+msd after the first pulse matches the time of the first local minimum of the
+Bragg peak intensity.
+Data availability
+Raw datasets generated during the current study for Figs. 2, 3, and 4 are
+available at Zenodo - EU Open Research repository under https://doi.org/
+10.5281/zenodo.15947394 Additional data of this study are available from
+the corresponding author upon reasonable request.
+Code availability
+The used code CHIVES to generate the findings of this study is available
+from the corresponding author upon request.
+Received: 20 March 2025; Accepted: 22 July 2025;
+References
+1. Shan, J.-Y. et al. Giant modulation of optical nonlinearity by Floquet
+engineering. Nature 600, 235 (2021).
+2. Lv, Y.-Y. et al. High-harmonic generation in Weyl semimetal ß-WP2
+crystals. Nat. Commun. 12, 6437 (2021).
+3. Apostolova, T. & Obreshkov, B. High harmonic generation in
+crystalline silicon irradiated by an intense ultrashort laser pulse. Eur.
+Phys. J. D 75, 267 (2021).
+4. Luu, T. & Wörner, H. Measurement of the Berry curvature of solids
+using high-harmonic spectroscopy. Nat. Commun. 9, 916 (2018).
+5. Ghimire, S. & Reis, D. High-harmonic generation from solids. Nat.
+Phys. 15, 10–16 (2019).
+6. Yang, Y. et al. High-harmonic generation from an epsilon-near-zero
+material. Nat. Phys. 15, 1022–1026 (2019).
+7. Li, W., Qian, X. & Li, J. Phase transitions in 2D materials. Nat. Rev.
+Mater. 6, 829 (2021).
+8. Bandyopadhyay, S., Polkovnikov, A. & Dutta, A. Observing dynamical
+quantum phase transitions through quasilocal string operators. Phys.
+Rev. Lett. 126, 200602 (2021).
+9. De Nicola, S., Michailidis, A. A. & Serbyn, M. Entanglement view of
+dynamical quantum phase transitions. Phys. Rev. Lett. 126, 040602
+(2021).
+10. Li, R., Ashour, O. A., Chen, J., Elsayed-Ali, H. E. & Rentzepis, P. M.
+Femtosecond laser induced structural dynamics and melting of Cu
+(111) single crystal. An ultrafast time-resolved x-ray diffraction study.
+J. Appl. Phys. 121, 055102 (2017).
+11. Bengtsson, Å. U. J. et al. Repetitive non-thermal melting as a timing
+monitor for femtosecond pump/probe X-ray experiments.Struct. Dyn.
+7, 054303 (2020).
+12. Harb, M. et al. Electronically driven structure changes of Si captured by
+femtosecond electron diffraction. Phys. Rev. Lett. 100, 155504 (2008).
+13. Stampfli, P. & Bennemann, K. H. Theory for the instability of the
+diamond structure of Si, Ge, and C induced by a dense electron-hole
+plasma. Phys. Rev. B 42, 7163–7173 (1990).
+14. Gambirasio, A., Bernasconi, M. & Colombo, L. Laser-induced melting
+of silicon: a tight-binding molecular dynamics simulation.Phys. Rev. B
+61, 8233–8237 (2000).
+15. Recoules, V., Clérouin, J., Zérah, G., Anglade, P. M. & Mazevet, S.
+Effect of intense laser irradiation on the lattice stability of
+semiconductors and metals. Phys. Rev. Lett. 96, 055503 (2006).
+16. Zier, T., Zijlstra, E. S., Krylow, S. & Garcia, M. E. Simulations of laserinduced dynamics in free-standing thin silicon films. Appl. Phys. A
+123, 625 (2017).
+17. de Silvestri, S. et al. Femtosecond time-resolved measurements of
+optic phonon dephasing by impulsive stimulated Raman scattering
+in α-perylene crystal from 20 to 300 K. Chem. Phys. Lett. 116, 146
+(1985).
+18. Zeiger, H. J. et al. Theory for displacive excitation of coherent
+phonons. Phys. Rev. B 45, 768 (1992).
+19. Riffe, D. M. & Sabbah, A. J. Coherent excitation of the optic phonon in
+Si: transiently stimulated Raman scattering with a finite-lifetime
+electronic excitation. Phys. Rev. B 76, 085207 (2007).
+20. Liu, S. et al. Nanoscale coherent phonon spectroscopy. Sci. Adv. 8,
+eabq5682 (2022).
+21. Johnson, S. L. et al. Directly observing squeezed phonon states with
+femtosecond X-Ray diffraction. Phys. Rev. Lett. 102, 175503 (2009).
+22. Zijlstra, E. S., Kalitsov, A., Zier, T. & Garcia, M. E. Squeezed thermal
+phonons precurse nonthermal melting of silicon as a function of
+fluence. Phys. Rev. X 3, 011005 (2013).
+23. Her, T.-H., Finlay, R. J., Wu, C., Deliwala, S. & Mazur, E.
+Microstructuring of silicon with femtosecond laser pulses.Appl. Phys.
+Lett. 73, 1673–1675 (1998).
+24. Cavalleri, A. et al. Femtosecond structural dynamics in VO2 during an
+ultrafast solid-solid phase transition. Phys. Rev. Lett. 87, 237401
+(2001).
+25. Rapp, L. et al. Experimental evidence of new tetragonal polymorphs of
+silicon formed through ultrafast laser-induced confined microexplosion.
+Nat. Commun. 6, 7555 (2015).
+Fig. 7 | Different excitation parameters. Mean-square displacement data for
+t2 = 100, 122, 126, and 160 fs, and Te = 17,684 K. As a reference the mean-square
+displacement of t2 = 126 and Te = 17,368 K (light blue) and for the single pulse
+excitation with Te = 17,684 K is shown (light green).
+https://doi.org/10.1038/s42005-025-02238-3 Article
+Communications Physics | (2025) 8:317 626. Mareev, E. & Potemkin, F. Dynamics of ultrafast phase transitions in
+MgF2 triggered by laser-induced THz coherent phonons.Sci. Rep. 12,
+6621 (2022).
+27. Shank, C. V., Yen, R. & Hirlimann, C. Time-resolved reflectivity
+measurements of femtosecond-optical-pulse-induced phase
+transitions in silicon. Phys. Rev. Lett. 50, 454–457 (1983).
+28. Tom, H. W. K., Aumiller, G. D. & Brito-Cruz, C. H. Time-resolved study
+of laser-induced disorder of Si surfaces. Phys. Rev. Lett. 60,
+1438–1441 (1988).
+29. Saeta, P., Wang, J.-K., Siegal, Y., Bloembergen, N. & Mazur, E.
+Ultrafast electronic disordering during femtosecond laser melting of
+GaAs. Phys. Rev. Lett. 67, 1023–1026 (1991).
+30. Sokolowski-Tinten, K., Bialkowski, J. & von der Linde, D. Ultrafast
+laser-induced order-disorder transitions in semiconductors. Phys.
+Rev. B 51, 14186–14198 (1995).
+31. Silvestrelli, P. L., Alavi, A., Parrinello, M. & Frenkel, D. Ab initio
+molecular dynamics simulation of laser melting of silicon. Phys. Rev.
+Lett. 77, 3149–3152 (1996).
+32. Rousse, A. et al. Non-thermal melting in semiconductors measured at
+femtosecond resolution. Nature 410, 65–68 (2001).
+33. Sciaini, G. et al. Electronic acceleration of atomic motions and
+disordering in bismuth. Nature 458, 56–59 (2009).
+34. Hada, M. et al. Ultrafast time-resolved electron diffraction revealing
+the nonthermal dynamics of near-UV photoexcitation-induced
+amorphization in Ge2Sb2Te5. Sci. Rep. 5, 13530 (2015).
+35. Lian, C., Zhang, S. B. & Meng, S. Ab initio evidence for nonthermal
+characteristics in ultrafast laser melting. Phys. Rev. B 94, 184310 (2016).
+36. Van Vechten, J., Tsu, R., Saris, F. & Hoonhout, D. Reasons to believe
+pulsed laser annealing of Si does not involve simple thermal melting.
+Phys. Lett. A 74, 417–421 (1979).
+37. Zier, T., Zijlstra, E. S., Kalitsov, A., Theodonis, I. & Garcia, M. E.
+Signatures of nonthermal melting. Struct. Dyn. 2, 054101 (2015).
+38. Shugaev, M. V. et al. Laser-induced thermal processes: heat transfer,
+generation of stresses, melting and solidification, vaporization, and
+phase explosion,1–81 (Springer International Publishing, 2020).
+39. Waldecker, L. et al. Coherent and incoherent structural dynamics in
+laser-excited antimony. Phys. Rev. B 95, 054302 (2017).
+40. Zier, T., Zijlstra, E. S. & Garcia, M. E. Quasimomentum-space image
+for ultrafast melting of silicon. Phys. Rev. Lett. 116, 153901 (2016).
+41. Siwick, B. J., Dwyer, J. R., Jordan, R. E. & Miller, R. J. D. An atomiclevel view of melting using femtosecond electron diffraction. Science
+302, 1382–1385 (2003).
+42. Li, R. et al. Direct observation of ultrafast thermal and non-thermal
+lattice deformation of polycrystalline aluminum film. Appl. Phys. Lett.
+111, 041105 (2017).
+43. Chen, J. K., Tzou, D. Y. & Beraun, J. E. Numerical investigation of
+ultrashort laser damage in semiconductors. Int. J. Heat Mass Transf.
+48, 501–509 (2005).
+44. Harb, M. et al. Carrier relaxation and lattice heating dynamics in silicon
+revealed by femtosecond electron diffraction. J. Phys. Chem. B 110,
+25308–25313 (2006).
+45. Sadasivam, S., Chan, M. K. Y. & Darancet, P. Theory of thermal
+relaxation of electrons in semiconductors. Phys. Rev. Lett. 119,
+136602 (2017).
+46. Ogitsu, T. et al. Ab initio modeling of nonequilibrium electron-ion
+dynamics of iron in the warm dense matter regime. Phys. Rev. B 97,
+214203 (2018).
+47. Zhou, J.-J. et al. Ab initio electron-phonon interactions in correlated
+electron systems. Phys. Rev. Lett. 127, 126404 (2021).
+48. Jo, W. et al. Structural measurement of electron-phonon coupling and
+electronic thermal transport across a metal-semiconductor interface.
+Sci. Rep. 12, 16606 (2022).
+49. de la Peña Muñoz, G. A. et al. Ultrafast lattice disordering can be
+accelerated by electronic collisional forces. Nat. Phys. 19, 1489–1494
+(2023).
+50. Trigo, M. et al. Fourier-transform inelastic x-ray scattering from timeand momentum-dependent phonon–phonon correlations. Nat. Phys.
+9, 790–794 (2013).
+51. Först, M. et al. Nonlinear phononics as an ultrafast route to lattice
+control. Nat. Phys. 7, 854–856 (2011).
+52. Hu, S.-Q. et al. Tracking photocarrier-enhanced electron-phonon
+coupling in nonequilibrium. npj Quantum Mater. 7, 14 (2022).
+53. Simoni, J. & Daligault, J. First-principles determination of electron-ion
+couplings in the warm dense matter regime. Phys. Rev. Lett. 122,
+205001 (2019).
+54. Liu, X.-B. et al. Calibrating out-of-equilibrium electron-phonon
+couplings in photoexcited MoS2. Nano Lett. 22, 4800–4806 (2022).
+55. Tong, X. & Bernardi, M. Toward precise simulations of the coupled
+ultrafast dynamics of electrons and atomic vibrations in materials.
+Phys. Rev. Res. 3, 023072 (2021).
+56. Zijlstra, E. S., Huntemann, N., Kalitsov, A., Garcia,M. E. & von Barth, U.
+Optimized Gaussian basis sets for Goedecker-Teter-Hutter
+pseudopotentials. Model. Simul. Mat. Sci. Eng. 17, 015009 (2008).
+57. Grigoryan, N. S., Zier, T., Garcia, M. E. & Zijlstra, E. S. Ultrafast
+structural phenomena: theory of phonon frequency changes and
+simulations with Code for Highly excIted Valence Electron Systems. J.
+Opt. Soc. Am. B 31, C22–C27 (2014).
+58. Vasileska, D., Goodnick, S. M. & Klimeck, G. Computational
+electronics (CRC Press, 2010).
+59. Wörle, M., Holleitner, A. W., Kienberger, R. & Iglev, H. Ultrafast hotcarrier relaxation in silicon monitored by phase-resolved transient
+absorption spectroscopy. Phys. Rev. B 104, L041201 (2021).
+60. Tsai, C.-Y. The effects of intraband and interband carrier-carrier
+scattering on hot-carrier solar cells: a theoretical study of spectral hole
+burning, electron-hole energy transfer, auger recombination, and
+impact ionization generation. Progr. Photovoltaics Res. Appl. 27,
+433–452 (2019).
+61. Yamada, S. & Otobe, T. Saturable absorption in highly excited laserirradiated silicon and its suppression at the surface. Phys. Rev. B 111,
+075105 (2025).
+62. Kempkes, M., Zier, T., Singer, K. & Garcia, M. E. Ultrafast nonthermal
+NV center formation in diamond. Carbon 174, 524–530 (2021).
+63. Xu, J., Habib, A., Sundararaman, R. & Ping, Y. Ab initio ultrafast spin
+dynamics in solids. Phys. Rev. B 104, 184418 (2021).
+64. Caruso, F. & Novko, D. Ultrafast dynamics of electrons and phonons:
+from the two-temperature model to the time-dependent Boltzmann
+equation. Adv. Phys. X 7, 2095925 (2022).
+65. Tanimura, H., Kanasaki, J., Tanimura, K., Sjakste, J. & Vast, N.
+Ultrafast relaxation dynamics of highly excited hot electrons in silicon.
+Phys. Rev. B 100, 035201 (2019).
+66. Sjodin, T., Petek, H. & Dai, H.-L. Ultrafast carrier dynamics in silicon: a
+two-color transient reflection grating study on a (111) surface. Phys.
+Rev. Lett. 81, 5664–5667 (1998).
+67. Medvedev, N. Electron-phonon coupling in semiconductors at high
+electronic temperatures. Phys. Rev. B 108, 144305 (2023).
+68. Venkat, P. & Otobe, T. Wavelength dependence of laser-induced
+excitation dynamics in silicon. Appl. Phys. A 128, 810 (2022).
+69. Dominic Klein, E. E. & Roth, J. Molecular dynamics simulations of the
+laser ablation of silicon with the thermal spike model. J. Phys. D Appl.
+Phys. 54, 015103 (2021).
+70. Swain, A. B., Kuttruff, J., Vorberger, J. & Baum, P. Stronger
+femtosecond excitation causes slower electron-phonon coupling in
+silicon. Phys. Rev. Res. 7, 023114 (2025).
+71. Park, J., Zhou, J.-J., Jhalani, V. A., Dreyer, C. E. & Bernardi, M. Longrange quadrupole electron-phonon interaction from first principles.
+Phys. Rev. B 102, 125203 (2020).
+72. Gunnella, R. et al. Ultrafast reflectivity dynamics of highly excited Si
+surfaces below the melting transition. Phys. Rev. B 94, 155427 (2016).
+73. Toton, D., Lorenz, C. D., Rompotis, N., Martsinovich, N. &
+Kantorovich, L. Temperature control in molecular dynamic
+https://doi.org/10.1038/s42005-025-02238-3 Article
+Communications Physics | (2025) 8:317 7simulations of non-equilibrium processes. J. Phys. Condens. Matter
+22, 074205 (2010).
+74. Medvedev, N., Li, Z. & Ziaja, B. Thermal and nonthermal melting of
+silicon under femtosecond x-ray irradiation. Phys. Rev. B 91, 054113
+(2015).
+75. Plettenberg, P., Bauerhenne, B. & Garcia, M. E. Neural network
+interatomic potential for laser-excited materials. Commun. Mater. 4,
+63 (2023).
+76. Ihm, Y., Ahn, J. Y. & Shim, J. H. Quantifying thermal and nonthermal
+contributions to disorder in ultrashort laser irradiated germanium:
+nonadiabatic quantum molecular dynamics study. Phys. Rev. B 109,
+174306 (2024).
+77. Zier, T., Zijlstra, E. & Garcia, M. Silicon before the bonds break. Appl.
+Phys. A 117,1–5 (2014).
+78. Speiser, E. et al. Vibrational Raman spectroscopy on adsorbateinduced low-dimensional surface structures. Surface Sci. Rep. 75,
+100480 (2020).
+79. Korpusenko, M., Vaskuri, A., Manoocheri, F. & Ikonen, E. Internal
+quantum efficiency of silicon photodetectors at ultraviolet
+wavelengths. Metrologia 60, 055010 (2023).
+80. Malone, B. D. & Cohen, M. L. Prediction of a metastable phase of
+silicon in the Ibam structure. Phys. Rev. B 85, 024116 (2012).
+81. Wippermann, S., He, Y., Vörös, M. & Galli, G. Novel silicon phases and
+nanostructures for solar energy conversion. Appl. Phys. Rev. 3,
+040807 (2016).
+82. Kail, F. et al. The configurational energy gap between amorphous and
+crystalline silicon. Phys. Status Solidi RRL 5, 361–363 (2011).
+83. Drabold, D. A. Silicon: the gulf between crystalline and amorphous.
+Phys. Status Solidi RRL 5, 359–360 (2011).
+84. Bauerhenne, B., Lipp, V. P., Zier, T., Zijlstra, E. S. & Garcia, M. E. Selflearning method for construction of analytical interatomic potentials to
+describe laser-excited materials. Phys. Rev. Lett. 124, 085501 (2020).
+85. Zhao, H. & Freund, J. B. Full-spectrum phonon relaxation times in
+crystalline Si from molecular dynamics simulations. J. Appl. Phys.
+104, 033514 (2008).
+86. McMillan, P. F., Wilson, M., Daisenberger, D. & Machon, D. A densitydriven phase transition between semiconducting and metallic
+polyamorphs of silicon. Nat. Mater. 4, 680–684 (2005).
+87. McCombe, B. D., Wagner, R. J. & Prinz, G. A. Direct evidence against a
+strong electron-to phonon interaction in InSb.Solid State Commun. 7,
+1381–1385 (1969).
+88. Köhler, J., Wollenhaupt, M., Bayer, T., Sarpe, C. & Baumert, T.
+Zeptosecond precision pulse shaping.Opt. Express 19, 11638–11653
+(2011).
+89. Katsuki, H., Takei, N., Sommer, C. & Ohmori, K. Ultrafast coherent
+control of condensed matter with attosecond precision. Acc. Chem.
+Res. 51, 1174–1184 (2018).
+90. Siegrist, F. et al. Light-wave dynamic control of magnetism. Nature
+571, 240 (2019).
+91. Qasim, M., Zimin, D. A. & Yakovlev, V. S. Optical gain in solids after
+ultrafast strong-field excitation. Phys. Rev. Lett. 127, 087401 (2021).
+92. Rupprecht, P. et al. Laser control of electronic exchange interaction
+within a molecule. Phys. Rev. Lett. 128, 153001 (2022).
+93. Perdew, J. P. & Wang, Y. Accurate and simple analytic representation
+of the electron-gas correlation energy. Phys. Rev. B 45, 13244–13249
+(1992).
+94. Haahr, M. RANDOM.ORG: true random number service, https://www.
+random.org (1998–2023).
+Acknowledgements
+Computations were performed at the Lichtenberg High Performance
+Computer of the Technical University Darmstadt and the Pinnacles
+cluster at UC Merced, supported by National Science Foundation Award
+OAC-2019144. T.Z. was supported by the Deutsche Forschungsgemeinschaft through the project ZI 1858/1-1. D.A.S. was
+supported by the U.S. Department of Energy, National Nuclear Security
+Administration, Minority Serving Institution Partnership Program, under
+Award DE-NA0003984. T.Z. and D.A.S. were also supported by the
+Multi-Campus Research Programs and Initiatives of the University of
+California, Grant Number M23PR5854. M.E.G. acknowledges support
+from the Deutsche Forschungsgemeinschaft through the projects GA
+465/27-1 and GA 465/32-1.
+Author contributions
+M.E.G. and E.S.Z. initially discussed the presented idea. T.Z. performed the
+MD simulations, analyzed the data, and prepared the figures. T.Z. and D.A.S.
+revisited the data and re-evaluated the results. T.Z. implemented the
+effective electron-phonon coupling and wrote the first version of the paper.
+All authors discussed the results and worked on the manuscript.
+Competing interests
+The authors declare no competing interests.
+Additional information
+Supplementary information The online version contains
+supplementary material available at
+https://doi.org/10.1038/s42005-025-02238-3.
+Correspondence and requests for materials should be addressed to
+Tobias Zier or David A. Strubbe.
+Peer review information Communications Physics thanks Nicholas Hartley
+and the other, anonymous, reviewer(s) for their contribution to the peer
+review of this work. A peer review file is available.
+Reprints and permissions information is available at
+http://www.nature.com/reprints
+Publisher’s note Springer Nature remains neutral with regard to
+jurisdictional claims in published maps and institutional affiliations.
+Open Access This article is licensed under a Creative Commons
+Attribution 4.0 International License, which permits use, sharing,
+adaptation, distribution and reproduction in any medium or format, as long
+as you give appropriate credit to the original author(s) and the source,
+provide a link to the Creative Commons licence, and indicate if changes
+were made. The images or other third party material in this article are
+included in the article’s Creative Commons licence, unless indicated
+otherwise in a credit line to the material. If material is not included in the
+article’s Creative Commons licence and your intended use is not permitted
+by statutory regulation or exceeds the permitted use, you will need to
+obtain permission directly from the copyright holder. To view a copy of this
+licence, visit http://creativecommons.org/licenses/by/4.0/.
+© The Author(s) 2025
+https://doi.org/10.1038/s42005-025-02238-3 Article
+Communications Physics | (2025) 8:317 8

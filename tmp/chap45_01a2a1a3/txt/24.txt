@@ -1,0 +1,5068 @@
+Sensors
+ and
+ Actuators
+ A
+ 273
+ (2018)
+ 98–106
+Contents
+ lists
+ available
+ at
+ ScienceDirect
+Sensors
+ and
+ Actuators
+ A:
+ Physical
+j
+ ourna
+ l
+ ho
+ me page:
+ www.elsevier.com/locate/sna
+On-orbit
+ calibration
+ using
+ a micro-scaleplate
+ of
+ light
+ for
+ remote
+sensing
+ cameras
+Jin
+ Li a,b,∗, Zilong
+ Liu b,c
+a Department
+ of
+ Precision
+ Instrument,
+ Tsinghua
+ University,
+ Beijing
+ 100084,
+ China
+b Photonics
+ and
+ Sensors
+ Group,
+ Department
+ of
+ Engineering,
+ University
+ of
+ Cambridge,
+ 9
+ JJ
+ Thomson
+ Avenue,
+ Cambridge
+ CB3
+ 0FA,
+ UK
+c Optical
+ Division,
+ National
+ Institute
+ of
+ Metrology,
+ Beijing
+ 100029,
+ China
+a
+ r t
+ i c l e 
+i n f o
+Article
+ history:
+Received
+ 22
+ May
+ 2017
+Received
+ in
+ revised
+ form
+ 1
+ February
+ 2018
+Accepted
+ 1
+ February
+ 2018
+Available
+ online
+ 9
+ February
+ 2018
+Keywords:
+Remote
+ sensing
+ camera
+On-orbit
+ calibration
+Micro-scaleplate
+ of
+ light
+a
+ b
+ s
+ t r a
+ c t
+Camera
+ calibration
+ is a prerequisite
+ for image
+ position
+ determination
+ in a space mission
+ of spacecrafts.
+However,
+ how to realize
+ on-orbit camera
+ calibration
+ without
+ the space and time limitation
+ remains a
+crucial
+ but unsolved
+ issue.
+ To overcome
+ this problem,
+ we present
+ an efﬁcient
+ solution.
+ We propose
+ to use
+micro-scaleplate
+ of light
+ that generate
+ two dimensional
+ equally
+ spaced
+ sub-beams.
+ A structured
+ aperture
+focal plane with a known
+ focal length is placed
+ on the focal-plane
+ of a normal
+ optical
+ system,
+ producing
+the
+ two dimensional
+ grids with the structured
+ prior
+ position
+ as calibration
+ targets.
+ This is conﬁrmed
+experimentally.
+ The experimental
+ results show that the use of the micro-scaleplate
+ provides a valuable
+calibration
+ tool for on-orbit cameras.
+© 2018 Elsevier
+ B.V. All rights
+ reserved.
+1.
+ Introduction
+High-resolution
+ remote
+ sensing
+ cameras
+ have
+ become
+ essential
+tools
+ in
+ earth
+ observation
+ applications
+ [1–4].
+ High-accuracy
+ image
+position
+ determination
+ constitutes
+ one
+ of
+ the
+ most
+ signiﬁcant
+ func-
+tions
+ of
+ a
+ remote
+ sensing
+ camera
+ in
+ a
+ space
+ mission.
+ Calibrating
+camera
+ is
+ a
+ prerequisite
+ for
+ the
+ realizing
+ of
+ the
+ image
+ position
+determination
+ function.
+Many
+ approaches
+ to
+ calibrate
+ a
+ camera
+ exist
+ for
+ different
+applied
+ systems
+ [5–10].
+ As
+ the
+ working
+ conditions,
+ remote
+ sensing
+camera
+ calibration
+ includes
+ two
+ stages:
+ 1)
+ on-ground
+ calibration
+before
+ the
+ launch;
+ and
+ 2)
+ on-orbit
+ calibration
+ after
+ the
+ launch.
+ Both
+of
+ the
+ two
+ stages
+ are
+ crucial
+ to
+ calibrating
+ a
+ remote
+ sensing
+ cam-
+era.
+ On-ground
+ calibration
+ is
+ used
+ to
+ design
+ a
+ space
+ mission
+ before
+the
+ launch.
+ On-ground
+ calibration
+ approaches
+ are
+ mainly
+ based
+on
+ laboratory
+ measuring
+ angles
+ [11–13].
+ An
+ uncalibrated
+ optical
+camera
+ is
+ placed
+ on
+ a
+ precision
+ turntable
+ to
+ capture
+ the
+ light
+ of
+single
+ pixel
+ illumination,
+ produced
+ by
+ a
+ collimator.
+ At
+ different
+rotation
+ angles
+ of
+ the
+ turntable,
+ multiple
+ positions
+ from
+ different
+ﬁeld
+ of
+ views
+ (FOVs)
+ can
+ be
+ obtained
+ to
+ realize
+ the
+ calibrating
+ of
+the
+ camera
+ [14].
+ Unrestricted
+ to
+ the
+ space
+ and
+ time,
+ on-ground
+ cali-
+∗Corresponding
+ author
+ at:
+ Department
+ of
+ Precision
+ Instrument,
+ Tsinghua
+ Uni-
+versity,
+ Beijing
+ 100084,
+ China.
+E-mail
+ addresses:
+ jl918@cam.ac.uk
+ (J.
+ Li),
+ liuzilong@mail.tsinghua.org.cn,
+liuzl@nim.ac.cn
+ (Z.
+ Liu).
+bration
+ approaches
+ can
+ use
+ multiple
+ cutting-edge
+ techniques,
+ such
+as
+ active-vision-based
+ self-calibration
+ [15],
+ a
+ set
+ of
+ optimal
+ condi-
+tions
+ [16],
+ and
+ crossed-phase
+ diffractive
+ optical
+ elements
+ (DOEs)
+[17].
+ On-orbit
+ calibration
+ is
+ used
+ to
+ determinate
+ on-orbit
+ internal
+parameters
+ of
+ a
+ remote
+ sensing
+ camera
+ or
+ to
+ correct
+ the
+ drift-
+ing
+ of
+ calibrated
+ results
+ on
+ ground
+ because
+ of
+ vibration
+ during
+complicated
+ launches
+ and
+ on-orbit
+ working
+ conditions.
+ On-orbit
+calibration
+ methods
+ mainly
+ include
+ self-calibrating
+ bundle
+ adjust-
+ment
+ (SCBA)
+ [18],
+ ground
+ control
+ point
+ (GCP)
+ [19],
+ 180-degree
+satellite
+ maneuvers
+ (180-SM)
+ [20].
+ However,
+ the
+ SCBA
+ suffers
+ from
+long
+ computation
+ times
+ [21],
+ which
+ is
+ not
+ suitable
+ for
+ the
+ limited
+on-board
+ computing
+ resource.
+ The
+ GCP
+ and
+ 180-SM
+ both
+ possess
+common
+ characteristics
+ with
+ the
+ aid
+ of
+ external
+ targets.
+ However,
+external
+ targets
+ can
+ be
+ only
+ captured
+ when
+ the
+ satellite
+ works
+ at
+ a
+speciﬁc
+ orbit
+ position
+ and
+ a
+ speciﬁc
+ imaging
+ time.
+ Therefore,
+ these
+calibration
+ methods
+ based
+ on
+ the
+ use
+ of
+ external
+ targets
+ are
+ limited
+by
+ space
+ and
+ time.
+Consider
+ the
+ above
+ drawbacks,
+ a
+ micro-electromechanical-
+system
+ (MEMS)
+ integration
+ method,
+ which
+ is
+ based
+ on
+ point-
+source
+ focal
+ plane,
+ integrated
+ on
+ the
+ focal-plane
+ of
+ an
+ un-calibrated
+camera,
+ is
+ used
+ for
+ calibrating
+ a
+ smart
+ camera
+ [22,23].
+ This
+ method
+can
+ implement
+ on-orbit
+ calibration
+ and
+ has
+ the
+ high
+ calibration
+accuracy.
+ However,
+ the
+ focal
+ plane
+ fabrication
+ is
+ very
+ difﬁcult,
+restricted
+ to
+ the
+ focal
+ plane
+ space.
+ Moreover,
+ the
+ optical
+ system
+needs
+ also
+ to
+ be
+ modiﬁed.
+ Therefore,
+ this
+ method
+ suffers
+ from
+ the
+development
+ difﬁculty
+ of
+ a
+ remote
+ sensing
+ camera.
+https://doi.org/10.1016/j.sna.2018.02.002
+0924-4247/©
+ 2018
+ Elsevier
+ B.V.
+ All
+ rights
+ reserved.
+J.
+ Li,
+ Z.
+ Liu
+ / Sensors
+ and
+ Actuators
+ A
+ 273
+ (2018)
+ 98–106
+ 
+99
+To
+ overcome
+ this
+ problem,
+ we
+ present
+ an
+ efﬁcient
+ solution
+ using
+micro-scaleplate
+ of
+ light
+ (mSOL),
+ which
+ is
+ a
+ normal
+ optical
+ system
+with
+ a
+ known
+ focal
+ length
+ and
+ prior
+ self-luminescence
+ targets.
+ The
+mSOL
+ can
+ be
+ used
+ as
+ an
+ inﬁnite
+ target,
+ simulating
+ ground
+ objective,
+to
+ calibrate
+ camera.
+ Because
+ of
+ its
+ micro-structure,
+ it
+ can
+ easily
+integrate
+ into
+ a
+ remote
+ sensing
+ camera
+ system
+ for
+ on-orbit
+ system,
+without
+ the
+ increasing
+ of
+ development
+ difﬁculty.
+ This
+ opens
+ the
+door
+ to
+ on-orbit
+ calibration
+ without
+ space
+ and
+ time
+ limitation.
+2.
+ Results
+2.1.
+ Calibrating
+ a
+ camera
+ with
+ mSOL
+High-accuracy
+ image-positioning
+ determination
+ (IPD)
+ is
+ one
+of
+ the
+ most
+ common
+ space
+ tasks
+ for
+ Earth
+ observation
+ satellites.
+The
+ positioning
+ determination
+ accuracy
+ directly
+ determines
+ the
+performance
+ of
+ an
+ Earth
+ observation
+ satellite.
+ The
+ IPD
+ is
+ mainly
+determined
+ by
+ elements
+ of
+ exterior
+ orientation
+ and
+ intrinsic
+ ori-
+entation
+ parameters
+ of
+ a
+ remote
+ sensing
+ camera.
+ The
+ intrinsic
+orientation
+ parameters
+ are
+ the
+ prerequisite
+ for
+ the
+ IPD.
+ The
+ intrin-
+sic
+ orientation
+ parameters
+ of
+ a
+ remote
+ sensing
+ camera
+ include
+ the
+principal
+ distance
+ and
+ principal
+ point.
+ The
+ principal
+ point
+ is
+ the
+intersection
+ point
+ between
+ the
+ camera
+ image
+ plane
+ and
+ the
+ princi-
+pal
+ optical
+ axis.
+ The
+ principal
+ distance
+ is
+ the
+ distance
+ between
+ the
+centre
+ of
+ camera
+ optical
+ system
+ and
+ its
+ image
+ plane.
+ In
+ this
+ paper,
+we
+ use
+ an
+ mSOL
+ to
+ calibrate
+ the
+ intrinsic
+ orientation
+ parameters
+of
+ remote
+ sensing
+ cameras.
+ Fig.
+ 1
+ shows
+ the
+ principle
+ of
+ calibrating
+a
+ remote
+ sensing
+ camera.
+ The
+ mSOL
+ is
+ composed
+ of
+ an
+ area-array
+light
+ source
+ (LS),
+ a
+ structured
+ aperture
+ focal
+ plane
+ (SAFP),
+ and
+ a
+normal
+ optical
+ system
+ (OS).
+ The
+ SAFP
+ includes
+ multiple
+ apertures,
+which
+ are
+ denoted
+ by
+ S1, S2,.
+ . ., SN, and
+ N
+ is
+ the
+ total
+ number
+ of
+apertures.
+ The
+ N
+ image
+ points,
+ denoted
+ by
+ P1, P2,.
+ .
+ .,
+ PN, are
+ gen-
+erated
+ on
+ the
+ focal
+ plane
+ of
+ the
+ remote
+ sensing
+ camera.
+ Based
+ on
+these
+ aperture
+ positions
+ and
+ image-point
+ positions,
+ we
+ calculate
+the
+ internal
+ parameters
+ of
+ the
+ remote
+ sensing
+ camera.
+The
+ SAFP
+ is
+ located
+ on
+ the
+ focal
+ plane
+ of
+ the
+ OS.
+ The
+ focal
+ length
+is
+ expressed
+ by
+ fSOL,
+ which
+ is
+ a
+ priori
+ known
+ parameter.
+ The
+ mSOL
+is
+ located
+ in
+ the
+ front
+ of
+ a
+ remote
+ sensing
+ camera,
+ and
+ the
+ unit
+vector
+ of
+ their
+ optical
+ axis
+ is
+ parallel,
+ but
+ has
+ opposite
+ signs.
+ Let
+the
+ coordinate
+ of
+ i−th
+ structured
+ aperture
+ of
+ the
+ mSOL
+ be
+ denoted
+by
+ (Lsx, Lsy).
+ Let
+ the
+ coordinate
+ of
+ the
+ corresponding
+ image
+ point
+ be
+denoted
+ by
+ (Lpx,
+ Lpy)
+ when
+ optical
+ system
+ is
+ an
+ ideal
+ system.
+ The
+imaging
+ relationship
+ of
+ the
+ ideal
+ system
+ is
+ expressed
+ as:
+
+Lpx
+fcamera
+,
+Lpy
+fcamera
+
+=
+ Lsx
+fSOL
+, Lsy
+fSOL
+
+. 
+(1)
+In
+ actual
+ system,
+ the
+ origin
+ of
+ the
+ image
+ coordinate
+ system
+ is
+not
+ located
+ on
+ the
+ optical
+ axis
+ of
+ the
+ optical
+ system,
+ which
+ means
+the
+ principal
+ point
+ is
+ not
+ (0,0).
+ Let
+ (u0, v0) be
+ the
+ principal
+ point
+of
+ the
+ remote
+ sensing
+ camera.
+ In
+ an
+ actual
+ system,
+ the
+ imaging
+relationship
+ can
+ be
+ expressed
+ as:
+[ ˆLpx
+ˆLpy
+1 ]
+T
+=
+⎡
+⎢⎣
+Lpx
+Lpy
+1
+⎤
+⎥⎦+
+⎡
+⎢⎣
+u0
+v0
+1
+⎤
+⎥⎦
+=
+⎡
+⎢⎣
+fcamera
+0
+ 
+u0
+0
+ 
+fcamera
+v0
+0
+ 
+0
+ 
+1
+⎤
+⎥⎦
+
+ Lsx
+fSOL
+Lsy
+fSOL
+1
+T
+, 
+(2)
+where
+ fcamera is
+ the
+ focal
+ length
+ of
+ the
+ optical
+ system
+ of
+ the
+remote
+ sensing
+ camera,
+ fSOLis
+ the
+ focal
+ length
+ of
+ the
+ optical
+ sys-
+tem
+ of
+ the
+ mSOL.
+ When
+ considering
+ optical
+ system
+ distortion
+ of
+the
+ camera
+ and
+ the
+ mSOL,
+ the
+ above
+ equation
+ becomes
+[ ˆLpx
+ˆLpx
+1 ]
+T
+=
+⎡
+⎢⎣
+Lpx
+Lpy
+1
+⎤
+⎥⎦+
+⎡
+⎢⎣
+u0
+v0
+1
+⎤
+⎥⎦
++(x,
+ y)
+ =
+⎡
+⎢⎣
+fcamera
+0
+ 
+u0
+0
+ 
+fcamera
+v0
+0
+ 
+0
+ 
+1
+⎤
+⎥⎦
+⎡
+⎢⎢⎢⎣
+Lsx
+fSOL
+Lsy
+fSOL
+1
+⎤
+⎥⎥⎥⎦
++
+ (x,
+ y)
+(3)
+where
+ (x,y)
+ is
+ the
+ deviation
+ of
+ the
+ position
+ due
+ to
+ the
+ cam-
+era
+ distortion.
+ Let
+ (x,y)
+ be
+ undistorted
+ position
+ and
+ in
+ normalized
+image
+ coordinates.
+ Normalized
+ image
+ coordinates
+ are
+ calculated
+from
+ image
+ coordinates
+ dividing
+ by
+ the
+ focal
+ length.
+ The
+ deviation
+position
+ using
+ a
+ radial
+ distortion
+ is
+ expressed
+ as
+(x,
+ y)
+ =
+⎡
+⎢⎣
+Lpx
+Lpy
+0
+⎤
+⎥⎦=
+⎡
+⎣
+x
+y
+0
+⎤
+⎦K
+ =
+⎡
+⎢⎢⎢⎣
+Lpx
+fcamera
+Lpx
+fcamera
+0
+⎤
+⎥⎥⎥⎦
+K
+ =
+⎡
+⎢⎢⎢⎣
+Lsx
+fSOL
+Lsy
+fSOL
+0
+⎤
+⎥⎥⎥⎦
+K,
+ 
+(4)
+with
+K
+ =
+ k1r2 +
+ k2r4 +
+ k3r6, 
+(5)
+where
+ r is
+ calculated
+ by
+ the
+ normalized
+ image
+ coordinates
+ as:
+r2 =
+ x2 +
+ y2 =
+Lpx⁄fcamera
+2
++
+Lpy⁄fcamera
+2
+=
+Lsx⁄fSOL
+2
++
+Lsy⁄fSOL
+2
+, 
+(6)
+where
+ k1,k2, and
+ k3 are
+ the
+ coefﬁcients
+ describing
+ (radial)
+ dis-
+tortion
+ of
+ the
+ optical
+ system
+ of
+ the
+ remote
+ sensing
+ camera.
+ The
+principal
+ distance
+ and
+ principal
+ point
+ can
+ be
+ calculated
+ by
+ solving
+the
+ following
+ equation:
+min
+m
+
+
+ˆLpx −
+ u0
+ˆLpy −
+ v0
+
+−
+ fcamera
+⎡
+⎢⎣
+Lsx
+fSOL
+Lsy
+fSOL
+⎤
+⎥⎦
+
+1
+ +
+ k1r2 +
+ k2r4 +
+ k3r6
+
+2
+. (7)
+in
+ Eq.
+ (7),
+ the
+ (ˆLpx, ˆLpx)
+ is
+ obtained
+ using
+ the
+ extraction
+ calcu-
+lation
+ from
+ the
+ captured
+ image
+ of
+ the
+ remote
+ sensing
+ camera.
+ The
+mSOL
+ provides
+ Lsx, Lsy, and
+ fSOL. r is
+ obtained
+ using
+ Eq.
+ (6).
+ Based
+ on
+Eq.
+ (7),
+ the
+ intrinsic
+ orientation
+ parameters
+ (fcamera, u0, v0) of
+ the
+remote
+ sensing
+ camera
+ are
+ calculated.
+In
+ order
+ to
+ achieve
+ the
+ on-orbit
+ calibration,
+ the
+ mSOL
+ is
+ inte-
+grated
+ into
+ a
+ remote
+ sensing
+ camera.
+ Based
+ on
+ Eq.
+ (7),
+ the
+ mSOL
+utilizes
+ the
+ self-parameters,
+ such
+ as
+ focal
+ length,
+ structured
+ aper-
+ture,
+ in
+ combination
+ with
+ the
+ image
+ points
+ captured
+ by
+ a
+ remote
+sensing
+ camera,
+ to
+ calculate
+ the
+ internal
+ parameters
+ of
+ the
+ remote
+sensing
+ camera.
+ Fig.
+ 2
+ shows
+ the
+ mSOL
+ integrated
+ in
+ the
+ optical
+system
+ of
+ a
+ remote
+ sensing
+ camera;
+ the
+ mSOL
+ is
+ installed
+ on
+ the
+truss
+ of
+ the
+ remote
+ sensing
+ camera.
+ Co-axis
+ remote
+ sensing
+ cam-
+eras
+ usually
+ include
+ view-off-axis-type
+ three
+ mirror
+ anastigmatic
+(TMA)
+ [24,25]
+ optical
+ systems
+ and
+ view-coaxis-type
+ TMA
+ optical
+systems.
+ The
+ view-off-axis-type
+ TMA
+ with
+ asymmetric
+ FOV
+ could
+avoid
+ the
+ blocking
+ of
+ incoming
+ light
+ and
+ be
+ used
+ in
+ remote
+ sensing
+cameras.
+ When
+ a
+ remote
+ sensing
+ view-off-axis-type
+ optical
+ sys-
+tem
+ is
+ considered,
+ the
+ optical
+ axis
+ of
+ the
+ mSOL
+ is
+ consistent
+ with
+off-axis
+ ﬁeld
+ of
+ view
+ (FOV).
+100
+ 
+J.
+ Li,
+ Z.
+ Liu
+ / Sensors
+ and
+ Actuators
+ A
+ 273
+ (2018)
+ 98–106
+Fig.
+ 1.
+ Calibration
+ principle
+ using
+ the
+ mSOL.
+Fig.
+ 2.
+ Optical
+ system
+ of
+ a
+ remote
+ sensing
+ camera
+ integrated
+ with
+ mSOL.
+2.2.
+ Micro-scaleplate
+ of
+ light
+ (mSOL)
+ structure
+Now
+ we
+ are
+ investigating
+ the
+ mSOL
+ structure,
+ the
+ constraints
+of
+ the
+ focal
+ length
+ and
+ size
+ of
+ focal
+ plane,
+ as
+ well
+ as
+ the
+ require-
+ments
+ towards
+ manufacturing
+ accuracy.
+ Fig.
+ 3
+ shows
+ a
+ structure
+of
+ the
+ mSOL.
+ In
+ the
+ mSOL,
+ the
+ structured
+ aperture
+ focal
+ plane
+ is
+composed
+ of
+ a
+ glass
+ substrate
+ and
+ mask
+ layer.
+ An
+ area-array
+ light
+source
+ is
+ on
+ the
+ back
+ of
+ the
+ SAFP,
+ which
+ is
+ controlled
+ by
+ the
+ micro-
+controller
+ of
+ remote
+ sensing
+ camera.
+ The
+ image
+ detector
+ of
+ remote
+sensing
+ camera
+ receives
+ the
+ image
+ of
+ the
+ SAFP
+ from
+ the
+ mSOL.
+ The
+SAFP
+ of
+ the
+ mSOL
+ is
+ composed
+ of
+ multiple
+ structured
+ apertures.
+ The
+structured
+ aperture
+ size
+ and
+ focal
+ length
+ of
+ the
+ mSOL
+ is
+ adapted
+ to
+the
+ system
+ parameters
+ of
+ a
+ remote
+ sensing
+ camera,
+ such
+ as
+ focal
+length,
+ pixel
+ size
+ and
+ number
+ of
+ pixels.
+J.
+ Li,
+ Z.
+ Liu
+ / Sensors
+ and
+ Actuators
+ A
+ 273
+ (2018)
+ 98–106
+ 
+101
+Fig.
+ 3.
+ The
+ structured
+ apertures
+ in
+ SAFP.
+Fig.
+ 3
+ shows
+ the
+ multiple
+ structured
+ apertures.
+ The
+ image
+ size
+of
+ the
+ active
+ area
+ of
+ the
+ mSOL
+ is
+ constrained
+ by
+ the
+ image
+ sensor
+size
+ as
+(La,
+ Lb)
+fSOL
+≤
+
+Ldx,
+ Ldy
+
+fd
+,
+ 
+(8)
+where
+ La,
+ Lbis
+ the
+ size
+ of
+ the
+ active
+ area
+ of
+ mSOL,
+ fSOLis
+ the
+ focal-
+length,
+ (Ldx,
+ Ldy)is
+ the
+ size
+ of
+ the
+ image
+ plane
+ of
+ the
+ camera,
+ fdis
+ the
+design
+ value
+ of
+ the
+ focal
+ length
+ of
+ camera.
+Let
+ the
+ focal
+ length
+ have
+ a
+ variation
+ value
+ fcamera(t),
+ and
+the
+ corresponding
+ position
+ variation
+ between
+ image
+ points
+ is
+expressed
+ by
+ [ˆLpx ˆLpy]
+T
+. The
+ imaging
+ relationship
+ before
+ and
+after
+ the
+ focal-length
+ change
+ can
+ be
+ expressed
+ as:
+
+ˆLpx (t)
+ˆLpy (t)
+
+=
+ fcamera (t) M
+ +
+
+u0
+v0
+
+,
+
+ˆLpx (t +
+ 1)
+ˆLpy (t
+ +
+ 1)
+
+=
+ fcamera (t
+ +
+ 1) M
+ +
+
+u0
+v0
+
+,
+(9)
+with
+M
+ =
+⎡
+⎢⎣
+Lsx
+fSOL
+Lsy
+fSOL
+⎤
+⎥⎦
+
+1
+ +
+ k1r2 +
+ k2r4 +
+ k3r6
+.
+(10)
+The
+ variation
+ value
+ can
+ be
+ expressed
+ as
+
+ˆLpx (t)
+ˆLpy (t)
+
+=
+ fcamera (t) M, 
+(11)
+where
+
+ˆLpx (t)
+ˆLpy (t)
+T
+=
+
+ˆLpx (t +
+ 1)
+ˆLpy (t
+ +
+ 1)
+T
+−
+
+ˆLpx (t)
+ˆLpy (t)
+T
+fcamera (t) =
+ fcamera (t
+ +
+ 1) −
+ fcamera (t)
+.
+ (12)
+In
+ this
+ work,
+ a
+ centroid
+ extraction
+ algorithm
+ is
+ utilized
+ to
+acquire
+ the
+ position
+ of
+ multiple
+ apertures
+ as
+ the
+ input
+ param-
+eters
+ of
+ Eq.
+ (7).
+ The
+ extraction
+ accuracy
+ is
+ 0.1
+ pixel.
+ So,
+ the
+detectable
+ position
+ variation
+ of
+ the
+ image
+ points
+ is
+ constrained
+ by
+min
+
+ˆLpx, ˆLpy
+
+≥
+ min
+
+Sdx,
+ Sdy
+
+*0.1,
+ where
+ Sdx, Sdydenotes
+ the
+pixel
+ size
+ of
+ the
+ image
+ sensor.
+ Based
+ on
+ Eq.
+ (11),
+ the
+ following
+relationship
+ is
+ expressed
+ as:
+⎡
+⎢⎢⎣
+ˆLpx
+fcamera
+ˆLpy
+fcamera
+⎤
+⎥⎥⎦=
+⎡
+⎢⎣
+Lsx
+fSOL
+Lsy
+fSOL
+⎤
+⎥⎦
+
+1
+ +
+ k1r2 +
+ k2r4 +
+ k3r6
+,
+ 
+(13)
+Let
+ the
+ camera
+ be
+ an
+ ideal
+ system.
+ So,
+ the
+ focal
+ length
+ and
+ the
+aperture
+ space
+ of
+ the
+ SAFP
+ is
+ constrained
+ by
+fSOL
+min (La, Lb) =
+fcamera
+min
+
+ˆLpx, ˆLpy
+ <
+fcamera
+min
+
+Sdx, Sdy
+
+/10
+. 
+(14)
+Let
+ the
+ required
+ calibration
+ error
+ of
+ the
+ principal
+ distance
+ be
+less
+ than
+ ,
+ which
+ means
+ fcamera <
+ .
+ Therefore,
+ the
+ focal
+ length
+of
+ the
+ mSOL
+ is
+ constrained
+ by
+ fSOL <
+ (/(min(Sdx, Sdy)
+ ×
+ 0.1))
+ ×
+min(La,
+ Lb).
+For
+ example,
+ the
+ required
+ calibration
+ accuracy
+ of
+ the
+ princi-
+pal
+ distance
+ of
+ a
+ remote
+ sensing
+ camera
+ is
+ superior
+ to
+ 0.05
+ mm.
+The
+ pixel
+ size
+ of
+ an
+ image
+ sensor
+ is
+ 5.3
+ m
+ ×
+ 5.3
+ m.
+ The
+ active
+area
+ of
+ the
+ image
+ sensor
+ is
+ 5.43
+ mm*6.78
+ mm.
+ The
+ designed
+ focal-
+length
+ of
+ the
+ remote
+ sensing
+ camera
+ is
+ 1.026
+ m.
+ The
+ FOV
+ of
+ the
+camera
+ optical
+ system
+ is
+ 2◦.
+ The
+ image
+ plane
+ size
+ of
+ the
+ cam-
+era
+ is
+ 35.8
+ mm ×
+ 35.8
+ mm.
+ Based
+ Eq.
+ (8),
+ there
+ are
+ min (La,
+ Lb) ≤
+0.035
+ ∗
+ fSOL.
+ Based
+ on
+ Eq.
+ (14),
+ there
+ are
+ fSOL <
+ 94.34
+ ∗
+ min(La, Lb).
+Moreover,
+ the
+ FOV
+ of
+ the
+ mSOL
+ should
+ be
+ less
+ than
+ or
+ equal
+ to
+ the
+FOV
+ of
+ the
+ remote
+ sensing
+ camera.
+ The
+ active
+ area
+ of
+ the
+ mSOL
+ is
+constrained
+ as
+(La,
+ Lb) ≤
+ 2
+ ·
+ tan
+
+FOV
+2
+
+fSOL,
+ 
+(15)
+where
+ FOV is
+ the
+ FOV
+ of
+ the
+ remote
+ sensing
+ camera.
+ The
+ above
+constraint
+ condition
+ determinates
+ the
+ self-parameters
+ of
+ the
+ mSOL.
+When
+ the
+ focal
+ length
+ of
+ the
+ mSOL
+ is
+ 50
+ mm,
+ the
+ aperture
+ area
+should
+ be
+ less
+ than
+ 1.75
+ mm ×
+ 1.75
+ mm.
+2.3.
+ SAFP
+ fabrication
+We use
+ a
+ surfacing
+ machining
+ to
+ fabricate
+ the
+ SAFP.
+ Our
+ fab-
+rication
+ method
+ is
+ shown
+ in
+ Fig.
+ 4. Different
+ previous
+ fabrication
+process
+ with
+ an
+ erosion
+ method
+ [6],
+ a
+ MEMS-based
+ secondary-
+development
+ method
+ is
+ used
+ to
+ fabricate
+ a
+ SAFP
+ in
+ this
+ work.
+ Fig.
+ 4
+shows
+ the
+ fabrication
+ process
+ of
+ the
+ SAFP.
+ The
+ fabrication
+ process
+mainly
+ includes
+ eleven
+ steps.
+ In
+ the
+ (1)
+ step,
+ we use
+ a
+ glass
+ mate-
+rial
+ as
+ the
+ substrate
+ of
+ the
+ SAFP.
+ In
+ the
+ (2)
+ step,
+ a
+ layer
+ of
+ chromium
+ﬁlm
+ is
+ plated
+ on
+ the
+ glass
+ substrate
+ for
+ attenuating
+ the
+ light.
+ This
+layer
+ will
+ not
+ form
+ the
+ aperture
+ pattern.
+ In
+ the
+ (3)
+ step,
+ the
+ pho-
+toresist
+ is
+ spread
+ evenly
+ onto
+ the
+ plated
+ substrate.
+ In
+ the
+ (4)–(5)
+steps,
+ the
+ proximity
+ lithography
+ exposes
+ the
+ photoresist
+ through
+ a
+photomask.
+ In
+ the
+ (6)–(7)
+ steps,
+ the
+ ﬁrst
+ development
+ is
+ performed
+to
+ remove
+ the
+ exposed
+ photoresist
+ to
+ form
+ the
+ preliminary
+ pattern.
+In
+ the
+ (8)
+ step,
+ a
+ layer
+ of
+ gold
+ ﬁlm,
+ which
+ is
+ a
+ mask
+ layer,
+ is
+ plated
+ on
+the
+ preliminary
+ pattern.
+ In
+ the
+ (9)
+ step,
+ a
+ second
+ chromium
+ layer
+ is
+plated
+ on
+ the
+ aluminum
+ ﬁlm
+ for
+ the
+ secondary
+ reﬂection
+ preven-
+tion.
+ In
+ the
+ (10)–(11)
+ steps,
+ the
+ second
+ development
+ is
+ performed
+to
+ remove
+ the
+ un-exposed
+ photoresist,
+ the
+ remaining
+ part
+ after
+ the
+removing
+ of
+ the
+ ﬁrst
+ development,
+ to
+ form
+ the
+ pattern
+ on
+ the
+ plated
+substrate.
+ In
+ this
+ step,
+ the
+ aluminum
+ ﬁlm
+ and
+ chromium
+ ﬁlm
+ cov-
+ered
+ on
+ the
+ photoresist
+ are
+ also
+ removed.
+ The
+ developer
+ removes
+102
+ 
+J.
+ Li,
+ Z.
+ Liu
+ / Sensors
+ and
+ Actuators
+ A
+ 273
+ (2018)
+ 98–106
+Fig.
+ 4.
+ the
+ fabrication
+ process
+ of
+ the
+ structured
+ apertures.
+the
+ photoresist,
+ not
+ exposed
+ one.
+ This
+ process
+ is
+ also
+ called
+ a
+ lift-
+off,
+ which
+ means
+ the
+ photoresist
+ and
+ the
+ attached
+ metal
+ ﬁlms
+ are
+removed
+ from
+ the
+ mask.
+ After
+ this
+ step,
+ the
+ structured
+ apertures
+are
+ formed.
+ Light
+ can
+ pass
+ through
+ the
+ lift-off
+ apertures,
+ while
+ other
+parts
+ stop
+ the
+ incoming
+ light.
+2.4.
+ Calibrating
+ camera
+In
+ order
+ to
+ verify
+ the
+ proposed
+ method,
+ we
+ use
+ ZEMAX
+ to
+ sim-
+ulate
+ the
+ calibration
+ with
+ a
+ mSOL.
+ The
+ focal
+ length
+ of
+ the
+ mSOL
+is
+ 50
+ mm and
+ the
+ pupil
+ diameter
+ is
+ 13
+ mm.
+ Fig.
+ 5
+ show
+ the
+ inte-
+grated
+ optical
+ path,
+ which
+ is
+ composed
+ of
+ a
+ camera
+ optical
+ system
+and
+ mSOL
+ optical
+ system.
+ The
+ dispersion
+ diameter
+ of
+ image
+ points
+of
+ the
+ mSOL
+ optical
+ system
+ is
+ within
+ 4
+ m
+ (less
+ than
+ one
+ pixel).
+The
+ distortion
+ of
+ the
+ optical
+ system
+ of
+ the
+ mSOL
+ is
+ less
+ than
+ 0.08%,
+which
+ could
+ ensure
+ that
+ the
+ distortion
+ offset
+ is
+ less
+ than
+ one
+ pixel.
+The
+ mSOL
+ is
+ placed
+ next
+ to
+ the
+ secondary
+ mirror
+ for
+ avoiding
+ the
+blocking
+ to
+ the
+ camera
+ system.
+ The
+ distance
+ between
+ two
+ optical
+axes
+ is
+ 80
+ mm.
+ The
+ remote
+ sensing
+ camera
+ has
+ a
+ coaxial
+ optical
+system
+ with
+ a
+ deviation
+ FOV
+ of
+ 0.578◦. To
+ ensure
+ the
+ point
+ images
+locating
+ on
+ the
+ image
+ plane
+ of
+ the
+ camera,
+ the
+ installation
+ inclina-
+tion
+ angel
+ between
+ the
+ mSOL
+ optical
+ axis
+ and
+ the
+ camera
+ optical
+axis
+ is
+ 0.578◦.
+We set
+ multiple
+ objective
+ points
+ to
+ simulate
+ the
+ apertures
+ of
+the
+ SOL.
+ The
+ height
+ of
+ an
+ objective
+ point
+ simulates
+ the
+ position
+between
+ two
+ apertures.
+ We set
+ the
+ different
+ misalignments
+ of
+ the
+optical
+ system
+ by
+ changing
+ the
+ distance
+ between
+ the
+ prime
+ mirror
+and
+ the
+ secondary
+ mirror.
+ The
+ change
+ interval
+ is
+ set
+ to
+ 0.001
+ mm.
+In
+ each
+ changing
+ simulation,
+ the
+ image
+ height
+ is
+ recorded
+ to
+ sim-
+ulate
+ the
+ position
+ of
+ two
+ image
+ points.
+ Using
+ Eq.
+ (7),
+ the
+ principal
+distance
+ is
+ calculated.
+ For
+ comparison,
+ we
+ also
+ use
+ ZEMAX
+ to
+ cal-
+culate
+ the
+ focal
+ length
+ as
+ the
+ principal
+ distance
+ reference
+ when
+ the
+same
+ change
+ is
+ set.
+ The
+ simulated
+ results
+ are
+ shown
+ Fig.
+ 6. Fig.
+ 6(a)
+and
+ (b)
+ shows
+ the
+ calculated
+ results
+ of
+ the
+ principal
+ distance
+ at
+ dif-
+ferent
+ adjusting
+ interval
+ between
+ primary
+ mirror
+ and
+ secondary
+mirror.
+ The
+ linear
+ feature
+ is
+ represented
+ in
+ two
+ results.
+ We
+ also
+ ﬁt
+the
+ results
+ of
+ two
+ methods.
+ The
+ ﬁtted
+ function
+ of
+ two
+ methods
+ can
+be
+ expressed
+ as
+ E1 =
+ −1547.2x
+ +
+ 0.0422
+ and
+ E2 =
+ −1556.8x
+ +
+ 0.0394.
+Fig.
+ 6(c)
+ shows
+ the
+ difference
+ value
+ of
+ two
+ methods.
+ The
+ ﬁtted
+function
+ can
+ be
+ expressed
+ as
+ E3 =
+ 8.6890x2 −
+ 9.5742x
+ −
+ 0.004.
+ The
+J.
+ Li,
+ Z.
+ Liu
+ / Sensors
+ and
+ Actuators
+ A
+ 273
+ (2018)
+ 98–106
+ 
+103
+Fig.
+ 5.
+ The
+ simulated
+ optical
+ path.
+Fig.
+ 6.
+ Simulated
+ results,
+ (a)
+ using
+ this
+ method,
+ (b)
+ ZEMAX
+ calculations,
+ (c)
+ Differences
+ between
+ two
+ methods,
+ (d)
+ errors.
+difference
+ between
+ the
+ ﬁtted
+ value
+ and
+ the
+ original
+ difference
+ value
+is
+ shown
+ in
+ Fig.
+ 6(d),
+ where
+ indicates
+ the
+ difference
+ value
+ is
+ within
+±0.01
+ mm.The
+ slope
+ difference
+ of
+ E1 and
+ E2 is
+ 9.6.
+ When
+ the
+ mis-
+alignment
+ of
+ the
+ optical
+ system
+ is
+ zero
+ (x
+ =
+ 0),
+ the
+ difference
+ value
+of
+ two
+ methods
+ is
+ minimum.
+ When
+ the
+ misalignment
+ of
+ the
+ optical
+system
+ is
+ gradually
+ increased,
+ the
+ deviation
+ between
+ two
+ meth-
+ods
+ is
+ also
+ gradually
+ increased.
+ From
+ the
+ Fig.
+ 6(c),
+ the
+ deviation
+ is
+within
+ ±0.05
+ mm when
+ the
+ changing
+ within
+ ±0.005
+ mm.
+ Remote
+sensing
+ cameras
+ usually
+ use
+ isolation
+ materials
+ [24] to
+ fabricate
+the
+ mounts
+ of
+ the
+ optical
+ systems.
+ The
+ remote
+ sensing
+ camera
+104
+ 
+J.
+ Li,
+ Z.
+ Liu
+ / Sensors
+ and
+ Actuators
+ A
+ 273
+ (2018)
+ 98–106
+Fig.
+ 7.
+ Picture
+ of
+ the
+ calibration
+ setup
+ with
+ the
+ mSOL.
+Fig.
+ 8.
+ Captured
+ image
+ of
+ C1
+ and
+ centroid
+ algorithm
+ results
+ from
+ an
+ image
+ point.
+could
+ ensure
+ the
+ variation
+ of
+ primary
+ mirror
+ and
+ secondary
+ mir-
+ror
+ within
+ ±0.005
+ mm.
+ Therefore,
+ the
+ proposed
+ method
+ could
+ meet
+the
+ calibration
+ accuracy
+ requirement.
+Second,
+ the
+ experiments
+ were
+ performed
+ with
+ two
+ remote
+ sens-
+ing
+ cameras
+ to
+ test
+ the
+ mSOL.
+ The
+ experimental
+ principle
+ is
+ show
+in
+ Fig.
+ 7. The
+ two
+ cameras
+ use
+ a
+ same
+ image
+ sensor,
+ which
+ has
+the
+ pixel
+ size
+ of
+ the
+ 5.3
+ um
+ and
+ the
+ resolution
+ of
+ 1024*1280
+ pixels.
+The
+ ﬁrst
+ camera
+ (C1)
+ has
+ the
+ focal
+ length
+ of
+ 1026
+ mm.
+ The
+ sec-
+ond
+ camera
+ (C2)
+ has
+ the
+ focal
+ length
+ of
+ 2000
+ mm.
+ Moreover,
+ we
+use
+ the
+ angle
+ measurement
+ method
+ (AMM)
+ [26–28]
+ as
+ the
+ com-
+parison.
+ The
+ AMM
+ utilizes
+ a
+ two-axis
+ turntable
+ and
+ a
+ least
+ square
+algorithm
+ for
+ calculating
+ the
+ internal
+ parameters.
+ In
+ AMM
+ method,
+a
+ point
+ target
+ from
+ a
+ collimating
+ device
+ is
+ used
+ as
+ the
+ calibration
+target.
+ By
+ rotating
+ the
+ turntable
+ in
+ the
+ horizontal
+ and
+ vertical
+ direc-
+tion,
+ the
+ 2D
+ points
+ are
+ produced
+ to
+ implement
+ the
+ calibration
+ of
+ the
+remote
+ sensing
+ camera.
+ In
+ AMM
+ method,
+ the
+ imaging
+ equation
+ is
+calculated
+ as
+⎧
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎨
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎩
+f =
+
+N
+
+i=1
+Li tan
+ Wi ×
+N
+
+i=1
+tan4Wi
+
+−
+
+N
+
+i=1
+Litan2Wi ×
+N
+
+i=1
+tan3Wi
+
+
+u0 =
+
+N
+
+i=1
+Li tan
+ Wi ×
+N
+
+i=1
+tan3Wi
+
+−
+
+N
+
+i=1
+Litan2Wi ×
+N
+
+i=1
+tan2Wi
+
+
+(16)
+with
+
+ =
+
+N
+
+i=1
+tan2Wi ×
+N
+
+i=1
+tan4Wi
+
+−
+
+N
+
+i=1
+tan3Wi
+2
+(17)
+where
+ Li is
+ the
+ image
+ height,
+ Wi is
+ the
+ rotation
+ angle.
+ By
+ solving
+the
+ Eq.
+ (16),
+ the
+ intrinsic
+ orientation
+ parameters
+ (fcamera, u0, v0) of
+the
+ remote
+ sensing
+ camera
+ can
+ be
+ obtained.
+After
+ aligning
+ the
+ mSOL
+ to
+ the
+ camera
+ system,
+ the
+ camera
+ C1
+captures
+ the
+ spot
+ images.
+ The
+ captured
+ images
+ are
+ ﬁrstly
+ recorded.
+Then,
+ we used
+ a
+ centroid
+ extraction
+ algorithm
+ to
+ obtain
+ the
+ centre
+position
+ of
+ the
+ image
+ points.
+ Fig.
+ 8
+ shows
+ the
+ captured
+ image
+ and
+centroid
+ algorithm
+ results
+ from
+ an
+ image
+ point.
+ For
+ AMM
+ method,
+multiple
+ images
+ are
+ recorded
+ at
+ different
+ angle.
+ Each
+ image
+ only
+includes
+ the
+ image
+ of
+ a
+ single
+ point.
+ The
+ same
+ extraction
+ algorithm
+is
+ used
+ to
+ process
+ the
+ recorded
+ images.
+ The
+ extraction
+ algorithm
+accuracy
+ is
+ 0.1
+ pixels,
+ which
+ means
+ the
+ extraction
+ error
+ is
+ 0.53
+ m
+due
+ to
+ the
+ pixel
+ size
+ of
+ 5.3
+ m.
+Based
+ on
+ Eq.
+ (7)
+ and
+ Eq.
+ (16),
+ the
+ internal
+ parameters
+ using
+two
+ methods
+ are
+ calculated,
+ as
+ shown
+ in
+ Table
+ 1. In
+ the
+ prin-
+cipal
+ distance
+ calibration
+ of
+ C1and
+ C2,
+ the
+ calibration
+ difference
+between
+ two
+ different
+ methods
+ is
+ 222
+ m
+ and
+ 544
+ m,
+ respec-
+tively.
+ In
+ the
+ principal
+ point
+ calibration
+ of
+ C1and
+ C2,
+ the
+ difference
+between
+ two
+ methods
+ is
+ (10.4
+ m,
+ 11.7
+ m),
+ and
+ C2
+ is
+ (39.9
+ m,
+23.8
+ m),
+ respectively.
+ The
+ calibration
+ deviation
+ is
+ mainly
+ pro-
+duced
+ by
+ the
+ process
+ link
+ of
+ the
+ two
+ methods.
+ For
+ the
+ AMM,
+ the
+major
+ calibration
+ error
+ includes
+ the
+ adjustment
+ error,
+ the
+ angle
+measurement
+ error,
+ the
+ turntable
+ vibration,
+ the
+ position
+ extraction
+J.
+ Li,
+ Z.
+ Liu
+ / Sensors
+ and
+ Actuators
+ A
+ 273
+ (2018)
+ 98–106
+ 
+105
+Table
+ 1
+Calibrated
+ results
+ of
+ two
+ cameras.
+Camera
+ 
+Methods
+ 
+Principal
+ distance/mm
+ 
+Principal
+ points/mm
+C1
+Angle
+ measurements
+ 
+1026.333
+ 
+(0.1358,
+ 0.1255)
+Our
+ method
+1026.552
+ 
+(0.1462,
+ 0.1372)
+C2
+Angle
+ measurements
+ 
+2000.748
+ 
+(0.4523,
+ 0.8596)
+Our
+ method
+ 
+2000.204
+ 
+(0.4124
+ 0.8358)
+error,
+ and
+ the
+ collimating
+ device
+ accuracy.
+ The
+ adjustment
+ error
+is
+ produced
+ by
+ the
+ alignment
+ between
+ the
+ collimating
+ device
+ and
+the
+ camera.
+ The
+ angle
+ measurement
+ error
+ is
+ produced
+ by
+ the
+ mea-
+surement
+ accuracy
+ of
+ the
+ internal
+ angle
+ measurement
+ sensor
+ of
+the
+ turntable.
+ The
+ turntable
+ vibration
+ depends
+ on
+ the
+ use
+ of
+ mate-
+rials.
+ The
+ position
+ extraction
+ error
+ is
+ produced
+ by
+ the
+ extraction
+algorithm
+ accuracy.
+ The
+ collimating
+ device
+ accuracy
+ depends
+ on
+ its
+design
+ and
+ the
+ install
+ error.
+ For
+ the
+ proposed
+ method
+ in
+ this
+ paper,
+the
+ major
+ calibration
+ error
+ source
+ includes
+ the
+ alignment
+ between
+the
+ mSOL
+ and
+ optical
+ camera,
+ position
+ extraction,
+ and
+ the
+ mSOL
+accuracy.
+ The
+ alignment
+ error
+ between
+ the
+ mSOL
+ and
+ optical
+ cam-
+era
+ mainly
+ includes
+ off-axis
+ and
+ deﬂection
+ angle
+ between
+ the
+ mSOL
+and
+ the
+ optical
+ axis
+ of
+ the
+ remote
+ sensing
+ camera.
+ The
+ mSOL
+ accu-
+racy
+ depends
+ on
+ the
+ fabrication
+ process
+ and
+ its
+ system
+ parameter
+calibration.
+ The
+ current
+ calibration
+ devices,
+ such
+ as
+ high-accuracy
+photoelectric
+ theodolite
+ and
+ high-accuracy
+ collimating
+ devices,
+and
+ high-accuracy
+ mSOL
+ fabrication
+ process
+ could
+ provide
+ high-
+accuracy
+ mSOL
+ and
+ the
+ minimal
+ alignment
+ error,
+ which
+ meets
+ the
+calibration
+ accuracy
+ requirements
+ of
+ remote
+ sensing
+ cameras.
+ In
+addition,
+ the
+ installation
+ of
+ the
+ camera
+ in
+ two
+ different
+ calibration
+experiments
+ changes
+ the
+ camera
+ status,
+ which
+ could
+ produce
+ the
+different
+ internal
+ parameters.
+ We also
+ test
+ the
+ calibration
+ accuracy
+of
+ two
+ methods.
+ We used
+ tens
+ of
+ thousands
+ of
+ captured
+ images
+to
+ calculate
+ principal
+ distance
+ and
+ principal
+ point.
+ Then,
+ we
+ used
+the
+ mean
+ square
+ error
+ as
+ the
+ calibration
+ accuracy.
+ The
+ calculated
+results
+ show
+ the
+ proposed
+ method
+ reach
+ the
+ calibration
+ accuracy
+of
+ 0.0149
+ mm and
+ the
+ AMM
+ has
+ the
+ accuracy
+ of
+ 0.0187
+ mm.
+ These
+two
+ methods
+ could
+ meet
+ the
+ calibration
+ requirement
+ of
+ the
+ remote
+sensing
+ camera.
+3.
+ Conclusion
+A
+ new
+ approach
+ for
+ on-orbit
+ geometrical
+ camera
+ calibration
+which
+ uses
+ micro-scaleplate
+ of
+ light,
+ generating
+ two
+ dimensional
+equally
+ spaced
+ sub-beams,
+ was
+ described
+ in
+ this
+ paper.
+ As
+ the
+ vir-
+tual
+ sources
+ of
+ the
+ sub-beams
+ are
+ points
+ at
+ inﬁnity,
+ the
+ object
+to
+ be
+ imaged
+ is
+ similar
+ to
+ the
+ ground
+ targets,
+ which
+ provides
+ a
+image
+ invariant
+ against
+ translation.
+ This
+ particular
+ feature
+ allows
+ a
+complete
+ camera
+ calibration
+ with
+ a
+ single
+ image
+ avoiding
+ com-
+plex
+ bundle
+ adjustments.
+ In
+ the
+ future
+ research,
+ we could
+ use
+high-accuracy
+ extraction
+ algorithm,
+ such
+ as
+ matching
+ methods,
+ to
+improve
+ the
+ position
+ extraction
+ accuracy.
+ We also
+ are
+ interesting
+in
+ the
+ use
+ of
+ the
+ deep
+ learning
+ for
+ accurately
+ calibrating
+ remote
+sensing
+ cameras.
+Author
+ contributions
+J.L.
+ wrote
+ the
+ main
+ manuscript
+ text,
+ J.L.
+ and
+ Z.L.
+ derived
+ the
+equations,
+ Z.L.
+ supervised
+ the
+ work,
+ J.L.
+ and
+ Z.L.
+ conceived
+ the
+experiment.
+ All
+ authors
+ reviewed
+ the
+ manuscript.
+Competing
+ ﬁnancial
+ interests
+The
+ author(s)
+ declare
+ no
+ competing
+ ﬁnancial
+ interests.
+Acknowledgments
+This
+ work
+ is
+ supported
+ by
+ Natural
+ Science
+ Foundation
+ of
+China
+ (No.
+ 61505093)
+ and
+ National
+ High
+ Technology
+ Research
+and
+ Development
+ Program
+ of
+ China
+ (863Program)
+ (Grant
+ No.
+2012AA121503).
+References
+[1]
+ J.W.
+ Figoski,
+ Quickbird
+ telescope:
+ the
+ reality
+ of
+ large
+ high-quality
+ commercial
+space
+ optics,
+ Proc.
+ SPIE
+ 3779
+ (1999)
+ 22–30.
+[2]
+ J.
+ Li,
+ Z.
+ Liu,
+ F.
+ Liu,
+ Using
+ sub-resolution
+ features
+ for
+ self-compensation
+ of
+ the
+modulation
+ transfer
+ function
+ in
+ remote
+ sensing,
+ Opt.
+ Express
+ 25
+ (4)
+ (2017)
+4018–4037.
+[3]
+ J.
+ Li,
+ F.
+ Xing,
+ T.
+ Sun,
+ Z.
+ You,
+ Efﬁcient
+ assessment
+ method
+ of
+ on-board
+modulation
+ transfer
+ function
+ of
+ optical
+ remote
+ sensing
+ sensors,
+ Opt.
+ Express
+23 (5)
+ (2015)
+ 6187–6208.
+[4]
+ J.
+ Li,
+ F.
+ Xing,
+ Z.
+ You,
+ Space
+ high-accuracy
+ intelligence
+ payload
+ system
+ with
+integrated
+ attitude
+ and
+ position
+ determination,
+ Instrument
+ 2
+ (1)
+ (2015)
+ 3–16.
+[5]
+ Y.
+ Hong,
+ G.
+ Ren,
+ E.
+ Liu,
+ Non-iterative
+ method
+ for
+ camera
+ calibration,
+ Opt.
+Express
+ 23
+ (18)
+ (2007)
+ 23992–24003.
+[6]
+ C.
+ Ricolfe-Viala,
+ A.
+ Sanchez-Salmeron,
+ A.
+ Valera,
+ Calibration
+ of
+ a
+ trinocular
+system
+ formed
+ with
+ wideangle
+ lens
+ cameras,
+ Opt.
+ Express
+ 20
+ (25)
+ (2012)
+27691–27696.
+[7]
+ P.D.
+ Lin,
+ C.K.
+ Sung,
+ Comparing
+ two
+ new
+ camera
+ calibration
+ methods
+ with
+traditional
+ pinhole
+ calibrations,
+ Opt.
+ Express
+ 15
+ (6)
+ (2007)
+ 3012–3022.
+[8]
+ Z.
+ Wei,
+ X.
+ Liu,
+ Vanishing
+ feature
+ constraints
+ calibration
+ method
+ for
+ binocular
+vision snensor,
+ Opt.
+ Express
+ 23
+ (15)
+ (2008)
+ 18897–18914.
+[9]
+ F.
+ Yilmazturk,
+ Full-automatic
+ self-calibration
+ of
+ color
+ digitalcameras
+ using
+color
+ targets,
+ Optics
+ Express
+ 19
+ (19)
+ (2011)
+ 18164–18174.
+[10]
+ B.
+ Caprile,
+ V.
+ Torre,
+ Using
+ vanishing
+ points
+ for
+ camera
+ calibration,
+ Int.
+ J.
+Comput.
+ Vis.
+ 4
+ (2)
+ (1990)
+ 127–139.
+[11]
+ Jan
+ Hieronymus,
+ Comparison
+ of
+ methods
+ for
+ geometric
+ camera
+ calibration,
+in:
+ Proceedings
+ of
+ XXII
+ ISPRS
+ Congress,
+ Remote
+ Sensing
+ and
+ Spatial
+Information
+ Sciences,
+ Melbourne,
+ Australia,
+ 2012,
+ pp.
+ 595–599.
+[12]
+ F.
+ Yuan,
+ W.J.
+ Qi,
+ A.P.
+ Fang,
+ Laboratory
+ geometric
+ calibration
+ of
+ areal
+ digital
+aerial
+ camera,
+ IOP
+ Conf.
+ Series:
+ Earth
+ Environ.
+ Sci.
+ 17
+ (2014)
+ 1–7.
+[13]
+ Feng
+ Yuan,
+ Weijun
+ Qi,
+ Aiping
+ Fang,
+ Penghui
+ Ding,
+ Xiujuan
+ Yu,
+ Laboratory
+geometric
+ calibration
+ of
+ non-metric
+ digital
+ camera,
+ Proc.
+ SPIE
+ 8921
+ (2013)
+99–103.
+[14]
+ J.
+ Li,
+ F.
+ Liu,
+ S.
+ Liu,
+ et
+ al.,
+ Optical
+ remote
+ sensor
+ calibration
+ using
+ micromachined
+multiplexing
+ optical
+ focal
+ planes,
+ IEEE
+ Sens.
+ J.
+ 17
+ (6)
+ (2017)
+ 1663–1672.
+[15]
+ D.M.
+ Song,
+ A
+ self-calibration
+ technique
+ for
+ active
+ vision
+ system,
+ IEEE
+ Trans.
+Robot.
+ Autom.
+ 12
+ (1)
+ (1996)
+ 114–120.
+[16]
+ C.
+ Ricolfe-Viala,
+ A.
+ Sanchez-Salmeron,
+ Camera
+ calibration
+ under
+ optimal
+conditions,
+ Opt.
+ Express
+ 19
+ (11)
+ (2011)
+ 10769–10775.
+[17]
+ T.
+ Simon,
+ A.
+ Aymen,
+ D.
+ Pierre,
+ Cross-diffractive
+ optical
+ elements
+ for
+ wide
+angle
+ geometric
+ camera
+ calibration,
+ Opt.
+ Lett.
+ 36
+ (24)
+ (2011)
+ 4770–4772.
+[18]
+ Derek
+ D.
+ Lichti,
+ Changjae
+ Kim,
+ A
+ comparison
+ of
+ three
+ geometric
+self-calibration
+ methods
+ for
+ range
+ cameras,
+ Remote
+ Sens.
+ 3
+ (2011)
+1014–1028.
+[19]
+ S.
+ Fourest,
+ P.
+ Kubik,
+ L.
+ Lebegu,
+ C.
+ Dechoz,
+ S.
+ Lacherade,
+ G.
+ Blanchet,
+ Star-based
+methods
+ for
+ Pleiades
+ HR
+ commissioning,
+ in:
+ Proceedings
+ of
+ XXII
+ ISPRS
+Congress,
+ Remote
+ Sensing
+ and
+ Spatial
+ Information
+ Sciences,
+ Melbourne,
+Australia,
+ 2012,
+ pp.
+ 531–536.
+[20]
+ J.M.
+ Delvit,
+ D.
+ Greslou,
+ V.
+ Amberg,
+ C.
+ Dechoz,
+ F.
+ De
+ Lussy,
+ L.
+ Lebegue,
+ C.
+ Latry,
+S.
+ Artigues,
+ L.
+ Bernard,
+ Attitude
+ assessment
+ using
+ Pléiades-HR
+ capabilities,
+ in:
+Proceedings
+ of
+ XXII
+ ISPRS
+ Congress,
+ Remote
+ Sensing
+ and
+ Spatial
+ Information
+Sciences,
+ Melbourne,
+ Australia,
+ 2012,
+ pp.
+ 525–530.
+[21]
+ C.
+ Lipski,
+ D.
+ Bose,
+ M.
+ Eisemann,
+ K.
+ Berger,
+ M.
+ Magnor,
+ Sparse
+ bundle
+adjustment
+ speedup
+ strategies,
+ in:
+ V.
+ Skala
+ (Ed.),
+ WSCG
+ Short
+ Papers
+Post-Conference
+ Proceedings,
+ WSCG,
+ 2010.
+[22]
+ J.
+ Li,
+ F.
+ Xing,
+ D.
+ Chu,
+ et
+ al.,
+ High-accuracy
+ self-calibration
+ for
+ smart,
+ optical
+orbiting
+ payloads
+ integrated
+ with
+ attitude
+ and
+ position
+ determination,
+Sensors
+ 16
+ (8)
+ (2016)
+ 1176.
+[23]
+ J.
+ Li,
+ Y.
+ Zhang,
+ S.
+ Liu,
+ et
+ al.,
+ Self-calibration
+ method
+ based
+ on
+ surface
+micromaching
+ of
+ light
+ transceiver
+ focal
+ plane
+ for
+ optical
+ camera,
+ Remote
+Sens.
+ 8
+ (11)
+ (2016)
+ 893.
+[24]
+ S.
+ Xu,
+ Z.
+ Cui,
+ B.
+ Qi,
+ Compensation
+ factors
+ for
+ 3rd
+ order
+ coma
+ in
+ three
+ mirror
+anastigmatic
+ (TMA)
+ telescopes,
+ Opt.
+ Express
+ 26
+ (1)
+ (2018)
+ 298–310.
+[25]
+ K.P.
+ Thompson,
+ T.
+ Schmid,
+ J.P.
+ Rolland,
+ The
+ misalignment
+ induced
+ aberrations
+of
+ TMA
+ telescopes,
+ Opt.
+ Express
+ 16
+ (25)
+ (2008)
+ 20345–20353.
+[26]
+ J.
+ Li,
+ Z.
+ Liu,
+ S.
+ Liu,
+ Suppressing
+ the
+ image
+ smear
+ of
+ the
+ vibration
+ modulation
+transfer
+ function
+ for
+ remote-sensing
+ optical
+ cameras,
+ Appl.
+ Opt.
+ 56
+ (6)
+ (2017)
+1616–1624.
+[27]
+ F.
+ Yuan,
+ W.J.
+ Qi,
+ A.P.
+ Fang,
+ Laboratory
+ geometric
+ calibration
+ of
+ areal
+ digital
+aerial
+ camera
+ IOP
+ Conference
+ Series:
+ Earth
+ and
+ Environmental
+ Science,
+ vol.
+17, IOP
+ Publishing,
+ 2014,
+ No.
+ 1,
+ p.
+ 012196.
+[28]
+ F.
+ Yuan,
+ W. Qi,
+ A.
+ Fang,
+ P.
+ Ding,
+ X.
+ Yu,
+ Laboratory
+ geometric
+ calibration
+ of
+non-metric
+ digital
+ camera,
+ Proc.
+ SPIE
+ 8921
+ (October)
+ (2013)
+ 89210A.
+106
+ 
+J.
+ Li,
+ Z.
+ Liu
+ / Sensors
+ and
+ Actuators
+ A
+ 273
+ (2018)
+ 98–106
+Biographies
+Jin
+ Li
+ was
+ born
+ in
+ 1984,
+ is
+ currently
+ a
+ postdoctoral
+ fellow
+ in
+ the
+ Department
+ of
+ Engi-
+neering,
+ University
+ of
+ Cambridge.
+ Jin
+ received
+ his
+ PhD.
+ in
+ optical
+ engineering
+ from
+Changchun
+ Institute
+ of
+ Optics,
+ Fine
+ Mechanics
+ and
+ Physics,
+ University
+ of
+ Chinese
+Academy
+ of
+ Sciences,
+ China,
+ in
+ 2013.
+ He
+ then
+ joined
+ the
+ Dept.
+ of
+ Precision
+ Instru-
+ment,
+ Tsinghua
+ University
+ for
+ his
+ postdoc
+ during
+ 2013–2015.
+ He
+ was
+ working
+ on
+optical
+ sensor.
+ Since
+ 2016,
+ He
+ worked
+ as
+ a
+ Research
+ Associate
+ in
+ Dept.
+ of
+ Electrical
+Engineering,
+ University
+ of
+ Cambridge.
+ His
+ major
+ interests
+ include
+ optics
+ sensors
+ and
+devices,
+ optics
+ imaging
+ and
+ display,
+ and
+ nano-optics
+ technology.
+Zilong
+ Liu
+ was
+ born
+ in
+ 1980,
+ is
+ currently
+ an
+ associated
+ researcher
+ in
+ the
+ National
+institute
+ of
+ metorology
+ (NIM)
+ in
+ China.
+ He
+ received
+ his
+ PhD.
+ in
+ optical
+ engineering
+from
+ Beijing
+ Institute
+ of
+ Technology
+ (BIT),
+ China,
+ in
+ 2013.
+ He
+ then
+ joined
+ the
+ Dept.
+of Precision
+ Instrument,
+ Tsinghua
+ University
+ for
+ his
+ postdoc.
+ He
+ was
+ working
+ on
+optical
+ sensor
+ meteorology
+ in
+ NIM
+ Since
+ 2007.
+ He
+ still
+ keeps
+ his
+ collaboration
+ with
+the
+ Photonics
+ &
+ Sensors
+ group
+ in
+ CAPE,
+ Dept.
+ of
+ Electrical
+ Engineering,
+ University
+ of
+Cambridge
+ and
+ Tsinghua
+ University
+ in
+ several
+ projects.
+ His
+ current
+ research
+ inter-
+ests include:
+ optical
+ imaging
+ and
+ sensor
+ metrology,
+ image
+ processing,
+ MRI
+ and
+ 3D
+displays
+ metrology.
+ Email:
+ or.

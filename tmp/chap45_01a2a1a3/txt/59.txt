@@ -1,0 +1,1016 @@
+JOURNAL OF LIGHTWAVE TECHNOLOGY, VOL. 42, NO. 15, AUGUST 1, 2024
+5249
+Ultra-Sharp Multimode Waveguide Bends Based on
+Superellipse Curves and Shallowly Etched Nanoslots
+Designed by an Intelligent Algorithm
+Tonghui Dou, Song Yue
+, Yu Hou, Ran Wang, Haiyan Shi, Yuhang Li, Yanming Feng, and Zichen Zhang
+Abstract—As an emerging technique, mode division multi-
+plexing (MDM) can effectively increase the data capacity
+in
+communication
+networks.
+High-performance
+multimode
+waveguide bends with small device footprints play an indispensable
+role in multimode photonics and MDM technique. Previously
+reported multimode waveguide bends still face the challenge of
+limited number of supported modes and relatively large device
+footprint. To tackle these challenges, based on the intelligent inverse
+design algorithm that combines adaptive genetic algorithm (AGA)
+and ﬁnite element method (FEM) simulation, a kind of multimode
+waveguide bend based on superellipse curves and shallowly-etched
+subwavelength nanoslots is proposed in this work. Numerical
+simulation results conﬁrm that the multimode waveguide bends
+can support up to 5 TE modes and 8 TE/TM modes (4 TE + 4
+TM), whose bending radius is only 3.55 and 3.25 µm, respectively.
+All devices can be characterized as ultra-sharp 90° multimode
+waveguide bends with low loss and low crosstalk. Moreover, this
+work reconﬁrms the good generality of our intelligent design
+methodology, which can be applied to the design and optimization
+of various photonic devices. Meanwhile, the proposed multimode
+waveguide bends hold good prospect in application of MDM
+techniques in multimode silicon photonics.
+Index Terms—Mode-division multiplexing, multimode wave-
+guide bends, inverse design, genetic algorithm, superellipse curve.
+II. INTRODUCTION
+I
+N ORDER to meet the demands of the development of
+microelectronics and computer technology for high-speed
+and high-capacity communication networks, optical intercon-
+nect, especially the on-chip optical interconnect technology for
+Manuscript received 24 October 2023; revised 24 February 2024 and 9 April
+2024; accepted 13 April 2024. Date of publication 18 April 2024; date of current
+version 2 August 2024. This work was supported in part by the National Natural
+Science Foundation of China under Grant 61905273, in part by Beijing Munici-
+pal Science and Technology Commission (Beijing Nova Program of Science and
+Technology) under Grant Z191100001119058 and Grant Z211100002121124,
+in part by Beijing Municipal Natural Science Foundation under Grant 4224097,
+and in part by the Youth Innovation Promotion Association of the Chinese
+Academy of Sciences under Grant 2021114. (Corresponding authors: Song Yue,
+Zichen Zhang.)
+The authors are with the Microelectronics Instruments and Equipment R&D
+Center, Institute of Microelectronics of the Chinese Academy of Sciences, Bei-
+jing 100029, China and also with the School of Integrated Circuits, University of
+Chinese Academy of Sciences, Beijing 100049, China (e-mail: doutonghui20@
+mails.ucas.ac.cn; yuesong@ime.ac.cn; houyu@ime.ac.cn; wangran@ime.ac.
+cn; shihaiyan@ime.ac.cn; liyuhang@ime.ac.cn; fengyanming22@mails.ucas.
+ac.cn; zz241@ime.ac.cn).
+Color versions of one or more ﬁgures in this article are available at
+https://doi.org/10.1109/JLT.2024.3390994.
+Digital Object Identiﬁer 10.1109/JLT.2024.3390994
+large-scale integration, has received extensive attention in recent
+years [1], [2], [3]. Meanwhile, in order to solve the prob-
+lem of “capacity crunch” in optical communication networks,
+researchers have developed wavelength division multiplexing
+(WDM)[4],polarizationdivisionmultiplexing(PDM)[5],mode
+division multiplexing (MDM) [5] and other multiplexing tech-
+niques [6]. Among them, MDM, which loads information in
+different optical modes to expand communication capacity, is
+considered to be one of the most promising multiplexing tech-
+nologies because of its advantages such as high capacity limit,
+high information density, strong expandability and low cost [1],
+[2]. To realize mode multiplexing and dense on-chip photonic
+integration, it is inevitable to have wiring of optical waveguides.
+Moreover, to accomplish arbitrary wiring, it is necessary to have
+multimode waveguide bends that support multiple modes with
+low loss and low crosstalk [7]. However, when light is transmit-
+ted in an ordinary waveguide bend without special treatment,
+especially in the case of a sharp bend, the sudden change of
+curvature from straight waveguide to bent waveguide will lead
+to mode mismatch and distortion, and spurious modes different
+from the input modes will appear, resulting in additional loss
+and crosstalk [8]. In large-scale photonic integration, the loss
+and crosstalk introduced by multiple ordinary waveguide bends
+will exceed the tolerance of practical applications [9].
+To solve this problem, researchers have proposed a variety of
+design methods to realize ultra-compact multimode waveguide
+bends. For example, using transformation optics to optimize
+the cross-sectional shape and the curve shape of multimode
+waveguide bends [9], [10], [11], [12], [13]; cascading mode
+converters at the input and output ends of multimode waveguide
+bends [14], [15]; preparing special nanostructures on multimode
+waveguide bends [7], [16], [17], [18], etc. However, it is still
+a challenge to realize efﬁcient design of multimode waveguide
+bends that support as many modes as possible with an ultrasmall
+bending radius. In past works, researchers have typically used
+traditional design approaches based on physical knowledges
+and past experiences, sometimes combined with optimization
+algorithms such as particle swarm optimization (PSO) [14] and
+direct binary search (DBS) [7], [10], [13]. It should be noted that
+all these approaches suffer from certain degree of inefﬁciency,
+limited degrees of freedom and high consumption of compu-
+tational resources. Moreover, works that use state-of-the-art
+artiﬁcial neural networks to design multimode waveguide bends
+0733-8724 © 2024 IEEE. Personal use is permitted, but republication/redistribution requires IEEE permission.
+See https://www.ieee.org/publications/rights/index.html for more information.
+5250
+JOURNAL OF LIGHTWAVE TECHNOLOGY, VOL. 42, NO. 15, AUGUST 1, 2024
+are still quite rare [11]. Although breakthroughs have been made
+in design efﬁciency, considering the time and computational
+costs required to construct the training dataset, as well as the
+still large bending radius predicted due to the training dataset, it
+is still necessary to ﬁnd a more efﬁcient way to accomplish the
+inverse design task of multimode waveguide bends.
+In this work, through combination of curve-shape optimiza-
+tion of waveguide bends and mode ﬁeld modulation by nanos-
+tructures, we have proposed and numerically demonstrated a
+group of high-performance multimode waveguide bends with
+ultrasmall bending radius. In the design procedure, an intelligent
+inverse design algorithm combining adaptive genetic algorithm
+(AGA) and ﬁnite element method (FEM) simulation is utilized,
+which proves to be an efﬁcient and general way for the design of
+high-performance on-chip photonic devices [19]. The obtained
+multimode waveguide bends support more than four modes with
+low loss, low crosstalk, large working bandwidth and ultra-small
+bending radius. For example, the excess loss (EL) of a typical de-
+vice are 0.013 dB, 0.062 dB, 0.168 dB, 0.4 dB, and the crosstalk
+(CT) is −25.045 dB, −26.383 dB, −26.86 dB, and −24.704 dB,
+respectively, for the four supported guiding modes (TE0-TE3).
+Within the 100 nm range around the central operation wave-
+length of 1550 nm, the EL is lower than 0.043 dB, 0.073 dB,
+0.232 dB and 1.074 dB, and the CT is lower than −21.537 dB,
+−21.548 dB, −24.93 dB and −23.705 dB for the four guiding
+modes, respectively. Most importantly, the bending radius of the
+multimode waveguide is only twice the operation wavelength,
+i.e., 3.1 µm, which is much smaller than that of the devices
+reported so far. The proposed ultra-compact high-performance
+multimode waveguide is of great signiﬁcance for improving the
+integration density of mode division multiplexing systems and
+the realization of large-scale photonic integration.
+II. DEVICE STRUCTURE AND DESIGN
+Considering process compatibility with current main-stream
+silicon photonics, we choose silicon-on-insulator (SOI) system
+as the basic platform for multimode waveguide bends. The
+thickness of the silicon core waveguide is 220 nm or 340 nm,
+and that of the silica under cladding is 2 µm. The upper cladding
+could be air or silica. When the upper cladding of the device is
+air, the device will have stronger optical ﬁeld constraint, while
+the silica upper cladding is more in line with standard silicon
+photonics platform foundry. All the devices in the main text are
+with an upper cladding of air, and a multimode waveguide bend
+with a silica cladding is shown in the Appendix A. The structure
+of the multimode waveguide bend is schematically shown in
+Fig.1(a),andthebendisbasedonacombinationofasuperellipse
+curve and serval shallowly-etched nanoslots. The superellipse
+curve, also known as Lamé curve [20], is analytically expressed
+by the following:
+x
+a
+
+n
++
+y
+b
+
+n
+= 1
+(1)
+where a, b and the coefﬁcient n are all positive. The solution of
+the above equation is a closed curve located in the rectangular
+region of -a ≤x ≤a and -b ≤y ≤b. With different value
+of coefﬁcient n, the curvature and shape of the curve changes
+Fig. 1.
+(a) Schematic of the multimode waveguide bend based on superellipse
+curves with shallowly-etched nanoslots. The device is based on standard SOI
+system. (i) Top view of the multimode waveguide bend. Wco is the width of the
+waveguide. n and n + k·dn are the coefﬁcients of the superellipse curves forming
+the waveguide. (ii) Cross-sectional view of the multimode waveguide bend. hSi
+is the thickness of the silicon waveguide, and he is the depth of shallow etching.
+(b) Typical superellipse curves when a = b and the coefﬁcient n takes different
+values of 1, 2 and 3. Expression of superellipse curves is written on the top-right
+corner. (c) Comparison of an Euler bend (blue-dotted curve), a circular bend
+(green-dashed curve) and a superellipse bend (red-solid curve).
+(see Fig. 1(b)). When 0 < n < 1, the curve is quadrangle-like
+with concave sides; when n = 1, the curve is rhombus; when
+1 < n < 2, the curve is rhombus-like with convex sides; when
+n = 2, the curve is an ellipse; and when n > 2, the curve is
+rounded-rectangle-like. Typical superellipse curves with n = 1,
+2, and 3 are displayed in Fig. 1(b). In this work, a quarter of
+the superellipse curve is taken to form the waveguide bend, and
+a = b is taken to ensure symmetry of the waveguide bend. As
+shown in Fig. 1(b), it is worth mentioning that when n = 2, the
+shape of the waveguide curve is the most common 1/4 circle;
+when n = 3, the shape of the waveguide curve is approximated
+as a Euler-curve. Both circular arcs and Euler-curves have been
+used to constitute multimode waveguide bend in previous works
+[18], [21]. In this work, the coefﬁcient n is not pre-determined
+like previously. Instead, it is determined and optimized by the
+inverse design algorithm, which also needs not necessarily to be
+an integer.
+After determining the shape of the waveguide bends, several
+shallowly etched slots are added to the bending area of the
+waveguide, as schematically shown in the insets of Fig. 1(a).
+Shallowly etched slots are introduced in the bending region
+because they can effectively suppress inter-mode crosstalk and
+excessive loss. Before adding structures, the feature size of the
+structure needs to be considered ﬁrst. Before adding structures,
+the feature size of the structure needs to be considered ﬁrst.
+Considering the current capability of nanofabrication technol-
+ogy, we choose 100 nm as the smallest feature size of waveguide
+structures, i.e., the minimum width of and the minimum distance
+among the nanoslots is larger than 100 nm. As shown in inset (i)
+DOU et al.: ULTRA-SHARP MULTIMODE WAVEGUIDE BENDS BASED ON SUPERELLIPSE CURVES AND SHALLOWLY ETCHED NANOSLOTS
+5251
+ofFig.1(a),assumingthatthewidthofthemultimodewaveguide
+is Wco (which is usually set to be an integer multiple of 100 nm),
+the waveguide bend is divided into k = (Wco/100) nanoslots.
+Then, the nanoslots consist of a total of k + 1 superellipse
+curves, each of which is spaced 100 nm (feature size) away
+from its neighboring curves at the endpoints where the curved
+waveguide joins the straight waveguide. It is worth mention-
+ing that current nanofabrication processes (e.g., electron-beam
+lithography, EBL) support feature size smaller than 100 nm, e.g.,
+50 nm. Changes in feature size can have an impact on device
+performance. In practical applications, it is necessary to consider
+the magnitude of the improvement in device performance and
+the process difﬁculty and cost of the feature size change. The
+relevant discussion is in Appendix B.
+It is worth mentioning that the curvature of each superellipse
+curve is not necessarily the same in the present work, i.e., the
+nanoslots could be non-parallel to each other. To realize that,
+we introduce a coefﬁcient gradient dn, which is either 0 or
+a positive number, to the coefﬁcient n. Let the coefﬁcient of
+the ﬁrst superellipse be n, then the coefﬁcient of the (k +
+1)th superellipse curve is n + k·dn. Accordingly, the width
+of the nanoslots and multimode waveguide bend formed by
+the superellipse curves is variable along the direction of light
+propagation. The reason of introducing the coefﬁcient gradient is
+that multimode waveguide bend needs to support transmission of
+multiple modes including higher-order modes at the same time,
+and each mode has its corresponding effective refractive index
+and mode ﬁeld distribution. In general, the number of modes
+supported by a multimode waveguide is positively related to
+the width of the waveguide, and for a certain width, the loss of
+the highest-order mode supported is usually greater compared
+to the lower-order modes. The wider the waveguide, the better
+the localization of all modes. Through introducing a positive
+coefﬁcient gradient to the superellipse curves, the width of the
+curved multimode waveguide could vary along the propagation
+direction of light. In most cases, the total width of waveguide
+is maximized at the midpoint of the bend where the curvature
+change of the curves is the largest and the conﬁnement of
+optical ﬁelds is the worst. Therefore, adding a gradient to the
+waveguide width may lead to an improvement in the conﬁne-
+ment of higher-order modes in multimode curved waveguides,
+reducing the transmission loss, especially when the waveguide
+width is large and the number of supported modes is high. Re-
+cently, the reduced transmission loss of variable-width bending
+waveguides compared to equal-width bending waveguides has
+been experimentally demonstrated in single-mode waveguides.
+In 2020, based on the 850 nm single-mode silicon nitride wave-
+guide and 1550 nm single-mode silicon waveguide, researchers
+from IMEC demonstrated that an “advanced waveguide” with
+a variable width and maximum width at the bend corners can
+effectively reduce the loss, especially in the case of waveguides
+with small bending radius [22]. A schematic comparison of our
+proposed width-variable superellipse-curve bend with circular
+and Euler-curve bend is shown in Fig. 1(c). Both the coefﬁcient
+n and coefﬁcient gradient dn of the superellipse curve, i.e., the
+curve shape of the multimode waveguide bend, are determined
+by the intelligent reverse design algorithm.
+Similarly, whether the divided nanoslots are etched or not is
+alsodeterminedbythealgorithm.Thecross-sectionoftheetched
+multimode waveguide bend is shown in inset (ii) of Fig. 1(a). hSi
+is the thickness of the silicon waveguide, and he is the depth of
+the shallow etching, which is determined according to different
+requirements discussed in the following. If only TE modes need
+to be supported, the thickness of 220 nm is chosen for silicon
+waveguides, and the etching depth is set to be 50 nm; if the
+waveguide is supposed to support both TE and TM modes, the
+thickness of silicon waveguide is set as 340 nm in accordance
+with present standard SOI product, and the etching depth is still
+50 nm. Like previous works, the waveguide bend in this work is
+not a standard circular bends, and its effective radius is deﬁned
+as the radius of a 90° circular-bend in the square area occupied
+by the 90° superellipse-bend [18], [21].
+In this work, we select the communication wavelength of
+1550 nm as the operation wavelength and then determine the
+width of waveguide Wco by calculating the dispersion curves
+of effective refractive index of different modes with respect to
+the waveguide-width. Effective refractive indices of the guiding
+modes are obtained through numerical simulations, where the
+cross-section of waveguides with different height and width is
+analyzed with the mode analysis module of COMSOL Multi-
+physics. It is worth mentioning that when the upper and lower
+cladding materials are different, the refractive index asymmetry
+can cause mode hybridization under some core widths where
+the effective refractive index of the TE and TM modes are
+the same, resulting in the inability to distinguish TE from TM
+polarization at speciﬁc locations [23]. As shown in Fig. 2(a)
+and its inset, taking the 220 nm thickness silicon layer as an
+example, at waveguide core width around 650 nm, TE1 and TM0
+modes are mixed and difﬁcult to distinguish. Therefore, to avoid
+possible crosstalk between TE and TM modes, a rigorous mode
+analysis and avoidance of mode hybridization regions should be
+performed before selecting the waveguide width. As shown in
+Fig. 2(b) and (c), with the thickness of waveguide as 220 nm,
+a waveguide with width of 1500 nm and 2000 nm supports the
+four modes (TE0-TE3) and ﬁve modes (TE0-TE4), respectively.
+With the thickness of waveguide as 340 nm, a waveguide with
+width of 1400 nm supports in total eight modes (TE0-TE3 and
+TM0-TM3). These widths will be adapted for device design and
+optimization in the remaining of this work.
+After determining the width of waveguide, the parameters
+related to the waveguide bend are optimized using an intelligent
+reverse design algorithm that combines AGA and FEM. For the
+design of multimode waveguide bends, the objective function is
+obviously nonlinear, which is not subject to continuously differ-
+entiable condition and has multiple local optimal solutions. The
+adaptive genetic algorithm, as a heuristic evolutionary algorithm
+that does not rely on additional information in the search space,
+is well suited for this kind of complex optimization problems.
+AGA uses only the ﬁgure-of-merit (FOM) function to evaluate
+individuals and performs genetic operations based on the indi-
+viduals. The mathematical equation expression and details of
+the FOM function are shown in Appendix C. Meanwhile, with
+the help of ﬁnite element analysis, the electromagnetic response
+of arbitrary structures can be accurately calculated. Therefore,
+5252
+JOURNAL OF LIGHTWAVE TECHNOLOGY, VOL. 42, NO. 15, AUGUST 1, 2024
+Fig. 2.
+Dispersion curves of effective refractive index with different width of
+waveguide at 1550 nm, where different colors and styles of curves represent
+different modes. (a) Mode analysis with the waveguide-thickness of 220 nm.
+As an example, around the waveguide-width of 650 nm (dashed purple ellipse),
+the effective refractive indices of TE1 and TM0 mode are close, and mode
+hybridization occurs, making it difﬁcult to distinguish (as shown in the inset).
+(b) With the thickness of 220 nm and width of 1500/2000 nm, the waveguide
+can well support four (TE0-TE3)/ﬁve (TE0-TE4) modes, respectively. (c) With
+the thickness of 340 nm and width of 1400 nm, the waveguide can well support
+four TE (TE0-TE3) plus four TM (TM0-TM3) modes.
+the AGA-FEM combined design method can break the limita-
+tions of traditional design methods and obtain high-performance
+multimode waveguide bend designs. Given the initial structure
+and optimization parameters, the optimization process can be
+roughly divided into the following steps: ﬁrst, randomly gen-
+erate the initial population and binary encode the optimization
+parameters; second, calculate the ﬁtness value of each individual
+in the population and select the best individuals according to the
+results; then, carry out the crossover and mutation operations
+to generate a new offspring population; ﬁnally, cycle the above
+steps until the superior individuals are obtained or the preset
+cutoff conditions are reached. Process diagram of the intelligent
+optimization algorithm can be found in Fig. D1 of Appendix D.
+Previously, we have successfully used the optimization algo-
+rithm to design high-performance ultra-compact on-chip mode
+converters [19].
+In this work, to obtain high-performance and ultracompact
+multimode waveguide bends, two groups of parameters need
+to be optimized. One is the parameters n and dn related to the
+shape of superellipse curve, which are parametrically encoded
+and converted into binary chromosomes. The other is the etching
+state of the nanoslots, which is set to “1”/“0” if the slot is/is
+not etched and constitutes a set of binary chromosomes as
+well. A combination of the two sets of chromosomes gives
+one chromosome that represents one speciﬁc individual, and
+the AGA algorithm applies generic operations to these indi-
+viduals, such as crossover, mutation and variation, to ﬁnd the
+ﬁnal and the best individual. In terms of computational cost,
+the number of supported modes affects the time required for
+a single simulation, the total number of simulations and the
+overall computational time. To save computational resources
+and optimization time, we follow the method of effective re-
+fractive index introduced in reference [24], [25] and construct
+two-dimensional (2D) multimode waveguide bend models that
+are equivalent to the three-dimensional (3D) ones. The effec-
+tive refractive index method is widely used in the design of
+nanophotonic devices [26], [27], [28], [29], [30], [31]. It should
+be noted that out-of-plane losses (less signiﬁcant) is not included
+in 2D models, which should be considered especially when
+comparing simulated device performances with experimental
+results. However, the simulation results are generally in good
+agreement with experimental results, validating its feasibility.
+In order to increase the credibility, we supplemented some
+of the 3D simulations using the ﬁnite difference time domain
+(FDTD) method. The simulation results with related discussion
+are shown in Appendix E. As an example, for a multimode
+waveguide bend supporting four TE modes, using a personal
+computer with four Intel Core TM i7-4790 (3.60 GHz) CPU and
+16 GB of random-access storage (RAM), the time required for
+a single simulation is roughly 25 s. On average, it takes roughly
+30 hours (about 5000 simulations) to obtain a device design that
+meets our requirements.
+III. RESULTS AND DISCUSSION
+Through literature survey, we found that the highest order of
+TE-polarized mode supported by multimode waveguide bend is
+TE3 inmost of reportedworks[7], [9], [10], [12], [13], [14], [15],
+[16], [17], [18], which means the number of supported modes is
+4. However, the communication capacity of MDM systems and
+photonic integrated systems is closely related to the number of
+modes supported by multimode bending waveguides. For this
+reason, we try to break this upper limit by using curve shape
+optimization and mode ﬁeld modulation of nanostructures. We
+notonlychoseatransitioncurve(acurveofcontinuouslyvarying
+curvature connecting a straight line to a circular curve or a
+DOU et al.: ULTRA-SHARP MULTIMODE WAVEGUIDE BENDS BASED ON SUPERELLIPSE CURVES AND SHALLOWLY ETCHED NANOSLOTS
+5253
+Fig. 3.
+(a)–(d) Simulated distribution of time-averaged energy ﬂow (|−→
+S |) for multimode waveguide bend with inputs of TE0-TE3 ((a) TE0, (b) TE1, (c) TE2 and
+(d) TE3), respectively. Mode mismatch and mode ﬁeld distortion caused by the bend are well eliminated, and the energy ﬂow is quite pure under different input.
+All sub-images share the same color bar and scale bar on the right. (e)–(h) The transmission spectra of the multimode waveguide bend with the input TE0-TE3
+((e) TE0, (f) TE1, (g) TE2 and (h) TE3), respectively, showing nice broadband operation performance.
+circular curve to a circular curve) that has never been used in this
+type of work, the superellipse curve, but also used the intelligent
+algorithmic design method to further improve design efﬁciency
+and raise the upper bound of device performance.
+Initially, to validate algorithm design capabilities, we ﬁrst
+designed a multimode waveguide bend with a top-silicon thick-
+ness of 220 nm that supports transmission of four TE modes
+(TE0-TE3). Based on the dispersion curve, the width of the
+multimode waveguide bend was selected to be 1500 nm. After
+the algorithm optimization procedure is ﬁnished, the coefﬁcient
+n of the superellipse curve constituting the curved waveguide is
+2.375, and the coefﬁcient gradient dn is 0. According to the divi-
+sion method described in Section 2, from the inside to the outside
+of the waveguide bend, the etching situation represented by
+binary code (chromosome) is 011100100011001 (0 represents
+notetched,and1representsetched).Attheoperationwavelength
+of 1550 nm, the simulated time-averaged energy ﬂow (|−→
+S |) of
+the multimode waveguide bend with inputs TE0-TE3 are shown
+in Fig. 3(a)–(d), respectively. It is obvious that the multimode
+waveguide bend can well support transmission of the four
+modes. The mode mismatch and mode ﬁeld distortion caused
+by the bend are eliminated, and the energy ﬂow is quite pure.
+The EL and CT of the multimode waveguide bend are deﬁned
+as:
+EL = −10log10
+Ptarget
+Pinput
+,
+CT = max
+
+10log10
+Pother
+Ptarget
+
+(2)
+The EL is 0.013 dB, 0.062 dB, 0.168 dB, and 0.4 dB for
+the four guiding modes TE0-TE3, and the CT is −25.045 dB,
+−26.383 dB, −26.86 dB, and −24.704 dB, respectively. In
+addition, the multimode waveguide bend has a bending radius
+of only 3.1 µm, i.e., twice the wavelength, which can be called
+an ultra-sharp multimode waveguide bend. In order to verify the
+broadband performance of the device, transmission spectra in
+the 100 nm wavelength range around the central wavelength of
+1550 nm were calculated by parametric scanning while keep-
+ing the structure of the device unchanged, and the results are
+shown in Fig. 3(e)–(h). The device indicates good broadband
+performance with EL below 0.043 dB, 0.073 dB, 0.232 dB
+and 1.074 dB for inputs TE0-TE3 and CT below −21.537 dB,
+−21.548 dB, −24.93 dB and −23.705 dB, respectively. Within
+the 100-nanometer range around the central wavelength, the
+variation of the device performance is generally small, demon-
+strating excellent broadband operation performance.
+Next, we try to take advantage of the algorithm to extend
+the highest order of TE mode that can be supported by the
+multimode waveguide bend to TE4.With the help of algorithmic
+optimization, we successfully designed a multimode waveguide
+bend supporting ﬁve TE modes. In this case, the width of the
+waveguide is 2000 nm. The coefﬁcient n of the superellipse
+curve constituting the curved waveguide is 1.875, and the coef-
+ﬁcient gradient dn is 0.013. The multimode waveguide bend has
+a proﬁle with non-equal width and reaches its widest width at
+the center of the waveguide bend. The etching situation repre-
+sented by binary code is 01111100010001101101 (0 represents
+not etched, and 1 represents etched). Simulated time-averaged
+energy ﬂow (|−→
+S |) of the multimode waveguide bend supporting
+ﬁve modes (TE0-TE4) are shown in Fig. 4(a)–(e). The EL is
+0.034 dB, 0.07 dB, 0.051 dB, 0.173 dB and 0.321 dB, and the
+CT is −19.188 dB, −19.181 dB, −22.04 dB, −21.124 dB and
+−21 dB for different mode, respectively. Similarly, the trans-
+mission spectra of the multimode waveguide bend in the 100 nm
+wavelength range around the central wavelength are shown in
+Fig. 4(f)–(j). The EL is lower than 0.101 dB, 0.184 dB, 0.084 dB,
+0.194 dB and 0.561 dB for inputs TE0-TE4, and the CT is lower
+than −16.153 dB, −16.203 dB, −21.54 dB, −18.741 dB and
+−18.97 dB, respectively. With increasing number of supported
+modes and width of waveguide, the radius of the multimode
+waveguide bend increases to 3.55 µm accordingly. However, the
+5254
+JOURNAL OF LIGHTWAVE TECHNOLOGY, VOL. 42, NO. 15, AUGUST 1, 2024
+Fig. 4.
+(a)-(e) Simulated distribution of time-averaged energy ﬂow (|−→
+S |) for multimode waveguide bend with inputs of TE0-TE4 ((a) TE0, (b) TE1, (c) TE2, (d)
+TE3 and (e) TE4), respectively. Mode mismatch and mode ﬁeld distortion caused by the bend are well eliminated, and the energy ﬂow is quite pure under different
+input. All sub-images share the same color bar and scale bar on the right. (f)-(j) The transmission spectra of the multimode waveguide bend with the input TE0-TE4
+((f) TE0, (g) TE1, (h) TE2, (i) TE3 and (j) TE4), respectively, showing nice broadband operation performance.
+radius of the waveguide bend in this work is still much smaller
+than that in the very few current works supporting 5 TE modes,
+where the effective radius of the multimode waveguide bend is
+220 µm [11]. Thus, our device can still be called an ultra-sharp
+multimode waveguide bend.
+One of the most straightforward ways to increase the number
+of modes supported by a multimode bending waveguide is to
+increase the width of the waveguide. However, an increase in the
+waveguide width inevitably leads to an increase in device size.
+At the same time, the increase in the number of co-polarized
+modes also leads to more severe intermodal crosstalk. Then,
+instead of increasing the width of the waveguide, increasing
+its thickness to take advantage of polarization as a degree of
+freedom would be a possible solution. In the following, we
+consider a waveguide that supports simultaneously both TE and
+TM polarizations. One just needs to moderately increase the
+thickness of the silicon waveguide, so that the etched waveguide
+can still well support TM polarized modes. This approach not
+only doubles the number of modes supported by the waveguide
+without signiﬁcant change in the waveguide width, or device
+size, but also reduces intermodal crosstalk by the physical
+property of mutual orthogonality between modes of different
+polarizations.
+Thanks to the optimization algorithms introduced previously,
+we have obtained some successful designs. Under the operation
+wavelength of 1550 nm, when the thickness and width of the sili-
+conwaveguideis340nmand1400nm,respectively,adevicethat
+supports both TE0-TE3 and TM0-TM3 modes is obtained and
+demonstrated through numerical simulations. The coefﬁcient n
+of the superellipse curve constituting the curved waveguide is
+2.375, and the coefﬁcient gradient dn is 0. The bending radius of
+thewaveguideisonly3.25µm.Theetchingsituationrepresented
+by binary code is 01000000011000 (0 represents not etched,
+and 1 represents etched). Simulated time-averaged energy ﬂow
+(|−→
+S |) of the multimode waveguide bend with the inputs TE0-
+TE3 are shown in Fig. 5(a)–(d). It can be seen the waveguide
+demonstrates highly transmissive guiding of the four TE modes.
+The corresponding EL is 0.256 dB, 0.222 dB, 0.193 dB and
+0.375 dB, and CT is −14.647 dB, −14.641 dB, −15.973 dB
+and −20.506 dB for inputs TE0-TE3, respectively. The trans-
+mission spectra of the multimode waveguide bend in the 100 nm
+wavelength range around the central wavelength are shown
+in Fig. 5(e)–(h). The EL is lower than 0.298 dB, 0.254 dB,
+0.194 dB and 0.396 dB for inputs TE0-TE3, and CT is lower
+than −13.859 dB, −13.848 dB, −15.621 dB and −20.191 dB,
+respectively. Compared to the previously designed multimode
+waveguide bends that support only TE modes with 220 nm
+waveguide thickness, the EL and CT has slightly increased, but
+the broadband performance is better and wavelength-insensitive,
+represented by the relatively ﬂat EL and CT curves in Fig. 5(e)–
+(h). Possible reason for this situation is that the algorithm is
+conﬁgured to consider both TE and TM polarizations in this
+speciﬁccase,andbothpolarizationshavethesameweightduring
+optimization procedure, so that the transmission performance of
+TE polarization cannot reach the optimum.
+While keeping the device structure unchanged, i.e., the trans-
+mission of both TE and TM polarization is based on the same
+device, simulated time-averaged energy ﬂow (|−→
+S |) of the mul-
+timode waveguide bend for TM0-TM3 inputs are shown in
+Fig. 6(a)–(d). The device realizes the transmission of TM modes
+and effectively reduces the mode distortion. The EL is 0.167 dB,
+0.185 dB, 0.136 dB, and 0.341 dB, and CT is −17.341 dB,
+−17.069 dB, −15.994 dB, and −16.094 dB, respectively. Trans-
+missionspectraofthemultimodewaveguidebendforthe100nm
+wavelength range are shown in Fig. 6(e)–(h). The EL is lower
+than 0.28 dB, 0.266 dB, 0.269 dB, and 0.458 dB, and CT is lower
+than −14.547 dB, −14.638 dB, −12.936 dB and −13.114 dB
+for inputs TM0-TM3, respectively. When the input mode is TM
+polarized, the broadband performance of the device is poorer
+compared to that of TE mode input, but it is still in the accept-
+able range, especially near the central operation wavelength.
+Combining Fig. 5 and Fig. 6, it is evident that the multimode
+waveguide bend can support in total eight modes, including
+TE0-TE3 and TM0-TM3. Although the crosstalk is higher than
+DOU et al.: ULTRA-SHARP MULTIMODE WAVEGUIDE BENDS BASED ON SUPERELLIPSE CURVES AND SHALLOWLY ETCHED NANOSLOTS
+5255
+Fig. 5.
+(a)–(d) Simulated distribution of time-averaged energy ﬂow (|−→
+S |) for multimode waveguide bend with inputs of (a) TE0, (b) TE1, (c) TE2 and (d) TE3,
+respectively. The waveguide bend demonstrates highly transmissive guiding of the four TE modes. All subplots share the same color bar and scale bar on the right.
+(e)-(h) Transmission spectra of the multimode bend waveguide in a 100 nm wavelength range around 1550 nm for (e) TE0, (f) TE1, (g) TE2 and (h) TE3 mode,
+respectively.
+Fig. 6.
+(a)–(d) Simulated distribution of time-averaged energy ﬂow (|−→
+S |) for multimode waveguide bend with inputs of (a) TM0, (b) TM1, (c) TM2 and (d)
+TM3, respectively. The waveguide bend demonstrates highly transmissive guiding of the four TM modes. All subplots share the same color bar and scale bar on
+the right. (e)–(h) Transmission spectra of the multimode bend waveguide in a 100 nm wavelength range around 1550 nm for (e) TM0, (f) TM1, (g) TM2 and (h)
+TM3 mode, respectively.
+that of the previous two multimode waveguide bends, this device
+is still capable of accomplishing the function of multimode
+transmission as shown in Fig. 5(a)–(d) and Fig. 6(a)–(d). There
+are clear demarcations between the energy ﬂows, proving that
+the mode ﬁeld distortion does not affect the shape of the mode
+spot at the output.
+Finally, as shown in Table I, compared with other reported
+multimode waveguide bends, the multimode waveguide bend
+designed in this work holds advantages in terms of number of
+supported modes and device size. Especially in terms of device
+size, the bending radius of our multimode waveguide bend is
+only 1/2 or even 1/3 of those in current works, which is of great
+signiﬁcance for the realization and application of high-density
+mode multiplexing technology and large-scale photonic inte-
+gration. In addition, the multimode waveguide bends proposed
+in this work have a simple structure and can be prepared with
+only twice of lithography and etching. Meanwhile, it is once
+again veriﬁed that our intelligent inverse design algorithm can
+enhance the device performance and is widely applicable for
+photonic device design.
+5256
+JOURNAL OF LIGHTWAVE TECHNOLOGY, VOL. 42, NO. 15, AUGUST 1, 2024
+TABLE I
+COMPARISON OF PERFORMANCE OF MULTIMODE WAVEGUIDE BENDS (ALL DEVICES ARE SIMULATION RESULTS)
+IV. CONCLUSION
+In this work, through combining the curve-shape optimiza-
+tion and light ﬁeld modulation by nanostructures, with the
+help of AGA-FEM combined intelligent inverse design algo-
+rithm, we have designed and numerically demonstrated a kind
+of multimode waveguide bends based on superellipse curves
+and shallowly-etched nanoslots. Designed devices can achieve
+highly efﬁcient transmission of up to 5 TE modes (TE0-TE4) and
+in total 8 modes of TE/TM polarization (TE0-TE3/TM0-TM3)
+with low EL and low CT. Moreover, all devices show excellent
+broadband performance within the 100-nm wavelength range
+around the central operation wavelength of 1550 nm. All the
+designed devices are based on main-stream SOI technology
+and are obtainable with current nanofabrication technology.
+In addition, the ultra-small bending radius of the multimode
+waveguide bends indicates that it allows high integration density,
+which is of great signiﬁcance for the application of MDM
+technology in photonic integrated chips and the realization of
+large-scale photonic integration, holding application potential
+in the ﬁelds of optical communication and on-chip optical
+computation. Finally, this work further validates the design
+capability and good applicability of our previously proposed
+intelligent inverse design algorithm, which provides another
+way for the efﬁcient design of various on-chip nanophotonic
+devices.
+DOU et al.: ULTRA-SHARP MULTIMODE WAVEGUIDE BENDS BASED ON SUPERELLIPSE CURVES AND SHALLOWLY ETCHED NANOSLOTS
+5257
+Fig. 7.
+(a)–(d) Simulated distribution of time-averaged energy ﬂow (|−→
+S |) for multimode waveguide bend with inputs of TE0-TE3 ((a) TE0, (b) TE1, (c) TE2 and
+(d) TE3), respectively. Mode mismatch and mode ﬁeld distortion caused by the bend are well eliminated, and the energy ﬂow is quite pure under different input.
+All sub-images share the same color bar and scale bar on the right. (e)–(h) The transmission spectra of the multimode waveguide bend with the input TE0-TE3
+((e) TE0, (f) TE1, (g) TE2 and (h) TE3), respectively, showing nice broadband operation performance.
+APPENDIX A
+MULTIMODE WAVEGUIDE BEND WITH SILICA UPPER
+CLADDING
+With the modiﬁcation of the cladding, the effective refractive
+index difference becomes smaller, the waveguide becomes less
+capable of constraining the optical ﬁeld, and the crosstalk and
+excess loss increases. Therefore, we increase the waveguide
+width and bending radius of the waveguide accordingly. The
+multimode waveguide bend has a bending radius of 4.15 µm
+and the waveguide width is 1700 nm. Here we consider the mul-
+timode waveguide bend supporting 4-TE modes as an example,
+and the results are shown in Fig. 7. The coefﬁcient n of the su-
+perellipsecurveconstitutingthecurvedwaveguideis 1.5, andthe
+coefﬁcient gradient dn is 0.038. From the inside to the outside of
+the waveguide bend, the etching situation represented by binary
+code (chromosome) is 1101000000 0101010 (0 represents not
+etched, and 1 represents etched). The EL is 0.06 dB, 0.13 dB,
+0.25 dB, and 0.41 dB for the four guiding modes TE0-TE3, and
+the CT is −17.77 dB, −17.83 dB, −18.58 dB, and −18.61 dB
+at the central wavelength of 1550 nm, respectively. The device
+indicates good broadband performance with EL below 0.1 dB,
+0.15 dB, 0.29 dB and 0.68 dB for inputs TE0-TE3 and CT
+below −16.08 dB, −16.1 dB, −18.61 dB and −18.39 dB,
+respectively.
+Combined with the tables in the manuscript, the loss and
+crosstalk are increased but are still acceptable. Although the
+device size has increased compared to the case using air
+cladding (from 3.1 µm to 4.15 µm), it is still smaller than
+other works that also use full silica cladding (5.6 µm to
+10 µm). In the case of using the same air cladding, our
+device size is also smaller (3.1 µm this work/3.9 µm in
+Ref. [7]), which is sufﬁcient to demonstrate the advantages
+and effectiveness of the design algorithm introduced in this
+work.
+APPENDIX B
+EFFECT OF FEATURE SIZE ON DEVICE PERFORMANCE
+Current nanofabrication processes such as EBL support fea-
+ture sizes smaller than 100 nm, e.g., 50 nm. In order to verify
+the effect of feature size on device performance, we obtained
+a new device using the optimization algorithm with a feature
+size of 50 nm for a multimode waveguide bend supporting 4
+TE modes, and the results are shown in Fig. 8. All parameters
+remain unchanged except for the feature size compared to the
+device in the main-text. The coefﬁcient n of the superellipse
+curve constituting the curved waveguide is 2.375, and the coef-
+ﬁcient gradient dn is 0. From the inside to the outside of the
+waveguide bend, the etching situation represented by binary
+code (chromosome) is 101111011000001000101010101011 (0
+represents not etched, and 1 represents etched). The EL is
+0.01 dB, 0.06 dB, 0.17 dB, and 0.42 dB for the four guiding
+modes TE0-TE3, and the CT is −28.76 dB, −22 dB, −22.31 dB,
+and −24.87 dB at the central wavelength of 1550 nm, respec-
+tively. The device indicates good broadband performance with
+EL below 0.018 dB, 0.07 dB, 0.18 dB and 0.63 dB for inputs
+TE0-TE3 and CT below −27.17 dB, −21.94 dB, −22.31 dB and
+−24.3 dB, respectively. It can be noticed that the performance
+of the device shows a small improvement at the central wave-
+length and a more pronounced improvement in the broadband
+performance. We believe this is due to the ﬁner manipulation
+of the light ﬁeld that can be achieved with smaller feature
+size.
+In summary, the reduction of minimum feature size could
+give better results. It is worth mentioning that feature size
+reduction brings a signiﬁcant increase in process difﬁculty and
+cost while improving device performance. In practical appli-
+cations, it is necessary to comprehensively consider the in-
+crease of fabrication difﬁculty, cost and the improvement of
+performance.
+5258
+JOURNAL OF LIGHTWAVE TECHNOLOGY, VOL. 42, NO. 15, AUGUST 1, 2024
+Fig. 8.
+(a)–(d) Simulated distribution of time-averaged energy ﬂow (|−→
+S |) for multimode waveguide bend with inputs of TE0-TE3 ((a) TE0, (b) TE1, (c) TE2 and
+(d) TE3), respectively. Mode mismatch and mode ﬁeld distortion caused by the bend are well eliminated, and the energy ﬂow is quite pure under different input.
+All sub-images share the same color bar and scale bar on the right. (e)–(h) The transmission spectra of the multimode waveguide bend with the input TE0-TE3
+((e) TE0, (f) TE1, (g) TE2 and (h) TE3), respectively, showing nice broadband operation performance.
+Fig. 9.
+The process diagram of the intelligent optimization algorithm.
+APPENDIX C
+In this work, the algorithm we use is adaptive genetic
+algorithm (AGA), so the ﬁgure-of-merit (FOM) function is
+deﬁned related with the crosstalk and excess loss with different
+weights. As an example, the FOM of a multimode waveguide
+bend for 4-TE mode is deﬁned by the following equation:
+FOM = 1 −[(1−w1) n−1
+i
+(1−Li)+w1
+n−1
+i
+(Ci)]
+(n−1)
+−w2[w1Cn +
+(1 −w1)(1 −Ln)] Here, n represents the number of modes
+supported by the device, Li and Ci represent the excess loss and
+crosstalk of the i-th mode, and Ln and Cn represent the excess
+loss and crosstalk of the highest-order mode, respectively. In
+addition, w1 is an adaptive weighting factor, related to the
+tradeoff between loss and crosstalk, with values between 0
+and 1, which is regulated by the data feedback during the
+optimization process. It is generally small initially to allow the
+device to obtain the largest possible transmittance in the early
+stage of optimization, and to ensure that the device does not fall
+into the optimization trap of having a very small crosstalk but
+also a low transmittance. When in the later stage of optimization,
+the transmittance of the devices are all at a large value, then
+w1 is adjusted upward for further optimization of crosstalk.
+w2 is related to the trade-off between the highest-order mode
+and the rest of the modes and takes a value between 1 and 1.5.
+Because the highest-order mode is usually the one with the
+worst constraints and the most severe mode-ﬁeld mismatch,
+appropriately adjusting the weight of the highest-order mode
+in the early stage is conducive to improving the optimization
+efﬁciency of the device. When the optimization enters the
+middle and late stages, w2 is usually set to 1 to achieve
+equilibrium among all modes. The higher value of the FOM
+(0≤FOM≤1) corresponds to a device with better performance,
+including better transmission efﬁciency and lower crosstalk.
+APPENDIX D
+THE INTELLIGENT OPTIMIZATION ALGORITHM
+We present an inverse design method combining adaptive
+genetic algorithm (AGA) and ﬁnite element method (FEM) sim-
+ulation that designs and optimizes multimode waveguide bends
+DOU et al.: ULTRA-SHARP MULTIMODE WAVEGUIDE BENDS BASED ON SUPERELLIPSE CURVES AND SHALLOWLY ETCHED NANOSLOTS
+5259
+Fig. 10.
+(a)–(d) Simulated distribution of time-averaged energy ﬂow (|−→
+S |) for multimode waveguide bend with inputs of TE0-TE3 ((a) TE0, (b) TE1, (c) TE2
+and (d) TE3), respectively, obtained from a 3D FDTD simulation. Mode mismatch and mode ﬁeld distortion caused by the bend are well eliminated, and the energy
+ﬂow is quite pure under different input. All sub-images share the same color bar and scale bar on the right.
+in an efﬁcient and intelligent way. The process diagram of the
+intelligent optimization algorithm is given in Fig. 9. Given the
+initial structure and optimization parameters, the optimization
+process can be roughly divided into the following steps. First,
+randomly generate the initial population and binary encode the
+optimization parameters. In this work, the coefﬁcient n and
+gradient dn, which determines the shape of the superellipse
+curve, are parameterized and combined with the binary code,
+which represent the etching status of nanoslots, to form a chro-
+mosome representing an individual device. Second, calculate
+the ﬁtness value of each individual in the population and select
+the best individuals according to the results. The ﬁtness func-
+tion in this work consists of transmittance and crosstalk with
+adaptive weights that change with the iterative situation. Then,
+carry out crossover and mutation operations among the selected
+individuals to generate a new offspring population. Finally, cycle
+the above steps until the optimal individuals are obtained or the
+preset cutoff conditions are reached.
+In general, there are two kinds of termination conditions
+for genetic algorithms. One is to set the maximum number of
+iterations, but the results may not be optimal when maximal
+iterations are reached. The other is to set a termination discrimi-
+nant condition based on the differences of ﬁtness values among
+generations. To ensure a good balance between optimization
+efﬁciency, time and computation power cost, considering the
+hardware of the computer we use, we set the maximum number
+of iterations as 90 (usually not reached), and when ﬁtness of
+the optimal individual of current generation is improved by less
+than 1% compared to that of the optimal individual ten genera-
+tions ago, optimization iteration is considered as converged and
+stopped.
+APPENDIX E
+3D FDTD SIMULATION AND 2D EQUIVALENT ANALYSIS
+The computation time consumed by 3D models is much
+longer than that of 2D models, especially when using the Finite
+Element Method (FEM). Taking the multimode curved wave-
+guide supporting 4 TE modes in the main-text as an example,
+we ﬁrst built a 3D FEM model (COMSOL) and found the model
+extremely demanding on computational resources. Therefore, in
+order to improve the credibility, we switched the Finite Differ-
+ence Time Domain (FDTD) method to perform 3D simulations,
+which is also widely used by the photonics community. At the
+operation wavelength of 1550 nm, the simulated time-averaged
+energy ﬂow (|−→
+S |) of the multimode waveguide bend with inputs
+TE0-TE3 are shown in Fig. 10(a)–(d). The EL is 0.085 dB,
+0.115 dB, 0.29 dB, and 0.504 dB for the four guiding modes
+TE0-TE3, and the CT is −28.247 dB, −24.681 dB, −22.935 dB,
+and −19.354 dB, respectively.
+There are some differences between the data from the 2D
+modelandthe3Dmodel,andwebelievethatthedeviationscome
+from several main sources. First, there are inevitably differences
+between 3D models and 2D equivalence, but we believe that the
+differences in this area are within acceptable limits. To save
+computational resources and optimization time, we follow the
+method of effective refractive index introduced in Ref. [24], [25]
+and construct two-dimensional (2D) multimode waveguide bend
+models that are equivalent to the three-dimensional (3D) ones.
+Second, the difference comes from the two different electromag-
+netic ﬁeld solving methods themselves, FEM and FDTD, but this
+difference should also be subtle. Finally, there are the differences
+brought about by the differences between the two software,
+includinggeometricmodeling,monitors,mesh,post-processing,
+and so on. Overall, we believe that the differences introduced
+by 2D equivalence are within acceptable limits and do not affect
+the optimization process itself.
+The effective refractive index method is widely used in the
+design of nanophotonic devices, such as in Ref. [26], [27], [28],
+[29], [30], [31]. Simulation results are in general agreement
+with experimental results, but experimental results usually have
+greater losses. We believe that this is due to the neglection of out-
+of-plane losses in the 2D equivalence, plus some losses brought
+by fabrication errors. For this work, the thickness of the silicon
+waveguide is 220 nm or 340 nm, and the refractive index of
+silicon (n = 3.47) is large enough to provide sufﬁcient refractive
+index contrast to the air (n = 1) cladding, which provides a good
+constraint for the light ﬁeld. Therefore, we believe that there can
+be some out-of-plane losses when conducting experiments, but
+the out-of-plane losses should not be too severe to make the
+experimental results totally inconsistent with the simulations.
+REFERENCES
+[1] C. Li et al., “Subwavelength silicon photonics for on-chip mode-
+manipulation,” PhotoniX, vol. 2, no. 1, 2021, Art. no. 11.
+[2] C. Li, D. Liu, and D. Dai, “Multimode silicon photonics,” Nanophotonics,
+vol. 8, no. 2, pp. 227–247, 2018.
+5260
+JOURNAL OF LIGHTWAVE TECHNOLOGY, VOL. 42, NO. 15, AUGUST 1, 2024
+[3] R.-J. Essiambre, G. Kramer, P. J. Winzer, G. J. Foschini, and B. Goebel,
+“Capacity limits of optical Fiber networks,” J. Lightw. Technol., vol. 28,
+no. 4, pp. 662–701, Feb. 2010.
+[4] A. Liu et al., “Wavelength division multiplexing based photonic integrated
+circuits on Silicon-on-insulator platform,” IEEE J. Sel. Topics Quantum
+Electron., vol. 16, no. 1, pp. 23–32, Jan./Feb. 2010.
+[5] C. R. Doerr and T. F. Taunay, “Silicon photonics core-, wavelength-, and
+polarization-diversity receiver,”IEEE Photon.Technol.Lett.,vol.23,no.9,
+pp. 597–599, May 2011.
+[6] D. J. Richardson, J. M. Fini, and L. E. Nelson, “Space-division multiplex-
+ing in optical ﬁbres,” Nature Photon., vol. 7, no. 5, pp. 354–362, 2013.
+[7] Y. Liu et al., “Arbitrarily routed mode-division multiplexed photonic
+circuits for dense integration,” Nature Commun., vol. 10, no. 1, Jul. 2019,
+Art. no. 3263.
+[8] D. Dai, “Multimode optical waveguide enabling microbends with low
+inter-mode crosstalk for mode-multiplexed optical interconnects,” Opt.
+Exp., vol. 22, no. 22, pp. 27524–27534, Nov. 2014.
+[9] L. H. Gabrielli, D. Liu, S. G. Johnson, and M. Lipson, “On-chip transfor-
+mation optics for multimode waveguide bends,” Nature Commun., vol. 3,
+2012, Art. no. 1217.
+[10] S. Sun et al., “Inverse design of ultra-compact multimode waveguide bends
+based on the free-form curves,” Laser Photon. Rev., vol. 15, no. 9, 2021,
+Art. no. 2100162.
+[11] S. Sun et al., “Design of the ultra-compact silicon multimode waveguide
+bends with arbitrary width and radius based on the back propagation neural
+network,” Opt. Laser Technol., vol. 164, 2023, Art. no. 109490.
+[12] S. Li et al., “Compact and broadband multimode waveguide bend by
+shape-optimizing with transformation optics,” Photon. Res., vol. 8, no. 12,
+pp. 1843–1849, 2020.
+[13] S. Sun et al., “Ultra-sharp silicon multimode waveguide bends based on
+double free-form curves,” Photon. Res., vol. 10, no. 6, pp. 1484–1490,
+2022.
+[14] C. Sun, Y. Yu, G. Chen, and X. Zhang, “Ultra-compact bent multimode
+silicon waveguide with ultralow inter-mode crosstalk,” Opt. Lett., vol. 42,
+no. 15, pp. 3004–3007, Aug. 2017.
+[15] H. Xu and Y. Shi, “Ultra-sharp multi-mode waveguide bending assisted
+with metamaterial-based mode converters,” Laser Photon. Rev., vol. 12,
+no. 3, 2018, Art. no. 1700240.
+[16] S. Gao, H. Wang, X. Yi, and C. Qiu, “Ultra-compact multimode wave-
+guide bend with shallowly etched grooves,” Opt Exp., vol. 29, no. 23,
+pp. 38683–38690, Nov. 2021.
+[17] H. Wu et al., “Ultra-sharp multimode waveguide bends with subwave-
+lengthgratings,”LaserPhoton.Rev.,vol.13,no.2,2019,,Art.no.1800119.
+[18] Y. Wang and D. Dai, “Ultra-sharp multimode waveguide bends with
+dual polarizations,” J. Lightw. Technol., vol. 38, no. 15, pp. 3994–3999,
+Aug. 2020.
+[19] T. Dou et al., “Ultra-compact and ultra-broadband arbitrary-order silicon
+photonic multi-mode converter designed by an intelligent algorithm,” Opt.
+Exp., vol. 31, no. 6, pp. 9481–9495, 2023.
+[20] J.Gielis,“Lamécurvesandsurfaces,”inTheGeometricalBeautyofPlants,
+J. Gielis Ed. Paris, France: Atlantis Press, 2017, pp. 43–55.
+[21] X. Jiang, H. Wu, and D. Dai, “Low-loss and low-crosstalk multimode
+waveguide bend on silicon,” Opt. Exp., vol. 26, no. 13, pp. 17680–17689,
+2018.
+[22] J. H. Song, T. D. Kongnyuy, P. De Heyn, S. Lardenois, R. Jansen, and X.
+Rottenberg, “Low-loss waveguide bends by advanced shape for photonic
+integrated circuits,” J. Lightw. Technol., vol. 38, no. 12, pp. 3273–3279,
+Jun. 2020.
+[23] Daoxin Dai and John E. Bowers, “Novel concept for ultracompact po-
+larization splitter-rotator based on silicon nanowires,” Opt. Exp., vol. 19,
+pp. 10940–10949, 2011.
+[24] G. B. Hocker and W. K. Burns, “Mode dispersion in diffused channel
+waveguides by the effective index method,” Appl. Opt., vol. 16, no. 1
+pp. 113–118, 1977.
+[25] J. Buus, “The effective index method and its application to semiconduc-
+tor lasers,” IEEE J. Quantum Electron., vol. 18, no. 7, pp. 1083–1089,
+Jul. 1982.
+[26] C. Lu et al., “Nanophotonic polarization routers based on an intelligent
+algorithm,” Adv. Opt. Mater., vol. 8, no. 10, 2020, Art. no. 1902018.
+[27] Z. Liu et al., “Integrated nanophotonic wavelength router based on an
+intelligent algorithm,” Optica, vol. 6, no. 10, pp. 1367–1373, 2019.
+[28] C. Lu, X. Hu, H. Yang, and Q. Gong, “Ultrawide-band unidirectional
+surface plasmon polariton launchers,” Adv. Opt. Mater., vol. 1, no. 11,
+pp. 792–797, 2013.
+[29] Noriyuki Yokouchi, Aaron J. Danner, and Kent D. Choquette, “Etching
+depth dependence of the effective refractive index in two dimensional
+photonic-crystal patterned vertical-cavity surface-emitting laser struc-
+tures,” Appl. Phys. Lett., vol. 82, no. 9, pp. 1344–1346, 2003.
+[30] S. Dwivedi et al., “Experimental extraction of effective refractive index
+and thermo-optic coefﬁcients of silicon-on-insulator waveguides using
+interferometers,” J. Lightw. Technol., vol. 33, no. 21, pp. 4471–4477,
+Nov. 2015.
+[31] C. Lu, Y. C. Liu, X. Hu, H. Yang, and Q. Gong, “Integrated ultracompact
+andbroadbandwavelengthdemultiplexerbasedonmulti-componentnano-
+cavities,” Sci. Rep., vol. 6, Jun. 2016, Art. no. 27428.
+Tonghui Dou received the B.S. degree from Jilin University, Jilin, China, in
+2019, and the M.S. degree from the Institute of Microelectronics, Chinese
+Academy of Sciences, Beijing, China, in 2023. He is currently working to-
+ward the Ph.D. degree in electronic science and technology with the Harbin
+Institute of Technology, Shenzhen, China. His research interests include optical
+communication, photonic integrated circuit, and intelligent algorithm design.
+Song Yue received the B.Sc. degree in physics from Peking University, Beijing,
+China, in 2007, and the Ph.D. degree in optics from the Institute of Modern
+Optics, Peking University, Beijing, in 2012. From 2013 to 2016, he was a
+Postdoctoral Researcher with the Max Planck Institute for Intelligent Systems,
+Stuttgart, Germany, with the support by a fellowship from Alexander von Hum-
+boldt Foundation. In 2017, he joined the Institute of Microelectronics, Chinese
+Academy of Sciences and is currently a Professor. He has authored or coauthored
+more than 35 papers on international peer-review journals and in the proceedings
+of international conferences and is an inventor or co-inventor of several Chinese
+patents. His research interests include plasmonics, metasurface/metamaterials,
+and intelligent nanophotonics. He is a member of Optica.
+Yu Hou received the Ph.D. degree in computer science and technology from the
+University of Bedfordshire, Luton, U.K., 2016. In 2016, he was an Associate
+Researcher with the Institute of microelectronics, Chinese Academy of Sciences.
+He has coauthored more than 30 scientiﬁc publications. His research interests
+include laser micro/nano processing technology and its applications.
+Ran Wang received the Ph.D. degree in optoelectronic engineering from Tianjin
+University, Tianjin, China, in 2015. From 2015 to 2018, he was a Postdoctoral
+Researcher with Peking University, Beijing, China. Since 2018, he has been
+an Associated Research Fellow with the Microelectronics Instruments and
+Equipments R&D Center, Institute of Microelectronics, Chinese Academy of
+Sciences, Beijing. His main research focuses on the second harmonic generation
+for contactless characterization of the interfaces of semiconductor device.
+Haiyan Shi received the Ph.D. degree in physics from Beihang University, Bei-
+jing, China, in 2020. From 2020 to 2022, she was a Postdoctoral Researcher with
+the Institute of Microelectronics, Chinese Academy of Sciences (IME, CAS),
+Beijing, China. She is currently a Research Associate of laser micromachining
+technology with IME, CAS. She has authored or coauthored 13 research papers
+and applied 38 patents. Her research interests include ablation mechanism for
+ultrafast laser, characterization of laser processing quality, surface modiﬁcation,
+and equipment development.
+Yuhang Li is currently a Postdoctoral and Special Research Assistant with the
+Institute of Microelectronics, Chinese Academy of Sciences, Beijing, China.
+His main research interests include fundamental and applied research on laser
+processing equipment and processes for advanced manufacturing applications.
+He has led one postdoctoral fellowship project funded by China Postdoctoral
+Science Foundation and one Young Scientist project funded by the National
+Natural Science Foundation of China. He has also participated in several key
+research projects funded by the National Natural Science Foundation of China.
+DOU et al.: ULTRA-SHARP MULTIMODE WAVEGUIDE BENDS BASED ON SUPERELLIPSE CURVES AND SHALLOWLY ETCHED NANOSLOTS
+5261
+Yanming Feng received the B.E. degree in opto-electric information science
+and engineering from East China Normal University, Shanghai, China, in 2022.
+He is currently working toward the M.S. degree in microelectronics and solid-
+state electronics with the School of Integrated Circuits, University of Chinese
+Academy of Sciences, Beijing, China. His research interests include micro-
+/nano-optics, metasurface/metamaterial, and intelligent algorithm design.
+Zichen Zhang received the B.Sc. degree in electronic science and technology
+and the M.Sc. degree in physical electronics from Southeast University, Nanjing,
+China, in 2005 and 2007, respectively, and the Ph.D. degree in optoelectronic
+technology from the University of Cambridge, Cambridge, U.K., in 2011. From
+2011 to 2012, he was a Research Associate with the Centre for Advanced
+Photonics and Electronics, University of Cambridge. From 2012 to 2016, he
+was a Postdoctoral Researcher and Assistant Professor with the Department
+of Precision Instrument, Tsinghua University, Beijing, China. Since 2016, he
+leads a research group with the Institute of Microelectronics, Chinese Academy
+of Sciences and is currently a Professor. He has authored or coauthored more
+than 50 papers on international peer-review journals and in the proceedings
+of international conferences and is inventor or co-inventor of more than 40
+Chinese patents. His research interests include the study and development of
+semiconductor processing technology and equipment, especially the light-ﬁeld
+modulation technique and laser micro-/nano-nanofabrication technology.

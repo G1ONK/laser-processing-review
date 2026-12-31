@@ -1,0 +1,686 @@
+
+View
+Online
+
+Export
+Citation
+RESEARCH ARTICLE | AUGUST 02 2024
+High-efficiency, broadband, and low-crosstalk 3D
+holography by multi-layer holographic-lens integrated
+metasurface
+Shuo Sun 
+ ; Jin Li ; Xiaoxun Li  
+ ; Xiangyu Huang 
+ ; Yi Zhang; Liang Chen
+APL Photonics 9, 086102 (2024)
+https://doi.org/10.1063/5.0218862
+Articles You May Be Interested In
+Crosstalk elimination in the detection of dual-beam optical tweezers by spatial filtering
+Rev. Sci. Instrum. (May 2014)
+High-efficiency low-crosstalk dielectric metasurfaces of mid-wave infrared focal plane arrays
+Appl. Phys. Lett. (April 2017)
+Optimal design of quarter-wave plate with wideband and wide viewing angle for three-dimensional liquid
+crystal display
+J. Appl. Phys. (May 2012)
+ 19 August 2026 05:21:16
+APL Photonics
+ARTICLE
+pubs.aip.org/aip/app
+High-efficiency, broadband, and low-crosstalk 3D
+holography by multi-layer holographic-lens
+integrated metasurface
+Cite as: APL Photon. 9, 086102 (2024); doi: 10.1063/5.0218862
+Submitted: 14 May 2024 • Accepted: 16 July 2024 •
+Published Online: 2 August 2024
+Shuo Sun,1,2,3,4
+Jin Li,2,3,4,a) Xiaoxun Li,3,a)
+Xiangyu Huang,5
+Yi Zhang,3 and Liang Chen1
+AFFILIATIONS
+1 College of Optical and Electronic Technology, China Jiliang University, Hangzhou 310018, China
+2School of Instrumentation and Optoelectronic Engineering, Beihang University, Beijing 100191, China
+3Science and Technology Center for Quantum Biology, National Institute of Extremely-Weak Magnetic Field Infrastructure,
+Hangzhou 310051, China
+4Beihang Hangzhou Innovation Institute, Hangzhou 310052, China
+52nd Physics Institute, University of Stuttgart, Pfaffenwaldring 57, Stuttgart 70569, Germany
+a)Authors to whom correspondence should be addressed: jl11269@buaa.edu.cn and Xiaoxunli@buaa.edu.cn
+ABSTRACT
+Holographic display is considered the holy grail of photorealistic three-dimensional (3D) visualization technology because it can provide
+arbitrary wavefronts related to the essential visual cues of 3D images. Metasurfaces with exceptional high-pixel light modulation capa-
+bility are increasingly favored for implementing high-quality 3D holography. However, current 3D metasurface holography always has
+some trade-offs among lots of algorithmic data, acceptable time, image quality, and structure complexity. Therefore, the development of
+a high-efficiency 3D metasurface holography device is still necessary to meet the increasing high space bandwidth product (SBP) of 3D
+technology. Here, based on the holographic-lens (HL) computer-generated hologram (CGH) algorithm, we experimentally demonstrate a
+new 3D metasurface holography device that integrates the 3D image phase cues and multiple layers of virtual lenses with different focal
+lengths, which exhibits significant capabilities in terms of ultra-high spatial pixel modulation and the generation of high-quality 3D hologra-
+phy characterized by high-efficiency, broadband response, low-crosstalk, and reduced acceptable time. The HL-CGH algorithm was efficiently
+integrated into parameter-optimized α-Si nanopillar meta-atoms, enabling enhanced visualization of 3D clues in a lens-free system. The pre-
+pared 3D HL-metasurface holography presented the presence of multiple depths of a 3D holographic image across a broad spectral range
+(400–900 nm), providing enhanced 3D visual cues. Our work provides a new perspective on designing metasurface-driven high-SBP 3D
+holography.
+© 2024 Author(s). All article content, except where otherwise noted, is licensed under a Creative Commons Attribution-NonCommercial-
+NoDerivs 4.0 International (CC BY-NC-ND) license (https://creativecommons.org/licenses/by-nc-nd/4.0/). https://doi.org/10.1063/5.0218862
+I. INTRODUCTION
+Holography was invented by Dennis Gabor, who was awarded
+the Nobel Prize in Physics, and it is a wave-front-based light field
+sensing (i.e., recording and reconstruction) technology, capable of
+creating a photorealistic three-dimensional (3D) image of an object.1
+Currently, holography has been widely considered the final 3D visu-
+alization technology because it enables the audience to intuitively
+and vividly perceive the shape, size, and motion state of an object up
+close. Thus, holography greatly enhances information transmission
+effectiveness and has prominent applications in our daily lives and
+industries.2–7
+Due to the development of computer-generated holog-
+raphy (CGH),8–12 the propagation of light emitted by a given
+scene onto a virtual hologram (recording) plane was conducted.
+Then, lots of 3D CGH methods were demonstrated, including
+point-cloud,13,14
+plane-cloud,15,16
+multiple-view-angle,17,18
+and
+layer-based19,20
+methods,
+which
+have
+been
+widely
+utilized.
+However, the point cloud and plane-cloud methods involve
+extensive computational data and a long acceptable time, which
+APL Photon. 9, 086102 (2024); doi: 10.1063/5.0218862
+9, 086102-1
+© Author(s) 2024
+ 19 August 2026 05:21:16
+APL Photonics
+ARTICLE
+pubs.aip.org/aip/app
+are inadequate for large-scale applications. In addition, achieving
+high-quality images with in-depth scenes using the multiple-view
+method poses challenges. Currently, the layer-based approach
+aims to balance the resolution of 3D images with computational
+data requirements. However, the interlayer cross-talk and the
+additional necessity for multiple lenses with varying focal lengths in
+the reconstructed optical path adversely impact the quality of 3D
+holograms while simultaneously increasing system complexity.21,22
+Nowadays, the metasurface has gained increasing attention
+in 3D holography technology due to its various advantages, such
+as high-pixel light field modulation capability, flexible design for
+multi-functions, large field of view (FoV), no energy consumption,
+and ultra-small size.23–31 However, due to the specific resonance
+and limited bandwidth of a single static meta-atom, the ability to
+efficiently manipulate electromagnetic waves across a broad spec-
+tral range is limited.32–39 By modifying the nanostructure of each
+meta-atom (L, U, V, and X shapes),40–43 Although it can enhance
+specific functionalities, it also presents several challenges such as a
+complex manufacturing process, a limited modulation range, and
+lower efficiency.
+Consequently, based on 3D metasurface holography, two issues
+need to be addressed:44,45 (1) how to strike a balance between
+algorithmic data volume, acceptable time, image quality, and com-
+plexity of the metasurface structure; (2) how to simultaneously have
+these properties of the metasurface such as high conversion effi-
+ciency, broadband response, low-crosstalk, and reduced complexity.
+Therefore, the implementation of photorealistic 3D metasurface
+holography with high SBP presents a significant challenge, neces-
+sitating the urgent resolution of these inherent challenges.
+Here, based on holographic-lens (HL) computer-generated
+hologram (CGH) algorithm, we experimentally demonstrate a new
+3D metasurface holography device that integrates the 3D image
+phase cues and multiple layers of virtual lenses with different
+focal lengths, which exhibits exceptional capabilities in terms of
+ultra-high spatial pixel modulation and the generation of high-
+quality 3D holography characterized by high efficiency, broadband
+response, low-crosstalk, and reduced acceptable time. The opti-
+mization of each meta-atom parameter was presented essentially
+to verify a high-efficiency broadband response of this 3D metasur-
+face holography, from 50.12% at 473 nm, 60.51% at 532 nm, and
+73.16% at 635 nm to 92.91% at 808 nm, respectively. As a result,
+the HL-CGH algorithm was efficiently integrated into parameter-
+optimized α-Si nanopillar meta-atoms, enabling enhanced visu-
+alization of 3D clues in a lens-free system. Subsequently, the
+prepared 3D HL-metasurface holography presented the presence of
+multiple depths of a 3D holographic image across a broad spec-
+tral range (400–900 nm), providing enhanced 3D visual cues. Our
+work provides a new perspective on designing metasurface-driven
+high-SBP 3D holography.
+II. RESULTS AND DISCUSSION
+A. The principle of HL-metasurface
+Currently, Fourier meta-holograms are widely conducted in
+metasurface-based holography as a holographic display approach.
+The technique of Fourier metasurface holography implements the
+reconstruction of holographic images that need a physical lens and
+cannot provide 3D visual cues. To achieve 3D holographic images,
+we proposed HL-metasurface holography, which is a holographic
+display approach with the capability of displaying 3D holographic
+images. The principle of the proposed HL-metasurface hologra-
+phy is shown in Fig. 1. At first, the Fourier metasurface phase
+map of a teapot image generated by a Fourier hologram algorithm
+[Fig. 1(a)] and the corresponding Fourier metasurface holography
+[Fig. 1(b)] were presented. Due to no holographic-lens added, it
+shows four images with different focus (Z1∼Z4, Z1 < Z2 < Z3 < Z4)
+of a teapot where only one plane (Z2) can display a clear image.
+The HL-metasurface phase map of the same 3D teapot image
+[Fig. 1(c)] encodes multiple HL depth information, enabling spatial
+3D holography. Consequently, four-layered images of a 3D teapot,
+all of which are true layer-sliced 3D images composed of designed
+focal lengths, are implemented [Fig. 1(d)]. The Fourier holography
+involves the convergence of light by lens L3, resulting in a 2D image
+visible on the rear display [Fig. 1(e)]. The HL-metasurface hologra-
+phy, on the contrary, with holographic-lens added, produced a real
+3D image on the display through direct light modulation and with-
+out the need for any lens [Fig. 1(f)], simplifying the complexity of
+the current 3D imaging system.
+Figure 1(g) shows the basic principle of the Fourier metasur-
+face holography, in which the holography in the plane is formed
+on the display utilizing the Fourier transform of the lens. How-
+ever, in space, the true image does not exist, unless the viewer is
+positioned at infinity or uses a lens. Consequently, Fourier meta-
+surface holography only generates a plane image and does not
+carry any 3D information. Meanwhile, the principle cartoon of
+HL-metasurface holography is presented here [Fig. 1(h)]. Through
+the direct modulation of light, the real images, in real 3D spatial
+space, were generated on the display without requiring any physi-
+cal lens. This photorealistic 3D image generating capability attribute
+added to the virtual HL in metasurface encoded nanostructure,
+just as shown in Fig. 1(i). This mechanism illustration shows that
+multiple virtual HLs were added to transform the metasurface
+into the HL-metasurface, which can implement 3D holography
+images in real space. Therefore, by simply illuminating a designed
+HL-metasurface with a coherent laser beam, its corresponding 3D
+holography image can be produced efficiently.
+In addition, the Fourier metasurface holography widely utilized
+Gerchberg–Saxton (GS) algorithm to create a phase map of meta-
+holograms. Accordingly, to implement HL-metasurface holography,
+we constructed the HL 3D CGH algorithm, which was used to
+backtrack the metasurface phase map for holograms (details in
+supplementary material 1 and supplementary material, Fig. 1). The
+hologram generation algorithm aims to determine an appropri-
+ate phase distribution and modulate the incident light accordingly,
+generating a modulated incident light field at the input planes for
+3D images. After propagating for a specific distance, the incident
+light field will exhibit the desired intensity pattern at the out-
+put plane. The HL-holograms algorithm needs to use layer-based
+computer-generated algorithms (details in supplementary material
+2) to design a metasurface for carrying more 3D cues with less
+computation data and supplementary material, Fig. 2 tested the
+acceptable time (s) as a function of the layer number increas-
+ing, showing that computer-generated algorithms can be calculated
+within such a short time (one layer needs 0.221 s and 100 layers need
+8.884 s),
+APL Photon. 9, 086102 (2024); doi: 10.1063/5.0218862
+9, 086102-2
+© Author(s) 2024
+ 19 August 2026 05:21:16
+APL Photonics
+ARTICLE
+pubs.aip.org/aip/app
+FIG. 1. The principle of holographic-lens (HL) metasurface based on CGH. (a) The Fourier metasurface phase map of a teapot image generated by the Fourier hologram
+algorithm. (b) Four images with different focus (Z1∼Z4) of a teapot in which only one plane (Z2) can show a clear image. (c) The HL-metasurface phase map of a 3D teapot
+image generated by the HL-hologram algorithm. (d) Four images of a 3D teapot indicating that it is a true layer-sliced 3D image composed of four designed focal lengths
+(Z1∼Z4). [The Z1∼Z4 in (b) and (d) are the same.] (e) The optical path of Fourier metasurface holography reconstruction, where it needs a physical lens to capture 2D images.
+(f) The optical path of HL-metasurface holography reconstruction, where any physical lens was not needed for 3D images. (g) A principle cartoon of holography with no
+holographic-lens added, which generated a virtual 2D image. (h) A principle cartoon of the HL-metasurface holography, which generated a real image. (i) The mechanism
+illustration of the 3D metasurface holography, where the original metasurface can be transformed into HL-metasurface, for photorealistic 3D images.
+B. Optimization of meta-atoms for broadband
+HL-metasurface
+To fabricate a high-performance HL-metasurface with broad-
+band response, the choice of the optimal parameter of each
+meta-atom is crucial. In our study, individual α-Si meta-atoms of
+the proposed metasurface contain an arranged array of anisotropic
+rectangular nanopillars coated on a transparent, thick SiO2 film
+(7 mm). As shown in Fig. 2(a), the single unit cell is a square
+arranged to form metasurface pixels with the length P = 500 nm, and
+for each nanopillar, it was optimized as having length L = 220 nm,
+width W = 110 nm, and height H = 600 nm. In the metasurface,
+each rectangular nanopillar was arranged with rotation in the x–y
+plane with an orientation angle θ to create a different phase delay.
+This configuration can convert arbitrarily oriented linearly polarized
+(LP) or circularly polarized (CP) light into other polarization states.
+It is noteworthy that a high-efficiency broadband response can be
+achieved by orderly arranging the whole optical rotation θ of each
+meta-atom, enabling easy attainment of a broadband metasurface.
+Such as based on this meta-atom, the polarization transformation
+process was efficiently achieved, which converted incident right cir-
+cularly polarized (RCP) light into left circularly polarized (LCP) light
+[Fig. 2(b) and supplementary material, Fig. 3]. The optimization of
+each meta-atom parameter was characterized by simulating the elec-
+tric field distribution in the y–z plane of a rectangular nanopillar at
+the optical wavelength. It was observed that the cross-polarization
+transmittance efficiency (CPTE) reached its highest value when
+L = 220 nm and W = 110 nm. Figure 2(c) illustrates this phe-
+nomenon at an optical wavelength of 635 nm, while other conver-
+sion efficiencies at 473, 532, and 808 nm are shown in supplementary
+material Fig. 3, all of which prove that this structure has a higher
+CPTE. Similarly, the simulation of CPTE with height changing
+APL Photon. 9, 086102 (2024); doi: 10.1063/5.0218862
+9, 086102-3
+© Author(s) 2024
+ 19 August 2026 05:21:16
+APL Photonics
+ARTICLE
+pubs.aip.org/aip/app
+FIG. 2. The optimization of nanopillar parameters for achieving high-efficiency broadband HL-metasurface. (a) Lateral and top views of a single unit cell (P) that contains
+a single rectangular nanopillar with a size of length (L), width (W), and height (H) coated on a transparent thick SiO2 film. And the rectangular nanopillar can rotate in the
+x–y plane with an orientation angle θ to create a different phase delay. (b) The polarization transformation process through a metasurface is schematically depicted, which
+efficiently converts incident right circularly polarized (RCP) light into left circularly polarized (LCP) light. (c) Simulation graph of the cross-polarization transmittance efficiency
+of a rectangular nanopillar with a different length–width ratio at the optical wavelength of 635 nm. (d) Simulation of cross polarization transmittance with height changes of
+nanopillars at different wavelengths from 450 to 850 nm. (e) Simulated electric field distributions (normalization) in the y–z plane of the structural unit cell with L = 220 nm,
+W = 110 nm, and H = 600 nm at the 635 nm optical wavelength. The black dashed line indicates the boundary of α-Si nanopillar structures. (f) Transmission of the α-Si, Si,
+and Au based nanopillar structure with optimized parameters. (g) The 0–2π phase is achieved by rotating the bars in the plane. Four different wavelengths, λ1 = 473 nm,
+λ2 = 532 nm, λ3 = 635 nm, and λ4 = 808 nm, are selected to ensure full phase coverage and broadband response.
+nanopillars at different wavelengths indicates that a height of 600 nm
+has a higher efficiency across a broad spectral range from 400 to
+900 nm [Fig. 2(d)]. A cross-sectional view of the absolute electric
+field (E V/m) under x-polarized and y-polarized incident light,
+respectively, was also simulated in Fig. 2(e). The electric images
+show the strong confinement of fields inside the single nanopillar
+supporting that the x-direction LP light becomes y-direction LP
+light after passing through the meta-atom, similarly, the RCP light
+also changes to LCP light (here we only presented the condition
+of 635 nm optical wavelength, other wavelengths are presented in
+supplementary material, Fig. 4 for proving the applicability).
+In addition, the CPTE comparison between different materi-
+als of α-Si, Si, and Au with optimized structural parameters was
+simulated [Fig. 2(f)]. From this spectrum, we found that the CPTE
+of α-Si is all higher than the other two materials from 400 to
+900 nm, especially, the CPTE of the α-Si nanopillar, which is 50.12%
+at 473 nm, 60.51% at 532 nm, 73.16% at 635 nm, and 92.91% at
+808 nm, while the Au and Si are 38.83% and 6.92% at 473 nm,
+APL Photon. 9, 086102 (2024); doi: 10.1063/5.0218862
+9, 086102-4
+© Author(s) 2024
+ 19 August 2026 05:21:16
+APL Photonics
+ARTICLE
+pubs.aip.org/aip/app
+42.54% and 10.07% at 532 nm, 44.81% and 45.28% at 635 nm, and
+58.32% and 48.83% at 808 nm. This indicates that the CPTE of
+α-Si in visible light and near infrared is greater than 50%, which
+is much higher than that of Au and Si, proving the material of
+α-Si suitable for applications in broadband response. Moreover,
+the full phase coverage of 0–2π corresponding to all four opera-
+tional wavelengths (λ1 = 473 nm, λ2 = 532 nm, λ3 = 633 nm, and
+λ4 = 808 nm) is shown in Fig. 2(g). Therefore, without using a
+complex meta-atom structure and manufacturing process, the
+achievement of a broadband response in 3D metasurface hologra-
+phy can be realized by optimizing the parameters (materials and
+structure) of each meta-atom.
+C. Broadband HL-metasurface holography
+reconstruction
+Based on the design of HL-metasurface holography compu-
+tation and the optimal selection of HL-metasurface materials and
+structures, we experimentally reconstructed the HL-metasurface
+holography. To test the quality of the reconstruction image, a
+designed metasurface, with a size of 250 × 250 μm2 and pixels of
+512 × 512, carrying a projected image of the teapot, was fabricated.
+From the scanning electron microscope (SEM) image and the
+zoom-in image [Fig. 3(a) and the insert image], the metasurface
+composed of many nanopillar meta-atom arrays with an arranged
+rotation angle were observed (top view SEM image in supplementary
+material, Fig. 5). Especially, based on electron-beam lithography
+(EBL) and photolithography technology, each α-Si rectangular
+nanopillar was prepared with precise height, position, and rota-
+tion angle to encode the phase and HLs information on the
+HL-metasurface (the detailed fabrication process is listed in
+supplementary material 7 and supplementary material, Fig. 6).
+Then, utilizing this HL-metasurface, the characterization
+of broadband HL-metasurface holography was demonstrated.
+Figure 3(b) shows the high-quality teapot holography with four
+types of color, indicating that the image can be displayed across
+a broad spectral range from 473, 532, and 635 to 808 nm. Under
+each wavelength of incident light, the metasurface holography com-
+posed of phase points shows a completely smooth image with a
+clear boundary, proving that this metasurface has HL function and
+broadband response. In addition, supplementary material Fig. 7
+shows that under every arbitrary polarization state, all generated
+images were with high efficiency of each optical wavelength, even
+under a bunched light [635 nm + 532 nm, supplementary material
+Fig. 6(e)]. However, due to the presence of zero-order noise, it
+can be seen from the comparison diagram that the quality and
+fidelity of the image generated by CP light are higher than those of
+FIG. 3. The metasurface holography reconstruction based on the designed broadband HL-metasurface. (a) Aerial-view SEM image of the broadband HL-metasurface
+sample, and the insert image is the zoom-in SEM image, showing the orderly arranged 3D meta-atom with different rotation. (b) Experimental verification of the proposed
+3D metasurface holography, demonstrating the teapot image was generated at four different optical wavelengths of 473, 532, 635, and 808 nm. (c) The illustration of the
+hologram reconstruction procedure indicates the polarization state of light when it passes through each optical element. (d) Experimental setup for the measurement of 3D
+holography, which contains a laser source, polarizers (P), quarter-wave plate (QWP), HL-metasurface, objective, and camera (CCD).
+APL Photon. 9, 086102 (2024); doi: 10.1063/5.0218862
+9, 086102-5
+© Author(s) 2024
+ 19 August 2026 05:21:16
+APL Photonics
+ARTICLE
+pubs.aip.org/aip/app
+LP light (supplementary material Fig. 6), showing that filtration of
+zero-order noise can increase the quality of a 3D image. According
+to the Jones matrix equation (detailed in supplementary material
+9 and supplementary material Fig. 8), it is found that although
+the light field loaded with holographic phase information and
+the zero-order noise light field both become linearly polarized
+light after passing through the Quarter-wave plate (QWP), the
+direction of the light vector is vertical. When the linear polar-
+izer is added after the QWP, the light transmission axis of
+the linear polarizer is EL−45P, and the zero-order noise can be
+completely filtered, and the output light field is the hologram
+[Fig. 3(c)]. Based on these theories, we designed an optical path
+including a laser source, polarizers (P), QWP, HL-metasurface,
+objective, and a camera (CCD) [Fig. 3(d) and supplementary
+material, Fig. 9]. Therefore, consistent with the theoretical analysis,
+high quality metasurface-driven holography images were generated
+simply.
+D. Implementation of photorealistic 3D
+HL-metasurface holography
+To implement HL-metasurface-based photorealistic 3D holo-
+graphic displays with high SBP, the original 3D teapot was depth
+modeled and sliced into multi-plane images (1–7) with controllable
+separation and then added multiple HLs, which corresponds to the
+layer-based algorithm [as mentioned in Sec. II A and Fig. 4(a)].
+Multiple holograms of objects can be generated by this approach
+and then superposed to create a 3D metasurface holography simply
+and efficiently. In addition, for fast computed holograms, herein
+we utilize a layer-based hologram integrated with the HL algorithm
+and rendering algorithm in our 3D holographic display system to
+reduce multi-layer crosstalk [Fig. 4(a)]. This method significantly
+reduces computational complexity, and one of its major features is
+that it seeks a balance between image resolution and computational
+complexity. As a result of it, when moving the location of Viewers,
+FIG. 4. Implementation of broadband HL-metasurface 3D holography. (a) Based on the layer-based algorithm, an original 3D teapot was depth modeled and sliced into
+multi-plane images (1–7) with controllable separation and then added multiple-HLs for photorealistic 3D metasurface holography. (b) The simulations of layer-based 3D
+hologram and the experiment of HL-metasurface 3D holography with seven-plane images of different focus locations of Zx (Z1 = 400 μm, Z2 = 500 μm, Z3 = 600 μm,
+Z4 = 700 μm, Z5 = 800 μm, Z6 = 900 μm, Z7 = 1000 μm), which correspond to the sliced layers.
+APL Photon. 9, 086102 (2024); doi: 10.1063/5.0218862
+9, 086102-6
+© Author(s) 2024
+ 19 August 2026 05:21:16
+APL Photonics
+ARTICLE
+pubs.aip.org/aip/app
+holography shows the image at different focal lengths, enabling
+carrying more 3D cures and the cartoon illustration of the loca-
+tion Z-axis of focus and final holography with different focal lengths
+(supplementary material, Fig. 10).
+Experimentally, based on the above algorithm and light-path
+establishment, supplementary material, Fig. 11 presented focal
+length simulations of 3D holography and its corresponding exper-
+imental results, showing that different images of concentric squares
+at different focal lengths were adjusted by changing the location
+of the Z-axis. Specifically, in supplementary material, Fig. 11(b),
+the outermost frame is displayed at 600 μm, while the visibility of
+the remaining frames is unclear; at 750 μm, the middle medium
+square frame is distinctly visible, whereas the others are not clear;
+then at a focus length of 900 μm, only the innermost small square
+box is clearly displayed, with the rest being indistinct. This result
+effectively demonstrates a variation in view depth. Using the recon-
+structed optical path, clear boxes of different sizes were displayed
+at different locations, which was consistent with the reconstructed
+simulation results [supplementary material Fig. 11(a)]. In addi-
+tion, based on this technology, as more planes of a 3D object were
+sliced and presented, the HL-metasurface 3D holography became
+more photorealistic. Therefore, in Fig. 4(b), the simulations of
+layer-based 3D hologram and the experiment of 3D metasurface
+holography with seven-plane images of different focus locations
+of Zx (Z1 = 400 μm, Z2 = 500 μm, Z3 = 600 μm, Z4 = 700 μm,
+Z5 = 800 μm, Z6 = 900 μm, Z7 = 1000 μm) were demonstrated,
+which corresponds to the sliced layer in Fig. 4(a). The seven plane
+images of information are encoded on the metasurface holography
+together, displaying the 3D images with more depth cues in this
+teapot.
+In addition, the crosstalk that was generated in the recon-
+struction of 3D holography was demonstrated in supplementary
+material, Figs. 12 and 13. We selected the peak signal-to-noise ratio
+(PSNR) and the structural similarity index measurement (SSIM)
+to characterize the crosstalk level. The higher values of PSNR and
+SSIM mean lower crosstalk. The interlayer crosstalk level can be
+quantitatively described by the values of PSNR and SSIM and
+qualitatively characterized by visual observation. The reconstruc-
+tion of 3D metasurface holography with holographic-lens decouples
+the detail phase information of each image with a different focal
+length. As shown in the supplementary material Fig. 12, the phase
+information of object image “A” and image “B” was respectively
+loaded with holographic-lens with focal lengths of 400 and 500 μm.
+The holographic analog reconstructions at different depth positions
+have PSNRs of 23.0278 and 22.8512 dB and SSIMs of 0.7482 and
+0.7402, respectively. However, if the holographic-lens algorithm is
+not added into the calculation, the images will be overlapped, and
+the PSNR and SSIM are only 9.8524 and 0.2007 dB with ultra-high
+crosstalk. On the contrary, when the holographic-lens algorithm was
+added, the reconstruction of the 3D hologram of letters “A” and
+“B” was clearly observed, which is manifested by the low crosstalk
+level. Therefore, this method uses holographic-lens with different
+focal lengths to attach to images with different depths to achieve
+low interlayer crosstalk. Moreover, we conducted the simulation
+and experiment of the focus plane of the B image to find the min-
+imal crosstalk distance and then count the maximum number of
+depth cues and vertical resolution (supplementary material, Fig. 13).
+We experimentally selected letter “A,” “B,” and “C” as the object
+holographic image with different depths, where the focus distance
+of “B” was located between “A” and “C.” The focal length of the
+holographic-lens that was added to the “B” phase map was f, and the
+focal length of “A” and “C” were f −Δ and f + Δ (Δ is the focal length
+difference), respectively. Then we set the values of Δ decreased from
+70 to 30 μm to simulate and reconstruct the 3D holography of the
+object image letter “B.” From those results, we found that as the
+focal length difference Δ decreases gradually, the values of PSNR and
+SSIM also decrease continuously. When Δ is 45 μm, PSNR was only
+14.2732 dB and SSIM was 0.4924, and the corresponding experimen-
+tal result began to emerge from the fringe, which means crosstalk.
+Therefore, we determined that the minimal focal length difference
+Δ is 50 μm. If the vertical depth of the 3D holographic image
+is 0.5 m (assumed optimal observation distance), the maximum
+number of depth cues and vertical resolution is 10 000. Therefore,
+with this 3D metasurface holography device, the movement of the
+observer in space allows for enhanced perception of 3D cues, resem-
+bling seeing the actual object, thereby enhancing the realism of 3D
+display.
+III. CONCLUSION
+In conclusion, we experimentally proposed a newly designed
+HL-metasurface capable of achieving high-quality 3D holography
+across a broad spectral range with minimal interlayer crosstalk. This
+new functional HL-metasurface is based on layer based 3D holog-
+raphy integrated with 3D image phase cues and multiple layers of
+virtual lenses with different focal lengths, which exhibits exceptional
+capabilities in terms of ultra-high spatial pixel modulation and the
+generation of high-quality 3D holography. The HL-CGH algorithm
+was efficiently integrated into parameter-optimized α-Si nanopil-
+lar meta-atoms, enhancing 3D visualization in a lens-free system.
+Subsequently, the prepared 3D HL-metasurface holography experi-
+mentally demonstrated the depths of a 3D holographic image across
+a broad spectral range (400–900 nm), providing enhanced 3D visual
+cues. This work provides a new way and opportunity for high-SBP
+photorealistic 3D holographic displays.
+SUPPLEMENTARY MATERIAL
+See the supplementary material for 3D hologram algorithms,
+holographic-lens metasurface hologram algorithms, calculation of
+acceptable time, polarization state and propagation process of light,
+cross polarization transmittance, simulated electric field distribu-
+tions, top view SEM image of metasurface, the fabrication pro-
+cesses of metasurface, experimental verification of the proposed
+polarization-insensitive holography, the elimination of zero-order
+noise filter, the picture of actual optical path for HL-metasurface
+3D holography reconstruction, the cartoon illustration of the loca-
+tion Z-axis of focus and final holography with different focal lengths,
+simulation and experiment of the HL-metasurface 3D hologra-
+phy with different focus, assessment the magnitude of interlayer
+crosstalk, and maximum number of depth cues.
+ACKNOWLEDGMENTS
+This work was supported by the Key research and develop-
+ment plan (“Jianbing and Lingyan”) project of Zhejiang Province,
+APL Photon. 9, 086102 (2024); doi: 10.1063/5.0218862
+9, 086102-7
+© Author(s) 2024
+ 19 August 2026 05:21:16
+APL Photonics
+ARTICLE
+pubs.aip.org/aip/app
+the National Natural Science Fund for Excellent Young Scientists
+Fund Program (Overseas), the Qianjiang Distinguished Researcher
+Program, and the Fundamental Research Funds for the Provincial
+Universities of Zhejiang (Grant No. 2023YW103).
+AUTHOR DECLARATIONS
+Conflict of Interest
+The authors have no conflicts to disclose.
+Author Contributions
+Shuo Sun: Data curation (equal); Formal analysis (equal); Investiga-
+tion (equal); Methodology (equal); Software (equal); Funding acqui-
+sition (equal); Writing-original draft (equal). Jin Li: Data curation
+(equal); Formal analysis (equal); Investigation (equal); Methodol-
+ogy (equal); Software (equal); Funding acquisition (equal); Project
+administration (equal); Resources (equal); Supervision (equal);
+Writing-review & editing (equal). Xiaoxun Li: Data curation
+(equal); Formal analysis (equal); Investigation (equal); Methodology
+(equal); Software (equal); Writing-original draft (equal). Xiangyu
+Huang: Data curation (equal); Formal analysis (equal); Investi-
+gation (equal); Methodology (equal); Validation (equal) Writing-
+review & editing (equal). Yi Zhang: Data curation (equal); Formal
+analysis (equal); Investigation (equal); Methodology (equal); Val-
+idation (equal); Writing-review & editing (equal). Liang Chen:
+Data curation (equal); Formal analysis (equal); Investigation (equal);
+Methodology (equal); Validation (equal); Writing-review & editing
+(equal).
+DATA AVAILABILITY
+The data that support the findings of this study are available
+from the corresponding author upon reasonable request.
+REFERENCES
+1D. Gabor, “A new microscopic principle,” Nature 161(4098), 777–778 (1948).
+2D. E. Smalley, Q. Y. J. Smithwick, V. M. Bove, Jr., J. Barabas, and S. Jolly,
+“Anisotropic leaky-mode modulator for holographic video displays,” Nature
+498(7454), 313–317 (2013).
+3Y. Q. Hu, X. H. Luo, Y. Q. Chen, Q. Liu, X. Li, Y. S. Wang, N. Liu, and H. G.
+Duan, “3D-integrated metasurfaces for full-colour holography,” Light: Sci. Appl.
+8(1), 86 (2019).
+4J. Li, Q. Smithwick, and D. P. Chu, “Holobricks: Modular coarse integral
+holographic displays,” Light: Sci. Appl. 11(1), 57 (2022).
+5J. Li, X. X. Li, X. Y. Huang, R. Kaissner, F. Neubrech, S. Sun, and N. Liu,
+“High space-bandwidth-product (SBP) hologram carriers toward photorealistic
+3D holography,” Laser Photonics Rev. 18, 2301173 (2024).
+6S. So, J. Kim, T. Badloe, C. Lee, Y. Yang, H. Kang, and J. Rho, “Multicolor and 3D
+holography generated by inverse-designed single-cell metasurfaces,” Adv. Mater.
+35(17), 2208520 (2023).
+7M. Q. Mehmood, J. Seong, M. A. Naveed, J. Kim, M. Zubair, K. Riaz, Y. Massoud,
+and J. Rho, “Single-cell-driven tri-channel encryption meta-displays,” Adv. Sci.
+9(35), 2203962 (2022).
+8L. Shi, B. C. Li, C. Kim, P. Kellnhofer, and W. Matusik, “Towards real-time pho-
+torealistic 3D holography with deep neural networks,” Nature 591(7849), 234–239
+(2021).
+9D. P. Pi, J. Liu, and Y. T. Wang, “Review of computer-generated hologram algo-
+rithms for color dynamic holographic three-dimensional display,” Light: Sci. Appl.
+11(1), 231 (2022).
+10J. Jia, J. Chen, J. Yao, and D. P. Chu, “A scalable diffraction-based scanning
+3D colour video display as demonstrated by using tiled gratings and a vertical
+diffuser,” Sci. Rep. 7(1), 44656 (2017).
+11B. Lee, D. Yoo, J. Jeong, S. Lee, D. Lee, and B. Lee, “Wide-angle speckleless DMD
+holographic display using structured illumination with temporal multiplexing,”
+Opt. Lett. 45(8), 2148–2151 (2020).
+12J. Li, Q. Smithwick, and D. Chu, “Scalable coarse integral holographic video
+display with integrated spatial image tiling,” Opt. Express 28(7), 9899–9912
+(2020).
+13Y. J. Pan, J. Liu, X. Li, and Y. T. Wang, “A review of dynamic holographic
+three-dimensional display: Algorithms, devices, and systems,” IEEE Trans. Ind.
+Inf. 12(4), 1599–1610 (2016).
+14T. Nishitsuji, T. Shimobaba, T. Kakue, and T. Ito, “Review of fast calculation
+techniques for computer-generated holograms with the point-light-source-based
+model,” IEEE Trans. Ind. Inf. 13(5), 2447–2454 (2017).
+15K. Yamamoto, Y. Ichihashi, T. Senoh, R. Oi, and T. Kurita, “Calculating the
+fresnel diffraction of light from a shifted and tilted plane,” Opt. Express 20(12),
+12949–12958 (2012).
+16K. Matsushima, H. Schimmel, and F. Wyrowski, “Fast calculation method for
+optical diffraction on tilted planes by use of the angular spectrum of plane waves,”
+J. Opt. Soc. Am. A 20(9), 1755–1762 (2003).
+17H. Kang, T. Yamaguchi, and H. Yoshikawa, “Accurate phase-added stereogram
+to improve the coherent stereogram,” Appl. Opt. 47(19), D44–D54 (2008).
+18T. Mishina, M. Okui, and F. Okano, “Calculation of holograms from elemen-
+tal images captured by integral photography,” Appl. Opt. 45(17), 4026–4036
+(2006).
+19D. Blinder, T. Birnbaum, T. Ito, and T. Shimobaba, “The state-of-the-art in
+computer generated holography for 3D display,” Light: Adv. Manuf. 3(3), 35
+(2022).
+20H. Zhang, Y. Zhao, L. C. Cao, and G. F. Jin, “Layered holographic stereogram
+based on inverse fresnel diffraction,” Appl. Opt. 55(3), A154–A159 (2016).
+21J. Li, Q. Smithwick, and D. P. Chu, “Full bandwidth dynamic coarse integral
+holographic displays with large field of view using a large resonant scanner and a
+galvanometer scanner,” Opt. Express 26(13), 17459–17476 (2018).
+22L. L. Huang, X. Z. Chen, H. Muhlenbernd, H. Zhang, S. M. Chen, B. F. Bai, Q.
+F. Tan, G. F. Jin, K. W. Cheah, C. W. Qiu, J. Li, T. Zentgraf, and S. Zhang, “Three-
+dimensional optical holography using a plasmonic metasurface,” Nat. Commun.
+4(1), 2808 (2013).
+23S. Q. Chen, Z. C. Li, W. W. Liu, H. Cheng, and J. G. Tian, “From
+single-dimensional to multidimensional manipulation of optical waves with
+metasurfaces,” Adv. Mater. 31(16), 1802458 (2019).
+24H. Q. Zhou, B. Sain, Y. T. Wang, C. Schlickriede, R. Z. Zhao, X. Zhang, Q.
+S. Wei, X. W. Li, L. L. Huang, and T. Zentgraf, “Polarization-encrypted orbital
+angular momentum multiplexed metasurface holography,” ACS Nano 14(5),
+5553–5559 (2020).
+25D. D. Wen, F. Y. Yue, G. X. Li, G. X. Zheng, K. L. Chan, S. M. Chen, M. Chen,
+K. F. Li, P. W. H. Wong, K. W. Cheah, E. Yue Bun Pun, S. Zhang, and X. Z. Chen,
+“Helicity multiplexed broadband metasurface holograms,” Nat. Commun. 6(1),
+8241 (2015).
+26C. W. Qiu, T. Zhang, G. W. Hu, and Y. Kivshar, “Quo vadis, metasurfaces?,”
+Nano Lett. 21(13), 5461–5474 (2021).
+27I. Javed, J. Kim, M. A. Naveed, D. K. Oh, D. Jeon, I. Kim, M. Zubair, Y.
+Massoud, M. Q. Mehmood, and J. Rho, “Broad-band polarization-insensitive
+metasurface holography with a single-phase map,” ACS Appl. Mater. Interfaces
+14(31), 36019–36026 (2022).
+28A. M. Shaltout, V. M. Shalaev, and M. L. Brongersma, “Spatiotemporal light
+control with active metasurfaces,” Science 364(6441), 648 (2019).
+29N. Meinzer, W. L. Barnes, and I. R. Hooper, “Plasmonic meta-atoms and
+metasurfaces,” Nat. Photonics 8(12), 889–898 (2014).
+30B. Metzger, M. Hentschel, and H. Giessen, “Ultrafast nonlinear plasmonic spec-
+troscopy: From dipole nanoantennas to complex hybrid plasmonic structures,”
+ACS Photonics 3(8), 1336–1350 (2016).
+APL Photon. 9, 086102 (2024); doi: 10.1063/5.0218862
+9, 086102-8
+© Author(s) 2024
+ 19 August 2026 05:21:16
+APL Photonics
+ARTICLE
+pubs.aip.org/aip/app
+31Y. Chen, X. D. Yang, and J. Gao, “Spin-controlled wavefront shaping with
+plasmonic chiral geometric metasurfaces,” Light: Sci. Appl. 7(1), 84 (2018).
+32D. O. Ignatyeva, D. M. Krichevsky, V. I. Belotelov, F. Royer, S. Dash, and
+M. Levy, “All-dielectric magneto-photonic metasurfaces,” J. Appl. Phys. 132(10),
+100902 (2022).
+33Z. L. Li, I. Kim, L. Zhang, M. Q. Mehmood, M. S. Anwar, M. Saleem, D. Lee,
+K. T. Nam, S. Zhang, B. Luk’yanchuk, Y. Wang, G. X. Zheng, J. Rho, and C. W.
+Qiu, “Dielectric meta-holograms enabled with dual magnetic resonances in visible
+light,” ACS Nano 11(9), 9382–9389 (2017).
+34S. Jahani and Z. Jacob, “All-dielectric metamaterials,” Nat. Nanotechnol. 11(1),
+23–36 (2016).
+35W. Y. Zhao, B. Y. Liu, H. Jiang, J. Song, Y. B. Pei, and Y. Y. Jiang, “Full-color
+hologram using spatial multiplexing of dielectric metasurface,” Opt. Lett. 41(1),
+147–150 (2016).
+36L. Wang, S. Kruk, H. Z. Tang, T. Li, I. Kravchenko, D. N. Neshev, and
+Y. S. Kivshar, “Grayscale transparent metasurface holograms,” Optica 3(12),
+1504–1505 (2016).
+37N. Mahmood, H. Jeong, I. Kim, M. Q. Mehmood, M. Zubair, A. Akbar, M.
+Saleem, M. S. Anwar, F. A. Tahir, and J. Rho, “Twisted non-diffracting beams
+through all dielectric meta-axicons,” Nanoscale 11(43), 20571–20578 (2019).
+38G. Y. Lee, G. Yoon, S. Y. Lee, H. Yun, J. Cho, K. Lee, H. Kim, J. Rho, and B.
+Lee, “Complete amplitude and phase control of light using broadband holographic
+metasurfaces,” Nanoscale 10(9), 4237–4245 (2018).
+39T. Naeem, J. Kim, H. S. Khaliq, J. Seong, M. T. S. Chani, T. Tauqeer, M. Q.
+Mehmood, Y. Massoud, and J. Rho, “Dynamic chiral metasurfaces for broad-
+band phase-gradient holographic displays,” Adv. Opt. Mater. 11(5), 2202278
+(2023).
+40C. Y. Mao, Y. Yang, X. X. He, J. M. Zheng, and C. Zhou, “Broadband reflective
+multi-polarization converter based on single-layer double-L-shaped metasurface,”
+Appl. Phys. A 123(12), 767 (2017).
+41D. P. Wang, Y. Hwang, Y. M. Dai, G. Y. Si, S. B. Wei, D. Y. Choi, D. E. Gomez,
+A. Mitchell, J. Lin, and X. C. Yuan, “Broadband high-efficiency chiral splitters
+and holograms from dielectric nanoarc metasurfaces,” Small 15(20), 1900483
+(2019).
+42B. R. Lu, J. N. Deng, Q. Li, S. C. Zhang, J. Zhou, L. Zhou, and Y.
+F. Chen, “Reconstructing a plasmonic metasurface for a broadband high-
+efficiency optical vortex in the visible frequency,” Nanoscale 10(26), 12378–12385
+(2018).
+43Q. Jiang, L. C. Cao, L. L. Huang, Z. H. He, and G. F. Jin, “A complex-
+amplitude hologram using an ultra-thin dielectric metasurface,” Nanoscale
+12(47), 24162–24168 (2020).
+44Q. Jiang, G. F. Jin, and L. C. Cao, “When metasurface meets hologram: Principle
+and advances,” Adv. Opt. Photonics 11(3), 518–574 (2019).
+45R. C. Devlin, M. Khorasaninejad, W. T. Chen, J. Oh, and F. Capasso,
+“Broadband high-efficiency dielectric metasurfaces for the visible spectrum,” Proc.
+Natl. Acad. Sci. U. S. A. 113(38), 10473–10478 (2016).
+APL Photon. 9, 086102 (2024); doi: 10.1063/5.0218862
+9, 086102-9
+© Author(s) 2024
+ 19 August 2026 05:21:16

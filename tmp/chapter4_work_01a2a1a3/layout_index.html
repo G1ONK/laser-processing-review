@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第4章 · 引文与待补证据索引</title>
+<style>
+:root{--ink:#172f42;--dim:#516b7b;--green:#00695e;--link:#115988;--gray:#e2e8eb;--bg:#f4f7f8;--gold:#ffec98;--blue:#d8edff}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font:15px/1.71 "Microsoft YaHei UI","PingFang SC","Noto Sans CJK SC",Arial,sans-serif;background:var(--bg);overflow-wrap:anywhere}
+main,.wrap{max-width:1450px;margin:auto;padding:0 4vw}main{padding-bottom:44px}header{background:#142f45;color:white;padding:28px 0 23px}header .upper{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:13px;color:#c3d6e4}
+header .upper b{color:#7ed9c6;letter-spacing:1.5px}h1{font-size:clamp(23px,3vw,34px);line-height:1.38;margin:10px 0 5px;letter-spacing:.03em}header p{color:#e2ecf2;margin:0 0 13px}header a{color:white;border-bottom:1px solid #9db8c8}a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #1485b3;outline-offset:3px}
+.navlinks{display:flex;gap:22px;flex-wrap:wrap;row-gap:7px;align-items:center;font-size:14px}
+nav{background:#fff;border-bottom:1px solid #d5dfe6;position:sticky;top:0;z-index:2}nav .wrap{display:flex;gap:28px;overflow-x:auto}nav a{display:block;color:#2e5066;white-space:nowrap;line-height:51px;font-weight:600;border-bottom:3px solid transparent}
+nav a:hover,nav a.active{color:var(--green);border-bottom-color:var(--green);text-decoration:none}section{margin-top:32px;scroll-margin-top:70px}section h2{font-size:22px;line-height:1.35;margin:0 0 9px}h3{font-size:16px;line-height:1.48;margin:1px 0 7px}h4{font-size:15px;margin:6px 0}
+p{margin:0 0 8px}p:last-child{margin-bottom:0}strong{font-weight:650}summary{cursor:pointer;color:var(--link);font-size:13px;margin-top:8px}details[open] summary{margin-bottom:6px}.quiet,.loc,.minor,.links,.sources,.pale{font-size:13px;line-height:1.64;color:var(--dim)}.quiet{font-size:14px}.minor{font-weight:600;margin-bottom:5px}.loc{margin-top:8px}.loc a{display:inline-block;margin-top:3px}.links,.sources{margin-top:8px}.pale{margin-top:10px;border-left:3px solid #9fc2cb;padding-left:9px}
+.refset{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.refLink{display:inline-block;min-width:31px;border-radius:4px;padding:1px 5px;background:#eef5f9;font-family:Arial,sans-serif;font-size:13px;line-height:1.66;text-align:center}.hint{background:#e8f2f1;padding:13px 18px;font-size:14px;border-left:4px solid #338476;margin:14px 0}.hint strong{color:#005a51}
+.tag{display:inline-block;border-radius:3px;padding:2px 8px;font-size:13px;font-weight:650;white-space:nowrap;vertical-align:baseline}
+.tag.missing{background:var(--gold);color:#674705}.tag.review{background:var(--blue);color:#104d74}.value{color:#29556d;line-height:1.62;font-size:14px;font-weight:500}.excerpt{margin-top:4px;font-size:13px;line-height:1.65;color:#304e61;border-left:2px solid #bdd2de;padding-left:10px}
+.ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:9px;padding:12px 0}.ctrl input,.ctrl select,.ctrl button{border:1px solid #bacbd4;background:#fff;color:var(--ink);padding:8px 11px;font:inherit;font-size:14px;line-height:22px;border-radius:5px;height:40px}.ctrl input{flex:1 1 270px;min-width:130px;max-width:480px}.ctrl select{max-width:100%}.ctrl button{cursor:pointer}.ctrl button:hover{background:#e3f1f0}.num{font-variant-numeric:tabular-nums;color:var(--green);font-size:14px;margin-left:auto}
+.grid{background:white;border:1px solid #d5dfe6;border-radius:6px}.row{display:grid;grid-template-columns:12% 23% 32% 33%;border-top:1px solid var(--gray);scroll-margin-top:76px;font-size:14px;line-height:1.72;position:relative}
+.row[hidden]{display:none}.row>div{padding:16px 14px;min-width:0}.row>div:first-child{padding-left:17px}.row:first-child{border-top:none}.row:nth-child(odd):not(.colhead){background:#f9fbfc}
+.colhead{background:#203f56;color:white;border-radius:5px 5px 0 0;font-weight:600}.colhead>div{padding:10px 14px}
+.reference{grid-template-columns:12% 35% 29% 24%}.reference .rid{display:block;color:var(--green);font-size:20px;line-height:1.35;font-weight:600;font-family:Arial;margin-bottom:8px}.reference .citetext{font-size:14px;line-height:1.55}.reference .light strong{font-size:14px}
+.row:target{background:#f1fbf6!important;outline:2px solid #388c77;outline-offset:-1px}.memo{padding:15px 20px;background:#fff;border:1px solid #d5dfe6;border-radius:6px;margin-top:14px}.memo summary{font-size:15px;font-weight:600;margin:0}.memo p{font-size:14px;margin:10px 0}.memo ul{padding-left:20px;font-size:14px;margin:7px 0}.memo li{padding:3px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;background:white}th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--gray);vertical-align:top}th{color:white;background:#203f56;font-weight:500;white-space:nowrap}td:first-child{width:77px}table tr td:nth-child(2){width:53%}tr:nth-child(even){background:#f9fbfc}.scroll{border-radius:5px;overflow:auto;margin-top:13px}.scroll table{min-width:790px}
+.qs{margin-top:14px;background:white;padding:0 18px;border:1px solid #d5dfe6;border-radius:5px}.qs details{border-bottom:1px solid var(--gray);padding:11px 0}.qs details:last-child{border-bottom:none}.qs summary{margin:0;font-size:14px}.qs summary span{color:var(--dim);font-size:13px;float:right}.qs p{font-size:13px;margin-top:8px}code{display:block;background:#f3f6f7;border-radius:4px;color:#143e4d;padding:11px;font:13px/1.6 Consolas,monospace;white-space:pre-wrap}footer{margin-top:29px;font-size:13px;color:var(--dim);border-top:1px solid #cad7df;padding-top:15px}footer a{float:right}
+@media(min-width:1450px){main,.wrap{padding-left:54px;padding-right:54px}}@media(max-width:980px){.row,.reference{grid-template-columns:31% 1fr}.row:not(.colhead){padding:8px 7px}.colhead{display:none}.row>div,.row>div:first-child{padding:8px 10px}.row>div:nth-child(3),.row>div:nth-child(4){grid-column:2}.reference .rid{display:inline-block;margin-right:8px}.navlinks{gap:12px}}
+@media(max-width:640px){nav .wrap{gap:18px}nav a{font-size:14px;line-height:46px}.ctrl input{flex-basis:100%}.row:not(.colhead){display:block;padding:12px 6px}.row[hidden]{display:none!important}.row .light{display:flex;align-items:center;flex-wrap:wrap;gap:10px}.light .loc,.light .rid{margin:0}.light .loc br{display:none}.light .loc a{margin-left:7px}.ctrl input,.ctrl select,.ctrl button{font-size:13px;padding:6px 9px}.qs summary span{display:block;float:none;margin-left:17px}.ctrl .num{width:100%;margin-left:0}header{padding-top:20px}h3{font-size:16px}}
+@media print{body{background:white;font-size:10pt}nav,.ctrl,header .navlinks,footer a,details:not([open]){display:none}header{color:#172f42;background:white;padding:0}header p,.upper{color:#172f42!important}.row{font-size:9pt;break-inside:avoid}.row>div{padding:7px}.memo,table tr{break-inside:avoid}main,.wrap{padding:0}.gap,.reference{print-color-adjust:exact}.scroll{overflow:visible}.scroll table{min-width:0}}
+</style>
+</head>
+<body id="top">
+<header><div class="wrap">
+<div class="upper"><b>第 4 章</b> 关键技术与装备支撑　/　2026 年 12 月 23 日</div>
+<h1>引文与待补证据索引</h1>
+<p>从正文的 P 编号查缺口，从方括号中的数字查出处。点击页码可打开本机原件或第四章阅读版。</p>
+<div class="navlinks">@DOC@ @PDF@ @MD@ @RIS@ @INTRO@ @CATALOG@</div>
+</div></header>
+<nav aria-label="页面导航"><div class="wrap"><a href="#gaps" class="active">补证清单 · 22</a><a href="#refs">引用依据 · 50</a><a href="#audit">数据复算</a><a href="#match">跨章对照 · 16</a><a href="#search">检索记录 · 27</a></div></nav>
+<main>
+<section id="gaps">
+<h2>哪些地方要补证</h2>
+<p><span class="tag missing">待补 9 处</span> 缺少能直接证明这句话的论文、测试记录或同口径对照。　<span class="tag review">待核 13 处</span> 已有书面记录，需核清测量定义、适用条件或工艺归属。</p>
+<div class="hint"><strong>建议先找项目原始记录。</strong> <a href="#P01">P01</a> 涉及扫描角和衍射效率，<a href="#P04">P04</a> 涉及动态测高，<a href="#P11">P11</a> 涉及光开关波形，<a href="#P15">P15</a> 和 <a href="#P17">P17</a> 需要本组器件的电学对照。其余四个黄色标记 <a href="#P06">P06</a>、<a href="#P08">P08</a>、<a href="#P10">P10</a>、<a href="#P14">P14</a> 需要原始型号与规格书。</div>
+<div class="ctrl" data-box="gap"><input type="search" aria-label="查找补证项" placeholder="查 P20、8.2 nm、平顶率、应力等" id="gapText"><select aria-label="选择小节" id="gapSec"><option value="">全部小节</option><option>4.1</option><option>4.2</option><option>4.3</option><option>4.4</option></select><select id="gapCat" aria-label="选择补证状态"><option value="">全部状态</option><option>待补</option><option>待核</option></select><button type="button" id="gapReset">清空</button><span class="num" aria-live="polite" id="gapNum">22 / 22 处</span></div>
+<div class="grid" id="gapList"><div class="row colhead"><div>编号及位置</div><div>正文指标和主张</div><div>现有依据和限制</div><div>补什么材料</div></div>
+@GAPS@
+</div>
+</section>
+<section id="refs">
+<h2>正文引用了什么</h2>
+<p class="quiet">40 篇期刊论文中，26 篇核对了全文相关部分，14 篇仅按作者摘要使用。另有 5 份项目材料和 5 份厂商资料。章首、正文、表格和表注按首次出现顺序独立编号。点击 P 编号可返回相应补证项。</p>
+<div class="hint"><strong>项目数据的使用范围</strong>　中国计量科学研究院的<a href="#R13">报告 [13]</a>以特性数据为送检对象，依据 GB/T 25000.24-2017 第 8.2 节，使用参考数据库核验数据准确性。11 项记录可以说明报告列值，原始物理试验的条件、样本量和不确定度仍需查证。投稿前需确认 <a href="#R9">[9]</a>、<a href="#R10">[10]</a>、<a href="#R12">[12]</a>、<a href="#R13">[13]</a>、<a href="#R15">[15]</a> 的公开引用范围。</div>
+<details class="memo"><summary>项目组的 7 篇论文如何使用</summary><ul>
+<li><strong>加工实测</strong>　<a href="#R4">[4] 论文集 3 号</a>涉及光场与坑形、应力和离线选参，<a href="#R20">[20] 17 号</a>用于硅开槽时序，<a href="#R33">[33] 1 号</a>用于切片与抛光的结构对照。</li>
+<li><strong>光学方法</strong>　<a href="#R7">[7] 30 号</a>用于光强迭代，<a href="#R8">[8] 22 号</a>用于多平面寻址，<a href="#R11">[11] 40 号</a>用于线偏振编码。三项实验均有各自的光路和评价对象。</li>
+<li><strong>定义与评价</strong>　<a href="#R17">[17] 32 号</a>是全息综述，用来说明空间带宽积的传统定义。另由检索获得的 <a href="#R6">[6] GaAs 整片切割</a>含项目组通讯作者，单列为团队相关工作。</li>
+</ul><p>组内归类以用户指定的项目论文集为依据。这里没有把作者参与、整机验收和某项成果的资助归属视为等价证据。</p></details>
+<div class="ctrl" data-box="ref"><input type="search" aria-label="搜索引文" id="refText" placeholder="查 [13]、作者、DOI、P 编号或关键词"><select id="refSec" aria-label="按引用小节筛选"><option value="">全部小节</option><option>章首</option><option>4.1</option><option>4.2</option><option>4.3</option><option>4.4</option></select><select id="refCat" aria-label="按来源筛选"><option value="">全部来源</option><option value="期刊">期刊论文 · 40</option><option value="全文">全文核对 · 26</option><option value="论文集">本组论文集 · 7</option><option value="作者摘要">作者摘要 · 14</option><option value="项目材料">项目材料 · 5</option><option value="厂商资料">厂商资料 · 5</option></select><button type="button" id="refReset">清空</button><span class="num" id="refNum" aria-live="polite">50 / 50 条</span></div>
+<div class="grid" id="refList"><div class="row reference colhead"><div>章内编号</div><div>来源及原件</div><div>核对位置与支持的结论</div><div>使用限制和关联标记</div></div>
+@REFS@
+</div>
+</section>
+<section id="audit">
+<h2>比较结果怎样得到</h2>
+<p class="quiet">前三项为根据论文或报告数据进行的算术复核，最后一项为原文给出的加工时间估算。未据此推断统计显著性或整线良率。</p>
+<div class="scroll"><table><thead><tr><th>小节</th><th>原始条件和计算</th><th>解释范围</th></tr></thead><tbody>
+<tr><td>4.2</td><td>按 <a href="#R20">[20]</a> 图5–6，10 kHz 下每毫米脉冲数为 1 × 10 000 / 0.2 = 50 × 10 000 / 10 = 50 000。</td><td>相同单脉冲能量时，单位长度的入射能量相同。吸收率和热积累仍可变化。</td></tr>
+<tr><td>4.2</td><td><a href="#R13">[13]</a> 表2的 4 MHz 对应 1 / (4 × 10⁶) s = 0.25 μs。</td><td>切换时间另行测量。不能由重频计算切换时间或推断过渡期能量稳定。</td></tr>
+<tr><td>4.4</td><td>用 <a href="#R4">[4]</a> 表2的实测列，以第Ⅳ组为分母。去除率 (0.66 / 0.63 − 1) × 100% ≈ 4.76%。粗糙度 (0.57 / 0.39 − 1) × 100% ≈ 46.15%。</td><td>功率和扫描速度同时改变。表格与方法段的体积换算问题见 <a href="#P21">P21</a>。</td></tr>
+<tr><td>4.4</td><td>据 <a href="#R6">[6]</a> 第7页，划片道总长 9146.022 mm，扫描 25 遍。9146.022 × 25 / 2000 ≈ 114.33 s，加平台移动 9.14 s，保留扫描时间的未取整值，折合 9146.022 / (114.325275 + 9.14) ≈ 74.08 mm/s。</td><td>4 英寸 GaAs 算例。扫描、分离和包含上下料及检验的完整节拍应分别报告。</td></tr>
+</tbody></table></div>
+</section>
+<section id="match">
+<h2>合稿时可复用的 16 篇文献</h2>
+<p class="quiet">仅对照各文档文末实际列出的记录。总稿 82 条按规范化完整题名匹配。第二章 98 条、第三章 41 条、第六章新增 27 条优先按 DOI 匹配。各版本编号独立，破折号表示未匹配，不代表该主题未讨论。</p>
+<p class="quiet">原件　@LINKDOCS@</p><div class="scroll">@XWALK@</div>
+</section>
+<section id="search">
+<h2>检索与纳入依据</h2>
+<p>采用面向大纲具体问题的定向检索。Scopus 27 组检索式共查看 283 条有题名的记录，以 DOI 去重、无 DOI 时按题名去重，得到 270 个候选。各式仅查看部分结果，命中数可能重复。另沿用项目论文集、前章文献、项目归档及厂商资料。没有把候选数作为系统综述的筛选分母。</p>
+<details class="memo" open><summary>核对规则及局限</summary>
+<p>优先使用 2021–2026 年可对应具体材料、工艺、对照和测量结果的原始研究。保留飞秒电子衍射与 InSb 退火等早期关键研究及本组全息综述。未将会议论文、MDPI 论文及后续年份记录列入本章正式引文。</p>
+<p>40 篇期刊论文的 DOI 与规范化题名均在 Crossref 和 OpenAlex 相互核对，并核对第一作者及作者人数。各条未见 OpenAlex 撤稿标志。卷期年优先于网络首发年，部分页码和文章号依期刊 PDF 或 Europe PMC 补正。结论按原文或作者摘要逐条限定，只有摘要的条目不推定非摘要内容。</p>
+<p>原文页码优先按 PDF 的文件页序，只有期刊起止页码时按印刷页。11 篇新增 PDF 保存在本目录，15 篇既有全文及项目文件链接原来的本机位置。此索引包含本机文件路径，供内部核对使用，转移文件后需重新定位。外部链接需联网，检索和筛选可离线使用。</p></details>
+<div class="qs">@SEARCH@</div>
+</section>
+<footer><a href="#top">回到顶部 ↑</a>第四章工作稿　·　补证编号 P01–P22 仅用于编辑，定稿前按原件核实后逐项处理。</footer>
+</main>
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+function fold(z){return z.normalize("NFKC").toLowerCase().replace(/μ|µ/g,"u").replace(/[ \n\t\r\u00a0]/g,"")}
+function setup(type){
+ const q=$(type+"Text"),s=$(type+"Sec"),t=$(type+"Cat"),reset=$(type+"Reset"),label=$(type+"Num");
+ const list=[...$(type+"List").querySelectorAll("article")];
+ const data=list.map(x=>({x,sec:x.dataset.sec.split(" "),cat:x.dataset.cat,body:fold((type==="gap"?x.textContent.replace(x.querySelector(".excerpt").textContent,""):x.textContent)+" "+x.dataset.more)}));
+ function update(){
+  const v=fold(q.value),vSec=s.value,vCat=t.value;let m=0;
+  data.forEach(item=>{
+   const catok=!vCat||vCat===item.cat||(vCat==="期刊"&&["论文集","期刊全文","作者摘要"].includes(item.cat))||(vCat==="全文"&&["论文集","期刊全文"].includes(item.cat));
+   const matched=/^p\d{2}$/.test(v)?(type==="gap"?item.x.id.toLowerCase()===v:!!item.x.querySelector('a[href="#'+v.toUpperCase()+'"]')):type==="ref"&&/^\[?\d+\]?$/.test(v)?item.x.id==="R"+Number(v.replace(/[\[\]]/g,"")):item.body.includes(v);
+   const ok=matched&&catok&&(!vSec||item.sec.includes(vSec));
+   item.x.hidden=!ok;if(ok)m++;
+  });
+  label.textContent=m+" / "+list.length+(type==="ref"?" 条":" 处")+(m?"":"，请调整筛选条件");
+ }
+ function clear(){q.value=s.value=t.value="";update()}
+ q.addEventListener("input",update);s.addEventListener("change",update);t.addEventListener("change",update);reset.addEventListener("click",clear);update();return clear;
+}
+const resetGap=setup("gap"),resetRef=setup("ref");
+function show(id){
+ const target=$(id);if(!target)return;
+ if(target.hidden){if(target.classList.contains("gap"))resetGap();else resetRef()}
+ if(target.matches("article"))target.scrollIntoView({block:"start"});
+}
+window.addEventListener("hashchange",()=>show(location.hash.slice(1)));
+document.addEventListener("click",ev=>{const a=ev.target.closest('a[href^="#"]');if(a)show(a.getAttribute("href").slice(1))});
+if(location.hash)show(location.hash.slice(1));
+const sections=Array.from(document.querySelectorAll("section"));
+function nav(){let cur=sections[0].id;for(const e of sections)if(e.getBoundingClientRect().top<115)cur=e.id;
+ document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("active",a.getAttribute("href")==="#"+cur))}
+window.addEventListener("scroll",nav,{passive:true});nav();
+})();
+</script>
+</body></html>

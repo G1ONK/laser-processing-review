@@ -1,0 +1,1857 @@
+Nature Materials | Volume 21 | November 2022 | 1225–1239 1225
+nature materials
+Review Article https://doi.org/10.1038/s41563-022-01383-2
+Two-dimensional devices and integration 
+towards the silicon lines
+Shuiyuan Wang  1,5, Xiaoxian Liu1,5, Mingsheng Xu2,5, Liwei Liu3,5, Deren Yang2
+and Peng Zhou  1,3,4
+Despite technical efforts and upgrades, advances in complementary 
+metal–oxide–semiconductor circuits have become unsustainable in 
+the face of inherent silicon limits. New materials are being sought to 
+compensate for silicon deficiencies, and two-dimensional materials are 
+considered promising candidates due to their atomically thin structures and 
+exotic physical properties. However, a potentially applicable method for 
+incorporating two-dimensional materials into silicon platforms remains to 
+be illustrated. Here we try to bridge two-dimensional materials and silicon 
+technology, from integrated devices to monolithic ‘on-silicon’ (silicon as 
+the substrate) and ‘with-silicon’ (silicon as a functional component) circuits, 
+and discuss the corresponding requirements for material synthesis, device 
+design and circuitry integration. Finally, we summarize the role played 
+by two-dimensional materials in the silicon-dominated semiconductor 
+industry and suggest the way forward, as well as the technologies that are 
+expected to become mainstream in the near future.
+Performance advancements in integrated circuits (ICs) have been 
+achieved through continuous dimensional scaling to increase the 
+transistor density1. The size shrinking of the field-effect transistor (FET) follows the Dennard scaling but finally stops due to doping complexity and gate leakage. Efforts in architectural iteration 
+and optimization then take over to mitigate short-channel effects 
+(SCEs). Following the remarkable success of fin-shaped FETs (FinFETs), architectures such as multibridge channel FETs (including 
+nanosheets, forksheets) and complementary FETs (CFETs) have 
+emerged, which hold promise to further continue Moore’s law. In 
+addition, scaling rules require that the channel thickness be reduced 
+with decreasing gate length to ensure sufficient electrostatics for 
+suppressing SCEs2. However, imperfections in the surface and 
+interior of the bulk silicon inevitably lead to a marked drop in carrier mobility when the channel thickness is below 4 nm (Fig. 1b)
+3
+. 
+Although related technologies continue to advance, lattice and 
+quantum tunnelling limitations will lead to termination of silicon 
+scaling in the foreseeable future.
+Two-dimensional (2D) materials appear to be promising candidates, as their dangling-bond-free passivated surfaces minimize 
+scattering effects and guarantee mobility at atomic-scale thicknesses 
+without degradation3, as shown in Fig. 1b. The mobility limited by 
+intrinsic and extrinsic scattering regimes has been systematically 
+evaluated using theoretical models of the Boltzmann transport 
+equation and Fermi’s golden rule, which indicate that low charge 
+impurity concentration inside or outside the 2D channel guarantees high mobility4
+. However, as carrier free scattering lengths are 
+typically greater than 10 nm, there is some uncertainty in assessing 
+mobility alone, particularly for scaled devices2. Instead, the current 
+density reflects a more comprehensive view. According to statistics 
+on the saturation current of transition metal dichalcogenide (TMD) 
+devices with varying channel lengths and contact materials (Fig. 1c), 
+the on-state current undergoes a transition from contact limited to 
+channel limited at velocity saturation, and the current density of 2D 
+short-channel devices is comparable to that of a strained silicon transistor at the 90 nm node5
+, which is close to the high-performance (HP) 
+Received: 8 June 2022
+Accepted: 14 September 2022
+Published online: 25 October 2022
+ Check for updates
+1
+Shanghai Key Lab for Future Computing Hardware and System, School of Microelectronics, Fudan University, Shanghai, China. 2State Key Laboratory 
+of Silicon Materials, School of Micro-Nano Electronics & Materials Science and Engineering, Zhejiang University, Hangzhou, China. 3
+Frontier Institute of 
+Chip and System & Qizhi Institute, Fudan University, Shanghai, China. 4
+Hubei Yangtze Memory Laboratories, Wuhan, China. 5These authors contributed 
+equally: Shuiyuan Wang, Xiaoxian Liu, Mingsheng Xu, Liwei Liu.  e-mail: pengzhou@fudan.edu.cnNature Materials | Volume 21 | November 2022 | 1225–1239 1226
+Review Article https://doi.org/10.1038/s41563-022-01383-2
+channel with monolayer graphene as the modulation gate8, which 
+reveals the scaling potential of 2D materials (Fig. 1c). Furthermore, the 
+rich band structures and lattice-matching-free van der Waals (vdW) 
+interfaces enable 2D materials to be used in devices and systems for 
+diverse applications3
+, as illustrated in Fig. 1a. This is no longer just of 
+laboratory interest for academia; semiconductor giants have joined 
+the ranks of 2D materials research9–12. However, there is still a lack 
+of clear and unified direction for development of 2D materials in 
+the silicon-dominated semiconductor industry. Currently, most 2D 
+devices and circuits towards this direction only use silicon wafers as 
+and low-power (LP) targets of the International Roadmap for Devices 
+and Systems (IRDS2028)
+6
+. In addition, with thickness scaling, the silicon 
+bandgap is subject to quantum confinement effects and widening, 
+while 2D materials benefit from intrinsically ultrasmall thickness and 
+relatively large effective mass, showing strong robustness to quantum effects7
+. The 2D devices have a native silicon-on-insulator-like 
+structure that is effectively immune to SCEs and benefits from flexible 
+matching of effective mass and bandgap combinations to enable performance beyond that of silicon2
+, especially for short channels. A gate 
+length of 0.34 nm has been demonstrated by applying a vertical MoS2
+1 10
+101
+102
+103
+Mobility (cm2 V–1 s–1
+)
+Channel thickness (nm)
+MoSe2
+Graphene
+Si (e–
+)
+Si (h+)
+Ge
+MoS2
+(strained)
+MoS2
+WSe2
+WS2
+Perfect surface vs dangling bonds
+2D materials vs bulk materials
+Hybrid 2D–silicon device and circuit application scenarios
+Communication
+Advanced
+logic
+Memory
+Sensing/imaging
+All-optical
+computing
+Neuromorphic
+computing
+Quantum
+computing
+a
+1
+10
+100
+Gate length (nm)
+Planar 
+Si FET
+FinFET
+in labs
+2D channel
+Nano 
+GAA
+CNT 
+channel
+1999
+2021
+1999
+2004
+2006
+2016
+2012
+2017
+2016
+2022 Silicon back gate
+SiO2
+Al screening
+Source
+Drain
+AlOx
+HfO2
+Graphene edge gate
+MoS2
+0.34 nm gate
+d
+b c
+10–2 10–1 100 101 102
+10–1
+100
+101
+102
+103
+LP IRDS2028
+HP IRDS 90 nm strained Si 2028
+Velocity saturation
+(optimal contact)
+Limited by contact
+Dimension scaling
+Channel length (µm)
+On-state current (µA µm–1)
+2D TMDs
+(varying contacts)
+MoS2
+WSe2
+WS2
+SnS2
+ReSe2
+Fig. 1 | Summary of applications and potential for 2D materials integrated 
+with silicon. a, Application scenarios for 2D silicon devices. The hybrid 
+integrated devices show great potential in logic, memory, communication, 
+photonics and novel computing systems. b, Carrier mobility as a function of 
+channel thickness. The mobilities of Si and Ge degrade as thickness decreases, 
+while 2D materials maintain high mobility at the subnanometre scale1,118,119. 
+c, On-state current of TMD devices with varying channel lengths and contact 
+materials5,113; filled and open red stars indicate the HP and LP targets for 
+IRDS, respectively2028. d, Roadmap of gate-length scaling for different device 
+structures8,120. 2D devices show great potential for scaling to below 1 nm. GAA, 
+gate-all-around transistor; CNT, carbon nanotube. A recently reported 2D 
+vertical channel device with an ultimate gate length down to 0.34 nm is shown in 
+the right-hand panel8
+.Nature Materials | Volume 21 | November 2022 | 1225–1239 1227
+Review Article https://doi.org/10.1038/s41563-022-01383-2
+substrates, falling into the on-silicon category, rather than truly integrated with a complementary metal–oxide–semiconductor (CMOS). 
+Given the maturity of silicon technology, and the compatibility of 
+2D materials with both front end of line (FEOL) and back end of line 
+(BEOL) processes2, it will be an attractive strategy to heterogeneously 
+fuse them into incumbent silicon lines, here referred to as with-silicon 
+hybrid integration. The terminologies covered herein and their interrelationships are described in Box 1.
+In this Review, we focus on the milestone work that integrates 2D 
+devices and circuits with silicon technology, from 2D optoelectronic 
+devices for heterogeneous photonic ICs to wafer-scale 2D transistors implemented into silicon production lines. Subsequently, the 
+demonstrated monolithic on-silicon and with-silicon 2D ICs are 
+comprehensively summarized. The requirements and feasible 
+solutions for wafer-scale material synthesis, device design and 
+circuit integration are hierarchically discussed. Finally, we provide 
+perspectives on the roles that 2D materials are playing and the 
+way forward, including acting as an on-silicon platform to guide 
+silicon technology towards more Moore, and the use of with-silicon 
+hybrid integration to scale functionality for emerging more than 
+Moore applications.
+With-silicon 2D devices for heterogeneous 
+integration
+In this section, we discuss 2D devices for integration. Given the 
+many previous reviews of on-silicon 2D devices2,3, we concentrate 
+on the available with-silicon 2D devices, where silicon acts as a 
+component rather than a substrate. Currently, with-silicon devices 
+mainly consist of 2D hybrid optics and wafer-scale 2D transistors 
+fabricated on CMOS lines, and their advantageous potential will be 
+discussed.
+Optical devices for hybrid photonic ICs
+2D materials show strong light–matter interactions and can be freely 
+integrated on silicon waveguides to match the CMOS fabrication line. 
+Furthermore, their bandgaps could be easily tuned for hundreds of millielectronvolts through bandgap engineering, for instance, by changing 
+the dielectric environment, chemical doping and introducing strain13. 
+Box 1
+Terminologies and their interrelationships
+More Moore and more than Moore
+More Moore refers to the continuation of CMOS technology 
+through innovative research on and development of device 
+structure, channel materials, interconnects, high-κ dielectrics, 
+system architecture, manufacturing processes and so on to follow 
+Moore’s law for scaling, that is to say, doubling the number of 
+transistors every 2–3 years, mainly for digital logic and memory 
+circuits.
+More than Moore focuses on functional diversity and is driven 
+by application requirements. With development, the market has 
+increasing expectations and demands for the Internet of Things, 
+biomedical electronics and other industries. That is, in addition to 
+computing and memory functions, consumers have also spawned 
+a higher pursuit of technologies such as sensing, photonics, and 
+quantum and brain-like intelligence. Chip performance is no longer 
+improved by mere strong transistor scaling, but more by circuit 
+design and system algorithm optimization to integrate useful new 
+functions.
+On-silicon and with-silicon 2D devices and circuits
+On-silicon 2D devices and circuits are demonstrations that only use 
+silicon wafers as substrates and do not truly integrate with silicon 
+devices or CMOS processes; notably, most of the 2D devices and 
+circuits reported to date fall into this category, including logic36–38,100, 
+RF101,102, photovoltaic103,104 and IMC circuits46,47,105–107, ANN chips48,49 and so 
+on. The highest reported figures of merit have been summarized in the 
+table.
+With-silicon hybrid devices and circuits refer to the true 
+integration of 2D materials with silicon-based devices, circuits and 
+even mature CMOS production lines so that the advantages and 
+potential of 2D materials can be fully exploited. Although there 
+are still relatively few examples of with-silicon hybrid integration, 
+milestone work has emerged such as heterogeneous photonic 
+devices, 2D transistors produced on 300 mm process lines, 
+analogue–digital circuits, monolithic memory integration, imaging 
+and displays.
+Summary of record-high figures of meritfor different on-silicon 
+2D ICs
+2D silicon wind tunnel platform
+Wind tunnels can artificially provide and control airflow and are used 
+to study aerodynamic effects around aircraft. One of the most attractive potential applications of 2D materials in the current silicon era is 
+to act as a wind-tunnel-like platform for device and circuit innovation 
+towards more Moore. Advanced scaling spawns a relentless pursuit 
+of new materials and device architectures. However, the cost of 
+experimenting with new devices on established production lines 
+is unaffordable, while 2D materials provide a low-cost and rapid 
+validation platform for new ideas in structures and devices, gaining 
+generalizability and paving the way for silicon devices; that is, 2D 
+materials become the silicon wind tunnel. For example, the 2D 
+ultrafast non-volatile flash memory demonstrated on this platform 
+shows that synergistic optimization of the gate capacitance 
+coupling ratio, barrier height and interface quality is key to achieving 
+high-speed operation and non-volatile retention of flash memory, 
+which guides the structural design of silicon-based flash memory.
+On-silicon 
+2D IC
+Highest reported figure of merit in literature
+Logic gate 
+circuits
+Minimum consumption of single transistors for logic implementation37; supply voltage of 0.2 V (ref. 38); energy efficiency 
+of 622.35 TOPS W−1 (simulated)36; yield of 97% with 54,640 
+transistors108
+RF circuits Cutoff frequency of >100 THz (ref. 109) for MoS2/h-BN RF switch 
+with voltage/time of <1 V/1 ns (ref. 110)
+Photovoltaic 
+circuits
+Short-circuit current of 26.09 (24.8) mA cm−2, open-circuit 
+voltage of 0.84 (1.05) V, fill factor of 0.79 (0.78), conversion 
+efficiency of 17.32% (20.27%) with 2D graphdiyne ((PEA)2PbI4
+nanosheets) additive layer for organic111 (perovskite)112 solar cell
+IMC circuits Energy consumption per bit of ~aJ (ref. 113); accuracy of 96.87% 
+for MNIST recognition (simulated)46; device scale of 100 nm × 
+100 nm black phosphorus memristors114; circuit scale of 
+100 × 100 h-BN crossbar array115; yield of 98% with 104 devices47
+ANN chips Scale of 818 MoS2 transistors, accuracy of >97% for Braille letter 
+recognition (simulated)49; ultrafast speed of 40 ns (532 nm 
+laser, 10 W cm−2), throughput of 20 million bins per second48Nature Materials | Volume 21 | November 2022 | 1225–1239 1228
+Review Article https://doi.org/10.1038/s41563-022-01383-2
+SiC
+WS2
+MoS2
+Si
+InSe WSe2
+MoTe2
+InGaAs
+Ideal
+photoconductive
+Graphene
+Ge
+Commercial thermistor
+Detectivity (Jones)
+0.5 1.0 1.5 2.0
+107
+109
+1011
+1013
+1015
+Wavelength (µm)
+a
+c
+d
+Within device (~nm) Device level (1 µm) Wafer level (300 mm)
+300 mm wafer
+FinFETs
+Metal contact 2D devices
+Back gate
+2D monolayer 
+channel
+Top gate Source
+Drain
+Dielectric
+Top gate
+Back gate
+Oxide
+2D channel
+Source Drain
+4 6 8 10 12 14
+500
+750
+1,000
+1,250
+1,500
+On-current (µA µm–1)
+Gate length (nm)
+WS2-pFET
+WS2-nFET
+MoS2-pFET
+MoS2-nFET Si-nGAA
+–3 –2 –1 0 1 2 3 4
+10–11
+10–9
+10–7
+10–5
+Drain current (A µm–1)
+Gate voltage (V nm–1)
+ALD WS2
+device
+MOCVD WS2
+device
+Sacrificial SiWS2 device
+0 20 40 60 80 100 120 140
+100
+102
+104
+106
+108
+1010
+Conforming devices
+Non-conforming devices
+On/off ratio
+Distance from centre (mm)
+Yield ∼95%
+b
+0 400 800 1,200 1,600 2,000
+Wavelength (nm)
+Bandgap (eV)
+0 0.4 0.8 1.2 1.6 2.0
+Graphene
+MoS2
+MoSe2
+WS2
+WSe2
+MoTe2
+InSe
+Bandgap
+Wavelength
+10–2
+10–1
+100
+101
+102
+Nanolaser
+LED
+Single-photon emitter
+109
+1010
+1011
+1012
+1013
+Linewidth (nm)
+Bandwidth (Hz)
+Graphene
+thermal light
+emitter
+High-frequency 
+applications
+Commercial baseline
+Commercial 
+baseline
+Narrowband applications
+MoS2 WS2 WSe2 MoTe2
+Fig. 2 | Photonic devices and 2D transistors integrated into CMOS lines.
+a, Tunable bandgap and wavelength of 2D materials. The darker areas refer to 
+the bandgap/wavelength tunable range119,121. b, Summary of on-chip hybrid 
+light source122–126. TMDs and graphene have potential for narrowband and 
+high-frequency applications, which require smaller linewidth and larger 
+bandwidth, respectively. c, Summary of reported hybrid photodetectors18,20,123,127
+and commercial performance baselines128 at room temperature. Graphene 
+photodetectors generally work as thermistors, while TMD detectors serve as 
+photoconductive detectors. d, WS2 transistors integrated on a 300 mm CMOS 
+line. The upper panels show device structures at different scales12,129. The lower 
+panels show the scaling characteristics27, transfer curve with different growth 
+methods130 and yield of the co-integrated WS2 devices28. ALD, atomic layer 
+deposition.Nature Materials | Volume 21 | November 2022 | 1225–1239 1229
+Review Article https://doi.org/10.1038/s41563-022-01383-2
+Adjustable bandgaps determine the appropriate broad-spectrum 
+operating wavelengths in photonic devices (Fig. 2a). Currently, 2D 
+light sources, photodetectors, modulators and waveguides have been 
+demonstrated14–16, which enable fusion with silicon waveguides to open 
+up pathways for photonic ICs.
+The lattice mismatch between the dominant light source of III–V 
+compounds and the silicon poses a challenge for on-chip integration. 
+2D material light sources that are silicon compatible and are free of lattice strain offer an alternative. Due to the superior thermal conductivity 
+of graphene, ultrafast (~92 ps) thermal light emitters with bright light 
+emission from visible to near-infrared have been demonstrated14. Compared with commercial lasers, graphene thermal light emitters typically 
+exhibit higher speed and wider operating bandwidth (up to terahertz), 
+showing potential for high-frequency applications (right-hand side of 
+Fig. 2b). On-chip light source potential is also demonstrated by integrating a TMD monolayer onto silicon nitride waveguides. Unlike graphene 
+thermal light emitters, TMDs such as MoS2 and MoTe2 are more efficient 
+at producing monochromatic light with narrow linewidths. TMD-based 
+light-emitting devices, including nanolasers, light-emitting diodes 
+and single-photon emitters, generally show linewidths comparable 
+to or narrower than those of silicon lasers, making them suitable for 
+narrowband applications (left-hand side of Fig. 2b). For photodetectors, benefiting from high mobility (~105
+ cm2 V−1 s−1) and fast exciton 
+relaxation (<150 fs), graphene integrated with silicon waveguides 
+shows high-frequency optical detection and high response17. Figure 2c
+summarizes the performances of 2D photodetectors and performance 
+baselines for commercial photodetectors, where graphene photodetectors generally have a wide operable wavelength, covering the 
+communication bands (1,530–1,565 nm), and detectivity comparable 
+to or better than that of commercial thermistors18. However, due to the 
+zero-bandgap nature, large dark currents in graphene photodetectors 
+remain a problem that requires further optimization and reduction. 
+TMDs, represented by MoS2, possess Van Hove singularities in the 
+electronic density of states, showing strong resonant light absorption 
+(>20%) and better off-state characteristics. MoS2 photodetectors integrated with 0.18 μm CMOS devices have been demonstrated to show an 
+extremely low dark current of 670 fA (ref. 19). In the near-infrared range 
+for optical communications, graphene and MoTe2 show performance 
+comparable to that of commercial Ge and InGaAs photodetectors 
+(Fig. 2c). In addition, their broad bandwidth (graphene) and high 
+detectivity (MoTe2) make them strong candidates for on-chip 
+optical integration20. Although strong light–matter interaction has 
+been demonstrated in intrinsic 2D materials (~10 times larger than 
+Si), the absolute value may not be as high as expected when scaled 
+down to atomic thickness. Therefore, the thickness of devices must be 
+taken into account when designing photodetectors, and it is crucial to 
+explore new mechanisms to overcome this effect to further improve 
+responsivity. One example is the fabrication of 2D photodetectors 
+on silicon or silicon nitride waveguides, which have been shown to 
+enhance the light–matter interaction and induce a higher photoresponse21. Inducing trap states could also be an efficient way to enhance 
+responsiveness, but would have a side-effect on the speed.
+Compound semiconductor (for example, GaAs) modulators 
+enable effective modulation of terahertz waves with a high tunable 
+depth and a high speed in the far-infrared region, but substantially 
+degenerate in the mid- or near-infrared region15. Graphene modulators integrated on silicon waveguides hold promise to solve this 
+problem. By utilizing the gate-tunable electroabsorption effect or 
+gate-voltage-dependent refractive index changes22, graphene could 
+realize electro-optic modulation. In addition, due to the superior thermal conductivity, graphene could efficiently change the refractive 
+index of silicon waveguides, thus realizing thermo-optic modulation23. 
+Due to the unique linear dispersion of electrons, graphene modulators 
+show strong and universal interaction with light, giving both modulators widely tunable wavelengths (up to 12 μm) while maintaining 
+modulation depths comparable to those of conventional modulators15. 
+However, the intrinsic speed of these modulators is subject to their 
+resistance–capacitance time constant or thermal diffusivity time. In 
+this aspect, all-optical modulators can be implemented in the photonic domain only for signal processing, greatly reducing losses and 
+response times, and may be promising candidates. Various 2D materials, such as MoTe2 and black phosphorus, show potential in this field24,25, 
+but their integration still requires more effort. Regarding waveguides, 
+the introduction of graphene oxide coating can markedly enhance the 
+nonlinear properties of silicon-based waveguides, where the nonlinear 
+wave generation efficiency increases by up to 100-fold16,26, making 
+them suitable for nonlinear photonics. However, there is an increase 
+in propagation losses, which needs to be further addressed. In general, 
+hybrid systems that integrate 2D optical modules with silicon photonics show potential in terms of operating speed, spectral bandwidth and 
+detection sensitivity, which is envisioned to present opportunities for 
+photonic ICs.
+2D transistors integrated into CMOS lines
+As silicon scaling is approaching the limit, 2D materials are being 
+introduced as candidates for sub-1-nm nodes6. IMEC (Interuniversity 
+Microelectronics Centre) has put much effort into the with-silicon 2D 
+transistor, realizing a dual-gate WS2 transistor BEOL integrated with 
+silicon FinFET devices on a 300 mm line (Fig. 2d)
+27,28. The gate length of 
+2D double-gate devices can be reduced to 2 nm while still showing notable switching and better scaling potential than silicon gate-all-around 
+transistors (left-hand panel of Fig. 2d)
+12. Although the mobility of WS2
+degrades to 3 cm2 V−1 s−1, the maximum current remains at 100 μA μm−1
+due to the low side contact resistance, and could be further improved by 
+modifying the defect density or contact barrier height. Such hybrid integration can be realized through both transfer and direct growth routes, 
+but there are trade-offs to device performance. A comparison shows 
+that metal organic chemical vapour deposition (MOCVD) at 750 °C may 
+be a compromise to minimize the impact on the backside dielectric 
+while maintaining high material quality, and the fabricated transistors still exhibit on/off ratios as high as 107
+ (middle panel of Fig. 2d). 
+Subsequently, the radial homogeneity and yield of the hybrid integrated 
+wafer-level transistors were improved by limiting the mechanical stress 
+on the material and using distributed top contacts (right-hand panel 
+of Fig. 2d)
+28. Recently, Intel also reported the integration of 2D FETs, 
+which have achieved high on-state currents of 330/50 μA μm−1 (NMOS/
+PMOS) using Bi/Ru contacts9, on 300 mm wafers.
+Monolithic on-silicon and with-silicon 2D ICs
+Monolithic integration has become a recognized trend, not only for 
+circuit area and cost considerations, but also for simpler complexity 
+and advanced functionality29. Here, we present the current status and 
+progress of monolithic on-silicon (Fig. 3a) and with-silicon (Fig. 4a) 2D 
+ICs for diverse functions, and discuss the advantages of 2D materials 
+in circuit applications.
+Monolithic on-silicon 2D ICs
+A range of logic gate circuits have been implemented based on 2D materials, although for most 2D devices there is still room for gate-length 
+scaling. Using typical silicon pseudo-NMOS logic as a benchmark, 
+Fig. 3b compares the transistor consumption of 2D logic gates and 
+calculates the normalized transistor savings30. The 2D pseudo-NMOS 
+logic still follows the design of silicon technology and does not achieve 
+transistor savings31–34, while the 2D tunable logic formed by the intrinsically reconfigurable polarity35,36 and light-switchable feature37 enables 
+a notable reduction in transistor consumption, particularly for XOR 
+logic30. In addition to transistor savings, 2D tunable logic units offer 
+compelling advantages in terms of operating voltage (sub-1 V)38 and 
+energy efficiency (622.35 trillion operations per second (TOPS) W−1)
+36. 
+Monolithic on-silicon logic circuits implemented by stacking multilayer Nature Materials | Volume 21 | November 2022 | 1225–1239 1230
+Review Article https://doi.org/10.1038/s41563-022-01383-2
+2D devices along the third dimension have also been demonstrated39, 
+which increases the integration density and enriches the circuit functionality. Furthermore, electrostatic gated dynamic switching and 
+disordered carrier transport in 2D transistors have been demonstrated 
+for building security primitive circuits and implementing physically 
+unclonable functions40.
+The high carrier mobility and saturation velocity make graphene suitable for high-speed radio-frequency (RF) circuits, and a 
+representative wafer-level RF mixer has been demonstrated that can 
+operate up to ~10 GHz (ref. 41), as shown in Fig. 3c. However, due to the 
+semimetallic nature of graphene, which gives it inadequate switching ratio and voltage gain, TMDs with higher intrinsic gain (>30) 
+and operable frequency (50 GHz) become attractive alternatives42. 
+In addition, reversing the integration process has been shown to 
+eliminate device degradation caused by BEOL interconnection and 
+increase the conversion gain of RF ICs29. Driven by the excellent 
+photoelectric response of 2D TMDs, numerous optoelectronic ICs 
+have been explored. Intriguingly, a photovoltaic cell circuitry was 
+recently constructed by doping TMDs with visible laser scanning of 
+metal electrodes to form polarity-switchable 2D channels43, as shown 
+in Fig. 3d. The current output of the integrated bipolar junction transistor arrays shows the tunability of the channels, which provides a 
+promising solution for monolithic 2D ICs on silicon43. Furthermore, 
+high-sensitivity image sensor circuits have been proposed using 
+MoS2 phototransistors as active pixels, and successfully realized 
+image-sensing characteristics44.
+60
+70
+80
+90
+100
+Accuracy (%)
+Oxide ElectrolyteOrganic FerroelectricPerovskite2D
+TMDs
+–0.5 0 0.5
+–40
+–20
+0
+20
+40
+Current (nA)
+Vb (V)
+N–P
+P–N
+P–P
+N–P–N
+N
+P
+10 µm
+Vb = 0.25 V
+On-silicon 2D ICs
+Silicon substrate
+a b
+c d
+e f
+f
+RF – fLO(0.2 GHz)
+f
+RF (3.8 GHz)
+f
+LO (4 GHz)
+f
+RF + fLO (7.8 GHz)
+Input RF
+2 µm Source 
+Source 
+Drain
+Graphene
+Dielectric
+gate
+GFET
+RF mixer
+Gate 
+bias
+Output signal
+Input LO
+P2
+P1
+P3
+P4 L1
+L2
+IMC circuits for MNIST recognition 
+V1
+V2
+Vm
+G1
+G2
+Gm
+…
+…
+…
+…
+…
+…
+…
+…
+I
+1
+I
+1
+I
+2
+I
+j
+I
+n
+I
+2 I
+n
+…
+Memory cells Input 
+voltage
+Weight 
+matrix
+Output
+current
+…
+…
+G11
+G21
+Gm1
+G12
+G22
+Gm2
+G1j
+G2j
+Gmj
+G1n
+G2n
+Gmn
+Gi1 Gi2 Gij Gin
+…
+…
+…
+… …
+… …
+… …
+… …
+…
+x =
+T T
+…
+…
+…
+…
+…
+…
+MAC operation: I
+j
+ = Σi ViGij
+0
+2
+4
+6
+8
+10
+Transistor consumed
+0
+20
+40
+60
+80
+100
+Transistor savings (%)
+References
+Standard 
+Si NMOS
+Planar gate
+NOR logic
+NAND logic
+XOR logic
+2D NMOS logic 2D tunable logic
+Si 31 32 33 34 35 36 37 30
+Low High 
+Sparse Dense 
+Pressure on skin
+Encoded current
+Braille classification Accuracy (%)
+Training epoch
+1 10 20
+100
+2.0
+1.5
+1.0
+0.5
+0
+1 2 3 Neuron no.
+4
+Weight no.
+5 6 1 2 3 456789
+80
+60
+40
+20
+0
+30 40
+1 mm
+V1
+V2
+Vi
+Vm
+W (V)
+Fig. 3 | Monolithic on-silicon 2D circuit demonstrations. a, Schematic of 
+on-silicon 2D ICs, which use 2D materials to replicate CMOS circuits on silicon 
+wafers, and show potential in some aspects. b, Logic gates constructed from 2D 
+materials achieve savings in transistor consumption compared with silicon30. 
+c, Representative graphene mixer circuit41, in which fRF and fLO are the input RF and 
+local oscillator signal frequencies, respectively, which shows the potential of 2D 
+materials in high-speed RF applications. GFET, graphene field-effect transistor. 
+d, Laser scanning enables controlled switching of the 2D channel to build a 
+photovoltaic cell circuit43. Vb, voltage on the base electrode. e, Implementation of 
+IMC circuits and statistics on simulated MNIST recognition accuracy achieved by 
+IMC solutions based on different material systems (oxides, electrolytes, organics, 
+ferroelectrics and perovskites). The 2D TMD IMC circuit achieves a comparable 
+accuracy with less variation. Vm, Vi
+, the input voltages in row m, i; Gj, Gn, the device 
+conductances in column j, n; Ij
+, In, the output currents in column j, n. f, An ANN 
+chip consisting of 818 MoS2 transistors, which encodes the pressure felt by the 
+skin into current pulses and enables high-precision classification of tactile Braille 
+characters49. Figure adapted with permission from: c, ref. 41, AAAS; d, ref. 43, 
+Springer Nature Ltd; f, ref. 49, Elsevier.Nature Materials | Volume 21 | November 2022 | 1225–1239 1231
+Review Article https://doi.org/10.1038/s41563-022-01383-2
+The von Neumann architecture faces serious challenges as 
+datacentric workloads proliferate in the era of intelligence45. On the 
+basis of Ohm’s law and Kirchhoff’s laws, in-memory computing (IMC) 
+techniques utilizing non-volatile memory for multiply–accumulate 
+(MAC) operations have emerged to handle data-intensive tasks, as 
+shown in Fig. 3e. IMC enables elimination of the time and energy losses 
+CMOS circuitry
+Adjacent dies in a wafer
+Memory 
+Sensor
+Advanced logic transistor
+MBCFET
+CFET
+Interconnection
+With-silicon hybrid 2D ICs for functionality integration 
+With-silicon
+hybrid dies
+0
+3
+6
+9
+12
+Number of stacked layers
+Gate length (nm)
+13 20 32 65
+0 2 4 6 8 10
+0.01
+0.10
+Interconnect wire capacitance
+Parasitic capacitance (fF)
+Stacked layers
+3 nm silicon
+4-layer MoS2
+4-layer WSe2
+10–3 10–2 10–1 100 101 102
+101
+102
+103
+Thickness (µm)
+Thermal conductivity
+(W m–1 K–1)
+Copper
+Silicon
+Bulk
+Graphene
+h-BN
+MoS2
+0 25 50 75 100
+25
+50
+75
+100
+Copper
+Cobalt
+Ruthenium
+Doped graphene
+Thickness = 20 nm
+Width (nm)
+Resistivity (µΩ cm)
+a
+b c
+d e
+10–10 10–8 10–6 10–6
+10–4
+10–2
+10–2
+10–1
+∆R/R
+Irradiance (W cm–2)
+Starlight Quarter moon Full moon Twilight 
+Photodetector with 
+Photodetector 0–100 Hz bandwidth
+lock-in at 100 Hz
+Graphene pixel–
+CMOS readout IC
+∆V (V)
+CDS
+CTIA
+VSS VREF
+Vout
+VDD
+Column select Row select
+… Vertical interconnects …
+R1
+R2
+Output driver
+CMOS readout IC
+High-quality 2D material films (graphene)
+Functional modifying materials (quantum dots)
+VDD1
+VSS VSS
+VOUT
+VDD2
+NMOS 2D GFET
+PMOS
+CMOS
+R
+Type I
+Type II
+Time
+Vin– vout
+Type I Type II
+Fig. 4 | Monolithic with-silicon hybrid integration. a, Schematic of monolithic 
+with-silicon hybrid 2D IC dies, where 2D components are fused to scale the 
+system performance and functionality. MBCFET, multibridge channel FET. 
+b, Graphene as an interconnect material has better electrical and thermal 
+conductivity than conventional interconnects, and can suppress thermal 
+effects. c, Quantum-dot-modified graphene pixels were integrated with CMOS 
+readout IC to build a hybrid camera, which enables high-resolution detection 
+and broadband imaging54. CTIA, capacitive transimpedance amplifier; CDS, 
+correlated double sampler; R1, tunable compensation resistance; R2, blind pixel 
+resistance; VDD, drain voltage; VSS, source voltage; VREF, reference voltage; Vout, 
+output voltage; △R/R, △V, light-induced resistance and voltage variations. 
+d, Monolithic digital–analogue hybrid circuit consisting of CMOS ring oscillators 
+and a multimode graphene phase shifter56, which provides an ideal strategy 
+for mixed-signal ICs. VDD1, VDD2, bias voltages to the CMOS ring oscillator and 
+graphene phase shifter; R, pull-up resistor for graphene multimode phase shifter; 
+VSS, source voltage; VOUT, output voltage; VIN−VOUT, modulation of the input/
+output voltage. e, 2D channels require fewer stacked layers than silicon to achieve 
+the reset target (100 μA) in hybrid memory integration. The parasitic capacitance 
+of a device with 13 nm gate length as a function of stacked layers indicates 
+that the 2D channel enables immunity to parasitic effects when scaled down 
+(<10 layers)60. Panel c adapted with permission from ref. 54, Springer Nature Ltd.Nature Materials | Volume 21 | November 2022 | 1225–1239 1232
+Review Article https://doi.org/10.1038/s41563-022-01383-2
+associated with the physical separation of memory and computing and 
+improves the system energy efficiency. The atomically ultrathin 2D 
+TMDs allow IMC circuits to further reduce the operating voltages and 
+energy consumption1
+, even enabling MAC operation with a voltage of 
+0.42 V and a switching energy of 20 fJ per bit46. Applying MAC circuits 
+to artificial neural networks (ANNs) can demonstrate the Modified 
+National Institute of Standards and Technology database (MNIST) 
+handwritten digital image recognition. 2D hexagonal boron nitride 
+(h-BN) memristive arrays with high yield (98%) and low cycle-to-cycle 
+(1.53%) and device-to-device (5.74%) variations are also promising 
+for ANN modelling47. The lower panel in Fig. 3e tallies the MNIST recognition accuracies obtained with various IMC solutions, where 2D 
+TMD-based IMC circuits generally realize fairly high accuracies and 
+less variation than other materials.
+Although the vast majority of 2D IMC circuits for ANNs are still in 
+simulation, several hardware implementations have arisen. Promisingly, the WSe2 optoelectronic sensor array has been utilized as its own 
+neural network to implement ultrafast machine vision48. It is a pioneering demonstration of a 2D hardware ANN that can efficiently process 
+images without conversion to digital signals, but still at a small scale. 
+Furthermore, a prototype microprocessor and ANN chip consisting of 
+hundred-level MoS2 transistors have been reported, which can execute 
+user-defined programs32, and perform high-precision tactile Braille 
+character classification by encoding skin-perceived pressure into current pulses49 (Fig. 3f), respectively. In addition, there is a class of 2D IMC 
+circuits dedicated to logic computations and signal processing. The 
+logic-in-memory circuit is capable of performing NAND and XOR operations within reconfigurable MoS2 floating-gate transistors45, as well 
+as the proposed 2D homogeneous transistor–memory architecture 
+for simultaneous analogue signal processing–memory operations50.
+Monolithic with-silicon hybrid 2D ICs
+The pragmatic opportunity for 2D materials is as a technology complementary to heterogeneous integration with silicon3
+, that is, incorporation with various 2D architectures to form monolithic with-silicon hybrid 
+ICs for enhanced performance and enriched functionality (Fig. 4a). 
+First, the mainstream copper, local cobalt and ruthenium interconnects reach a dead end as the width scaling and the climbing resistivity 
+lead to severe self-heating effects. As a typical non-computational 
+application, the introduction of appropriate doping in graphene to 
+modulate conductivity enables negligible increase in the resistivity 
+and a higher current density than conventional interconnects (Fig. 4b
+top panel), which provides an effective solution to interconnect challenges. Furthermore, the ultrasmall thickness and non-degenerate 
+high in-plane thermal conductivity of 2D interconnects allow them 
+to exhibit better thermal behaviour between and within tiers (Fig. 4b
+bottom panel). This minimizes total dielectric thermal resistance and 
+cumulative self-heating51, reduces overheating effects caused by multilayer stacking and eliminates device hot spots that inhibit mobility and 
+breakdown channels. 2D interconnects represented by graphene allow 
+for more aggressive vertical scaling52, which markedly reduces parasitic effects and switching energy and increases integration density53.
+Monolithic integration of image sensors enables pixel-parallel signal processing and high-speed imaging, yet commercial CMOS image 
+sensors still face challenges in detection sensitivity and are generally 
+limited to the visible range. 2D materials offer options of different 
+wavelengths for sensitive detection and imaging, particularly for the 
+mid/long-wavelength ranges, where existing technologies need to be 
+improved in terms of performance, reliability and ease of integration. 
+Representatively, graphene and quantum-dot-based sensitive pixel 
+arrays were integrated with CMOS readout circuitry to develop a monolithic hybrid broadband imaging camera from ultraviolet to visible 
+and infrared light54. It demonstrates high-resolution detection from 
+starlight to twilight illumination and can be further improved through a 
+customized readout circuit (Fig. 4c). In addition, LP monolithic imaging 
+systems that integrate TMD optical sensing arrays with silicon-based 
+logic transistors and memory circuits have been demonstrated55. The 
+introduction of 2D materials to build monolithic heterogeneous imaging sensors is essential for HP, broad-spectrum imaging techniques.
+The hybrid introduction of 2D materials also shows benefits for 
+computational systems, including digital–analogue ICs and monolithic 
+memory integration. Graphene is considered unsuitable for digital 
+applications due to its lack of bandgap, but its high carrier mobility 
+and saturation velocity offer potential for analogue applications. For 
+mixed-signal ICs, using CMOS in digital circuits and graphene in analogue circuits may be an ideal strategy. This idea has been experimentally verified by monolithic digital–analogue hybrid ICs consisting of 
+CMOS ring oscillators with a multimode graphene phase shifter56, as 
+shown in Fig. 4d. The received first-level ring oscillator signal is passed 
+through a resistor-loaded graphene phase shifter (type I) to obtain a 
+three-mode output, while the complementary push–pull structure 
+(type II) corresponds to a two-mode output. Additionally, sequential 
+integration schemes using three-dimensional (3D) stacking instead 
+of planar arrangements can overcome the incompatibility between 
+non-traditional processes involved in 2D device preparation and CMOS 
+FEOL57, reducing process complexity and increasing integration58.
+Monolithic memory integration improves bandwidth, latency and 
+energy efficiency, providing a solution for datacentric tasks. However, 
+the inconsistent thermal budgets of silicon devices (600–1,000 °C) and 
+copper interconnects (<400 °C) become major roadblocks. Since interconnects have been discussed above, here we focus on the 2D channel, 
+which serves as an alternative solution for overcoming thermal barriers 
+in monolithic memory integration. Two-level stacked one-transistor–
+one-resistor monolithic 3D memory integration has been realized, 
+with energy-efficient MoS2 transistor selectors and h-BN resistive 
+random-access memory as cells59. Further, circuit simulations show that 
+2D channels with higher mobility at the sub-5-nm scales require fewer 
+stacking layers to support the reset target of resistive random-access 
+memory cells (histogram in Fig. 4e)
+60. Although an increased number 
+of layers will lead to an increase in parasitic capacitance, the interconnect wire capacitance still dominates at less than 10 layers (blue line 
+in Fig. 4e). The 2D channel is immune to stacking-induced parasitic 
+effects, while ultrathin silicon devices will be inhibited. This implies 
+that stacked HP 2D channels can further simplify the manufacturing 
+complexity, increase the integration density and reduce the interlayer 
+parasitic capacitance. In summary, monolithic with-silicon heterogeneous ICs can exploit the full complementary potential of 2D materials 
+for both non-computational and computational applications.
+Requirements for material synthesis, device 
+design and circuit integration
+In this section, the bottom-up requirements for 2D device design and 
+circuit fabrication will be discussed, from the material level to the device 
+and the circuit level.
+Material synthesis, doping and transfer
+The synthesis of 2D films with wafer-scale spatial homogeneity becomes 
+the basis for integrated applications, and Table 1 shows a comparison of 
+the metrics for various synthesis methods. Exfoliation, chemical vapour 
+transport, molecular beam epitaxy and atomic layer deposition are 
+either limited to laboratory fabrication or suffer from imperfections in 
+layer uniformity and crystalline quality of large-area materials61. Since 
+MOCVD faces high precursor and environmental costs62, chemical 
+vapour deposition (CVD) appears to be the most promising method, 
+once its growth temperature fits within the BEOL thermal budget. However, some key synthesis parameters in CVD can be limited by instrumentation63, making dedicated 2D film growth systems indispensable. 
+Direct deposition of 2D layers on CMOS is desirable, but the film quality 
+of 2D materials grown on silicon substrates is not satisfactory and other 
+crystalline substrates have become the alternative64. In particular, the Nature Materials | Volume 21 | November 2022 | 1225–1239 1233
+Review Article https://doi.org/10.1038/s41563-022-01383-2
+orientational growth of 2D single crystals on α-Al2O3(0001) induced by 
+the atomic steps and the lowered surface symmetry of the substrate65, 
+which is a lattice-mismatched graphoepitaxy, suggests that substrate 
+engineering with symmetrical steps where dangling bonds are present 
+can be designed to guide the nucleation of 2D materials. In addition, 
+due to weak vdW interactions, lattice mismatches do not lead to strains 
+or defects at the interface, which enables abrupt interfaces and heterogeneous integrations in complex structures.
+Doping of 2D semiconductors requires both the avoidance of damage to ultrathin structures by energetic ions and high doping concentrations (>1%) to achieve moderate conductivity changes. Post-growth 
+substitutional doping is considered a promising strategy, and can be 
+achieved by using mixed precursors or low-energy plasma treatment66. 
+Doped TMD transistors exhibit a notable current increase, although 
+the field-effect behaviours require more investigation67. Several alternative doping techniques are also available, including electrostatic 
+doping but with complex device fabrication and possible electrical 
+breakdown, and charge-transfer doping, which is often unstable and 
+poorly compatible with CMOS processes68. In addition, remote doping 
+of 2D channels can be realized by charge transfer from surface molecular dopants or defective vacancies within the heterostructure69. The 
+design of spatial separation in remote modulation doping becomes 
+key to balancing the trade-off between charge transfer and Coulomb 
+potential shielding. Furthermore, regardless of device complexity, the 
+additional molecules involved have stability concerns.
+The direct synthesis of 2D materials on CMOS faces a conflict 
+between affordable thermal budgets and film quality, which seems to 
+be solved by transfer technology. Figure 5a summarizes the transfer 
+techniques and provides a quantitative comparison of the normalized 
+stacking quality after considering four factors: transferred material, 
+interface quality, scale and degree of compatibility. Manual assist 
+transfer with a micromanipulator platform is limited to films below 
+2 inches, and is mainly used for laboratory preparation. As another 
+manually assisted transfer technique, polymer-supported manual wet 
+Table 1 | Summary of synthesis techniques for 2D materials and comparison of typical metrics
+Mechanical 
+exfoliation
+Liquid-phase 
+exfoliation
+Chemical vapour 
+transport
+CVD/MOCVD Molecular beam epitaxy Atomic layer deposition
+Crystalline quality Very high Normally 
+poor (crystal 
+structure)
+Very high (bulk) High Moderate 
+(small domain sizes)
+Poor (thick polycrystalline 
+2D films with nanometre 
+grain sizes)
+Mobility (cm2
+ V−1 s−1)
+a ~120,000 for 
+graphene108; ~48 
+for MoS2
+109; ∼50 
+for multilayer 
+MoSe2
+110
+~0.1 for WS2 and 
+MoSe2
+111; ~10 for 
+MoS2
+31
+Similar to 
+ME-obtained 
+sheets
+~70,000 for 
+graphene112; ~122.6 
+(77.6) for bilayer 
+(monolayer) MoS2
+on sapphire65,113; 
+~23 for MoSe2
+114
+~15 for MoSe2
+115 ~0.2 for MoS2116
+Homogeneity Very low Very low Low Potentially high Moderate Low
+Layer control Very poor Very poor Poor Moderate Poor Poor
+Scalability/yield Very low High volume 
+yield
+Low No scalability 
+limitations (12 inch)
+Low Moderate in yield
+Cost (equipment, 
+precursor, 
+substrate, power 
+consumption)
+Low Low Moderate 
+equipment cost; 
+high power 
+consumption
+High cost 
+for MOCVD 
+equipment and 
+precursors; 
+moderate CVD 
+equipment 
+cost, substrate 
+cost, power 
+consumption
+High cost for equipment; 
+moderate substrate cost, 
+power consumption
+High cost for equipment; 
+high cost for precursors
+Applications Fundamental 
+studies 
+and device 
+demonstrations
+Composite films 
+and printable 
+optoelectronics
+Fundamental 
+studies 
+and device 
+demonstrations
+Semiconductor 
+devices and 
+circuits for beyond 
+Moore
+Fundamental studies Conventional applications
+Challenges Relatively small 
+areas of uniform 
+2D flakes; 
+haphazard nature 
+of exfoliated 2D 
+sheets
+Phase control; 
+large sheet size; 
+layer control
+Continuous 
+delivery and 
+precursor supply; 
+high-volume 
+manufacturing
+Supply and 
+delivery of gas 
+phase precursors, 
+nucleation, 
+higher growth 
+temperature or 
+longer growth 
+time; complicated 
+precursors and 
+possible impurity 
+(MOCVD)
+Large vapour 
+pressure variations 
+between metals and 
+chalcogenides make it 
+difficult to grow large, 
+uniform, monolayer 2D 
+films; high temperatures 
+for metal surface 
+diffusion, but low 
+adhesion coefficients 
+of chalcogenides under 
+high vacuum
+Complicated precursors 
+and possible impurity; 
+high/low temperature for 
+lateral/vertical growth (layer 
+control)
+Process compatible 
+with CMOSb
+No No No Yes Yes Yes
+a
+The room-temperature mobility of 2D monolayers is highly dependent on the device structure, such as the dielectric environment, encapsulation and dimensions of the channel, and 
+post-treatment (annealing)117. Typical values are listed here31,65,108–116, but a cross-comparison of the mobilities allows the potential of these methods to be assessed. b
+The current thermal 
+budget for CMOS processing dictates that BEOL devices and materials cannot be manufactured above 550 °C or even 450 °C for 2 h. This suggests that wafer-scale synthesis at temperatures 
+of <450 °C will be a first major step towards the integration of 2D TMDs with CMOS technology at BEOL. Typical TMD growth temperatures for different techniques are as follows: CVD, higher 
+than 650 °C without additives; MOCVD, 475 °C but with low crystalline quality; molecular beam epitaxy, below 500 °C but suffering from poor coalescence and low growth rates, requiring 
+post-growth high-temperature annealing; atomic layer deposition, as low as 50 °C but resulting in poor crystalline structure and requiring post-growth annealing above 800 °C to improve the 
+crystallinity.Nature Materials | Volume 21 | November 2022 | 1225–1239 1234
+Review Article https://doi.org/10.1038/s41563-022-01383-2
+transfer is suitable for large-scale 2D films, and transfer of 6 inch MoS2
+has been demonstrated70. Both methods require complete removal 
+of surface residues without introducing interfacial bubbles, cracks 
+and wrinkles that would affect device performance. Solutions including interface flattening71 and post-treatment processes72 have been 
+devoted to optimizing the planarity and uniformity of such transferred 
+films. For lab-to-fab applications, the transferred 2D material should 
+have uniform coverage with minimal residues and defects at the wafer 
+scale. Wafer-to-wafer bonding using adhesives enables the transfer 
+of 2D films larger than centimetre scale with negligible change to 
+the original mechanical properties73. However, it is only attractive to 
+semiconductor lines if there is no need to remove the adhesive layer on 
+the target substrate. A technique combining wafer-to-wafer bonding 
+with laser-assisted debonding was thus proposed, resulting in the 
+surprising high-quality transfer of a WS2 monolayer between 300 mm 
+(12 inch) wafers74. In addition, roll-to-roll transfer has produced a staggering 100 m of graphene (50 cm of MoS2) for industrial applications75. 
+Although much work remains to be done, including optimization 
+of defect, crack density and carrier mobility in transferred 2D films, 
+wafer-scale transfer offers opportunities to move into CMOS lines.
+Device contact and dielectric interface
+An ideal 2D transistor requires the metal contact to have an appropriate 
+work function for a pinning-free interface and minimal contact resistance (Rc), the gate dielectric to have high relative permittivity (high κ), 
+and a vdW interface for scaling the thickness without leakage (Fig. 5b). 
+0 20 40 60 80 100
+2
+4
+6
+8
+10
+12
+16 nm 32 nm
+SrTiO3
+Squares: conventional dielectrics
+Circles: vdW dielectrics
+Al:HfO2
+HfO2
+Ta2O5
+La2O3
+HfSiO4
+Si3N4
+Bi2 Sb SeO5 2
+O3
+PTCDA/HfO2
+h-BN TiO2
+MoO3
+Al2O3
+SiO2
+Bandgap (eV)
+κ
+CaF2
+Ideal high-κ
+dielectrics
+0 1 2 3
+HfO2
+CaF2
+La2O3 Al2
+O3
+101
+103
+10–3
+10–5
+10–7
+10–9
+Current density (A cm–2)
+EOT (nm)
+10–1
+SiO2
+Al:HfO2
+Bi2SeO5/MoS2
+Squares: conventional dielectrics
+Circles: vdW dielectrics
+Sb2
+O3
+/MoS2
+SrTiO3/MoS2
+CaF2/MoS2
+h-BN/Gr
+HfO2
+/PTCDA/MoS2
+Low-power
+requirement
+0.1 1 10 100 1,000 10,000
+0.2
+0.4
+0.6
+0.8
+1.0
+Nomalized stacking quality 
+2D materials size (mm)
+Adhesive wafer bonding
+PDMS
+BCB film
+Growth substrate
+WTW bonding and
+laser debonding
+Manual assist transfer
+Laser scan
+Glass carrier
+Adhesive layer
+Roll-to-roll transfer
+Prototype devices in lab
+Polymer support for wafer
+Manufacture in
+300 mm line
+Graphene Industrial application
+BEOL compatible 
+Target substrate
+LiF/Au for 
+multi-MoS2
+0.1 1 10
+104
+103
+102
+101
+Au
+In/Au Cl doping
+Co/h-BN
+In/Au for 
+multi-MoS2 Sb/Au
+Au0.88Sn0.12
+Au3In
+Au for multi-MoS2
+Rc (Ω µm)
+Carrier density (1013 cm–2)
+Bi/Au
+Quantum limit
+Si InGaAs
+BEOL compatible
+a
+b c
+d e
+Au
+X
+Dielectric
+vdW interface
+G S D
+Contact
+GaN
+Fig. 5 | Requirements for material transfer and device design. a, State-of-theart transfer techniques suitable for the preparation of 2D devices and circuits. 
+When the transferred 2D material quality is normalized to 1 (size (0.25) + quality 
+(0.25) + interface (0.25) + compatibility (0.25)), we quantitatively estimate the 
+stacking quality of the four transfer techniques to be 0.375, 0.75, 0.875 and 0.5. 
+WTW, wafer to wafer; PDMS, polydimethylsiloxane; BCB, benzocyclobutene. 
+b, Schematic of a typical 2D material channel device with X/Au contacts and 
+a vdW gate dielectric. c, Comparison of the contact resistance from various 
+metal electrodes for MoS2 transistors as a function of carrier density5,10,77,79,81. 
+d, Energy bandgap versus relative static permittivity for 3D oxides83 and vdW 
+dielectrics84–87. PTCDA, perylenetetracarboxylic dianhydride. e, Gate leakage 
+current from typical 3D oxides83 and vdW dielectrics84–88 for MoS2 transistors with 
+varying EOT.Nature Materials | Volume 21 | November 2022 | 1225–1239 1235
+Review Article https://doi.org/10.1038/s41563-022-01383-2
+However, deposited metal tends to deteriorate the ultrathin structure, 
+inducing defects and trap states that lead to Fermi-level pinning, large 
+Schottky barriers and high Rc. Direct deposition of Au under ultrahigh 
+vacuum (<1 kΩ μm)76 provided a clean interface free of surface adsorption, and a variety of contact engineering dedicated to Rc reduction 
+was subsequently proposed (Fig. 5c). vdW contacts with atomically 
+flat interfaces have shown advantages, including In/Au, LiF/Au and 
+transferred metal electrodes77,78, which enable the electron barrier 
+and subthreshold swing to approach the Schottky–Mott79 and thermal 
+limit78, respectively. Furthermore, the use of semimetallic materials 
+has demonstrated to be a promising strategy, as there is a near-zero 
+density of states at their Fermi level, which suppresses metal-induced 
+gap states and reduces the Schottky barrier5. Experiments confirmed 
+that semimetallic Sn80 and Bi5,9 contacts to monolayer MoS2 yield Rc
+as low as 840 and 123 Ω μm. Especially for Bi-contacted devices, the 
+measured Rc is comparable to that of mainstream semiconductors, 
+approaching the quantum limit. However, Bi and Sn have relatively low 
+melting points and are not compatible with BEOL processes. Switching 
+to Sn/Au alloy81 or higher-melting-point semimetallic antimony10 may 
+be the solution for low Rc (below 200 Ω μm) and high stability up to 
+450 °C. In addition to surface contact with vdW interfaces, edge contact 
+may be another effective technical path for low Rc (ref. 82).
+To meet IRDS2028 requirements, the gate dielectrics should maintain low leakage (<10−2 A cm−2
+) when scaled down to an equivalent oxide 
+thickness (EOT) below 1 nm (ref. 6). Figure 5d lists a variety of candidate 
+materials, where the ideal dielectric should have a combination of high 
+κ and adequate bandgap (≥5 eV, for sufficient conduction/valence band 
+offset to minimize thermionic emission). 3D oxides including high-κ
+Al2O3 and HfO2 are common dielectrics in silicon devices, as evolved 
+by the black curve83. The deposition of high-quality dielectrics for 2D 
+devices requires surface functionalization to enable precursor adsorption and reduce the interfacial dangling bonds that might be induced 
+by direct deposition of 3D oxide dielectrics. Monolayer perylenetetracarboxylic dianhydride molecules have proven to be a promising 
+functionalized seeding layer for depositing ultrathin dielectrics on 
+2D films and EOT scaling84, but their large-scale homogeneity remains 
+a challenge. Direct use of vdW dielectrics is an alternative approach, 
+and we statistically compared the gate leakage versus EOT for various 
+dielectrics in Fig. 5e. Although h-BN exhibits favourable effects on 
+transistor performance, it is limited by a small permittivity that led to 
+the highest leakage at subnanometre EOT85. Layer-by-layer oxidation of 
+Bi2O2Se yields a vdW crystalline insulator (Bi2SeO5), however, high leakage was observed at 0.9 nm EOT86. Scalable growth of vdW dielectric 
+(Sb2O3) on 4 inch wafers shows potential for heterogeneous integration, 
+but leakage climbed on EOT scaling to 1.6 nm (ref. 87). Ionic crystal-like 
+CaF2 with the largest bandgap (12.1 eV)88 and perovskite SrTiO3 with 
+the highest relative permittivity (bulk, ~300; 16, 32 nm, ~78, 100)89
+appear to be promising dielectrics, and exhibit desirable low leakage 
+at sub-1-nm EOT. However, the permittivity of CaF2 is not sufficiently 
+prominent, while the narrow bandgap of SrTiO3 (3.2 eV) requires it to 
+be at least 20 unit cells thick (~8 nm) for LP requirements. Composite 
+dielectrics combining high permittivity and wide bandgap may be 
+an optimal choice, such as h-BN/SrTiO3 or CaF2/SrTiO3 heterolayers, 
+although only if the area of the relatively low-κ material is sufficiently 
+large. It is worth noting that for applications such as infrared imaging and photodetectors the devices do not require ultimate scaling, 
+but care regarding responsiveness and imaging quality. The main 
+dielectric concern changes from the harsh sub-1-nm EOT to interface 
+quality as it affects the device response, with more alternative options 
+for dielectric isolation90.
+Circuit yield, reliability and characterization techniques
+Device variations and reproducibility remain challenging for 2D IC 
+yield. Device-to-device variability typically originates from both 
+intrinsic (vacancies, islands, grain boundaries and so on) and extrinsic 
+(impurities, adsorbents, interactions and so on) defects57,91. Low defect 
+densities are crucial to give acceptable deviations in figures of merit 
+(mobility, subthreshold swing, hysteresis, threshold voltage and so on) 
+and improve reproducibility, while high defect densities may deteriorate device operation and reduce circuit yield. For low-voltage devices, 
+consistent threshold voltage control becomes even more critical, as 
+the threshold drift introduced by device variations tends to exceed 
+the operable window. Variability and yield still receive less attention, 
+and it is vital to study 2D device metrics with statistical evaluation, 
+rather than focusing on isolated device performance91. Fortunately, 
+a benchmarking methodology has recently been proposed, which 
+enables the performances of emerging 2D devices to be reported 
+and compared in an appropriate manner92. Optimized processes are 
+required to ensure a minimum device yield of 80% (ref. 6), and although 
+high-yield 2D device arrays (>90%) are reported47,65,84 circuit complexity 
+coupled with non-fault-tolerant designs may still result in low overall 
+yields32. An appropriate design flow and yield model is demanded to 
+capture the sources of variability in manufacturing and counteract 
+them during the circuit design stage. Variation-aware circuit design and 
+compact yield models for 2D materials are being developed93, which 
+allows guidance on the co-optimization of 2D technologies for material, 
+device and circuit levels. Reliability is considered to be a temporally 
+dependent variation in relation to the external stress field applied91. 
+Low cycle-to-cycle variation tends to produce high reliability and long 
+lifetimes47, in the case of non-volatile memory, which requires over 
+109 cycles of endurance and 10 years of retention6. Although encapsulation with capping layers can be effective in improving 2D circuit 
+reliability, heat dissipation from devices and interconnects can still 
+cause circuits to fail at FEOL or BEOL51. In addition, the charge trapping effect from defects will additionally introduce time variations, 
+and 2D transistors typically exhibit defect densities several orders 
+of magnitude higher than silicon devices, making further reduction 
+of intrinsic and interfacial defects critical to the robust reliability of 
+2D ICs94. Characterization techniques are decisive for verifying yield 
+and reliability, especially as device dimensions continue to scale and 
+circuit complexity increases exponentially. Real-time high-sensitivity 
+defect detection, review and classification techniques compliant with 
+Semiconductor Equipment and Materials International standards have 
+become a necessity for cost-effective 2D circuitry manufacturing6. A 
+technique named ptychographic X-ray computed tomography has 
+been developed as a candidate for high-resolution and non-destructive 
+imaging of circuit interiors for yield and reliability analysis95. Potential 
+solutions for next-generation circuit inspection may shift from the 
+dominant infrared to emerging thermography, photoacoustic and 
+ultrasonic technologies.
+The way forward
+The on-silicon 2D demonstrations can function as a ‘silicon wind tunnel’ 
+for device innovation and circuit optimization towards more Moore 
+(Box 1). On-silicon 2D negative capacitance, Dirac-source and tunnelling 
+transistors for voltage scaling, as well as semi-floating-gate and ultrafast 
+non-volatile flash memories96 for addressing memory conflicts, have 
+been implemented, which promises to guide structural optimization 
+and design innovation in silicon logic and memory devices. Development of prototype on-silicon 2D ICs such as the Intel 4004 processor 
+and completion of functional verification through the silicon wind tunnel platform could further advance the silicon circuitry. It is worth noting that, although the findings in 2D systems may not be fully replicated 
+in silicon technology at the same scale due to their unique properties, 
+the 2D platform can indeed provide valuable, targeted directions for 
+the optimal design of silicon devices and circuits.
+Given the maturity of CMOS processes and the cost effectiveness of production lines, replacing silicon with 2D materials is not 
+pragmatic. A more preferable way forward is to fuse 2D devices and 
+circuits with silicon technology, that is, with-silicon hybrid integration Nature Materials | Volume 21 | November 2022 | 1225–1239 1236
+Review Article https://doi.org/10.1038/s41563-022-01383-2
+for functional scaling towards more than Moore (Box 1). Typically, 
+2D hybrid photonics and all-optical computing97 provide candidate 
+technologies for next-generation data communications and telecommunications scenarios covering broadband wavelengths with high 
+latency, energy and cost constraints98. Neuromorphic engineering 
+benefits from with-silicon integration, where hybrid devices and 
+circuits mimic cells and connections in the brain in a more realistic 
+and LP manner1, enabling energy-efficient computing and extending 
+to human–machine interfaces and life sciences. Application-driven 
+with-silicon 2D ICs will also hold promise for artificial super-vision 
+(reconstruction and enhancement of retinal functions) and give birth to 
+a series of innovations, including all-in-one and quantum technologies.
+For logic transistor scaling, since 2D materials are introduced 
+to enable subnanometre nodes, the demonstrated 2D transistors 
+should have short-channel dimensions, which would become the 
+dominant trend in the future, to be convincing. Nevertheless, the 
+channels of current 2D transistors are generally large (~μm). In addition to advances in photolithography, the specific mask approach can 
+be useful for ultrashort channels. Although short-channel devices 
+have recently been realized in the laboratory, their feasibility for 
+high-volume manufacturing requires further consideration. Furthermore, multibridge channel FETs (nanosheet, forksheet) are promoted 
+as the technology to continue logic scaling; however, the complex 
+silicon process involves precise control of steps such as etchback, 
+and leakage climbs as the stack of channels increases. To further 
+reduce active area and increase integration density, CFETs with vertically stacked n/p-type nanosheet channels are proposed, but face 
+the fabrication challenge of surging process integration and device 
+interconnection complexity. The inherent atomic layered structure, 
+non-degenerate high mobility and ultralow off current of 2D materials 
+make them the ultimate choice for nanosheets. As TMDs have shown 
+similar carrier mobility to silicon on insulator, a hybrid combination 
+may be a better strategy for CFETs, which addresses the limitation of 
+inconsistent device widths due to mismatched silicon electron/hole 
+mobility. From the process aspect, direct layer-by-layer growth or 
+wafer-scale transfer of 2D channels, combined with edge contact, enables simplified fabrication and lower thermal budgets99. It is believed 
+that, in the foreseeable future, multibridge channel FETs, CFETs with 
+atomic channels and their with-silicon hybrid integration will evolve 
+into the mainstream technology, driving the advanced node from the 
+nanometre into the ångström era.
+Numerous works have demonstrated that 2D materials offer superior performance over incumbent technologies at the device level and 
+promise easy integration with silicon technology58. Once the material, 
+device and circuitry requirements for heterogeneous integration with 
+CMOS lines are perfectly realized, 2D materials will have a revolutionary 
+impact on future semiconductor society.
+References
+1. Liu, C. et al. Two-dimensional materials for next-generation 
+computing technologies. Nat. Nanotechnol. 15, 545–557 (2020).
+2. Liu, Y. et al. Promises and prospects of two-dimensional 
+transistors. Nature 591, 43–53 (2021).
+3. Wang, S., Liu, X. & Zhou, P. The road for two‐dimensional 
+semiconductors in the silicon age. Adv. Mater. https://doi.
+org/10.1002/adma.202106886 (2021).
+4. Wan, X. et al. Quantitative analysis of scattering mechanisms 
+in highly crystalline CVD MoS2 through a self-limited growth 
+strategy by interface engineering. Small 12, 438–445 (2016).
+5. Shen, P.-C. et al. Ultralow contact resistance between semimetal 
+and monolayer semiconductors. Nature 593, 211–217 (2021).
+6. International Roadmap for Devices and Systems (IRDS) 2020 
+Edition (IEEE, 2020); https://irds.ieee.org/editions/2020
+7. Jena, D. Tunneling transistors based on graphene and 2-D 
+crystals. Proc. IEEE 101, 1585–1602 (2013).
+8. Wu, F. et al. Vertical MoS2 transistors with sub-1-nm gate lengths. 
+Nature 603, 259–264 (2022).
+9. O’Brien, K. et al. Advancing 2D monolayer CMOS through contact, 
+channel and interface engineering. In 2021 IEEE International 
+Electron Devices Meeting (IEDM) 7.1.1–7.1.4 (IEEE, 2021).
+10. Kumar, A. et al. Sub-200 Ω·µm alloyed contacts to synthetic 
+monolayer MoS2. In 2021 IEEE International Electron Devices 
+Meeting (IEDM) 7.3.1–7.3.4 (IEEE, 2021).
+11. Hong, S. et al. Ultralow-dielectric-constant amorphous boron 
+nitride. Nature 582, 511–514 (2020).
+12. Smets, Q. et al. Scaling of double-gated WS2 FETs to sub-5nm 
+physical gate length fabricated in a 300mm FAB. In 2021 IEEE 
+International Electron Devices Meeting (IEDM) 34.2.1–34.2.4 
+(IEEE, 2021).
+13. Chaves, A. et al. Bandgap engineering of two-dimensional 
+semiconductor materials. npj 2D Mater. Appl. 4, 29 (2020).
+14. Kim, Y. D. et al. Bright visible light emission from graphene. Nat. 
+Nanotechnol. 10, 676–681 (2015).
+15. Zeng, B. et al. Hybrid graphene metasurfaces for high-speed 
+mid-infrared light modulation and single-pixel imaging. Light Sci. 
+Appl. 7, 51 (2018).
+16. Qu, Y. et al. Enhanced four-wave mixing in silicon nitride 
+waveguides integrated with 2D layered graphene oxide films. 
+Adv. Opt. Mater. 8, 2001048 (2020).
+17. Malic, E. et al. Carrier dynamics in graphene: ultrafast many‐
+particle phenomena. Ann. Phys. 529, 1700038 (2017).
+18. Wang, P. et al. Sensing infrared photons at room temperature: 
+from bulk materials to atomic layers. Small 15, 1904396 (2019).
+19. Hinton, H. et al. A 200 × 256 image sensor heterogeneously 
+integrating a 2D nanomaterial-based photo-FET array and CMOS 
+time-to-digital converters. In 2022 IEEE International Solid-State 
+Circuits Conference (ISSCC) 12.2.1–12.2.3 (IEEE, 2022).
+20. Zha, J. et al. Infrared photodetectors based on 2D materials and 
+nanophotonics. Adv. Funct. Mater. 32, 2111970 (2022).
+21. Gonzalez Marin, J. F., Unuchek, D., Watanabe, K., Taniguchi, T. & 
+Kis, A. MoS2 photodetectors integrated with photonic circuits. 
+npj 2D Mater. Appl. 3, 14 (2019).
+22. Xu, F. et al. Complex refractive index tunability of graphene at 
+1550 nm wavelength. Appl. Phys. Lett. 106, 031109 (2015).
+23. Yu, L., Dai, D. & He, S. Graphene-based transparent flexible heat 
+conductor for thermally tuning nanophotonic integrated devices. 
+Appl. Phys. Lett. 105, 251104 (2014).
+24. Qiao, J. et al. Ultrasensitive and broadband all‐optically controlled 
+THz modulator based on MoTe2/Si van der Waals heterostructure. 
+Adv. Opt. Mater. 8, 2000160 (2020).
+25. Pei, J. et al. Producing air-stable monolayers of phosphorene and 
+their defect engineering. Nat. Commun. 7, 10450 (2016).
+26. Zhang, Y. et al. Optimizing the Kerr nonlinear optical performance 
+of silicon waveguides integrated with 2D graphene oxide films. 
+J. Lightwave Technol. 39, 4671–4683 (2021).
+27. Asselberghs, I. et al. Wafer-scale integration of double gated 
+WS2-transistors in 300mm Si CMOS fab. In 2020 IEEE International 
+Electron Devices Meeting (IEDM) 40.2.1–40.2.4 (IEEE, 2020).
+28. Schram, T. et al. High yield and process uniformity for 300 mm 
+integrated WS2 FETs. In 2021 Symposium on VLSI Technology 
+(VLSI) 1–2 (IEEE, 2021).
+29. Han, S.-J., Garcia, A. V., Oida, S., Jenkins, K. A. & Haensch, W. 
+Graphene radio frequency receiver integrated circuit. 
+Nat. Commun. 5, 3086 (2014).
+30. Zeng, S. et al. An application-specific image processing array 
+based on WSe2 transistors with electrically switchable logic 
+functions. Nat. Commun. 13, 56 (2022).
+31. Lin, Z. et al. Solution-processable 2D semiconductors for 
+high-performance large-area electronics. Nature 562, 254–258 
+(2018).Nature Materials | Volume 21 | November 2022 | 1225–1239 1237
+Review Article https://doi.org/10.1038/s41563-022-01383-2
+32. Wachter, S., Polyushkin, D. K., Bethge, O. & Mueller, T. A 
+microprocessor based on a two-dimensional semiconductor. 
+Nat. Commun. 8, 14948 (2017).
+33. Yu, L. et al. Design, modeling, and fabrication of chemical vapor 
+deposition grown MoS2 circuits with E-mode FETs for large-area 
+electronics. Nano Lett. 16, 6349–6356 (2016).
+34. Xiang, L. et al. Low-power carbon nanotube-based integrated 
+circuits that can be transferred to biological surfaces. Nat. 
+Electron. 1, 237–245 (2018).
+35. Pan, C. et al. Reconfigurable logic and neuromorphic circuits 
+based on electrically tunable two-dimensional homojunctions. 
+Nat. Electron. 3, 383–390 (2020).
+36. Chen, H. et al. Logic gates based on neuristors made from 
+two-dimensional materials. Nat. Electron. 4, 399–404 (2021).
+37. Liu, C. et al. Small footprint transistor architecture for photoswitching 
+logic and in situ memory. Nat. Nanotechnol. 14, 662–667 (2019).
+38. Wu, P., Reis, D., Hu, X. S. & Appenzeller, J. Two-dimensional 
+transistors with reconfigurable polarities for secure circuits. Nat. 
+Electron. 4, 45–53 (2021).
+39. Sachid, A. B. et al. Monolithic 3D CMOS using layered 
+semiconductors. Adv. Mater. 28, 2547–2554 (2016).
+40. Dodda, A. et al. Graphene-based physically unclonable functions 
+that are reconfigurable and resilient to machine learning attacks. 
+Nat. Electron. 4, 364–374 (2021).
+41. Lin, Y.-M. et al. Wafer-scale graphene integrated circuit. Science
+332, 1294–1297 (2011).
+42. Cheng, R. et al. Few-layer molybdenum disulfide transistors and 
+circuits for high-speed flexible electronics. Nat. Commun. 5, 5143 
+(2014).
+43. Seo, S.-Y. et al. Writing monolithic integrated circuits on a 
+two-dimensional semiconductor with a scanning light probe. Nat. 
+Electron. 1, 512–517 (2018).
+44. Hong, S. et al. Highly sensitive active pixel image sensor array 
+driven by large-area bilayer MoS2 transistor circuitry. Nat. 
+Commun. 12, 3559 (2021).
+45. Marega, G. M. et al. Logic-in-memory based on an atomically thin 
+semiconductor. Nature 587, 72–77 (2020).
+46. Feng, X. et al. Self-selective multi-terminal memtransistor crossbar 
+array for in-memory computing. ACS Nano 15, 1764–1774 (2021).
+47. Chen, S. et al. Wafer-scale integration of two-dimensional 
+materials in high-density memristive crossbar arrays for artificial 
+neural networks. Nat. Electron. 3, 638–645 (2020).
+48. Mennel, L. et al. Ultrafast machine vision with 2D material neural 
+network image sensors. Nature 579, 62–66 (2020).
+49. Ma, S. et al. An artificial neural network chip based on 
+two-dimensional semiconductor. Sci. Bull. 67, 270–277 (2021).
+50. Tong, L. et al. 2D materials-based homogeneous transistor–
+memory architecture for neuromorphic hardware. Science 373, 
+1353–1358 (2021).
+51. Jiang, J., Parto, K., Cao, W. & Banerjee, K. Ultimate monolithic3D integration with 2D materials: rationale, prospects, and 
+challenges. IEEE J. Electron Devices Soc. 7, 878–887 (2019).
+52. Jiang, J., Chu, J. H. & Banerjee, K. CMOS-compatible 
+doped-multilayer-graphene interconnects for next-generation 
+VLSI. In 2018 IEEE International Electron Devices Meeting (IEDM)
+34.35.31–34.35.34 (IEEE, 2018).
+53. Pal, A. et al. Two-dimensional materials enabled next-generation 
+low-energy compute and connectivity. MRS Bull. 46, 1211–1228 
+(2021).
+54. Goossens, S. et al. Broadband image sensor array based on 
+graphene–CMOS integration. Nat. Photon. 11, 366–371 (2017).
+55. Yang, C.-C. et al. Enabling monolithic 3D image sensor using 
+large-area monolayer transition metal dichalcogenide and 
+logic/memory hybrid 3D + IC. In 2016 IEEE Symposium on VLSI 
+Technology (VLSI) 1–2 (IEEE, 2016).
+56. Hong, S. K., Kim, C. S., Hwang, W. S. & Cho, B. J. Hybrid 
+integration of graphene analog and silicon complementary 
+metal–oxide–semiconductor digital circuits. ACS Nano 10, 
+7142–7146 (2016).
+57. Das, S. et al. Transistors based on two-dimensional materials for 
+future integrated circuits. Nat. Electron. 4, 786–799 (2021).
+58. Zhu, K. et al. The development of integrated circuits based on 
+two-dimensional materials. Nat. Electron. 4, 775–785 (2021).
+59. Wang, C.-H. et al. 3D monolithic stacked 1T1R cells using 
+monolayer MoS2 FET and hBN RRAM fabricated at low (150 °C) 
+temperature. In 2018 IEEE International Electron Devices Meeting 
+(IEDM) 22.5.1–22.5.4 (IEEE, 2018).
+60. Sivan, M. et al. All WSe2 1T1R resistive RAM cell for future 
+monolithic 3D embedded memory integration. Nat. Commun. 10, 
+5201 (2019).
+61. Kim, Y. et al. Atomic-layer-deposition-based 2D transition metal 
+chalcogenides: synthesis, modulation, and applications. 
+Adv. Mater. 33, 2005907 (2021).
+62. Kang, K. et al. High-mobility three-atom-thick semiconducting 
+films with wafer-scale homogeneity. Nature 520, 656–660 (2015).
+63. Liu, C. et al. Kinetic modulation of graphene growth by fluorine 
+through spatially confined decomposition of metal fluorides. Nat. 
+Chem. 11, 730–736 (2019).
+64. Chen, T.-A. et al. Wafer-scale single-crystal hexagonal boron 
+nitride monolayers on Cu(111). Nature 579, 219–223 (2020).
+65. Li, T. et al. Epitaxial growth of wafer-scale molybdenum disulfide 
+semiconductor single crystals on sapphire. Nat. Nanotechnol. 16, 
+1201–1207 (2021).
+66. Zhang, F. et al. Carbon doping of WS2 monolayers: bandgap 
+reduction and p-type doping transport. Sci. Adv. 5, eaav5003 
+(2019).
+67. Murai, Y. et al. Versatile post-doping toward two-dimensional 
+semiconductors. ACS Nano 15, 19225–19232 (2021).
+68. Kim, J. K. et al. Molecular dopant-dependent charge transport in 
+surface-charge-transfer-doped tungsten diselenide field effect 
+transistors. Adv. Mater. 33, 2101598 (2021).
+69. Lee, D. et al. Remote modulation doping in van der Waals 
+heterostructure transistors. Nat. Electron. 4, 664–670 (2021).
+70. Yang, P. et al. Batch production of 6-inch uniform monolayer 
+molybdenum disulfide catalyzed by sodium in glass. Nat. 
+Commun. 9, 979 (2018).
+71. Cheng, Z. et al. Are 2D interfaces really flat? ACS Nano 16, 
+5316–5324 (2022).
+72. Jain, A. et al. Minimizing residues and strain in 2D materials 
+transferred from PDMS. Nanotechnology 29, 265203 (2018).
+73. Quellmalz, A. et al. Large-area integration of two-dimensional 
+materials and their heterostructures by wafer bonding. Nat. 
+Commun. 12, 917 (2021).
+74. Phommahaxay, A. et al. The growing application field of laser 
+debonding: from advanced packaging to future nanoelectronics. 
+In 2019 International Wafer Level Packaging Conference (IWLPC)
+1–8 (IEEE, 2019).
+75. Kobayashi, T. et al. Production of a 100-m-long high-quality 
+graphene transparent conductive film by roll-to-roll chemical 
+vapor deposition and transfer process. Appl. Phys. Lett. 102, 
+023112 (2013).
+76. English, C. D., Shine, G., Dorgan, V. E., Saraswat, K. C. & Pop, E. 
+Improved contacts to MoS2 transistors by ultra-high vacuum 
+metal deposition. Nano Lett. 16, 3824–3830 (2016).
+77. Wang, Y. et al. Van der Waals contacts between three-dimensional 
+metals and two-dimensional semiconductors. Nature 568, 70–74 
+(2019).
+78. Wang, J. et al. Transferred metal gate to 2D semiconductors for 
+sub-1 V operation and near ideal subthreshold slope. Sci. Adv. 7, 
+eabf8744 (2021).Nature Materials | Volume 21 | November 2022 | 1225–1239 1238
+Review Article https://doi.org/10.1038/s41563-022-01383-2
+79. Liu, Y. et al. Approaching the Schottky–Mott limit in van der Waals 
+metal–semiconductor junctions. Nature 557, 696–700 (2018).
+80. Chou, A.-S. et al. High on-state current in chemical vapor 
+deposited monolayer MoS2 nFETs with Sn ohmic contacts. IEEE 
+Electron Device Lett. 42, 272–275 (2020).
+81. Chou, A.-S. et al. Antimony semimetal contact with enhanced 
+thermal stability for high performance 2D electronics. In 2021 
+IEEE International Electron Devices Meeting (IEDM) 7.2.1–7.2.4 (IEEE, 
+2021).
+82. Wang, L. et al. One-dimensional electrical contact to a 
+two-dimensional material. Science 342, 614–617 (2013).
+83. Illarionov, Y. Y. et al. Insulators for 2D nanoelectronics: the gap to 
+bridge. Nat. Commun. 11, 3385 (2020).
+84. Li, W. et al. Uniform and ultrathin high-κ gate dielectrics for 
+two-dimensional electronic devices. Nat. Electron. 2, 563–571 
+(2019).
+85. Britnell, L. et al. Electron tunneling through ultrathin boron nitride 
+crystalline barriers. Nano Lett. 12, 1707–1710 (2012).
+86. Li, T. et al. A native oxide high-κ gate dielectric for 
+two-dimensional electronics. Nat. Electron. 3, 473–478 (2020).
+87. Liu, K. et al. A wafer-scale van der Waals dielectric made from an 
+inorganic molecular crystal film. Nat. Electron. 4, 906–913 (2021).
+88. Illarionov, Y. Y. et al. Ultrathin calcium fluoride insulators for 
+two-dimensional field-effect transistors. Nat. Electron. 2, 230–235 
+(2019).
+89. Huang, J.-K. et al. High-κ perovskite membranes as insulators for 
+two-dimensional transistors. Nature 605, 262–267 (2022).
+90. Hwang, A. et al. Visible and infrared dual-band imaging via Ge/
+MoS2 van der Waals heterostructure. Sci. Adv. 7, eabj2521 (2021).
+91. Lanza, M., Smets, Q., Huyghebaert, C. & Li, L.-J. Yield, variability, 
+reliability, and stability of two-dimensional materials based 
+solid-state electronic devices. Nat. Commun. 11, 5689 (2020).
+92. Cheng, Z. et al. How to report and benchmark emerging 
+field-effect transistors. Nat. Electron 5, 416–423 (2022).
+93. Yu, L. et al. High-yield large area MoS2 technology: material, 
+device and circuits co-optimization. In 2016 IEEE International 
+Electron Devices Meeting (IEDM) 5.7.1–5.7.4 (IEEE, 2016).
+94. Waltl, M. et al. Perspective of 2D integrated electronic circuits: 
+scientific pipe dream or disruptive technology? Adv. Mater. 
+https://doi.org/10.1002/adma.202201082 (2022).
+95. Holler, M. et al. High-resolution non-destructive 
+three-dimensional imaging of integrated circuits. Nature 543, 
+402–406 (2017).
+96. Liu, L. et al. Ultrafast non-volatile flash memory based on van der 
+Waals heterostructures. Nat. Nanotechnol. 16, 874–881 (2021).
+97. Feldmann, J., Youngblood, N., Wright, C. D., Bhaskaran, H. & 
+Pernice, W. H. P. All-optical spiking neurosynaptic networks with 
+self-learning capabilities. Nature 569, 208–214 (2019).
+98. Romagnoli, M. et al. Graphene-based integrated photonics 
+for next-generation datacom and telecom. Nat. Rev. Mater. 3, 
+392–414 (2018).
+99. Kang, K. et al. Layer-by-layer assembly of two-dimensional 
+materials into wafer-scale heterostructures. Nature 550, 229–233 
+(2017).
+100. Li, N. et al. Large-scale flexible and transparent electronics based 
+on monolayer molybdenum disulfide field-effect transistors. Nat. 
+Electron. 3, 711–717 (2020).
+101. Kim, M. et al. Zero-static power radio-frequency switches based 
+on MoS2 atomristors. Nat. Commun. 9, 2524 (2018).
+102. Ge, R. et al. Atomristor: nonvolatile resistance switching in 
+atomic sheets of transition metal dichalcogenides. Nano Lett. 18, 
+434–441 (2018).
+103. Wang, H.-C. et al. Hydrogen plasma-treated MoSe2 nanosheets 
+enhance the efficiency and stability of organic photovoltaics. 
+Nanoscale 11, 17460–17470 (2019).
+104. You, P., Tang, G. & Yan, F. Two-dimensional materials in perovskite 
+solar cells. Mater. Today Energy 11, 128–158 (2019).
+105. Wang, T. Y. et al. Ultralow power wearable heterosynapse with 
+photoelectric synergistic modulation. Adv. Sci. 7, 1903480 
+(2020).
+106. Wang, Y. et al. High on/off ratio black phosphorus based 
+memristor with ultrathin phosphorus oxide layer. Appl. Phys. Lett.
+115, 193503 (2019).
+107. Shen, Y. et al. Variability and yield in h-BN-based memristive 
+circuits: the role of each type of defect. Adv. Mater. 33, 2103656 
+(2021).
+108. Zomer, P., Dash, S., Tombros, N. & Van Wees, B. A transfer 
+technique for high mobility graphene devices on commercially 
+available hexagonal boron nitride. Appl. Phys. Lett. 99, 232104 
+(2011).
+109. Kappera, R. et al. Phase-engineered low-resistance contacts for 
+ultrathin MoS2 transistors. Nat. Mater. 13, 1128–1134 (2014).
+110. Larentis, S., Fallahazad, B. & Tutuc, E. Field-effect transistors and 
+intrinsic mobility in ultrathin MoSe2 layers. Appl. Phys. Lett. 101, 
+223104 (2012).
+111. Kelly, A. G. et al. All-printed thin-film transistors from networks of 
+liquid-exfoliated nanosheets. Science 356, 69–73 (2017).
+112. De Fazio, D. et al. High-mobility, wet-transferred graphene grown 
+by chemical vapor deposition. ACS Nano 13, 8926–8935 (2019).
+113. Liu, L. et al. Uniform nucleation and epitaxy of bilayer 
+molybdenum disulfide on sapphire. Nature 605, 69–75 (2022).
+114. Chang, Y.-H. et al. Monolayer MoSe2 grown by chemical vapor 
+deposition for fast photodetection. ACS Nano 8, 8582–8590 (2014).
+115. Poh, S. M. et al. Molecular beam epitaxy of highly crystalline 
+MoSe2 on hexagonal boron nitride. ACS Nano 12, 7562–7570 
+(2018).
+116. Kim, Y. et al. Self-limiting layer synthesis of transition metal 
+dichalcogenides. Sci. Rep. 6, 18754 (2016).
+117. Manzeli, S., Ovchinnikov, D., Pasquier, D., Yazyev, O. V. & Kis, A. 2D 
+transition metal dichalcogenides. Nat. Rev. Mater. 2, 17033 (2017).
+118. Akinwande, D. et al. Graphene and two-dimensional materials for 
+silicon technology. Nature 573, 507–518 (2019).
+119. Zeng, S., Tang, Z., Liu, C. & Zhou, P. Electronics based on 
+two-dimensional materials: status and outlook. Nano Res. 14, 
+1752–1767 (2021).
+120. Larrieu, G., Guerfi, Y., Han, X. & Clément, N. Sub-15-nm 
+gate-all-around field effect transistors on vertical silicon 
+nanowires. Solid State Electron 130, 9–14 (2017).
+121. Long, M., Wang, P., Fang, H. & Hu, W. Progress, challenges, and 
+opportunities for 2D material based photodetectors. Adv. Funct. 
+Mater. 29, 1803807 (2019).
+122. Fang, Z., Chen, Q. Y. & Zhao, C. Z. A review of recent progress in 
+lasers on silicon. Opt. Laser Technol. 46, 103–110 (2013).
+123. You, J. et al. Hybrid/integrated silicon photonics based on 2D 
+materials in optical communication nanosystems. Laser Photon. 
+Rev. 14, 2000239 (2020).
+124. Tian, H., Wang, X., Wu, F., Yang, Y. & Ren, T. -L. High performance 
+2D perovskite/graphene optical synapses as artificial eyes. In 
+2018 IEEE International Electron Devices Meeting (IEDM) 38.36.31–
+38.36.34 (IEEE, 2018).
+125. Liu, D. S., Wu, J., Xu, H. & Wang, Z. Emerging light-emitting 
+materials for photonic integration. Adv. Mater. 33, 2003733 (2021).
+126. Tan, T., Jiang, X., Wang, C., Yao, B. & Zhang, H. 2D material 
+optoelectronics for information functional device applications: 
+status and challenges. Adv. Sci. 7, 2000058 (2020).
+127. Liu, C. et al. Silicon/2D-material photodetectors: from 
+near-infrared to mid-infrared. Light Sci. Appl. 10, 123 (2021).
+128. García de Arquer, F. P., Armin, A., Meredith, P. & Sargent, E. 
+H. Solution-processed semiconductors for next-generation 
+photodetectors. Nat. Rev. Mater. 2, 16100 (2017).Nature Materials | Volume 21 | November 2022 | 1225–1239 1239
+Review Article https://doi.org/10.1038/s41563-022-01383-2
+129. Schram, T. et al. WS2 transistors on 300 mm wafers with BEOL 
+compatibility. In 2017 47th European Solid-State Device Research 
+Conference (ESSDERC) 212–215 (IEEE, 2017).
+130. Asselberghs, I. et al. Scaled transistors with 2D materials from 
+the 300mm fab. In 2020 IEEE Silicon Nanoelectronics Workshop 
+(SNW) 67–68 (IEEE, 2020).
+Acknowledgements
+This work was supported by the National Key Research and 
+Development Program of China (2021YFA1200500), National Natural 
+Science Foundation of China (61925402 and 62090032) and Science 
+and Technology Commission of Shanghai Municipality (19JC1416600).
+Author contributions
+S.W., X.L., M.X. and L.L. co-wrote the manuscript. P.Z. conceived the 
+idea and supervised the review. D.Y. provided valuable input to the 
+overall process. All authors provided suggestions for revisions and 
+improvements to the review.
+Competing interests
+The authors declare no competing interests.
+Additional information
+Correspondence should be addressed to Peng Zhou.
+Peer review information Nature Materials thanks Jian-Bin Xu and the 
+other, anonymous, reviewer(s) for their contribution to the peer review 
+of this work.
+Reprints and permissions information is available at 
+www.nature.com/reprints.
+Publisher’s note Springer Nature remains neutral with 
+regard to jurisdictional claims in published maps and 
+institutional affiliations.
+Springer Nature or its licensor holds exclusive rights to this 
+article under a publishing agreement with the author(s) or other 
+rightsholder(s); author self-archiving of the accepted manuscript 
+version of this article is solely governed by the terms of such 
+publishing agreement and applicable law.
+© Springer Nature Limited 2022

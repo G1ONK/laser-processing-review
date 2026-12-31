@@ -1,0 +1,315 @@
+                                                                   Applied Surface Science 615 (2023) 156436
+
+
+                                                                   Contents lists available at ScienceDirect
+
+
+                                                                  Applied Surface Science
+                                                         journal homepage: www.elsevier.com/locate/apsusc
+
+
+Full Length Article
+
+Femtosecond laser surface modification of 4H-SiC improves machinability
+Yuhua Huang , Yuqi Zhou , Jinming Li , Fulong Zhu *
+Institute of Microsystems, School of Mechanical Science and Engineering, Huazhong University of Science and Technology, 1037 Luoyu Road, Wuhan, Hubei Province
+430074, PR China
+
+
+
+
+A R T I C L E I N F O                                     A B S T R A C T
+
+Keywords:                                                 The high brittleness and hardness are harmful to the machinability of silicon carbide (SiC). To improve
+Femtosecond laser surface modification                    machinability, femtosecond laser (fs laser) surface modification was conducted. The results of scratching test for
+4H-SiC                                                    modification surface showed the fluctuation of tangential force and coefficient of friction (COF) and the decrease
+Two temperature model
+                                                          of energy of acoustic emission peak. COF under various axial loads tends to be 0.2. The scratching profile has a
+Multi-physics finite element model
+                                                          conformal shape and deeper depth. Experiments elucidate that machinability is improved by fs laser surface
+Scratch test
+                                                          modification due to surface decomposition and laser-induced periodic surface structures. Although fs laser
+                                                          processing was treated as cold processing to some extent, the heat-related phenomena were non-negligible in SiC
+                                                          processing. To reveal the dynamic multi-scale mechanism during fs laser modification, the multi-physics finite
+                                                          element model and the molecular dynamics simulations coupled with a two-temperature model were applied.
+                                                          Multi-scale simulation results revealed that the recoil flow has a high speed of >1.2 m/s and the peak tem­
+                                                          perature exceeds 8000 K, causing the spatter and heat affect zone. The high electronic temperature gradient is
+                                                          generated during irradiating, causing the subsurface void generation. Consequently, fs laser surface modification
+                                                          can improve machinability, but the heat effect and subsurface void should be cautioned.
+
+
+
+
+1. Introduction                                                                                above reports focus on modifying surface by surface reaction, but
+                                                                                               another modification method using laser to modify the surface structure
+    Silicon carbide (SiC) has good electrical and optical properties and is                    has also attracted the attention from the processing community.
+expected to replace silicon (Si) as a semiconductor and optical material                           Laser is a high-energy beam with the general advantages of high
+in high-voltage and high-frequency fields. Unfortunately, SiC wafer                            energy density and accurate control. Thus, some researchers are devoted
+preparation and processing are more complicated than Si, limiting its                          to studying laser assistance in manufacturing [6,7]. Compared to the
+broad application. One of the key obstacles is high hardness and brit­                         common continuous-wave laser (CW laser), the ultrafast laser has lower
+tleness, which increases the difficulty and cost of obtaining a high-                          heat accumulation, higher absorption, and higher precision during
+precision wafer. On the other hand, its chemical inertia also increases                        irradiating materials, which prevent heat-induced defects, including
+processing difficulty. Therefore, in recent decades, researchers have                          cracks, residual stress, and unexpected performance changes. As these
+attempted to improve their machinability which is defined as the ease                          features, the ultrafast laser is applied to brittle or transparent materials
+with which the material is machined [1]. Yang et al. [2] developed an                          machining. For example, Ma et al. [8] decreased the 60.1% grinding
+electrochemical assistance method to obtain scratch-free mirror surfaces                       force of zirconia ceramic using laser assistance; Rymkevich et al. [9]
+during SiC polishing. Lu et al. [3] proposed a photocatalysis assistance                       demonstrated that the focusing condition affected the microplasma
+method on diamond abrasive with a titanium dioxide coating. Deng and                           during the laser irradiating glass. When ultrafast laser irradiates on the
+Yamamura [4] obtained an atomically flat 4H-SiC surface by intro­                              surface, Bonse et al. [10] pointed out that a periodic ripple surface
+ducing plasma assistance in the polishing process, mainly benefiting                           structure can be found and has been proven to play a critical role in
+from a high-quality silicon dioxide/silicon carbide interface induced by                       tailoring optical, mechanical, and chemical surface properties. Okada
+plasma oxidation. Liang et al. [5] utilized Fenton reaction to oxidize the                     et al. [11] analyzed the cross-section of ripple structure on 4H-SiC
+SiC surface during chemical magnetorheological finishing, obtaining a                          induced by laser and found that phase transition occurs on the sur­
+smooth surface with the arithmetical mean height, Ra = 0.0817. The                             face. This phase transition, also called phase separation, from SiC to
+
+
+
+ * Corresponding author.
+   E-mail address: zhufulong@hust.edu.cn (F. Zhu).
+
+https://doi.org/10.1016/j.apsusc.2023.156436
+Received 8 November 2022; Received in revised form 8 January 2023; Accepted 12 January 2023
+Available online 16 January 2023
+0169-4332/© 2023 Elsevier B.V. All rights reserved.
+Y. Huang et al.                                                                                                         Applied Surface Science 615 (2023) 156436
+
+
+amorphous silicon (a-Si) and amorphous carbon (a-C) also was verified             scale phenomenon and understand machinability improvement mech­
+by Choi et al. [12] and Rehman and Janulewicz [13]. Ahn et al. [14]               anisms during fs laser modification, two different scale simulation
+found that the surface phase transition and the ripple structure signifi­         techniques — multi-physics finite element method (FEM) and two
+cantly promote the electrical characteristics of 4H-SiC. Extensively              temperature model molecular dynamics (TTM-MD) — were applied. At
+accepted viewpoints on laser-induced surface formation involve the                the micro-level, TTM-MD simulation would reveal material removal,
+electromagnetic theories and the matter reorganization theories were              damage formation, and properties change. At the macro-level, FEM
+summarized by Bonse and Gräf [15]. Recently, Long et al. [16] achieved           simulation would reveal the laser peak power effect induced tempera­
+centimeter-scale low-damage machining of 4H-SiC by utilizing a square-            ture field, phase transition, and flow field.
+shaped flat-top femtosecond laser (fs laser) beam and pointed out that fs
+laser cannot completely remove surface waviness. Thus, a high-precision           2. Methods
+requirements field necessitates a post-process to remove any laser-
+induced damages to achieve desired results. For example, Wang et al.              2.1. Materials and experimental methods
+[16] investigated the relations between laser-induced ripple structure
+and different fs laser parameters and achieved improved performance of                A semi-insulating 4H-SiC sample with 10 mm × 10 mm was sliced
+chemical mechanical polishing (CMP). Chen et al. [17] enhanced CMP                from the 2 in. wafer, with a thickness of 0.5 mm, produced by HELIOS
+by nanosecond laser (ns laser) modification to control the oxygen con­            new materials limited. A standard procedure of RCA cleaning, developed
+tent of modification, aiming to improve the low efficiency of fs laser. The       by Radio Corporation of America, was conducted to remove contami­
+ns laser assistance shows a higher material removal rate (MRR) than fs            nants before fs laser surface modification. The fs laser with linear po­
+laser assistance in CMP stage owing to its more distinct thermal effect. In       larization state was generated by HR-Femto-IR-10-10 whose wavelength
+terms of SiC, Xie et al. [18] found that CMP efficiency of laser irradiated       was 1035 nm, the maximum single pulse energy (Qm) was 10 μJ @ 1
+SiC surface has 2–3 times higher than the non-irradiated. Previous re­            MHz, and the minimum pulse width was <350 fs. More capacity details
+ports have shown that the laser-induced surface structure can enhance             about HR-Femto-IR-10-10 could be found in supplementary material.
+CMP efficiency. However, most of the previous research mainly focused             For convenience to compare the effect of fs laser surface modification,
+on CMP involving chemical-mechanical-fluidic compound effect, espe­               the modification area was limited to 3 mm × 10 mm on the sample
+cially for SiC, thus the mechanical enhancement or improvement                    surface, which was also the focus plane of fs laser, so two adjacent re­
+mechanisms of laser during SiC machining is not clear.                            gions – pristine region and fs laser surface modified region – existed on
+    To understand the mechanical enhancement or improvement                       the surface. The zigzag scanning method with an offset of 0.01 mm and a
+mechanisms of laser, it is necessary to study the dynamic process of laser        translation velocity of 1000 mm/s was applied and the fixed repetition
+surface modification and machining. The laser surface modification also           rate was set to 300 kHz. The offset direction of zigzag scanning was
+introduces more complex interactions, including laser-material, chemi­            along with the polarization direction of fs laser. Various average power,
+cal, tribological, and thermal. In addition, high precision requirements          measured by laser power & energy meter produced by Ophir Optronics
+endue the critical role of small spatial and time scale dynamic behaviors         Solutions Ltd., — 10.9 W, 13.7 W, 16.5 W, 19.6 W, and 22.8 W — were
+during machining, whereas scanning electron microscopy (SEM) and                  investigated. After fs laser surface modification, the dry nitrogen gas,
+transmission electron microscopy (TEM) conventional experimental                  with a pressure of 300 kPa, was applied to blow the nanoparticles away
+methods are brutal to reveal these behaviors. Simulation and theory               on the surface.
+research are good routines for exploring dynamic behaviors in different               The sample was scratched in UMT-Tribolab platform according to
+time-space scales. For example, Zhang et al. [19] focused on dynamic              the constant load (CL) test mode ASTM C1624-2015, and Rockwell
+behaviors, including spatter, solid-liquid-vapor phrase transition, and           indenter with a tip diameter of 100 μm was applied. In CL test mode,
+flow field, during laser drilling of 304 stainless steel by mathematical          axial loads – 2 N, 4 N, 6 N, 8 N, and 10 N – were conducted, meanwhile,
+modeling on a macro-level scale. Zhang et al. [20] constructed an                 acoustic emission (AE sensor can detect the signal with a frequency of
+atomistic simulation model with the electron-ion coupling effect to               0.2 MHz to 5.0 MHz and force sensors (DFM-2-G) have an operating
+study the radiation damage of SiC. It revealed that electronic                    range from 0.2 N to 20 N with a resolution of 1 mN. The CL scratching
+temperature-induced disorder and electron-ion coupling effect fade by             test procedure had two steps – a static step and a scratching step. During
+the cascade. Wu et al. [21] investigated SiC material factor effect of the        the static step, the indenter was pressed on the sample surface for a
+stopping coupling, ion energy, and crystal orientation during irradi­             duration time of 2 s to ensure the axial load was stable. During the
+ating; and discussed the damage formation mechanism. Dai et al. [22]              scratching step, the indenter moved along the [1 2 1 0] direction of SiC
+simulated the real-time laser-assisted machining of silicon by molecular          at 10 mm/min. The complete procedure is illustrated in Fig. 1. In terms
+dynamics (MD) simulations where the effect of CW laser was simplified             of the characterization methods, SEM&EDS was performed to analyze
+as a gaussian distribution heat source only considering the phonon in­            the morphology and the element content on Nova NanoSEM 450 plat­
+teractions. Compared to conventional machining, it was found that laser           form, GIXRD was carried out to identify the interface with Cu-Kα (λ =
+has a soft effect on improving silicon machining because of the high              1.54060 Å) and the indent angle of X-ray was set to 1◦ . CLSM was
+temperature. It is difficult to improve machinability by heating due to           applied to analyze the 3D morphology using VK-X200K microscope.
+the high thermal stability of SiC [23], thus ultra-short laser may be a
+good strategy since it is commonly treated as cold processing [24,25].
+However, the ultra-short laser modification 4H-SiC simulation studies             2.2. Laser-material interactions model and simulation methods
+are rarely report, especially aims at the multi-scale phenomenon, which
+limits understanding of mechanical enhancement or improvement                     2.2.1. FEM model & simulation
+mechanisms of laser.                                                                  FEM model construction and simulation were performed in COMSOL
+    In this study, fs laser would be applied to modify 4H-SiC surface and         software. Whereas laser energy distribution could be treated as a
+a series of scratching tests also would be conducted to evaluate the              gaussian distribution, 2D model was constructed, and the schematic was
+machinability from aspects of scratching forces, acoustic emission (AE),          shown in Fig. 2. Different partial differential equations (PDE) were
+and coefficient of friction (COF). The characterization methods for the           applied to describe the physics process. For flow phases including vapor,
+scratching track and the laser-modified surfaces — including scanning             liquid, and mush (liquid/solid) phases, the interfacial behaviors of these
+electron microscope (SEM), energy-dispersive x-ray spectroscopy (EDS),            phases were described by the level-set method [26]. Therefore, conti­
+grazing incidence X-ray diffraction (GIXRD), confocal laser scanning              nuity equation, energy conservation equation, momentum equation
+microscope (CLSM) — were conducted. To reveal the dynamic multi-                  (Navier–Stokes (N-S) equation), and heat transfer equation were
+
+                                                                              2
+Y. Huang et al.                                                                                                                            Applied Surface Science 615 (2023) 156436
+
+
+
+
+                                               Fig. 1. Schematic procedure of fs laser surface modification, and scratching test.
+
+
+                                                                                                      (       (       ) (          [ (      )]))
+                                                                                                                ∂σ ∂T               Lv 1 1
+                                                                                           F= −        (Ku) +          + 0.54P0 exp      −                                         (4)
+                                                                                                                ∂T ∂x               kb Tv T
+
+                                                                                           where K is the Carman-Kozeny coefficient, Lv is the latent heat of
+                                                                                           evaporation, Tv is the boiling point.
+                                                                                               For ultrafast laser, two-temperature model (TTM) is commonly
+                                                                                           considered. Herein, TTM is combined with MD simulations, revealing
+                                                                                           the energy exchange time between ion system and electron system is less
+                                                                                           than the applied pulse width in the experiment. Thus, the heat transfer
+                                                                                           equation controlled conventional solid heat transfer with phase transi­
+                                                                                           tion, shown in Eq. (5).
+                                                                                                [            ]
+                                                                                                 ∂T
+                                                                                           ρC p      + ∇⋅(uT) = ∇⋅(λ∇T) + (Qlaser − Qloss )⋅δ(ϕ)               (5)
+                                                                                                  ∂t
+
+                                                                                           where Qlaser is the irritating heat from the laser, Qloss is the heat loss
+                                                                                           caused by evaporation, convection, and radiation. Qlaser is treated as a
+                               Fig. 2. Schematic of FEM model.                             gaussian distribution and expressed as.
+                                                                                                            (      )
+                                                                                                               2x2
+introduced.                                                                                Qlaser = 2ηI0 exp − 2 δ(ϕ)                                             (6)
+                                                                                                                r0
+    Because of the mass loss of laser ablation, the continuity equation
+could be expressed as Eq.(1)[26].                                                          where η is the absorption ratio,I0 is the peak power of laser, and r0 is the
+                  1        1                                                               radius of laser spot on the focal plane. The initial condition, boundary
+∇⋅u = m0 δ(ϕ)(         −        )n                                               (1)       condition, and 2D geometry were illustrated in Fig. 2. A simulation
+                  ρv       ρl
+                                                                                           domain with a dimension of 4 mm (w) × 6 mm (h) was divided into two
+where u is the velocity tensor; ρv is the density of vapor phase; ρl is the                domains — gas domain and solid domain — in 1/3 position of height.
+density of liquid phase; δ(ϕ) is the delta function with respect to the                    Laser irradiated on the middle interface (gas/solid). Lateral and bottom
+level-set variable, ϕ; n is the interfacial normal vector. Following                       were deployed boundary conditions, expressed as Eq (7). The value of
+Temmler et al. [27]. the mass loss term, m0 , is expressed as the function                 involving parameters on materials was shown in supplementary mate­
+relating to temperature, T. The pristine equation of mass loss was                         rials and references [29–32].
+derived by Hirano et al. [28], defined as Eq. (2).                                         − n⋅q = 0
+               √̅̅̅̅̅̅̅̅̅̅̅̅̅                                                                                                                                                      (7)
+                                                                                             u=0
+                  MSiC             Hv        Tv
+m0 = (1 − β)p0               ⋅exp[      (1 −    )]                      (2)
+                 2π kb T          kb Tv      T
+                                                                                           2.2.2. TTM-MD model & simulation
+where MSiC is the SiC weight per mol, p0 is the ambient pressure, β is the                     MD model was constructed by 4H-SiC primitive cell with lattice
+re-dropping ratio from vapor to liquid, kb is Boltzmann constant, Hv is                    parameters of (a = 3.094 Å, b = 3.094 Å, c = 10.128 Å, α = 90.0◦ , β =
+the evaporate latent heat, Tv is the boiling temperature.                                  90.0◦ , γ = 120.0◦ ). Herein, two systems — ion system and electronic
+    Laminar flow N–S equation was applied to describe flow phases by                       system — are considered to describe interactions in a short laser pulse.
+incorporating the source term [29]. It could be expressed as Eq. (3).                      These interactions were controlled by TTM equation (Eq.(8)).
+
+  ∂u                                                                                               ∂Te                                    ′
+ρ( + u⋅(∇⋅u)) = ∇⋅[− pI + μ(∇u + (∇u)T )]                                                  Ce ρe       = ∇(κe ∇Te ) − gp (Te − Ta ) + gs Ta + θ(x − xsurface )I0 exp(− x/lskin )
+  ∂t                                                                             (3)                ∂t
+                                                                                                                                                                                   (8)
+     +ρg(1 + γ)(T − Tm ) + Ku + F⋅δ(ϕ)
+                                                                                              Where representations of parameters could be found in reference
+    Compared to the standard form of N-S equation, F is the source term
+                                                                                           [33], the laser irradiation energy and the pulse duration time adjustI0 . A
+to describe the interfacial forces. Herein, Darcy force, Marangoni effect,
+                                                                                           bulk SiC with a dimension of 50a × 24b × 40c (154.700 Å×127.752
+and recoil pressure were considered, and these source terms were
+                                                                                           Å×405.120 Å) was constructed using the translation operation orthog­
+written as Eq. (4).
+                                                                                           onalization cell (a = 3.094 Å, b = 5.323 Å, c = 10.128 Å). Serials of the
+                                                                                           spatial slab with c width and z-direction constituted the electronic
+
+                                                                                       3
+Y. Huang et al.                                                                                                               Applied Surface Science 615 (2023) 156436
+
+
+system grid. The initial electronic temperature in the grid and the ion              has a high-spatial frequency LIPSS (HSFL) with a gap < λ/2 (0.517 μm).
+system temperature are 300 K. The MD model and the electronic grids                  The EDS results (Fig. 6(b)) showed that HSFL has a higher carbon atoms
+were illustrated in Fig. 3.                                                          percentage (60.49 at.%) than LSFL (41.86 at.%). The GIXRD results
+    The interactions among different types of ions were described by                 (Fig. 6(f)) indicated that SiC decomposition was driven by fs laser sur­
+Erhart-Tersoff potential function, developed by Erhart and Albe [34]. A              face modification.
+0.5 fs timestep was applied during simulation according to the Debye
+frequency [35]. Laser pulse duration time is set as 350 fs to be consistent
+with the experiment. For the sake of scale barrier between TTM-MD and                3.2. Scratching
+experiment, irradiation energy with heat flux formation had intensities
+of 1 × 104 eV/(ps⋅Å2), 3 × 104 eV/(ps⋅Å2), 5 × 104 eV/(ps⋅Å2), 7 × 104                   LIPSS and temperature effect changed the surface properties during
+eV/(ps⋅Å2), and 9 × 104 eV/(ps⋅Å2) to simulate the tendency induced by               fs laser modification. The zigzag scanning with various average laser
+fs laser power. All TTM-MD simulations are performed in the largescale               powers was applied to yield various surfaces. For machining, a high-
+atomic/molecular massively parallel simulator (LAMMPS) software                      precision surface is a golden goal. Therefore, we chose the laser with
+[36]. The post-analysis and visualization are conducted in open visual­              the average power of 16.5 W to modify the surface to study its effect on
+ization tool (OVITO) software[37].                                                   tribological properties. Herein, the sensors mounted in the diamond
+                                                                                     stylus collected the real-time signals — forces and AE — for analysis.
+3. Results                                                                               Fig. 7(a) shows that tangential force increased as the axial load
+                                                                                     increased. At the start of scratching, the tangential force had a climbing
+3.1. Laser surface modification                                                      stage, and it would fluctuate around the stable value with a low-
+                                                                                     frequency variation. However, when the diamond stylus was over the
+    A single laser scanning track was primarily conducted to investigate             modified surface, a relatively stable stage was also observed but had a
+the effect of laser power on morphology and surface features. The single-            higher variation frequency. Cross-comparison among various axial
+track laser scanning provided a foundation for understanding more                    loads, the variation frequency increase was not found in the maximum
+complex area scanning.                                                               axial load (10 N) case. The coefficient of friction (COF) was plotted in
+    Fig. 4 shows the CLSM image after single-track laser scanning. A                 Fig. 7(b) to capture the contact condition change between the diamond
+distinct surface ablation was found. Laser-induced periodic surface                  stylus tip and the 4H-SiC. The variation changes like the tangential force
+structures (LIPSS) were found in the irradiation region. The orientation             could also be found even in the maximum axial load case, revealing that
+of LIPSS was perpendicular to the polarization direction. A melted                   axial load variation should tend to be dominant as the axial load in­
+feature — spatter — was also found in the lateral of this region. As the             creases. COF on the pristine surface strongly depended on axial loads
+laser power increased, heat affected zone (HAZ) was found on both sides              value, but COF on the modified surface relatively uniformly fluctuated
+of the track. In cases where the laser power was higher (Fig. 4(d), (e)),            around the value of 0.2. Another critical aspect of scratching is the
+the sides of the track were observed to have a re-solidified morphology.             material removal behavior. AE sensors collected the real-time AE signal
+CLSM obtained the crucial geometry parameters — width and height, as                 to detect this behavior, as shown in Fig. 7(c). The results show that
+shown in Fig. 4(f). A b-spine line was applied to describe the relationship          sequential AE peaks were detected because of scratching. When the axial
+between geometry parameters and the laser power. The well-known                      load ranged from 2 N to 6 N, the number of AE peaks decreased with the
+increase tendency for width and height could be found, but this ten­                 axial load increase. The differences between the pristine surface and the
+dency was not linear. In width, the maximum increment was from 13.7                  modified surface could not be distinguished by AE signals that were
+W to 16.5 W. On the contrary, the height was from 16.5 W to 19.6 W.                  collected by the equipment used in this study. The distinguishing ca­
+Height and width were not synchronous.                                               pabilities of AE signals were in the cases with axial loads of 8 N and 10 N.
+    Area scanning is a dimensional extension of single-track scanning.               In these cases, the modified surface yielded more AE peaks than the
+Since the zigzag method was applied, the scanning surface was modified               pristine surface simultaneously.
+by laser. CLSM obtained the height map of the scanning surface, as                       CLSM was applied to measure the scratching geometry. Fig. 8 shows
+shown in Fig. 5. The typical roughness indices — root mean square                    the morphology and height map of typical scratching. The morphology
+deviation roughness (Rq) and Ra — were calculated. Fig. 5(f) shows that              (Fig. 8(a)) results indicate that the lateral crack was found on both sides
+the minimum Rq was observed in the case with the average laser power                 of the scratching track pristine, and a similar lateral crack was not found
+of 16.5 W, and the minimum Ra also was found. SEM was applied to                     on the laser-modified surface. The cross-sections along typical lines
+observe the tiny structures of LIPSS (Fig. 6). Compared to the single                (marked as “a”, “b”, and “c” in Fig. 8(a)) of the height map are extracted,
+track, LIPSS was not uniform in morphology, especially the thickness                 as shown in Fig. 8(b)–(d), respectively. A height step between the pris­
+and gap. The area with the coarse ribbon is continuous and straight,                 tine and the modified was found in the “b” line. The “c” line and the “d”
+which has a low-spatial frequency LIPSS (LSFL) with a gap > λ/2 (0.517               line were extracted to compare the material removal induced by
+μm). The area with the tinny ribbon is non-continuous and tortuous and               scratching. In the pristine case, a distinct bump along the boundaries
+                                                                                     scratching could be observed on the pristine surface, but it was not
+
+
+
+
+Fig. 3. Schematic of TTM-MD model. (a) laser irradiates on the (0001) plane from the z-direction. (b) electronic grids are introduced to couple with the ion system.
+
+                                                                                 4
+Y. Huang et al.                                                                                                                Applied Surface Science 615 (2023) 156436
+
+
+
+
+Fig. 4. CLSM images of fs laser scanning single track with an average power of (a)10.9 W, (b) 13.7 W, (c) 16.5 W, (d) 19.6 W, and (e) 22.8 W. The common features
+were the LIPSS in the track and the spatter in the lateral track. HAZ could be found in high-power cases. Curves of width and height versus average power were in (f).
+
+
+
+
+Fig. 5. CLSM height map of fs laser scanning surface with the average power of (a)10.9 W, (b) 13.7 W, (c) 16.5 W (d) 19.6 W, and (e)22.8 W. (f) surface roughness Rq
+and Ra versus average power.
+
+
+distinct for the modified surface. In the middle of scratching, a con­                temperature (~8000 K) appeared at the position directly irradiated by
+formed indentation was found in the modified surface, but the pristine                laser. The temperature distribution did not obey the solid heat transfer
+surface in a similar position produced multi-bumps. Consequently, the                 law because of phrase transition and flow field. Fig. 9(a) shows that only
+scratch testing results show that the fs laser surface modification                   one high-temperate core is at the position directly irradiated by laser,
+changes the tribological properties, including COF fluctuations, lateral              but the two high cores were found in Fig. 9(b)–(c) as the laser peak
+crack inhibition, and higher material removal effect, which could result              power increased. Besides the high-temperature core at the position
+from the structure changes (perfect structure to LIPSS) and the me­                   directly irradiated by laser, another core appeared in the upper inter­
+chanical properties (brittleness and toughness) changes after fs laser                face. When the laser peak power increased to 5000 W, the high tem­
+surface modification.                                                                 perature was not a core but a cylinder shape. To explain the temperature
+                                                                                      distribution, Fig. 10 shows the flow field changes as the laser peak power
+                                                                                      increases. Three main flow ways could be summarized — lateral flow,
+3.3. FEM simulation                                                                   middle flow, and upper flow. The lateral flow was near horizon flow
+                                                                                      from inner to outer along with the interface. The middle flow was along
+   To reveal the macro process of modified surface, FEM obtained the                  with the light path of laser. The upper flow was near horizon flow from
+results of the temperature field, flow field, and phase field, as shown in            outer to inner along with the interface. No matter what type of flow, its
+Fig. 9–Fig. 11. The temperature field (Fig. 9) shows that a non-                      intensity increases as the laser power increases. The high-speed flow was
+symmetric temperature was found in gas/solid interface. The highest
+
+                                                                                  5
+

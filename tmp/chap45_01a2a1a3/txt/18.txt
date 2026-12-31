@@ -1,0 +1,1855 @@
+Dual-domain deep unfolding Transformer for spectral compressive 
+imaging reconstruction
+Han Zhou a, Yusheng Lian a,*, Zilong Liu b, Jin Li c, Xuheng Cao d, Chao Ma a, Jieyu Tian a
+a School of Printing and Packaging Engineering, Beijing Institute of Graphic Communication, Beijing 102600, China
+b Center for Metrology Scientific Data, National Institute of Metrology, Beijing 100029, China
+c School of Instrumentation and Optoelectronic Engineering, Beihang University, Beijing 100191, China
+d School of Physics Science and Engineering, Tongji University, Shanghai 200092 China
+A R T I C L E I N F O
+Keywords:
+Compressive hyperspectral reconstruction
+Deep unfolding
+Computational imaging
+A B S T R A C T
+To solve the low spatial and/or temporal resolution problem which the conventional hyperspectral cameras often 
+suffer from, spectral compressive imaging systems (SCI) have attracted more attention recently. By formulating 
+the problem into a data fidelity module and a prior denoising module, the deep unfolding reconstruction method 
+for SCI has demonstrate promising performance but still face problems: 1) In the prior denoising modules, feature 
+reconstruction in the frequency domain is neglected. 2) In the unfolding multi-stage networks, there are still a 
+lack of multi-level feature interaction and fusion between adjacent stages that can filter and learn the flow of 
+beneficial information from the previous stage to the next stage. 3) The noise levels of prior denoising modules at 
+different stages have not been effectively modeled. To solve these problems, in this paper, we proposed a dual- 
+domain deep unfolding Transformer (DUT). Specifically, firstly, in the prior denoising module of DUT, a Dual- 
+domain Self-Attention mechanism (DSA) is proposed to simultaneously reconstruct features in both image and 
+frequency domains. Secondly, in the DUT multi-stage networks, a Gated-Dconv Stage Interaction mechanism 
+(GDSI) is proposed to achieve effective multi-level feature interaction and fusion between adjacent stages, 
+preventing the loss of beneficial features. This enables prior models in different stages to share parameters, 
+substantially reducing the number of parameters in DUT. In addition, the proposed Noise Estimation block (NE) 
+effectively models the noise levels of each stage, further improving the reconstruction accuracy. Extensive ex­
+periments show that our method significantly outperforms state-of-the-art methods on both simulated and real 
+datasets, while requiring cheaper computational costs. Code and models are publicly available at: https://github. 
+com/Vzhouhan/DUT.
+1. Introduction
+Hyperspectral images (HSIs) are widely used in many fields, such as 
+color image reproduction [1], computer vision [2,3], and image classi­
+fication [4]. However, obtaining high-precision HSIs quickly and 
+cost-effectively is challenging due to hardware limitations. To solve this 
+problem, spectral compressive imaging [5,6] (SCI), especially the CASSI 
+system [7], offers a popular solution. It directly captures a compressed 
+2D measurement image containing the information of HSI, and the 
+target HSI is recovered by a reconstruction method. Now the bottleneck 
+of the SCI lies in how to reconstruct the target HSI from its corre­
+sponding 2D measurement image.
+Existing reconstruction methods can be divided into model-based 
+methods and learning-based methods. Model-based methods explored 
+various priors in different solution space with interpretability to regu­
+larize the target HSI, such as sparsity [8,9], total variation [10–12], and 
+low-rankness prior [13–16]. These hand-crafted priors are insufficient to 
+represent the variety of the real-world HSI, which seriously affects the 
+accuracy and practicality.
+Leveraging the powerful feature extraction and reconstruction abil­
+ity of deep learning technology in the HSI field, learning-based methods 
+are gradually becoming the main methods for SCI reconstruction, 
+ranging from the CNN [17–28] and Transformer [29–34]. According to 
+different learning strategies, learning-based methods can be broadly 
+* Corresponding author.
+E-mail addresses: ZhouHanBIGC@163.com (H. Zhou), lianyusheng@126.com (Y. Lian), liuzl@nim.ac.cn (Z. Liu), jl11265@buaa.edu.cn (J. Li), caoxuheng@ 
+tongji.edu.cn (X. Cao), MaChaoBIGC@163.com (C. Ma), tianjieyu03@163.com (J. Tian). 
+Contents lists available at ScienceDirect
+Optics and Lasers in Engineering
+journal homepage: www.elsevier.com/locate/optlaseng
+https://doi.org/10.1016/j.optlaseng.2024.108754
+Received 25 September 2024; Received in revised form 10 November 2024; Accepted 4 December 2024  
+Optics and Lasers in Engineering 186 (2025) 108754 
+Available online 9 December 2024 
+0143-8166/© 2024 Elsevier Ltd. All rights are reserved, including those for text and data mining, AI training, and similar technologies. 
+categorized into two groups, i.e., end-to-end learning (E2E) methods and 
+deep unfolding methods. E2E methods learn the brute-force mapping 
+from the 2D measurement to the HSI, such as λ-Net [23], TSA-Net [24], 
+and MST [29]. However, the E2E networks all ignore the physical im­
+aging model of SCI systems and lack theoretical interpretability. In 
+contrast, by incorporating the physical characteristics of imaging model 
+into deep networks, the deep unfolding methods combine the advan­
+tages of model-based and E2E methods, and thus they are powerful with 
+a clear interpretability [27,28,32,33]. Due to this advantage, deep 
+unfolding networks have also attracted widespread attention in various 
+other fields, such as infrared small target detection [35], natural image 
+compression sensing [36], medical imaging [37], etc. The deep 
+unfolding methods typically consist of multiple stages for unfolding the 
+iterative optimization, in which each stage includes a data module and a 
+prior denoising module. In SCI reconstruction, Majority of deep 
+unfolding methods attempt to design the efficient prior denoising 
+module for improve reconstruction accuracy. Among them, CNN and 
+Transformer network modules (e. g DGSMP [27], RDFNet [28], 
+GAP-CSCoT [32], DAUHST [33]) that model spatial and spectral cor­
+relation priors in the image domain have achieved beneficial results. 
+Nevertheless, for existing unfolding methods, there are still several 
+bottlenecks to be solved: 1) The feature reconstruction in the frequency 
+domain is crucial for improving image quality [38], which is neglected. 
+2) they suffer from the limitation that the flow of beneficial information 
+can not be filtered and learned from the previous stage to the current 
+stage. This limitation hinders effective stage feature interaction. Due to 
+the lack of effective multi-level feature interaction and fusion between 
+different stages, beneficial information tends to be lost. Moreover, prior 
+models at different stages are unable to share parameters, resulting in a 
+large number of network parameters. 3) The noise levels for prior 
+denoising modules at different stages have not been effectively esti­
+mated, which affects the denoising ability and reconstruction accuracy.
+Against above problems, we propose a dual-domain deep unfolding 
+Transformer (DUT). Specifically, firstly, to simultaneously reconstruct 
+features in both image and frequency domains, in the prior denoising 
+module of DUT, a Dual domain Self Attention mechanism (DSA) is 
+proposed. Secondly, in the DUT multi-stage networks, a Gated-Dconv 
+Stage Interaction (GDSI) mechanism is proposed to achieve effective 
+multi-level feature interaction and fusion between adjacent stages, 
+preventing the loss of beneficial features and enabling prior models in 
+each stage to share parameters, which significantly enhances recon­
+struction performance while dramatically reducing the parameters of 
+DUT. In addition, a Noise Estimation block (NE) is proposed for effec­
+tively modeling the noise levels of each stage, further improving the 
+reconstruction accuracy.
+The main contributions of this paper are: 
+1) To simultaneously reconstruct features in both image and frequency 
+domains, in the prior denoising module of DUT, a DSA is proposed.
+2) A GDSI mechanism is proposed to achieve effective multi-level 
+feature interaction and fusion between adjacent stages, preventing 
+the loss of beneficial features and enabling prior models in each stage 
+to share parameters, which significantly enhances reconstruction 
+performance while dramatically reducing the parameters of DUT.
+3) A NE is proposed for effectively modeling the noise levels of each 
+stage, further improving the reconstruction accuracy.
+2. Related work
+In this section, some classical reconstruction methods are briefly 
+reviewed, including model-based methods, end-to end methods and 
+deep unfolding methods.
+2.1. Model-based methods
+Model based HSI reconstruction method regard SCI reconstruction as 
+the optimization problem and typically optimize the objective function 
+by separating data fidelity terms and regularization terms, in which the 
+regularization term are various hand-crafted priors. The regularization 
+term consists of various handcrafted priors, such as total variation (TV), 
+sparse priors, and low-rank priors. The TV prior is a simple and effective 
+shallow structural prior that has been extensively explored in early SCI 
+reconstruction methods. For instance, Bioucas-Dias and others [10] and 
+Yuan [12] constructed optimization models based on total variation 
+(TV) regularization. However, because the TV prior assumes that the 
+target image has a piecewise smooth structure, it inevitably leads to the 
+loss of some details. To overcome the drawbacks of TV regularization, 
+which can be overly smooth and lack detail, sparse prior regularization 
+has been proposed [8], effectively avoiding spatial distortions caused by 
+inadequate shallow priors and improving reconstruction quality. Addi­
+tionally, another data assumption prior, the low-rank prior, has also 
+been introduced to further enhance reconstruction quality. Works 
+[13–16] have proposed optimization algorithms based on low-rank 
+priors and non-local similarities to leverage the spatial and spectral 
+correlations associated with these priors.
+In summary, traditional model-based methods have explored various 
+priors to constrain the target hyperspectral image (HSI), including total 
+variation (TV), sparse priors, and low-rank priors. However, the char­
+acteristics of real-world HSIs are often highly complex, and these 
+handcrafted priors are insufficient to adequately capture these 
+complexities.
+2.2. End to end methods
+Inspired by the remarkable success of deep learning in inverse 
+problems [39–42], deep learning has emerged as an effective tool for SCI 
+reconstruction. Early methods primarily utilized convolutional neural 
+networks (CNNs) to explore prior knowledge of hyperspectral images 
+(HSIs) from external datasets for SCI reconstruction. By integrating 
+CNN-based self-attention U-net into a Generative Adversarial Net 
+framework, Miao et al. [23] incorporated the nonlocal similarity of HSI 
+into reconstruction network. Meng et al. [24] introduced a 
+spatio-spectral self-attention CNN that can learn spatio-spectral corre­
+lation of HSI. The first Transformer-based HSI reconstruction method 
+MST [29] introduced Transformer to learn spectral-wise correlation and 
+developed a novel mask-guided mechanism to modulate HSI feature 
+representations, thereby achieving promising performance. Zhang et al. 
+[43] proposed a Transformer-based Spectral-Spatial Rectification (SSR) 
+method aimed at better exploring global and local spectral information, 
+as well as spatial correlations. Yao et al. [44] introduced the 
+SPatial-spEctral Cumulative-Attention Transformer SPECAT, which 
+effectively extracts non-local abrupt features and improves spectral 
+detail reconstruction quality through a spatial-spectral cumulative 
+attention block. Though significant progress has been made, the E2E 
+methods learn the brute-force mapping from the 2D measurement to the 
+HSI, ignoring the physical imaging model of SCI systems and lacking 
+theoretical interpretability. Moreover, existing E2E methods fail to 
+model the frequency domain correlations of HSIs, and their performance 
+still requires further enhancement.
+2.3. Deep unfolding methods
+In deep unfolding methods, the network architecture is intuitively 
+interpretable by explicitly characterizing the image priors and the sys­
+tem imaging model. Besides, these methods also enjoy the power of deep 
+learning, offering great potential and wide application in image pro­
+cessing. Wu et al [35] developed a CNN-based deep unfolding network 
+(DNU) for infrared small target detection (ISTD) by unrolling the iter­
+ative solving algorithm of relaxed Robust Principle Component Analysis 
+model. This method integrates ISTD domain knowledge into the deep 
+learning framework, enhancing interpretability and significantly 
+improving accuracy. Wang et al [37] followed the iterative 
+H. Zhou et al.                                                                                                                                                                                                                                    
+Optics and Lasers in Engineering 186 (2025) 108754 
+2 
+reconstruction in solving a sparse model to build the CNN-based DNU for 
+MRI 
+image 
+reconstruction, 
+and 
+they 
+designed 
+a 
+learnable 
+soft-thresholding to adaptively eliminate the spectrum artifacts intro­
+duced by undersampling. In deep unfolding neural networks, as the 
+number of unfolding stages increases, useful information will be lost. For 
+[35] and [37], these methods ignored the feature interaction between 
+different unfolding stages and cannot obtain comprehensive features. 
+Zhang et al [36] proposed a CNN-based DNU CT-Net for natural image 
+compressed sensing. CT-Net concatenates the output features from all 
+previous stages with the input of current stage for feature interaction 
+among different stages, resulting in significant performance improve­
+ment. Dong et al [45] proposed a CNN-based MoG-DCN for HSI 
+super-resolution. MoG-DCN concatenated the input and output of pre­
+vious stage with the input of current stage, achieving feature interaction 
+between adjacent stages. Mou et al [46] proposed a CNN-based DNU 
+DGUNet for image restoration that aims to recover the high-quality 
+image from its corresponding degraded measurement. In the stage 
+interaction of DGUNet, the encoder and decoder features from previous 
+stage are directly summed. Then, the summed features are used to 
+modulate the current stage’s encoder features using standard 
+spatial-adaptive normalization. For [36] and [45], directly concate­
+nating features from different stages causes feature space misalignment, 
+which is not optimal. For [46], simply summing the features does not 
+effectively filter and learn useful information from the previous stage, 
+which prevents parameter sharing at each stage. This results in a large 
+number of parameters. Besides, these methods only model local infor­
+mation in the image domain and lack attention to rich information in the 
+frequency domain.
+In SCI reconstruction, the DNUs incorporate the physical character­
+istics of HSI degradation into deep networks, combining the advantages 
+of model-based and E2E methods. Therefore, they are powerful with a 
+clear interpretability and achieve promising results in recent years. Zhou 
+et al. [28] proposed an unfold method that learns the sparsity prior of 
+local features in image domain through CNN-based networks. DGSMP 
+established an unfolding framework, and used a CNN-based network to 
+learn Gaussian Scale Mixture prior in image domain. RCUMP [47] 
+introduced a CNN-based denoiser that can learn incorporates hybrid 
+priors composed of a deep sparse prior and mask prior. Due to the lack of 
+Transformer attention mechanism, these CNN-based deep unfolding 
+methods were unable to fully model global information in image 
+domain, resulting in unsatisfactory reconstruction quality. Wang et al. 
+[32] proposed a novel convolution and contextual Transformer (CCoT) 
+block to model the spectral correlation in image domain, and integrated 
+it into the generalized alternating projection (GAP) algorithm. Cai et al. 
+[33] introduced a novel half-shuffle Transformer to model the spectral 
+global and local correlation in image domain, and integrated it into the 
+unfolding framework. It estimated parameters such as noise level from 
+the 2D measurement and physical mask, and then used these parameters 
+to control each iteration, ultimately achieving an improvement in 
+reconstruction quality. Li et al. [48] proposed a region-based deep 
+unfolding methods RSSMI designed to capture the crucial relationship 
+between spectral and spatial information within each region. However, 
+these methods all ignore the rich feature in frequency domain and 
+feature interaction among stages. RDLUF [49] enhanced the 
+spectral-spatial representation capability through an improved Trans­
+former of spectral and spatial priors in image domain, and achieved the 
+stage interaction by using uses convolution to generate modulation 
+parameters from the output of the previous stage network. The learning 
+ability of simple convolution layer is insufficient. The beneficial features 
+can not be selected. This method may lead to the beneficial information 
+loss, reducing overall network performance. Li et al [50] proposed a 
+pixel adaptive deep unfolding transformer for HSI reconstruction and 
+introduces a novel frequency perspective for the cross-stage features in 
+the iterative reconstruction process. However, this method only 
+exchanged the amplitude and phase information of the multi-scale fea­
+tures from the previous stage in the frequency domain and added them 
+to the current stage, which still cannot learn the rich information in the 
+frequency domain. In addition, this method also cannot filter and learn 
+beneficial features, and it has the potential for feature space 
+misalignment.
+Overall, existing deep unfolding methods model spatial and spectral 
+correlation priors in the image domain, which have achieved beneficial 
+results. However, there are still several bottlenecks need to be solved. 
+From the perspective of network architecture, the feature reconstruction 
+in the frequency domain is crucial for improving image quality [38], 
+which is neglected in existing deep unfolding methods, leaving signifi­
+cant room for improvement. In terms of existing unfolding framework 
+with stage feature interaction, they still face limitations in filtering and 
+learning useful features and information. Moreover, prior models at 
+different stages are unable to share parameters, resulting in a large 
+number of network parameters. Besides, the noise levels for prior 
+denoising modules at different stages have not been effectively esti­
+mated, which affects the denoising ability and reconstruction accuracy.
+3. Methodology
+We propose a dual-domain deep unfolding Transformer (DUT). 
+Specifically, firstly, to simultaneously reconstruct features in both image 
+and frequency domains, in the prior denoising module of DUT, a Dual 
+domain Self Attention mechanism (DSA) is proposed. Secondly, in the 
+DUT multi-stage networks, a Gated-Dconv Stage Interaction (GDSI) 
+mechanism is proposed to achieve effective multi-level feature interac­
+tion and fusion res and enabling prior models in each stage to share 
+parameters. In addition, a Noise Estimation block (NE) is proposed for 
+effectively modeling the noise levels of each stage. In this section, we 
+first review the CASSI observation model in Section 3.1. Then, we 
+introduce the typical deep unrolling framework in Section 3.2, and the 
+proposed DUT in Section 3.3.
+3.1. The CASSI observation model
+The CASSI system encodes the HSI into a 2D compressive image. The 
+Fig. 1 illustrates a basic pipeline of the CASSI system. The HSI (Scene) is 
+first modulated by a coded aperture (Mask). The spatially modulated 
+HSI then is spectrally dispersed by the prism and finally captured by a 2D 
+imaging sensor. Finally, the CASSI system outputs a 2D measurement 
+that includes information covering all spectral channels.
+Mathematically, we define X ∈RH×W×C as the 3D HSI cube, where H, 
+W, C represent the HSI’s height, width, and number of wavelengths, 
+respectively. X is firstly modulated by the Mask M ∈RH×W as: 
+Xʹ(:, :, l) = X( :, :, l) ⊙M,
+(1) 
+where Xʹ denotes the modulated HSIs, l ∈[1, 2…, C] indexes the spectral 
+channels, and ⊙denotes the element-wise multiplication. By shifting Xʹ 
+along the horizontal direction according to the disperser, Xʹ becomes 
+tilted and is shifted along the y-axis. We use Xʹʹ ∈RH× (W+s(C−1)) ×C to 
+denote the tilted HSI cube, where s represents the shifting step. Then we 
+have 
+Xʹʹ(u, v, lc) = Xʹ(x, y + s(lc −ln), l),
+(2) 
+where (u, v) denotes the coordinate system on the detector plane, lc 
+Fig. 1. The imaging schematic of CASSI system.
+H. Zhou et al.                                                                                                                                                                                                                                    
+Optics and Lasers in Engineering 186 (2025) 108754 
+3 
+represents the wavelength of c-th channel and d(lc −ln) indicates the 
+spatial shifting for l-th channel on Xʹʹ. Finally, the captured 2D mea­
+surement image Y ∈RH×(W+s(C−1)) can be obtained by: 
+Y =
+∑
+C
+l=1
+Xʹʹ(:, :, l) + N,
+(3) 
+where N ∈RH×(W+s(C−1)) is the imaging noise on the measurement 
+generated by the measurement sensor.
+Then reconstruction algorithm aims to recover the 3D HSI cube X ∈
+RH×W×C 
+from 
+its 
+corresponding 
+2D 
+measurement 
+image 
+Y ∈RH×(W+s(C−1)).
+3.2. The typical deep unfolding framework
+Typically, a deep unfolding framework consists of multiple stages for 
+unfolding the iterative optimization process. These stages are specif­
+ically designed to reconstruct the underlying HSI x from the encoded 2D 
+measurement y.
+Mathematically, the optimization of HSI reconstruction could be 
+modeled as: ̂
+x = argmin
+x
+1
+2‖ y −Φx ‖2
+2 + λR(x),
+(4) 
+where 1
+2‖ y −Φx ‖2
+2 is the fidelity term and theR(x)is the regularization 
+with parameter λ to confine the solutions. By introducing an auxiliary 
+variable z, Eq (4) can be reformulated as: ̂
+x = argmin
+x
+1
+2‖ y −Φx ‖2
+2 + λR(z), s.t.z = x.
+(5) 
+To obtain an unfolding inference, we adopt HQS method for its 
+simplicity and fast convergence. Then Eq (5) can by solving by 
+minimizing: 
+(̂x,̂ z) = argmin
+x
+1
+2‖ y −Φx ‖2
+2 + λR(z) + μ
+2‖ z −x ‖2
+2,
+(6) 
+where µ is a penalty parameter. Subsequently, Eq. (6) can be solved by 
+decoupling x and z into the following two iterative sub-problems as: 
+xk+1 = argmin
+x
+1
+2‖ y −Φxk ‖2
+2
++ μ‖ zk −xk ‖2
+2
+,
+(7) 
+zk+1 = argmin
+x
+μ
+2‖ zk −xk+1 ‖2
+2
++ λR
+(
+zk)
+,
+(8) 
+where k = 0,1…,Kindexes the iteration. In short, a close-form solution 
+of x is formulated by: 
+xk+1 =
+(
+ΦTΦ + μI
+)−1(
+Φy + μzk)
+(9) 
+= zk +
+1
+1 + μΦT(
+ΦΦT)−1(
+y −Φzk)
+.
+(10) 
+In deep unfolding methods, z can be solved by: 
+zk+1 = Pk+1
+(
+xk+1)
+,
+(11) 
+where Pk+1 denotes the deep network in the k+1 stage. To ensure the 
+flexibility of network learning, in this paper, the 1
+1+μ is learned from the 
+result of the previous stage and Φ by Channel Attention [51].
+Therefore, each stage of the deep unfolding framework can be 
+designed as two phases, i.e., a data fidelity module followed by a prior 
+denoising module. According to Eq. (10), the data fidelity module can be 
+constructed, which introduces the physical imaging mechanism into 
+optimization. And according to Eq. (11), the underlying deep charac­
+teristics are exploited by a designed prior denoising network. As 
+mentioned in the problem formulation, in the prior denoising network, 
+existing methods neglect the feature reconstruction in frequency 
+domain, multi-stage feature interaction and fusion, and noise level 
+estimation, resulting in a large number of network parameters and low 
+reconstruction accuracy.
+3.3. The proposed DUT for SCI reconstruction
+For solving these problems, we design a dual-domain deep unfolding 
+Transformer for SCI reconstruction. Fig. 2(a) shows the framework of 
+our proposed DUT with K stages. In each stage, a data module is fol­
+lowed by a prior denoising module, and a proposed NE block is used to 
+adaptively model the noise level of each denoising module. The data 
+fidelity module is constructed based on Eq. (10), and its architecture is 
+shown in Fig. 2(b). As shown in Fig. 2 (c), our prior denoising module is 
+designed as a U-shaped network. The core of its encoder and decoder is 
+our proposed Dual-domain Attention Block (DAB) for feature recon­
+struction in both image and frequency domains, and our proposed GDSI 
+for multi-level feature interaction between different stages. To balance 
+performance and computational efficiency, our proposed DUT includes 
+one DAB module in each encoding layer, one in each decoding layer, and 
+one in the bottleneck layer.
+As shown in Fig. 3 (a), DAB consists of a proposed DSA and a Feed- 
+forward Network (FFN). The architecture of our propose DAS is shown 
+in Fig. 3 (b). For simultaneously reconstruct features in both image and 
+frequency domains, the proposed DSA is designed as a dual-path ar­
+chitecture comprising two branches. One branch uses a frequency self- 
+attention mechanism, and another branch is spectral Transformer- 
+based self-attention mechanism in image domain.
+Specifically, in the DSA, inspired by the grouping convolution in 
+AlexNet [52], the input features are first split equally along the channel 
+dimension to reduce parameters and computing burden. Then, two sets 
+of the split features are fed into the corresponding frequency attention 
+branch and image attention branch. In frequency self-attention, the 
+inputted feature is first converted into frequency domain through 
+Fourier transform. To reconstructed the frequency feature, a learnable 
+weight matrix W is weighted onto it. In image domain attention, the split 
+feature first undergoes an Average Pooling layer to reduce spatial di­
+mensions, further reducing the number of parameters and computa­
+tional complexity. Then, the pooled feature is inputted into a 
+Transformer-based spectral self-attention mechanism to reconstruct 
+the global spatio-spectral feature in image domain.
+Given the input feature map Xin ∈RH×W×C, it is initially divided into 
+Ximg ∈RH×W×C
+2 and Xfd ∈RH×W×C
+2 along the channel dimension. The Xfd 
+is fed into a conv 1 × 1 layer followed by a 3 × 3 Depth-wise convolution 
+layer to enrich the spatial local details, and X1 is obtained. Then the X1 is 
+converted into Fourier domain, and its corresponding frequency features 
+are obtained. To reconstruct global frequency information, we set the 
+weight matrix W as a learned filter to model useful features in the 
+Fourier domain. By taking Hadamard product of W and frequency 
+feature, the frequency feature can be reconstructed. Finally, the result is 
+obtained by inverse Fourier transform on the reconstructed frequency 
+feature: 
+X1 = DwConv
+(
+Conv1 × 1
+(
+Xfd
+))
+,
+(12) 
+Xʹ
+fd = F −1(W ⊙F (X1)),
+(13) 
+where the F is to transform the image into the frequency domain. The 
+F denotes Fast Fourier transform in this paper, and F −1 denotes inverse 
+Fast Fourier transform. W denotes the learned filter.
+The feature in image domain Ximg undergoes an Average Pooling 
+layer to reduce spatial scale, and a rescaled Ximgd ∈R
+H
+2×W
+2 ×C
+2 is obtained. 
+Subsequently, the Ximgd is projected into query Q ∈R
+H
+2×W
+2 ×C
+2, key 
+K ∈R
+H
+2×W
+2 ×C
+2, and value V ∈R
+H
+2×W
+2 ×C
+2: 
+H. Zhou et al.                                                                                                                                                                                                                                    
+Optics and Lasers in Engineering 186 (2025) 108754 
+4 
+Q = WQ
+1 WQ
+2 Xd
+img, K = WK
+1WK
+2Xd
+img, V = WV
+1 WV
+2 Xd
+img,
+(14) 
+where W1(⋅) is the 1 × 1 point-wise convolution to aggregate pixel-wise 
+cross spectral-channel context, W2(⋅)is the 3 × 3 depth-wise convolution 
+to aggregate spectral channel-wise local spatial context.
+The global correlation between spectral channels in image domain is 
+modeled by an Attention map. The Transformer-based self-attention 
+process is designed as: 
+Attention(̂Q,̂ K,̂ V) = V
+(
+softmax
+(̂
+K
+T̂
+Q
+))
+,
+(15) 
+where Xʹimg ∈RH×W×C is the output feature map; ̂ Q ∈R
+HW
+4 ×C
+2, ̂
+K ∈R
+HW
+4 ×C
+2, ̂ V ∈R
+HW
+4 ×C
+2 are obtained by reshaping tensors from the 
+original size R
+H
+2×W
+2 ×C
+2; ̂K
+T
+denotes the transposed matrix of ̂K. Similar to 
+the conventional multi-head self-attention mechanism [29], we divide 
+the number of channels into ‘heads’ and learn separate attention maps in 
+parallel.
+The feature Xʹimg ∈RH×W×C
+2 in image domain is obtained through the 
+Upsample (bilinear interpolation and a 1 × 1 convolution layer). Finally, 
+the Xout ∈RH×W×C is obtained by fusing the Xʹ
+fd and Xʹimg: 
+Xʹ
+img = Upsample(Reshape(Attention(̂Q,̂ K,̂ V))),
+(16) 
+Xout = Conv1 × 1
+(
+Concat
+(
+Xʹ
+img, Xʹ
+fd
+))
+,
+(17) 
+To effectively exploit the beneficial features and achieve parameter 
+sharing of prior models in different stages, we propose a GDSI for multi- 
+level feature interaction between adjacent stages. As illustrated in Fig. 2
+(d), using a gating mechanism designed to control the flow of beneficial 
+information, beneficial features are extracted from the multi-level fea­
+tures in the encoder and decoder of previous stage. These beneficial 
+previous features are fused into the feature output from DAB in current 
+stage, achieving feature interaction and sharing at different stages.
+Therefore, GDSI ensures that each-level feature in the current stage is 
+interacted and fused with beneficial features from the previous stage, 
+which enables prior models in different stages to share parameters, 
+substantially reducing the number of parameters and computational cost 
+in DUT.
+For the k-th stage, the features from previous stage k-1denotes as 
+Fenck−1 and Fdec
+k−1, feature in current stage as Fk. The GDIS can be 
+expressed as: 
+Xfuse = W1
+dW1
+p
+(
+Fk−1
+e
+)
+⊙
+(
+ϕ
+(
+W2
+dW2
+p
+(
+Fk−1
+d
+)))
+,
+(18) 
+Fk
+g = Fk ⊙
+(
+Sigmoid
+(
+Xfuse
+))
+(19) 
+where the Wd
+1 is the 3 × 3 depth-wise convolution, Wp1 is the 1 × 1 
+point-wise convolution, ϕ is GELU non-linearity.
+Estimating noise levels is beneficial for improving the accuracy of 
+prior denoising models [33]. A convolution-based noise estimator (NE) 
+is proposed to predict the spatial and spectral 3D noise of underlying 
+HSI. As shown in Fig. 2 (a), the output from Data fidelity module and the 
+sensing matrix from Mask are first projected onto the same noise feature 
+space by using a 1 × 1 convolution layer, and then concatenated them 
+with 2D measurement Y in channel dimension. Subsequently, the 
+concatenated noise feature is input into 1 × 1 convolution, 3 × 3 
+depth-wise convolution, and GELU non-linearity to adaptive learn the 
+3D noise level of underlying HSI. The proposed NE module predicts the 
+noise level for each pixel in the input of the prior denoising module. This 
+means that the noise levels estimated by the NE module has the same 
+dimensional representation as the input to the prior denoising module 
+xk ∈RH×W×C, denoted as RH×W×C. By utilizing the proposed NE, the 
+known information (2D measurements and masks) in SCI guides the 
+prior models at each stage, which is beneficial for the accuracy of HSI 
+reconstruction.
+4. Experimental results
+In this section, we conduct sufficient experiments on simulated and 
+real-world datasets to verify the effectiveness of the proposed DUT.
+4.1. Experimental setup
+We implement our model in Pytorch. The proposed DUT and all 
+compared methods are trained with Adam [53] optimizer (β1 = 0.9, 
+β2 = 0.99) for 300 epochs. The initial learning rate is set to 4 × 10−4 
+and is subsequently halved every 50 epochs during training. The 
+training loss function is to minimize the L1 loss between the recon­
+structed HSIs and ground truth.
+The proposed DUT is compared with ten SOTA methods, including 
+three model-based methods (TwIST [10], GAP-TV [12], and DeSCI [13]) 
+and three E2E methods (λ-Net [23], TSA-Net [24], MST-L [29]) and four 
+deep unfolding methods (DGSMP [27], RDFNet [28], GAP-CSCoT [32] 
+and DAUHST [33]). For fair comparisons, we train all methods in the 
+same way as MST [29] on a computer with an Nvidia RTX 4090 GPU and 
+an Intel Xeon Platinum 8168 CPU.
+Fig. 2. Architecture of the proposed DUT. (a) The architecture of DUT with K stages, each of which consists of a data fidelity module and a prior denoising module. 
+(b) data fidelity module. (c) The prior denoising module. (d) Gated-Dconv Stage Interaction.
+Fig. 3. The architecture of the proposed DAB. (a) DAB is composed of a FFN, a 
+DSA, and two layer-normalizations. (b) Dual domain Self Attention.
+H. Zhou et al.                                                                                                                                                                                                                                    
+Optics and Lasers in Engineering 186 (2025) 108754 
+5 
+Three image-quality metrics are calculated to evaluate the quality of 
+target HSI, i.e., peak signal-to-noise ratio (PSNR), structural similarity 
+index (SSIM) [54] and spectral angle mapper [55,56] (SAM). The PSNR 
+and SSIM show the spatial fidelity, and are calculated on each 2D band 
+image and averaged over all spectral bands, while SAM shows the 
+spectral fidelity which is calculated on each 1D spectral vector and 
+averaged over all spatial points. Larger values of PSNR and SSIM suggest 
+better performance, while smaller value of SAM imply better 
+reconstruction
+4.2. Results on simulated data
+Following the settings of TSA-Net [24], we adopt 28 wavelengths 
+from 450 nm to 650 nm derived by spectral interpolation manipulation 
+for HSIs. We perform experiments on both simulation and real HSI 
+datasets. Two simulation HSI datasets, namely CAVE [57] and KAIST 
+[18] are used as the simulated datasets. In simulation experiment, we 
+adopt CAVE as training dataset and select 10 scenes from KAIST for 
+testing The CAVE dataset is composed of 32 HSIs at a spatial size of 512 
+× 512. The KAIST dataset consists of 30 HSIs with a spatial resolution of 
+2704 × 3376. Following TSA-Net [24], we randomly crop patches with 
+the spatial size of 256 × 256 from the CAVE HSIs as training samples. 
+The shifting step in dispersion is set to 2. Thus, the size of 2D mea­
+surement image is 256 × 310 on simulated experiment.
+The PSNR, SSIM and SAM results of different methods on 10 testing 
+scenes in the simulation datasets are listed in Table 1. The bold values 
+denote the best result, and the underlined values denote the second. As 
+shown in Table 1, ours significantly outperforms other methods. It is 
+worth pointing out that our DUT-3stg has outperformed other methods 
+with average PSNR of 39.06 dB, SSIM of 0.974 and SAM of 3.88. As 
+highlighted by the bold values, our DUT-7stg significantly surpasses all 
+the compared methods by a large margin and delivers the best qualita­
+tive metrics on all scenes, marking a remarkable breakthrough. Our 
+DUT-7stg outperforms the recent top competitor DAUHST by 2.11 dB in 
+average PSNR. The visual test results of two simulated scenes with four 
+spectral channels are shown in Fig. 4 and Fig. 5. The reconstructed 
+spectral images are converted to synthetic-RGB (sRGB) using the CIE 
+color matching function. From the result of the yellow boxes in Fig. 4, 
+ours produces sharpest edges which are the closest to the ground truth. 
+Other methods either yield over-smooth results without fine-grained 
+content (e.g., TSA-Net, DGSMP, RDFNet, MST_L, and GAP-CSCoT), or 
+produce blurs and artifacts (e.g., λ-Net). From the result of the alphabet 
+on the cup in Fig. 5, ours produces the image with more detailed con­
+tents and fewer artifacts on the four spectral bands. In contrast, the al­
+phabet ’I’ produced by GAP-CSCoT and MST_L is fuzzy. The λ-Net, TSA- 
+Net, RDFNet and DGSMP yield severely distorted results with many 
+blurs and artifacts. To further visualize the performance, we plot the 
+spectral density curves corresponding to the randomly selected pixel in 
+these two images, and calculate the correlation coefficients between 
+each method and the reference truth. As shown in Fig. curves, and the 
+correlation coefficients of ours is the highest, which further indicates its 
+superior. 4 and Fig. 5, our black curves are the closest to the red truth. To 
+visualize the performance for spectral reconstruction, Fig. 6 shows the 
+AE maps between the reconstructed HSI and ground truth bands. The AE 
+maps produced by different methods at the 13th and 28th bands on the 
+Scene 2 are shown in the first two rows, respectively. The corresponding 
+Table 1 
+The results of 10 test scenes on simulated experiment.
+Methods
+Scene1
+Scene2
+Scene3
+Scene4
+Scene5
+Scene6
+Scene7
+Scene8
+Scene9
+Scene10
+Average
+TwIST
+PSNR 
+SSIM 
+SAM
+25.16 
+0.700 
+17.41
+23.02 
+0.604 
+20.36
+21.40 
+0.711 
+19.56
+30.19 
+0.851 
+27.42
+21.41 
+0.635 
+20.12
+20.95 
+0.644 
+29.36
+22.20 
+0.643 
+18.31
+21.82 
+0.650 
+31.24
+22.42 
+0.690 
+19.86
+22.67 
+0.569 
+31.08
+23.12 
+0.669 
+23.47
+GAP-TV
+PSNR 
+SSIM 
+SAM
+26.82 
+0.754 
+16.26
+22.89 
+0.610 
+21.22
+26.31 
+0.802 
+16.87
+30.65 
+0.852 
+27.49
+23.64 
+0.703 
+19.82
+21.85 
+0.663 
+29.12
+23.76 
+0.688 
+16.92
+21.98 
+0.655 
+30.98
+22.63 
+0.682 
+18.32
+23.10 
+0.584 
+29.98
+24.36 
+0.669 
+22.70
+DeSCI
+PSNR 
+SSIM 
+SAM
+27.13 
+0.748 
+15.54
+23.04 
+0.620 
+20.06
+26.62 
+0.818 
+16.12
+34.96 
+0.897 
+25.58
+23.94 
+0.706 
+19.54
+22.38 
+0.683 
+28.86
+24.45 
+0.743 
+16.12
+22.03 
+0.673 
+29.36
+24.56 
+0.732 
+17.68
+23.59 
+0.587 
+28.49
+25.27 
+0.721 
+21.74
+λ-Net
+PSNR 
+SSIM 
+SAM
+30.10 
+0.849 
+14.13
+28.49 
+0.805 
+17.41
+27.73 
+0.870 
+15.60
+37.01 
+0.934 
+24.04
+26.19 
+0.817 
+16.35
+28.64 
+0.853 
+26.04
+26.47 
+0.806 
+14.08
+26.09 
+0.831 
+27.57
+27.50 
+0.826 
+15.86
+27.13 
+0.816 
+26.02
+28.53 
+0.841 
+19.71
+TSA-Net
+PSNR 
+SSIM 
+SAM
+31.26 
+0.887 
+9.60
+26.88 
+0.855 
+11.06
+30.03 
+0.921 
+6.71
+39.90 
+0.964 
+9.37
+28.89 
+0.878 
+7.21
+31.30 
+0.895 
+11.27
+25.16 
+0.887 
+7.88
+29.69 
+0.887 
+12.35
+30.03 
+0.903 
+7.81
+28.32 
+0.848 
+10.19
+30.15 
+0.893 
+9.34
+DGSMP
+PSNR 
+SSIM 
+SAM
+33.26 
+0.915 
+9.22
+32.09 
+0.898 
+11.92
+33.06 
+0.925 
+7.74
+40.54 
+0.964 
+7.74
+28.86 
+0.882 
+9.88
+33.08 
+0.937 
+8.28
+30.74 
+0.886 
+8.08
+31.55 
+0.923 
+10.91
+31.66 
+0.911 
+8.34
+31.44 
+0.925 
+7.37
+32.63 
+0.917 
+8.95
+RDFNet
+PSNR 
+SSIM 
+SAM
+33.40 
+0.950 
+9.27
+32.38 
+0.954 
+10.44
+34.47 
+0.961 
+9.54
+37.70 
+0.976 
+8.49
+32.67 
+0.957 
+9.15
+35.80 
+0.963 
+8.84
+27.67 
+0.939 
+11.21
+33.09 
+0.956 
+9.21
+34.66 
+0.958 
+9.15
+31.54 
+0.949 
+9.48
+33.34 
+0.956 
+9.48
+MST
+PSNR 
+SSIM 
+SAM
+35.40 
+0.941 
+7.03
+35.87 
+0.944 
+8.12
+36.51 
+0.953 
+6.09
+42.27 
+0.973 
+7.42
+32.77 
+0.947 
+5.80
+34.80 
+0.955 
+7.85
+33.66 
+0.925 
+6.27
+32.67 
+0.948 
+10.34
+35.39 
+0.949 
+7.47
+32.50 
+0.949 
+8.36
+35.18 
+0.948 
+7.48
+GAP-CSCoT
+PSNR 
+SSIM 
+SAM
+35.68 
+0.942 
+7.00
+36.48 
+0.948 
+8.19
+38.62 
+0.966 
+5.13
+43.97 
+0.981 
+6.17
+33.67 
+0.954 
+4.97
+34.14 
+0.955 
+6.56
+34.78 
+0.941 
+6.78
+32.23 
+0.946 
+8.48
+36.85 
+0.953 
+5.76
+31.86 
+0.929 
+6.80
+35.83 
+0.951 
+6.58
+DAUHST_L
+PSNR 
+SSIM 
+SAM
+37.25 
+0.958 
+5.20
+39.02 
+0.967 
+6.04
+41.05 
+0.971 
+3.45
+46.15 
+0.983 
+5.57
+35.80 
+0.969 
+3.62
+37.08 
+0.970 
+6.09
+37.57 
+0.963 
+4.20
+35.10 
+0.966 
+7.59
+40.02 
+0.970 
+4.37
+34.59 
+0.956 
+6.21
+38.36 
+0.967 
+5.23
+DUT-3stg
+PSNR 
+SSIM 
+SAM
+37.82 
+0.965 
+4.56
+39.80 
+0.976 
+4.67
+42.57 
+0.981 
+2.56
+47.73 
+0.993 
+2.75
+36.87 
+0.974 
+2.75
+37.01 
+0.975 
+4.20
+37.45 
+0.965 
+4.05
+35.65 
+0.974 
+5.32
+34.79 
+0.963 
+4.67
+40.92 
+0.978 
+3.29
+39.06 
+0.974 
+3.88
+DUT-5stg
+PSNR 
+SSIM 
+SAM
+38.34 
+0.966 
+4.24
+40.71 
+0.978 
+4.26
+42.96 
+0.981 
+2.41
+47.95 
+0.994 
+2.52
+37.26 
+0.977 
+2.69
+37.58 
+0.976 
+3.9
+37.73 
+0.969 
+3.87
+35.95 
+0.974 
+5.11
+41.55 
+0.981 
+2.88
+35.46 
+0.976 
+3.54
+39.55 
+0.976 
+3.54
+DUT-7stg
+PSNR 
+SSIM 
+SAM
+38.74 
+0.973 
+3.51
+41.90 
+0.986 
+3.19
+43.91 
+0.984 
+2.12
+48.15 
+0.993 
+2.43
+38.45 
+0.982 
+2.17
+37.98 
+0.979 
+3.53
+39.43 
+0.977 
+3.41
+36.049 
+0.979 
+4.33
+43.33 
+0.986 
+2.54
+36.28 
+0.973 
+2.98
+40.47 
+0.981 
+3.02
+H. Zhou et al.                                                                                                                                                                                                                                    
+Optics and Lasers in Engineering 186 (2025) 108754 
+6 
+error maps on the Scene 7 at the 13th and 28th bands are shown in the 
+3rd and 4th rows, respectively. Obviously, ours produces minor errors, 
+while the compared methods almost produce a significant error. This 
+visual result indicates that ours also performs the best detail recovery.
+To demonstrate the spectral quality of reconstructed results, the SAM 
+error maps produced by different methods are shown in Fig. 7. It can be 
+seen that our method produces the smallest error, while the compared 
+methods produce significant errors. Especially in the first and second 
+rows, our method significantly outperforms other methods in recovering 
+edge details, with DAUHST being the second best. λ-Net, TSA-Net and 
+DGSMP yield large errors, which indicates the severe distortion. In the 
+third and fourth rows, our method produces the smallest error in 
+restoring the overall content. In summary, our method achieves the best 
+reconstructed result compared to ten competing methods. These results 
+on simulated experiment, convincingly indicate the DUT generates the 
+clearest details and the best spectral quality. This excellent performance 
+comes from carefully designed DAB, GDIS, and NE, which ensure that 
+DUT can learn rich information from HSI in both frequency and image 
+domains. When conducting multi-stage unfolding, GDIS can ensure that 
+useful information from each stage can flow to the next stage, avoiding 
+information loss. Finally, the novel NE can predict the accurate noise 
+level of each stage based on the input of the current stage, combined 
+with Mask and 2D encoded images, thereby guiding each stage’s 
+denoising network to denoise. These innovative designs effectively 
+reduce the spatial spectral distortion.
+4.3. Results on real data
+In real experiments, following MST, we retrain the DUT on all scenes 
+of CAVE and KAIST and use a real dataset developed in TSA-Net [24] as 
+test data. For training data process, we randomly crop patches with the 
+spatial size of 660 × 660 from the training HSI cubes as training samples, 
+respectively. The shifting step in dispersion is set to 2. Thus, the size of 
+2D measurement image is 660 × 714 on real datasets. During training, 
+11-bit shot noise is injected into 2D measurement images to simulate 
+real imaging situations.
+The results produced by different methods in the real experiment are 
+shown in Fig. 8. Our method has significant advantages in restoring 
+more structural and detailed texture information, significantly surpass­
+ing compared methods. Especially in the fruit scene (in the first row), 
+ours reconstructs the clearest texture, while λ-Net, TSA Net, RDFNet, 
+and GAP-CSCoT produce overly smooth results, leading to severe 
+Fig. 4. Results produced by different methods in Scene 2 on simulated experiment. The spectral curves corresponding to the selected red boxes of RGB image is 
+plotted. Zoom in for a better view.
+Fig. 5. Results produced by different methods in Scene 5 on simulated experiment. The spectral curves corresponding to the selected red boxes of RGB image is 
+plotted. Zoom in for a better view.
+H. Zhou et al.                                                                                                                                                                                                                                    
+Optics and Lasers in Engineering 186 (2025) 108754 
+7 
+distortion. The MST-L and DGSMP exhibit incorrect artifacts. In the 
+Legoman scene (in the second row), only our DUT reconstructs the most 
+detailed information and has the clearest facial features. In the flower 
+scene (in the third row), our DUT reconstructs the flower with the 
+clearest contours and texture details, while TSA Net, RDFNet, and GAP- 
+CSCoT produce erroneous artifacts and significant distortion. Not only 
+that, incorrect blotchy textures are shown in MST-L, RDFNet, and 
+DGSMP. In the strawberry scene (in the fourth row), our DUT re­
+constructs the information closest to the reference RGB image, with the 
+most regular contours and gloss. On the contrary, λ-Net, TSA Net, and 
+GAP-CSCoT generate a significant number of incorrect blotchy textures 
+and noise. RDFNet, MST-L, and DAUHST severely lack fine-grained in­
+formation such as texture and detail edges, resulting in severe distortion. 
+These results on real experiment convincingly demonstrate that our 
+method is the best in recovering more structures, detail textures, and is 
+more robust to the noise distortion in real HSI reconstruction.
+4.4. Computational cost
+To analyze the computational cost of all the compared methods, the 
+number of floating-point operations per second (FLOPs), the trainable 
+params and inference times on 10 testing scenes in the simulation 
+datasets are listed in Table 2. The proposed DUT is deep unfolding 
+method that involves multiple computational stages, has a higher FLOP 
+count compared to the end-to-end MST. However, in comparison to 
+other deep unfolding methods, ours has the least FLOPs while main­
+taining the second fewest parameters. In terms of inference time, DUT 
+achieves an inference duration of only 0.76 seconds across 10 HSI 
+scenes, making it the fastest among unfolding methods, just behind the 
+end-to-end method λ-Net.
+In summary, our method demonstrates the smallest FLOPs and the 
+fastest inference speed among deep unfolding methods.
+Fig. 6. Absolute error maps between the reconstructed and ground truth bands in Scene 2 and Scene 7 on simulated experiment. Zoom in for a better view.
+Fig. 7. SAM error maps between the reconstructed and ground truth bands in Scene 1, Scene 2, Scene 3 and Scene 9 on simulated experiment. Zoom in for a 
+better view.
+H. Zhou et al.                                                                                                                                                                                                                                    
+Optics and Lasers in Engineering 186 (2025) 108754 
+8 
+4.5. Ablation study
+Numbers of stages: We investigate the impact of different stages on 
+reconstruction performance and list the results in Table 3. From Table 3, 
+it can be seen that as the number of stages increases, the reconstruction 
+performance of our method also enhances. It is worth noting that 
+increasing the number of stages from 5 to 7 brings more performance 
+improvements than increasing from 3 to 5. Increasing the number of 
+stages from 5 to 7 can capture more-level and more complex features 
+and better match the data complexity of training and test datasets, 
+which leads to more significant performance improvements.
+When the number of stages is 7, the performance of our method 
+reaches the best PSNR, SSIM and SAM performance. The further increase 
+in the number of stages leads to performance degradation. This result is 
+consistent with the findings observed in references [58–61]. The per­
+formance degradation may be caused by two factors. Firstly, overfitting 
+caused by excessively network depth leads to poor generalization abil­
+ity. Secondly, as the network captures sufficient useful information in 7 
+stages, the benefits of additional stages may decrease, and even lead to 
+performance degradation caused by redundancy.
+Break-down ablation study towards higher performance: We 
+conduct a break-down ablation experiment to investigate the effect of 
+each component towards higher performance. The results are listed in 
+Table 4.
+The experiment is divided into two groups. The first group is con­
+ducted without sharing the parameters of the denoising network in each 
+stage, and this group included Method A-D. Method A only uses the 
+Transformer-based spectral self-attention in the denoising network, 
+instead of using GDIS, NE, and the proposed Parameter sharing mech­
+anism (PSM) between stages. This section uses Method A as the baseline. 
+Method B is based on Method A, which exploits the proposed Dual 
+domain Self Attention mechanism (DSA) to fully considers the infor­
+mation in the image and frequency domain. Method C adds the proposed 
+GDIS, which can fully establish the connection between the previous and 
+subsequent stages. On the basis of Method C, Method D adds NE, which 
+can comprehensively predict the noise level at each stage.
+From Table 4, it can be seen that Method B fully considers the in­
+formation in the image and frequency domain, achieving a PSNR of 
+39.32dB, SSIM of 0.972, and SAM of 3.69. Compared with Method A that 
+only considers image domain information, Method B has improved 
+PSNR by 1.16 dB, SSIM by 0.006, and SAM by 1.64, indicating that it is 
+necessary to simultaneously model and reconstruct rich information in 
+both the frequency domain and image domain. In Method C, PSNR in­
+creases by 0.53dB, SSIM increases by 0.005, and SAM decreases by 0.38, 
+indicating that the proposed GDIS is effective. Similarly, compared with 
+Method C, Method D has improved PSNR by 0.31dB, SSIM by 0.003, and 
+SAM by 0.13, providing convincing evidence for the effectiveness of NE. 
+Another group including Method E-H are conducted under the sharing of 
+denoising network parameters in each stage. With the sharing of 
+network parameters, Method E fully considers image and frequency 
+domain information, achieving a PSNR of 39.21dB, SSIM of 0.976, and 
+SAM of 3.45. In Method F, PSNR increases by 0.35dB, SSIM increases by 
+Fig. 8. Results produced by different methods in four scenes on real experiment. Ours reconstructs more detailed contents and suppresses more noise. Zoom in a 
+better view.
+Table 2 
+The computation, model size and performance comparison on the 10 testing scenes in the simulation datasets.
+TwIST
+GAP-TV
+DeSCI
+λ-Net
+TSA-Net
+DGSMP
+RDFNet
+MST_L
+GAP-CSCoT
+DAUHST_L
+DUT
+PSNR
+22.44
+23.73
+25.86
+29.25
+30.15
+32.63
+33.34
+35.18
+35.83
+38.36
+40.47
+SSIM
+0.703
+0.683
+0.785
+0.886
+0.893
+0.917
+0.956
+0.948
+0.951
+0.967
+0.981
+SAM
+23.47
+22.70
+21.74
+19.71
+9.34
+8.95
+9.48
+7.48
+6.58
+5.47
+3.02
+Param 
+Flops
+¡
+¡
+¡
+¡
+¡
+¡
+62.64M 
+117.98G
+44.25M 
+110.06G
+3.76M 
+646.65G
+1.29M 
+604.88G
+2.03M 
+28.15G
+30.67M 
+86.46G
+6.15M 
+79.50G
+3.03M 
+71.52G
+Run Time
+19.23s
+24.21s
+809.46s
+0.65s
+1.36s
+1.42s
+3.29s
+0.86s
+3.34s
+0.77s
+0.76s
+Table 3 
+Ablation analysis of stage number.
+Number of stages
+Params
+PSNR
+SSIM
+SAM
+3
+2.59M
+39.06
+0.974
+3.88
+5
+2.70M
+39.55
+0.976
+3.54
+7
+2.81M
+40.47
+0.981
+3.02
+9
+3.03M
+40.21
+0.980
+3.26
+H. Zhou et al.                                                                                                                                                                                                                                    
+Optics and Lasers in Engineering 186 (2025) 108754 
+9 
+0.002, and SAM reduces by 0.21. These data improvements demonstrate 
+the effectiveness of the NE module. Similarly, compared with Method E, 
+Method G has improved PSNR by 0.85dB, SSIM by 0.004, and SAM by 
+0.27, which proves the effectiveness of the GDIS module. By comparing 
+Method H with Method D, it can be seen that the proposed PSM can 
+effectively improve the reconstruction accuracy while ensuring a sig­
+nificant reduction in the number of parameters. Therefore, Method H 
+with the proposed DSA, GDIS, NE, and PSM achieves the highest PSNR 
+and SSIM values, as well as the lowest SAM values, indicating its supe­
+rior performance. The reason is that it integrates all the innovations 
+carefully designed in this paper.
+Effectiveness and Visual Results Display of NE Module: To 
+further analyze the roles of NE, we visualize the noise level learned by it. 
+We select two bands from Scene 2 and Scene 5 to show their corre­
+sponding noise level maps for each stage in Fig 9.
+In the noise level maps, brighter regions indicate higher estimated 
+noise levels, while darker regions indicate lower noise levels. By 
+analyzing the noise level maps, we find that brighter regions usually 
+correspond to complex textures or detailed areas. And the darker regions 
+usually correspond to the smoother or low-frequency areas.
+Because the NE block provides precise noise level estimates for each 
+pixel, the network can adaptive denoise in different areas, thereby 
+enhancing overall reconstruction quality.
+Performance of different methods under various noise condi­
+tions. To further validate the robustness of the proposed method against 
+noise, we added Gaussian noise at various levels to the 2D measurement 
+images and fed them into the trained DUT and other deep learning 
+models for forward inference. The reconstruction metrics under noisy 
+conditions for each method were then calculated. The results are pre­
+sented in Fig. 10.
+As shown in Fig. 10, when Gaussian noise with SNR values of 70, 60, 
+50, and 40 was injected into the input 2D measurement images, λ-Net, 
+TSA-Net, DGSMP, RDFNet, and DUT all demonstrated good noise 
+resistance. However, when the SNR decreased to 30 and 20, DUT 
+showed a significantly better performance in terms of PSNR, SSIM, and 
+SAM curves, with a more gradual decline compared to other methods, 
+indicating the superior noise robustness of DUT.
+5. Conclusion
+In summary, we propose a Dual-domain deep Unfolding Transformer 
+for efficient SCI reconstruction. In the prior denoising module of DUT, a 
+DSA is proposed to simultaneously reconstruct features in both image 
+and frequency domains. Also, in the DUT multi-stage networks, a GDSI is 
+proposed to achieve effective multi-level feature interaction and fusion 
+between adjacent stages, preventing the loss of beneficial features and 
+enabling prior models in each stage to share parameters, which signif­
+icantly enhances reconstruction performance while dramatically 
+reducing the parameters of DUT. In addition, the NE is proposed for 
+effectively modeling the noise levels of each stage, further improving the 
+reconstruction accuracy. Extensive experiments show that our method 
+significantly outperforms state-of-the-art methods on both simulated 
+and real datasets.
+In future works, the proposed DUT can be extended in two directions. 
+In the prior denoising module, we adopt a U-Net architecture with skip 
+connections to learn the rich information in both image and frequency 
+domains. The performance may be further improved by designing a 
+network with different architectures. In our NE module, it is necessary to 
+explore network structures with stronger learning abilities to predict the 
+noise level of each prior denoising module, which may improve the 
+performance.
+Table 4 
+Break-down ablation study towards higher performance.
+Method
+MSA
+DSA
+GDIS
+NE
+PSM
+Params
+PSNR
+SSIM
+SAM
+A
+√
+×
+×
+×
+×
+3.92M
+38.16
+0.966
+5.33
+B
+×
+√
+×
+×
+×
+9 .32M
+39.32
+0.972
+3.69
+C
+×
+√
+√
+×
+×
+9.86M
+39.85
+0.977
+3.31
+D
+×
+√
+√
+√
+×
+1 0.07M
+40.16
+0.980
+3.18
+E 
+F 
+G
+×
+×
+×
+√ 
+√ 
+√
+×
+×
+√
+×
+√ 
+×
+√ 
+√ 
+√
+2.26M 
+2.47M 
+2.82M
+39.21 
+39.56 
+40.06
+0.976 
+0.978 
+0.980
+3.45 
+3.34 
+3.18
+H
+×
+√
+√
+√
+√
+3.03M
+40.47
+0.981
+3.02
+Fig. 9. Noise level predicted by NE block in selected bands of Scene 5 and Scene 2 on simulated experiment.
+H. Zhou et al.                                                                                                                                                                                                                                    
+Optics and Lasers in Engineering 186 (2025) 108754 
+10 
+Data availability
+Data underlying the results presented in this paper are available in 
+Refs. [18,57].
+CRediT authorship contribution statement
+Han Zhou: Conceptualization, Methodology, Software, Writing – 
+original draft. Yusheng Lian: Funding acquisition, Project administra­
+tion, Formal analysis, Writing – review & editing. Zilong Liu: Formal 
+analysis, Writing – review & editing. Jin Li: Validation, Writing – review 
+& editing, Supervision. Xuheng Cao: Investigation, Visualization. Chao 
+Ma: Investigation, Data curation. Jieyu Tian: Investigation, Validation.
+Declaration of competing interest
+The authors declare that they have no known competing financial 
+interests or personal relationships that could have appeared to influence 
+the work reported in this paper.
+Acknowledgments
+This work was supported by National Natural Science Foundation of 
+China (Grant No. 62275025).
+References
+[1] Peng X, Xu H, Diao C, Ye Z. Self-training-based spectral image reconstruction for 
+art paintings with multispectral imaging. Appl Opt 2017;56:8461–70. https://doi. 
+org/10.1364/AO.56.008461.
+[2] Cao Xuheng, Lian Yusheng, Liu Zilong, Zhou Han, Wang Bin, Zhang Wan, 
+Huang Beiqing. Hyperspectral image super-resolution via a multi-stage scheme 
+without employing spatial degradation. Opt Lett 2022;47:5184–7. https://doi.org/ 
+10.1364/OL.473020.
+[3] Cao X, Lian Y, Wang K, Ma C, Xu X. Unsupervised hybrid network of transformer 
+and CNN for blind hyperspectral and multispectral image fusion. IEEE Trans Geosci 
+Rem Sens 2024;62:1–15. https://doi.org/10.1109/TGRS.2024.3359232.
+[4] Bian X, Zhang T, Yan L, Zhang X, Hai L. Spatial–spectral method for classification 
+of hyperspectral images. Opt Lett 2013;38:815–7. https://doi.org/10.1364/ 
+OL.38.000815.
+[5] Cao X, et al. Computational Snapshot Multispectral Cameras: Toward dynamic 
+capture of the spectral world. IEEE Signal Process Mag 2016;33:1053–5888. 
+https://doi.org/10.1109/MSP.2016.2582378.
+[6] Llull Patrick, Liao Xuejun, Yuan Xin, Yang Jianbo, Kittle David, Carin Lawrence, 
+Sapiro Guillermo, Brady David J. Coded aperture compressive temporal imaging. 
+Opt Express 2013;21. https://doi.org/10.1364/OE.21.010526.
+[7] Gehm ME, John R, Brady DJ, Willett RM, Schulz TJ. Single-shot compressive 
+spectral imaging with a dual-disperser architecture. Opt Express 2007;15: 
+14013–27. https://doi.org/10.1364/OE.15.014013.
+[8] Wang L, Xiong Z, Gao D, Shi G, Zeng W, Wu F. Highspeed hyperspectral video 
+acquisition with a dual-camera architecture. In: Proceeding of the conference on 
+computer vision pattern recognition; 2015. p. 4942–50. https://doi.org/10.1109/ 
+CVPR.2015.7299128.
+[9] Wang L, Xiong Z, Shi G, Wu F, Zeng W. Adaptive nonlocal sparse representation for 
+dual-camera compressive hyperspectral imaging. IEEE Trans Pattern Anal Mach 
+Intell 2017;39:2104–11. https://doi.org/10.1109/TPA MI.2016.2621050.
+[10] Bioucas-Dias JM, M´aAT Figueiredo. A new TwIST: two-step iterative shrinkage/ 
+thresholding algorithms for image restoration. IEEE Trans Image Process 2007;16: 
+2992–3004. https://doi.org/10.1109/TIP.2007.909319.
+[11] Wang L, Xiong Z, Gao D, Shi G, Wu F. Dual-camera design for coded aperture 
+snapshot spectral imaging. Appl Opt 2015;54(4):848–58.
+[12] Yuan X. Generalized alternating projection based total variation minimization for 
+compressive sensing. In: 2016 IEEE international conference on image processing; 
+2016. p. 2539–43. https://doi.org/10.1109/ICIP. 2016. 75328 17. p.
+[13] Liu Y, Yuan X, Suo J, Brady DJ, Dai Q. Rank minimization for snapshot 
+compressive imaging. IEEE Trans Pattern Anal Mach Intell 2019;41:2990–3006. 
+https://doi.org/10.1109/TPAMI.2018.2873587.
+[14] Fu Y, Zheng Y, Sato I, Sato Y. Exploiting spectral-spatial correlation for coded 
+hyperspectral image restoration. In: 2016 IEEE conference on computer vision and 
+pattern recognition; 2016. p. 3727–36. https://doi.org/10.1109/CVPR.2016.405.
+[15] Jiang Heng, Xu Chen, Liu Lilin. Joint spatial structural sparsity constraint and 
+spectral low-rank approximation for snapshot compressive spectral imaging 
+reconstruction. Opt Lasers Eng 2023;162:107413. https://doi.org/10.1016/j. 
+optlaseng.2022.107413.
+[16] Jiang Heng, Xu Chen, Liu Lilin. High-fidelity compressive spectral image 
+reconstruction through a novel non-convex non-local low-rank tensor 
+approximation model. Opt Laser Technol 2024;171:110424. https://doi.org/ 
+10.1016/j.optlastec.2023.110424. Volume.
+[17] Xiong Z, Shi Z, Li H, Wang L, Liu D, Wu F. HSCNN:CNN-based hyperspectral image 
+recovery from spectrally undersampled projections. In: 2017 Proceeding of the 
+IEEE international conference on computer vision workshops; 2017. p. 518–25. 
+https://doi.org/10.1109/ICCVW.2017.68.
+[18] Choi I, Jeon DS, Nam G, Gutierrez D, Kim MH. Highquality hyperspectral 
+reconstruction using a spectral prior. ACM Trans Graph 2017;36:0730. https://doi. 
+org/10.1145/3130800.3130810. 0301.
+[19] Sun Y, Yang Y, Liu Q, Kankanhalli M. Unsupervised spatial–spectral network 
+learning for hyperspectral compressive snapshot reconstruction. IEEE Trans Geosci 
+Remote Sens 2022;60:0196–2892. https://doi.org/10.1109/TGRS.2021.3100393.
+[20] Xie Hui, Zhao Zhuang, Han Jing, Zhang Yi, Bai Lianfa, Lu Jun. Dual camera 
+snapshot hyperspectral imaging system via physics-informed learning. Opt Lasers 
+Eng 2022;154:107023. https://doi.org/10.1016/j.optlaseng.2022.107023.
+[21] Meng Z, Yuan X, Jalali S. Deep unfolding for snapshot compressive imaging. Int J 
+Comput Vis 2023;131. https://doi.org/10.1007/s11263-023-01844-4.
+[22] Quan Y, Qin X, Chen M, Huang Y. High-quality self-supervised snapshot 
+hyperspectral imaging. In: 2022 IEEE international conference on acoustics, speech 
+and signal processing; 2022. p. 1526–30. https://doi.org/10.1109/ICASSP43922. 
+2022.9747257.
+[23] Miao X, Yuan X, Pu Y, Athitsos V. lambda-Net: reconstruct hyperspectral images 
+from a snapshot measurement. In: 2019 IEEE international conference on computer 
+vision; 2019. p. 4058–68. https://doi.org/10.1109/ICCV.2019.00416.
+[24] Meng Z, Ma J, Yuan X. End-to-end low cost compressive spectral imaging with 
+spatial-spectral self-attention. In: 2016 European conference on computer vision; 
+2020. p. 187–204. https://doi.org/10.1007/978-3-030-58592-1_12.
+[25] Wang L, Sun C, Fu Y, Kim MH, Huang H. Hyperspectral image reconstruction using 
+a deep spatial-spectral prior. In: 2019 IEEE conference on computer vision and 
+pattern recognition; 2019. p. 8032–41. p978-1-7281-3294-5.
+[26] Wang L, Sun C, Zhang M, Fu Y, Huang H. DNU: deep non-local unrolling for 
+computational spectral imaging. In: 2020 IEEE conference on computer vision and 
+pattern recognition; 2020. p. 1658–68. https://doi.org/10.1109/ 
+CVPR42600.2020.00173. p.
+[27] Huang T, Dong W, Yuan X, Wu J, Shi G. Deep Gaussian scale mixture prior for 
+spectral compressive imaging. In: 2021 IEEE conference on computer vision and 
+pattern recognition; 2021. p. 16211–20. https://doi.org/10.1109/ 
+CVPR46437.2021.01595.
+Fig. 10. Performance of DUT and compared methods under different noise levels.
+H. Zhou et al.                                                                                                                                                                                                                                    
+Optics and Lasers in Engineering 186 (2025) 108754 
+11 
+[28] Zhou S, Xu T, Dong S, Li J. RDFNet: regional dynamic FISTA-Net for spectral 
+snapshot compressiv- e imaging. IEEE Trans Comput Imaging 2023;9:2573. 
+https://doi.org/10.1109/TCI.2023.3237.175. 0436.
+[29] Cai Y, et al. Mask-guided spectral-wise transformer for efficient hyperspectral 
+image reconstruction. In: 2022 IEEE conference on computer vision and pattern 
+recognition; 2022. p. 17481–90. https://doi.org/10.1109/ 
+CVPR52688.2022.01698.
+[30] Huang J, Sun Y, Wen J, Liu Q. Transformer-based residual network for 
+hyperspectral snapshot compressive reconstruction. In: 2022 26th international 
+conference on pattern recognition; 2022. p. 5075–81. https://doi.org/10.1109/ 
+ICPR56361.2022.9956178.
+[31] Huang T, Yuan X, Dong W, Wu J, Shi G. Deep Gaussian scale mixture prior for 
+image reconstruction. IEEE Trans Pattern Anal Mach Intell 2023;45:0162–8828. 
+https://doi.org/10.1109/TPAMI.2023.3265103.
+[32] Wang Lishun, Wu Zongliang, Zhong Yong, Yuan Xin. Snapshot spectral 
+compressive imaging reconstruction using convolution and contextual 
+Transformer. Photon Res 2022;10(8). https://doi.org/10.1364/PRJ.458231.
+[33] Cai Y, Lin J, Wang H, Yuan X, Ding H, Zhang Y, Timofte R, Gool LV. Degradation- 
+aware unfolding half-shuffle transformer for spectral compressive imaging. Adv 
+Neural Inf Process Syst 2022;35:37749–61.
+[34] Zhou Han, Lian Yusheng, Li Jin, Liu Zilong, Cao Xuheng, Ma Chao. Supervised- 
+unsupervised combined transformer for spectral compressive imaging 
+reconstruction. Opt Lasers Eng 2024;175:108030. https://doi.org/10.1016/j. 
+optlaseng.2024.108030.
+[35] Wu F, Zhang T, Li L, Huang Y, Peng Z. RPCANet: deep unfolding RPCA based 
+infrared small target detection. In: IEEE/CVF Winter Conference on Applications of 
+Computer Vision (WACV); 2024. p. 4797–806. https://doi.org/10.1109/ 
+WACV57701.2024.00474.
+[36] Zhang T, Li L, Peng Z. Optimization-inspired cumulative transmission network for 
+image compressive sensing. Knowl Based Syst 2023;279:110963. https://doi.org/ 
+10.1016/j.knosys.2023.110963.
+[37] Wang Z, et al. A sparse model-inspired deep thresholding network for exponential 
+signal reconstruction—application in fast biological spectroscopy. IEEE Trans 
+Neural Netw Learn Syst 2023;34(10):7578–92. https://doi.org/10.1109/ 
+TNNLS.2022.3144580. volnopp.
+[38] Song T, Li P, Jin G, Jin J, Fan S, Chen X. Image deraining transformer with sparsity 
+and frequency guidance. In: IEEE International Conference on Multimedia and 
+Expo (ICME); 2023. p. 1889–94. https://doi.org/10.1109/ 
+ICME55011.2023.00324. pp.
+[39] Li J, Zheng K, Gao L, et al. Model-informed multistage unsupervised network for 
+hyperspectral image super-resolution. IEEE Trans Geosci Rem Sens 2024;62:1–17. 
+https://doi.org/10.1109/TGRS.2024.3391014.
+[40] Li J, Zheng K, Li Z, et al. X-shaped interactive autoencoders with cross-modality 
+mutual learning for unsupervised hyperspectral image super-resolution. IEEE Trans 
+Geosci Rem Sens 2023;61:1–17. https://doi.org/10.1109/TGRS.2023.3300043.
+[41] Li J, Zheng K, Liu W, et al. Model-guided coarse-to-fine fusion network for 
+unsupervised hyperspectral image super-resolution. IEEE Geosci Rem Sens Lett 
+2023;20:1–5. https://doi.org/10.1109/LGRS.2023.3309854. Art no. 5508605.
+[42] Li J, Zheng K, Yao J, et al. Deep unsupervised blind hyperspectral and multispectral 
+data fusion. IEEE Geosci Rem Sens Lett 2022;19:1–5. https://doi.org/10.1109/ 
+LGRS.2022.3151779.
+[43] Zhang J, Zeng H, Chen Y, et al. Improving spectral snapshot reconstruction with 
+spectral-spatial rectification. In: 2024 IEEE/CVF Conference on Computer Vision 
+and Pattern Recognition (CVPR); 2024. p. 25817–26. https://doi.org/10.1109/ 
+CVPR52733.2024.02439.
+[44] Yao Z, Liu S, Yuan X, et al. SPECAT: spatial-spectral cumulative-attention 
+transformer for high-resolution hyperspectral image reconstruction. In: 2024 IEEE/ 
+CVF Conference on Computer Vision and Pattern Recognition (CVPR); 2024. 
+p. 25368–77. https://doi.org/10.1109/CVPR52733.2024.02397.
+[45] Dong W, Zhou C, Wu F, Wu J, Shi G, Li X. Model-guided deep hyperspectral image 
+super-resolution. IEEE Trans Image Process 2021;30:5754–68. https://doi.org/ 
+10.1109/TIP.2021.3078058.
+[46] Mou C, Wang Q, Zhang J. Deep generalized unfolding networks for image 
+restoration. In: 2022 IEEE/CVF Conference on Computer Vision and Pattern 
+Recognition (CVPR); 2022. p. 17378–89. https://doi.org/10.1109/ 
+CVPR52688.2022.01688.
+[47] Zhao YP, Zhang J, Chen Y, et al. RCUMP: residual completion unrolling with mixed 
+priors for snapshot compressive imaging. IEEE Trans Image Process 2024;33: 
+2347–60. https://doi.org/10.1109/TIP.2024.3374093.
+[48] Li J, Zhao W, Xu T. Region-based spectral-spatial mutual induction network for 
+hyperspectral image reconstruction. IEEE Trans Comput Imaging 2024;10: 
+1139–51. https://doi.org/10.1109/TCI.2024.3430478.
+[49] Dong Y, Gao D, Qiu T, et al. Residual degradation learning unfolding framework 
+with mixing priors across spectral and spatial for compressive spectral imaging. In: 
+2023 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR); 
+2023. p. 22262–71. https://doi.org/10.1109/CVPR52729.2023.02132.
+[50] Li M, Fu Y, Liu J, et al. Pixel adaptive deep unfolding transformer for hyperspectral 
+image reconstruction. In: 2023 IEEE/CVF International Conference on Computer 
+Vision (ICCV); 2023. p. 12913–22. https://doi.org/10.1109/ 
+ICCV51070.2023.01191. Paris, France.
+[51] Woo S, Park J, Lee J-Y, Kweon IS. Cbam: Convolutional block attention module. In: 
+2018 European conference on computer vision; 2018. p. 3–19. https://doi.org/ 
+10.1007/978-3-030-01234-2_1.
+[52] Krizhevsky Alex, Sutskever Ilya, Hinton Geoffrey E. ImageNet classification with 
+deep convolutional neural networks. Commun ACM 2017;60:84–90. https://doi. 
+org/10.1145/3065386.
+[53] D.P. Kingma and J. Ba. Adam: a method for stochastic optimization. arXiv: 
+1412.6980. doi: https://doi.org/10.48550/arXiv.1412.6980.
+[54] Wang Zhou, Bovik AC, Sheikh HR, Simoncelli EP. Image quality assessment: from 
+error visibility to structural similarity. IEEE Trans Image Process 2004;13: 
+1057–7149. https://doi.org/10.1109/TIP.2003.819861.
+[55] Xuheng Cao, Yusheng Lian, Zilong Liu, Han Zhou, Xiangmei Hu, Beiqing Huang, 
+Zhang Wan. Hyperspectral image super-resolution based on the transfer of both 
+spectra and multi-level features. Opt Lett 2022;47(14). https://doi.org/10.1364/ 
+OL.463160.
+[56] Cao X, Lian Y, Wang al K. Unsupervised multi-level spatio-spectral fusion 
+transformer for hyperspectral image super-resolution. Opt Laser Technol 2024;176: 
+111032. https://doi.org/10.1016/j.optlastec. 111032.
+[57] Yasuma F, Mitsunaga T, Iso D, Nayar SK. Generalized assorted pixel camera: 
+postcapture control of resolution, dynamic range, and spectrum. IEEE Trans Image 
+Process 2010;19:1057–7149. https://doi.org/10.1109/TIP.2010.2046811.
+[58] Zhou M, Huang J, Zheng N, Li C. Learned image reasoning prior penetrates deep 
+unfolding network for panchromatic and multi-spectral image fusion. In: IEEE/CVF 
+International Conference on Computer Vision (ICCV); 2023. p. 12364–73. https:// 
+doi.org/10.1109/ICCV51070.2023.01139.
+[59] Li X, Li Y, Shi G, Zhang L, Li W, Lei D. Pansharpening method based on deep 
+nonlocal unfolding. IEEE Trans Geosci Rem Sens 2023;61:1–11. https://doi.org/ 
+10.1109/TGRS.2023.3287532.
+[60] Zhang K, et al. Spectral–spatial dual graph unfolding network for multispectral and 
+hyperspectral image fusion. IEEE Trans Geosci Rem Sens 2024;62:1–18. https:// 
+doi.org/10.1109/TGRS.2024.3365719.
+[61] Cao Xuheng, Lian Yusheng, Liu Zilong, et al. Unsupervised spectral reconstruction 
+from RGB images under two lighting conditions. Opt Lett 2024;49:1993–6. https:// 
+doi.org/10.1364/OL.517007.
+H. Zhou et al.                                                                                                                                                                                                                                    
+Optics and Lasers in Engineering 186 (2025) 108754 
+12 

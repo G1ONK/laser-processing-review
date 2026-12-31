@@ -1,0 +1,404 @@
+                                                                                                      www.nature.com/scientificreports
+
+
+
+
+                OPEN             Unified description of thermal and
+                                 nonthermal laser-induced ultrafast
+                                 structural changes in materials
+                                 Bernd Bauerhenne & Martin E. Garcia
+                                 The ultrafast ionic dynamics in solids induced by intense femtosecond laser excitation are controlled
+                                 by two fundamentally different yet interrelated phenomena. First, the substantial generation of hot
+                                 electron-hole pairs by the laser pulse modifies the interatomic bonding strength and characteristics,
+                                 inducing nonthermal ionic motion. Second, incoherent electron-ion collisions facilitate thermal
+                                 equilibration between electrons and ions, achieving a uniform temperature on a picosecond timescale.
+                                 This article presents a unified theoretical description that effectively integrates both processes.
+                                 Our method is adaptable for use in both ab-initio simulations and extensive molecular dynamics
+                                 simulations, extending the conventional two-temperature model to incorporate molecular dynamics
+                                 equations of motion. To demonstrate the efficacy of our approach, we apply it to the laser excitation of
+                                 silicon thin films. Our simulations closely match experimental observations, accurately reproducing the
+                                 temporal evolution of the Bragg peaks.
+
+                                 Keywords Silicon, Femtosecond laser excitation, Nonthermal effects, Molecular Dynamics
+
+                                 When subjected to an intense femtosecond (fs) laser pulse, a material experiences a dynamic interplay of
+                                 competing ultrafast processes. Owing to the pronounced interaction of the laser field with electrons and its
+                                 comparatively minimal interaction with ions, it is generally acknowledged that a transient non-equilibrium state
+                                 arises following the laser pulse after the thermalization of electrons through electron-electron collisions. This
+                                 state consists of hot electrons in the conduction band, hot holes in the valence band, and comparatively cold
+                                 ions1,2. The presence of these hot electrons and holes significantly alters the interatomic bonding, resulting in
+                                 ionic motion that lacks thermal character. This transient state dissipates through incoherent electron-phonon
+                                 collisions, facilitating energy transfer from electrons to ions, thereby achieving equilibrium between the electronic
+                                 temperature Te and ionic temperature Ti within a picosecond timescale τep . The thermal influence of electron-
+                                 phonon coupling (EPC) on laser-induced structural dynamics has been investigated using the two-temperature-
+                                 model molecular-dynamics (TTM-MD) simulation approach3,4, which utilizes empirical interatomic potentials
+                                 V (r1 , . . .) dependent solely on the ionic coordinates r1 , . . .5,6. The corresponding equations of motion for both
+                                 electronic temperature and the ions are formulated as follows:
+                                                                         dTe                            dELabs
+                                                              Ce (Te )       = − Gep (Te ) (Te − Ti ) +        , (1)
+                                                                          dt                              dt
+                                                                         d2 rk
+                                                                 Mk            = − ∇rk V (r1 , . . .) + ξ Mk vk , (2)
+                                                                          dt2
+
+                                 where Ce (Te ) denotes the electronic heat capacity and Gep (Te ) represents the electron-phonon coupling
+                                 coefficient. We want to note that Ce and Gep may also depend on the ionic temperature for strongly coupled
+                                 electrons and ions7,8. The term dELabs /dt quantifies the rate of energy absorption from the laser, while
+                                 −∇rk V (r1 , . . .) represents the conservative force exerted on atom k, characterized by mass Mk , position rk ,
+                                 and velocity vk . The stokes term ξ Mk vk mathematically describes the amplification or damping of the ion
+                                 velocities due to the electron-phonon coupling, where ξ is given by4
+                                                                                    Gep (Te − Ti )
+                                                                              ξ=                   .(3)
+                                                                                       2 Ekin
+
+
+
+
+                                 Institute of Physics and Center for Interdisciplinary Nanostructure Science and Technology (CINSaT), University of
+                                 Kassel, Heinrich-Plett-Strasse 40, 34132 Kassel, Germany. email: bauerhenne@uni-kassel.de
+
+
+Scientific Reports |   (2024) 14:32168               | https://doi.org/10.1038/s41598-024-83416-1                                                    1
+www.nature.com/scientificreports/
+
+
+                                 Ekin denotes the kinetic energy of the ions. If the electrons are hotter than the ions, the ions absorb energy
+                                 from the electrons and become accelerated. If the electrons are colder than the ions, the ions loose energy to the
+                                 electrons and decelerate. For the sake of simplicity, Eq. (1) and (2) assume homogeneous spatial temperature
+                                 profiles. It is important to note that the current TTM-MD methodology overlooks a crucial aspect: the impact
+                                 of hot electrons on interatomic bonding. The generation of hot electrons and holes by the femtosecond laser
+                                 pulse involves a rearrangement of the occupations of the electronic energy levels. For example, electrons
+                                 initially in bonding states can be excited into anti-bonding states, altering the bond character. Addressing such
+                                 rearrangements necessitates a quantum statistical description, which is the foundation for ab-initio molecular
+                                 dynamics (MD) simulations. In these simulations, a constant volume Ω simulation cell contains a constant
+                                 number Ne of electrons at the temperature Te , resulting from electron-electron thermalization processes
+                                 upon laser excitation. For laser excitations producing structural changes, Te is in the order of 103 -104 K. The
+                                 appropriate thermodynamic potential for this situation is the Helmholtz free energy of the electrons, given by
+                                                                           Fe (Te , Ω, Ne ) = Ue (Se , Ω, Ne ) − Te Se ,(4)
+
+                                 where Ue (Se , Ω, Ne ) is the internal energy, and Se is the entropy of the electrons. Both Ue and Se depend on
+                                 the electronic occupations and the ionic coordinates r1 , . . .. The ab-initio MD simulations describe the motions
+                                 of the ions classically by
+
+                                                                                      d2 rk
+                                                                                Mk          = −∇rk Φ(Te , r1 , . . .)(5)
+                                                                                       dt2
+
+                                 using an effective interatomic potential or potential energy surface (PES) Φ(Te , r1 , . . .) determined by the
+                                 electrons, which are treated quantum mechanically. For this, a generalized Born-Oppenheimer approximation
+                                 is used9, which yields
+                                                                     Φ(Te , r1 , . . .) = Ue (Te , r1 , . . .) − Te Se (Te , r1 , . . .).(6)
+
+                                 This means that the PES determining the motion of the ions when the electrons are at temperature Te is given
+                                 by the Helmholz free energy of the electrons. Eq. (6) corresponds to the Mermin free energy [see Eq. (1) in
+                                 Ref.10) used for electronic-temperature dependent density functional theory (DFT)11,12. More specifically, the
+                                 Helmholtz free energy reads in DFT13
+                                                          ∑                                   ∫                           ∫
+                                                                                  (       )                           1                ρ(r) ρ(r′ )
+                                   Φ(Te , r1 , . . .) =       n(εm , Te ) εm + EXC ρ(r) −         dr VXC (r) ρ(r) −           dr dr′               − VII (r1 , . . .) − Te Se ,(7)
+                                                                                                                      2                 |r − r′ |
+                                                          m
+
+
+                                 where n(εm , Te ) are the electronic occupations of the Kohn-Sham energy levels εm . These occupations are
+                                 given by a Fermi distribution at Te . ρ(r) denotes the electronic charge density
+                                                                                          ∑
+                                                                             ρ(r) =           n(εm , Te ) φ∗m (r) φm (r),(8)
+                                                                                          m
+
+
+                                 where φm (r) are the Kohn-Sham orbitals. EXC represents the exchange and correlation energy, and VXC
+                                 denotes the exchange and correlation potential. VII describes the ion-ion repulsion, and the electronic entropy
+                                 is derived from
+                                                               ∑(                     (             )    (                       )        (                   ))
+                                              Se = −kB               n(εm , Te ) log n(εm , Te ) + 1 − n(εm , Te ) log 1 − n(εm , Te )                             (9)
+                                                                m
+
+
+                                 with kB being the Boltzmann constant. The entropy term is crucial here in the canoncial ensemble of the
+                                 electrons, since otherwise the electronic system is not in thermodynamic equilibrium. Furthermore, it has been
+                                 shown that the DFT implementation breaks down if the entropy term is ignored14,15. Numerous ab-initio MD
+                                 simulations16 have demonstrated that laser excitation significantly alters the PES, resulting in initial non-thermal
+                                 ionic motion. Such ultrafast nonthermal dynamics facilitate structural transformations that are unattainable in
+                                 thermodynamic equilibrium, including ultrafast phase transitions17–20, thermal phonon squeezing21,22, and the
+                                 generation of coherent phonons23–25. Ultrafast x-ray diffraction experiments provide experimental insights into
+                                 the nonthermal motions26–29.
+
+
+                                 Note, if the electrons are at the ground state (Te = 0), the PES Φ(Te = 0, r1 , . . .) only depends on the
+                                 ionic coordinates and can eventually be modelled by an analytical interatomic potential V (r1 , . . .). In fact,
+                                 Φ(Te = 0, r1 , . . .) is equivalent to V (r1 , . . .) used in Eq. (2). This indicates a contradiction in the TTM-MD
+                                 model (1) and (2), since on the one hand it is assumed that the electrons have a finite temperature Te but, on the
+                                 other hand, the forces on the ions related to interatomic bonding do not depend on the electronic temperature.
+                                 It is important to point out that methods based on the DFT description of the PES are limited to small molecular
+                                 dynamics cell with almost 1000 atoms and short simulation times not exceeding 10 picoseconds. Moreover, the
+                                 EPC cannot be included in a clear unified way in DFT.
+                                      As one can infer from the previous description (1) - (9), there are two completely different methods for
+                                 describing the short-time non-thermal dynamics of the ions due to laser-induced bond changes described by
+
+Scientific Reports |   (2024) 14:32168                        | https://doi.org/10.1038/s41598-024-83416-1                                                                       2
+www.nature.com/scientificreports/
+
+
+                                 the PES and the later structural response initiated by the electron-phonon coupling EPC followed by relaxation
+                                 of structural stress at times of the order of nanoseconds. The processes dictated by EPC and by the alterations
+                                 of the PES induced by the laser are in competition (refer to Fig. 1), and thus, they necessitate simultaneous
+                                 consideration at the same microscopic theoretical level. Furthermore, recent experimental work30 emphasizes
+                                 the importance of integrating both effects to comprehensively understand the mechanism behind laser-induced
+                                 ultrafast lattice disordering. Despite some endeavors to incorporate both factors31–33, a unified first-principles
+                                 theory has still to be developed. In this paper, we introduce a first-principles derivation of the equations of
+                                 motion for ions that incorporates the competing influences of EPC and laser-excited PES. We generalize the
+                                 TTM-MD4 approach, enabling it to accommodate the dynamics associated with the excited PES, and adapt the
+                                 methodology of ab-initio simulations predicated on Te -dependent PES11,12,34, to also consider the impact of
+                                 EPC. The unified theory developed in this article can considerably improve the atomistic description of laser-
+                                 processing of materials, covering the whole timescale from the excitation to the final morphology.
+
+                                 Results
+                                 In order to define a proper energy conservation and quantify the energy exchange between electrons and ions,
+                                 when the effects of the excited PES and the EPC are both present, it is unavoidable to consider ions and electrons
+                                 as a closed system. In absence of EPC, the ions are already considered as a closed system subject to a PES.
+                                 However, electrons at a particular temperature Te are described in the canonical ensemble, i.e., as an open
+                                 system in contact with a heat bath. This means that in presence of energy exchange between electrons and ions
+                                 the electronic system must be formally decoupled from the heat bath and, therefore, be transformed to the
+                                 microcanonical ensemble. Such a transformation is by no means trivial and is derived in the next subsection.
+
+                                 Transformation of the electronic system from the canonical to the microcanonical ensemble
+                                 We analyze a solid composed of Nat identical atoms each with mass M, excited by a femtosecond laser pulse,
+                                 resulting in the electrons attaining a uniform temperature Te . The coordinates ri of all atoms are collectively
+                                 represented by the vector R                                                  ⃗ ∈ R3Nat . The PES of the ions, with
+                                                            ⃗ ∈ R3Nat , and their velocities vi by the vector V
+                                 the electronic system at temperature Te , is denoted as Φ(Te , R)
+                                                                                                 ⃗ . Therefore, the force experienced by atom i due
+                                                                                              3Nat
+                                 to the PES is expressed as −∇ri Φ. The vector −∇R   ⃗Φ ∈ R         encapsulates the forces acting on all atoms. The
+                                 electronic entropy Se and heat capacity Ce are derived directly from Φ by
+                                                                                         ∂Φ
+                                                                               Se = −        , (10)
+                                                                                         ∂Te
+                                                                                          ∂2Φ
+                                                                             Ce = − Te         . (11)
+                                                                                          ∂Te2
+
+                                 The ions do not exhibit a well defined temperature immediately after laser exictation. Nevertheless, using the
+                                 kinetic energy Ekin of the ions and the equipartition theorem, one can assign an average “ionic temperature” Ti
+                                 to the ions:
+                                                                                        2 Ekin
+                                                                                Ti =            .(12)
+                                                                                       3 Nat kB
+
+
+
+
+                                 Fig. 1. Scheme of the interplay between electron-phonon-coupling (EPC) and laser-induced potential energy
+                                 surface (PES) changes: Electronic bonds are visualized as springs between the ions that are drawn as grey
+                                 balls. In addition, the electrons move through the crystal and collide with the ions. These moving electrons
+                                 are drawn as small balls with black arrows indicating the actual velocity. (A) Before the fs-laser excitation the
+                                 electronic temperature is at 300 K, so that the electrons have a low velocity resulting in infrequent collisions
+                                 with ions, which vibrate around their equilibrium positions. (B) After the femtosecond laser excitation the
+                                 electrons exhibit a high temperature leading to significant changes of interatomic bonding (red springs) and
+                                 strong forces acting on the ions. This represents the change of the PES. In addition, the now very fast moving
+                                 electrons perform strong collisions with the ions (strong EPC).
+
+
+Scientific Reports |   (2024) 14:32168               | https://doi.org/10.1038/s41598-024-83416-1                                                    3
+www.nature.com/scientificreports/
+
+
+                                 Ti converges to the actual ionic temperature at longer times. Now we consider the total energy E of the whole
+                                 system as a function of time. If the EPC is not active in the canonical ensemble description, Te remains constant
+                                 and there is no energy exchange between electrons and ions. Then, it holds that
+                                                                                                        
+                                                                                E T = Ekin + ΦT = const.,(13)
+                                                                                     e                       e
+
+
+                                 since the ions form a closed system. Now, if the EPC is active and energy is transferred between electrons and
+                                 ions, we must transform the electronic system to the microcanonical ensemble in order to be able to treat the
+                                 whole system of electrons and ions as closed. Based on Eq. (13), we define the term
+
+                                                                                         (6) M
+                                                                                                  ∑
+                                                                                                  Nat
+
+                                                                   Ẽ := Ekin + Φ =                      vj · vj + Ue − Te Se .(14)
+                                                                                              2
+                                                                                                  j=1
+
+
+                                 We now perform a derivative with respect to the time t:
+
+                                   dẼ    ∑ Nat
+                                                 dvj ∑ (
+                                                                Nat
+                                                                 ) drj ∂Ue dTe       ∑(       ) drj      ∂Se dTe
+                                                                                                                     Nat
+                                                                                                                      dTe
+                                       =M   vj ·     +   ∇ r j Ue ·    +        − Te    ∇rj Se ·    − Te         − Se     . (15)
+                                   dt             dt                dt   ∂Te dt                  dt      dTe dt        dt
+                                            j=1                 j=1                                                  j=1
+
+
+                                 From this we obtain for the infinitesimal change dẼ for an infinitesimal time change dt
+
+                                                  ∑
+                                                  Nat
+                                                                        ∑(Nat
+                                                                                 ) drj                                            (              )
+                                                               dvj                          ∂Ue dTe         ∂Se                                      dTe
+                                         dẼ =M         vj ·       dt +    ∇ rj Φ ·    dt +         dt − Te     + Se                                     dt. (16)
+                                                                dt                  dt      ∂Te dt          ∂Te                                       dt
+                                                  j=1                     j=1
+
+
+                                 The last two terms transform dynamically the electrons from the microcanonical to the canonical ensemble, so
+                                 that we have to remove these terms in order to get the infinitesimal energy change dE:
+                                                                                          (                           )
+                                                                                                  ∂Se                      dTe
+                                                                          dE = dẼ + Te               + Se                     dt.(17)
+                                                                                                  ∂Te                       dt
+
+                                 For obtaining the energy E(t1 ) at time t1 , we integrate the above expression starting from a reference time t0 :
+                                                                                                   ∫t1           (                    )
+                                                                                                                           ∂Se            dTe
+                                                                E(t1 ) = Ẽ(t1 ) − Ẽ(t0 ) +             dt          Te        + Se           .(18)
+                                                                                                                           ∂Te             dt
+                                                                                                   t0
+
+
+                                 The energy is only defined up to a constant, so that we can set Ẽ(t0 ) = 0. If we insert Eq. (10) for Se and Eq.
+                                 (14) for Ẽ(t1 ), we obtain finally
+
+                                                                                                   ∫t1           (                        )
+                                                                                                                           ∂2Φ    ∂Φ          dTe
+                                                           E(t1 ) = Ekin (t1 ) + Φ(t1 ) −                dt Te                  +                 . (19)
+                                                                                                                           ∂Te2   ∂Te          dt
+                                                                                                   t0
+
+
+
+                                 Equation (19) represents the central equation of this article, enabling the simultaneous consideration of laser-
+                                 induced modifications to the PES and the EPC within the same ab initio theoretical framework. Notice, that
+                                 only using Eq. (19) one can ensure the energy conservation in the whole system consisting of electrons and
+                                 ions. Previous formulation32 used E = Ekin + Ue for the total energy. However, this has been shown to lead
+                                 to inconsistencies and to wrong expression for interatomic forces14,15. Now we are able to formulate the energy
+                                 conservation for moving ions and changing Te . Now we are positioned to articulate the energy conservation for
+                                 moving ions and the varying temperature Te . Given that the entire system operates within the microcanonical
+                                 ensemble, we are able to account for the effect of the total energy absorbed from the laser up until time t1 ,
+                                 denoted as ELabs (t1 ), as:
+                                                                                 E(t1 ) = ELabs (t1 ) + const.(20)
+
+                                 To derive the equations of motion, we compute the time derivative of the energy E as presented in Eq. (19).
+
+                                                                dE    ∑      dvj ∑
+                                                                           Nat                    Nat
+                                                                                                   ∂ 2 Φ dTe
+                                                                   =M   vj ·     + vj · ∇rj Φ − Te
+                                                                dt            dt                   ∂Te2 dt
+                                                                           j=1                    j=1                                         (21)
+                                                                   (11)      ⃗
+                                                                                 ⃗ · ∇ ⃗ Φ + Ce dTe .
+                                                                        ⃗ · dV + V
+                                                                      =MV             R
+                                                                            dt                   dt
+
+                                 The third term corresponds to the time derivative of the internal energy of the electrons
+
+
+Scientific Reports |   (2024) 14:32168                  | https://doi.org/10.1038/s41598-024-83416-1                                                             4
+www.nature.com/scientificreports/
+
+
+                                                                                  dEe      dTe
+                                                                                      = Ce     .(22)
+                                                                                   dt       dt
+
+                                 Given that we omit local electronic heat flow by utilizing a global Ti and Te , we consider only two processes that
+                                 affect the internal energy Ee of the electrons: The energy exchange between electrons and ions facilitated by
+                                 EPC. We denote the cumulative energy exchanged between the electrons and ions up to time t1 as Eep (t1 ). The
+                                 coupling Gep is, in general, a function of Te , Ti and the ionic coordinates r1 , . . . and indicates the magnitude of
+                                 the energy flow from the phonons to the electrons depending on the temperature difference Te − Ti and is an
+                                 external parameter for us. Additionally, the electrons have the capability to absorb energy directly from a laser
+                                 f﻿ield. Consequently, the time derivative of the internal energy Ee of the electrons can be expressed as follows:
+                                                                       dTe                     dELabs
+                                                                    Ce     = −Gep (Te − Ti ) +        .
+                                                                        dt
+                                                                                             dt (23)
+                                                                    (22) dE
+                                                                     = dte
+
+
+                                 This differential equation governs the time variation of the electronic temperature Te , which is similarly employed
+                                 in the two-temperature model (TTM)35 and TTM-MD approaches4, under the assumption of uniform global
+                                 ionic and electronic temperatures. The equations of motion for the ions are derived from the time derivative of
+                                 the energy conservation expressed in Eq. (20):
+                                                                                  dE   dELabs
+                                                                                     =        .(24)
+                                                                                  dt     dt
+
+                                                                               dt we find
+                                 Inserting Eq. (21) and using Eq. (23) for Ce dT e
+
+
+
+                                                                       ⃗                 ⃗ ⃗
+                                                              ⃗ ·
+                                                             MV
+                                                                      dV  ⃗ · ∇ ⃗ Φ − M V · V Gep (Te − Ti ) =0,
+                                                                         +V
+                                                                      dt       R
+                                                                                       2 Ekin
+                                                                                            
+                                                                                              =1
+                                                                                                                  
+                                                                               ⃗
+                                                                              dV         Gep (Te − Ti )
+                                                         ⇔        ⃗ ·
+                                                                  V         M       ⃗Φ −
+                                                                                 + ∇R                    ⃗
+                                                                                                        MV             =0.
+                                                                              dt            2 Ekin
+
+                                                                                           ⃗ . Therefore, it must hold that
+                                 The above equation must be valid for arbitrary velocities V
+                                                                         ⃗
+                                                                        dV          Gep (Te − Ti )
+                                                                  M            ⃗Φ +
+                                                                           = −∇R                    ⃗ .(25)
+                                                                                                   MV
+                                                                        dt             2 Ekin
+
+                                 The first term on the right-hand side represents the force derived from the PES at temperature Te , and the
+                                 second term corresponds to the force attributable to EPC. The collective set of equations, labeled (19), (23), and
+                                 (25), encapsulates the unified theoretical framework developed in this article. We now proceed to analyze two
+                                 significant limiting cases:
+
+                                  (1)	When Te remains constant, Eq. (19) simplifies to E(t1 ) = Ekin (t1 ) + Φ(t1 ), as the integral term becomes
+                                       zero due to the condition dTe /dt = 0. Therefore, under the conditions of constant Te and no additional en-
+                                       ergy absorption from the laser, such that ELabs ≡ 0, Eq.(20) transitions to Eq. (13). This form is frequently
+                                       employed in Te -dependent DFT MD simulations that are conducted at a constant Te 12,22,34.
+                                  (2)	If the changes of the PES due to the laser excitation are ignored, i.e., the electrons are considered to be in
+                                       their ground state, it holds that Φ ≡ Φ(Te = 0) and dΦ/dTe = 0. Since Φ(Te = 0, r1 , . . .) = Ue (r1 ), Eqs.
+                                       (23) and (25) turn into the commonly used TTM-MD Eqs. (1), (2), if Ce is used as an external parameter
+                                       instead of being directly calculated from Φ via Eq. (11). This implies that conventional TTM-MD approach-
+                                       es, which rely on empirical interatomic potentials solely based on atomic coordinates, implicitly assume
+                                       that the electrons are perpetually in their ground state.Both limits show the power of the developed theory,
+                                       which, on the one side, generalizes the TTM-MD equations including PES effects and, on the other side,
+                                       contains both the usual TTM-MD model and the ab-initio approaches considering only the PES changes as
+                                       limiting cases.
+
+
+
+
+                                 Simulations and comparison with experiments
+                                 In order to confirm the validity our method, we performed MD simulations applying the theory derived in
+                                 this paper and using the Te -dependent interatomic potential Φ(Si) (Te ) for Si derived in36 from DFT in the
+                                 LDA approximation and compared directly with experimental results by Harb et al.28,29 on free-standing thin Si
+                                 films. We used the POLYPOT1_MD_MPI 2.0 code37. We used for the electron-phonon coupling the constant
+                                 Gep = 1.8 × 1017 K Wm3 for Si derived from ab initio in38. We used for Si, although it is a semiconductor, a
+                                 common chemical potential for electrons and holes. This is possible, since silicon (Si) becomes metallic after the
+                                 laser excitation due to the atomic disorder39. To determine the performance of the theory developed here with
+                                 previous approaches, we performed MD simulations in three different scenarios:
+
+
+Scientific Reports |   (2024) 14:32168                | https://doi.org/10.1038/s41598-024-83416-1                                                   5
+

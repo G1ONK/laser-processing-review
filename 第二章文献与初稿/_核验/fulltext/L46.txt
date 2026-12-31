@@ -1,0 +1,657 @@
+
+View
+Online
+
+Export
+Citation
+RESEARCH ARTICLE | DECEMBER 23 2024
+Study of photoinduced nonthermal melting of 4H-SiC under
+femtosecond pulse laser irradiation based on timedependent density functional theory simulations
+Sen Yang; Yuxuan Lan ; Gaoming Li  ; Bo Peng  ; Hui Guo
+J. Appl. Phys. 136, 245701 (2024)
+https://doi.org/10.1063/5.0221305
+Articles You May Be Interested In
+Temperature dependence of deep level positions and capture cross sections in vanadium-doped 4H-SiC
+J. Appl. Phys. (May 2025)
+Effect of electron cooling on the femtosecond laser induced electron-lattice dynamics in quartz: A RTTDDFT calculation
+AIP Advances (October 2025)
+Advancing understanding of structural, electronic, and magnetic properties in 3d-transition-metal TMdoped α-Ga2O3
+ (TM = V, Cr, Mn, and Fe): A first-principles and Monte Carlo study
+J. Appl. Phys. (December 2023)
+ 26 November 2026 11:41:47Study of photoinduced nonthermal melting
+of 4H-SiC under femtosecond pulse laser
+irradiation based on time-dependent density
+functional theory simulations
+Cite as: J. Appl. Phys. 136, 245701 (2024); doi: 10.1063/5.0221305
+View Online Export Citation CrossMark Submitted: 31 May 2024 · Accepted: 6 December 2024 ·
+Published Online: 23 December 2024
+Sen Yang,1,2 Yuxuan Lan,2,3 Gaoming Li,1,a) Bo Peng,3,a) and Hui Guo2,3
+AFFILIATIONS
+1
+Department of Microelectronics, School of Electronic and Information Engineering, Xi’an Jiaotong University, Xi’an,
+Shaanxi 710049, People’s Republic of China
+2
+Research and Development Center, Xi’an LaSiC Semiconductor Technology Co., Ltd, Building 6, China CETC Xi’an Industrial Park,
+HangTian South Road, Chang An District, Xi’an, Shaanxi 710000, People’s Republic of China
+3
+School of Microelectronics, Key Laboratory of Wide Band-Gap Semiconductor Materials and Devices, Xidian University,
+Xi’an, Shaanxi 710071, People’s Republic of China
+a)Authors to whom correspondence should be addressed: ligaoming@xjtu.edu.cn and boopeng@xidian.edu.cn
+ABSTRACT
+Silicon carbide (SiC) exhibits superior properties, including a wide bandgap, high breakdown electric field, high thermal conductivity,
+high electron saturation drift velocity, strong radiation resistance, and excellent chemical stability, making it highly suitable for power
+device applications. In the substrate slicing process for fabricating SiC power devices, pulsed laser technology provides several advantages over traditional diamond wire sawing, including a smaller heat-affected zone, reduced thermal defects, higher precision, and
+improved efficiency. To gain a deeper understanding of the interaction between femtosecond lasers and 4H-SiC materials at the
+atomic scale, this study employs real-time time-dependent density functional theory simulations, incorporating carrier cooling to
+maintain detailed balance. The analysis examines the evolution of carrier number, density of states, Si–C bond length, and atomic disorder over time under photoexcitation at varying wavelengths and intensities. The results indicate that ultrafast non-thermal melting
+in 4H-SiC arises from carrier localization, which induces uneven interatomic forces, leading to local atomic displacements, which
+increases atomic bond lengths and ultimately results in melting. Long-wavelength 1064 nm laser irradiation was found to cause greater
+atomic force imbalances and displacements than shorter wavelengths (266 and 532 nm), leading to more pronounced non-thermal
+melting. This study provides atomic-scale theoretical support for research on femtosecond laser processing of 4H-SiC ingots and
+substrates.
+© 2024 Author(s). All article content, except where otherwise noted, is licensed under a Creative Commons Attribution-NonCommercial 4.0
+International (CC BY-NC) license (https://creativecommons.org/licenses/by-nc/4.0/). https://doi.org/10.1063/5.0221305
+I. INTRODUCTION
+Silicon carbide possesses superior properties, including a wide
+bandgap, high breakdown electric field, high thermal conductivity,
+high electron saturation drift velocity, strong radiation resistance,
+and excellent chemical stability. These attributes make SiC a critical
+semiconductor material for manufacturing high-power electronic
+devices and circuits.1
+The fabrication of 4H-SiC power devices relies heavily on the
+processing of 4H-SiC ingots and substrates. Diamond wire sawing is
+commonly used in SiC substrate slicing. However, the high hardness
+of SiC ingots can cause instability during wire sawing, leading to prolonged processing times, high costs, wide incisions, elevated surface
+roughness, residual stress, and even wire breakage.2–4 Compared to
+traditional diamond wire sawing, laser slicing technology for SiC
+Journal of
+Applied Physics ARTICLE pubs.aip.org/aip/jap
+J. Appl. Phys. 136, 245701 (2024); doi: 10.1063/5.0221305 136, 245701-1
+© Author(s) 2024
+ 26 November 2026 11:41:47offers advantages such as fewer thermal defects, higher precision,
+and improved efficiency.5 With ultrashort pulse widths and
+extremely high peak power, pulsed lasers have durations much
+shorter than the temperature relaxation time of electron and lattice
+systems. This enables them to effectively suppress heat-affected zone
+formation, exhibiting cold processing characteristics, and has garnered significant attention in the field of 4H-SiC laser slicing.6–8
+Zhang et al.9 achieved a modified layer in semi-insulating
+silicon carbide wafers via ultra-fast laser slicing, demonstrating that
+increased pulse duration promotes the formation of internal structures composed mainly of amorphous Si, C, SiC, and SiC crystals.
+Han et al.10 demonstrated that a 1064 nm picosecond laser induces
+micro-explosions in 4H-SiC, yielding wafers with cutting widths
+below 2 μm and surface roughness of 1.8 μm. Kim et al.6 achieved
+exfoliated 4H-SiC surfaces with root mean square roughness of
+5 μm and minimal cutting loss. Using precision layered stealth
+dicing, Yang et al.11 separated semi-insulated 4H-SiC wafers,
+achieving cross-sectional roughness of 1 μm and examining the
+effects of pulse energy, width, and wafer orientation. Zhang et al.12
+investigated femtosecond laser grooving, analyzing the influence
+of laser parameters on groove characteristics, the size of the
+heat-affected zone, and surface roughness, while He et al.13 examined the impact of femtosecond laser parameters on ripple morphology in 4H-SiC, proposing a method to produce nanocolumns
+of 60  60 nm2. Wang et al.14 observed the development of an
+amorphous layer 30 nm thick in non-ablated regions of 4H-SiC
+under repeated femtosecond laser irradiation, supported by molecular dynamics simulations.
+The above discussion highlights the effectiveness of pulsed
+lasers in 4H-SiC slicing experiments, with recent studies focusing
+on the interplay between time scale and structural parameters like
+morphology and roughness. For example, Wang et al.15 analyzed
+defect formation mechanisms in stealth dicing with femtosecond
+and picosecond lasers, showing that picosecond lasers introduce
+thermal ablation defects, while femtosecond lasers yield higher precision due to minimal thermal effects. Using multi-physics finite
+element and molecular dynamics simulations, Huang et al.16 confirmed that, although heat-related effects are present, femtosecond
+laser processing can still be considered “cold processing.” Chen
+et al.17 found that femtosecond lasers enhance surface quality by
+reducing thermal effects in SiC slicing. In addition, Feng et al.18
+revealed that hybrid laser-waterjet micromachining prevents heat
+accumulation, removing SiC material before reaching melting temperatures and suggesting a non-thermal melting mechanism, with
+the material remaining in a softened but still solid state.
+From studies on the slicing mechanism in laser processing, it
+is evident that in pulsed laser machining of 4H-SiC, non-thermal
+effects grow more prominent as the pulse duration shifts from picoseconds to femtoseconds, enhancing machining precision by reducing thermal effects. Currently, research on femtosecond pulsed
+laser processing primarily focuses on qualitative analysis of macroscopic experimental results. For instance, Shi et al.19 investigated
+structural changes and residual stresses in 4H-SiC under singlepulse femtosecond irradiation, finding no structural change at low
+energies but bond disruption at high energies. Similarly, Rehman
+and Janulewicz20 demonstrated that femtosecond laser pulses under
+tight focusing conditions induce bond-breaking and transformation
+of crystalline n-type 4H-SiC into amorphous silicon and carbon,
+confirmed via spectroscopic analysis of electronic and structural
+changes in SiC micro/nanostructures. However, existing studies
+lack microscopic models and quantitative analyses of non-thermal
+melting mechanisms in femtosecond laser interactions with 4H-SiC
+under varying wavelengths and intensities.
+Previous studies have used molecular dynamics simulations to
+determine the melting temperature of SiC.21 However, in our study,
+the system is subjected to a femtosecond-scale pulsed laser, introducing an external, intense electromagnetic field. Under these conditions, electronic states become excited, and electronic transitions
+between time steps in MD are nonadiabatic. Consequently, nonadiabatic MD calculations are required. In quantum chemistry,
+various algorithms exist to solve the time-dependent Schrödinger
+equation.22 In condensed matter physics, time-dependent density
+functional theory (TDDFT) has recently gained popularity for
+time-dependent simulations of relatively large, periodic systems
+such as semiconductors. However, the concept of electronic
+excited-state calculations is quite broad and often involves calculating several excited states corresponding to specific structures using
+time-dependent perturbation theory (such as linear-response
+TDDFT or LR-TDDFT), which provides insights into optical
+absorption spectra, excited-state structures, and vibrational properties.23 This approach, however, does not address the time evolution
+of the electronic structure. The interaction of femtosecond lasers
+with matter spans multiple timescales and degrees of freedom, with
+electron–electron interactions occurring on the order of 10 fs.
+Therefore, in this study, we employ real-time TDDFT (rt-TDDFT),
+which allows for the real-time evolution of single-particle orbitals,
+directly simulating the ultrafast dynamics involved in femtosecond
+laser–material interactions.24,25
+Traditional rt-TDDFT methods require a very small time step,
+often around 1 attosecond, due to the extensive energy spectrum of
+the Hamiltonian under a plane-wave basis set.26 This necessitates
+significant computational resources when simulating femtosecond
+laser interactions with SiC, which usually span several hundred
+femtoseconds. Wang et al.27 proposed a linear approximation of
+the Hamiltonian in the adiabatic eigenstate basis to increase the
+time step. By employing a specialized integration treatment for adiabatic state expansion coefficients and a charge mixing scheme
+within the self-consistent field (SCF) loop, this approach extends
+the feasible time scale to 0.1–0.5 fs, effectively meeting our computational requirements. Furthermore, in the Ehrenfest dynamics
+used in rt-TDDFT, the electronic system tends to overheat due to
+the absence of detailed balance. Stability can be achieved by introducing a Boltzmann factor, exp  Ei2Ei1
+kT , to ensure the correct
+detailed balance between adiabatic states. This approach reduces
+the frequency of transitions from the lower-energy adiabatic state
+fi1(t) to the higher-energy state fi2(t) by a factor of exp  Ei2Ei1
+kT 
+compared to transitions from fi2(t) to fi1(t). In this study, we also
+account for this carrier cooling process.
+Recently, Liu et al.25,28,29 advanced the rt-TDDFT method to
+simulate photoinduced ultrafast phase transitions, impurity diffusion driven by dynamic electron donors, and energy transfer
+among hot charge carriers during laser–semiconductor interactions. For example, in studying the photoinduced phase transition
+process in IrTe2 under femtosecond laser irradiation, they revealed
+Journal of
+Applied Physics ARTICLE pubs.aip.org/aip/jap
+J. Appl. Phys. 136, 245701 (2024); doi: 10.1063/5.0221305 136, 245701-2
+© Author(s) 2024
+ 26 November 2026 11:41:47that the microscopic driving force of this transition originates from
+the energy level reduction of excited carriers. This occurs through
+atomic rearrangements, where the interatomic distances increase or
+decrease depending on whether the newly occupied state is antibonding or bonding, respectively.24 Their research on femtosecond laser-induced nonthermal melting in Si materials further
+showed that this ultrafast, nonthermal melting process is driven
+by uniform nucleation of random seeds generated through selfamplified local dynamic instability, offering new insights into the
+nonthermal melting of semiconductor materials under femtosecond laser excitation.30
+This paper utilizes rt-TDDFT to simulate nonthermal melting
+in 4H-SiC under femtosecond laser irradiation at wavelengths of
+266, 532, and 1064 nm. By analyzing changes in carrier number,
+density of states (DOS), root mean square displacement (RMSD),
+and bond length across different laser wavelengths, we examine the
+effects of intensity and wavelength on the dynamic behavior of
+excited electrons and holes. This approach unveils the atomic-level
+mechanisms of ultrafast nonthermal melting in 4H-SiC. Applying
+rt-TDDFT to femtosecond laser interactions with 4H-SiC offers
+insights into nonthermal melting mechanisms, enhancing the theoretical understanding of material removal. These findings help optimize SiC ingot slicing by correlating laser parameters with
+post-processing structural characteristics, such as morphology and
+roughness, ultimately supporting broader and more efficient use of
+pulsed laser technology in 4H-SiC processing.
+II. COMPUTATIONAL DETAILS
+The electronic structure and rt-TDDFT calculations were
+performed using the GPU-accelerated first-principles simulation
+code PWmat,31 within the plane wave pseudopotential density
+functional theory framework. Details of the rt-TDDFT algorithm
+employed in this study are available in Refs. 25 and 27. The optimized norm-conserving Vanderbilt (SG15) pseudopotentials32
+with the Perdew–Burke–Ernzerhof (PBE) scheme under the generalized gradient approximation (GGA) functional33 were used,
+with the valence shell electronic configurations for Si and C as
+3s
+23p2 and 2s22p2, respectively.
+Before the rt-TDDFT simulations, we first optimized the
+geometry of a 4H-SiC supercell containing 72 atoms. A 3  3  2
+Monkhorst-Pack k-point mesh was used to sample the Brillouin
+zone, with the convergence criterion set to ensure a maximum
+residual force of less than 0.01 eV/Å on each atom. The cutoff
+energy for the plane wave basis was set to 60 Ry. We calculated
+the total energy as a function of the lattice constant a=a0 (where
+a0 = 3.073 Åis the experimental equilibrium lattice constant), fixing
+the lattice constant ratio c=a at the experimental value, followed by
+a quadratic fit. The total energy was minimized at a=a0  1:005.
+Results at a higher cutoff energy of 70 Ry were similar, justifying
+the use of the 60 Ry-optimized lattice for subsequent calculations.
+Details of the testing process are available in S1 in the
+supplementary material.
+In the subsequent calculations, we used the primitive unit cell
+of eight atoms with a 9  9  2 Monkhorst-Pack k-point mesh and
+a 60 Ry cutoff energy, applying methods from previous studies29,30
+to adjust the bandgap of 4H-SiC to align with the experimental
+value. Specifically, we increased the nonlocal potential projector of
+the Si 3s orbital and the C 2s orbital to modify the pseudopotentials. Using the original SG15 pseudopotentials, the bulk SiC
+bandgap calculated was 2.25 eV. In contrast, the modified pseudopotentials produced a bandgap of 3.23 eV, closely aligning with the
+experimental value of 3.26 eV. These modified pseudopotentials
+were then consistently applied in the subsequent rt-TDDFT calculations. We also conducted a benchmark test using the local-density
+approximation (LDA) functional (see the supplementary material).
+By modifying the pseudopotentials as described above to align the
+bulk SiC bandgap with the experimental value, we calculated the
+number of carriers excited by 266 nm light without carrier cooling
+and compared it to results obtained with the GGA-PBE method.
+The results indicate that using the LDA functional does not affect
+our conclusions.
+We then employed the supercell with 72 atoms for the
+rt-TDDFT simulations. The Brillouin zone was sampled at the Γ
+point, with a cutoff energy of 50 Ry. Prior to the rt-TDDFT calculations, we performed a static self-consistent calculation on the
+supercell and observed that, at higher cutoff energies of 60 Ry and
+70 Ry, the energy gap between the highest occupied and lowest
+unoccupied Kohn–Sham levels deviated by less than 1.5% from the
+50 Ry result. The time step for the TDDFT simulation was set to
+0.1 fs. We employed the NVE ensemble in the simulations, where
+the number of atoms (N), volume (V), and total energy (E) of the
+system were conserved. The pulsed lasers had wavelengths of 266,
+532, and 1064 nm, corresponding to photon energies of 4.66,
+2.33, and 1.16 eV, respectively. These wavelengths matched those
+used in actual processing experiments. The incident femtosecond
+laser perturbs the SiC supercell through an applied potential, with
+its spatial and temporal distribution functions defined by the following equations:
+Vtddft(r) ¼ (x  a(1))a(4) þ (x  a(1))2
+a(5) þ (y  a(2))a(6)
+þ (y  a(2))2
+a(7) þ (z  a(3))a(8) þ (z  a(3))2a(9),
+(1)
+ftddft(t) ¼ b(1) exp(tb(2))2
+b(3)2 sin(b(4)t þ b(5)): (2)
+Here, a(1), a(2), and a(3) represent the fractional coordinates of
+the supercell center, set to (0.5, 0.5, 0.5) in this calculation.
+Parameters a(4), a(6), a(8), and b(1) collectively determine the
+intensity of the incident light energy, with a(4) ¼ 0:1, a(6) ¼ 0:1,
+a(8) ¼ 0:1, and b(1) ¼ 2 or 3. For the quadratic terms a(5), a(7),
+and a(9), all are set to zero. Note that a(4) through a(8) are in
+units of Hartree/Bohr. The wavelength (frequency) of the incident
+laser can be adjusted by modifying parameter b(4), with units of
+rad/fs. b(2) ¼ 60 fs, indicating that the peak excitation occurs
+at 60 fs, and the pulse duration b(3) ¼ ffiffi2 p σ ¼ 25 fs, with
+b(5) ¼ π=2 rad. The laser’s external potential is expressed as
+H(t) ¼ H0 þ Vtddft(r)ftddft(t). When b(1) ¼ 3, the actual light
+intensity reaches 9:73  1010 W=cm2
+, which is comparable to the
+peak power density of 2:5  1011 W=cm2 observed in sub-nanosecond
+laser cutting studies,34 providing a practical reference for real laser
+processing.
+Journal of
+Applied Physics ARTICLE pubs.aip.org/aip/jap
+J. Appl. Phys. 136, 245701 (2024); doi: 10.1063/5.0221305 136, 245701-3
+© Author(s) 2024
+ 26 November 2026 11:41:47The simulation was carried out at an initial temperature of
+300 K. To achieve carrier cooling at 120 fs, we ensure detailed
+balance between two adiabatic states in Ehrenfest dynamics by
+incorporating a Boltzmann factor, exp  Ei2Ei1
+kT . The detailed algorithm for implementing the Boltzmann factor in rt-TDDFT is
+described in Ref. 25. Except for the highest adiabatic states within
+the adiabatic state window, which are set to 0.001 fs to aid TDDFT
+algorithm convergence, the remaining adiabatic states have decoherence times set to 1, 20, and 40 fs, based on parameters commonly
+used for general systems35 and semiconductor applications.24 For the
+transition between adiabatic states i and j, τi,j is set to ffiffiffiffiffiffiffiffiffiffiffiffiffi
+τi  τj
+p .
+During cooling, hot carriers transfer excess energy to the lattice via
+electron–phonon coupling. At this stage, we rescale all nuclear velocities by a uniform factor, transferring the lost electronic energy into
+phonon motion to conserve total energy. Additionally, we rescale all
+nuclear velocities to maintain a constant kinetic energy, effectively simulating a thermostatic heat bath at a stable temperature of 300 K. In
+subsequent sections and figures, particularly in Figs. 2–4, unless otherwise specified, the carrier cooling method involves rescaling all nuclear
+velocities by a uniform factor, with the decoherence time set to 20 fs.
+In the self-consistent supercell calculations conducted before
+the rt-TDDFT simulations, we set a total of 240 Kohn–Sham orbitals, with 144 occupied by electrons and the remaining 96 unoccupied. In the rt-TDDFT simulations, the number of excited carriers
+at any given time is defined as the total electron occupancy of the
+145th level and above. To calculate electron occupancies in the
+total density of states (TDOS) at specific times, we performed a
+density of states calculation at each time point using atomic positions, wave functions, adiabatic occupied states, and energy eigenvalues. Hole occupancies are then obtained by subtracting electron
+occupancies from the DOS calculated without the inclusion of adiabatic occupy states. Notably, due to time-dependent changes in
+these parameters—especially at later times distant from t = 0, the
+“bandgap” derived from the highest occupied and lowest unoccupied adiabatic eigenvalues deviates significantly from that of the
+initial undisturbed system. The RMSD is defined as the root mean
+square displacement, averaged over all atoms, comparing atomic
+positions in the rt-TDDFT supercell at a given time with their
+lattice sites in the undisturbed structure.
+III. RESULTS AND DISCUSSION
+To elucidate the non-thermal melting mechanism of 4H-SiC
+under femtosecond laser irradiation, we will discuss, in sequence,
+the effect of hot carrier cooling, the influence of wavelength and
+intensity on the number of photoexcited carriers and density of
+states, and variations in bond length and root mean square displacement. Finally, based on these results, we analyze the microscopic mechanisms underlying non-thermal melting.
+A. The effect of hot carrier cooling
+During actual photoexcitation, hot carriers typically relax
+from high-energy to low-energy states, transferring energy to the
+lattice through electron–phonon coupling and, thus, accelerating
+lattice vibrations. This carrier cooling effect can be simulated by
+incorporating a specific Boltzmann factor as mentioned in Sec. II.
+Figure 1 shows the impact of carrier cooling on the number of photoexcited carriers at a wavelength of 266 nm. In Fig. 1, the violet
+curve (“no cooling”) represents the scenario without the carrier
+cooling effect, where, before 70 fs, the number of photoexcited carriers rapidly increases with the intensifying light field. Around
+70 fs, this number stabilizes as the laser excites 46 electrons (16% of
+the valence electrons).
+The orange curve (“cooling_tau1”) shows the change in photoexcited carriers after applying the carrier cooling effect with a
+decoherence time of 1 fs while rescaling all nuclear velocities by a
+uniform factor. Here, the number of photoexcited carriers begins to
+decrease at 120 fs, coinciding with the start of carrier cooling and
+the end of the external light field. As the simulation time extends
+to 200 fs, the cooling effect reduces the number of excited electrons
+to fewer than 10 (3.5% of the valence electrons). For the red (“cooling_tau20”) and blue (“cooling_tau40”) curves, increasing the
+decoherence time to 20 and 40 fs, respectively, slows the decrease in
+photoexcited carriers over time. At 500 fs, the remaining excited
+carriers are roughly double those in the 1 fs decoherence time condition. Finally, by rescaling all nuclear velocities to maintain constant kinetic energy and simulate a thermostatic heat bath at 300 K,
+we find that under a decoherence time of τ ¼ 20 fs, this method
+(represented by the green “cooling_tau20_2” curve) accelerates the
+cooling process, as reflected in the increased rate of change in the
+number of photoexcited carriers over time.
+Figures 2(a) and 2(b) depict the dynamic evolution of the
+carrier density of states from 60 to 160 fs following excitation by a
+FIG. 1. The orange, red, and blue curves represent the change in the number
+of photoexcited carriers after applying the carrier cooling effect with decoherence times of 1, 20, and 40 fs, respectively, while rescaling all nuclear velocities
+by a uniform factor. The green curve represents the case where, during carrier
+cooling, all nuclear velocities are rescaled to maintain constant kinetic energy,
+with a decoherence time of 20 fs. The inset of the figure shows the curve of
+ftddft(t) corresponding to the 266 nm excitation laser.
+Journal of
+Applied Physics ARTICLE pubs.aip.org/aip/jap
+J. Appl. Phys. 136, 245701 (2024); doi: 10.1063/5.0221305 136, 245701-4
+© Author(s) 2024
+ 26 November 2026 11:41:47266 nm laser, without and with carrier cooling, respectively. In
+these figures, the area under the red curve represents the population of energy levels of photoexcited electrons, while the area under
+the blue curve represents the population of energy levels of photoexcited holes. The black solid line represents the TDOS of 4H-SiC
+in the absence of a pulsed laser. Notably, in the rt-TDDFT simulations, the zero-energy position in the figure represents the lowest
+occupied level of excited electrons. For the undisturbed supercell at
+0 fs, all Kohn–Sham orbitals below this energy are occupied, while
+states above it are unoccupied, effectively representing the system’s
+Fermi level. For clarity in presentation, we have not aligned the
+highest occupied state of the undisturbed supercell with the Fermi
+level, which may differ from the typical definition of the Fermi
+level in standard DFT calculations.
+In Fig. 2, with or without carrier cooling, it can be observed
+that, compared to 50 fs, the energy of the excited electrons gradually decreases by 100 fs, leading to an increase in the energy of
+occupied states. At 160 fs, the maximum energy of the electronoccupied excited states continues to decrease, while some of the
+hole-occupied states in the lower-energy region disappear, indicating that some excited electrons have transitioned to lower-energy
+states. This observation aligns with the gradual decrease in the
+number of photoexcited carriers over time, as shown in Fig. 1.
+Furthermore, as shown in S3 in the supplementary material, at
+20 fs—when the light field has just been introduced—the number
+of excited electrons is minimal, and the system’s structure, energy
+eigenvalues, and occupancy states show minimal change from the
+initial configuration at t = 0. Consequently, the DOS of the initial
+configuration can be compared with the carrier DOS at 20 fs,
+where the small number of excited electrons and holes are concentrated near the energy ranges of the highest occupied and lowest
+unoccupied states, respectively.
+B. The influence of wavelength and intensity on the
+number of photoexcited carriers
+Considering the hot carrier cooling effect, we investigated the
+impact of laser intensity on the number of photoexcited carriers at a
+FIG. 2. The dynamic evolution of the carrier density of states (DOS) from 60 to
+160 fs following excitation by a 266 nm laser: (a) without carrier cooling and (b)
+with carrier cooling. The area under the red curve represents the population of
+energy levels of photoexcited electrons, while the area under the blue curve represents the population of energy levels of photoexcited holes. The black solid
+line denotes the total density of states (TDOS) of 4H-SiC in the absence of
+pulsed laser excitation.
+FIG. 3. (a) Number of photogenerated carriers at varying laser intensities. (b)
+Number of photogenerated carriers at varying laser wavelengths.
+Journal of
+Applied Physics ARTICLE pubs.aip.org/aip/jap
+J. Appl. Phys. 136, 245701 (2024); doi: 10.1063/5.0221305 136, 245701-5
+© Author(s) 2024
+ 26 November 2026 11:41:47specific wavelength by adjusting the time distribution parameter
+b(1). Figure 3(a) illustrates the variation in the number of photoexcited carriers at a wavelength of 266 nm under different laser intensities. When b(1) is set to 2, corresponding to a power density of
+6:49  1010 W=cm2
+, the number of electrons excited by the femtosecond laser is approximately 65% of the electrons excited when
+b(1) ¼ 3 (corresponding to a power density of 9:73  1010 W=cm2 ).
+It is evident that the number of excited carriers decreases linearly
+with laser intensity.
+We examined the impact of different wavelengths on the
+number of photoexcited carriers at a constant laser intensity.
+Figure 3(b) shows the variation in the number of photoexcited carriers as the wavelength parameter changes while keeping b(1) fixed
+at 3 (corresponding to a power density of 9:73  1010 W=cm2 ).
+The figure indicates that the increase in the number of excited electrons slightly slows as laser frequency increases. For example, doubling the laser frequency from 1064 to 532 nm increases the
+number of excited electrons by 57%, while doubling it from 532 to
+266 nm results in a 39% increase.
+C. Dynamic evolution of the density of states
+Figure 4 illustrates the changes in the density of states (DOS)
+of 4H-SiC within the 60–160 fs time interval under laser pulses of
+different wavelengths. The red and blue regions, the black solid
+line, and the Fermi level positions are consistent with those in
+Fig. 2. From the figure, it can be seen that as the wavelength
+increases, the number of electrons and holes in the excited states
+gradually decreases, consistent with the trend in Fig. 3 for the
+number of excited carriers. The 266 nm laser pulse excites electrons
+from deeper regions of the valence band to higher-energy states.
+Moreover, it can be observed that at 60 fs, the energy changes in
+the excited states are more pronounced for longer wavelengths,
+such as 532 and 1064 nm. This may be related to the lower average
+FIG. 4. Considering carrier cooling, the dynamic evolution of the carrier density of states (DOS) from 60 to 160 fs following excitation by a laser at (a) 266, (b) 532, and
+(c) 1064 nm, respectively. The area under the red curve represents the population of energy levels of photoexcited electrons, while the area under the blue curve represents the population of energy levels of photoexcited holes. The black solid line denotes the total density of states (TDOS) of 4H-SiC in the absence of pulsed laser
+excitation.
+Journal of
+Applied Physics ARTICLE pubs.aip.org/aip/jap
+J. Appl. Phys. 136, 245701 (2024); doi: 10.1063/5.0221305 136, 245701-6
+© Author(s) 2024
+ 26 November 2026 11:41:47energy of the excited electrons, indicating that lattice structural
+changes occur earlier. Finally, as time progresses for all three wavelengths, the maximum energy of the electron-occupied excited
+states continues to decrease, while some of the hole-occupied states
+in the lower-energy region disappear, indicating that some excited
+electrons have transitioned to lower energy states.
+D. The extent of long-range atomic disorder
+In studies on the non-thermal melting of crystals, the RMSD
+averaged over specific types of atoms is used to quantify the degree
+of long-range atomic disorder in the system.30,36 This metric forms
+the basis for calculating parameters such as x-ray diffraction intensity and the Lindemann criterion,37 which are then compared with
+experimental results to assess the occurrence of melting.
+Figures 5(a) and 5(b) show the changes in RMSD over time
+for Si and C atoms in a SiC supercell under femtosecond laser
+FIG. 5. RMSD changes of Si (a) and C (b) atoms under femtosecond laser
+irradiation at different wavelengths.
+FIG. 6. The evolution of specific Si–C bond lengths over time under femtosecond laser irradiation at wavelengths of (a) 266, (b) 532, and (c) 1024 nm, focusing on the distances between Si atoms and their nearest neighboring C atoms
+that exceed the melting threshold by 60 fs.
+Journal of
+Applied Physics ARTICLE pubs.aip.org/aip/jap
+J. Appl. Phys. 136, 245701 (2024); doi: 10.1063/5.0221305 136, 245701-7
+© Author(s) 2024
+ 26 November 2026 11:41:47irradiation at different wavelengths. For all three wavelengths,
+RMSD increases over time, indicating that as photocarriers are
+excited, ions in the crystal gradually move away from their equilibrium positions. Interestingly, the increase in RMSD is more pronounced at longer wavelengths. The DOS analysis in Fig. 4 reveals
+that at a wavelength of 1064 nm, the excited electrons have lower
+energies, with more significant occupancy changes near the conduction band minimum and valence band maximum in the undisturbed crystal, corresponding to outer orbitals that strongly
+influence atomic bonding. Consequently, the excitation of these
+electrons leads to more pronounced, uneven changes in the forces
+acting on the atoms, as discussed further in our subsequent analysis. As described in Sec. III C, the energy of the excited electron
+states decreases more rapidly over time, indicating that more substantial structural changes occur at earlier stages of excitation.
+Lindemann proposed that when the amplitude of lattice atom
+vibrations exceeds a critical threshold η, lattice instability results,
+causing melting. This η value, known as the Lindemann coefficient,
+was originally assumed to be constant across all solids. However, η
+is not fixed and can vary between 0.05 and 0.2 times the bond
+length.37 Based on this premise and previous research on Si,30 we
+define non-thermal melting of the crystal as an increase or decrease
+in bond length by 0.15 times the equilibrium bond length. For
+4H-SiC, the equilibrium Si–C bond length is 1.89 Å; thus, a bond
+length change of 0.28 Å, reaching a range of 1.61–2.17 Å, indicates
+that the Si–C bond has melted and fractured.
+Figure 6 shows the evolution of specific Si–C bond lengths
+over time under femtosecond laser irradiation at different wavelengths, focusing on the distances between Si atoms and their
+nearest neighboring C atoms that exceed the melting threshold by
+60 fs. The figure reveals that for all three wavelengths, the Si–C
+bond length exceeds 1.15 times the equilibrium bond length at
+around 60 fs, indicating bond fracture and melting, which coincides
+with the peak of the external light field. As time progresses, bond
+length fluctuations exceeding 15% of the equilibrium bond length
+become more pronounced, particularly under 1064 nm irradiation.
+Figure 7 presents snapshots of the atomic structure of 4H-SiC over
+time following irradiation by a 266 nm femtosecond laser. These
+snapshots show that by 60 fs, some Si–C bond lengths have significantly changed, and by 100 fs, certain atoms exhibit disorder,
+marking the onset of photoinduced non-thermal melting.
+E. Microscopic mechanisms underlying non-thermal
+melting
+To further analyze the microscopic mechanisms of nonthermal melting, we present the evolution of the charge density
+corresponding to the highest occupied state in the SiC supercell
+under pulsed lasers of different wavelengths in Fig. 8. The figure
+shows that for all three wavelengths, the charge density is distributed according to the differing electronegativities of Si and C at 0 fs.
+In the ground state, the bonding states in the valence band are fully
+occupied by electrons, while the anti-bonding states in the conduction band are empty. When femtosecond laser irradiation occurs,
+incident photons excite electrons from the valence band to the conduction band, creating holes in the valence band and increasing the
+system’s free energy. Elongating the Si–C bond length reduces the
+energy of this excited state. Consequently, the charge distribution
+exerts tensile forces on each bond. At equilibrium, the net force on
+each atom is zero. However, perturbations such as lattice vibrations
+can cause uneven bond length distributions due to lattice deformation, leading to energy level splitting and the transfer of electrons
+and holes between these split levels. This results in carrier localization in lower-energy regions, generating uneven interatomic forces
+and causing local atomic displacements that further elongate the
+bonds, leading to localized melting.30 These displacements trap
+more excited carriers, resulting in greater tensile forces. This effect
+is observed as non-uniform charge density at the highest occupied
+state at 60 fs. Finally, the 1064 nm laser causes a more significant
+charge distribution, uneven atomic forces, and displacements compared to the 266 and 532 nm lasers, leading to more pronounced
+non-thermal melting. This also provides a perspective for observing
+the evolution of electron occupancy states and changes in bond
+length and RMSD in real space over time.
+FIG. 7. Schematic diagram of atomic position changes in the SiC supercell over time under 266 nm femtosecond laser irradiation.
+Journal of
+Applied Physics ARTICLE pubs.aip.org/aip/jap
+J. Appl. Phys. 136, 245701 (2024); doi: 10.1063/5.0221305 136, 245701-8
+© Author(s) 2024
+ 26 November 2026 11:41:47These findings confirm the occurrence of non-thermal
+melting during femtosecond laser interaction with SiC. In practical
+ingot and substrate processing, laser wavelength and intensity also
+impact cutting efficiency. Our atomic-level simulations suggest that
+using longer-wavelength pulsed lasers may enhance SiC cutting
+efficiency while reducing energy consumption. Furthermore,
+beyond laser slicing, this finding aids in understanding the effects
+of pulsed lasers on 4H-SiC materials in other contexts, such as the
+failure mechanisms of pulsed power devices. For instance, it helps
+suggest the causes of pulsed laser-induced ablation near the electrodes of SiC photoconductive switches, which can lead to the formation of a carbon phase.38
+IV. CONCLUSION
+Using rt-TDDFT simulations and accounting for carrier
+cooling, we analyzed the interaction of femtosecond lasers of different wavelengths and intensities with 4H-SiC, leading to the following conclusions. First, the mechanism of hot carrier cooling during
+photoexcitation and electron transitions was elucidated, highlighting its impact on the dynamic evolution of excited electrons and
+holes. During hot carrier cooling, the number of excited electrons
+decreases over time. As the decoherence time increases during
+carrier cooling, the rate of decrease in the number of photoexcited
+carriers also slows. Second, the impact of pulsed laser wavelength
+and intensity on carrier excitation was analyzed. The number of
+excited electrons is proportional to the laser intensity. Moreover,
+the increase in the number of excited electrons slightly slows as
+laser frequency increases. From the density of states (DOS), it can
+be observed that the 266 nm laser pulse excites electrons from
+deeper regions of the valence band to higher-energy states.
+Furthermore, at 60 fs, the energy changes in the excited states are
+more pronounced for longer wavelengths, such as 532 and
+1064 nm. Finally, the microscopic mechanism of ultrafast nonthermal melting in 4H-SiC was found to stem from carrier selftrapping and a positive feedback mechanism that leads to localized
+carrier distribution. This distribution creates uneven interatomic
+forces, causing local atomic displacements and bond length alterations, resulting in melting. The 1064 nm long-wavelength laser
+induces more pronounced uneven atomic forces and displacements
+compared to the shorter wavelengths of 266 and 532 nm, resulting
+in more significant non-thermal melting. This also contributes to
+improving the efficiency of pulsed laser cutting of SiC materials
+while reducing energy consumption and provides potential
+insights into understanding failure mechanisms in laser-related
+power devices.
+FIG. 8. Top: time evolution of the charge density corresponding to the highest occupied state in the SiC supercell under pulsed laser irradiation at different wavelengths,
+with an isosurface level of 0.05 e/bohr3
+. Bottom: schematic of the time-dependent forces on Si atoms and their nearest neighboring C atoms.
+Journal of
+Applied Physics ARTICLE pubs.aip.org/aip/jap
+J. Appl. Phys. 136, 245701 (2024); doi: 10.1063/5.0221305 136, 245701-9
+© Author(s) 2024
+ 26 November 2026 11:41:47SUPPLEMENTARY MATERIAL
+See the supplemental material for details on the convergence
+test (S1), benchmark test details using the local-density approximation (LDA) functional (S2), and details on the carrier density of
+states at 20 fs following excitation by a 266 nm laser (S3).
+ACKNOWLEDGMENTS
+This work was supported by the National Natural Science
+Foundation of China (NNSFC) (Grant No. 62004153) and the
+Fundamental Research Funds for the Central Universities (Grant
+No. XJSJ23050). Special thanks to Dr. Wenhao Liu and Dr. Xieyu
+Zhou for their guidance on some of the calculation details. The
+authors acknowledge the Beijing Lonxun Quantum Co., Ltd for
+providing HPC resources that have contributed to the research
+results reported within this paper.
+AUTHOR DECLARATIONS
+Conflict of Interest
+The authors have no conflicts to disclose.
+Author Contributions
+Sen Yang: Conceptualization (equal); Funding acquisition (equal);
+Project administration (equal). Yuxuan Lan: Data curation (equal);
+Methodology (equal); Software (equal); Writing – original draft
+(equal). Gaoming Li: Funding acquisition (equal); Resources
+(equal); Supervision (equal). Bo Peng: Conceptualization (equal);
+Methodology (equal); Supervision (equal); Writing – review &
+editing (equal). Hui Guo: Funding acquisition (supporting);
+Methodology (supporting); Supervision (supporting).
+DATA AVAILABILITY
+The data that support the findings of this study are available
+from the corresponding authors upon reasonable request.
+REFERENCES
+1
+T. Kimoto and J. A. Cooper, Fundamentals of Silicon Carbide Technology:
+Growth, Characterization, Devices and Applications (John Wiley & Sons, 2014). 2
+Y. Gao and Y. Chen, “Sawing stress of SiC single crystal with void defect in
+diamond wire saw slicing,” Int. J. Adv. Manuf. Technol. 103, 1019–1031 (2019). 3
+P. Wang, P. Ge, M. Ge, W. Bi, and J. Meng, “Material removal mechanism and
+crack propagation in single scratch and double scratch tests of single-crystal
+silicon carbide by abrasives on wire saw,” Ceram. Int. 45, 384–393 (2019). 4
+S. Li, A. Tang, Y. Liu, J. Wang, D. Cui, and R. G. Landers, “Analytical force
+modeling of fixed abrasive diamond wire saw machining with application to SiC
+monocrystal wafer processing,” J. Manuf. Sci. Eng. 139, 041003 (2017). 5
+H. Wang, Q. Chen, Y. Yao, L. Che, B. Zhang, H. Nie, and R. Wang, “Influence
+of surface preprocessing on 4H-SiC wafer slicing by using ultrafast laser,”
+Crystals 13, 15 (2022). 6
+E. Kim, Y. Shimotsuma, M. Sakakura, and K. Miura, “4H-SiC wafer slicing by
+using femtosecond laser double-pulses,” Opt. Mater. Express 7, 2450–2460
+(2017).
+7
+W. Geng, Q. Shao, Y. Pei, L. Xu, C. Cui, X. Pi, D. Yang, and R. Wang, “Slicing
+of 4H-SiC wafers combining ultrafast laser irradiation and bandgap-selective
+photo-electrochemical exfoliation,” Adv. Mater. Interfaces 10, 2300200 (2023).
+8
+Z. Zhao, L. Zhao, and Y. Peng, “Experimental study on femtosecond laser ablation of 4H-SiC substrate,” J. Micromech. Microeng. 34, 025005 (2024). 9
+Y. Zhang, X. Xie, Y. Huang, W. Hu, and J. Long, “Internal modified structure of
+silicon carbide prepared by ultrafast laser for wafer slicing,” Ceram. Int. 49,
+5249–5260 (2023). 10S. Han, H. Yu, C. He, S. Zhao, C. Ning, L. Jiang, and X. Lin, “Laser slicing of
+4H-SiC wafers based on picosecond laser-induced micro-explosion via multiphoton processes,” Opt. Laser Technol. 154, 108323 (2022). 11B. Yang, H. Wang, S. Peng, and Q. Cao, “Precision layered stealth dicing of
+SiC wafers by ultrafast lasers,” Micromachines 13, 1011 (2022). 12R. Zhang, C. Huang, J. Wang, H. Zhu, P. Yao, and S. Feng, “Micromachining
+of 4H-SiC using femtosecond laser,” Ceram. Int. 44, 17775–17783 (2018). 13Z. He, X. Xie, J. Long, T. Liu, Z. Zhang, and Q. Lai, “Large-area regular periodic surface structures on 4H-SiC induced by defocused femtosecond laser,”
+Semicond. Sci. Technol. 37, 095005 (2022). 14C. Wang, S. Kurokawa, T. Doi, J. Yuan, L. Fan, M. Mitsuhara, H. Lu, W. Yao,
+Y. Zhang, and K. Zhang, “SEM, AFM and TEM studies for repeated irradiation
+effect of femtosecond laser on 4H-SiC surface morphology at near threshold
+fluence,” ECS J. Solid State Sci. Technol. 7, P29 (2018). 15L. Wang, C. Zhang, F. Liu, H. Zheng, and G. J. Cheng, “Ultrafast pulsed laser
+stealth dicing of 4H-SiC wafer: Structure evolution and defect generation,”
+J. Manuf. Processes 81, 562–570 (2022). 16Y. Huang, Y. Zhou, J. Li, and F. Zhu, “Femtosecond laser surface modification
+of 4H-SiC improves machinability,” Appl. Surf. Sci. 615, 156436 (2023). 17G. Chen, J. Li, H. Luo, Y. Zhou, Q. Peng, X. Xie, and G. Pan, “One-step fabrication of fine surfaces via femtosecond laser on sliced SiC,” Mater. Sci.
+Semicond. Process. 132, 105926 (2021). 18S. Feng, C. Huang, J. Wang, and H. Zhu, “Material removal of single crystal
+4H-SiC wafers in hybrid laser-waterjet micromachining process,” Mater. Sci.
+Semicond. Process. 82, 112–125 (2018). 19H. Shi, Q. Song, Y. Hou, S. Yue, Y. Li, Z. Zhang, M. Li, K. Zhang, and
+Z. Zhang, “Investigation of structural transformation and residual stress under
+single femtosecond laser pulse irradiation of 4H-SiC,” Ceram. Int. 48,
+24276–24282 (2022). 20Z. U. Rehman and K. A. Janulewicz, “Structural transformations in femtosecond laser-processed n-type 4H-SiC,” Appl. Surf. Sci. 385,1–8 (2016). 21F. Saiz, “An ab initio study on liquid silicon carbide,” J. Phys. Chem. Solids
+137, 109204 (2020). 22B. F. E. Curchod and T. J. Martínez, “Ab initio nonadiabatic quantum molecular dynamics,” Chem. Rev. 118, 3305–3336 (2018). 23M. Petersilka, U. J. Gossmann, and E. K. U. Gross, “Excitation energies from
+time-dependent density-functional theory,” Phys. Rev. Lett. 76, 1212 (1996). 24W.-H. Liu, J.-W. Luo, S.-S. Li, and L.-W. Wang, “Microscopic force driving
+the photoinduced ultrafast phase transition: Time-dependent density functional
+theory simulations of IrTe2,” Phys. Rev. B 102, 184308 (2020). 25W.-H. Liu, Z. Wang, Z.-H. Chen, J.-W. Luo, S.-S. Li, and L.-W. Wang,
+“Algorithm advances and applications of time-dependent first-principles
+simulations for ultrafast dynamics,” WIREs Comput. Mol. Sci. 12, e1577
+(2022).
+26G. Kolesov, O. Grånäs, R. Hoyt, D. Vinichenko, and E. Kaxiras, “Real-time
+TD-DFT with classical ion dynamics: Methodology and applications,” J. Chem.
+Theory Comput. 12, 466–476 (2016). 27Z. Wang, S.-S. Li, and L.-W. Wang, “Efficient real-time time-dependent
+density functional theory method and its application to a collision of an ion with
+a 2D material,” Phys. Rev. Lett. 114, 063004 (2015). 28W.-H. Liu, J.-W. Luo, S.-S. Li, and L.-W. Wang, “The critical role of hot
+carrier cooling in optically excited structural transitions,” npj Comput. Mater. 7,
+117 (2021).
+29W.-H. Liu, J.-W. Luo, S.-S. Li, and L.-W. Wang, “Impurity diffusion induced
+dynamic electron donors in semiconductors,” Phys. Rev. B 100, 165203 (2019). 30W.-H. Liu, J.-W. Luo, S.-S. Li, and L.-W. Wang, “The seeds and homogeneous
+nucleation of photoinduced nonthermal melting in semiconductors due to selfamplified local dynamic instability,” Sci. Adv. 8, eabn4430 (2022).
+Journal of
+Applied Physics ARTICLE pubs.aip.org/aip/jap
+J. Appl. Phys. 136, 245701 (2024); doi: 10.1063/5.0221305 136, 245701-10
+© Author(s) 2024
+ 26 November 2026 11:41:4731W. Jia, Z. Cao, L. Wang, J. Fu, X. Chi, W. Gao, and L.-W. Wang, “The analysis
+of a plane wave pseudopotential density functional theory code on a GPU
+machine,” Comput. Phys. Commun. 184,9–18 (2013). 32D. R. Hamann, “Optimized norm-conserving Vanderbilt pseudopotentials,”
+Phys. Rev. B 88, 085117 (2013). 33J. P. Perdew, K. Burke, and M. Ernzerhof, “Generalized gradient approximation made simple,” Phys. Rev. Lett. 77, 3865 (1996). 34H. Sena, A. Tanaka, Y. Wani, T. Aratani, T. Yui, D. Kawaguchi, R. Sugiura,
+Y. Honda, Y. Igasaki, and H. Amano, “Gallium nitride wafer slicing by a subnanosecond laser: Effect of pulse energy and laser shot spacing,” Appl. Phys.
+A 127,1–8 (2021).
+35See https://www.pwmat.com/pwmat-resource/Manual.pdf for “The User
+Manual PWmat.” 36E. S. Zijlstra, A. Kalitsov, T. Zier, and M. E. Garcia, “Squeezed thermal
+phonons precurse nonthermal melting of silicon as a function of fluence,” Phys.
+Rev. X 3, 011005 (2013). 37M. M. Vopson, N. Rogers, and I. Hepburn, “The generalized lindemann
+melting coefficient,” Solid State Commun. 318, 113977 (2020). 38Q. Sun, H. Guo, Z. Zheng, F. Zhang, and F. Hong, “Influence of pinch
+effect on the lifetime of a 2 MW silicon carbide photoconductive
+semiconductor switch,” IEEE Trans. Electron Devices 71, 2018–2023
+(2024).
+Journal of
+Applied Physics ARTICLE pubs.aip.org/aip/jap
+J. Appl. Phys. 136, 245701 (2024); doi: 10.1063/5.0221305 136, 245701-11
+© Author(s) 2024
+ 26 November 2026 11:41:47

@@ -1,0 +1,701 @@
+Open Access
+© The Author(s) 2025. Open Access This article is licensed under a Creative Commons Attribution 4.0 International License, which permits 
+use, sharing, adaptation, distribution and reproduction in any medium or format, as long as you give appropriate credit to the original 
+author(s) and the source, provide a link to the Creative Commons licence, and indicate if changes were made. The images or other third 
+party material in this article are included in the article’s Creative Commons licence, unless indicated otherwise in a credit line to the mate-
+rial. If material is not included in the article’s Creative Commons licence and your intended use is not permitted by statutory regulation or 
+exceeds the permitted use, you will need to obtain permission directly from the copyright holder. To view a copy of this licence, visit http://
+creativecommons.org/licenses/by/4.0/.
+RESEARCH
+Zhang et al. PhotoniX            (2025) 6:29  
+https://doi.org/10.1186/s43074-025-00189-0
+PhotoniX
+Phase‑gradient metasurface enables atomic 
+spin chirality detection for elliptically polarized 
+laser‑pumped atomic magnetometer
+Jiahao Zhang1,3,4†, Shuo Sun1,2,3,4†, Huanyu Zhou1,3,4, Rongtong Zhu1,3,4, Ruofan Li1,3,4 and Jin Li1,3,4*   
+Abstract 
+The powerful light field manipulation capability of metasurfaces offers a novel devel-
+opment perspective for the quantum precision measurement. By applying the phase-
+gradient metasurface (PGM) to atomic magnetometers (AMs), we have proposed 
+and experimentally demonstrated a new type of compact single-beam elliptically 
+polarized atomic magnetometers (EPAMs). Employing the fabricated chiral beam 
+splitter PGM with high cross-polarization transmittance, a new atomic spin chiral-
+ity detection method was devised, enabling the ultra-high sensitivity for extremely 
+weak magnetic field measurement and achieving a high sensitivity of 2.67 pT/Hz1/2 
+under an external magnetic field of approximately 10,000 nT. The new AMs combine 
+the pumping and probing polarized light, achieving a compact design. The fabricated 
+PGM has a size of only 3 mm × 3 mm × 0.7 mm, which is beneficial for the miniaturiza-
+tion and integration of AMs. This work effectively expands the application of metasur-
+faces in the field of quantum precision measurement, and also provides a new view-
+point for the design and development of high-sensitivity and miniaturized AMs.
+Keywords:  Phase-gradient metasurface, Atomic magnetometer, Atomic spin 
+detection, Elliptically polarized laser-pumped, Quantum sensing, Chip-scale
+Introduction
+Quantum precision measurement [1, 2] achieves metrological accuracy at the quantum 
+level through the manipulation of microscopic particles (e.g., atoms, molecules, pho-
+tons) [3–5]. Atomic magnetometers (AMs) based on quantized energy levels constitute 
+a paradigmatic exemplar of quantum precision measurement. AMs [6–8] have matured 
+significantly and found extensive applications in space magnetic field measurement [9, 
+10], medical diagnostics [11–13], geology exploration [14, 15] and geomagnetic observa-
+tion [16]. The fundamental principle of AMs involves optically pumping atomic ensem-
+bles with resonant polarized light and detecting the Larmor precession frequency of 
+spin polarization of alkali-metal ensembles under the external magnetic field [17, 18]. 
+Thus, the high-quality atomic manipulation and precise spin polarization detection 
+are of great significance for the sensitivity enhancement of AMs. Compared with opti-
+cal absorption detection, optical rotation detection demonstrates superior performance 
+†Jiahao Zhang and Shuo Sun are 
+equally contributed to this work.
+*Correspondence:   
+11269@buaa.edu.cn
+1 School of Instrumentation 
+and Optoelectronic 
+Engineering, Beihang University, 
+Beijing 100191, China
+2 College of Optical 
+and Electronic Technology, 
+China Jiliang University, 
+Hangzhou 310018, China
+3 National Institute of Extremely-
+Weak Magnetic Field 
+Infrastructure, Hangzhou 310051, 
+China
+4 Beihang Hangzhou Innovation 
+Institute, Hangzhou 310052, 
+China
+Page 2 of 15
+Zhang et al. PhotoniX            (2025) 6:29 
+through suppression of common mode noise, reduced sensitivity to laser power fluc-
+tuations, and higher signal to noise ratio, making it the preferred configuration in high-
+sensitivity AMs [15, 19, 20]. However, dual-beam AM configurations based on optical 
+rotation detection face multiple constraints: asymmetry of polarized light splitting from 
+non-normal incidence, complexity of optical path, bulkiness of conventional optics, and 
+incompatibility between mechanically pressed glass components and silicon on chip 
+processes [21–25]. These limitations present significant challenges for achieving both 
+high sensitivity and miniaturization in AMs [26–29]. Consequently, there exists an 
+urgent demand for developing integrable high-performance optical devices and corre-
+sponding novel AM architectures based on such advancements.
+As customizable planar nanostructure arrays at the subwavelength scale [30, 31], 
+metasurfaces [32–34] possess multifunctional wavefront-shaping capabilities, enabling 
+flexible manipulation of optical degrees of freedom across multiple parameters, includ-
+ing amplitude [35–37], phase [38–41], polarization [42, 43], wavelength [44, 45], and 
+orbital angular momentum [46, 47]. This establishes a novel design platform for precise 
+optical field modulation and detection in advancing quantum sensing systems. Further-
+more, their compatibility with silicon-based chip manufacturing processes solidifies 
+their foundation in integrated quantum devices [48, 49].
+The application of metasurfaces in quantum optics and quantum sensing primarily 
+manifests in three domains: quantum light sources, quantum manipulation, and quan-
+tum sensing detection [50]. Metasurface-based quantum light sources enable flexible 
+optical field modulation to achieve performance enhancement or system simplifica-
+tion—exemplified in cold atomic ensemble preparation via a metasurface optical chip 
+facilitating beam splitting for a magneto-optical trap through laser cooling and trapping 
+techniques [51], or freely customizable optical trap arrays for cold atoms via metasurface 
+holograms [52]. Metasurfaces are also applicable to the generation and manipulation of 
+hot atomic ensembles through the metasurface polarization control schemes, such as 
+producing high-quality polarized beams for alkali-metal hot atomic ensembles [53], or 
+mitigating light shift effects in the probe beam via the annular optical field design to aug-
+ment system precision [54]. Quantum manipulation encompasses metasurface-enabled 
+quantum interference and quantum entanglement, including interferometric quantum 
+sensing techniques that achieve entanglement and disentanglement of biphoton states 
+[55]. Quantum sensing detection focuses on non-destructive weak measurements of 
+quantum states, quantum imaging, and quantum-enhanced sensing—exemplified in 
+weak measurements of the spin Hall effect of light [56], quantum edge detection [57], 
+and quantum state measurements of photons [58, 59] (see more relevant studies regard-
+ing the application of metasurfaces in atomic manipulation and quantum sensing in 
+Table  S1 and Supplementary Note 1). Recent studies [53, 60–62] have progressively 
+focused on the AM as a typical representative of quantum sensors and explored meta-
+surfaces with polarization conversion and beam-splitting functions in AM applications. 
+Spin-selective metasurfaces demonstrated effective polarization conversion for atomic 
+pumping, but suffered from low energy efficiency and zeroth-order noise, resulting in 
+poor quality of atomic spin polarization [60]. For spin polarization detection, existing 
+metasurfaces in AMs exhibit limited conversion efficiency, while conventional dual-
+beam configurations fail to achieve optical architecture simplification [61, 62]. Limited 
+Page 3 of 15
+Zhang et al. PhotoniX            (2025) 6:29 
+	
+by the functional design of metasurfaces and the performance of AMs, current metas-
+urface AMs predominantly face significant interference from the magnetic environment 
+and challenges in measuring ultra-weak magnetic fields in the geomagnetic environ-
+ments [60, 62]. Hence, it remains challenging to apply new multifunctional metasurfaces 
+capable of wavefront manipulation to AMs working in the geomagnetic environments 
+for achieving performance enhancement and structural simplification.
+In this study, we design and experimentally demonstrate a novel compact single-beam 
+elliptically polarized atomic magnetometer (EPAM) (in Fig. 1a) employing a chiral beam-
+splitting phase-gradient metasurface (PGM) with high cross-polarization transmittance, 
+enabling high-sensitivity measurement of ultra-weak magnetic fields in the geomagnetic 
+environments. Periodically arranged amorphous silicon ( α - Si ) meta-atoms adopting a 
+dual-symmetry architecture were designed and optimized to achieve chiral beam-split-
+ting of probe light ( 0 = 795 nm ) at arbitrary deflection angles through phase gradient. 
+The probe light exhibits periodic optical rotation angle variations induced by the Larmor 
+precession of atomic spin polarization. And the PGM-based compact detection scheme 
+enhances measurement precision of atomic spin polarization. Experiments on the novel 
+compact EPAM revealed that our system, based on an 87Rb vapor cell, achieves a sen-
+sitivity of 2.67 pT/Hz1/2 at 10 Hz under a background magnetic field of approximately 
+10,000 nT. The phase-gradient metasurface atomic magnetometer architecture simpli-
+fies the detection optical path perpendicular to the pump beam by integrating pumping 
+and probing paths, achieving a compact design. The fabricated metasurface features a 
+Fig. 1  Design principle of the compact single-beam EPAM enabled by the PGM. a The EP light incident 
+into the vapor cell serves the role of both pumping and probing, ultimately achieving a new high-precision 
+atomic spin chirality detection through the PGM, where QWP stands for quarter-wave plate and PD for 
+photodetector. b The 87Rb alkali-metal ensemble polarized by the EP light undergoes the Larmor precession 
+around the external magnetic field B0 after the transverse polarization has been excited by the oscillating RF 
+magnetic field. Then the EP light realizes the detection of the precession signal through the optical rotation 
+angle. c 3D schematic diagram of the designed PGM with periodically arranged meta-atoms
+Page 4 of 15
+Zhang et al. PhotoniX            (2025) 6:29 
+minuscule footprint of 3 mm × 3 mm × 0.7 mm, significantly smaller than conventional 
+optical components. This work establishes a new paradigm for high-sensitivity chip-
+scale AM design while expanding the application scope of metasurfaces in quantum pre-
+cision measurement.
+Results and discussion
+Our designed compact single-beam EPAM, enabled by the PGM, operates based on the 
+principle illustrated in Fig. 1a. The elliptically polarized (EP) light incident into the vapor 
+cell serves dual functions: polarizing the alkali-metal ensemble and concurrently meas-
+uring its spin polarization vector. Following the polarization state transformation via a 
+quarter-wave plate (QWP), the incident beam interacts with the high cross-polarization 
+transmittance PGM, which converts optical rotation effects arising from magnetic-sensi-
+tive circular birefringence into circular polarization basis. This configuration, combined 
+with the differential amplified photodetection, achieves precise detection of atomic spin 
+polarization. As illustrated in Fig. 1b, we employ 87Rb alkali-metal atoms with a single 
+valence electron as the quantum sensing core. The EP light at 795 nm, corresponding to 
+the ­D1 line resonance frequency of 87Rb atoms, irradiates the vapor cell maintained at 
+95 ℃. This configuration enables efficient angular momentum transfer from photons to 
+electrons through resonant interactions. The EP light, decomposable into circular and 
+linear polarization components, simultaneously serves dual functions as both a pump 
+and probe source. The circular polarization component generates longitudinal spin 
+polarization of the alkali-metal ensemble, while transverse spin polarization is induced 
+through the magneto-optical resonance effect driven by a radio-frequency (RF) mag-
+netic field. Simultaneously, the linear polarization component measures the projection 
+of the rotating transverse spin polarization vector in the direction of the incident light. 
+Under an external magnetic field B0 , the polarization vector of the alkali-metal ensemble 
+undergoes the Larmor precession. Quantitative magnetic field measurement is achieved 
+by detecting the Larmor precession frequency ωL of the spin polarization vector, which 
+exhibits linear dependence on the external magnetic field modulus B0 as described by 
+Eq. (1):
+where γ = 7 Hz/nT represents the gyromagnetic ratio of 87Rb atomic spin.
+The evolution of the spin angular momentum S of the atomic ensemble is phenomeno-
+logically described by the Bloch equation (see more details in Supplementary Note 2):
+Here, B = B0 + Brf represents the total magnetic field, T1 and T2 denote the longitudi-
+nal and transverse spin coherence lifetimes, respectively, and S0 corresponds to the equi-
+librium atomic spin angular momentum in the absence of oscillatory excitation fields.
+The PGM achieves the opposite phase gradients for left and right circularly polarized 
+(LCP/RCP) light through the periodic change of the Pancharatnam-Berry (PB) phase of 
+nanorods, thereby realizing the chiral beam-splitting effect for LCP and RCP light. The 
+periodic arrangement of nanorods on the PGM is shown in Fig. 1c. The phase design 
+(1)
+ωL = γ · B0
+(2)
+dS
+dt = γ B × S −Sx · x + Sy · y
+T2
+−(Sz −S0) · z
+T1
+Page 5 of 15
+Zhang et al. PhotoniX            (2025) 6:29 
+	
+principle of the metasurface is based on the Generalized Snell’s Laws, as shown in Eq. 
+(3):
+The PGM can be designed with an arbitrary beam-splitting angle according to the 
+requirements for high performance and compactness of AMs. Here, utilizing the PB 
+phase by rotating the nanorods at a rotation angle θ , a phase delay ϕ = 2θ is introduced 
+for RCP light and the reverse phase delay ϕ = −2θ for LCP light. In the metasurface 
+design, a phase gradient of π/2 ( θ = 45
+◦
+ ) is set. According to Eq. (3), the theoretical 
+beam-splitting angle is 41.5° (see more details in Fig. S1 and Supplementary Note 3). 
+Using the designed chiral beam-splitting PGM, the optical rotation effect based on the 
+magnetic-sensitive circular birefringence can be transformed into the circular polariza-
+tion basis, enabling high-sensitivity precision measurement.
+The metasurface with chiral beam-splitting function was designed and optimized for 
+compatibility with the single-beam EPAM. As shown in Fig.  2a, the designed phase-
+gradient meta-atoms maintain consistency along the y-axis while being arranged peri-
+odically along the x-axis in groups of four units. Adjacent nanorods along the x-axis are 
+rotated by π/4 to generate a π/2 phase gradient, covering a full phase range of 0 −2π . 
+Figure 2b illustrates the designed nanorod meta-atom with respective geometric param-
+eters: period P , length L , width W , and height H . The dimensional optimization of the 
+nanorod was implemented to enhance efficiency. The PGM was fabricated via elec-
+tron-beam lithography (EBL) on ­SiO2 substrates, employing lithography and etching 
+processes to pattern α - Si nanorods. The procedure fabricated a 3 mm × 3 mm metas-
+urface, with scanning electron microscopy (SEM) characterization (in Fig. 2c) confirm-
+ing dimensional uniformity and periodic angular rotations of the nanostructures. By 
+utilizing the designed metasurface (3 mm × 3 mm × 0.7 mm) with freely programmable 
+deflection angles and the requisite propagation distance, the compact chiral beam-split-
+ting functionality is thus realized (see more details in Supplementary Note 4).
+Cross-polarization transmittance was analyzed using finite-difference time-domain 
+(FDTD) simulations to optimize metasurface dimensions. The cross-polarization trans-
+mittance quantifies the ratio of the transmitted LCP (RCP) component to incident RCP 
+(LCP) light energy during polarization conversion processes ( Tcross = Pcross/Pin ). It is 
+demonstrated that α - Si exhibits broadband high-efficiency response characteristics 
+in the near-infrared spectrum compared to other materials (see more details in Fig. S2 
+and Supplementary Note 5). The designed meta-atom features a period P = 300 nm . 
+Figure 2d presents the simulation results of the cross-polarization transmittance from 
+parameter scans of nanorod dimensions L and W (see the simulation results of the co-
+polarization transmittance in Fig. S3 and Supplementary Note 6). At 795 nm wavelength, 
+the maximum cross-polarization transmittance occurs at L = 220 nm and W = 110 nm . 
+Further optimization of height H (in Fig. 2e) reveals the peak cross-polarization trans-
+mittance of 93.5% at height H = 600 nm , with co-polarization transmittance approach-
+ing 0, enabling efficient beam energy utilization. The absolute efficiency of the fabricated 
+metasurface has been further measured experimentally, achieving a value of 68.5%. 
+Despite universally present fabrication errors causing slight reductions in the absolute 
+(3)
+nt sin θt −ni sin θi = 0
+2π · dφ
+dx
+Page 6 of 15
+Zhang et al. PhotoniX            (2025) 6:29 
+efficiency, the performance remains sufficient to meet requirements (see the experi-
+mental measurement method in Supplementary Note 7). Figure 2f characterizes the PB 
+phase generation and the cross-polarization performance across rotational angles θ . Lin-
+ear variation of θ ( 0 −180◦ ) generates the PB phase delay spanning the full 0 −2π range 
+with excellent linearity and theoretical fit ( ϕ = 2θ ). The rotational angle shows minimal 
+influence on the cross-polarization transmittance, maintaining an average of 91.8% with 
+a variance of 7.96 × ­10–5. Simulations were conducted to investigate the chiral beam-
+splitting performance of the PGM array. Figure 2g-i display the simulated cross-sectional 
+light intensity I distributions in the x–y plane under illumination with RCP, linearly 
+polarized (LP) and LCP light. The strong cross-polarization conversion capability of the 
+Fig. 2  Design, simulation and characterization of the PGM for high-precision atomic spin chirality detection. 
+a The designed nanorods achieve the PB phase gradient by periodically rotating along the x-axis in groups 
+of four units while maintain consistency along the y-axis. b Schematic diagram of the single meta-atom, 
+showing it as a rectangular nanorod of α - Si , with respective geometric parameters: period P , length L , width 
+W and height H . c The SEM characterization of the fabricated 3 mm × 3 mm PGM. d Simulation results of the 
+cross-polarization transmittance from parameter scans of nanorod dimensions L and W with P fixed at 300 
+nm and H at 600 nm. FDTD simulations were conducted with L and W ranging from 60 to 260 nm. The results 
+indicate that a high cross-polarization transmittance can be achieved at L = 220 nm and W = 110 nm . e 
+The height H of the nanorods was optimized within the range from 400 to 800 nm. At H = 600 nm , the 
+cross-polarization transmittance reached a high value of 93.5%, while the co-polarization transmittance 
+was close to 0. f The influence of the nanorod on the generated PB phase and the cross-polarization 
+transmittance at different rotation angles was tested. g, h, i The light intensity I distribution in the x–y 
+cross-section under the illumination of different polarization states (g RCP, h LP, i LCP) was simulated, 
+demonstrating the strong cross-polarization transmittance and chiral beam-splitting capability of the PGM
+Page 7 of 15
+Zhang et al. PhotoniX            (2025) 6:29 
+	
+chiral beam-splitting metasurface induces chiral inversion in the transmitted circularly 
+polarized light relative to the incident light (in Fig. 2g and i). The split RCP and LCP 
+components exhibit equal beam deflection angles with opposite directions. For LP inci-
+dent light (in Fig. 2h), the metasurface demonstrates precise extraction of equal RCP 
+and LCP components from the LP state, achieving efficient chiral beam separation. This 
+high-performance chiral beam-splitting metasurface holds critical importance for pre-
+cise atomic spin polarization detection and high-sensitivity AM applications. Further-
+more, through designed phase gradients in the metasurface, arbitrary customization of 
+beam-splitting angles and polarization states is achievable while maintaining high effi-
+ciency across a broadband spectrum, thereby meeting the diverse application require-
+ments of AMs.
+The measurement of atomic spin polarization via the PGM fundamentally oper-
+ates by calculating the optical rotation angle which is proportional to the projection of 
+the polarization vector along the probe direction. The angle’s influence on the EP state 
+undergoes conversion through the PGM into the circular polarization basis, thereby 
+enabling reconstruction of the spin polarization precession at the Larmor frequency. 
+The relationship between the optical rotation angle θ and the intensities of split LCP and 
+RCP components ( IL , IR ) is given by Eq. (4) (see more details in Fig. S4 and Supplemen-
+tary Note 8):
+Where, χ denotes ellipticity.
+To validate the novel PGM-based compact atomic spin polarization detection scheme, 
+a system was constructed as illustrated in Fig. 3a. The system employed a 795 nm DBR 
+laser for 87Rb ­D1 line excitation, with a polarizer and QWP1 generating EP light with 
+adjustable ellipticity. A half-wave plate (HWP) simulated the optical rotation effect in 
+the alkali-metal vapor cell. The output beam underwent polarization transformation 
+via QWP2 and chiral beam-splitting through the PGM before entering the detection 
+module. Upon LP light incident on the PGM, the split-beam quality analysis was con-
+ducted through camera beam profiler (CBP) characterization. Figure 3b and c respec-
+tively display the intensity distributions of the split RCP and LCP components along the 
+x-axis. Notably, both split beams exhibit near-identical intensity profiles while maintain-
+ing high-quality Gaussian beam characteristics, conclusively demonstrating the excep-
+tional chiral beam-splitting capability of the PGM. Furthermore, it is confirmed that the 
+design-optimized metasurface exhibits superior chiral beam-splitting symmetry with 
+relative deviations below 5% (see detailed analysis and experimental measurement for 
+the symmetry of metasurface conversion in Fig. S5 and Supplementary Note 9). The 
+superior symmetry of the metasurface’s chiral beam-splitting is critical for detecting 
+atomic spin polarization vectors. Optimal symmetry enables precise mapping of optical 
+power differentials between left and right circularly polarized beams induced by mag-
+netic-sensitive circular birefringence effect, thereby facilitating high-sensitivity meas-
+urements of ultra-weak magnetic fields.
+To demonstrate the feasibility of the compact atomic spin polarization detection 
+scheme based on the PGM, the detection module employs two photodetectors (PDs) for 
+(4)
+sin 2θ = 1 + tan2 χ
+1 −tan2 χ · IR −IL
+IR + IL
+Page 8 of 15
+Zhang et al. PhotoniX            (2025) 6:29 
+differential amplification measurement. Under illumination of LP light ( Ellipticity = 0◦ ), 
+a high-precision motorized rotation stage was utilized to control the HWP, inducing 
+angular rotation ranging from 0° to 360° to simulate the optical rotation effect of the 
+polarized alkali-metal vapor cell. Simultaneous monitoring of the RCP and LCP compo-
+nents through respective PDs revealed the variations in light intensities shown in Fig. 3d. 
+The observed anti-phase sinusoidal intensity variations between RCP and LCP channels 
+demonstrate excellent agreement with theoretical predictions. Figure  3e presents the 
+response results derived from differential computation of the RCP and LCP light intensi-
+ties ( Response = 1+tan2 χ
+1−tan2 χ · IR−IL
+IR+IL ), where common-mode noise is effectively suppressed 
+through differential measurement to enhance detection precision. The experimentally 
+reconstructed responses exhibit excellent agreement with theoretical predictions, as 
+Fig. 3  Experimental characterization of the chiral beam-splitting PGM. a The test system constructed for 
+the experimental characterization of the chiral beam-splitting PGM, where P stands for polarizer, QWP for 
+quarter-wave plate, HWP for half-wave plate, CBP for camera beam profiler and PDs for photodetectors. b, 
+c The intensity distributions by the CBP of the split b RCP and c LCP components along the x-axis, and the 
+insets on the upper left corner showing the side-view of the light field characterization. d The intensity 
+monitoring by PDs of the RCP and LCP components under LP light incident through forward rotation angle 
+variation. e The theoretical responses and measured results of differential detection under LP light incident 
+for forward rotation sweeps ( 0 −360◦ range) with Response = 1+tan2 χ
+1−tan2 χ · IR−IL
+IR+IL
+  
+Page 9 of 15
+Zhang et al. PhotoniX            (2025) 6:29 
+	
+evidenced by close alignment between measured data points and simulated curves. 
+These results provide preliminary validation for the PGM-based compact atomic spin 
+polarization detection scheme, confirming both the effectiveness and superiority.
+Building upon this foundation, we systematically examined theoretical fitting under 
+EP incident light with varying ellipticity conditions. Figure 4a illustrates the PGM-based 
+atomic spin chirality detection system. In practical AM operation, the optical rota-
+tion angle demonstrates sinusoidal oscillations synchronized with the Larmor preces-
+sion frequency. Considering the mutually coupled pumping and probing mechanisms 
+of EP light, it is necessary to optimize the ellipticity based on system response charac-
+teristics to determine the ideal operating condition. Therefore, it is significant to verify 
+that the PGM-based atomic spin chirality detection scheme exhibits balanced detec-
+tion capability for bidirectional variations in optical rotation angle, while also confirm 
+that the method can be implemented across a broad ellipticity range. Figure 4b presents 
+the intensity monitoring of the RCP and LCP components under 5° ellipticity through 
+Fig. 4  The system construction and principle verification of the PGM-based atomic spin chirality detection 
+scheme. a The test system for the PGM-based atomic spin chirality detection, where P stands for polarizer, 
+QWP for quarter-wave plate, HWP for half-wave plate and ABP for amplified balanced photodetectors. b 
+The intensity monitoring by ABP of the RCP and LCP components under 5° ellipticity through forward 
+rotation angle variation. c, d The theoretical responses and measured results of differential detection under 
+5° ellipticity for c forward and d backward rotation sweeps. e, f, g The theoretical responses and differential 
+detection results under e 10°, f 20° and g 40° ellipticity for forward rotation sweeps
+Page 10 of 15
+Zhang et al. PhotoniX            (2025) 6:29 
+forward rotation angle variation. The total intensity of both polarization states remains 
+constant across different rotation angles, exhibiting sinusoidal symmetry. Differential 
+detection results for forward and backward rotation sweeps ( 0 −360◦ range) are shown 
+in Fig.  4c and d respectively, with experimental data demonstrating good agreement 
+with theoretical predictions. This confirms the balanced detection capability of the PGM 
+for precessing spin polarization vectors under EP light illumination.
+Figure 4c and e–g display forward rotation test results at ellipticity values of 5°, 10°, 20° 
+and 40° respectively (see more test results in Fig. S6 and Supplementary Note 10). While 
+the measured data at 40° ellipticity exhibited poorer alignment with the theoretical curve 
+compared to other ellipticity conditions, primarily due to the weak probing component 
+(LP light) in near-circularly polarized light that amplifies relative measurement errors, 
+the fitting results nevertheless remain statistically acceptable. The favorable consistency 
+demonstrates the method’s capacity to maintain satisfactory performance across a broad 
+ellipticity range. This provides a flexible polarized light scheme for practical AM imple-
+mentations and facilitates the adjustment and optimization of system parameters.
+Through the design and testing of the PGM and experimental validation of the con-
+structed system, we developed a novel compact single-beam PGM-EPAM. Furthermore, 
+the study experimentally validated the feasibility of a high-sensitivity atomic spin chi-
+rality detection method based on the PGM. The configuration of the single-beam sys-
+tem utilizing EP light is illustrated in Fig. 5a. The experimental configuration employs 
+a 795 nm DBR laser to resonantly excite the ­D1 line transition of 87Rb atoms, inducing 
+spin polarization in the atomic ensemble. The output beam passes through a polarizer 
+(OPPF1-NIR, JCOPTIX) and a QWP (AQWP20-SNIR, LBTEK), generating the EP light 
+required for both pumping and probing. A 1 ­cm3 (1 cm × 1 cm × 1 cm) cubic vapor cell 
+contains a drop of enriched 87Rb atoms and 700 Torr of N₂ gas. N₂ is employed as the 
+quenching gas to eliminate radiation trapping effects and retard atomic diffusion. The 
+cell is temperature-stabilized at 95 ℃ using an oven-based heating system, and placed 
+within a 5-layer high-permeability permalloy magnetic shield cylinder, in where three 
+pairs of orthogonal coils are capable of generating precise external magnetic bias fields 
+to be measured and RF magnetic fields. It is demonstrated that the designed metasur-
+face possesses high-temperature durability, enabling stable operation within heating 
+systems (see metasurface optical performance tests under heating in Fig. S7 and Sup-
+plementary Note 11). Following interaction with the 87Rb vapor, the transmitted light 
+undergoes polarization conversion via a QWP before incidence on the chiral beam-split-
+ting metasurface. The PGM spatially separates the RCP and LCP components into dual 
+photodetectors for differential signal extraction. A lock-in amplifier (LIA) synchronized 
+to the RF magnetic field modulation (for exciting transverse polarization) processes the 
+output from the trans-impedance amplifier (TIA), enabling phase-locked amplification 
+detection of weak signals at specific frequencies. The demodulated magnetic field data is 
+subsequently acquired through a computer interface. Compared with the conventional 
+orthogonal dual-beam configuration with separate pump and probe beams, the compact 
+single-beam PGM-EPAM demonstrates significant advantages in system simplification 
+(see system schematics in Fig. S8 and Supplementary Note 12). This architecture shows 
+greater potential for miniaturization, while the simplification of external components 
+effectively minimizes device-induced noise influence, thereby improving the system’s 
+Page 11 of 15
+Zhang et al. PhotoniX            (2025) 6:29 
+	
+detection sensitivity. The miniaturized prototype fabricated based on the novel PGM-
+EPAM architecture exhibits dimensions of merely 50.6 mm × 26 mm × 27.5 mm, repre-
+senting an approximate 53% volume reduction compared to the conventional ODB-AM 
+architecture (see 3D schematic diagram of the miniaturized atomic magnetometer pro-
+totypes based on the PGM-EPAM and ODB-AM architecture in Fig. S9 and Supplemen-
+tary Note 13). The optical rotation detection employing the chiral beam-splitting PGM 
+exhibits distinct advantages in common-mode noise elimination, laser power fluctuation 
+suppression and precision enhancement. This configuration maintains ultra-high sen-
+sitivity within the single-beam framework. Notably, the metasurface fabrication pro-
+cess demonstrates compatibility with standard silicon-based chip fabrication processes, 
+offering promising prospects for the chip-scale integration of AMs.
+The PGM-EPAM achieves a full-scale magnetic field measurement range extending 
+to the geomagnetic field (~ 50,000 nT) and ensures stable operation in the geomagnetic 
+Fig. 5  Construction of the compact single-beam EPAM enabled by the PGM and the sensitivity test for the 
+minimum detectable magnetic field. a The configuration of the compact single-beam PGM-EPAM system, 
+where BE stands for beam expander, P for polarizer, QWP for quarter-wave plate, PD for photodetector, TIA for 
+trans-impedance amplifier and LIA for lock-in amplifier. b The magnetic resonance signals (R—modulus, X—
+in-phase and Y—quadrature) under an external magnetic field of approximately 10,000 nT with 20° ellipticity 
+incident beam. c The sensitivity test and comparison between the compact single-beam PGM-EPAM and 
+the conventional ODB-AM. The noise spectrum density indicates that the PGM-EPAM achieves an ultra-high 
+sensitivity of 2.67 pT/Hz1/2 at 10 Hz under a magnetic field of approximately 10,000 nT, which represents a 
+45% improvement over the constructed ODB-AM (4.82 pT/Hz1/2 at 10 Hz) under the same testing conditions 
+and instruments
+Page 12 of 15
+Zhang et al. PhotoniX            (2025) 6:29 
+environments. Figure 5b presents the magnetic resonance signals (R—modulus, X—in-
+phase and Y—quadrature) under an external magnetic field of approximately 10,000 nT 
+with 20° ellipticity incident beam (see comparative tests of varying ellipticity conditions 
+in Fig. S10 and Supplementary Note 14). The in-phase resonance signal exhibits peak 
+response near 70 kHz, consistent with the theoretically predicted Larmor precession 
+frequency derived from Eq. (1). These results successfully validated the operational fea-
+sibility of the PGM-based compact single-beam EPAM under geomagnetic conditions. 
+The sensitivity of the PGM-EPAM was tested to characterize its minimum detectable 
+magnetic field, achieving an ultra-high sensitivity of 2.67 pT/Hz1/2 at 10 Hz under a 
+magnetic field of approximately 10,000 nT. This represents a 45% improvement over the 
+constructed orthogonal dual-beam atomic magnetometer (ODB-AM) (4.82 pT/Hz1/2 
+at 10 Hz), with the noise spectrum density detailed in Fig. 5c. The advancement in the 
+magnetic sensitivity threshold of the AM primarily stems from two contributing factors: 
+firstly, the influence of atomic spin polarization in alkali-metal ensembles on the polari-
+zation state of probe light fundamentally stems from the magnetic-sensitive circular 
+birefringence effect, where the PGM-based chiral detection operates directly in the cir-
+cular polarization basis which achieving the high-precision optical rotation detection—
+suppressing common-mode noise while effectively enhancing the signal to noise ratio; 
+secondly, the novel PGM-EPAM architecture intrinsically reduces system complex-
+ity relative to conventional dual-beam configurations while fundamentally suppressing 
+introduced device noise, thereby enabling high-sensitivity measurements of ultra-weak 
+magnetic fields. Compared with conventional optical elements, the designed PGM dem-
+onstrates significant advantages in terms of compatibility with the fabrication process of 
+chip-based AMs and the capability to achieve highly customized designs. This advance-
+ment provides a solid foundation for the development of next-generation chip-based 
+AMs with enhanced performance, miniaturization and reliability. The proposed method 
+not only offers a novel perspective for the development of quantum sensors represented 
+by AMs, but also drives the widespread application of metasurfaces in the field of quan-
+tum precision measurement.
+Conclusions
+In conclusion, we have developed a novel high-precision atomic spin chirality detec-
+tion scheme utilizing a chiral beam-splitting PGM based on meta-optics. Building 
+upon this foundation, we designed and experimentally demonstrated a compact sin-
+gle-beam PGM-EPAM. The chiral beam-splitting metasurface achieves 93.5% cross-
+polarization transmittance through periodic structural arrangements with rotated 
+nanorods, generating PB phase gradients. This design enables on-demand varia-
+tion of beam-splitting angles. Compared to the conventional orthogonal dual-beam 
+configuration for detection, the PGM demonstrates superior capability in precisely 
+separating RCP and LCP components of the incident light, thereby enabling accurate 
+measurements of alkali-metal ensemble precessing spin polarization vectors while 
+achieving compactness and chip-level integrability. Ultimately, the novel single-beam 
+PGM-EPAM achieves an ultra-high sensitivity of 2.67 pT/Hz1/2 at 10 Hz under near-
+geomagnetic conditions (~ 10,000 nT), surpassing the conventional ODB-AM (4.82 
+pT/Hz1/2 at 10 Hz) with significantly simplified architecture. This work successfully 
+Page 13 of 15
+Zhang et al. PhotoniX            (2025) 6:29 
+	
+harnesses the flexible phase manipulation capability of metasurfaces for applica-
+tions in quantum precision measurement, enabling compact high-precision quantum 
+sensors with enhanced sensitivity. This not only provides a novel development per-
+spective for emerging quantum sensors to achieve functionalities unattainable with 
+conventional optical components, but also expands the application domain of meta-
+optics, driving the utilization of metasurfaces in quantum precision measurement.
+Abbreviations
+AM	
+Atomic magnetometer
+PGM	
+Phase-gradient metasurface
+ODB	
+Orthogonal dual-beam
+EP	
+Elliptically polarized
+LP	
+Linearly polarized
+RCP	
+Right circularly polarized
+LCP	
+Left circularly polarized
+RF	
+Radio-frequency
+α −Si  	
+Amorphous silicon
+PB	
+Pancharatnam-Berry
+SEM	
+Scanning electron microscopy
+EBL	
+Electron-beam lithography
+FDTD	
+Finite-difference time-domain
+P	
+Polarizer
+QWP	
+Quarter-wave plate
+HWP	
+Half-wave plate
+BE	
+Beam expander
+PD	
+Photodetector
+CBP	
+Camera beam profiler
+ABP	
+Amplified balanced photodetectors
+LIA	
+Lock-in amplifier
+TIA	
+Trans-impedance amplifier
+Supplementary Information
+The online version contains supplementary material available at https://​doi.​org/​10.​1186/​s43074-​025-​00189-0.
+Supplementary Material 1.
+Acknowledgements
+Not applicable.
+Authors’ contributions
+J. Zhang and S. Sun are equally contributed to this work.
+Funding
+This work was supported by the Zhejiang Provincial Science and Technology Plan (“Jianbing and Lingyan”) project (Grant 
+No. 2024C01099), Beijing Natural Science Foundation-Non-Consensus Innovation Project (Grant No. F251046), National 
+Natural Science Fund for Excellent Young Scientists Fund Program (Grant No. KZ37124001), and the National Natural Sci-
+ence Foundation of China (Grant No. 42388101).
+Data availability
+The datasets used and/or analyzed during the current study are available from the corresponding author on reasonable 
+request.
+Declarations
+Ethics approval and consent to participate
+Not applicable.
+Consent for publication
+All authors agreed to publish this paper.
+Competing interests
+The authors declare that they have no competing interests.
+Received: 15 April 2025   Revised: 1 August 2025   Accepted: 18 August 2025
+Page 14 of 15
+Zhang et al. PhotoniX            (2025) 6:29 
+References
+	1.	
+Yu CJ, von Kugelgen S, Laorenza DW, Freedman DE. A molecular approach to quantum sensing. ACS Cent Sci. 
+2021;7(5):712–23.
+	2.	
+Xu Y, Su X, Chai Z, Li J. Metasurfaces toward optical manipulation technologies for quantum precision measure-
+ment. Laser Photon Rev. 2024;18(3):2300355.
+	3.	
+Pirandola S, Bardhan BR, Gehring T, Weedbrook C, Lloyd S. Advances in photonic quantum sensing. Nat Photon. 
+2018;12(12):724–33.
+	4.	
+Koch F, Budich JC. Quantum non-hermitian topological sensors. Phys Rev Res. 2022;4(1):013113.
+	5.	
+Budker D, Romalis M. Optical magnetometry. Nat Phys. 2007;3(4):227–34.
+	6.	
+Allred JC, Lyman RN, Kornack TW, Romalis MV. High-sensitivity atomic magnetometer unaffected by spin-exchange 
+relaxation. Phys Rev Lett. 2002;89(13):1308011–4.
+	7.	
+Meng X, Zhang Y, Zhang X, Jin S, Wang T, Jiang L, et al. Machine learning assisted vector atomic magnetometry. Nat 
+Commun. 2023;14(1):6105.
+	8.	
+Qin Y, Shao Z, Hong T, Wang Y, Jiang M, Peng X. New classes of magnetic noise self-compensation effects in atomic 
+comagnetometer. Phys Rev Lett. 2024;133(2):023202.
+	9.	
+Bennett JS, Vyhnalek BE, Greenall H, Bridge EM, Gotardo F, Forstner S, et al. Precision magnetometers for aerospace 
+applications: a review. Sensors. 2021;21(16):5568.
+	10.	 Li J, Quan W, Zhou B, Wang Z, Lu J, Hu Z, et al. SERF atomic magnetometer–recent advances and applications: a 
+review. IEEE Sens J. 2018;18(20):8198–207.
+	11.	 Limes ME, Foley EL, Kornack TW, Caliga S, McBride S, Braun A, et al. Portable magnetometry for detection of biomag-
+netism in ambient environments. Phys Rev Appl. 2020;14(1):011002.
+	12.	 Ruan Y, He X, Ruan L, Liu F, Zhang Z, Weng J, et al. Drug monitoring by optically pumped atomic magnetometer. 
+IEEE Photon J. 2022;14(4):1–5.
+	13.	 Zhao B, Li L, Zhang Y, Tang J, Liu Y, Zhai Y. Optically pumped magnetometers recent advances and applications in 
+biomagnetism: a review. IEEE Sens J. 2023;23(17):18949–62.
+	14.	 Lu Y, Zhao T, Zhu W, Liu L, Zhuang X, Fang G, et al. Recent progress of atomic magnetometers for geomagnetic 
+applications. Sensors-basel. 2023;23(11):5318.
+	15.	 Zhu R, Zhang Y, Du P, Xuan Y, Yang F, Zhou Y, et al. A compact optically pumped potassium atomic magnetometer 
+with high sensitivity under geomagnetic field intensity. Measurement. 2025;250:117099.
+	16.	 Zhang J, Wang Y, Wang C, Zhou Z, Li W. 4He optically pumped magnetometer with RF field modulation and light 
+stabilization in deep well for earthquake monitoring. IEEE Trans Instrum Meas. 2022;71:1–10.
+	17.	 Fabricant A, Novikova I, Bison G. How to build a magnetometer with thermal atomic vapor: a tutorial. New J Phys. 
+2023;25(2):025001.
+	18.	 Xu K, Ren X, Xiang Y, Zhang M, Zhao X, Ma K, et al. Multi-parameter optimization of Rubidium laser optically 
+pumped magnetometers with geomagnetic field intensity. Sensors-basel. 2023;23(21):8919.
+	19.	 Su S, Zhang G, Bi X, He X, Zheng W, Lin Q. Elliptically polarized laser-pumped Mx magnetometer towards applica-
+tions at room temperature. Opt Express. 2019;27(23):33027–39.
+	20.	 Xiao W, Liu X, Wu T, Peng X, Guo H. Radio-frequency magnetometry based on parametric resonances. Phys Rev Lett. 
+2024;133(9):093201.
+	21.	 Bai D, Zhou Y, Sun Y, Yang H, Wang Y. Efficient measurement of free precession frequency in Bell-Bloom atomic 
+magnetometers. IEEE T Instrum Meas. 2024;73:1–1.
+	22.	 Fu Y, Fan W, Ruan J, Liu Y, Lu Z, Quan W. Effects of probe laser intensity on co-magnetometer operated in spin-
+exchange relaxation-free regime. IEEE Trans Instrum Meas. 2022;71:1–7.
+	23.	 Bai D, Cheng L, Zhou Y, Yang H, Wang Y. Free precession Bell-Bloom atomic magnetometer: a new-type high-sensi-
+tivity magnetic sensor for geomagnetic background. IEEE Trans Instrum Meas. 2025;74:1–10.
+	24.	 Li S, Liu J, Jin M, Tetteh Akiti K, Dai P, Xu Z, et al. A kilohertz bandwidth and sensitive scalar atomic magnetometer 
+using an optical multipass cell. Measurement. 2022;190:110704.
+	25.	 Ding Y, Xiao W, Zhao Y, Wu T, Peng X, Guo H. Dual-species all-optical magnetometer based on a Cs-K hybrid vapor 
+cell. Phys Rev Appl. 2023;19(3):034066.
+	26.	 Gerginov V, Pomponio M, Knappe S. Scalar magnetometry below 100 fT/Hz 1/2 in a microfabricated cell. IEEE Sens J. 
+2020;20(21):12684–90.
+	27.	 Zhang G, Zeng H, Tan G, Lin Q. An integrated high-sensitivity VCSEL-based spin-exchange relaxation-free mag-
+netometer with optical rotation detection. IEEE Sens J. 2022;22(8):7700–8.
+	28.	 Schwindt PDD, Lindseth B, Knappe S, Shah V, Kitching J, Liew LA. Chip-scale atomic magnetometer with improved 
+sensitivity by use of the Mx technique. Appl Phys Lett. 2007;90(8):081102.
+	29.	 Sebbag Y, Naiman A, Talker E, Barash Y, Levy U. Chip-scale integration of nanophotonic-atomic magnetic sensors. 
+ACS Photonics. 2021;8(1):142–6.
+	30.	 Hu Y, Li L, Wang Y, Meng M, Jin L, Luo X, et al. Trichromatic and tripolarization-channel holography with noninter-
+leaved dielectric metasurface. Nano Lett. 2020;20(2):994–1002.
+	31.	 Brongersma ML, Pala RA, Altug H, Capasso F, Chen WT, Majumdar A, et al. The second optical metasurface revolu-
+tion: moving from science to technology. Nat Rev Electr Eng. 2025;2(2):125–43.
+	32.	 Yu N, Genevet P, Kats MA, Aieta F, Tetienne JP, Capasso F, et al. Light propagation with phase discontinuities: general-
+ized laws of reflection and refraction. Science. 2011;334(6054):333–7.
+	33.	 Sun S, Li J, Li X, Feng Y, Chen L. Ferrofluid-assisted dynamic metasurface 3D holography endowed with rapid, linear, 
+and high-contrast color modulation. Laser Photon Rev. 2025. https://​doi.​org/​10.​1002/​lpor.​20240​1417.
+	34.	 Chen HT, Taylor AJ, Yu N. A review of metasurfaces: physics and applications. Rep Prog Phys. 2016;79(7):076401.
+	35.	 Sun S, Chen L, Jing X, Shi S. Oblique incidence achromatic stealth metasurface based on all-dielectric. Eur Phys J D. 
+2023;77(6):111.
+	36.	 Ren H, Fang X, Jang J, Bürger J, Rho J, Maier SA. Complex-amplitude metasurface-based orbital angular momentum 
+holography in momentum space. Nat Nanotechnol. 2020;15(11):948–55.
+Page 15 of 15
+Zhang et al. PhotoniX            (2025) 6:29 
+	
+	37.	 Sun S, Li X, Zhang J, Chen L, Li J. High-fidelity metasurface holography illuminated by an ultra-uniform flat-top beam 
+generated through active wavefront shaping. Opt Lett. 2025;50(2):467–70.
+	38.	 Balthasar Mueller JP, Rubin NA, Devlin RC, Groever B, Capasso F. Metasurface polarization optics: independent phase 
+control of arbitrary orthogonal states of polarization. Phys Rev Lett. 2017;118(11):113901.
+	39.	 Sun S, Li J, Li X, Zhao X, Li K, Chen L. Dynamic 3D metasurface holography via cascaded polymer dispersed liquid 
+crystal. Microsyst Nanoeng. 2024;10(1):1–11.
+	40.	 Mu X, Qin H, Zhao W, Han S, Liu Z, Shi Y, et al. Chirality-free full decoupling of Jones matrix phase-channels with a 
+planar minimalist metasurface. Nano Lett. 2025;25(4):1322–8.
+	41.	 Sun S, Li J, Li X, Huang X, Zhang Y, Chen L. High-efficiency, broadband, and low-crosstalk 3D holography by multi-
+layer holographic-lens integrated metasurface. APL Photonics. 2024;9(8):086102.
+	42.	 Wang S, Deng ZL, Wang Y, Zhou Q, Wang X, Cao Y, et al. Arbitrary polarization conversion dichroism metasurfaces for 
+all-in-one full Poincaré sphere polarizers. Light Sci Appl. 2021;10(1):24.
+	43.	 Li S, Chen C, Wang G, Ge S, Zhao J, Ming X, et al. Metasurface polarization optics: phase manipulation for arbitrary 
+polarization conversion condition. Phys Rev Lett. 2025;134(2):023803.
+	44.	 Yin Y, Jiang Q, Wang H, Huang L. Color holographic display based on complex-amplitude metasurface. Laser Photon 
+Rev. 2025;19(1):2400884.
+	45.	 Yang Z, Huang PS, Lin YT, Qin H, Chen J, Han S, et al. Asymmetric full-color vectorial meta-holograms empowered by 
+pairs of exceptional points. Nano Lett. 2024;24(3):844–51.
+	46.	 Devlin RC, Ambrosio A, Rubin NA, Mueller JPB, Capasso F. Arbitrary spin-to–orbital angular momentum conversion 
+of light. Science. 2017;358(6365):896–901.
+	47.	 Jang J, Moon SW, Kim J, Mun J, Maier SA, Ren H, et al. Wavelength-multiplexed orbital angular momentum meta-
+holography. PhotoniX. 2024;5(1):27.
+	48.	 Yang X, Mukherjee P, Kim M, Mei H, Fang C, Choi S, et al. Atomic magnetometry using a metasurface polarizing 
+beamsplitter in silicon-on-sapphire. ACS Photonics. 2024;11(9):3644–51.
+	49.	 Wang Z, Li T, Soman A, Mao D, Kananen T, Gu T. On-chip wavefront shaping with dielectric metasurface. Nat Com-
+mun. 2019;10(1):3547.
+	50.	 Solntsev AS, Agarwal GS, Kivshar YS. Metasurfaces for quantum photonics. Nat Photonics. 2021;15(5):327–36.
+	51.	 Zhu L, Liu X, Sain B, Wang M, Schlickriede C, Tang Y, et al. A dielectric metasurface optical chip for the generation of 
+cold atoms. Sci Adv. 2020;6(31):eabb6667.
+	52.	 Huang X, Yuan W, Holman A, Kwon M, Masson SJ, Gutierrez-Jauregui R, et al. Metasurface holographic optical traps 
+for ultracold atoms. Prog Quantum Electron. 2023;89:100470.
+	53.	 Li J, Sun S, Li X, Feng Y, Zhang Y, Huang X, et al. High-quality atom-manipulation by Pancharatnam-Berry metasur-
+face for high-sensitivity miniaturized optically pumped magnetometers. ACS Photonics. 2025;12(1):348–56.
+	54.	 Liang Z, Long T, Liu L, Hu J, Zhou P, Hu G, et al. Space-variant polarization distribution mitigates AC-Stark shifts in a 
+SERF atomic magnetometer. ACS Photonics. 2025;12(5):2522–9.
+	55.	 Georgi P, Massaro M, Luo KH, Sain B, Montaut N, Herrmann H, et al. Metasurface interferometry toward quantum 
+sensors. Light Sci Appl. 2019;8(1):70.
+	56.	 Lee J, Kim J, Shim S, Yang Y, Choi J, Rho J, et al. Real-time observation of the spin Hall effect of light using metasur-
+face-enabled single-shot weak measurements. Nat Commun. 2025;16(1):2699.
+	57.	 Zhou J, Liu S, Qian H, Li Y, Luo H, Wen S, et al. Metasurface enabled quantum edge detection. Sci Adv. 
+2020;6(51):eabc4385.
+	58.	 Wang M, Chen L, Choi DY, Huang S, Wang Q, Tu C, et al. Characterization of orbital angular momentum quantum 
+states empowered by metasurfaces. Nano Lett. 2023;23(9):3921–8.
+	59.	 Wang K, Titchener JG, Kruk SS, Xu L, Chung HP, Parry M, et al. Quantum metasurface for multiphoton interference 
+and state reconstruction. Science. 2018;361(6407):1104–8.
+	60.	 Hu J, Liang Z, Zhou P, Liu L, Hu G, Ye M. Chip-scale single-beam atomic magnetometer enabled by spin-selective 
+interference meta-optics. ACS Photon. 2025;12(1):282–92.
+	61.	 Li J, Zheng J, Pan S, Li K, Yu H, Zheng W. Metasurface-based optical system for miniaturization of atomic magnetom-
+eters. Opt Express. 2024;32(12):20538–50.
+	62.	 Hu J, Liang Z, Zhou P, Liu L, Hu G, Ye M. Integrated optical probing scheme enabled by localized-interference metas-
+urface for chip-scale atomic magnetometer. Nanophotonics. 2024;13(23):4231–42.
+Publisher’s Note
+Springer Nature remains neutral with regard to jurisdictional claims in published maps and institutional affiliations.

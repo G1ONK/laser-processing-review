@@ -1,0 +1,1358 @@
+Research article
+Interface weakening mechanism for femtosecond laser slicing of 
+semi-insulating 4H-SiC wafers
+Bo Li, Haonan Yan, Yunsong Lian, Yangyang Long, Weisong Ling, Baocai Zhang *, Wei Zhou *
+School of Intelligent Manufacturing (Pen-Tung Sah Institute of Micro-Nano Science and Technology), Xiamen University, Xiamen 361100, China
+ARTICLE INFO
+Keywords:
+Femtosecond laser slicing
+4H-SiC
+Interface weakening
+Ultrafast timescale modeling
+ABSTRACT
+With the ongoing advancement in power electronics and radio-frequency systems toward higher power density, 
+elevated operating frequencies, and increased integration density, there is a corresponding and growing demand 
+for thinner substrates. Single-crystal 4H‑SiC, owing to its outstanding thermal conductivity and superior electrical characteristics, has emerged as a critical substrate material for next‑generation high‑performance devices. 
+Nevertheless, conventional mechanical wafer‑slicing techniques are constrained by substantial kerf loss, 
+sub‑surface damage, and the need for extensive post‑thinning processing. Femtosecond‑laser‑induced internal 
+modification has arisen as a highly promising non‑contact alternative, enabling precise and high‑quality wafer 
+separation with minimal thermal impact via the induction of the weak bonding interface. However, the insufficient understanding of the formation and failure mechanisms of such interfaces has hindered further improvements in separation quality. This study reveals that two distinct failure paths within the laser-induced 
+weakened interface dictate the final surface morphology. The difference in surface quality originates from two 
+competing failure modes: debonding along the amorphous-crystalline interface and separation within the 
+modified zone. To clarify the underlying interfacial weakening mechanism, a theoretical model based on temporal scale separation was established, elucidating the ultrafast photon energy transfer process responsible for 
+interface degradation. Furthermore, microstructural characterization identified the dominant factors governing 
+each failure path: interface separation initiated by atomic disorder at the amorphous-crystalline boundary, stress 
+concentration induced by nanograting structures, and micro-crack propagation. These insights provide a theoretical foundation for high-quality laser slicing of 4H-SiC.
+1. Introduction
+With the advancement of power electronics and radio-frequency 
+systems toward higher power density, higher operating frequency, and 
+three-dimensional heterogeneous integration, thermal flux and management complexity at the chip level are approaching critical limits [1, 
+2]. In this context, single-crystal 4H-SiC, which exhibits both ultrahigh 
+thermal conductivity and outstanding electrical properties, has emerged 
+as a key substrate material for next-generation high performance devices 
+[3]. To meet the stringent demands of shortened interconnects, 
+controlled thermal stress, and improved heat dissipation in 3D packaging, the use of thin substrates has become an essential technological 
+pathway [4]. However, this requirement presents a fundamental conflict 
+with the inherent limitations of conventional mechanical slicing techniques. Mechanical slicing methods, represented by diamond wire 
+sawing, are ill-suited for producing thin substrates directly; they 
+necessitate stringent grinding and polishing steps for thinning [5] and 
+inevitably introduce mechanical damage and residual stress [6,7]. 
+Moreover, kerf losses exceeding 250 μm [8] lead to significant material 
+cost inefficiencies.
+Laser technology has been widely employed for fabricating threedimensional microstructures based on transparent materials, owing to 
+its non-contact nature, high precision, and customizability [9]. 
+Laser-induced internal modification technology for transparent materials offers a promising non-contact solution to wafers slicing [10,11]. In 
+this method, pulsed laser irradiation is used to induce a controllable 
+“weak bonding interface” inside the wafer, significantly reducing the 
+bonding strength between the two wafers. Subsequently, effective separation of the two wafers can be achieved by applying external forces or 
+fields, such as mechanical stretching [12], ultrasonic assistance [13], 
+polymer cooling [14], or electrochemical assistance [15]. Throughout 
+this process, the laser pulse width serves as a critical physical parameter 
+* Corresponding authors.
+E-mail addresses: zhangbaocai@xmu.edu.cn (B. Zhang), weizhou@xmu.edu.cn (W. Zhou). 
+Contents lists available at ScienceDirect
+Journal of Materials Processing Tech.
+journal homepage: www.elsevier.com/locate/jmatprotec
+https://doi.org/10.1016/j.jmatprotec.2026.119482
+Received 28 July 2026; Received in revised form 13 August 2026; Accepted 14 August 2026 
+Journal of Materials Processing Tech. 356 (2026) 119482
+Available online 15 August 2026
+0924-0136/© 2026 Published by Elsevier B.V.that determines the differences in energy deposition and material 
+response mechanisms [16]. Ultra-short pulsed lasers, such as picosecond 
+and femtosecond lasers, can generate extremely high peak power densities, which enable the formation of spatially confined plasma channels 
+within a medium through the “laser filamentation” effect [17]. It has 
+been reported that the plasma density inside solid media filaments is at 
+least three orders of magnitude higher than that in air [18]. Such 
+exceptionally high plasma density can induce structural modifications in 
+the crystal lattice and generate accompanying stress waves, thereby 
+creating a weak bonding interface composed of alternating modified 
+structures and micro-cracks. This provides a feasible route for achieving 
+wafer slicing through athermal or near-athermal processes. In contrast, 
+the energy deposition process of nanosecond pulsed lasers is accompanied by significant thermal diffusion, where the heat diffusion length is 
+comparable in magnitude to the focal volume. This often leads to a 
+pronounced heat-affected zone and uncontrolled crack propagation 
+[19]. Therefore, the use of ultra-short pulsed lasers is the preferred 
+method for achieving near-athermal wafer slicing.
+The coupled response of ultrafast laser-induced phase transformation 
+within the internal modified zone and subsequent transverse crack 
+propagation jointly determines the quality of the weak bonding interface and the resulting separation surface. Zhou et al. [20] have 
+demonstrated that the effect of picosecond lasers depends more significantly on heat accumulation and avalanche ionization, which tend to 
+produce larger modification zones and are thus not conducive to 
+reducing material loss. In contrast, studies by Wang et al. [21] pointed 
+out that femtosecond lasers primarily rely on mechanisms such as 
+multiphoton ionization and internal phase explosion to generate nanoscale voids and micro-cracks, which enable the formation of finer 
+modified structures and achieve high-quality delaminated surfaces [22]. 
+However, studies on femtosecond laser slicing of 4H-SiC remain scarce. 
+Kim et al. [8,23] reported femtosecond slicing of 4H-SiC by using a 
+dual-pulse burst and achieve stable thin-layer modified interface. but 
+their study focused on process parameters and modification 
+morphology, and did not address the root causes of interface weakening. 
+Chen et al. [24] investigated crack morphologies in femtosecond laser 
+burst-mode slicing of n-type 4H-SiC, but did not correlate the crack 
+propagation with the modification process, lacking the interface weakening mechanism.
+Parallel to experimental efforts, theoretical modeling has also been 
+employed to elucidate the physical processes of laser-induced modification inside the medium, aiming to gain a deeper understanding of the 
+formation of weak bonding interfaces. Kiyota et al. [25] developed a 
+numerical model for the internal modification of monocrystalline silicon 
+by nanosecond laser pulses; however, it is not applicable to the ultrafast 
+photon energy transfer process of femtosecond lasers. Wang et al. [21]
+established a numerical framework incorporating the two-temperature 
+equation and carrier dynamics to assist in understanding the femtosecond laser-induced modification mechanisms inside 4H-SiC; however, 
+it did not account for the thermomechanical response. Qing et al. [26]
+revealed the energy-dependent phase transformation and crack propagation during nanosecond laser internal modification of 4H-SiC using 
+molecular dynamics (MD) simulations. However, the nanosecond laser 
+energy is deposited as thermal loading, whereas femtosecond pulses 
+require consideration of ultrafast non-equilibrium energy exchange 
+through electron-phonon coupling. Given the ultrafast temporal scale 
+separation in femtosecond laser internal modification of SiC, no numerical model spanning femtosecond to sub-nanosecond timescales has 
+yet been reported that simultaneously describes the ultrafast photon 
+energy deposition in the internal modified region and the resulting 
+thermomechanical response.
+In summary, previous studies have correlated femtosecond laser 
+parameters with the bonding strength of the modified interface and the 
+separation quality, but the ultrafast photon energy input of femtosecond 
+laser makes the internal modification process highly complex, involving 
+various nonlinear physical processes such as multiphoton ionization, 
+avalanche ionization, non-thermal ablation, and thermal ablation. The 
+fundamental mechanisms governing the phase transformation and crack 
+propagation within the interface remain poorly understood. This 
+knowledge gap currently hinders the effective optimization of the 
+femtosecond laser slicing process.
+To address this gap, this study engineered a weak bonding interface 
+inside a semi-insulating 4H-SiC wafer through precise modulation of key 
+laser parameters, enabling reliable wafer slicing. A theoretical model 
+based on temporal scale separation was constructed to unravel the underlying physical mechanism of interface weakening, revealing the ultrafast photon-energy transfer process responsible for the reduction in 
+bonding strength. The research further identified the coexistence of two 
+competitive failure paths within the femtosecond laser-induced weak 
+interface, which directly govern the morphological quality of the separated surfaces. By employing multi-scale microstructural characterization, the dominant weakening mechanism corresponding to each failure 
+path was elucidated. These findings provide essential theoretical foundations and practical guidance for achieving high-quality laser slicing of 
+4H-SiC wafers.
+Fig. 1. Experimental setups: (a) Femtosecond laser system; (b) Internal modification experiment; (c) Chip slicing experiment.
+B. Li et al. Journal of Materials Processing Tech. 356 (2026) 119482
+22. Methods
+2.1. Internal modification and slicing experiments of chips
+4-inch semi-insulating 4H-SiC wafer (JM Wafer, China) with a 
+thickness of 500 ± 25 µm was diced into 10 × 10 mm2 chips. Prior to the 
+experiment, the chips were ultrasonically cleaned to avoid the influence 
+of surface impurities on laser focusing. The chip was then vacuumadsorbed onto an XY motion stage and processed using a femtosecond 
+laser experimental platform. As shown in Fig. 1a, processing was conducted using a femtosecond laser system (Altechna R&D). The laser 
+source (Pharos PH2) operated at λ = 1030 nm wavelength in TEM00 
+mode, with a Gaussian spatial intensity profile, beam quality factor M2 
+< 1.2, and pulse width of 190 fs. Pulse energy was adjusted with the 
+motorized attenuator. The laser beam, with linear polarization oriented 
+parallel to the scanning direction, was focused inside the chips using a 
+50 × objective lens (Mitutoyo, NA 0.65), resulting in a beam waist radius 
+(ω0) of 0.97 µm in air. As shown in Fig. 1b and Fig. 1c, internal modification and chip slicing experiments were conducted. To investigate the 
+influence of pulse energy (Eₚ), objective displacement (Zₒₗ), effective 
+pulse number (Nₑₚ), and scan count (Nₛ) on modification, a controlledvariable approach was used for internal modification. For chip slicing, 
+125 scan lines at 80 µm intervals were written along the [11–20] direction to cover the 10 × 10 mm2 chip area with a modified interface. 
+Detailed parameters are provided in Table 1. For all experiments, the 
+laser was incident from the Si-face along the [0001] direction and 
+focused at the geometric focal depth, with scanning subsequently performed parallel to the [1− 100] direction to create the modified 
+interfaces.
+2.2. Laser geometric focal depth
+When a femtosecond laser is focused inside a transparent medium, 
+the difference in refractive indices between air and the sample introduces a geometric focal shift. As shown in Fig. 2, as the laser beam 
+passes from air (refractive index nair = 1) through the objective lens and 
+into 4H-SiC (linear refractive index nSiC = 2.5839 [27] at λ=1030 nm), 
+refraction occurs at the air-SiC interface. The focusing half-angle 
+consequently changes from θair in air to θSiC within the medium. According to Snell’s law and the definition of numerical aperture (NA), 
+these two angles are respectively expressed by the following equations: 
+θair = arcsin(NA
+nair)
+θSiC = arcsin(NA
+nSiC)
+(1) 
+Thus, the geometric focal depth in the material, Zgf, and the objective 
+lens displacement, Zol, are related by the following expression: 
+Zgf = Zol
+tan(θair)
+tan(θSiC) (2) 
+2.3. Theoretical simulation of photon energy transfer processes
+The weakened modified interface is formed through laser-induced 
+modification zones and micro-crack initiation. To elucidate the photon 
+energy transfer mechanism behind this interfacial weakening, we performed simulations of the energy deposition and thermomechanical 
+response of single femtosecond pulse in 4H-SiC. This process differs 
+fundamentally from metal processing. In semiconductors with low freeelectron density, effective energy deposition requires optical breakdown 
+to create a strongly absorbing plasma. Under tight focusing, the femtosecond pulse’s peak intensity surpasses the ionization threshold, triggering multiphoton ionization—where electrons gain sufficient energy 
+by absorbing multiple photons simultaneously. The high-energy electrons then collisionally heat the lattice, leading to rapid phase transformation and the formation of modified structures.
+As illustrated in Fig. 3a, the aforementioned physical processes are 
+temporally separated [16]. The absorption of photon energy and the 
+Table 1 
+Experimental Parameters.
+Ep (µJ) Zol (µm) Nep Ns
+Internal modification 
+experiment
+1–16 30, 60, 
+90, 
+120, 150, 
+180
+9.7, 19.4, 28.1, 
+38.8, 48.5, 58.2
+1, 5, 
+10, 20
+Chip slicing experiment 12.5, 14, 
+16
+120 38.8 10
+Fig. 2. Geometric focal shift caused by medium refraction.
+Fig. 3. Photon energy transfer processes: (a) Time-scale separation of physical processes in femtosecond-SiC interactions; (b) Theoretical modeling framework.
+B. Li et al. Journal of Materials Processing Tech. 356 (2026) 119482
+3thermalization of carriers occur on the femtosecond to picosecond 
+timescale, after which the system reaches local thermal equilibrium via 
+energy relaxation between the electron-lattice systems on the picosecond scale. The thermomechanical response occurs on timescales 
+ranging from sub-nanoseconds to microseconds. Considering the temporal separation of physical processes, the theoretical framework for 
+modeling photon energy transfer between single femtosecond pulse and 
+4H-SiC is illustrated in Fig. 3b, to complement the experimental observations. Considering the computational cost, the thermomechanical 
+response in the model is considered up to the sub-nanosecond scale. 
+Based on the optical breakdown model, the intensity distribution served 
+as the input. By coupling the free-electron density rate equation with the 
+two-temperature model, the ultrafast energy deposition and relaxation 
+processes within the focal region were simulated. Taking the attainment 
+of thermal equilibrium between the electron-lattice system as the 
+demarcation point, after which the energy transfer between carriers and 
+the lattice becomes negligible, the two-temperature model is replaced by 
+Fourier cooling, which coupled with linear elasticity to account for the 
+thermomechanical response on the sub-nanosecond timescale.
+2.3.1. Laser intensity distribution based on optical breakdown model
+To model these temporally separated processes, single‑pulse propagation in SiC is simplified as linear geometric focusing. As noted by 
+Wang et al. [28], a single pulse inherently restricts nonlinear effects, 
+making it reasonable to neglect multi‑pulse‑induced nonlinearities such 
+as Kerr self‑focusing and plasma defocusing. Furthermore, our study 
+aims to analyze ultrafast energy deposition responsible for interface 
+weakening using a single‑pulse model, not to predict filamentary intensity distributions. Thus, this simplification is appropriate for the 
+present investigation. However, linear focusing assumes idealized conditions; future work will develop a nonlinear optical propagation model 
+to describe multi-pulse processes.
+In this study, a pulsed laser with a spatio-temporal Gaussian profile is 
+incident from the medium surface at z = 0 through an objective lens 
+with numerical aperture NA, and is focused inside the medium at z = zgf. 
+The temporal intensity profile of the femtosecond laser, I(t), follows a 
+Gaussian distribution [29]: 
+I(t) = Ip
+1
+̅̅̅̅̅
+2π √ σ
+exp(− (t − u)
+2
+2σ2 ) (3) 
+σ = τp
+2 ̅̅̅̅̅̅̅̅̅̅̅̅ 2 ln 2 √ (4) 
+u = τp
+̅̅̅̅̅̅̅̅̅̅̅̅̅̅ ln 100 √
+2 ̅̅̅̅̅̅̅̅̅̅̅̅2 ln 2 √ ≈ 1.29τp (5) 
+Where τp is the pulse width (FWHM) and Ip denotes the peak intensity at 
+a depth z in the medium: 
+Ip = 2Ep(1 − R)
+πω(z)
+2
+τp
+(6) 
+Where Ep denotes the pulse energy, R is the air–medium surface reflectance (expressed using the Fresnel equations), and ω(z) represents the 
+beam radius at a depth z within the medium: 
+R = (n0 − 1)
+2
+(n0 + 1)
+2 (7) 
+ω(z) = ω0
+̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅
+1 + (z − zgf)
+2
+zR2
+√
+(8) 
+Where n0 is the linear refractive index of the medium at the vacuum 
+wavelength, ω0 is the beam waist radius inside the medium after 
+focusing by an objective lens with numerical aperture NA [25], and zR 
+represents the Rayleigh length within the medium: 
+ω0 = λ
+n0π tan(
+sin− 1NA
+n0
+) (9) 
+zR = πω0
+2n0
+λ (10) 
+Where λ is the vacuum wavelength. Considering the spatial propagation 
+dimension Dp of the femtosecond pulse inside the medium: 
+Dp = c
+n0
+τp (11) 
+Where c is the speed of light in vacuum. Since Dp is comparable to the 
+Rayleigh length, the spatial propagation of the pulse along the optical 
+axis within the focal region must be considered [30]. Accordingly, a 
+pulse propagation time term n0(z-zgf)/c is introduced. The intensity of 
+the femtosecond laser, I(z, t), therefore takes the following form: 
+I(z, t) =
+̅̅̅̅̅̅̅̅
+ln 2
+π
+√ 4Ep(1 − R)
+πω(z)
+2
+τp
+exp(− 4 ln 2
+(t − 1.29τp − n0(z− zgf)
+c )
+2
+τp
+2 ) (12) 
+Taking into account the Gaussian distribution of the pulse in the 
+radial direction and the attenuation of intensity along the depth direction described by the Beer-Lambert law, the final expression for the 
+pulse intensity I(r, z, t) (abbreviated as I) based on the optical breakdown model is given by: 
+I(r, z, t) = I(z, t)exp(− 2 r2
+ω(z)
+2)exp(− αz) (13) 
+2.3.2. Photon energy deposition and relaxation
+Following optical breakdown, the generated electrons absorb photon 
+energy and subsequently transfer it to the lattice via electron-phonon 
+coupling. Therefore, this work employs coupled free-electron density 
+rate equations and a two-temperature model to describe the absorption 
+and relaxation of photon energy within the focal region. The irradiation 
+of 4H-SiC by the femtosecond laser induces multiphoton ionization. The 
+energy of a single photon is given by: E = hc/λ, where h is Planck's 
+constant. For the laser wavelength of λ = 1030 nm, the single-photon 
+energy is calculated to be approximately 1.204 eV. Given that the 
+bandgap energy of 4H-SiC crystal is about 3.260 eV, at least three 
+photons are required to excite an electron from the valence band to the 
+conduction band. Consequently, a free-electron rate equation considering three-photon ionization is applied to represent the evolution of 
+electron density in the focal region: 
+∂Ne
+∂t = ∇(D0∇Ne) + Termexcitation − Termcomposite (14) 
+Termexcitation =
+(
+α1 + α2I
+2 + α3I
+2
+3
+) I
+ℏω + δNe (15) 
+Termcomposite = − γNe
+3 (16) 
+Here, ∇ denotes the gradient operator; Ne is the electron density; D0 
+is the ambipolar diffusion coefficient; α1, α2 and α3 represent the one-, 
+two-, and three-photon absorption coefficients, respectively; δ stands for 
+the impact ionization coefficient; γ is the Auger recombination coefficient; ℏ is the reduced Planck constant; and ω is the photon angular 
+frequency.
+A two-temperature model coupled with the free-electron rate equations is employed to describe the energy deposition and relaxation 
+processes involving the electron and lattice systems: 
+Ce
+∂Te
+∂t = ∇(κe∇Te)− G(Te − Tl) + S(r, z, t) (17) 
+B. Li et al. Journal of Materials Processing Tech. 356 (2026) 119482
+4Cl
+∂Tl
+∂t = ∇(κl∇Tl) + G(Te − Tl) (18) 
+S(r, z, t) = (α1 + α2I + α3I
+2 + θNe)I − (Eg + 3KBTe)
+∂Ne
+∂t − Ne
+∂Eg
+∂t (19) 
+Where C is the heat capacity, κ the thermal conductivity, and G the 
+electron-phonon coupling coefficient; T denotes the temperature, with 
+subscripts e and l representing the electron and lattice systems, respectively; S(r, z, t) is the volumetric source term; Eg is the material bandgap; 
+and KB is the Boltzmann constant.
+2.3.3. Heat transfer and mechanical response
+The electron-phonon coupling time constant in 4H-SiC is on the 
+order of sub-picoseconds, confining the femtosecond pulse’s energy 
+deposition and relaxation dynamics to the several picosecond scale. 
+After irradiation, electron and lattice temperatures equilibrate within a 
+few picoseconds [29]. In this work, the thermal equilibrium demarcation point ts is taken as 4 ps to balance computational efficiency and 
+accuracy. The energy sensitivity analysis of the thermal equilibration 
+time (see Fig. S1) confirms that the thermal equilibration time of the 
+lattice is not significantly affected within the energy input. The lattice 
+temperature reaches equilibrium within 3.5 ps in all cases, ts = 4 ps 
+ensuring the robustness of the input conditions for the subsequent 
+thermomechanical stress field calculation. Thermomechanical responses 
+occur over nanosecond timescales. Therefore, once thermal equilibrium 
+is established, the subsequent cooling process is described by the Fourier 
+heat conduction equation: 
+ρC ∂T
+∂t = ∇(κ∇T) (20) 
+Where C, ρ, and k denote the temperature-dependent specific heat 
+capacity, density, and thermal conductivity, respectively. The initial 
+condition for Fourier heat conduction is given by: T(r, z)|t=4ps = Te(r, 
+z)|t=4ps.
+During the Fourier cooling stage, constrained thermal expansion 
+caused by the evolving temperature field generates thermoelastic stress. 
+To simplify the model, stress waves induced by plasma during this stage 
+are neglected, and the initial stress field is set to zero. Although 4H-SiC is 
+mechanically anisotropic, it is treated as an isotropic material here. 
+Under these assumptions, the stress field within the medium satisfies the 
+momentum conservation equation, which under the quasi‑static 
+assumption takes the following differential form: 
+∇⋅σ = 0 (21) 
+In the above equation, body forces are neglected, and only thermal 
+and phase-transformation-induced stresses are considered. The Cauchy 
+stress tensor, σ, which depends solely on the elastic strain εe, is given by 
+the generalized Hooke’s law: 
+σ = C(E, ν) : (εe − ε∗) (22) 
+Where C(E, ν) is the fourth-order elastic stiffness tensor. For the assumed 
+isotropic 4H-SiC material, it is fully determined by the Young’s modulus 
+E and Poisson’s ratio ν. ε* is the inelastic eigenstrain due to thermal 
+expansion and phase-transformation volume change: 
+ε∗ = εth + εpt (23) 
+Where εpt is the phase-transformation strain due to density changes 
+during rapid melting and solidification; εth denotes the thermal strain 
+induced by temperature variations, which for an isotropic medium can 
+be expressed as: 
+εth = α(T)(T − Tref)I (24) 
+Fig. 4. Temperature-dependent parameters of 4H-SiC used for simulation: (a) Bandgap; (b) Density; (c) Tangential coefficient of thermal expansion; (d) Thermal 
+conductivity; (e) Heat capacity at constant pressure.
+B. Li et al. Journal of Materials Processing Tech. 356 (2026) 119482
+5This work assumes that the inelastic eigenstrain is dominated by 
+thermal strain, i.e., ε* ≈ εth. Here, Tref = 273.15 K is the stress-free 
+reference temperature, I is the identity tensor, and α(T) is the 
+temperature-dependent tangent coefficient of thermal expansion for 4HSiC.
+The theoretical model described above was implemented using the 
+PDE (partial differential equation) interfaces in COMSOL Multiphysics. 
+Relevant geometric model, initial and boundary conditions used in the 
+simulations are provided in the supporting file (see S2). Considering 
+both computational cost and convergence performance, the key model 
+parameters are temperature-dependent [31,32], as shown in Fig. 4, 
+ensuring robust alignment with experimental observations. Remaining 
+parameters are given in Table 2.
+3. Results and discussion
+3.1. Formation of modified structures and microcracks
+The internal modification experiments investigated the regulation 
+effects of key parameters listed in Table 1 on the modified structures and 
+micro‑cracks, with detailed analysis provided in the supporting file (see 
+S3).The size of the modified structure tends to increase with increasing 
+pulse energy (Ep), effective pulse number (Nep), and scan count (Ns), 
+whereas objective displacement (Zol) has no significant effect on the size 
+of the modified structure. Moreover, increasing the scan count (Ns) facilitates the formation of cracks. Overall, the formation of the weak 
+Table 2 
+Material parameters.
+Description Symbol Value Unit
+Free carrier absorption 
+coefficient
+θ 4.5 × 10− 21 [33] m2
+Electronic heat capacity Ce 3 × Ne × KB J/(m3⋅K)
+Lattice heat capacity Cl 1.987 × 106 
++ 354 × Tl 
+− 3.68 × 106 ×Tl
+− 2 
+[34]
+J/(m3
+⋅K)
+Electrical thermal conductivity Ke 27.3 [35] W/(m⋅K)
+Lattice thermal conductivity Kl 61100/(Tl − 115) [34] W/(m⋅K)
+Electronic lattice 
+relaxation time
+τ 400 [32] fs
+Electron-phonon 
+coupling coefficient
+G Ce/τ W/ 
+(m3
+⋅K)
+Ambipolar diffusion coefficient D0 1.8 × 10− 3 [36] m2
+/s
+One-photon absorption 
+coefficient
+α1 50 [37] cm− 1
+Two-photon absorption 
+coefficient
+α2 0.4 × 10− 11 [38] m/W
+Three-photon absorption 
+coefficient
+α3 α2/I [39] m− 3⋅W− 2
+Impact ionization coefficient δ 8 × 106 [40] 1/s
+Auger recombination coefficient γ 7 × 10− 43 [38] m6
+/s
+Young's modulus E 450 GPa
+Poisson’s ratio ν 0.17 —
+Emissivity ε 0.6 —
+Heat transfer coefficient h 5 × 104 W/ 
+(m2
+⋅K)
+Fig. 5. Formation of modified structures and microcracks: (a) The observation perspective reveals filamentary modified structures and transverse microcracks; (b) 
+Morphological characteristics and amorphization of modified structures under gradient pulse energy, Ep; (c) SEM image of step-like cracks caused by gradient scan 
+count, Ns; (d) Mechanism of the minimum energy path for crack propagation.
+B. Li et al. Journal of Materials Processing Tech. 356 (2026) 119482
+6bonding interface relies on the evolution of modified structures and the 
+propagation of micro‑cracks as illustrated in Fig. 5a. Therefore, a specific analysis of its formation characteristics is conducted.
+As illustrated in Fig. 5b, the focusing of femtosecond pulses inside 
+SiC leads to the formation of filamentary modified structures, which are 
+attributed to the dynamic competition between the Kerr‑effect‑induced 
+self‑focusing and the plasma‑induced defocusing [17]. The morphology 
+of the modified structure is sensitive to the pulse energy, Ep. The starting 
+point Ps shifts upward with increasing Ep due to the enhanced self‑focusing. In contrast, the termination point Pt, which is limited by the 
+intensity clamping effect [41], progressively converges toward the 
+geometric focal depth Zgf as Ep rises. Raman analysis was performed on 
+the modified structures to evaluate the material evolution induced by 
+femtosecond laser irradiation. The results confirm that under femtosecond pulse exposure, the crystalline SiC (c-SiC) phase within the 
+modified regions transformed into amorphous SiC (a-SiC), amorphous 
+silicon (a-Si), and amorphous carbon (a-C), which is consistent with 
+previously reported findings [42]. This amorphization significantly degrades the mechanical properties of the crystalline material and consequently weakens the interfacial bonding strength of the modified 
+structures.
+The formation characteristics of micro‑cracks were further analyzed. 
+Fig. 5c presents cross‑sectional SEM images of micro‑cracks obtained 
+under a gradient of scan repetitions (Ns), with the laser incident along 
+the (0001) Si‑face. In the side view, the crack cleavage interface appears 
+as micro‑cracks propagating along the [11‑20] direction. This behavior 
+originates from the hexagonal crystal structure of 4H‑SiC, in which 
+different crystallographic orientations exhibit distinct atomic densities 
+[43]. The (11‑20) a‑plane and (1‑100) m‑plane possess an atomic 
+density of 0.129 atoms/Å2
+, which is lower than that of the (0001) plane 
+(0.212 atoms/Å2
+). The lower interatomic bonding energy along these 
+planes makes them susceptible to fracture, thereby serving as potential 
+Fig. 6. Theoretical simulation of photon energy transfer processes：(a) Internal laser intensity distribution; (b) Schematic diagram of interface weakening mechanism; (c) Femtosecond-nanosecond scale photon energy transfer chain of single-pulse action.
+B. Li et al. Journal of Materials Processing Tech. 356 (2026) 119482
+7cleavage planes. Consequently, when the laser scans along the [1‑100] 
+direction and induces modified structures, the resulting cleavage manifests as micro‑cracks oriented along the [11‑20] direction.
+The gradient in Ns resulted in a corresponding gradient in the height 
+of the modified structures (Hm), as shown in Fig. S2f, leading to the 
+formation of a step‑like cleavage path. The underlying mechanism is 
+illustrated in Fig. 5d. The step‑shaped cracking originates from the 
+anisotropic fracture behavior of the crystal. Under the influence of the 
+graded Hm, cracks tend to propagate along cleavage planes with the 
+lowest energy, while shifting vertically between adjacent cleavage 
+planes, thereby generating the step‑like morphology. If a crack were to 
+propagate along other directions, it would have to traverse different 
+crystallographic planes, which would significantly increase the fracture 
+energy barrier. Therefore, step‑like cracking is the natural outcome of 
+cracks following the weakly bonded planes in 4H‑SiC to achieve 
+extension with minimal energy.
+3.2. Mechanisms of photon energy transfer leading to interface weakening
+To complement experimental observations, this study developed a 
+theoretical model to simulate the ultrafast photon‑energy transfer process dominated by multiphoton ionization. The model addresses singlepulse action and use a low fluence range (6.68–40.08 J/cm2
+) where 
+nonlinear optical effects are negligible, ensuring the validity of the 
+linear focusing approximation. After accounting for refraction in the 
+medium, the calculated beam waist radius ω0 was 0.49 µm. The corresponding spatial distribution of the internal light intensity at time t = τp 
+is presented in Fig. 6a.
+Fig. 6c depicts the ultrafast photon energy transfer process under 
+optical excitation. Its spatiotemporal evolution clearly reveals the 
+complete physical sequence, spanning two distinct temporal regimes: 
+from femtosecond to picosecond scales, dominated by nonequilibrium 
+ionization and carrier thermalization, leading to non-thermal ablation; 
+to picosecond and nanosecond scales, characterized by lattice heating 
+and thermal-stress evolution, leading to thermal ablation and stress 
+accumulation. Integrating Fig. 6b, the core mechanism responsible for 
+interface weakening can be explained as follows. The optical intensity 
+distribution initiates the primary ionization, and the sharp rise in free 
+carrier density (Ne) signals multiphoton ionization breakdown and 
+plasma formation. This high-density plasma directly induces initial defects and nucleation of amorphous regions through a non‑thermal 
+ablation process. Following photon absorption, the electron temperature 
+(Te) rises abruptly; subsequently, via electron-lattice coupling, energy 
+relaxation increases the lattice temperature (Tl) and drives further 
+amorphization‑based modification (Fig. 5b). The transient temperature 
+gradient generated in this process leads to the accumulation of axial 
+tensile stress (σzz) and the propagation of stress waves, which promote 
+the initiation and expansion of micro‑cracks along the [11–20]. Ultimately, part of the photon energy is dissipated as mechanical energy. 
+The detailed mechanism was discussed below.
+3.2.1. Non-thermal ablation and thermal ablation within modified region
+Non-thermal ablation on the femtosecond timescale within the 
+modified region leads to the formation of initial modification traces. The 
+initial spatiotemporal boundaries of photon energy deposition are 
+determined by the evolution of Ne. As shown in Fig. 7a, in the early stage 
+Fig. 7. Non-thermal ablation in the modified zone: (a) Evolution of free carrier density Ne during beam propagation; (b) Effect of pulse energy gradient on the time 
+evolution of Ne; (c) Nanoscale defects and nucleation of amorphization in the modified zone caused by non-thermal ablation, SEM samples prepared by 12.5 μJ 
+190fs laser.
+B. Li et al. Journal of Materials Processing Tech. 356 (2026) 119482
+8of the pulse (0.087 ps), photoionization begins near the geometric focal 
+depth Zgf. Between 0.377 ps and 0.522 ps, the combined effects of 
+multiphoton ionization and avalanche ionization cause Ne to rise rapidly 
+to its peak, forming a gradient along the optical axis. During this process, 
+the sharp increase in electron temperature further enhances avalanche 
+ionization, creating a positive feedback loop with Ne and resulting in a 
+high‑density plasma. Subsequently, in the period from 0.667 ps to 
+0.783 ps, Ne tends to decrease and saturate due to the dynamic balance 
+reached among carrier diffusion, recombination, and ionization. This 
+evolution is bounded by the critical carrier density Ncr [44], whose cumulative distribution defines the boundary of the plasma induced 
+non‑thermal ablation [45]. With increasing fluence, both the peak value 
+and the growth rate of Ne gradually increase (Fig. 7b) and eventually 
+converge due to Auger recombination, indicating the energy dependence of non-thermal ablation modification. Non‑thermal ablation 
+process lead to the formation of nanoscale defects [46] and the nucleation of amorphous. To validate the non‑thermal ablation predicted by 
+the simulations, cross‑sectional microscopy was performed on the 
+modified region (Fig. 7c). At the edge of the modification zone where the 
+pulse energy was weaker, non‑thermal ablation features such as 
+amorphization nucleation and nano-defects were still observable. These 
+features are distinctly different from the melting and re-solidification 
+morphology caused by thermal ablation, thereby providing direct evidence for the occurrence of non‑thermal ablation. 
+Ncr = 4πc2meε0
+λ2e2 (25) 
+Intense melting and re-solidification caused by thermal ablation 
+directly leads to further amorphization in the modified region. The 
+thermal ablation is attributed to the increase in lattice temperature 
+caused by electron-lattice energy exchange. Under femtosecond pulse 
+irradiation, a temporal decoupling exists between electron and lattice 
+heating. The electron temperature rises sharply following photon absorption, while the lattice response is significantly delayed, leading to a 
+separation in their respective heating processes. The laser fluence serves 
+as a key parameter for regulating the above photon‑energy transfer 
+process. The peak and growth rate of the electron temperature Te rise 
+(Fig. 8a) as arising laser fluence, leading to enhanced energy transfer to 
+the lattice system via electron‑lattice coupling. Consequently, the 
+equilibrium value and growth rate of the lattice temperature Tl increase 
+as well (Fig. 8b). When the fluence exceeds 13.36 J/cm2
+, the lattice 
+temperature after electron‑lattice thermal equilibrium far exceeds the 
+melting and boiling points of 4H‑SiC, which is sufficient to induce 
+thermal ablation [21]. Cross-sectional morphology observation of the 
+modified region, shown in Fig. 8c, reveals that under laser pulses of 12.5 
+μJ (far exceeding 13.36 J/cm²), the ultrafast lattice-electron energy 
+transfer leads to an extremely high lattice temperature. This induces 
+intense phase transformation and melting of the material in the modified 
+region, followed by solidification upon cooling. Concurrently, the 
+nano-defects induced by prior non‑thermal ablation evolve into microcracks around themselves, facilitated by the drastic phase transformation during thermal ablation. The combined simulation and 
+experimental results elucidate a synergistic mechanism between 
+non‑thermal and thermal ablation: the former generates initial 
+nano-defects, while the latter drives their expansion into microcracks 
+through phase transformation, thereby weakening the bonding strength 
+of the modified region.
+3.2.2. Crystallographic orientation dependence of crack mode
+The transient thermodynamic response around the modified structure induced by thermal ablation is the direct cause of cleavage interface 
+failure. The crack modes at the cleavage interface depends on the crystal 
+Fig. 8. Thermal ablation in the modified zone: (a) Effect of pulse energy gradient on the electron temperature Te; (b) Effect of pulse energy gradient on the lattice 
+temperature Tl; (c) Within the modified region, thermal ablation leads to melting and solidification, whereas nano-defects induced by non-thermal ablation promote 
+microcracking upon thermal ablation, SEM samples prepared by 12.5 μJ 190fs laser.
+B. Li et al. Journal of Materials Processing Tech. 356 (2026) 119482
+9orientation, as shown in Fig. 9. As analyzed in Section 3.1 (Fig. 5c), after 
+modification along the [1− 100] direction, cracks tend to initiate and 
+propagate along the (1− 100) plane, manifesting as cracks along the 
+[11–20] direction. Following successive modification along the [1− 100] 
+direction, an artificial cleavage plane gradually forms along the (0001) 
+plane, i.e., the r-θ plane of the model. Under the plane strain assumption, 
+the axial tensile stress σzz perpendicular to the artificial cleavage plane, 
+i.e., the (0001) plane, drives crack propagation in mode I (opening 
+mode) as shown in Fig. 9a, resulting in a smooth cleavage surface at the 
+edge of the modified structure (Fig. 9c).
+At the edge of the modified structure, radial tensile stress σrr also 
+exists. Due to the mechanical anisotropy of the 4H-SiC single crystal, this 
+radial tensile stress induces microcracks (Fig. 9b) along the easy cleavage plane (11− 20), appearing as microcracks within the artificial 
+cleavage plane shown in Fig. 9c. No radial microcracks corresponding to 
+circumferential tensile stress σθθ were observed in the experiment. This 
+is explained by the crystal anisotropy of 4H-SiC: crack propagation 
+follows the path of least energy, and the circumferential tensile stress 
+cannot overcome the cleavage energy required for radial crack propagation. Thus, circumferential stress will not be considered in the subsequent discussion. This result suggests a crystallographic orientation 
+dependence of the crack pattern, supported by wafer cutting along 
+different crystal orientations [43].
+3.2.3. Stress accumulation around the modified structure
+In the cylindrical coordinate system (r, θ, z), all field quantities are 
+independent of the azimuthal angle θ, and the circumferential 
+displacement uθ = 0. Under the assumption of small deformation, the 
+geometric relations between the non‑zero strain components and the 
+displacement field (ur, uz) are as follows: 
+εrr = ∂ur
+∂r
+, εθθ = ur
+r
+, εzz = ∂uz
+∂z
+, εrz = 1
+2
+(∂ur
+∂z +
+∂uz
+∂r
+)
+(26) 
+For an isotropic thermoelastic material, the stress tensor σ is related 
+to the elastic strain εe = ε -ε* through the generalized Hooke's law given 
+in Eq. (22). Adopting the approximation ε* ≈ εth as stated previously, the 
+stress components can be written in tensorial form as: 
+σij = λεkkδij + 2Gεij − (3λ + 2G)α(T)(T − Tref)δij (27) 
+where λ and G are the Lam´e constants, related to Young's modulus E and 
+Poisson's ratio ν by λ = Eν / [(1 +ν) (1–2ν)] and G = E / [2(1 +ν)]; εkk 
+= εrr + εθθ + εzz is the volumetric strain; and δij is the Kronecker delta. 
+Eq. (27) can be expanded in matrix form as: 
+⎛
+⎜⎜⎝
+σrr
+σθθ
+σzz
+τrz
+⎞
+⎟⎟⎠ =
+⎡
+⎢
+⎢
+⎣
+λ + 2G λ λ 0
+λ λ + 2G λ 0
+λ λ λ + 2G 0
+0 0 0 G
+⎤
+⎥
+⎥
+⎦
+⎛
+⎜⎜⎝
+εrr − α(T)
+(
+T − Tref )
+εθθ − α(T)
+(
+T − Tref )
+εzz − α(T)
+(
+T − Tref )
+2εrz
+⎞
+⎟⎟⎠
+(28) 
+Substituting the strain components from Eq. (26) into Eq. (28) and 
+expanding yields the explicit expressions for the axial stress component 
+σzz and the radial stress component σrr: 
+σzz = λ
+(∂ur
+∂r + urr +
+∂uz
+∂z
+)
++ 2G∂uz
+∂z −
+(
+3λ + 2G
+)
+α(T)
+(
+T − Tref)
+σrr = λ
+(∂ur
+∂r + urr +
+∂uz
+∂z
+)
++ 2G∂ur
+∂r −
+(
+3λ + 2G
+)
+α(T)
+(
+T − Tref) (29) 
+In the present model, the above stress components are obtained by 
+substituting the numerically solved displacement field into the 
+Fig. 9. Crack modes at the edge of the modified structure: (a) Cleavage along the (0001) plane induced by axial tensile stress; (b) Microcracks along the (11− 20) 
+plane induced by radial tensile stress; (c) Cleavage planes and microcracks exposed after wafer separation.
+B. Li et al. Journal of Materials Processing Tech. 356 (2026) 119482
+10calculations.
+Based on the experimental results, σzz is the principal stress that induces cleavage along the (0001) plane (Fig. 10a). Fig. 10b present the 
+spatiotemporal evolution of σzz obtained from single-pulse simulations 
+at a fluence of 13.36 J/cm². The axial stress σzz exhibits positive values 
+(tensile stress) around the periphery of the modified zone, resulting from 
+constrained thermal expansion, while negative values (compressive 
+stress) concentrate within the modified zone. During the period from 
+4 ps to 100 ps, a “lobed” tensile stress region gradually forms around the 
+modified zone, which is consistent with previously reported Raman 
+measurements [8]. From 100 ps to 1 ns, stress waves propagating radially can be observed. In a single‑crystal medium, such dynamically 
+alternating tensile‑compressive axial loading significantly promotes 
+crack propagation along specific crystallographic directions (the (0001) 
+crystal plane). Fig. 10b further reveals that the steepest stress gradient is 
+located at the boundary of the modified zone. This region thereby serves 
+as a stress singularity for crack nucleation, and its location matches the 
+experimentally observed crack initiation sites.
+Laser fluence also critically governs the resulting stress field and 
+failure behavior. Figs. 10c and 10d depict the influence of fluence on the 
+radial distribution of σzz at the transient stress stage (t = 100 ps) and 
+during the stress wave propagation stage (t = 600 ps), respectively. The 
+region of most intense stress variation consistently remained localized 
+near ω0 (edge of the modified area), corresponding to the crack nucleation site. As the laser fluence increased, the simulated maximum axial 
+tensile stress showed a significant rise (Fig. 10e), indicating that a higher 
+fluence facilitates crack initiation. Furthermore, a greater fluence 
+resulted in a larger propagation amplitude of the stress wave, thereby 
+effectively driving the initial propagation of micro‑cracks along (0001) 
+plane.
+It should be emphasized that at high fluences, single‑pulse propagation also enters a significantly nonlinear regime. The beam undergoes 
+filamentation under the dynamic balance between Kerr self‑focusing 
+and plasma defocusing, with the peak intensity clamped [47] near 
+Iclamp∝n0/(n2τp). Excess energy is redistributed laterally through multiphoton absorption or beam splitting, leading to saturation of the local 
+effective energy deposition density. Consequently, the exponential increase of axial stress with fluence shown in Fig. 10e holds only within 
+the low‑fluence regime on which our model is based. Under the 
+high‑fluence conditions, the axial stress would deviate from the exponential trend and tend to saturate.
+The presence of σrr induces cracking along the (11− 20) plane, the 
+Fig. 10. Axial stress accumulation around the modified structure: (a) Cylindrical coordinate representation of the stress field around modified area; (b) Spatiotemporal evolution of the axial stress σzz at 13.36 J/cm²; The influence of laser fluence gradient on the radial distribution of σzz during the transient stress phase (c) 
+and stress wave propagation phase (d); (e) As the fluence increases(Low fluence, nonlinear optical effects can be neglected), the maximum axial tensile stress rises, 
+thereby facilitating crack initiation.
+B. Li et al. Journal of Materials Processing Tech. 356 (2026) 119482
+11spatiotemporal evolution of σrr under fluence of 13.36 J/cm² was 
+analyzed via single-pulse simulation to examine the details, as shown in 
+Fig. 11. Similar to the evolution of axial stress, the radial stress field also 
+undergoes the generation of a tensile stress region around the modified 
+zone, along with the temporal evolution of propagating alternating 
+tensile‑compressive radial loading. The difference lies in that, during the 
+100–300 ps stage, the maximum radial tensile stress serves as the 
+principal stress that induces crack initiation along the (11‑20) plane. At 
+this stage, the tensile stress region in the radial stress field is confined to 
+the edge of the modified region by the surrounding compressive stress. 
+Consequently, cracks along the (11− 20) plane initiate only at the edge 
+of the modified region, which is consistent with the experimental 
+observation shown in Fig. 9c.
+3.2.4. Accumulation of pulses inducing crack initiation
+Fig. 9 indicates that the cleavage plane constituting the weak 
+bonding interface originates from multi‑pulse accumulation. Therefore, 
+the pulse accumulation effect is discussed based on the single‑pulse 
+simulation results. Fig. 7 shows that nanopores and amorphous clusters 
+form at the edge of the modified zone due to non‑thermal ablation. Such 
+defects act as preferential crack nucleation sites. Under the maximum 
+axial tensile stress σzz
+max, the mode I stress intensity factor at the crack tip 
+is given by: 
+KI = Yσzzmax ̅̅̅̅̅̅̅
+πa0
+√ (30) 
+Where a0 is the initial nanoscale defect size, taken as 50 nm (Fig. 7c), 
+and Y is the geometric factor, taken as 2/π for an internal disk‑shaped 
+Fig. 11. Radial stress accumulation around the modified structure: (a) Cylindrical coordinate representation of the stress field around modified area; (b) Spatiotemporal evolution of the radial stress σrr at 13.36 J/cm².
+Fig. 12. Accumulation of pulses leading to crack initiation: (a) Normalized stress intensity factor calculated based on single-pulse simulation results; (b) Critical 
+pulse number for crack initiation.
+B. Li et al. Journal of Materials Processing Tech. 356 (2026) 119482
+12crack.
+Repeated femtosecond laser irradiation leads to progressive degradation of the modified zone, manifested as amorphous nucleation and 
+growth, as well as the aggregation and coalescence of nanopores. A 
+damage variable D is introduced to describe the damage accumulation, 
+with its value ranging from 0 to 1, representing the pristine crystal and 
+completely failed state, respectively. Based on damage mechanics, the 
+damage evolution is assumed to follow dD/dN = η(1 − D) [48]. Integrating this equation with the initial condition D(0) = 0 yields the 
+evolution of damage with the number of pulses N: 
+D(N) = 1 − exp(− ηN) (31) 
+Where N is the total number of pulses, given by the product of Nep and 
+Ns, and η is the incubation coefficient. For wide-bandgap materials, the 
+Fig. 13. Ultrasonic‑assisted wafer separation: (a) Schematic of the wafer separation process; (b) Schematic of the mechanism by which ultrasonic assistance promotes crack propagation; (c) Wafer after separation.
+Fig. 14. Differences in slicing surface quality caused by distinct failure paths within the modified zone: (a) Internal modification and (b) Ultrasonic separation of 
+chips; (c) Unstable modified layer causing by self-focusing in modified zone; (d) Laser confocal observation of upper, lower separation interface; (e) SEM image of 
+failure interface II; (f) SEM image of failure interface I.
+B. Li et al. Journal of Materials Processing Tech. 356 (2026) 119482
+13Fig. 15. Surface morphology and roughness of failure interfaces I and II under different pulse energies: (a) Ep= 12.5µJ；(b) Ep= 14µJ；(c) Ep= 16µJ.
+B. Li et al. Journal of Materials Processing Tech. 356 (2026) 119482
+14number of pulses required for the damage accumulation of femtosecond 
+laser internal modification to approach saturation is typically on the 
+order of tens to hundreds [49]. Based on this qualitative understanding, 
+the incubation coefficient η is assumed to lie in the range of 10− 3
+− 10− 2 
+pulse− 1 in this work. After irradiation with N pulses, the mode I fracture 
+toughness degrades to: 
+KIC(N) = KIC0(1 − D(N)) = KIC0exp(− ηN) (32) 
+Where KIC0 is the fracture toughness of pristine 4H‑SiC single crystal. For 
+the (0001) plane, KIC0 = 3.33 MPa⋅m1/2 [50].
+The normalized stress intensity factor K(N) is defined as the ratio of 
+the single‑pulse stress intensity factor KI to the fracture toughness 
+degraded by N pulses, KIC(N): 
+K(N) = KI
+KIC(N)
+= K0exp(ηN)
+K0 = K(0) = Yσmax
+zz
+̅̅̅̅̅̅̅
+πa0
+√
+KIC0
+(33) 
+Where K0 is the single‑pulse normalized stress intensity factor. With 
+damage accumulation, the criterion for crack initiation is that the stress 
+intensity factor at the crack tip reaches the fracture toughness of the 
+material under the current damaged state. Specifically:
+(1). If K0 < 1, a single pulse is insufficient to directly drive crack 
+initiation; in this case, crack initiation relies on damage accumulation 
+over multiple pulses, which reduces KIC(N).
+(2). If K0 > 1, a single pulse can directly induce fracture.
+Setting the normalized stress intensity factor K(Nc) = 1 yields the 
+critical number of pulses Nc required for crack initiation: 
+Nc = 1
+η
+ln( 1
+K0
+)
+(34) 
+Fig. 12a shows K0 calculated from the simulation results. Owing to 
+the high intrinsic fracture toughness of 4H‑SiC, K0 < 1 within the 
+simulated low‑fluence range, indicating that the tensile stress field 
+generated by a single low‑fluence femtosecond pulse is insufficient to 
+initiate microcracks at non‑thermally ablated defect sites. At high 
+fluences, beam filamentation leads to intensity clamping and beam 
+splitting; we infer that the saturated σzz
+max also cannot induce microcrack 
+initiation, which is supported by the experimental results under 
+high‑fluence conditions (see Fig. S3b). Therefore, damage accumulation 
+from multiple pulses is the dominant factor in crack initiation during 
+femtosecond laser processing. Fig. 12b presents the critical pulse number Nc under different conditions, defining the boundary for crack 
+initiation. For a fixed incubation coefficient η, Nc decreases with 
+increasing K0 because the single‑pulse driving force approaches the 
+intrinsic toughness, reducing the required damage accumulation. For a 
+fixed K0, Nc decreases with increasing η, showing that higher damage 
+accumulation efficiency accelerates crack initiation. In the dicing experiments, using a pulse energy of 12.5 μJ (> K0 = 0.2720), Nep = 38.8, 
+and Ns = 10, the total pulse number N = 388 resulted in full microcrack 
+around the modified zone, in agreement with the theoretical prediction 
+in Fig. 12b.
+3.3. Dual failure paths within the modified interface
+3.3.1. Ultrasonic-assisted wafer separation
+The weakening of the modified interface results from a combination 
+of non‑thermal ablation, the degradation of mechanical properties in the 
+modified structure induced by thermal ablation, and the crystal cleavage 
+driven by transient stress waves. Guided by the experimental and 
+theoretical findings, wafer slicing experiments were conducted. The low 
+thermal effect of the femtosecond laser causes incomplete crack linkage 
+on the cleavage plane. As shown in Fig. 13a, c, following the formation 
+of an effective weak-bonding modified interface, the upper and lower 
+wafers were successfully separated via ultrasonic vibration (Ethanol, 
+120 W, 40 kHz, 10 min). With ultrasonic assistance, the shock waves 
+and microjets generated by cavitation bubbles in the ethanol can be 
+utilized to promote microcrack propagation (Fig. 13b). Detailed mechanism can refer to Li et al. [51].
+3.3.2. Different failure paths within the modified zone
+Based on the parametric study (Supporting Information, S3), the 
+parameter set (Ep = 12.5µJ, Zol = 120 µm, Nep = 38.8, Ns = 10) was 
+Fig. 16. Pulse energy dependence of roughness on failure interfaces I and II: (a), (b) Surface roughness of failure interfaces I and II under varying pulse energies; (c) 
+nonlinear transmission induced by different pulse energies. The increase in pulse energy intensifies the nonlinear transmission effect, thereby degrading the wafer 
+slicing quality.
+B. Li et al. Journal of Materials Processing Tech. 356 (2026) 119482
+15selected for slicing experiments and failure analysis, as it yields a 
+well‑weakened modified interface and exhibits both typical paths 
+within the modified zone, which directly lead to variations in the sliced 
+surface quality. Side observations of the modified structures, as shown in 
+Fig. 14c, indicate that micro-cracks initiate at the starting point (Ps) of 
+the filamentary modified structures, which corresponds to the initial 
+energy deposition point induced by laser self-focusing. As indicated by 
+the Raman analysis in Fig. 5b, significant amorphization has occurred 
+within the modified structure. The propagation of cracks along the 
+modified structure within the cleavage plane constitutes potential failure interface I. Simultaneously, the bonding between this amorphized 
+region and the crystalline structure of the upper wafer is relatively weak, 
+forming another potential failure interface II. The coexistence of failure 
+interfaces I and II creates an unstable modified layer. During interface 
+failure, selective separation occurs within the unstable modified layer, 
+which leads directly to variations in the quality of the sliced surfaces.
+Three-dimensional topography of the exposed modified interfaces on 
+both the upper and lower sliced wafers was analyzed using laser 
+confocal microscopy. The results indicate that, within the observation 
+area, the unstable modified layer debond at failure interface II and adheres predominantly to the surface of the lower wafer. The surface of the 
+upper wafer remains relatively clean, with an arithmetic mean roughness (Sa) of 2.144 μm, which is slightly lower than the 2.146 μm 
+measured on the exposed surface of the lower wafer (Fig. 14d). Fig. 14f 
+shows SEM image of failure interface I, formed by the debonding of the 
+unstable modified layer from the lower wafer. The interface displays 
+notably rough topography with micro-nano structural defects, attributable to material embrittlement caused by amorphization through both 
+non‑thermal and thermal ablation. Fig. 14e presents the SEM image of 
+failure interface II formed by the debonding of the unstable modified 
+layer from the upper wafer. It can be observed that the separated 
+interface appears smooth.
+Pulse energy is a critical factor that determines the dicing quality. 
+The roughness of the failure interfaces after slicing at different pulse 
+energies (12.5, 14, and 16 µJ, with parameter selection referenced from 
+Supporting Information, S3) was further analyzed using a laser scanning 
+confocal microscope (LSM900, Zeiss), as shown in Fig. 15. Taking 
+Fig. 15a as an example, the line roughness of failure interface II on the 
+separated upper chip was extracted (a1-a3), with roughness values 
+ranging from 0.065 to 0.091 µm, which is significantly smaller than that 
+of failure interface I, ranging from 3.253 to 3.525 µm (a4-a6). The results at pulse energies of 14 µJ (Figs. 15b) and 16 µJ (Fig. 15c) consistently show that the roughness of failure interface II is much lower than 
+that of failure interface I, indicating that the two failure paths within the 
+modified region are universally present in femtosecond pulse slicing.
+The above observations also demonstrate the pulse‑energy dependence of the roughness on the failure interfaces, as shown in Fig. 16. 
+With increasing pulse energy, the non‑uniformity of the laser intensity 
+within the medium is intensified, leading to an increasing trend in the 
+roughness of both failure interface I (Fig. 16a) and failure interface II 
+(Fig. 16b). As illustrated in Fig. 16c, at pulse energies above the 
+self‑focusing threshold, the propagation of the pulsed laser in the 4H‑SiC 
+medium is governed by a complex dynamic competition between plasma 
+defocusing and Kerr self‑focusing, which results in spatial non‑uniformity of energy deposition and consequently affects the dicing quality. 
+When the pulse energy increases from 12 µJ to 16 µJ, the filament length 
+increases (Fig. 16c), indicating intensified spatial non‑uniformity of 
+energy deposition along the laser incidence direction, which leads to 
+deterioration of dicing quality, manifested as increased roughness on the 
+failure interfaces. It should be noted that these results suggest that an 
+appropriately low pulse energy is favorable for obtaining smoother 
+failure interfaces. However, whether selective suppression of path I and 
+complete separation along path II can be achieved through energy 
+optimization requires further investigation in future work.
+3.3.3. Formation mechanisms of different failure paths
+Both failure interfaces I and II were observed within the modified 
+zone, originating from the non‑uniform thermal stress field. After 
+non‑thermal and thermal ablation, the mechanical properties of the 
+modified structure degrade, creating a strength difference from the 
+surrounding pristine crystal. As shown in Fig. 17a, a gradient shear stress 
+along the cleavage plane creates a potential failure path I inside the 
+modified structure, leading to an unstable modified layer. Fig. 17b displays the femtosecond single‑pulse induced shear stress field (13.36 J/ 
+cm2
+), confirming the tensile‑compressive shear stress gradient within 
+the cleavage plane, which can cause potential fracture along failure 
+path I. The formation of failure path II is attributed to the non‑uniform 
+axial stress field at the boundary between the modified structure and the 
+pristine crystal. As illustrated in Fig. 17c, the gradient axial stress at the 
+edge of the unstable modified structure induces potential failure path II. 
+The single‑pulse simulated axial stress field (Fig. 17d) shows a tensile‑compressive axial stress gradient at the modified/pristine interface, 
+which can lead to potential separation between the modified structure 
+edge and the pristine crystal.
+Fig. 17. Different failure paths within the modified zone: (a) Shear stress along 
+the cleavage plane induces fracture of the modified structure along failure 
+interface I; (b) Shear stress field (t = 50 ps) induced by single fs pulse at 
+13.36 J/cm2
+；(c) Axial stress field at the edge of the modified structure induces 
+fracture along failure interface II; (d) Axial stress field (t = 50 ps) induced by 
+single fs pulse at 13.36 J/cm2
+.
+B. Li et al. Journal of Materials Processing Tech. 356 (2026) 119482
+163.4. Analysis of interface weakening within failure interface
+SEM‑EDS analyses were performed to reveal the intrinsic relationship between microstructure and interfacial weakening. Fig. 18a shows 
+the SEM image of the separation surface following slicing along failure 
+interface I and cleavage interface, where the interface can be categorized into three distinct zones: the modified structure, the transition, and 
+the cleavage interface (Fig. 18b). In the transition beyond the diffraction 
+limit, polarization‑independent periodic microstructures with a 
+near‑arc morphology was observed (Fig. 18c). The formation of these 
+structures can be explained by the coupled effects of Si-C bond dissociation, defect generation, and localized strain [52]. Theoretical simulation indicates that intense radial stress variation in the transition 
+promotes the nucleation of networked micro‑cracks at the edges of the 
+periodic structures.
+Within the diffraction‑limited modified zone, a composite nanostructure consisting of nanogratings and nanopores was formed, as 
+shown in Fig. 18d. The magnified view in Fig. 18d1 reveals that the 
+orientation of the nanogratings is parallel to the laser polarization direction, which is consistent with the structures observed by Kim et al. in 
+4H‑SiC [52]. The theoretical period Λ of the nanogratings can be 
+calculated based on the laser wavelength λ and the refractive index of 
+the medium nsic [53]: 
+Λ = λ
+2nsic
+(35) 
+The calculated theoretical period is 199.6 nm, which agrees well 
+with the measured range (185.5–212.1 nm). This agreement indicates 
+that the periodic energy‑deposition model established for surface 
+nanogratings [54] is also applicable for interpreting the internal nanograting structures in the present experiment. The nanograting‑nanopore 
+composite introduces stress concentration and defects, thereby significantly weakening the bonding strength. Under the action of gradient 
+shear stress, potential failure path I is formed.
+To elucidate the chemical basis of interfacial weakening, EDS 
+elemental mapping was performed across the cleavage interface, transition, and modified structure (Fig. 18b1-b2). The results show that C 
+and Si elements are uniformly distributed, with no noticeable local 
+enrichment. Quantitative analysis of corresponding points (Fig. 18e-g) 
+shows comparable atomic percentages of C and Si, and no new elements 
+are detected in any of the three zones. These results rule out the possibility that elemental segregation or the formation of new compounds 
+Fig. 18. Microstructural characterization of separation surface: (a) SEM image of separation surface; (b) Enlarged detail of microscopic morphology and (b1)-(b2) 
+Distribution of Si and C elements in separation surface; (c) Enlarged detail of transition; (d)-(d1) Enlarged detail of modified structure; (e)-(f) Composition of elements and (g) Elemental atomic content in different areas.
+B. Li et al. Journal of Materials Processing Tech. 356 (2026) 119482
+17contributes to interfacial weakening. Therefore, the weakening of failure interface I should be attributed primarily to crystallographic structure evolution, an inference that is preliminarily supported by the 
+Raman analysis in Fig. 5b. To substantiate this, quantitative Raman 
+point‑scan analysis was performed.
+Raman spectroscopy was performed using a 532 nm laser on both the 
+initial surface and the separation surface (Fig. 19a). The pristine 4H-SiC 
+crystal exhibited characteristic Raman peaks at 202.2 cm− 1
+, 
+776.2 cm− 1
+, and 985 cm− 1, which correspond to the E2(TA), E2(TO), 
+and A1(LO) phonon modes, respectively [55]. As shown in Fig. 19b, the 
+Raman spectrum of the cleavage interface retains sharp peaks identical 
+to the pristine crystal, indicating that intact crystalline structure. In 
+contrast, within the modification zone and the transition (Fig. 19d-e), 
+the characteristic peaks of c-SiC completely disappear, replaced by a 
+broadened amorphous SiC (a-SiC) peak around ~780 cm− 1
+. Concurrently, broad peaks associated with amorphous silicon (a-Si) emerge at 
+approximately ~480 cm− 1 and ~150 cm− 1
+. This distinct transition from 
+sharp to broad spectral features indicates that significant amorphization 
+has occurred in these regions. Peaks corresponding to the D- and 
+G-bands of amorphous carbon (a-C) are observed at approximately 
+1350 cm− 1 and 1580 cm− 1 [56], indicating the presence of a disordered 
+carbon phase with sp2 hybridization in this region.
+Based on the work by Ryuichi Sugie et al. [57] concerning the 
+hexagonal 4H-SiC structure, the redshift of the E2(TO) phonon mode 
+toward lower wavenumbers reveals the pronounced tensile stress 
+induced by the modification process. A comparison of the E2(TO) 
+phonon mode between the pristine 4H-SiC crystal, the modification 
+zone, and the transition reveals that the E2(TO) peak in both the 
+modification and transition zones exhibits a pronounced redshift, as 
+shown in Fig. 19c and summarized in Table 3. The residual tensile 
+stresses in the modification zone and transition were calculated by Eq. 
+(36) to be 7.31 GPa and 2.66 GPa, respectively. These values align 
+with the stress magnitude predicted by the theoretical simulation. 
+Moreover, the sharp residual stress gradient from the modification zone 
+to the transition further corroborates the stress distribution characteristics revealed in the theoretical simulation. 
+σrts = − 323[MPa/cm− 1]ΔωE2 (36) 
+The crystallographic evolution along the subsurface of the separation 
+surface was analyzed to reveal the microscopic cause of failure interface 
+II weakening. A vertical cross‑section was prepared using focused ion 
+beam (FIB) milling (Fig. 20a), covering successively the modification 
+zone, transition zone, and fracture zone, thereby exposing the subsurface morphology shown in Fig. 20b. It should be noted that, owing to the 
+Gaussian profile of the laser energy, the modification boundary from the 
+modification zone to the transition exhibits a non‑uniform arcuate shape 
+along the depth direction. Fig. 20c shows a typical polycrystalline 
+structure induced by femtosecond laser irradiation, where the darker 
+regions correspond to the crystalline phase and the lighter areas are 
+identified as the amorphous phase, consistent with previously reported 
+results [8]. Fig. 20d presents TEM observations of the boundary region, 
+where a distinct amorphous‑crystalline interface is visible. On the 
+crystalline side, several dark bands can be observed. It is noteworthy 
+that continuous and periodic lattice fringes remain discernible within 
+these dark bands. The contrast variation is more likely attributable to 
+thickness non‑uniformity, curtain artifacts, or localized carbon 
+Fig. 19. Phase composition of the separated surface: (a) Raman measurement sites; (b) Raman spectra of the pristine and cleaved surfaces; (c) Red shift of the E2(TO) 
+peak in different regions; (d)-(e) Raman spectra of the modified structure and transition, respectively.
+Table 3 
+Redshift of the E2(TO) peak and calculation of residual tensile stress.
+E2 (TO) Peak redshift 
+(ΔωE2)
+Residual tensile stress 
+(σrts)
+4H-SiC crystal 776.20 cm− 1 — —
+Modification 
+zone
+753.57 cm− 1 − 22.63 cm− 1 7.31 GPa
+Transition 767.95 cm− 1 − 8.25 cm− 1 2.66 GPa
+B. Li et al. Journal of Materials Processing Tech. 356 (2026) 119482
+18deposition introduced during FIB sample preparation, rather than an 
+actual phase transformation or crystallographic change [58].
+Figs. 20e and e1 show a magnified image of crystalline region in 
+Fig. 20d and its corresponding selected‑area electron diffraction (SAED) 
+pattern, respectively. The SAED pattern exhibits atomic‑scale periodicity, characterized by sharp and well‑ordered diffraction spots. The 
+measured distance between the 0000 and 0004 spots in reciprocal space 
+is 3.9841 nm− 1
+, yielding an interplanar spacing d(0004) of 0.2510 nm. 
+This value agrees with both the direct measurement in Fig. 20e and the 
+theoretical results, confirming that region retains the original crystalline 
+structure of 4H‑SiC. In contrast, the magnified image and SAED pattern 
+of amorphous region in Fig. 20d are presented in Figs. 20f and f1, 
+respectively. The SAED pattern displays concentric diffraction rings, 
+which confirms the presence of a polycrystalline/amorphous phase. This 
+indicates that the multiphoton ionization induced by the femtosecond 
+pulses broke the Si-C bonds, leading to the formation of the amorphous 
+phase. Consistent with the aforementioned Raman results, this amorphous phase can be attributed to the coexistence of a-Si, a-C, and a-SiC.
+In summary, as shown in Fig. 21a, photoionization-induced plasma 
+drives non‑thermal ablation, generating a characteristic phase explosion 
+that leads to amorphous nucleation and the formation of nanopores and 
+micro‑cracks. Subsequently, the lattice thermal ablation drives a phase 
+transformation from crystalline SiC to an amorphous SiC/Si mixed phase 
+within the modification zones, accompanied by the formation of a 
+disordered carbon phase, resulting in a polycrystalline composite 
+structure comprising both amorphous and crystalline phases. Although 
+no distinct phase transformation occurs in the fracture zone, the transient tensile stress field generated by lattice heating in the maximum 
+laser energy deposition zone propagates into the fracture zone, initiating 
+the micro‑cracks shown in Fig. 9. These micro‑cracks act as stress singularities for mode‑I fracture, markedly degrading the local fracture 
+toughness. Subsequent stress waves further promote crack propagation. 
+The separation within the weak-bonding interface involves failure path I 
+and II, as shown in Fig. 21b. The nanoporous-grating microstructure 
+formed in the embrittled modification zone due to material amorphization leads to significant stress concentration, substantially reducing 
+the interfacial bonding strength of Failure Interface I. Separation along 
+Failure Interface I exposes a rough modified surface. The amorphouscrystalline interface formed between the amorphous phase and the 
+original 4H-SiC crystal serves as Failure Interface II. The disordered 
+atomic bonding at this interface leads to a significant reduction in its 
+cohesive strength. Separation along Failure Interface II exposes a 
+smooth, original crystalline surface.
+4. Conclusions
+This study systematically investigates the formation mechanism and 
+failure behavior of femtosecond laser‑induced weak‑bonding interfaces 
+Fig. 20. Subsurface defects and lattice structure alterations around the modified region: (a) FIB Sample Position; (b) Subsurface specimen prepared by FIB; (c) 
+Subsurface polycrystalline modification defects in the transition; (d) TEM observation image of the amorphous modification-original crystal structure interface; (e), 
+(e1) Magnified image and SAED pattern of crystalline region; (f), (f1) Magnified image and SAED pattern of amorphous region.
+B. Li et al. Journal of Materials Processing Tech. 356 (2026) 119482
+19in semi‑insulating 4H‑SiC wafers. By modulating key laser parameters, a 
+weak bonding interface was successfully fabricated, enabling wafer 
+slicing. Through theoretical modeling based on temporal scale separation and multi‑scale microstructural characterization, the mechanisms 
+of interface weakening were clarified. It was further revealed that the 
+selection between two distinct failure paths directly governs the 
+resulting differences in the morphology of the sliced surfaces. The main 
+conclusions of this work are as follows: 
+(1) The study reveals two coexisting failure paths within the weak 
+bonding interface, which govern the morphology of the sliced 
+surface. Debonding along the amorphous‑crystalline interface 
+results in a smooth surface while preserving the original 4H-SiC 
+crystal structure; in contrast, separation within the amorphized 
+modified zone yields a rough surface characterized by nanoporous‑grating structure, exposing multiphase constituents 
+including a-SiC, a-Si, and a-C.
+(2) A theoretical model based on temporal scale separation was 
+established, which fully elucidates the ultrafast photon‑energy 
+transfer process leading to interface weakening. The results 
+indicate that interface weakening originates from plasma‑induced non‑thermal ablation and is further driven by subsequent 
+lattice thermal ablation, collectively promoting amorphization 
+modification. In addition, the accumulation of transient thermal 
+stress governs micro‑crack initiation, while the propagation of 
+stress waves facilitates crack extension. These two processes 
+collectively govern the progression from photon energy deposition to ultimate interface failure.
+(3) Microstructural characterization clarifies the weakening mechanisms corresponding to the two failure paths. At the amorphous‑crystalline interface, weakening is primarily governed by bond 
+failure induced by interfacial atomic disorder. Within the modification zone, it is mainly driven by stress concentration caused 
+by the pore‑nanograting composite structure, leading to separation inside the amorphized region.
+CRediT authorship contribution statement
+Bo Li: Writing – original draft, Visualization, Validation, Methodology, Investigation, Conceptualization. Weisong Ling: Writing – review & editing, Validation. Yangyang Long: Writing – review & editing, 
+Validation. Yunsong Lian: Writing – review & editing, Validation, 
+Funding acquisition. Haonan Yan: Writing – review & editing, Investigation. Wei Zhou: Writing – review & editing, Validation, Funding 
+acquisition. Baocai Zhang: Writing – review & editing, Validation, 
+Resources, Funding acquisition.
+Declaration of Competing Interest
+The authors declare that they have no known competing financial 
+interests or personal relationships that could have appeared to influence 
+the work reported in this paper.
+Acknowledgements
+This work was supported by the National Science Fund for Distinguished Young Scholars of China (No.52325507), the State Key Laboratory of High-performance Precision Manufacturing (NO. 
+HPMKF202409), the Natural Science Foundation of Xiamen Municipality (NO. 3502Z202571013), the Natural Science Foundation of 
+Fujian Province (No.2025J08015), the Fundamental Research Funds for 
+the Central Universities(No.20720250152), the National Key R&D 
+Program of China (No.2023YFB4604600), and the Major Science and 
+Technology Program of Xiamen City (No.3502Z20241022).
+Appendix A. Supporting information
+Supplementary data associated with this article can be found in the 
+online version at doi:10.1016/j.jmatprotec.2026.119482.
+Fig. 21. Interface weakening within dual failure paths: (a) Schematic of weak bonding interface formation and weakening mechanisms; (b) Differing failure paths 
+resulting from interfacial microstructural variations.
+B. Li et al. Journal of Materials Processing Tech. 356 (2026) 119482
+20References
+[1] Zhou, H., Zhou, M., Xiang, M., et al., 2025. Heterogeneous integration of ultrawide 
+bandgap semiconductors for radio frequency power devices. Sci. Adv. 11 (47), 
+eadw6167. https://doi.org/10.1126/sciadv.adw6167.
+[2] Wu, Z., Xiao, W., He, H., et al., 2025. Jet-enhanced manifold microchannels for 
+cooling electronics up to a heat flux of 3,000 W cm− 2. Nat. Electron. 8 (9), 
+810–817. https://doi.org/10.1038/s41928-025-01449-4.
+[3] Yoshida, S., Makiyama, K., Hayasaka, A., et al., 2022. Challenges and Potential of 
+N-polar GaN HEMT for beyond 5G Wireless Network. 2022 IEEE BiCMOS and 
+Compound Semiconductor Integrated Circuits and Technology Symposium 
+(BCICTS). IEEE. https://doi.org/10.1109/BCICTS53451.2022.10051701.
+[4] Dong, Z., Lin, Y., 2020. Ultra-thin wafer technology and applications: A review. 
+Mater. Sci. Semicond. Process. 105, 104681. https://doi.org/10.1016/j. 
+mssp.2019.104681.
+[5] Bidiville, A., Wasmer, K., Van der Meer, M., et al., 2015. Wire-sawing processes: 
+parametrical study and modeling. Sol. Energy Mater. Sol. Cells 132, 392–402. 
+https://doi.org/10.1016/j.solmat.2014.09.019.
+[6] Qiu, J., Li, X., Ge, R., et al., 2022. Surface formation, morphology, integrity and 
+wire marks in diamond wire slicing of mono-crystalline silicon in the photovoltaic 
+industry. Wear 488, 204186. https://doi.org/10.1016/j.wear.2021.204186.
+[7] Pogue, V., Melkote, S., Danyluk, S., 2018. Residual stresses in multi-crystalline 
+silicon photovoltaic wafers due to casting and wire sawing. Mater. Sci. Semicond. 
+Process. 75, 173–182. https://doi.org/10.1016/j.mssp.2017.11.009.
+[8] Kim, E., Shimotsuma, Y., Sakakura, M., et al., 2017. 4H-SiC wafer slicing by using 
+femtosecond laser double-pulses. Opt. Mater. Express 7 (7), 2450–2460. https:// 
+doi.org/10.1364/OME.7.002450.
+[9] Chen, R., Wang, C., Luo, T., et al., 2025. Model-driven 3D laser focus shifting for 
+precision fabrication of microstructures in transparent flexible polymers. Int. J. 
+Mach. Tools Manuf., 104310 https://doi.org/10.1016/j.ijmachtools.2025.104310.
+[10] Li, H., Wang, H., Li, Y., et al., 2025. Micro-nanoscale laser subsurface vertical 
+modification of 4H-SiC semiconductor materials: mechanisms, processes, and 
+challenges. Discov. Nano 20 (1), 116. https://doi.org/10.1186/s11671-025- 
+04309-4.
+[11] Zhang, J., Li, B., Chen, Q., et al., 2025. A review of laser-assisted SiC wafer 
+manufacture: Green and sustainable slicing and planarization for integrated 
+applications. Mater. Today Commun., 114230 https://doi.org/10.1016/j. 
+mtcomm.2025.114230.
+[12] Yan, Y., Cheng, Y., Chen, S., et al., 2025. Formation mechanism of surface quality 
+in 4H-SiC wafers sliced via picosecond laser with gradient Energy-Modulation 
+Multi-Pass modification process. Opt. & Laser Technol. 192, 113776. https://doi. 
+org/10.1016/j.optlastec.2025.113776.
+[13] Wang, H., Cao, Q., Wu, T., et al., 2025. Experimental investigation on crack 
+evolution and separation strength in 4H-SiC slicing by sub-nanosecond laser. Opt. 
+& Laser Technol. 187, 112826. https://doi.org/10.1016/j.optlastec.2025.112826.
+[14] Swoboda, M., Beyer, C., Rieske, R., et al., 2017. Laser assisted SiC wafering using 
+COLD SPLIT. Materials Science Forum. Trans Tech Publ. https://doi.org/10.4028/ 
+www.scientific.net/MSF.897.403.
+[15] Geng, W., Shao, Q., Pei, Y., et al., 2023. Slicing of 4H-SiC wafers combining 
+ultrafast laser irradiation and bandgap-selective photo-electrochemical exfoliation. 
+Adv. Mater. Interfaces 10 (21), 2300200. https://doi.org/10.1002/ 
+admi.202300200.
+[16] Yan, Y., Jiang, L., Wang, Z., et al., 2025. High-precision laser slicing of silicon 
+carbide using temporally shaped ultrafast pulses. Light. Adv. Manuf. 6, 1. https:// 
+doi.org/10.37188/lam.2025.065.
+[17] Couairon, A., Mysyrowicz, A., 2007. Femtosecond filamentation in transparent 
+media. Phys. Rep. 441 (2-4), 47–189. https://doi.org/10.1016/j. 
+physrep.2006.12.005.
+[18] Poumellec, B., Lancry, M., Chahid-Erraji, A., et al., 2011. Modification thresholds 
+in femtosecond laser processing of pure silica: review of dependencies on laser 
+parameters. Opt. Mater. Express 1 (4), 766–782. https://doi.org/10.1364/ 
+OME.1.000766.
+[19] Fukumitsu, K., 2006. The mechanism of semiconductor wafer dicing by stealth 
+dicing technology. Proc. 4th Int. Congr. Laser Adv. Mater. Process. 2006.
+[20] Zhou, Y., Liu, F., Cao, S., et al., 2024. Modulation of ultrafast laser-induced 
+modified structure inside silicon carbide for thin wafer dicing. Mater. Sci. 
+Semicond. Process. 182, 108730. https://doi.org/10.1016/j.mssp.2024.108730.
+[21] Wang, L., Zhang, C., Liu, F., et al., 2022. Ultrafast pulsed laser stealth dicing of 4HSiC wafer: Structure evolution and defect generation. J. Manuf. Process. 81, 
+562–570. https://doi.org/10.1016/j.jmapro.2022.06.064.
+[22] Yang, B., Wang, H., Peng, S., et al., 2022. Precision layered stealth dicing of SiC 
+wafers by ultrafast lasers. Micromachines 13 (7), 1011. https://doi.org/10.3390/ 
+mi13071011.
+[23] Kim, E., Shimotsuma, Y., Sakakura, M., et al., 2016. Ultrashort pulse laser slicing of 
+wide bandgap 4H-SiC crystal. JSAP-OSA Joint Symposia. Optica Publishing Group. 
+https://doi.org/10.1117/12.2235146.
+[24] Chen, Y.-W., Kuo, J.-F., Wang, Y.-C., et al., 2026. MHz burst-mode femtosecond 
+laser slicing of n-type 4H-SiC wafer: From initiating to propagating cracks. CIRP J. 
+Manuf. Sci. Technol. 65, 336–344. https://doi.org/10.1016/j.cirpj.2026.01.012.
+[25] Kiyota, H., Hara, K., Jankowski, M., et al., 2020. Numerical simulation and 
+validation of subsurface modification and crack formation induced by nanosecondpulsed laser processing in monocrystalline silicon. J. Appl. Phys. 127 (8).
+[26] Qing, Z., Liu, B., Luo, Y., et al., 2026. High-quality laser slicing of single-crystal 
+semiconductors guided by energy-dependent phase transition and crack 
+propagation: A 4H-SiC case study. Int. J. Mach. Tools Manuf. 215, 104365. https:// 
+doi.org/10.1016/j.ijmachtools.2026.104365.
+[27] Wang, S., Zhan, M., Wang, G., et al., 2013. 4H-SiC: a new nonlinear material for 
+midinfrared lasers. Laser & Photonics Rev. 7 (5), 831–838. https://doi.org/ 
+10.1002/lpor.201300068.
+[28] Wang, Z., Ma, R., Lin, H., et al., 2026. Single-pulse lithography of amorphous 
+photonic architectures inside all-inorganic dielectric crystals. Light Science & 
+Applications 15 (1), 177. https://doi.org/10.1038/s41377-026-02253-1.
+[29] Zhang, R., Wang, Q., Huang, C., et al., 2023. Energy Transfer Between 
+Femtosecond Laser and Silicon Carbide: Zhang, Q. Wang, Huang, J. Wang, Tang, 
+and Zhao. Jom 75 (9), 4047–4058. https://doi.org/10.1007/s11837-023-05862-y.
+[30] Fan, C.-H., Longtin, J.P., 2001. Modeling optical breakdown in dielectrics during 
+ultrafast laser processing. Appl. Opt. 40 (18), 3124–3131. https://doi.org/ 
+10.1364/AO.40.003124.
+[31] Li, Z., Bradt, R.C., 1987. Thermal Expansion and Thermal Expansion Anisotropy of 
+SiC Polytypes. J. Am. Ceram. Soc. 70 (7), 445–448. https://doi.org/10.1111/ 
+j.1151-2916.1987.tb05673.x.
+[32] Tsibidis, G.D., Mouchliadis, L., Pedio, M., et al., 2020. Modeling ultrafast out-ofequilibrium carrier dynamics and relaxation processes upon irradiation of 
+hexagonal silicon carbide with femtosecond laser pulses. Phys. Rev. B 101 (7), 
+075207. https://doi.org/10.1103/PhysRevB.101.075207.
+[33] Grivickas, V., Linnros, J., Grivickas, P., et al., 1999. Band edge absorption, carrier 
+recombination and transport measurements in 4H-SiC epilayers. Materials Science 
+Engineering B 61, 197–201. https://doi.org/10.1016/S0921-5107（98）00501-7.
+[34] Nilsson, O., Mehling, H., Horn, R., et al., 1997. Determination of the thermal 
+diffusivity and conductivity of monocrystalline silicon carbide (300–2300 K). High. 
+Temp. -High. Press. 29 73–79.
+[35] Han, X., Zhou, J., Li, R., et al., 2025. Surface modification and crystal quality 
+improvement of 4h-SiC film via laser treatment: comparison of continuous wave 
+and femtosecond pulse laser. Materials 18 (8), 1781. https://doi.org/10.3390/ 
+ma18081781.
+[36] Chen, Q., Yao, Y., Zhang, J., et al., 2025. Effect of nitrogen doping concentration on 
+4H-SiC laser slicing. J. Am. Ceram. Soc. 108 (8), e20555. https://doi.org/10.1111/ 
+jace.20555.
+[37] Molian, P., Pecholt, B., Gupta, S., 2009. Picosecond pulsed laser ablation and 
+micromachining of 4H-SiC wafers. Appl. Surf. Sci. 255 (8), 4515–4520. https://doi. 
+org/10.1016/j.apsusc.2008.11.071.
+[38] Mahadik, N.A., Stahlbush, R.E., Klein, P.B., et al., 2017. Carrier lifetime variation 
+in thick 4H-SiC epilayers using two-photon absorption. Appl. Phys. Lett. 111 (22). 
+https://doi.org/10.1063/1.5001935.
+[39] Pearl, S., Rotenberg, N., Van Driel, H.M., 2008. Three photon absorption in silicon 
+for 2300–3300nm. Appl. Phys. Lett. 93 (13). https://doi.org/10.1063/1.2991446.
+[40] Sun, C., You, A., Wong, E., 2011. Impact Ionization Coefficients of Electrons and 
+Holes in 4H-SiC. AIP Conference Proceedings. American Institute of Physics. 
+https://doi.org/10.1063/1.3573753.
+[41] Liu, W., Petit, S., Becker, A., et al., 2002. Intensity clamping of a femtosecond laser 
+pulse in condensed matter. Opt. Commun. 202 (1), 189–197. https://doi.org/ 
+10.1016/S0030-4018(01)01698-4.
+[42] Quan, H., Wang, R., Ma, W., et al., 2024. Femtosecond Laser-Induced Phase 
+Transformation on Single-Crystal 6H-SiC. Micromachines 15 (2), 242. https://doi. 
+org/10.3390/mi15020242.
+[43] Youn, H., Kang, D.H., Lim, J., et al., 2025. Scanning direction dependence on 
+crystal orientations of a femtosecond laser-assisted 4H-SiC wafer slicing. Manuf. 
+Lett. 44, 466–472. https://doi.org/10.1016/j.mfglet.2025.06.055.
+[44] Lenzner, M., Krüger, J., Sartania, S., et al., 1998. Femtosecond optical breakdown 
+in dielectrics. Phys. Rev. Lett. 80 (18), 4076. https://doi.org/10.1103/ 
+PhysRevLett.80.4076.
+[45] Wan, D., Wang, J., Mathew, P., 2011. Energy deposition and non-thermal ablation 
+in femtosecond laser grooving of silicon. Mach. Sci. Technol. 15 (3), 263–283. 
+https://doi.org/10.1080/10910344.2011.595324.
+[46] Yadav, A., Kbashi, H., Kolpakov, S., et al., 2017. Stealth dicing of sapphire wafers 
+with near infra-red femtosecond pulses. Appl. Phys. A 123 (5), 369. https://doi. 
+org/10.1007/s00339-017-0927-0.
+[47] Wei-Wei, L., 2014. Intensity Clamping During Femtosecond Laser Filamentation. 
+Chin. J. Phys. 52 (1), 465–489. https://doi.org/10.6122/CJP.52.465.
+[48] Hou, D., Liu, M., Liu, S., et al., 2024. Indentation fracture of 4H-SiC single crystal. 
+Int. J. Mech. Sci. 270, 109096. https://doi.org/10.1016/j.ijmecsci.2024.109096.
+[49] Gattass, R.R., Mazur, E., 2008. Femtosecond laser micromachining in transparent 
+materials. Nat. Photonics 2 (4), 219–225. https://doi.org/10.1038/ 
+nphoton.2008.47.
+[50] Prasad, K.E., Ramesh, K., 2019. Hardness and mechanical anisotropy of hexagonal 
+SiC single crystal polytypes. J. Alloy. Compd. 770, 158–165. https://doi.org/ 
+10.1016/j.jallcom.2018.08.102.
+[51] Li, H., Wang, H., Li, Y., et al., 2026. Reducing stripping force in ultrasonic-assisted 
+exfoliation of laser-modified 4H-SiC wafers. J. Mater. Process. Technol. 349, 
+119226. https://doi.org/10.1016/j.jmatprotec.2026.119226.
+[52] Kim, E., Shimotsuma, Y., Sakakura, M., et al., 2018. Nano periodic structure 
+formation in 4H–SiC crystal using femtosecond laser double-pulses. J. Superhard 
+Mater. 40 (4), 259–266. https://doi.org/10.3103/S1063457618040056.
+[53] Taylor, R., Hnatovsky, C., Simova, E., 2008. Applications of femtosecond laser 
+induced self-organized planar nanocracks inside fused silica glass. Laser & 
+Photonics Rev. 2 (1-2), 26–46. https://doi.org/10.1002/lpor.200710031.
+[54] Bonse, J., Hohm, ¨ S., Kirner, S.V., et al., 2017. Laser-Induced Periodic Surface 
+Structures— A Scientific Evergreen. IEEE J. Sel. Top. Quantum Electron. 23 (3), 1. 
+https://doi.org/10.1109/JSTQE.2016.2614183.
+[55] Yin-Tang, Y., Ru, H., 2008. Raman analysis of defects in n-type 4H-SiC. Chin. Phys. 
+B 17 (9), 3459. https://doi.org/10.1088/1674-1056/17/9/053.
+B. Li et al. Journal of Materials Processing Tech. 356 (2026) 119482
+21[56] Yamaguchi, M., Ueno, S., Kumai, R., et al., 2010. Raman spectroscopic study of 
+femtosecond laser-induced phase transformation associated with ripple formation 
+on single-crystal SiC. Appl. Phys. A 99 (1), 23–27. https://doi.org/10.1007/ 
+s00339-010-5569-4.
+[57] Sugie, R., Uchida, T., 2017. Determination of stress components in 4H-SiC power 
+devices via Raman spectroscopy. J. Appl. Phys. 122 (19). https://doi.org/10.1063/ 
+1.5003613.
+[58] Chen, H., Lee, S., Kang, M., et al., 2025. Comprehensive structural and interfacial 
+characterization of laser-sliced SiC wafers. Materials 18 (24), 5615. https://doi. 
+org/10.3390/ma18245615.
+B. Li et al. Journal of Materials Processing Tech. 356 (2026) 119482
+22

@@ -1,0 +1,3199 @@
+OPEN
+REVIEW ARTICLE
+Electrons dynamics control by shaping femtosecond
+laser pulses in micro/nanofabrication: modeling,
+method, measurement and application
+Lan Jiang1, An-Dong Wang1, Bo Li1, Tian-Hong Cui2 and Yong-Feng Lu3
+During femtosecond laser fabrication, photons are mainly absorbed by electrons, and the subsequent energy transfer from electrons to ions is of picosecond order. Hence, lattice motion is negligible within the femtosecond pulse duration, whereas femtosecond photon-electron interactions dominate the entire fabrication process. Therefore, femtosecond laser fabrication must be
+improved by controlling localized transient electron dynamics, which poses a challenge for measuring and controlling at the electron level during fabrication processes. Pump-probe spectroscopy presents a viable solution, which can be used to observe electron dynamics during a chemical reaction. In fact, femtosecond pulse durations are shorter than many physical/chemical
+characteristic times, which permits manipulating, adjusting, or interfering with electron dynamics. Hence, we proposed to control
+localized transient electron dynamics by temporally or spatially shaping femtosecond pulses, and further to modify localized transient materials properties, and then to adjust material phase change, and eventually to implement a novel fabrication method.
+This review covers our progresses over the past decade regarding electrons dynamics control (EDC) by shaping femtosecond laser
+pulses in micro/nanomanufacturing: (1) Theoretical models were developed to prove EDC feasibility and reveal its mechanisms;
+(2) on the basis of the theoretical predictions, many experiments are conducted to validate our EDC-based femtosecond laser
+fabrication method. Seven examples are reported, which proves that the proposed method can significantly improve fabrication
+precision, quality, throughput and repeatability and effectively control micro/nanoscale structures; (3) a multiscale measurement
+system was proposed and developed to study the fundamentals of EDC from the femtosecond scale to the nanosecond scale and
+to the millisecond scale; and (4) As an example of practical applications, our method was employed to fabricate some key structures in one of the 16 Chinese National S&T Major Projects, for which electron dynamics were measured using our multiscale
+measurement system.
+Light: Science & Applications (2018) 7, 17134; doi:10.1038/lsa.2017.134; published online 9 February 2018
+Keywords: electrons dynamics control; femtosecond laser; micro/nano fabrication; pulse shaping
+INTRODUCTION
+Because of their ultrashort irradiation periods and ultrahigh intensities, femtosecond laser pulses in some aspects fundamentally change
+the laser-material interactions mechanisms compared with long laser
+pulses, which has created wide-range and exciting new possibilities in
+micro/nanoscale fabrication1–3.
+The ultrahigh intensity makes femtosecond laser-material interactions a strongly nonlinear process4,5. Linear ionization generally
+dominates in free electron generations for continuous or long-pulse
+laser processing of wide bandgap materials6. The intensities of
+femtosecond lasers can easily exceed 1012 W cm− 2, thus nonlinear
+ionization mechanism such as avalanche ionization (~1012 W cm− 2),
+multiphoton ionization (~1013–1014 W cm− 2), and tunnel ionization
+(41015 W cm− 2
+; Ref. 3), can occur in the femtosecond laser fabrication processes. The nonlinear ionizations are almost independent on
+the initial defects of the target materials. Hence, femtosecond laser
+ablation is deterministic and reproducible7, and almost any material
+can be machined using a femtosecond laser, including metals8–10,
+semiconductors11,12, dielectrics13,14, polymers15, two-dimensional
+materials16–20, ultrahard materials21 and biological tissues22,23. In
+addition, ionization mechanism can be adjusted by changing femtosecond laser energy and its temporal/spatial distribution to control
+laser-material interactions24.
+The ultrashort irradiation period of a femtosecond laser also makes
+femtosecond laser-material interactions a strongly nonequilibrium
+process3,25. The duration of a femtosecond laser pulse is much shorter
+than the electron-lattice energy relaxation time (10 − 10 − 10 − 12 s).
+Therefore, laser energy absorption is completed before the lattice
+changes, resulting in a significantly nonequilibrium state between
+electrons and lattices. Hydrodynamic motion and heat conduction
+1
+Laser Micro/Nano-Fabrication Laboratory, School of Mechanical Engineering, Beijing Institute of Technology, Beijing 100081, China; 2Department of Mechanical Engineering,
+University of Minnesota, Minneapolis, MN 55455, USA and 3
+Department of Electrical Engineering, University of Nebraska-Lincoln, Lincoln, NE 68588-0511, USA
+Correspondence: L Jiang, Email: jianglan@bit.edu.cn
+Received 12 April 2017; revised 27 August 2017; accepted 28 August 2017; accepted article preview online 30 August 2017
+The accepted article preview was available with the details: Light: Science & Applications (2018) 7, e17134; doi: 10.1038/lsa.2017.134.
+Light: Science & Applications (2018) 7, 17134; doi:10.1038/lsa.2017.134
+Official journal of the CIOMP 2047-7538/18
+www.nature.com/lsathrough lattices are negligible during the femtosecond pulse duration.
+Thus, recast, thermal damage (microcracks) and heat-affected-zone
+are greatly reduced2
+. Because of the nonequilibrium laser-material
+interactions, including phase change and material removal, are
+essentially determined by laser-electron interactions26,27. Hence, femtosecond laser fabrication must be improved by controlling electron
+dynamics during the fabrication process, which poses a challenge for
+measuring and controlling at the electron level during fabrication
+processes.
+Pump-probe spectroscopy, which has been widely used in fields
+including physics28–33, chemistry34–37 and materials science38–40,
+presents a viable solution for detecting electron dynamics. The basic
+mechanism involves splitting one femtosecond pulse into two subpulses. One sub-pulse is the pump pulse and the other is the probe
+pulse, and the time delay between them can be precisely controlled by
+adjusting the optical path difference. On the basis of this principle,
+Zewail41 and other pioneers developed the discipline of femtochemistry, which elucidates ultrafast chemical reaction processes at the
+electron level42–44. Their research demonstrates how chemical bonds
+change and electrons transfer during chemical reactions45,46. Recently,
+attosecond laser pulses have been used to probe electron dynamics in
+greater detail47–49, and even the electronic charge distribution within
+molecules has been detected34,50,51. In addition, electron dynamics
+during laser-material interactions have been captured through the
+pump-probe technique. For instance, researchers have imaged electron
+excitation, electron spatiotemporal distribution and electron decay on
+the femtosecond scale52–54. Furthermore, the electron collision time
+and laser-induced plasma lifetime can be determined using pumpprobe measurement55–57. The information on electrons measured
+from experiments may contribute to theoretical comprehension and
+prediction.
+Many innovations in measurement technologies could also be
+converted to new methods in fabrication technologies. In the pumpprobe experiments, the observation of electron dynamics is achieved
+by analyzing the probe pulse disturbed by electrons. By increasing the
+energy of the probe laser, the disturbing process can be transformed
+into certain control if it is purposely designed. Much more complex
+pulses other than merely two pulses can be designed to control the
+electron dynamics. Recent developments of optical devices substantially enhanced the capability to shape laser pulses. The amplitude58–63
+/phase64,65/polarization66,67/frequency68,69 can be easily manipulated in
+both temporal and spatial domains. By temporally/spatially shaping
+the femtosecond laser, the local transient electron dynamics can be
+precisely controlled. Many studies have demonstrated that properties
+of atoms and molecules can be controlled by temporal/spatially shaped
+ultrafast laser pulses70–72. For example, using a shaped ultrafast laser
+pulse, atoms can be selectively ionized73–75; spin states can be
+dynamically controlled76–80; molecular ground state rotational
+dynamics and vibrational modes can be manipulated81,82; chemical
+reactions can be controlled83,84 and X-ray line emission from plasma
+under the femtosecond pulse can be significantly enhanced85–87. In the
+field of ultrafast laser fabrication, Herman and Ilday et al5,88–90
+demonstrated the heat accumulation effect can be controlled by
+harnessing high-repetition-rate burst trains of ultrafast laser pulses,
+achieving significant benefits compared with unshaped pulses. Xu
+et al24,91,92 revealed the conceptual significance of controlling coherent
+phonon dynamics for controlling phase change by specifically designed
+ultrafast pulse trains with different pulse delays. Gamaly3 reported
+Table 1 The estimations of optical and thermal properties in classical and improved two-temperature models116
+Property Classical TTM Improved TTM
+Electron heat capacity Ce=γTe Ce ¼ ne ∂hiε
+∂T e
+
+V
+Electron relaxation time te ¼ 3me k
+p2ne k2
+B T e
+te ¼ 3 ffiffiffiffiffi
+me
+p ðkBT Þ
+3=2
+2 ffiffi2
+p pðZ Þ
+2ne e4lnL
+fg 1 þ exp½ mðÞ ne; T =kBT F 1=2
+Electron heat conductivity ke ¼ T e
+T l
+keq ke ¼ 1
+3n2
+e teCe
+Optical property DR ðÞ DR maxD DT e
+ðÞ DT e max
+εð Þ¼ t; r; z 1  o2
+p ðÞ ne t2e
+1þo2t2
+e
+þ i o2
+p ðÞ ne t2e
+o 1þo2t2 ðÞe
+
+þ Dε2ðÞ contribution of the interband transition
+a bc 14 000
+Electron temperature
+Lattice temperature
+Electron temperature
+Lattice temperature Existing model
+Experiments
+Proposed model
+Temperature (K)Temperature (K)
+Threshold fluence (J cm–2)
+12 000
+10 000
+8000
+6000
+4000
+2000
+0
+14 000 1
+0.8
+0.6
+0.4
+0.2
+0
+12 000
+10 000
+8000
+6000
+4000
+2000
+0 –5 5 10 15 20 25 30
+Time (ps)
+0 –5 5 10 15 20 25 30 102 103
+Pulse duration (fs)
+104 105
+Time (ps)
+0
+Figure 1 The calculated electron and phonon temperatures of 200 nm gold film irradiated by a 140 fs, 1053 nm pulse at 0.2 J cm− 2 by (a) the classical
+model and (b) the improved model. (c) The predicted damage threshold fluences of 200 nm gold film processed by a 1053 nm laser at different pulse.
+Reproduced from Ref. 117 (with the permission of SPIE).
+Electrons dynamics control
+L Jiang et al
+2
+Light: Science & Applications doi:10.1038/lsa.2017.134controlling over the ablation rate and phase state of laser-produced
+plume by using temporal/sptial pulse shaping. Sheppard and Wilson93
+produced the Bessel beam with an annular lens, and Marcinkevičius
+et al94 and Courvoisier et al95–97 obtained some micro/nanostructures
+by spatially shaping ultrafast laser pulses.
+Although various results have been obtained to control the lasermaterial interactions, electron dynamics have not been extensively
+studied or deliberately controlled, which is vital for laser micro/nano
+fabrication. In femtosecond laser micro/nano fabrication process,
+photons are mainly absorbed by electrons, and the subsequent energy
+transfer from electrons to ions is of picosecond order
+(10 − 12 − 10− 10 s). Hence, lattice motion is negligible within the
+femtosecond pulse duration, and femtosecond photon− electron
+interactions are the only factor to be considered, which dominates
+the subsequent fabrication processes (10 − 10–10− 3 s). Therefore,
+femtosecond laser fabrication must be improved by controlling
+localized transient electron dynamics. The key challenge is to measure
+and control at the electron level during fabrication processes. Pumpprobe spectroscopy presents a viable solution, which can be used to
+observe electron dynamics during a chemical reaction. In the pumpprobe experiments, the observation of electron dynamics is achieved
+by analyzing the probe pulse disturbed by electrons. By increasing the
+energy of the probe laser, the disturbing process can be transformed
+into certain control if it is purposely designed. Therefore, we propose
+the core idea of electrons dynamics control (EDC; Supplementary
+Movie 1, Supplementary Information): By shaping the amplitude,
+phase and polarization of femtosecond pulses in temporal and spatial
+domains, we are able to control photon–electron interactions, and
+then to control the localized transient electron dynamics (including
+electron density, temperature and excited-state distribution), and
+further to modify localized transient materials properties, and then
+to adjust material phase change, and finally to implement the novel
+fabrication method. We have devoted our efforts on using EDC to
+improve femtosecond micro/nano fabrications for more than a
+decade. This review summarizes our recent progresses based on
+EDC by shaping femtosecond pulses in micro/nanofabrication:
+1) Theoretical modeling for EDC feasibility: four models were
+developed, which consists of the ab initio calculations for electron
+dynamics98–107, a revised molecular dynamics simulation for phase
+change108,109, a plasma model for ionization processes110–115 and
+an improved two-temperature model for energy transport116–118.
+2) Experiments for EDC validation: By shaping a femtosecond pulse
+in temporal or spatial domains, the photon-electron interactions
+can be controlled to adjust the localized transient electron
+dynamics to implement the novel fabrication methods. Various
+experiments were conducted to validate the effectiveness of EDC.
+Based on EDC, we proposed to:
+▪ control the localized transient electron density to induce resonance absorption, by which microchannel processing efficiency
+was increased by 56 times and the maximum aspect ratio was
+extended by three times119,120;
+–1.1e–2 9e–4
+Difference
+800nm+800nm
+0 5 10 0 10 20 30 0 20 40
+30
+20
+10
+0
+0.2
+0.1
+0.0
+–0.1
+–0.2
+0.8
+0.6
+0.4
+0.2
+0.0
+0.2
+0.1
+0.0
+–0.1
+–0.2
+0.0
+–0.1
+–0.2 0 10 20 0 10 20
+0.1
+0.2
+c
+d
+a
+b
+Time (fs) Time (fs) Time (fs)
+Time (fs) Time (fs)
+Time (fs) Time (fs) Time (fs)
+20
+15
+10
+5
+0
+0 25 50 75 100 125 50 75 100 125 50 75 100 125 0 25 0 25
+Electric amplitude (a.u.) Electric amplitude (a.u.)
+Electric amplitude (a.u.) Electric temperature (105K)
+Electric amplitude (a.u.) Excitation energy (eV per atom)
+1.5e–2 –1.1e–2 1.5e–2 –9e–4
+Two pulses 1:1 Two pulses 4:1
+400nm+800nm 800nm+400nm
+Figure 2 Schemes of electrons dynamics adjusted by shaped femtosecond laser pulses. Electric fields of the applied laser pulse and time-dependent excited
+electrons of diamond with different (a) pulse delays99 and (b) sub-pulse numbers99.(c) Electric fields of the applied laser pulse (top panel) and the electron
+density change of diamond from that in the ground state after laser termination with different pulse energy ratios99.(d) Time-dependent electron temperature
+of fused silica with different pulse dual-wavelengths111. Reproduced from Ref. 99 (with the permission of IOP) and Ref. 111 (with the permission of AIP
+publishing).
+Electrons dynamics control
+L Jiang et al
+3
+doi:10.1038/lsa.2017.134 Light: Science & Applications▪ modify free electron density and the corresponding photon
+absorption efficiency, then modulate material properties, by
+which laser-assisted chemical etching rate was enhanced by 37
+times121;
+▪ adjust electron generation on fabricated material surfaces,
+through which the periods, orientations and structures of the
+surface ripples can be effectively adjusted122,123;
+▪ control electron density and its distribution, through which we
+obtained controllable micro/nano hierarchical structures on
+material surfaces and enhancement factors of surface-enhanced
+Raman scattering (SERS) up to 1.1 × 109 (Refs. 124–126);
+▪ control electron density distribution using temporally shaped
+femtosecond laser pulse to modify chemical and physical properties of materials, by which polymorphous Au-MoS2 hybrids were
+prepared127;
+▪ adjust the phase change mechanism by changing photon-electron
+interactions, which reduced the recast layer thickness by 60%
+(Ref. 128);
+▪ manipulate electron density distribution using spatially modulated femtosecond laser pulse, by which deep subwavelength
+(B1/14 of the laser wavelength) and high conductivity (B1/4 of
+the bulk gold) nanowires were fabricated in the open air129.
+3) Measurements for EDC fundamentals: A multiscale measurement
+system (from femtosecond scale to millisecond scale) was proposed
+and developed for understanding the electron dynamics during
+femtosecond laser ablation. It comprises a pump-probe shadowgraph imaging technique130,131, time-resolved plasma
+photography132,133, laser-induced breakdown spectroscopy
+(LIBS)134 and commercialized fast imaging device (CCD). We
+reveal the multiple time scale fundamentals during femtosecond
+laser-material interactions, including the femtosecond-scale propagation of a laser pulse, picosecond-scale generation/evolution of
+laser-induced plasma, nanosecond-scale plasma ejection/expansion,
+and millisecond-scale hole formation.
+4) Applications for the EDC method: Our proposed method was used
+to fabricate some key structures. Using spatially-shaped femtosecond pulses, we optimized electron density distribution in plasma
+at the focus point, and then manipulated plasma expansion and
+phase change, which was used to drill microholes with a diameter
+of 1.6 μm and an aspect ratio of 330:1 (Refs. 132,135).
+Furthermore, we revealed the forming mechanisms of the highquality and high aspect-ratio microholes using the multiscale timeresolved measurement system131.
+MODELING FOR EDC FEASIBILITY
+Modeling method
+Femtosecond photon–electron interactions dominate the entire nonequilibrium and nonlinear laser fabrication processes, including the
+absorption of laser energy by electrons, energy transfer from electrons
+to lattices, plasma generation, phase change136–138 and material
+modification. These interactions range from nanometers to millimeters spatially and from femtoseconds to microseconds temporally.
+Although a growing body of experimental observations exists, a
+comprehensive model remains unavailable. Such a model is essential
+for revealing the fundamental science underlying ultrafast lasermaterial interactions. According to the applicable time and space
+scales of each involved process, four fundamental models were used:
+1) The ab initio model based on the time-dependent density functional theory (TDDFT) was employed to understand initial nonlinear laser radiation absorption through photon-electron
+interactions98,99.
+In TDDFT, the fundamental variable is not the many-body wave
+function in quantum mechanics, but the electronic density. This
+time-dependent electron density is determined by solving an
+auxiliary set of noninteracting Kohn-Sham equations, where the
+laser fields are treated as time-dependent spatial uniform external
+vector potentials. Describing the motion of the electrons in the
+system, the time-dependent Kohn-Sham equation for single
+particle orbitals is
+i_
+∂
+∂t
+c !r ; t  ¼ HKS !r ; t c !r ; t  ð1Þ
+nr!; t  ¼ X
+i
+c !r ; t 	  	 	
+	
+2 ð2Þ
+where nr!; t  is the electron density and HKS !r ; t  is the Kohn1.0
+0.8
+Reflectivity Laser intenstiy
+Laser intenstiy
+Laser intenstiy
+Laser intenstiy
+Laser intenstiy
+Reflectivity
+Radius (μm)
+0.6
+0.4
+0.2
+0
+1.0
+0.8
+0.6
+0.4
+0.2
+0
+Time (fs)
+Time (fs)
+Depth (nm)
+400
+0
+100
+200
+300
+Depth (nm)
+0
+100
+200
+300
+Depth (nm)
+0
+100
+200
+300
+Depth (nm)
+0
+100
+200
+300
+Depth (nm)
+0
+100
+200
+300
+300
+200
+100
+400
+300
+200
+100
+Time (fs)
+400
+300
+200
+100
+50
+25
+–25
+–50
+0
+Radius (μm)
+50
+25
+–25
+–50
+0
+Radius (μm)
+50
+25
+–25
+–50
+0
+Radius (μm)
+50
+25
+–25
+–50
+0
+Radius (μm)
+50
+25
+–25
+–50
+0
+Radius (μm)
+50
+25
+–25
+–50
+0
+Radius (μm)
+50
+25
+–25
+–50
+0
+Reflectivity 1.0
+0.8
+0.6
+0.4
+0.2
+0
+Radius (μm)
+50
+25
+–25
+–50
+0
+Reflectivity 1.0
+0.8
+0.6
+0.4
+0.2
+0
+Time (fs)
+Time (fs)
+400
+300
+200
+100
+400
+300
+200
+100
+Radius (μm)
+50
+25
+–25
+–50
+0
+Reflectivity 1.0
+120
+100
+80
+60
+40
+20
+120
+100
+80
+60
+40
+20
+120
+100
+80
+60
+40
+20
+120
+100
+80
+60
+40
+20
+120
+100
+80
+60
+40
+20
+0.8
+0.6
+0.4
+0.2
+0
+Radius (μm)
+50
+25
+–25
+–50
+0
+Pulse delay: 0 fs
+Pulse delay: 0 fs
+Pulse delay: 100 fs
+Pulse delay: 100 fs
+Pulse delay: 200 fs
+Pulse delay: 200 fs
+Pulse delay: 300 fs
+Pulse delay: 300 fs
+a b c d e Pulse delay: 400 fs
+f gh i j Pulse delay: 400 fs
+1.0
+0.8
+0.6
+0.4
+0.2
+0.0
+100
+75.0
+50.0
+25.0
+0.0
+Figure 3 Simulation of materials properties adjusted by varying pulse delay within a femtosecond laser pulse train. (a–e) Reflectivity of the material surface
+and (f–j) the corresponding peak laser intensity distribution at different pulse delays.
+Electrons dynamics control
+L Jiang et al
+4
+Light: Science & Applications doi:10.1038/lsa.2017.134Sham Hamiltonian given by
+HKS !r ; t  ¼ 1
+2m
+!p þ e
+c A
+!totðÞt
+2
+þ Vion !r ; t 
+þe2 R
+dr0 n !r ;t
+
+!r !r 0 	
+	 		
+þ VXC !r ; t  ð3Þ
+where Vion !r ; t  is the electron-ion potential and VXC !r ; t  is
+the exchange-correlation (XC) potential.The time evolution of the
+wave function over a short period, Δt, can be approximately
+calculated as follows:
+c !r ; t þ Dt  ¼ e
+iH^ KSðÞ tþDt Dt
+2 e
+iH^ KSðÞt Dt
+2 c !r ; t  ð4Þ
+2) The molecular dynamics model was employed to reveal the phase
+change resulting from electron-ion interactions109. In the molecular dynamics model, Newtonian equations of motion of a set of
+N particles are solved to describe the phase change process.
+mi
+d2rt
+dt2 ¼ ft; ft ¼∂U
+∂t ð5Þ
+where ri is the coordinate of the ith atom, and fi is the force
+acting on the ith atom that is usually derived from potential
+energy U(r) (Ref. 139):
+Urð Þ¼ q1q2
+4pεr
+þ D0 e
+gðÞ 1r=r0  2eg=21ðÞ r=r0
+hi ð6Þ
+i k mn
+j l op
+1.0×104
+1.2×104
+3.0×103
+Density (kg m–3) Density (kg m–3)
+6.0×103 9.0×103 3.0×103 6.0×103 9.0×103
+Density (kg m–3 Density (kg m ) –3)
+3.0×103 6.0×103 9.0×103
+1.2×104
+1.2×104
+1.0×104
+8.0×103
+6.0×103
+4.0×103
+2.0×103
+0.0
+3.0×10 0 3 6.0×103 9.0×103 0
+1.0×104
+8.0×103
+6.0×103
+4.0×103
+2.0×103
+0.0
+00
+1.0×104
+8.0×103
+6.0×103
+4.0×103
+2.0×103
+0.0
+20
+15 ps
+20 ps
+50 ps
+92 ps
+200 ps
+15 ps
+20 ps
+50 ps
+92 ps
+200 ps
+15 ps
+20 ps
+50 ps
+92 ps
+200 ps
+15 ps
+Binodal Binodal
+Spinodal Spinodal
+z=–7 nm
+z=–7nm
+Dynamic film surface
+Binodal
+Spinodal
+Dynamic film surface
+Binodal
+Spinodal
+20 ps
+50 ps
+92 ps
+200 ps
+15
+10
+5
+0
+20
+15
+10
+5
+0
+–5
+–5
+8.0×103
+6.0×103
+Temperature (K) Temperature (K)
+Temperature (K) Temperature (K)
+Temperature (K) Temperature (K)
+Stress (GPa) Stress (GPa)
+4.0×103
+2.0×103
+0.0
+1.0×104
+8.0×103
+6.0×103
+4.0×103
+2.0×103
+0.0
+1.2×104
+1.0×104
+8.0×103
+4.0×103
+2.0×103
+0.0
+6.0×103
+700 500 300 100 –100 –300 –500 –700
+Z (Å)
+700 500 300 100 –100 –300 –500 –700
+Z (Å)
+700 500 300 100 –100 –300 –500 –700
+Z (Å)
+700 500 300 100 –100 –300 –500 –700
+Z (Å)
+d Laser fluence=0.28 J cm h –2 1pulse 200ps Laser fluence=0.28 J cm–2 20pulse 200ps
+80
+40
+0
+–40
+–80
+X (Å)
+80
+40
+0
+–40
+–80
+X (Å)
+700 350 0 –350 –700 –1050 –1400 –1750 –2100 –2450 –2800
+Z (Å)
+700 350 0 –350 –700 –1050 –1400 –1750 –2100 –2450 –2800
+Z (Å)
+Z (Å)
+c Laser fluence=0.28 J cm–2 1pulse 92ps Laser fluence=0.28 J cm g –2 20pulse 92ps
+80
+40
+0
+–40
+–80
+X (Å)
+80
+40
+0
+–40
+–80
+X (Å)
+700 350 0 –350 –700 –1050 –1400 –1750 –2100 –2450 –2800 700 350 0 –350 –700 –1050 –1400 –1750 –2100 –2450 –2800
+Z (Å)
+b Laser fluence=0.28 J cm f –2 1pulse 50ps Laser fluence=0.28 J cm–2 20pulse 50ps
+80
+40
+0
+–40
+–80
+X (Å)
+80
+40
+0
+–40
+–80
+X (Å)
+700 350 0 –350 –700 –1050 –1400 –1750 –2100 –2450 –2800
+Z (Å)
+700 350 0 –350 –700 –1050 –1400 –1750 –2100 –2450 –2800
+Z (Å)
+80
+ae
+40
+0
+–40
+–80
+700 350 0 –350 –700 –1050 –1400
+Laser fluence=0.28 J cm–2 1pulse 15ps Laser fluence=0.28 J cm–2 20pulse 15ps
+–1750 –2100 –2450 –2800
+X (Å)
+80
+40
+0
+–40
+–80
+X (Å)
+Z (Å)
+700 350 0 –350 –700 –1050 –1400 –1750 –2100 –2450 –2800
+Z (Å)
+Figure 4 Schemes of phase change controlled by varying the pulse delay in a fs pulse train108. Snapshots of nickel thin films irradiated by femtosecond laser
+(a–d) single pulse and (e–h) 20 pulse trains with the total fluence of 0.28 J cm− 2, where X is in the direction of Ni (100) surface and Z is in the direction of
+laser irradiance. Lattice temperature and stress distributions at different times for (i and k) the single pulse and (j and l) the 20 pulse trains. Time evolution
+of the system in the ρ-T plane for different regions for (m and n) the single pulse and (o and p) the 20 pulse trains. Arrows indicate the time evolution.
+Reproduced from Ref. 108 (with the permission of AIP publishing).
+Electrons dynamics control
+L Jiang et al
+5
+doi:10.1038/lsa.2017.134 Light: Science & Applications3) We proposed the plasma model with quantum treatment to
+investigate plasma generation and changes (ionization and recombination)110,113–115.
+In the plasma model114,115, the free electron density distribution
+in dielectrics under a femtosecond laser pulse is obtained by
+solving the Fokker − Planck Equation:
+∂neðÞ t;r;z
+∂t ¼ atItðÞ ;r;z neð Þþ t; r;z dN ðÞ ItðÞ ; r;z N
+ neðÞ t;r;z
+t ð7Þ
+where t is time, r is the distance to the Gaussian beam axis, z is the
+depth from the surface of the bulk material, ne(t,r,z) is the free
+electron density, τ is the free electron recombination time, αi is the
+impact ionization constant, and δN is the cross-section of Nphoton absorption.
+The optical properties of ionized dielectrics are calculated using
+the Drude model. The spatial and temporal dependence of the
+complex dielectric function for the plasma is expressed as:
+εð Þ¼ t; r;z 1  o2
+pðÞ ne t2e
+1 þ o2t2
+e
+þ i o2
+pðÞ ne t2e
+o 1 þ o2t2
+e
+ ! ð8Þ
+where opð Þ¼ ne
+ffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffi
+neðÞ t;r;z e2=meε0
+p is the plasma frequency and
+τe is the free electron relaxation time, calculated as, follows by
+applying formulas derived from the Boltzmann transport Equation:
+teð Þ¼ t; r;z 3 ffiffiffiffiffiffi
+me
+p kBTe ðÞ ðÞ t;r;z 3=2
+2 ffiffi2 p p Z ðÞ2neðÞ t;r;z e4lnL
+1 þ exp m ne ðÞ ; Te =kBTe ðÞ ðÞ ðÞ t; r;z F1=2
+ð9Þ
+where Z* is the ionization state, me is the electron mass, kB is the
+ac 0
+b
+0
+40
+80 CD AB
+CD
+CD
+AB
+AB
+120
+40
+80
+120
+0
+40
+80
+120
+0
+50
+100
+Depth (nm) Depth (nm)
+Depth (nm) Depth (nm) Depth (nm)
+150
+0 fs
+25 fs
+50 fs
+75 fs
+200
+250
+0
+50
+100
+150
+200
+250
+40 20 0
+Radius (μm)
+Radius (μm) Radius (μm)
+20 40
+1.0 0.5 0.0 0.5 1.0 1.0 0.5 0.0 0.5 1.0
+400nm+800nm
+Energy ratio 2:1
+Energy ratio 1:1
+Energy ratio 1:2
+5.0 J cm–2
+4.0 J cm–2
+5.0 J cm–2
+4.0 J cm–2
+5.0 J cm–2
+4.0 J cm–2
+800nm+400nm
+800nm+800nm
+Figure 5 Schemes of ablation crater shape controlled by shaped femtosecond laser pulse110–112.(a) Ablation crater shapes created by femtosecond pulse
+trains consisting of double pulses with different pulse delays at a total fluence of 5 J cm− 2 and central wavelength of 780 nm. (b) Ablation crater shapes
+created by femtosecond laser pulse trains with different wavelength composition at the total fluence of 5.0 J cm− 2 and the pulse delay of 50 fs. (c) Ablation
+crater shapes created by 800 nm femtosecond pulse trains consisting of double pulses with three different energy ratios at the pulse delay of 50 fs.
+Reproduced from Ref. 110 (with the permission of IOP), 111 (with the permission of AIP publishing) and 112 (with the permission of Springer).
+1 (μs~ms)
+2 (ps~fs)
+a
+b
+c
+d
+3 (ps~fs)
+4 (ps~fs)
+Figure 6 Temporally shaping femtosecond pulses: (a) a conventional
+femtosecond pulse is temporally shaped into a pulse train; (b) the number of
+sub-pulses within a train can be controlled; (c) the delay between sub-pulses
+can be controlled; (d) the energy ratio of sub-pulses can be controlled.
+Electrons dynamics control
+L Jiang et al
+6
+Light: Science & Applications doi:10.1038/lsa.2017.134Boltzmann constant, F1/2 denotes the Fermi-Dirac integrals, μ is
+the chemical potential and ln Λ is the Coulomb logarithm.In
+addition, the wave-particle duality of photon is also considered to
+predict the formation mechanism of laser-induced periodic surface
+structures110.
+4) We proposed the improved two-temperature model with full-run
+quantum treatment to predict the electron and lattice temperature
+distributions116,117. In the improved two-temperature model,
+electron and lattice temperatures are given by
+CeðÞ Te
+∂Te
+∂t ¼ ∇  keðÞ Te ∇Te ½  GTð Þþ e  Tl SzðÞ ð ; t 10Þ
+ClðÞ Tl
+∂Tl
+∂t ¼ GTðÞ ð e  Tl 11Þ
+where Te is the electron temperature, Tl is the lattice temperature,
+Ce is the electron heat capacity, Cl is the lattice heat capacity, ke is
+the electron heat conductivity, G is the electron-lattice coupling
+factor, and S is the laser source term.
+The two-temperature model was improved by us as follows116: (1)
+using the Fermi distribution, the heat capacity of the free electrons was
+calculated; (2) free-electron relaxation time and electron conductivity
+were determined using a quantum model derived from the Boltzmann
+transport equation for dense plasmas; and (3) the free-electron heating
+and interband transition were taken into account using a modified
+Drude model as Equations (8) and (9) to calculate the reflectivity and
+absorption coefficient. Table 1 compares the estimates of optical and
+thermal properties between classical and improved two-temperature
+models. Figure 1 demonstrates the differences in (a, b) electron and
+phonon temperatures between the classical approach and the
+improved model. The improved model significantly increases the
+prediction precisions of the damage thresholds compared with the
+classical model, as shown in Figure 1c117.
+The four theoretical models are suitable for systems with different
+temporal and spatial scales and must be employed in combination to
+compensate for each other’s limitations. In our improved twotemperature model, the electron density is assumed to be constant.
+Consequently, the model is not suitable when the bound electrons in
+non-metals are substantially ionized by a femtosecond laser pulse. The
+plasma model is proposed to consider the ionization process in
+nonmetals, but material ablation is assumed to commence when the
+free electron density reaches the critical density without the consideration of phase changes, for example, melting, vaporization,
+Coulomb explosion and electrostatic repulsion. Moreover, the molecular dynamics can be used to identify the relative roles of different
+phase change mechanisms. However, the interatomic potential
+Grating Grating Lens SLM
+Reflector Reflector
+Polarizer
+Attenuator
+Computer control
+Hexapod stage Halogen light
+Dichroic mirror
+Shutter
+Objective lens
+Sample
+W
+U
+V
+Half wave
+plate
+Fs laser Pulse shaper
+Reflector lens
+Lens
+CCD
+Figure 7 Schematic of the experimental setup for temporal shaping of femtosecond pulses. Reproduced from Ref. 141(with the permission of Springer).
+1 μm 1 μm
+a b c d
+1 μm
+D1: 185.6441 um
+D1: 12.28527 um
+Figure 8 Holes machined using (a) five 355-nm nanosecond pulses (duration of 30 ns, energy of 0.16 μJ)119,(b) five 800-nm femtosecond pulses (duration
+of 120 fs, energy of 0.12 μJ)119,(c) five femtosecond-nanosecond pulse pairs119,(d) an 800 nm femtosecond laser double-pulse train (duration of 50 fs,
+energy of 20 μJ) 120. Reproduced from Ref. 119 (with the permission of OSA) and Ref. 120 (with the permission of OSA).
+Electrons dynamics control
+L Jiang et al
+7
+doi:10.1038/lsa.2017.134 Light: Science & Applicationsremains constant in the molecular dynamics model, even though it in
+fact changes dramatically during strong ionizations. The ab initio
+method is therefore used to describe a system with no parameterization, which facilitates the investigation of processes whose mechanisms
+are not fully understood. In a typical ab initio method, the potential
+energy for a particular electronic state is defined by the electronic
+Schrödinger equation. However, the computational demand of ab
+initio calculation is substantial, and impact ionization is not considered
+because the theory is based on orbitals that interact only through the
+mean field. The exact time-dependent xc potential and the functional
+for physical observables are still being studied.
+On the basis of the aforementioned factors, during femtosecond
+laser-material interactions, the target material can be conceptually
+divided into three systems: the electron system, atom or molecule
+system and plasma system outside the bulk material. The ab initio
+model can be applied to sub-nanometers sampling areas to determine
+the ionization mechanisms102 and multiphoton absorption cross
+section104. The revised molecular dynamics can be employed to
+determine the phase change mechanisms in areas of tens to hundreds
+of nanometers within an electric field formed by the plasma system
+outside the bulk material, which is calculated using our plasma
+model108. The plasma model can be used to describe the electron
+system for photon absorption and plasma generation (ionization) and
+recombination before the lattice actually changes110,114. Our improved
+two-temperature model can be employed to calculate energy transport
+through electron-phonon interactions116,117. Using the models, we
+validated the concept of EDC and predicted its potentials in ultrafast
+laser micro/nanofabrication88–107.
+Simulation results
+In this section, we report several representative simulation results. As
+shown in Figure 2, the time-dependent electrons dynamics in
+materials irradiated by temporally shaped femtosecond laser pulse
+train have been calculated based on TDDFT99 and the improved twotemperature model111. The simulation results indicated that increasing
+pulse delay from 10 to 30 fs markedly increased the number of excited
+electrons and absorbed energy (Figure 2a). However, the excitation
+energy decreased as the sub-pulse number per train increased from 1
+to 4 (Figure 2b). Furthermore, the shaped pulse energy and
+wavelength distribution were also determined to be key parameters
+for changing the electron density and temperature (Figure 2c and 2d).
+The results indicated that localized transient electrons dynamics,
+including the number of excited electrons, excitation energy, electron
+density distribution, and electron temperature, can be controlled by
+shaping femtosecond pulses (pulse delay, sub-pulse number, pulse
+energy ratio and dual-wavelength distribution).
+We theoretically demonstrated that localized transient materials
+properties can be effectively modulated through localized transient
+EDC by temporally shaping femtosecond laser pulses (Figure 3). The
+reflectivity and corresponding peak laser intensity distribution were
+completely changed by varying the pulse delays. Moreover, the
+electron density was adjusted by varying the pulse delay, and
+reflectivity decreased as the pulse delay increased because of the free
+20
+–400
+–300
+–200
+–100
+Depth (nm)
+0
+–400
+–300
+–200
+–100
+0
+Single pulse
+Double pulse
+p=350 fs
+–400
+–300
+–200
+–100
+0
+–400
+–1.5 –1.0 –0.5 0.0 0.5 1.0 1.5
+2.000E+21
+ne (cm–3)
+1.500E+21
+1.000E+21
+5.000E+20
+0.000
+–1.5 –1.0 –0.5 0.0
+Radius (μm)
+0.5 1.0 1.5
+–1.5 –1.0 –0.5 0.0 0.5 1.0 1.5 –1.5 –1.0 –0.5 0.0 0.5 1.0 1.5
+–300
+–200
+–100
+0
+3.0
+O
+Si
+200 400 600 800
+Wave number (cm–1)
+1000 1200
+Single pulse
+Double pulse
+D2
+D2
+D1
+D1
+2.6
+2.2
+1.8
+1.4
+0 500 1000 1500 2000
+Pulse delay (fs)
+20
+16
+12
+8
+4
+0
+0 100 200 300 400 500 600
+Original beam
+Transmitted beam
+Original beam
+Transmitted beam
+Original beam
+Transmitted beam
+Original beam
+Transmitted beam
+16
+12
+Laser intensity (1013W cm–2)
+Percent area of the reduced spectrum
+under D2=605 cm–1 line
+Intensity (arbitrary units)
+8
+4
+0
+20
+16
+12
+Laser intensity (1013W cm–2)
+8
+4
+0
+20
+16
+12
+Laser intensity (1013W cm–2) Laser intensity (1013W cm–2)
+8
+4
+0
+0 100 200 300 400 500 600
+Time (fs) Time (fs)
+0 100 200 300 400 500 600 0 100 200 300 400 500 600
+Time (fs) Time (fs)
+(fs~ps)
+(ns~ms)
+te = 0
+a
+t
+s
+u
+op
+qr
+b
+gh
+cd
+ij
+e k 0 fs 50 fs
+m 100 fs 350 fs
+l
+n
+f
+te = 20 te = 45 te = 90 20 μm
+10 μm 20 μm
+5 μm 10 μm
+5 μm
+2 μm 2 μm
+2 μm 2 μm te = 150
+te = 150
+te te = 0 te = 20 te = 45 = 90
+Figure 9 Morphology evolution of the sample surface exposed by (a–e) a femtosecond laser single pulse; (f–j) femtosecond laser double pulses at different
+stages of the etching process, the pulse delay is 350 fs. The SEM images have varying scale bars. (k–n) Simulation of the free electron density distributions
+and (o–r) center laser intensity distributions in fused silica irradiated by femtosecond double pulses at different pulse delays. (s) Schematic diagram of the
+manufacturing and Si-O bond structure. (t) Normalized Raman spectra of modified regions irradiated using femtosecond laser single and double pulses (the
+pulse delay is 350 fs) in fused silica. Dashed lines below the D2 peaks are baselines used in the peak area measurement in u. Inset is the schematic
+diagram of 4- and 3-membered ring structures. (u) Percent area of the total reduced Raman spectrum under the D2 line versus different pulse delays. The
+femtosecond laser with wavelength of 800 nm, duaration of 50 fs and repetition rate up to 1 KHz. The laser fluence is fixed at 9.46 J cm− 2 in all
+experiments and the energy distribution ratio is 1:1. Reproduced from Ref. 121 (with the permission of NPG).
+Electrons dynamics control
+L Jiang et al
+8
+Light: Science & Applications doi:10.1038/lsa.2017.134electron density was lower. Thus, the original laser intensity distribution was considerably reshaped, providing substantial control over the
+energy absorption process. The results demonstrated that by controlling localized transient electron dynamics through shaping femtosecond pulses, the localized transient material properties, such as the
+reflectivity and absorption coefficient, can be modified.
+Meanwhile, we studied the phase change mechanisms in materials
+such as nickel thin films under irradiation by femtosecond laser pulse
+trains by using molecular dynamics simulations and the twotemperature model108. The theoretical simulation revealed that more
+and smaller high-quality uniform nanoparticles can be obtained on the
+nickel thin film by femtosecond laser pulse trains compared with
+conventional pulses (Figure 4a–4h). The use of pulse train reduced the
+electron temperature and electron thermal conductivity dramatically
+because of the lower intensity of the sub-pulses or higher transient
+surface temperatures, which left the absorbed energies deposited
+mainly within the nanoscale layers of the dynamic film surface
+(Figure 4i and 4j). By designing the pulse train, smaller film
+compressive stresses and tensile stresses can be obtained, which
+reduced microcracks (Figure 4k and 4l). Furthermore, a transition
+from phase explosion to critical point phase separation (Figure 4m–
+4p) enabled small uniform nanoparticle generation. The modulated
+phase change mechanism was considered the main factor for the
+morphology control. Both the compressive and tensile stresses can be
+reduced by the pulse trains, leading to the critical point phase
+separation within the uppermost films and no liquid-vapor phase
+separation within the subsurface films when total laser fluence was
+slightly above the volumetric phase change threshold fluence of single
+pulse ablation. Therefore, the results demonstrated that the phase
+change mechanism can be controlled by carefully designing the pulse
+train parameters.
+The ablation shape modulated by designed femtosecond pulse trains
+on fused silica was validated using our plasma model110–112. The crater
+shapes of the fused silica and the spacing of the subwavelength ripples
+differed greatly among sub-pulses with different delay times, wavelengths and energy distributions. The ablation depths were approximately 170, 145, 102 and 91 nm for pulse delays of 0, 25, 50 and 75 fs,
+respectively (Figure 5a). The ablation depths were approximately 186,
+43 and 139 nm, and the ablation radii were approximately 860, 630
+and 410 nm for pulse trains of 400+800, 800+400 and 800+800 nm,
+respectively (Figure 5b). For 4.0 J cm− 2, the depths of the microholes
+were 77, 84 and 71 nm (depth from the surface to the position of line
+AB), and the corresponding radii of the ablation craters were 250, 160
+and 270 nm for the energy ratios of 1:2, 1:1 and 2:1, respectively; For
+5.0 J cm− 2, the depths of the microholes were 80, 95 and 70 nm
+(depth from the surface to the position of line CD), and the
+corresponding radii of the ablation craters were 430, 410 and
+440 nm for the energy ratios of 1:2, 1:1 and 2:1, respectively
+(Figure 5c). Calculations based on the plasma model revealed that
+the time-dependent free electron density differed substantially among
+laser pulses with different parameters. Changing the ionized electron
+density distributions significantly modified the optical and thermal
+properties of the material. This interaction process greatly altered
+ablation shape and subwavelength ripple. The results indicated that by
+1.05 Fth 1.16 Fth
+c eg
+df h
+a b
+i jk l
+m n o
+Δt = 0 fs
+E
+0.6Fth 1.2Fth 1.8Fth Ns=3
+Ns=4
+Ns=2 Ns=2Ns=3
+Ns=1 Ns=1
+2Fth
+2Fth 2Fth 2Fth
+Δt = 50 fs Δt = 0 fs Δt = 100 fs Δt = 300 fs
+Δt = 50 fs Δt = 200 fs Δt = 400 fs
+2 μm 2 μm 4 μm 1 μm 1 μm 1 μm
+1 μm 1 μm
+–0.3
+AFM profile
+–0.4
+–0.5
+–0.6
+–0.7
+0.0 0.5 1.0 1.5
+Distance (μm)
+2.0
+1 μm 1 μm 4 μm 1 μm
+2 μm 2 μm 2 μm
+2 μm 2 μm 2 μm 2 μm
+Depth (μm)
+E E
+LSFL(//E)
+HSFL(⊥E)
+Figure 10 Control of period, orientation and topology of the LIPSS on the surface of fused silica via symmetrically shaped femtosecond pulses. (a–h) LSFL
+changes to HSFL with different orientation under certain pulse fluences and pulse delays on fused silica122.(i–o) SEM images of representative HSFL (i–k),
+LSFL (m–o) and double-grating structure (l) on fused silica for single-pulse trains (Ns=1), double-pulse trains (Ns=2), triple-pulse trains (Ns=3) and
+quadruple-pulse trains (Ns=4), respectively123. Reproduced from Ref. 122 (with the permission of OSA) and Ref. 123 (with the permission of OSA).
+Electrons dynamics control
+L Jiang et al
+9
+doi:10.1038/lsa.2017.134 Light: Science & Applicationscontrolling femtosecond pulses trains, the final material modification
+can be improved.
+The model simulations validate theoretical feasibility of EDC,
+providing a theoretical prediction and guide for practical experiments
+and applications. Furthermore, our models and subsequent multiscale
+measurements can form a mutually-supporting system. According to
+the theoretical prediction, a novel fabrication method based on
+temporally and spatially shaped pulse trains was proposed. Localized
+transient electron dynamics and the corresponding material properties
+can be actively controlled based on the proposed method. We discuss
+several pieces of experimental evidences in detail in the following
+sections.
+EXPERIMENTS: EDC-BASED NOVEL FABRICATION METHOD
+To validate the proposed method of EDC-based fabrication method
+through temporal and spatial shaping of femtosecond laser pulses,
+many experiments have been conducted119–128. By designing temporally shaped pulse trains, we can control the localized transient
+electron density to induce resonance absorption; thus, high efficiency
+fabrication can be achieved119,120. We can adjust the phase change
+mechanism from thermal phase change to nonthermal phase change;
+subsequently, high-quality fabrication can be performed128. In addition, we can modify the free electron density, the corresponding
+photon-absorption efficiency and the material properties, enabling us
+to further control the chemical reaction121. We can adjust the electron
+density and its distribution so that the periods, orientations and
+structures of the surface ripples can be effectively modulated122,123,140
+and a high sensitivity of SERS substrate (controllable micro/nano
+hierarchical structures on materials’ surfaces) can be achieved124–125.
+Furthermore, we can control the electron density distribution
+to induce surface chemical reduction activity in materials, enabling
+us to further modify the chemical and physical properties of the
+materials127. By spatially shaping a femtosecond laser, a metal
+nanowire with a super sub-diffraction-limit precision (1/14th of the
+wavelength) can be achieved129.
+Femtosecond laser temporal pulse shaping
+During femtosecond laser fabrication, most of the photon energy is
+initially absorbed by electrons. However, conventional femtosecond laser pulses are separated by a time scale that ranges from
+microseconds to milliseconds (Figure 6), which is much longer
+than the time scale of electron-lattice coupling (typically a few
+picoseconds to tens of picoseconds). Temporal pulse shaping
+enables sub-pulse generation with a pulse delay shorter than the
+characteristic time scale of electron-lattice coupling so that we can
+control femtosecond laser photon–electron–phonon interactions.
+As Figure 6a shows, a conventional femtosecond laser pulse can be
+split into several sub-pulses with a delay, which is called the pulse
+train. The separation between the sub-pulses occurs in the time
+scale—tens of femtoseconds to several picoseconds—which is
+generally similar to the characteristic time scale of electronlattice coupling. Before the photon energy that is absorbed by
+the electrons transfers to lattice, the subsequent sub-pulses continuously interact with the materials so that controlling ultrafast
+photon-electron-phonon interactions is possible. Moreover, a
+conventional femtosecond laser single pulse can be shaped into
+almost any arbitrary pulse shapes; for example, (1) a pulse can be
+split into a pulse train with different numbers of sub-pulses
+(Figure 6b); (2) the delay between the sub-pulses can be controlled
+(Figure 6c); and (3) the energy ratio of the sub-pulses can be
+controlled (Figure 6d). By shaping a femtosecond laser pulse in
+temporal domains to obtain a specific pulse shape, we can control
+100
+12
+8 18
+STEP ONE STEP TWO
+Nanopillar array
+1st 2nd 1st 2nd
+Fs laser
+pulse train
+Ripple Fs laser
+Si
+Water
+500 nm
+1.0 μm 1.0 μm
+500 nm
+500 nm 500 nm
+16
+14
+12
+10
+8
+6
+4
+2
+0
+600 800 1000
+Raman shift (cm–1)
+1200 1400 1600 1800
+4
+0
+600 1000
+Raman shift (cm–1)
+1400 1800
+Δt=0 fs
+Δt=800 fs
+Reference
+0 fs
+Z
+Ag+
++H2O
+AgNO3
+Si
+hv Ag+H+
++OH–
+Y
+X
+Z Δt
+Δt ~ ms Y
+X
+Z
+Y
+X
+600 fs
+800 fs
+1000 fs
+Reference
+0 fs
+400 fs
+600 fs
+800 fs
+1000 fs
+Number
+Intensity (×104 a.u.)
+Intensity (×104 a.u.)
+80
+60
+40
+20
+0
+0
+e
+c d
+g
+a b f
+ik
+h j
+40
+610
+1310
+1360
+1510
+1650 8.0E+06
+1.1E+07
+1.1E+07
+7.1E+06
+9.2E+06 6.2E+07
+2.7E+07
+4.8E+07
+5.2E+07
+4.7E+07 3.0E+07
+3.5E+07
+3.3E+07
+1.9E+07
+4.5E+07
+1.5E+08
+1.6E+08
+1.6E+08
+8.4E+07
+2.2E+07
+Raman shift (cm 0 fs 400 fs 600 fs 800 fs 1000 fs –1)
+1.9E+07
+1.2E+07
+2.0E+07
+2.3E+07
+1.8E+07
+80 120
+Partical diameter (nm)
+160 180 240
+Figure 11 (a–e) One-step method fabrication of controllable SERS substrates125.(a and b) SEM images of the silicon irradiated at pulse delays of 0 fs, and
+800 fs, respectively. (c) Size distribution of silver nanoparticles in a (black), and b (red). (d) SERS signals of R6G molecules on the as-prepared substrates at
+various pulse delay. (e) Enhancement factors with different pulse delays. (f–k) Two-step method fabrication of controllable SERS substrate126. f Schematic
+diagram of the SERRS substrate fabrication process. (g–j) SEM images of silicon substrates irradiated at pulse delays of g 0 fs, and i 1000 fs in deionized
+water, (h) 0 fs and (j) 1000 fs in 10-mM silver nitrate solution. (k) SERS spectrum of substrates fabricated at different pulse delays. Reproduced from
+Ref. 125 (with the permission of OSA), and Ref. 126 (with the permission of OSA).
+Electrons dynamics control
+L Jiang et al
+10
+Light: Science & Applications doi:10.1038/lsa.2017.134the photon-electron interactions, which allow us to control the
+localized transient electron dynamics, including electron density,
+temperature, excited state distribution and further modify localized transient material properties, adjust material phase changes
+and ultimately implement the novel fabrication methods.
+Experimental setup for temporal pulse shaping. The schematic of
+the experimental setup for temporal shaping of femtosecond laser
+pulses is shown in Figure 7 (Ref. 141). An amplified Ti: sapphire laser
+system (Spectra Physics Inc., Santa Clara, CA, USA) is used to generate
+35 fs (full width at half maximum) linearly polarized laser pulses on a
+central wavelength of 800 nm with a repetition rate of 1 kHz. In
+addition, the pulse energy can be up to 3.5 W and can be continuously
+adjusted by combining a half-wave plate with a polarizer. Pulse energy
+can also be reduced to the desired values according to specific
+experimental conditions by using a neutral density (ND) filters.
+Temporal shaping of the femtosecond laser pulses can be achieved
+by using a commercial 4f-configuration-based pulse shaper (BSI
+MIIPS BOX 640, Biophotonic Solutions, Inc., East Lansing, MI,
+USA), which allows us to split each conventional single pulse into a
+pulse train and control the number of sub-pulses, delay between subpulses and energy ratio of the sub-pulses within a pulse train. The
+irradiation time (that is, number of pulse bursts) is precisely controlled
+by using an electromechanical shutter. The sample is mounted on a
+computer-controlled, six-axis translation stage (M-840.5DG, PI, Inc.,
+Karlsruhe, Germany) with a positioning resolution of 1 μm. The entire
+fabrication process can be observed by using a charge-coupled device
+(CCD) camera along with a white-light source irradiate on the sample
+surface.
+High-efficiency fabrication by temporal pulse shaping based on
+EDC. By designing femtosecond laser pulse trains on the basis of
+172 171 170 169 168 167 166 165
+Binding energy (eV)
+MoS2 modified by temporally
+shaped femtosecond pulses
+MoS2 modified by conventional
+femtosecond pulses S 2p1/2 S 2p1/2
+S 2p3/2
+S 2p3/2
+Mo/S=1:4.28 Mo/S=1:2.85
+(27.78%) (27.74%)
+S4+ S4+
+Unbound
+sulfur Unbound
+sulfur
+Binding energy (eV)
+164 163 162 161 160 159 158 172 171 170 169 168 167 166 165 164 163 162 161 160 159 158
+MoS2 film
+500 nm Saturated
+S atoms
+Unsaturated
+S atoms
+Mo
+Dangling bond
+Au3+
+Shape-controlled
+Au NPs
+e–
+S Fs laser treated MoS2
+Double pulses
+(p = 5ps)
+ij k
+l m n Intensity (a.u.)
+Intensity (a.u.)
+ (fs~ps)
+ (ns~ms)
+Single pulse 500 nm t
+r
+ = 0
+abcd
+ef gh
+t
+r
+ = 0
+t
+r
+ = 20 s
+t
+r
+ = 20 s t
+r
+ = 1 min
+t
+r
+ = 1 min t
+r
+ = 30 min
+t
+r
+ = 30 min
+500 nm 500 nm 500 nm
+500 nm 500 nm 500 nm 500 nm
+Figure 12 Morphology evolution of gold NPs reduced on MoS2 surfaces irradiated by femtosecond (a–d) single and (e–h) double pulses, at different stages of
+the reduction process, where tr represents the chemical reduction time, the pulse delay is 5 ps. (i) Schematic diagram of the manufacturing and Mo-S bond
+structure. XPS S 2p spectra of modified regions irradiated by femtosecond laser (j) double and (k) single pulses on MoS2, where the percentage value
+represents the content of unbound sulfur and the atomic ratio represents the relative atomic concentration ratio of Mo and S atoms. (l) AFM image and
+(m) atomic scale schematic of the laser-broken micro/nano MoS2 debris. (n) Mechanism of chemical reduction of gold cations on laser-treated MoS2
+(Ref. 127). Reproduced from Ref. 127 (with the permission of ACS).
+Electrons dynamics control
+L Jiang et al
+11
+doi:10.1038/lsa.2017.134 Light: Science & ApplicationsEDC, we can control the localized transient electron density to induce
+resonance absorption between laser and its generated plasma; thus,
+high efficiency fabrication can be achieved119,120. As illustrated in
+Figure 8a, when five 355 nm nanosecond laser pulses irradiated on
+fused silica, no apparent damage was observed because the photon
+energy (B3.5 eV) of the 355 nm wavelength is lower than the bandgap
+(B8.9–9.3 eV) of fused silica, resulting in little absorption of laser
+energy120. For five femtosecond laser pulses, a shallow hole was
+machined (Figure 8b), because of the low-efficient 800 nm
+(B1.55 eV) photon absorption through multiphoton ionization in
+wide bandgap dielectrics. In Figure 8c, femtosecond-nanosecond dualbeam laser manufacturing revealed that a much higher fabrication
+efficiency (that is, a 50.7-fold enhancement in material removal
+volume) was obtained. This enhancement was attributed to the high
+free electron density generated by the femtosecond laser pulses, which
+leading to the significantly-increased absorption of the nanosecond
+laser pulses energy. However, the femtosecond-nanosecond dual-beam
+system was complex, and the quality of the as-fabricated holes could
+not be guaranteed. To date, temporally shaped femtosecond laser
+double-pulse train was used to manufacture high-quality microholes
+with high-efficiency119. Through temporal pulse shaping, free electron
+density can be adjusted to be around the critical point, at which the
+laser frequency equal to the plasma frequency, nearly optimizing to the
+resonance absorption so that the fabrication efficiency is enhanced 56
+folds and the aspect-ratio is enhanced 3 fold (Figure 8d).
+Chemical etching controlled by temporal pulse shaping based on
+EDC. By designing femtosecond pulse trains on the basis of EDC,
+the free electron density and corresponding photon-absorption
+efficiency can be modified. Thus, the material properties can be
+modified to improve the etching rate of fused silica121 (Figure 9).
+Compared with conventional femtosecond laser pulses, femtosecond
+laser double-pulse trains achieved a 37-fold enhancement in the laserassisted chemical etching rate. Simulations indicated that by optimizing the pulse delay between the two sub-pulses, the free-electron
+density can be modified, leading to the change of localized transient
+material properties, such as the physical properties (that is, reflectivity), so that the laser field was reshaped, then the free electron density
+distributions (Figure 9k–9n) and absorbed laser intensity distributions
+(Figure 9o–9r) can be controlled, contributing to the enhancement of
+the photon absorption efficiency and result in the modification
+0.40
+0.36
+Recast ratio 0.32
+0.28
+0.24
+0.20
+0
+bc
+a
+de
+200 400 600 800
+Pulse delay (fs)
+0
+–200
+nm
+0
+–200
+nm
+μm
+03 3
+μm
+0
+Figure 13 (a) Dependence between the recast ratio (recast area/ablation
+area) and pulse delay on fused silica fabrication using femtosecond laser
+pulse trains consisting of two identical sub-pulses with an identical total
+fluence. AFM profiles of the structures of the fused silica fabrication using
+(b) a conventional single pulse and (c) femtosecond laser pulse train with a
+pulse delay of 300 fs. SEM images of the structures on fused silica
+fabrication using a femtosecond laser pulse train with different energy ratios
+between the two sub-pulses: (d) 1:1 and (e) 2:1. The femtosecond laser
+with wavelength of 800 nm, duration of 35 fs and repetition rate up to
+1 KHz. The total fluence of the pulse trains in all experiments is 5 J cm− 2;
+the scale bar in d and e is 500 nm. Reproduced from Ref. 128 (with the
+permission of OSA).
+Flat-top beam Vortex beam
+Gaussian beam
+Bessel beam Airy beam
+Figure 14 Shaping conventional Gaussian beam into different beam types.
+SLM
+CCD
+Phase pattern
+L3
+L2 L1
+BS
+DM
+Lens
+Translation stage
+z
+x
+y
+WS
+Figure 15 Schematic diagram of the experimental setup. WS: white light
+source; BS: beam splitter; DM: dichroic mirror; L1, L2: two convex lenses
+consisting of a 4f relay system; L3: convex lens; Inset: section of the
+samples and the focusing laser in the yz plane129. Reproduced from Ref.
+129 (with the permission of Wiley).
+Electrons dynamics control
+L Jiang et al
+12
+Light: Science & Applications doi:10.1038/lsa.2017.134improvement in the irradiated zone. We also conducted micro-Raman
+spectroscopy to characterize the internal structure of the sample. As
+Figure 9s–9u shows, by optimizing the pulse delays between the two
+sub-pulses, we can adjust the chemical properties (such as the Si-O
+bond structure) in irradiated material, which results in a higher
+number of 3- and 4-membered ring structures in double pulses
+modified regions than that in single pulse modified regions. These
+results lead to the increases in the reactivity of the oxygen atoms,
+which contributes to a higher etching rate induced by femtosecond
+laser double-pulse train. In short, by varying the pulse delay of pulse
+trains, we can control the localized transient free electron dynamics,
+including bound electron ionization, free-electron density, temperature and excited state distribution, and further modify localized
+transient material properties, such as physical and chemical properties,
+which in turn improve the manufacturing efficiency. Overall, femtosecond laser temporal pulse shaping fabrication that is based on EDC
+represents a preliminary attempt to control the chemical reaction.
+Modulation of femtosecond laser-induced periodic surface structures
+based on EDC. On the basis of the aforementioned theory on EDC,
+we demonstrated that femtosecond laser-induced periodic surface
+structures (LIPSS, also referred as ripples) can be deliberately
+modulated by controlling the electron density and its distribution
+via designed femtosecond laser pulse trains. LIPSS have been studied
+extensively in various materials, including semiconductors142–144,
+metals145 and dielectrics110,146,147, because of their promising
+applications124,148–154. The periodicity, orientation and structure are
+the typical parameters in the study of ripples. According to its
+400
+Ablation area
+Metal nanowire 300
+200
+100
+0
+0.0 0.5
+150
+5 μm
+1 μm
+56 nm
+10 nm
+112 nm
+40 nm 20 nm
+190 nm
+Height (mm) 100
+50
+375
+250
+125 (nm)
+0
+125
+250
+375
+500
+0
+250
+c df
+b
+ae
+0
+–200 –100 0 100 200
+1.0 1.5
+Energy (keV)
+Intensity/(Arb. Unt.)
+2.0 2.5
+X(nm)
+Figure 16 Fabrication of nanowire by spatial pulse shaping. (a) Single spot fabricated by the shaped beam. (b) Scanning electron microscope (SEM) images
+of nanowire. (c and d) AFM images of the nanowire and its cross section. (e) EDXS measurements of the metal nanowire and the ablation area. (f) Five-ring
+patterns fabricated by the proposed methods129. Reproduced from Ref. 129 (with the permission of Wiley).
+8
+a b
+4
+Voltage/mV
+–4
+–8
+–1000
+Electrode pads
+Resistor
+–500 0 500
+220 J m–2
+260 J m–2
+305 J m–2
+345 J m–2
+390 J m–2
+1000
+Current (μA)
+0
+Figure 17 Testing of the resistivity of the nanowire. (a) The SEM images of the nanowire and the electrode pads. (b) The volt-ampere characteristics of the
+nanowires. Reproduced from Ref. 129 (with the permission of Wiley).
+Electrons dynamics control
+L Jiang et al
+13
+doi:10.1038/lsa.2017.134 Light: Science & Applicationsperiodicity, LIPSS can be divided into low spatial frequency LIPSS
+(LSFL) and high spatial frequency LIPSS (HSFL). It is now widely
+accepted that the excitation and propagation of surface plasmon
+polaritons (SPPs) plays a crucial role in LSFL formation155–157. The
+formation of LSFL is affected by the initial laser-SPPs interference and
+the subsequent grating-assisted SPPs-laser coupling effect158,159. Up to
+now, the formation mechanism of HSFL is still under investigation.
+Recently, Wang et al160 demonstrated that structure evolution of LSFL
+and HSFL is highly dependent on the localized effective laser fluence,
+which determines the instantaneous optical permittivity by the laserexcited electrons creating an active plasma layer. In general, the
+formation mechanisms include self-organization147,161, second harmonic generation (SHG)162–164 third harmonic generation (THG)165,
+excitation of SPPs166, split167, Coulomb explosion168 and cavitation
+instability169 and so on. When a femtosecond laser irradiates the
+surface of dielectric/semiconductor materials, free electrons can be
+generated, leading to the formation of electron-hole plasma (surface
+plasma) with time scales shorter than the electron-phonon relaxation
+time. The localized transient free electron density is rapidly increased
+through linear and nonlinear (multiphoton and avalanche) ionization,
+leading to the material transforming from a dielectric/semiconducting
+state into a metallic state159,170–172. Subsequently, at the interface
+between the metallic state surface and air, SPs can be excited by the
+coupling between the surface electrons of the irradiated sample and
+the incident field when the real part of the dielectric function is less
+than − 1 (Ref. 173). The SPs are characterized by surface electromagnetic waves so that the coupling field is a superposition of the
+incident field and the SP field. When the free electron density reaches
+the critical density (B1.74 × 1021 cm− 3 for the wavelength of
+800 nm), the SPs can be resonantly excited174. The SPPs excitation
+and resonance can reshape the laser intensity distribution in the
+material and affect the subsequent linear/nonlinear ionization process.
+Thus, the transient free electron density and its distribution is the key
+factor that affects SP excitation and properties, and ultimately, the
+corresponding ripple formation110,147,173. Meanwhile, the increased
+localized electron density can be further affected by trapping, diffusion
+and recombination175 with a time scale of several hundred femtoseconds. Therefore, the time delay within the picosecond timescale is
+proposed to control the electron dynamics to modulate the electron
+density and distribution, thus to modulate the resulted ripple
+structures.
+Coulomb explosion
+Electrostatic ablation
+Plasma expansion
+Impact ionization Shockwave Radiation
+Structure evolution Electron heating
+Photoionization
+Beam splitter Half wave plate
+Shutter
+Fs laser
+ICCD CCD
+Zoom lens
+Mirror
+BBO Filter
+Delay
+stage
+Polarizer
+Lens
+Probe
+PMMA PMMA
+X
+Z
+Y
+PMMA
+Pump
+Lens
+Zoom lens
+Objective
+PMMA
+Illuminator
+Illuminator
+Lens
+Lens
+CCD
+Lens
+Polarizer
+Half wave plate
+Mirror
+Shutter
+b
+d
+a
+c
+Fs laser system
+Objective filter
+Objective
+20×
+CCD
+Laser propagation
+Laser-induced free
+elctrons evolution
+Early plasma and
+shockwave expansion
+Plasma expansion
+Ejected material composition
+Plasma density and temperature
+Multipulse induced
+plasma evolution
+Multipulse induced
+structure evolution Energy deposition
+Femtosecond laser pump-probe Time-resolved plasma
+photography and LIBS
+ICCD/CCD
+imagery
+10–15 10–14 10–13 10–12 10–11 10–10 10–9 10–8 10–7 10–6 10–5 10–4 10–3 10–2 10–1 100
+Time scale (s)
+Vaporization/Melting
+Figure 18 Schematic of multiscale measurement of femtosecond laser drilling, including laser propagation and laser-induced material excitation, plasma and
+shockwave evolution and hole formation and so on. (a) Pump-probe shadowgraph imaging technique. (b) Laser-induced breakdown spectroscopy (LIBS).
+(c) Time-resolved plasma photography with gated intensified charge-coupled device (ICCD). (d) Industrial continuous imagery.
+Electrons dynamics control
+L Jiang et al
+14
+Light: Science & Applications doi:10.1038/lsa.2017.134Optimal EDC using suitably shaped temporal pulse trains thus
+gives the possibility to modulate the LIPSS artificially, offering
+extended flexibility in material processing. Studies show that for
+femtosecond (fs) laser pulse train processing of materials, the pulse
+delay between sub-pulses strongly impacts the formation of
+nanostructures7,176–179, especially the morphology of LIPSS176–178.
+Here, we performed relevant experiments as examples on the surface
+of dielectrics to illustrate the aforementioned mechanisms122,123.
+Fused silica was used as a dielectric material in a case study on the
+control of the LIPSS period, area and orientation. For conventional
+femtosecond laser irradiation, only LSFL with an orientation parallel
+to the laser polarization and HSFL with an orientation perpendicular
+to the laser polarization were obtained on fused silica depending on
+the laser fluences (F) or pulse number (N). Nevertheless, compared
+with the conventional situation, both types of ripples with controllable
+periods, areas and orientations, especially the HSFL with an
+orientation parallel to the laser polarization, were obtained by
+changing the pulse delay (Δt) and pulse fluence (Figure 10 upper
+panel). Thus, three types of LIPSS under specific conditions can be
+obtained. (1) LSFL with orientation parallel to the laser polarization
+direction; (2) HSFL with orientation parallel to the laser polarization
+direction with low pulse fluence; and (3) HSFL with orientation
+perpendicular to the laser polarization direction at higher pulse
+fluence. The experimental results indicate that: (1) at lower pulse
+fluences, a transition from LSFL to HSFL occurred at a pulse delay of
+50 fs with a decrease in area (Figure 10a and 10b,); (2) whereas, at
+higher fluences, LSFL were replaced by another type of HSFL with an
+orientation perpendicular to the laser polarization at Δt4100 fs
+(Figure 10c–10h). The average periods of LSFL and HSFL were
+560±8 nm and 255±30 nm, respectively.
+During processing, the second sub-pulse of the doublepulse train
+significantly affects the free electron density and distribution generated
+Laser propagation and maetrial excitation Plasma and shockwave expansion
+Millisecond-second
+Tprobe
+1.0
+0.9
+0.7
+0.6
+0.5
+0.8
+Plasma images above the surface
+0 s 10 s 20 s 30 s 40 s 50 s 60 s 70 s 80 s 90 s 100 s 110 s 120 s
+Multiple pulse induced structure in second scale
+Commercialized CCD imaging Plasma photography Pump and probe
+Plasma images in the hole
+200 μm
+200 μm
+0 ms 0.5 s 5 s 20 s 33 s 45 s 60 s
+60 μm
+500 μm PMMA
+Air
+PMMA
+Air
+PMMA
+PMMA PMMA PMMA
+Air
+Air Air Air
+60 μm PMMA
+Nanosecond-submillisecond
+Femtosecond-picosecond
+Air abcde f gh
+100 fs 300 fs 500 fs 700 fs 900 fs
+600 ps 4 ns 16 ns
+SF
+Air
+PMMA
+Picosecond-nanosecond
+Figure 19 Multiscale measurement results of deep-hole drilling process in PMMA. Multiscale measurement results of deep-hole drilling process in PMMA
+with 100 μJ pulse energy focused by plano-convex lens (f=100 mm). The dynamics include femtosecond-picosecond electron excitation, picosecond–
+nanosecond plasma and shockwave evolution and multiple pulse-induced structure in second scale.
+Electrons dynamics control
+L Jiang et al
+15
+doi:10.1038/lsa.2017.134 Light: Science & Applicationsby the first sub-pulse, thereby influencing the mechanism of LIPSS
+formation and the surface morphology. Consequently, by controlling
+the pulse delay and pulse fluence, we can control excited electron
+production, distribution, motivation and the interaction between
+surface plasmon (SP) and the incident laser, then to control the
+periodicity, orientation and morphology of the LIPSS.
+1) LSFL obtained here at a low pulse fluence were oriented parallel to
+the laser polarization, which cannot be explained by SPs
+excitation147,180. According to calculations based on the SipeDrude model180 and pump-probe results53, femtosecond energy
+deposition by the first/previous pulses can occur at specific (LSFL)
+spatial frequencies, reshaping the electron density distribution
+along the polarization direction, and then determines the formation of LSFL with an orientation parallel to the polarization
+direction. Meanwhile, thermal effects also play a critical role in
+subsequent material removals at the fluences for LSFL
+generation181–183;
+2) The periods of LSFL and HSFL (with orientation parallel to the
+polarization direction) were close to the fundamental (λ/
+n=551 nm) and second-harmonic (λ/2n=275 nm) wavelengths
+in fused silica with lower pulse fluence. Thus, SHG plays a key role
+in HSFL formation with an orientation parallel to the polarization
+direction155,156 at a lower pulse fluence. SHG is a result of electron
+recombination, which is determined by the electron density. By
+controlling the pulse delay, the electron occupation is adjusted110,
+leading to the manipulation of electron density, thus facilitating
+SHG and resulting in a 50% cut in LIPSS periods;
+3) The strong decrease in the ripple area was due to the electron
+decay. The free electrons in the conduction band excited by the
+first sub-pulse relaxed and returned to the valence band during the
+time interval between the two pulses, in terms of diffusion and
+recombination184–186, leading to the reduced electron density;
+therefore, the energy coupling by the second sub-pulse to the
+excited material decreased, leading to the decay of ablation, which
+resulted in the reduced rippled area;
+4) The transition of HSFL at a higher pulse fluence was mainly
+attributed to the periodic plasma enhancement of the incident laser
+field, which is related to the excited free electron density. When the
+pulse delay was low (o100 fs), the effects of induced SPs on the
+incident laser were insufficient due to the low absorbed intensity.
+With pulse delays of 100–500 fs, however, SPs excitation can easily
+be achieved at the initial stage of the second sub-pulse due to the
+accumulation of the first sub-pulse110 (see modeling section
+for details). The interaction between SPPs and the incident laser
+field resulted in the periodic modulated intensity enhancement at
+the surface. The incubation effects with multiple bursts irradiation
+led to the evolution of the local intensity distribution along the
+a
+380 400 420 440 460 480
+Wavelength (nm)
+500 520 540 560 580
+Na I
+SP
+DP @ 80 ps
+C2 swan (d3
+Πg-a3Πu CN (B2 ) Σ–X2
+Σ)
+CH (A2
+Δ–X2Π,Δv = 0)
+Δv = –1
+Δv = +1
+Δv = –1
+Δv =0 Δv =0
+Ca I
+Ca II
+Intensity (a.u.)
+75 8500
+bc
+8000
+Temperature (K) 7500
+7000
+6500
+6000
+5500
+Electron density (×1016 cm–3) 70
+65
+60
+55
+50
+45
+0.1 1 10 20 40 60 80 100 120
+DP delay (ps)
+0.1 1 10 20 40 60 80 100 120
+DP delay (ps)
+Figure 20 Typical spectra of PMMA plasma irradiated by a single pulse and a double pulse with the same total fluence of 7.8 J cm− 2. Reproduced from Ref.
+134 (with the permission of SPIE).
+Electrons dynamics control
+L Jiang et al
+16
+Light: Science & Applications doi:10.1038/lsa.2017.134electric field direction187, resulting in HSFL formation at a specific
+period with an orientation perpendicular to the electric field
+direction.
+More complicated morphology control of LIPSS on fused silica can
+be obtained by EDC via shaping the conventional femtosecond laser
+pulses into symmetrical triple- and quadruple-pulse sequences,
+especially, double-grating structures and an HSFL period as small as
+190 nm were obtained (see Figure 10i–10o)123. In addition, the
+geometric morphology modulation on Si can also be obtained by
+EDC via adjusting double pulse delay140. Therefore, the aforementioned experimental studies demonstrate that by designing a femtosecond laser pulse train, the electron dynamics can be controlled, that
+is, electron density, distribution, thus to control the coupling between
+the SPP and incident laser, and finally guide the material response
+(LIPSS morphology) towards user-designed directions with various
+morphologies (for example, periods, orientations, distributions and
+geometric morphologies).
+Detection sensitivity improvement of SERS based on EDC. By
+designing femtosecond laser pulse trains on the basis of EDC, we
+can control the localized transient electron density and its distribution
+to modulate the properties of SPs, then promote the energy transfer to
+materials and control the surface structures and photochemical
+reduction process; thus, high detection sensitivity SERS substrates
+can be achieved. SERS has been recognized as the most promising
+trace analyte detection method for rapid and accurate label-free
+analysis of chemical and biological species because of its high
+sensitivity and fingerprint-identification features188,189. Previous studies have demonstrated that surface morphologies (for example,
+ripples, nanoparticles and nanopillars)190,191 play key roles in SERS
+enhancement in which the enhanced electromagnetic field on surface
+nanostructures induced by the localized surface plasmons resonance
+(LSPR) effect dominated191–193. Consequently, tailoring the surface
+structures into different morphologies and sizes, in this aspect, is
+significant for tuning LSPR features to further improve the sensitivity
+and push SERS devices into practical applications. As shown in
+Figure 11d, the SERS intensity gradually reached a maximum when
+the pulse delay was increased from 0 to 800 fs, and then decreased
+when the pulse delay was further increased to 1000 fs125. Although the
+small changes (that is, the modulation of pulse delays) occurred in the
+incident pulses, the obtained surface structures significantly improved
+the signal intensity (Figure 11e). Compared with the conventional
+femtosecond laser ablation (Δt=0 fs), the designed pulse train could
+reduce more silver nanoparticles (Figure 11a and 11b) and lead to a
+more uniform distribution of the nanoparticles deposited on the
+subwavelength ripples (Figure 11c). Consequently, the SERS sensitivity
+was improved.
+To further confirm that we controlled the properties of SPs, a twostep experiment was conducted using a designed pulse train, as
+schematically shown in Figure 11f126. The laser polarization and pulse
+delay were synergistically controlled. Compared with the ripples formed
+by conventional femtosecond laser pulses (Figure 11g and 11h), regular
+nanopillar arrays were generated by a double pulse train (i.e., Δt40 fs)
+2.6
+11 J cm–2
+8.8 J cm–2
+6.6 J cm–2
+4.4 J cm–2
+3.3 J cm–2
+0 ps 0.2 ps 0.3 ps 0.4 ps 0.5 ps 0.6 ps 0.7 ps 0.8 ps 2 ps 6 ps 10 ps 40 ps 80 ps 120 ps
+1mm
+bc
+a
+5100
+4900
+4700
+4500
+6.6 J cm–2
+8.8 J cm–2
+11 J cm–2
+6.6 J cm–2
+8.8 J cm–2
+11 J cm 2.4 –2
+2.2
+2.0
+Electron density (×1016 cm3)
+Electron temperature ( °C)
+1.8
+1.6
+1.4
+0 0.2 1 10
+Interpulse delay (ps)
+40 80 120 0 0.2 1 10
+Interpulse delay (ps)
+40 80 120
+Figure 21 Characterizations of femtosecond laser double pulse induced plasma of fused silica (a) plasma images, (b) electron densities and (c) plasma
+temperature.
+Electrons dynamics control
+L Jiang et al
+17
+doi:10.1038/lsa.2017.134 Light: Science & Applicationswith the polarization direction rotated by 90°, as shown in Figure 11i
+and 11j. In the case of conventional femtosecond laser ablation
+(Δt=0), SP induced by the previous pulse of the subwavelength
+ripples would fast damp to its original state before the subsequent pulse
+arrived because of the long-time interval (millisecond scale), leading to
+the formation of large and non-uniformly distributed silver nanoparticles on conventional grating-like ripples. By contrast, because the
+pulse delay of a pulse train is shorter than the damping time of SP, the
+properties of SPs would be significantly controlled to change the energy
+transfer efficiency, which could contribute to the formation of
+abundant small and uniformly distributed silver nanoparticles on the
+nanopillar arrays. In addition, the larger enhancement of the incident
+laser electric field on nanopillar arrays lead to generation of much more
+silver nanoparticles, which resulted in a lager SERS signals (maximum
+enhancement factor up to 2.2 × 108
+). Overall, by designing a pulse train
+on the basis of EDC, the electron density and its distribution induced
+by laser irradiation can be controlled to modulate the properties of SPs,
+resulting in a more effective energy transfer and changes in the resulting
+structures. These findings provide new insights regarding tuning LSPR
+features for related applications.
+Surface chemical reduction activity of MoS2 controlled by temporal
+pulse shaping based on EDC. By designing femtosecond pulse trains
+on the basis of EDC, bound electrons can be ionized, chemical bonds
+between atoms can be interrupted, atoms can be selectively removed
+and material properties can be modified so that gold cations can be
+spontaneously reduced on MoS2 surface127, as shown in Figure 12.
+Compared with the conventional femtosecond laser pulses, the
+chemical reduction rate of gold cations on MoS2 surface modified
+by femtosecond double-pulse trains was significantly enhanced (Figure
+12a–12h). We conducted X-ray photoelectron spectroscopy (XPS) and
+atomic force microscope (AFM) to characterize and analyze the
+element valence, atomic ratio and morphology of the sample, as
+shown in Figure 12i–12m. When material was irradiated by the
+femtosecond laser pulses, electrons were excited from bonding to antibonding states (bound electrons were ionized), hence abundant
+chemical bonds between atoms (such as Mo-S bonds) were instantaneously weaken or even broken entirely, resulting in an integral
+increase in the binding energy of S atoms and the appearance of
+unbound sulfur (unsaturated S atoms with dangling bonds). Meanwhile, abundant Mo atoms were selectively removed, and the surface
+lattice structure of the material was non-perfect and broken into a
+large number of micro/nano debris terminating with unsaturated S
+atoms (edge active sites). These unsaturated-terminal S atoms induced
+on MoS2 can reduce gold cations to gold atoms (Figure 12n).
+Compared with conventional femtosecond laser pulses, more Mo
+ac M2
+b d
+M3
+M4
+DM
+MO
+z S2
+x
+y
+0
+CCD2
+CCD1/ICCD
+Fs laser
+L1
+L3
+S1
+L2
+0
+–5
+–10
+–10
+0 500 1000 1500 –10 –5
+–5
+0
+5
+x (μm) 10
+–5
+0
+5
+10
+0 5 10
+M1
+HWP
+PBS
+S A
+Axicon
+Micro-Bessel beams
+Initial Bessel beams
+Bessel beams
+Bessel beams
+Gaussian beams
+Gaussian beams
+1 μm
+50 μm
+5 μm
+5 μm
+5 μm
+4
+3.5
+3
+2.5
+μm
+123456 μm
+5 μm
+10 μm
+y (μm)
+–10 –5
+–5
+0
+5
+x (μm) 10
+0 5 10 0
+0.5
+1
+0
+0.5
+1
+y (μm)
+z (μm)
+r (μm) r (μm)
+0 500 1000 1500
+z (μm)
+Figure 22 (a) Schematic of the spatial shaping femtosecond laser pulses microdrilling setups; (b) Morphology images of microholes drilled with a single
+pulse Bessel beam and Gaussian beam, respectively; (c) Intensity distribution simulations of the Bessel beam and Gaussian beam; (d) The hollowness
+characterization of microholes drilled by single-pulse Bessel beam. Reproduced from Ref. 132 (with the permission of Springer).
+Electrons dynamics control
+L Jiang et al
+18
+Light: Science & Applications doi:10.1038/lsa.2017.134atoms were selectively removed and more unbound sulfur was
+formed, which might result from the significantly enhanced ionization
+of bound electrons by femtosecond double-pulse trains (first, bound
+electrons were ionized by the first sub-pulse and the electron-hole
+pairs separated; second, the photoexcited electron-hole pairs recombined, which began within 500 fs and would last for more than a
+hundred picoseconds; last, the second sub-pulse could further ionize
+the recombining electron-hole pairs, which might further facilitate the
+photochemical bond breaking)38,194,195 and inevitably resulted in
+stronger chemical reduction activity and higher chemical reduction
+rate on laser-treated MoS2. In conclusion, by designing pulse trains
+based on EDC, the bound electrons ionized by laser irradiation can be
+controlled to modulate chemical bond cleavage and increase chemical
+reduction ability, which can reduce gold cations to obtain metal-MoS2
+hybrids for relevant applications.
+High-quality fabrication by temporal pulse shaping based on EDC.
+By designing femtosecond laser pulse trains on the basis of EDC, the
+phase change mechanism can be controlled to achieve high-quality
+fabrication128. As Figure 13a shows, the recast ratio (recast area/
+ablation area) of the ablation structures on the fused silica decreased as
+the pulse delay increased within a femtosecond laser double-pulse
+train. Compared with a conventional single pulse, the recast height
+surrounding the ablation spot decreased by 60% when fabrication was
+performed using a femtosecond laser pulse train (see Figure 13b and
+13c, for atomic force microscope (AFM) profiles). In this case, the
+total fluence of the pulse train was 5 J cm− 2 (greater than the ablation
+threshold of fused silica). The conventional femtosecond laser single
+pulse induced an electron density much higher than the critical density
+and a higher Coulomb barrier, therefore leading to significant electron
+screening effects. Consequently, the accumulation of positive charge
+during ablation was reduced, thus the electric field was weakened so
+that the effectiveness of the nonthermal processes (Coulomb repulsion
+and/or electrostatic ablation) was reduced. The thermal phase change
+including melting (various phase change mechanisms coexisted during
+the process) dominated the ablation process, which resulted in inferior
+fabrication quality. While in the case of femtosecond laser pulse train
+with the identical total fluence, a single pulse was split into two subpulses with the identical fluence lower than the ablation threshold of
+fused silica. Therefore, through optimizing the pulse delay between the
+two sub-pulses, the laser-induced electron density can be controlled to
+be slightly higher than the critical density. Subsequently, the nonthermal phase-change mechanisms mainly dominate the fabrication
+process, contributing to less recast and high fabrication quality.
+Furthermore, by adjusting of the energy ratio between the two subpulses, the ionization processes were altered to change the pulse energy
+absorption. Consequently, the free electron distribution can be
+adjusted to make the phase change process a nonthermal one.
+Therefore, we achieved much higher fabrication quality and more
+controllable structures (Figure 13d and 13e). Overall, through
+femtosecond laser temporal pulse shaping, the localized electron
+dynamics of the materials can be controlled, thus the phase-change
+mechanisms can be adjusted to be dominated through nonthermal
+phase change process so that higher fabrication quality and more
+controllable structures can be achieved.
+Femtosecond laser spatial pulse shaping
+Spatial laser shaping is another key aspect of EDC. The spatial states of
+electron dynamics are closely related to the spatial distribution of laser
+energy. Conventionally, most commercial laser systems provide a
+fundamental Gaussian intensity profile, which has a short Rayleigh
+length, small beam waist of focusing spot, homogeneous phase/
+polarization state and limited numbers of laser spots. These characteristics of Gaussian laser cannot satisfy the increasingly higher
+demands for flexibility, precision and efficiency in high-end laser
+fabrication. Thus, it is essential to spatially shape the laser pulses to
+control the spatial electron density/temperature distribution. By spatial
+0~5 ns 5~10 ns 10~15 ns 15~20 ns 20~25 ns 25~30 ns 30~35 ns c1
+a c
+b
+200 fs
+0.5 ns
+1 ns
+3.6 ns
+8.6 ns
+13.6 ns
+18.6 ns
+400 fs
+600 fs
+800 fs
+1 ps
+1.2 ps
+1.4 ps
+1.6 ps
+10 ps
+100 ps
+c2
+c3
+c4
+c5
+c6
+c7
+c8
+c9
+c10
+c17
+The final hole
+Air PMMA
+fs laser
+c16
+c15
+c14
+c13
+c12
+c11
+485 μm
+0~5 ns 5~10 ns 10~15 ns 15~20 ns 20~25 ns 25~30 ns 30~35 ns
+Air
+PMMA
+100 μm
+Air
+PMMA
+100 μm
+1st pulse
+200th pulse
+Figure 23 Time-resolved images of the plasma expansion during the Gauss beam drilling for the 1st pulse (a) and 200th pulse (b), respectively133, pumpprobe shadowgraph study (c) of Bessel beam drilling131. c1–c16 Time-resolved images of femtosecond-picosecond-nanosceond dynamics of Bessel beam
+drilling. c17 The final hole morphology drilled by Bessel beam. Reproduced from Ref. 133 (with the permission of OSA) and Ref. 131 (with the permission
+of OSA).
+Electrons dynamics control
+L Jiang et al
+19
+doi:10.1038/lsa.2017.134 Light: Science & Applicationspulse shaping, the Gaussian beam can be converted into different
+beam types, such as flat top beam, vortex beam and Bessel beam, Airy
+beam and so on (Figure 14) Some unique characteristics of these beam
+types can lead to special functionality for laser fabrication, which has a
+large advantage over conventional Gaussian beams.
+Spatial pulse shaping experimental setup. The experimental setup is
+shown in Figure 15. An amplified Ti: sapphire laser system (Spitfire
+Ace-35F Spectra Physics Inc.) provides a fundamental Gaussian mode
+with a central wavelength of 800 nm and a pulse duration of 35 fs.
+Phase patterns were generated using the liquid crystal on a silicon
+spatial light modulator (SLM, Holoeye Pluto). The size of the liquid
+crystal screen was 15.36 × 8.64 mm. The modulated laser beam passes
+through a 4f relay system, which consisted of two plano-convex lenses
+(L1, L2). The distance between the SLM and lens L1 was equal to the
+L1 focal length. The distance between the two lenses was the sum of
+their focal lengths. The laser beam can then be transmitted to the focal
+plane of the second lens L2 without any distortion. The focal length
+was 100 mm (L1) and 150 mm (L2), respectively. The samples were
+mounted on a nanometer-precision stage (Newport, NPXYZ100) has a
+resolution of 0.2 nm in the X, Y and Z planes. The fabrication process
+was monitored using a CCD camera and white light source (WS).
+High precision nanowire fabrication by spatial pulse shaping based
+on EDC. Diffraction is a universal phenomenon in wave optics,
+which greatly limits the resolution of laser fabrication to half of the
+wavelength level. One of the greatest challenges in laser micro/nano
+fabrication is ‘overcoming’ the diffraction limit. Several methods have
+been developed to solve this problem using different mechanisms, such
+as near-field fabrication196,197, two/multi-photon polymerizations198
+and plasmonics-based fabrications199. However, these methods all have
+different disadvantages, including the low efficiency196,197, complex
+procedures196,197, weak flexibility199. and limited types of applicable
+materials198. A novel simple, repeatable, mask-free, high-throughput,
+broad-applicability and high-flexibility method is highly desired.
+By using a spatially modulated femtosecond beam based on spatial
+EDC, we achieved high-resolution nanowire patterning that breaks the
+light diffraction limit129. The initial beam had a Gaussian intensity
+profile with an even phase wave front. The phase of the initial beam
+was modulated using a liquid crystal on silicon spatial light modulator.
+After modulation, a relative phase difference was created between two
+equal parts of the incident beam. Subsequently, the modulated beam
+was focused by an objective lens, forming a dual-peak focusing spot
+with an intensity valley in the center because of a diffraction effect.
+The spatially modulated beam was used to pattern a gold thin film,
+which was deposited on a silica substrate by electron beam evaporator.
+The central thin film was preserved due to the intensity valley thus a
+nanowire was formed in the beam center. Arbitrary nanowire can be
+generated on the substrate by dynamically adjusting the orientation of
+the intensity valley. A minimum nanowire width of approximately
+56 nm (B1/14 of the laser wavelength) can be achieved (Figure 16a–
+16d). The high resolution is achieved by combining the ultrashort
+nature of the femtosecond and the low thermal conductivity of the
+thin film. We tested the amount of Au residue using an electron
+diffraction X-ray spectrum (EDXS) experiment (Thermo Scientific,
+MA, USA; Figure 16e). By changing the direction of the phase pattern
+loaded on the SLM, the center nanowire changed its orientation
+accordingly. By dynamically adjusting the direction of the phase
+pattern to tangent of the scanning route, arbitrary curves can be
+fabricated. Figure 16f shows Olympic rings fabricated using this
+method, which evidence its effective curve patterning ability.
+To investigate the electronic characteristics of the nanowire, the voltampere characteristics curve of the nanowire fabricated by different
+energy pulses was measured. (Figure 17) No inner nanopores and
+particle intervals are generated inside the nanowire, thus endowing the
+nanowire with favorable electronic characteristics: the conductivity of
+the nanowires was as high as 1.2 × 107 Sm− 1, and the maximum
+current density was up to 1.66 × 108 Am− 2. This approach offers a
+50 μm
+a c
+bd
+2.23 μm
+20 μm
+5 μm
+Figure 24 (a and b) The image of a microhole array throughout a 1 cm × 1 cm large area using the flying punch method for Bessel beam; (c) the local
+magnified OTM image of a microhole array; (d) the local magnified OTM image of microholes in the central array under 100 × microscope objective.
+Reproduced from Ref. 132 (with the permission of Springer).
+Electrons dynamics control
+L Jiang et al
+20
+Light: Science & Applications doi:10.1038/lsa.2017.134simple, robust alternative for high-quality nanowire fabrication as a
+complementary method to conventional lithography methods.
+MULTISCALE MEASUREMENT OF ELECTRON DYNAMICS
+DURING FEMTOSECOND LASER-MATERIAL INTERACTIONS
+To comprehensively understand the electron dynamics during femtosecond laser micro/nano fabrications, a multiscale measurement
+system was developed to monitor the spatiotemporal electron
+dynamics of laser-material interactions. This system integrates the
+widely applied ultrafast pump-probe microscopy198,199, time-resolved
+plasma photography with a gated intensified charge-coupled device
+(ICCD)200,201, LIBS202–204 and industrial continuous imagery205
+(Figure 18). These techniques have different characteristic time
+resolutions, ranging from femtoseconds to seconds. By virtue of the
+multiscale ability, the electron dynamics of femtosecond laser micro/
+nano fabrications can be revealed at different scales.
+As a case study, the deep-hole drilling process in poly (methyl
+methacrylate) (PMMA) was investigated using the multiscale measurement system, as shown in Figure 19. In the femtosecond to picosecond
+time scale, focused laser propagation in the material, as well as free
+electron generation, diffusion and recombination, was detected
+through pump-probe shadowgraphy (Supplementary Movie 2,
+Supplementary Information). Nonlinear phenomena were observed
+at a high pulse energy as a result of the strong self-focusing effect of
+the intense femtosecond laser. In the picosecond to nanosecond time
+scale, the early plasma expansion and following shockwave evolution
+in the atmosphere can also be studied through pump-probe shadowgraphy (Supplementary Movie 3, Supplementary Information). Shockwave expansion properties were investigated on the basis of the SedovTaylor solution, revealing the change of environment and its effect on
+laser ablation. For larger time scales, time-resolved plasma photography with the gated ICCD and LIBS were employed to collect the
+plasma expansion morphology (Supplementary Movie 4,
+Supplementary Information) and plasma emission spectroscopy,
+respectively. These results not only provided the expansion dynamics
+of plasma but also the plasma intrinsic information, including the
+material composition, plasma density and temperature. In the millisecond to second time scale, the plasma evolution induced by multiple
+pulses was studied using time-resolved plasma photography, revealing
+the effect of the prior structure on the plasma intensity and
+distribution (Supplementary Movie 5, Supplementary Information).
+Furthermore, microhole formation was studied using industrial
+continuous imagery (Supplementary Movie 6, Supplementary
+Information), providing information concerning the evolution of the
+depth, diameter and quality of the high-aspect-ratio microhole.
+By using the measurement system, we determined the nanosecondscale electron temperature and density evolution under double pulse
+irradiation. Large differences in plasma plume ejection of PMMA and
+fused silica were demonstrated using the LIBS technique, following the
+different electron dynamics designed by femtosecond laser doublepulse train. By changing the pulse delay, we could modify the
+generation and distribution of electrons and thus effectively improve
+the electron density and temperature. Finally, we could improve the
+plasma enhancement factor and optimize the ablation accuracy
+through EDC.
+The plasma spectra of PMMA induced by single pulse and double
+pulse irradiation at the same laser fluence were compared to explore
+the LIBS enhancement mechanism. The plasma spectra of PMMA
+consisted of emission peaks of molecular species (CN, CH and C2) as
+well as atomic and ionic species (Ca I, Na I and Ga II)134. As Figure 20
+shows, double-pulse-induced plasma emission signal enhancement
+strongly depended on the pulse delay; the signal was stronger than that
+of single-pulse irradiation when the pulse delay exceeded 10 ps. The
+maximum enhancement value was about 7 at the pulse delay of
+approximately 80 ps. To determine the electron dynamics difference,
+the plasma temperature and electron density were calculated using the
+Saha–Boltzmann plot and the Stark broadening method, respectively.
+The plasma temperature variation was correlated with the signal
+enhancements achieved using the double-pulse delay, implying that
+the plasma reheating effect of the second pulse was the main
+mechanism of the enhancement effect. By contrast, the maximum
+enhancements were different for molecules, atoms and ions, which
+were related to the different upper excitation energy of the emission
+transition and the ionization stage of the electrons200,201.
+A comparison of fused silica plasma emission induced by a single
+pulse and that induced by a double pulse is presented in Figure 21a
+and 21b. The plasma emissions at the pulse delay below 10 ps were
+stronger than they were in the single-pulse case. This phenomenon
+was explained by the existence of free electrons and self-trapped
+excitons at this pulse delay. The free electrons and self-trapped
+excitons left by the first pulse increased the absorption efficiency of
+the second pulse. Moreover, extraordinarily high enhancement factors
+were observed at a pulse delay above 10 ps. The maximum enhancement factor of double-pulse irradiation was B35 times at a pulse delay
+of 120 ps for a fluence of 11 J cm− 2. The plasma consisted of a fast
+component (ionized atoms and ions) and a slow plume component
+(partially ionized nanoparticles), with the slow part contributing little
+to plasma emission203. The ionization of the slow part by the second
+pulse greatly increased the plasma quantity and was demonstrated to
+be the main cause of the high enhancement factor when the pulse
+delay was larger than 10 ps. The plasma temperature was also
+calculated to ascertain its changes with respect to the pulse delay
+(Figure 21c). Hence, the electron dynamics (free electrons, selftrapped excitons or nanoparticles) left by the first pulse dominated
+the plasma emission intensity of the femtosecond double pulse LIBS.
+APPLICATIONS OF EDC IN HIGH QUALITY AND ASPECT-RATIO
+MICROHOLES DRILLING
+As discussed before, because of the significant electron-lattice nonequilibrium state in the femtosecond laser fabrication process, the lasermaterial interactions, including phase change and material removal,
+are actually determined by the initial photon–electron interactions26,27.
+Furthermore, the electron density distribution can be manipulated by
+modifying the laser intensity distribution. By implementing EDC
+through spatial pulse shaping, forming an intense, long and uniform
+Bessel beam, to adjust the localized transient electron density
+distribution, and thus control phase change, we fabricated high quality
+and high aspect-ratio microholes. The technique was applied in key
+structure fabrication in one of the 16 Chinese National S&T Major
+Projects.
+Microholes fabrication in the key structure faced many challenges,
+including the high aspect-ratio (420:1), small diameter (o10 μm),
+taper-free, high quality, reduced recast/ejected materials and minimized
+in-cavity residues. Although various novel methods had been proposed
+for microholes fabrication, there were many challenges that limited
+their application in the key structure fabrication. By using a particle
+based near-field nanostructuring to overcome the optical diffraction
+limit, Quentin et al203 achieved nanoholes with diameters below
+200 nm, but the structure was a shallow crater and the aspect-ratio
+was below 1:1. He et al204 reported that high aspect-ratio microholes
+were fabricated in fused silica with femtosecond laser transverse directwriting followed by wet chemical etching, but the cross-sections of the
+Electrons dynamics control
+L Jiang et al
+21
+doi:10.1038/lsa.2017.134 Light: Science & Applicationsmicroholes fabricated by this method are usually in poor shape
+ascribing to the asymmetric shape of the focal spot. Gottmann
+et al205 constructed a selective laser-induced etching system of 3D
+precision quartz glass components. By the combination of a three-axis
+system to move the glass sample and a fast 3D system to move the laser
+focus, the selective laser-induced etching process (LightFab 3D Printer)
+is suitable to produce more complex structures in a shorter time.
+However, the over-etching for some complex structures and the
+formation of cracks during the etching process limit advanced
+applications. In addition to the aforementioned methods, percussion
+drilling has attracted the most interests204,206,207. Nevertheless, the
+aspect-ratio of microholes with percussion drilling is usually smaller
+than 10:1 in air because of the saturation effect and the occurrence of
+the bending effect. We recently reduced the ambient pressure from
+approximately 105 Pa (air) to B1 Pa (rough vacuum) to control the
+expansion dynamic of the ablated plasma/material133,208. The aspect
+ratio of the microholes was significantly improved from ~ 40:1 (in air)
+to approximately 100:1 (in vacuum), and the bending effect was
+simultaneously eliminated. Nonetheless, conventional Gaussian beam
+drilling could barely achieve a much higher aspect-ratio of taper-free
+microholes with diameters below 10 μm.
+To overcome the disadvantages of the traditional Gaussian beam
+drilling, we proposed a new processing method for high aspect-ratio
+and high-quality microdrilling by optimizing the localized transient
+electron density distribution in plasma in the focal spot through spatial
+pulse shaping132. Taper-free microholes with a diameter of approximately 1.6 μm and an aspect ratio of up to 330:1 using a single spatial
+shaping pulse (Bessel beam). The aspect ratio of these fabricated
+microholes was 52 times larger than those formed by using a Gaussian
+beam in similar focusing conditions. The formation of these high
+aspect-ratio microholes is attributed to the intense, long and uniform
+transient localized electron density distribution, which is adjusted on
+the basis of the unique intensity distribution and propagation stability
+of the Bessel beam through spatial pulse shaping.
+In our experiments, we normally used an axicon (Edmund Inc.,
+Barrington, NJ, USA, base angle α=2°, refractive index=1.45) to
+transform a Gaussian beam into a Bessel beam for high aspect-ratio,
+high quality and high efficiency microdrilling. This is a convenient and
+effective method for spatial pulse shaping. Figure 22a shows the
+schematic of the experimental setup used for femtosecond laser
+microhole drilling132. Subsequently, we performed the experiments
+to prove that high aspect-ratio and high quality microholes can be
+obtained by using a single spatial shaping pulse. As Figure 22b shows,
+a microhole with a mean diameter of 1.5 μm and a depth of
+approximately 523 μm can be drilled using a single-pulse Bessel beam
+at a pulse energy (E) of 20 μJ in PMMA. Under identical processing
+conditions, the diameter and depth of a microhole fabricated using the
+Gaussian beam were 7.2 and 41 μm, respectively. Subsequently, to
+further demonstrate the hollowness of the microholes through single
+spatial shaping pulse drilling, the two different methods were mainly
+adopted, namely the liquid infiltration method and the cross-section
+profile test, as shown in Figure 22d. The microholes drilled using this
+method were small in diameter and exhibited a high aspect-ratio, a
+taper-free sidewall, a highly circular entrance and fewer surface-ejected
+materials.
+Moreover, we performed a series of theoretical investigations and
+simulations on the spatial intensity distribution of Bessel beams and
+Gaussian beams to more thoroughly understand the physical mechanisms of pulse microdrilling with spatial shaping. On the basis of the
+theory of spatial pulse shaping using the axicon, we respectively
+simulated the spatial intensity distribution of single-pulse, microBessel beam and a focused Gaussian beam in the longitudinal and
+transverse plane, as shown in Figure 22c. The micro-Bessel beam
+exhibited a large focal depth (Zmax=597 μm) in comparison with the
+focused Gaussian beam (Raleigh range R=18.5 μm). According to the
+simulation results, the single-pulse Bessel beam exhibited an intense,
+long, consistent and stable intensity distribution without any nonlinear
+beam distortion along the propagation direction. These unique
+properties of the spatial shaping pulse allow for uniform energy
+deposition over extended propagation lengths and then adjust free
+electron density distribution to be intense, long and uniform through
+photo–electron interactions.
+Using the aforementioned multiscale time-resolved measurement
+system developed by us, we further revealed the forming mechanisms
+of the high aspect-ratio and high quality microholes using a
+femtosecond laser spatial pulse shaping beam (Bessel beam) by
+comparing it with the Gaussian beam percussion drilling. Figure 23a
+shows the time-resolved plasma photography of a Gaussian beam
+drilling with a single-pulse, the ablation plume was detected only
+above the PMMA surface. As shown in Figure 22c, the focused
+Gaussian beam was condensed, thus, the laser energy could only be
+localized within several microns below the surface. Such a high-energy
+concentration would make free electron density much higher than the
+critical density. Therefore, the Coulomb explosion and electrostatic
+ablation are weakened, and the material removal is mainly attributed
+to melting and evaporation, resulting in a large heat-affected zone.
+Meanwhile, the shielding-effect induced by the ultrahigh free electron
+density suppresses the laser propagation, leading to a short optical
+penetration depth; consequently, only a shallow crater can be
+fabricated with a single-pulse Gaussian beam. Furthermore, during
+the multipulses percussion drilling process (Figure 23b), the subsequent pulses energy was not sufficiently absorbed by the material
+because of the strong reflection of the generated dense ablated plasma.
+The generated plasma would disturb the propagation of the subsequent laser pulses so that leads to an unstable filament bending slightly
+deep inside the hole, then the laser beam energy was deposited along a
+bent direction. Moreover, for the deeper microholes, the plasma
+would cool down gradually, then adhered to the microholes sidewalls,
+which negatively affected the quality of the microholes.
+By contrast, spatial shaping pulse (Bessel beam) drilling exhibits a
+completely different fabrication mechanism. Figure 23c displays the
+time-resolved images of Bessel beam drilling in PMMA. As the Bessel
+beam entered into the PMMA, the rising edge induced electron
+excitation, which formed a dark strip along the light path that
+indicated the plasma channel dynamics. The maximum length (optical
+penetration depth) of the Bessel plasma channel was reached at 1.6 ps
+and effectively coincided well with the final hole-depth, indicating the
+dominant role of initial electron excitation and the free electron
+distribution on the final structure formation. In the following tens of
+picoseconds, there existed electron-ion energy transfer occurred that
+induced an extremely high pressure and temperature in the focal area,
+resulting in an explosive and supersonic expansion of the material in
+the nanosecond domain, as shown in Figure 23c11–23c16. In contrast
+to the pressure waves in air and some other cases, the pressure wave
+induced by the Bessel beam in PMMA was a cylindrical shockwave and
+gradually expanded outward along the radial direction. This phenomenon suggests that the formation of microholes is an extrusion effect,
+leading to the formation of high quality microholes with taper-free,
+reduced recast/ejected materials and minimized in-cavity residues.
+After the understanding of the processing mechanisms of the Bessel
+beam, we proposed the flying punch method for machining large-area
+microhole arrays in PMMA by using a Bessel beam, as shown in
+Electrons dynamics control
+L Jiang et al
+22
+Light: Science & Applications doi:10.1038/lsa.2017.134Figure 24. A 1 cm × 1 cm microhole array (with 251 001 ultrahighaspect-ratio holes in total, at a processing speed of 100 holes
+per second) was fabricated within 42 min, indicating the highefficiency and high repeatability of the fabrication process using the
+flying punch method132.
+CONCLUSIONS AND OUTLOOKS
+In this paper, we comprehensively reviewed our decade-long efforts on
+four parts of EDC in femtosecond laser micro/nano fabrications: the
+theoretical fundamentals, experiments, multiscale measurements and
+applications. Theoretically, based on the four models with different
+time scales (10 − 3–10− 15 s) and space scales (10 − 3–10− 10 m), we
+demonstrated that the localized transient electron dynamics (including
+electron density, temperature and excited state distribution), and
+subsequent phase change can be controlled by temporally/spatially
+shaping femtosecond laser pulses. Experimentally, seven experiments
+were reported as examples to validate the feasibility of EDC by
+temporally/spatially shaping femtosecond pulses in micro/nanofabrication. The experiments revealed that the precisions, efficiencies and
+qualities can be significantly improved and that various surface micro/
+nano-structures can be effectively modulated by the proposed EDCbased methods. Additionally, multiscale measurements further directly
+demonstrated the fundamentals of EDC from femtosecond scale to
+nanosecond scale and to millisecond scale. Finally, EDC was applied in
+high aspect-ratio (330:1) and high-quality microholes drilling at the
+speed of 100 holes per second (251 001 holes fabricated in 1 cm × 1 cm
+area within 42 min), in which multiscale measurements were used to
+analyze and optimize the electron dynamics. The high aspect-ratio
+microholes drilling was applied to key structure fabrication in one of
+the 16 Chinese National S&T Major Projects.
+We have devoted the past ten years to studying the mechanisms,
+methodologies and applications of femtosecond laser micro/nano
+fabrications. However, many challenges still remain, especially on
+the following topics:
+(1) Comprehensive models: Femtosecond laser-material interactions
+are a comprehensive nonlinear, nonequilibrium process ranging
+from a nanometer scale to a millimeter scale and from a
+femtosecond scale to a millisecond scale. However, our present
+models, including the plasma and improved two-temperature
+models, are not applicable to some materials. Furthermore, a
+comprehensive, integrated multiscale physical-chemical modeling,
+from a nanometer scale to a millimeter scale and from a
+femtosecond scale to a microsecond scale, shall be developed
+and improved to describe femtosecond laser-material interactions.
+Attosecond laser-material interactions shall also be studied.
+(2) Method improvements: In our previous work, by designing and
+shaping femtosecond laser pulses in temporal/spatial domain(s) to
+adjust localized transient electron dynamics, the throughput,
+quality and aspect-ratio limit was greatly improved/extended.
+However, we shall: (i) further optimize the experiment parameters
+to enhance/improve/extend the fabrication efficiency, quality and
+limit; and (ii) employ these novel fabrication methodologies in
+other fabrication areas, such as three-dimensional laser bioprinting fabrication, green energy fabrication and biomimetic
+materials fabrication.
+(3) Multiscale measurement system improvements: By using the
+current multiscale measurement system, the panoramic dynamics
+of laser ablation from a femtosecond scale to a second scale have
+been revealed. However, the intrinsic characteristics of a probe
+beam (wavelength and pulse duration) and the signal collecting
+system limited the spatial/temporal resolution and the sensitivity
+of the measurement, which shall be improved to monitor the
+electron dynamics in more detail. In addition, more time-resolved
+measurement techniques should be integrated into the multiscale
+system, so that it can provide more information of electrons from
+different aspects. Furthermore, the measurement results should
+correspond with the theoretical models, such as providing the
+characteristic values of electrons for theoretical calculations.
+(4) Broader applications: High-aspect-ratio and high-quality microholes by using spatial shaping pulses have been applied in
+fabricating some key structure fabrications. However, the current
+method is limited to a few transparent materials. We will extend
+the range of materials and then explore novel applications of
+microholes, such as for microfluidic devices and threedimensional integrated chip packaging. In addition, we will
+substantially expand the applications of the novel method, such
+as for the adjustment of chemical reaction pathways by ultrafast
+laser EDC, transient or permanent adjustment of material properties through ultrafast laser EDC.
+CONFLICT OF INTEREST
+The authors declare no conflict of interest.
+ACKNOWLEDGEMENTS
+This research was supported by the National Natural Science Foundation of
+China (NSFC) (Grant Nos. 90923039, 91323301, 50705009, 51105037,
+51322511 and 51025521), National Basic Research Program of China (973
+Program) (Grant No. 2011CB013000), the 863 Project of China under Grant
+No. 2008AA03Z301, the Cultivation Fund of the Key Scientific and Technical
+Innovation Project, Ministry of Education of China (No. 708018), the 111
+Project of China (Grant No. B08043), Multidisciplinary University Research
+Initiative (MURI) program of USA under Grant No. N00014-05-1-0432 and
+National Science Foundation of USA under Grant No. 0423233. We thank Prof
+Xin Li, Prof Jie Hu, Prof Sumei Wang, Prof Xiaowei Li, Prof Jingya Sun, Prof
+Jianfeng Yan, Dr Xiaoxing Su, Dr Weina Han, Dr Qingsong Wang, Dr Zhitao
+Cao, Mr Zhi Wang, Dr Changji Pan, Dr Peng Ran and Dr Pei Zuo for discussing, revising and proofreading this manuscript.
+1 Malinauskas M, Žukauskas A, Hasegawa S, Hayasaki Y, Mizeikis V et al. Ultrafast laser
+processing of materials: from science to industry. Light Sci Appl 2016; 5:
+e16133, doi:10.1038/lsa.2016.133.
+2 Sugioka K, Cheng Y. Ultrafast lasers—reliable tools for advanced materials processing.
+Light Sci Appl 2014; 3: e149, doi:10.1038/lsa.2014.30.
+3 Gamaly EG. Femtosecond Laser-Matter Interaction: Theory, Experiments and Applications. Boca Raton: CRC Press. 2011.
+4 Levis RJ, Menkir GM, Rabitz H. Selective bond dissociation and rearrangement with
+optimally tailored, strong-field laser pulses. Science 2001; 292: 709–713.
+5 Rezaei S, Li JZ, Herman PR. Burst train generator of high energy femtosecond laser
+pulses for driving heat accumulation effect during micromachining. Opt Lett 2015;
+40: 2064–2067.
+6 Gattass RR, Mazur E. Femtosecond laser micromachining in transparent materials.
+Nat Photon 2008; 2: 219–225.
+7 Jiang L, Tsai HL. Repeatable nanostructures in dielectrics by femtosecond laser
+pulse trains. Appl Phys Lett 2005; 87: 151104.
+8 Han S, Hong S, Ham J, Yeo J, Lee J et al. Fast plasmonic laser nanowelding for a Cunanowire percolation network for flexible transparent conductors and stretchable
+electronics. Adv Mater 2014; 26: 5808–5814.
+9 Fang RR, Vorobyev A, Guo CL. Direct visualization of the complete evolution of
+femtosecond laser-induced surface structural dynamics of metals. Light Sci Appl
+2017; 6: e16256, doi:10.1038/lsa.2016.256.
+10 Fan PX, Bai BF, Long JY, Jiang DF, Jin GF et al. Broadband high-performance infrared
+antireflection nanowires facilely grown on ultrafast laser structured Cu surface. Nano
+Lett 2015; 15: 5988–5994.
+11 Liu XQ, Yu L, Chen QD, Sun HB. Mask-free construction of three-dimensional silicon
+structures by dry etching assisted gray-scale femtosecond laser direct writing. Appl
+Phys Lett 2017; 110: 091602.
+Electrons dynamics control
+L Jiang et al
+23
+doi:10.1038/lsa.2017.134 Light: Science & Applications12 Choi I, Jeong HY, Shin H, Kang G, Byun M et al. Laser-induced phase separation of
+silicon carbide. Nat Commun 2016; 7: 13562.
+13 Poumellec B, Lancry M, Desmarchelier R, Hervé E, Bourguignon B. Parity violation in
+chiral structure creation under femtosecond laser irradiation in silica glass? Light Sci
+Appl 2016; 5: e16178.
+14 Chen YC, Salter PS, Knauer S, Weng LY, Frangeskou AC et al. Laser writing of
+coherent colour centres in diamond. Nat Photon 2016; 11: 77–80.
+15 Wu D, Xu J, Niu LG, Wu SZ, Midorikawa K et al. In-channel integration of designable
+microoptical devices using flat scaffold-supported femtosecond-laser microfabrication
+for coupling-free optofluidic cell counting. Light Sci Appl 2015; 4: e228.
+16 Li DW, Zhou YS, Huang X, Jiang L, Silvain JF et al. In situ imaging and control of layerby-layer femtosecond laser thinning of graphene. Nanoscale 2015; 7: 3651–3659.
+17 Chen XD, Xin W, Jiang WS, Liu ZB, Chen YS et al. High-precision twist-controlled
+bilayer and trilayer graphene. Adv Mater 2016; 28: 2563–2570.
+18 Coleman C, Erasmus R, Bhattacharyya S. Nanoscale deformations in graphene by
+laser annealing. Appl Phys Lett 2016; 109: 253102.
+19 Russo P, Liang R, Jabari E, Marzbanrad E, Toyserkani E et al. Single-step synthesis of
+graphene quantum dots by femtosecond laser ablation of graphene oxide dispersions.
+Nanoscale 2016; 8: 8863–8877.
+20 Kwon HJ, Chung S, Jang J, Grigoropoulos CP. Laser direct writing and inkjet printing
+for a sub-2 μm channel length MoS2 transistor with high-resolution electrodes.
+Nanotechnology 2016; 27: 405301.
+21 Dumitru G, Romano V, Weber HP, Sentis M, Marine W. Femtosecond ablation of
+ultrahard materials. Appl Phys A 2002; 74: 729–739.
+22 Sun YL, Dong WF, Niu LG, Jiang T, Liu DX et al. Protein-based soft micro-optics fabricated by
+femtosecond laser direct writing. Light Sci Appl 2014; 3: e129, doi:10.1038/lsa.2014.10.
+23 He H, Li SY, Wang SY, Hu ML, Cao YJ et al. Manipulation of cellular light from green
+fluorescent protein by a femtosecond laser. Nat Photon 2012; 6: 651–656.
+24 Park H, Wang X, Nie S, Clinite R, Cao J. Mechanism of coherent acoustic phonon
+generation under nonequilibrium conditions. Phys Rev B 2005; 72: 100301.
+25 Juodkazis S, Nishimura K, Tanaka S, Misawa H, Gamaly EG et al. Laser-induced
+microexplosion confined in the bulk of a sapphire crystal: evidence of multimegabar
+pressures. Phys Rev Lett 2006; 96: 166101.
+26 Sundaram SK, Mazur E. Inducing and probing non-thermal transitions in semiconductors using femtosecond laser pulses. Nat Mater 2002; 1: 217–224.
+27 Sakakura M, Terazima M. Initial temporal and spatial changes of the refractive index
+induced by focused femtosecond pulsed laser irradiation inside a glass. Phys Rev B
+2005; 71: 024113.
+28 Zhang N, Zhu XN, Yang JJ, Wang XL, Wang MW. Time-resolved shadowgraphs of
+material ejection in intense femtosecond laser ablation of aluminum. Phys Rev Lett
+2007; 99: 167602.
+29 Hu HF, Wang XL, Zhai HC, Zhang N, Wang P. Generation of multiple stress waves in silica
+glass in high fluence femtosecond laser ablation. Appl Phys Lett 2010; 97: 061117.
+30 Zhao X, Shin YC. Coulomb explosion and early plasma generation during femtosecond
+laser ablation of silicon at high laser fluence. J Phys D Appl Phys 2013; 46: 335501.
+31 Domke M, Rapp S, Schmidt M, Huber HP. Ultrafast pump-probe microscopy with high
+temporal dynamic range. Opt Express 2012; 20: 10330–10338.
+32 Goulielmakis E, Loh ZH, Wirth A, Santra R, Rohringer N et al. Real-time observation of
+valence electron motion. Nature 2010; 466: 739–743.
+33 Smirnova O, Mairesse Y, Patchkovskii S, Dudovich N, Villeneuve D et al. High harmonic
+interferometry of multi-electron dynamics in molecules. Nature 2009; 460: 972–977.
+34 Improta R, Santoro F, Blancafort L. Quantum mechanical studies on the photophysics
+and the photochemistry of nucleic acids and nucleobases. Chem Rev 2016; 116:
+3540–3593.
+35 Zhang WK, Markiewicz BN, Doerksen RS, Smith AB III, Gai F. C≡N stretching
+vibration of 5-cyanotryptophan as an infrared probe of protein local environment: what
+determines its frequency? Phys Chem Chem Phys 2016; 18: 7027–7034.
+36 Auböck G, Chergui M. Sub-50-fs photoinduced spin crossover in [Fe(bpy)3]
+2+. Nat
+Chem 2015; 7: 629–633.
+37 Kraus PM, Tolstikhin OI, Baykusheva D, Rupenyan A, Schneider J et al. Observation of
+laser-induced electronic structure in oriented polyatomic molecules. Nat Commun
+2015; 6: 7039.
+38 Wang HN, Zhang CJ, Rana F. Ultrafast dynamics of defect-assisted electron-hole
+recombination in monolayer MoS2. Nano Lett 2014; 15: 339–345.
+39 Pogna EAA, Marsili M, De Fazio D, Dal Conte S, Manzoni C et al. Photo-induced
+bandgap renormalization governs the ultrafast response of single-layer MoS2. ACS
+Nano 2016; 10: 1182–1188.
+40 Hong XP, Kim J, Shi SF, Zhang Y, Jin CH et al. Ultrafast charge transfer in atomically
+thin MoS2/WS2 heterostructures. Nat Nanotechnol 2014; 9: 682–686.
+41 Zewail AH. Femtochemistry: atomic-scale dynamics of the chemical bond. J Phys
+Chem A 2000; 104: 5660–5694.
+42 Dantus M, Bowman RM, Zewail AH. Femtosecond laser observations of molecular
+vibration and rotation. Nature 1990; 343: 737–739.
+43 Zewail AH. Laser femtochemistry. Science 1988; 242: 1645–1653.
+44 Zewail AH. Femtochemistry: recent progress in studies of dynamics and control of
+reactions and their transition states. J Phys Chem 1996; 100: 12701–12724.
+45 Barwick B, Flannigan DJ, Zewail AH. Photon-induced near-field electron microscopy.
+Nature 2009; 462: 902–906.
+46 Carbone F, Kwon OH, Zewail AH. Dynamics of chemical bonding mapped by energyresolved 4D electron microscopy. Science 2009; 325: 181–184.
+47 Sheng CX, Zhang C, Zhai YX, Mielczarek K, Wang WW et al. Exciton versus free carrier
+photogeneration in organometal trihalide perovskites probed by broadband ultrafast
+polarization memory dynamics. Phys Rev Lett 2015; 114: 116601.
+48 Hockett P, Bisgaard CZ, Clarkin OJ, Stolow A. Time-resolved imaging of purely
+valence-electron dynamics during a chemical reaction. Nat Phys 2011; 7: 612–615.
+49 Konar A, Shu YN, Lozovoy VV, Jackson JE, Levine BG et al. Polyatomic molecules
+under intense femtosecond laser irradiation. J Phys Chem A 2014; 118:
+11433–11450.
+50 Sansone G, Kelkensberg F, Pérez-Torres JF, Morales F, Kling MF et al. Electron
+localization following attosecond molecular photoionization. Nature 2010; 465:
+763–766.
+51 Haessler S, Caillat J, Boutu W, Giovanetti-Teixeira C, Ruchon T et al. Attosecond
+imaging of molecular electronic wavepackets. Nat Phys 2010; 6: 200–206.
+52 Wang ZH, Zeng B, Li GH, Xie HQ, Chu W et al. Time-resolved shadowgraphs of
+transient plasma induced by spatiotemporally focused femtosecond laser pulses in
+fused silica glass. Opt Lett 2015; 40: 5726–5729.
+53 Höhm S, Rosenfeld A, Krüger J, Bonse J. Femtosecond diffraction dynamics of laserinduced periodic surface structures on fused silica. Appl Phys Lett 2013; 102:
+054102.
+54 Murphy RD, Torralva B, Adams DP, Yalisove SM. Pump-probe imaging of laserinduced periodic surface structures after ultrafast irradiation of Si. Appl Phys Lett
+2013; 103: 141104.
+55 Hayasaki Y, Iwata K, Hasegawa S, Takita A, Juodkazis S. Time-resolved axial-view of
+the dielectric breakdown under tight focusing in glass. Opt Mater Express 2011; 1:
+1399–1408.
+56 Papazoglou DC, Tzortzakis S. In-line holography for the characterization of ultrafast
+laser filamentation in transparent media. Appl Phys Lett 2008; 93: 041120.
+57 Temnov VV, Sokolowski-Tinten K, Zhou P, El-Khamhawy A, von der Linde D.
+Multiphoton ionization in dielectrics: comparison of circular and linear polarization.
+Phys Rev Lett 2006; 97: 237403.
+58 Duocastella M, Arnold CB. Bessel and annular beams for materials processing. Laser
+Photon Rev 2012; 6: 607–621.
+59 Papazoglou DG, Suntsov S, Abdollahpour D, Tzortzakis S. Tunable intense Airy beams
+and tailored femtosecond laser filaments. Phys Rev A 2010; 81: 061807.
+60 Mathis A, Courvoisier F, Froehly L, Furfaro L, Jacquot M et al. Micromachining along a
+curve: femtosecond laser micromachining of curved profiles in diamond and silicon
+using accelerating beams. Appl Phys Lett 2012; 101: 071110.
+61 Žukauskas A, Malinauskas M, Brasselet E. Monolithic generators of pseudonondiffracting optical vortex beams at the microscale. Appl Phys Lett 2013; 103:
+181122.
+62 Bhuyan MK, Velpula PK, Colombier JP, Olivier T, Faure N et al. Single-shot high
+aspect ratio bulk nanostructuring of fused silica using chirp-controlled ultrafast laser
+Bessel beams. Appl Phys Lett 2014; 104: 021107.
+63 Bandres MA, Rodríguez-Lara BM. Nondiffracting accelerating waves: weber waves and
+parabolic momentum. New J Phys 2013; 15: 013054.
+64 Wetzel B, Xie C, Lacourt PA, Dudley JM, Courvoisier F. Femtosecond laser fabrication
+of micro and nano-disks in single layer graphene using vortex Bessel beams. Appl Phys
+Lett 2013; 103: 241111.
+65 Toyoda K, Miyamoto K, Aoki N, Morita R, Omatsu T. Using optical vortex to control the
+chirality of twisted metal nanostructures. Nano Lett 2012; 12: 3645–3649.
+66 Brixner T, Gerber G. Femtosecond polarization pulse shaping. Opt Lett 2001; 26:
+557–559.
+67 Han W, Yang YF, Cheng W, Zhan QW. Vectorial optical field generator for the creation
+of arbitrarily complex fields. Opt Express 2013; 21: 20692–20706.
+68 Kammel R, Ackermann R, Thomas J, Götte J, Skupin S et al. Enhancing precision in
+fs-laser material processing by simultaneous spatial and temporal focusing. Light Sci
+Appl 2014; 3: e169, doi:10.1038/lsa.2014.50.
+69 Odoulov S, Shumelyuk A, Badorreck H, Nolte S, Voit KM et al. Interference and
+holography with femtosecond laser pulses of different colours. Nat Commun 2015; 6:
+5866.
+70 Rabitz H, de Vivie-Riedle R, Motzkus M, Kompa K. Whither the future of controlling
+quantum phenomena? Science 2000; 288: 824–828.
+71 Brif C, Chakrabarti R, Rabitz H. Control of quantum phenomena: past, present,
+and future. New J Phys 2010; 12: 075008.
+72 Colombier J-P, Combis P, Rosenfeld A, Hertel IV, Audouard E et al. Optimized energy
+coupling at ultrafast laser-irradiated metal surfaces by tailoring intensity envelopes:
+Consequences for material removal from Al samples. Phys Rev B 2006; 74: 224106.
+73 Lindinger A, Lupulescu C, Plewicki M, Vetter F, Merli A et al. Isotope selective
+ionization by optimal control using shaped femtosecond laser pulses. Phys Rev Lett
+2004; 93: 033001.
+74 Jau YY, Hankin A, Keating T, Deutsch IH, Biedermann G. Entangling atomic spins
+with a Rydberg-dressed spin-flip blockade. Nat Phys 2016; 12: 71–74.
+75 King PDC, Wei HI, Nie YF, Uchida M, Adamo C et al. Atomic-scale control of competing
+electronic phases in ultrathin LaNiO3. Nat Nanotechnol 2014; 9: 443–447.
+76 Wienholdt S, Hinzke D, Nowak U. THz switching of antiferromagnets and ferrimagnets. Phys Rev Lett 2012; 108: 247207.
+77 Kampfrath T, Tanaka K, Nelson KA. Resonant and nonresonant control over matter
+and light by intense terahertz transients. Nat Photon 2013; 7: 680–690.
+78 Mikhaylovskiy RV, Hendry E, Secchi A, Mentink JH, Eckstein M et al. Ultrafast optical
+modification of exchange interactions in iron oxides. Nat Commun 2015; 6: 8190.
+79 Baierl S, Hohenleutner M, Kampfrath T, Zvezdin AK, Kimel AV et al. Nonlinear spin
+control by terahertz-driven anisotropy fields. Nat Photon 2016; 10: 715–718.
+80 Kampfrath T, Sell A, Klatt G, Pashkin A, Mahrlein S et al. Coherent terahertz control of
+antiferromagnetic spin waves. Nat Photon 2011; 5: 31–34.
+81 Renard M, Hertz E, Lavorel B, Faucher O. Controlling ground-state rotational dynamics
+of molecules by shaped femtosecond laser pulses. Phys Rev A 2004; 69: 043401.
+Electrons dynamics control
+L Jiang et al
+24
+Light: Science & Applications doi:10.1038/lsa.2017.13482 Moore K, Rabitz H. Laser control: manipulating molecules. Nat Chem 2012; 4:
+72–73.
+83 Assion A, Baumert T, Bergt M, Brixner T, Kiefer B et al. Control of chemical reactions
+by feedback-optimized phase-shaped femtosecond laser pulses. Science 1998; 282:
+919–922.
+84 Corrales ME, González-Vázquez J, Balerdi G, Solá IR, De Nalda R et al. Control of
+ultrafast molecular photodissociation by laser-field-induced potentials. Nat Chem
+2014; 6: 785–790.
+85 Andreev AA, Limpouch J, Iskakov AB, Nakano H. Enhancement of X-ray line emission
+from plasmas produced by short high-intensity laser double pulses. Phys Rev E 2002;
+65: 026403.
+86 Fazeli R, Mahdieh MH. Comparison of line X-ray emission from solid and porous nanolayer coated targets irradiated by double laser pulses. Phys Plasmas 2015; 22: 113303.
+87 Fazeli R. Enhanced X-ray emission from laser-produced gold plasma by double pulses
+irradiation of nano-porous targets. Phys Lett A 2017; 381: 467–471.
+88 Esser D, Rezaei S, Li JZ, Herman PR, Gottmann J. Time dynamics of burst-train
+filamentation assisted femtosecond laser machining in glasses. Opt Express 2011; 19:
+25632–25642.
+89 Karimelahi S, Abolghasemi L, Herman PR. Rapid micromachining of high aspect ratio
+holes in fused silica glass by high repetition rate picosecond laser. Appl Phys A 2014;
+114: 91–111.
+90 Kerse C, Kalaycıoğlu H, Elahi P, Çetin B, Kesim DK et al. Ablation-cooled material
+removal with ultrafast bursts of pulses. Nature 2016; 537: 84–88.
+91 Wu AQ, Xu XF. Coherent phonon excitation by ultrafast pulse trains, 2007. First
+International Conference on Integration and Commercialization of MICRO and
+Nanosystems; 10–13 January 2007; Sanya, Hainan, China. Sanya, Hainan, China:
+ASME. 2007, pp955–pp957.
+92 Wang JL, Guo L, Liu CH, Xu X, Chen YF. Influence of coherent optical phonon on
+ultrafast energy relaxation. Appl Phys Lett 2015; 107: 063107.
+93 Sheppard CJR, Wilson T. Gaussian-beam theory of lenses with annular aperture. IEE J
+Microw Opt Acoustics 1978; 2: 105–112.
+94 Marcinkevičius A, Juodkazis S, Matsuo S, Mizeikis V, Misawa H. Application of Bessel
+beams for microfabrication of dielectrics by femtosecond laser. Jpn J Appl Phys 2001;
+40: L1197–L1199.
+95 Courvoisier F, Lacourt PA, Jacquot M, Bhuyan MK, Furfaro L et al. Surface
+nanoprocessing with nondiffracting femtosecond Bessel beams. Opt Lett 2009; 34:
+3163–3165.
+96 Bhuyan MK, Courvoisier F, Lacourt PA, Jacquot M, Salut R et al. High aspect ratio
+nanochannel machining using single shot femtosecond Bessel beams. Appl Phys Lett
+2010; 97: 081102.
+97 Rapp L, Meyer R, Giust R, Furfaro L, Jacquot M et al. High aspect ratio microexplosions in the bulk of sapphire generated by femtosecond Bessel beams. Sci Rep
+2016; 6: 34286.
+98 Wang C, Jiang L, Wang F, Li X, Yuan YP et al. First-principles calculations of the
+electron dynamics during femtosecond laser pulse train material interactions. Phys
+Lett A 2011; 375: 3200–3204.
+99 Wang C, Jiang L, Wang F, Li X, Yuan YP et al. First-principles electron dynamics
+control simulation of diamond under femtosecond laser pulse train irradiation. J Phys
+Condens Matter 2012; 24: 275801.
+100 Wang C, Jiang L, Wang F, Li X, Yuan YP et al. Transient localized electron dynamics
+simulation during femtosecond laser tunnel ionization of diamond. Phys Lett A 2012;
+376: 3327–3331.
+101 Wang C, Jiang L, Li X, Wang F, Yuan YP et al. Frequency dependence of electron
+dynamics during femtosecond laser resonant photoionization of Li4 cluster. J Appl
+Phys 2013; 114: 143105.
+102 Wang C, Jiang L, Li X, Wang F, Yuan YP et al. Nonlinear ionization mechanism
+dependence of energy absorption in diamond under femtosecond laser irradiation.
+J Appl Phys 2013; 113: 143106.
+103 Yu D, Jiang L, Wang F, Li X, Qu LT et al. Electron ionization and spin polarization
+control of Fe atom adsorbed graphene irradiated by a femtosecond laser. Phys Lett A
+2015; 379: 2615–2618.
+104 Yu D, Jiang L, Wang F, Qu LT, Lu YF. First-principles calculation of multiphoton
+absorption cross section of α-quartz under femtosecond laser irradiation. Appl Phys A
+2016; 122: 494.
+105 Su GS, Jiang L, Wang F, Qu LT, Lu YF. First-principles simulations for excitation of
+currents in linear carbon chains under femtosecond laser pulse irradiation. Phys Lett A
+2016; 380: 2453–2457.
+106 Gao L, Wang F, Jiang L, Qu LT, Lu YF. Controlling the excitation process of free
+electrons by a femtosecond elliptically polarized laser. Int J Modern Phys B 2015; 29:
+1550033.
+107 Gao LL, Wang F, Jiang L, Qu LT, Lu YF. Optical-induced electrical current in diamond
+switched by femtosecond-attosecond laser pulses by ab initio simulations. J Phys D
+Appl Phys 2015; 49: 025102.
+108 Li X, Jiang L, Tsai H-L. Phase change mechanisms during femtosecond laser pulse
+train ablation of nickel thin films. J Appl Phys 2009; 106: 064906.
+109 Li X, Jiang L. Size distribution control of metal nanoparticles using femtosecond
+laser pulse train: a molecular dynamics simulation. Appl Phys A 2012; 109:
+367–376.
+110 Yuan YP, Jiang L, Li X, Wang C, Xiao H et al. Formation mechanisms of subwavelength ripples during femtosecond laser pulse train processing of dielectrics.
+J Phys D Appl Phys 2012; 45: 175301.
+111 Yuan YP, Jiang L, Li X, Wang C, Lu YF. Adjustment of ablation shapes and
+subwavelength ripples based on electron dynamics control by designing femtosecond
+laser pulse trains. J Appl Phys 2012; 112: 103103.
+112 Yuan YP, Jiang L, Li X, Wang C, Qu LT et al. Simulation of rippled structure
+adjustments based on localized transient electron dynamics control by femtosecond
+laser pulse trains. Appl Phys A 2013; 111: 813–819.
+113 Zhang KH, Jiang L, Li X, Shi XS, Yu D et al. Femtosecond laser pulse-train induced
+breakdown in fused silica: the role of seed electrons. J Phys D Appl Phys 2014; 47:
+435105.
+114 Jiang L, Tsai HL. Energy transport and material removal in wide bandgap materials by
+a femtosecond laser pulse. Int J Heat Mass Transfer 2005; 48: 487–499.
+115 Jiang L, Tsai HL. Energy transport and nanostructuring of dielectrics by femtosecond
+laser pulse trains. J Heat Transfer 2006; 128: 926–933.
+116 Jiang L, Tsai HL. Improved two-temperature model and its application in ultrashort
+laser heating of metal films. J Heat Transfer 2005; 127: 1167–1173.
+117 Jiang L, Tsai HL. Fundamentals of energy cascade during ultrashort laser-material
+interactions. Proceedings Volume 5713, Photon Processing in Microelectronics and
+Photonics IV; 12 April 2005; San Jose, California, United States. San Jose, California,
+United States: SPTE, 2005.
+118 Jiang L, Tsai HL. A plasma model combined with an improved two-temperature
+equation for ultrafast laser ablation of dielectrics. J Appl Phys 2008; 104: 093101.
+119 Jiang L, Liu PJ, Yan XL, Leng N, Xu CC et al. High-throughput rear-surface drilling of
+microchannels in glass based on electron dynamics control using femtosecond
+pulse trains. Opt Lett 2012; 37: 2781–2783.
+120 Lin CH, Rao ZH, Jiang L, Tsai WJ, Wu PH et al. Investigations of femtosecondnanosecond dual-beam laser ablation of dielectrics. Opt Lett 2010; 35: 2490–2492.
+121 Zhao MJ, Hu J, Jiang L, Zhang KH, Liu PJ et al. Controllable high-throughput highquality femtosecond laser-enhanced chemical etching by temporal pulse shaping
+based on electron density control. Sci Rep 2015; 5: 13202.
+122 Jiang L, Shi XS, Li X, Yuan YP, Wang C et al. Subwavelength ripples adjustment based
+on electron dynamics control by using shaped ultrafast laser pulse trains. Opt Express
+2012; 20: 21505–21511.
+123 Shi XS, Jiang L, Li X, Wang SM, Yuan YP et al. Femtosecond laser-induced periodic
+structure adjustments based on electron dynamics control: from subwavelength ripples
+to double-grating structures. Opt Lett 2013; 38: 3743–3746.
+124 Jiang L, Ying DW, Li X, Lu YF. Two-step femtosecond laser pulse train fabrication of
+nanostructured substrates for highly surface-enhanced Raman scattering. Opt Lett
+2012; 37: 3648–3650.
+125 Zhang N, Li X, Jiang L, Shi XS, Li C et al. Femtosecond double-pulse fabrication of
+hierarchical nanostructures based on electron dynamics control for high surfaceenhanced Raman scattering. Opt Lett 2013; 38: 3558–3561.
+126 Yang QQ, Li X, Jiang L, Zhang N, Zhang GM et al. Nanopillar arrays with nanoparticles
+fabricated by a femtosecond laser pulse train for highly sensitive SERRS. Opt Lett
+2015; 40: 2045–2048.
+127 Zuo P, Jiang L, Li X, Li B, Xu YD et al. Shape-controllable gold nanoparticles-MoS2
+hybrids prepared by tuning edge-active sites and surface structures of MoS2 via
+temporally shaped femtosecond pulses. ACS Appl Mater Interfaces 2017; 9:
+7447–7455.
+128 Xu CC, Jiang L, Leng N, Yuan YP, Liu PJ et al. Ultrafast laser ablation size and recast
+adjustment in dielectrics based on electron dynamicscontrol by pulse train shaping.
+Chin Opt Lett 2013; 11: 041403.
+129 Wang AD, Jiang L, Li XW, Liu Y, Dong XZ et al. Mask-free patterning of highconductivity metal nanowires in open air by spatially modulated femtosecond
+laser pulses. Adv Mater 2015; 27: 6238–6243.
+130 Yu YW, Jiang L, Cao Q, Shi XS, Wang QS et al. Ultrafast imaging the light-speed
+propagation of a focused femtosecond laser pulse in air and its ionized electron
+dynamics and plasma-induced pulse reshaping. Appl Phys A 2016; 122: 205.
+131 Yu YW, Jiang L, Cao Q, Xia B, Wang QS et al. Pump-probe imaging of the fs-ps-ns
+dynamics during femtosecond laser Bessel beam drilling in PMMA. Opt Express 2015;
+23: 32728–32735.
+132 Xie Q, Li XW, Jiang L, Xia B, Yan XL et al. High-aspect-ratio, high-quality microdrilling
+by electron density control using a femtosecond laser Bessel beam. Appl Phys A 2016;
+122: 136.
+133 Xia B, Jiang L, Li XW, Yan XL, Lu YF. Mechanism and elimination of bending effect in
+femtosecond laser deep-hole drilling. Opt Express 2015; 23: 27853–27864.
+134 Wang MM, Wang SM, Cao ZT, Wang P, Wang C. Investigation of double-pulse
+femtosecond laser induced breakdown spectroscopy of polymethyl methacrylate
+(PMMA). Proceedings Volume 9351, Laser-based Micro- and Nanoprocessing IX; 12
+March 2015; San Francisco, California, United States. San Francisco, California,
+United States: SPIE, 2015.
+135 Zhao WW, Li XW, Xia B, Yan XL, Han WN et al. Single-pulse femtosecond laser Bessel
+beams drilling of high-aspect-ratio microholes based on electron dynamics controlProceedings Volume 9296, International Symposium on Optoelectronic Technology
+and Application 2014: Advanced Display Technology; Nonimaging Optics: Efficient
+Design for Illumination and Solar Concentration; 21 November 2014; Beijing, China.
+Beijing, China: SPIE. 2014.
+136 Lorazo P, Lewis LJ, Meunier M. Short-pulse laser ablation of solids: from phase
+explosion to fragmentation. Phys Rev Lett 2003; 91: 225502.
+137 Sokolowski-Tinten K, Solis J, Bialkowski J, Siegel J, Afonso C et al. Dynamics of
+ultrafast phase changes in amorphous GeSb films. Phys Rev Lett 1998; 81:
+3679–3682.
+Electrons dynamics control
+L Jiang et al
+25
+doi:10.1038/lsa.2017.134 Light: Science & Applications138 Sokolowski-Tinten K, Bialkowski J, Cavalleri A, von der Linde D, Oparin A et al.
+Transient states of matter during short pulse laser ablation. Phys Rev Lett 1998; 81:
+224–227.
+139 Girifalco LA, Weizer VG. Application of the Morse potential function to cubic metals.
+Phys Rev 1959; 114: 687–690.
+140 Han WN, Jiang L, Li XW, Wang QS, Li H et al. Anisotropy modulations of femtosecond
+laser pulse induced periodic surface structures on silicon by adjusting double
+pulse delay. Opt Express 2014; 22: 15820–15828.
+141 Leng N, Jiang L, Li X, Xu CC, Liu PJ et al. Femtosecond laser processing of fused silica
+and aluminum based on electron dynamics control by shaping pulse trains. Appl Phys
+A 2012; 109: 679–684.
+142 Preston JS, Van Driel HM, Sipe JE. Order-disorder transitions in the melt morphology
+of laser-irradiated silicon. Phys Rev Lett 1987; 58: 69–72.
+143 Jia TQ, Chen HX, Huang M, Zhao FL, Qiu JR et al. Formation of nanogratings on the
+surface of a ZnSe crystal irradiated by femtosecond laser pulses. Phys Rev B 2005;
+72: 125429.
+144 Bonse J, Munz M, Sturm H. Structure formation on the surface of indium phosphide
+irradiated by femtosecond laser pulses. J Appl Phys 2005; 97: 013538.
+145 Okamuro K, Hashida M, Miyasaka Y, Ikuta Y, Tokita S et al. Laser fluence dependence
+of periodic grating structures formed on metal surfaces under femtosecond laser pulse
+irradiation. Phys Rev B 2010; 82: 165417.
+146 Taylor RS, Hnatovsky C, Simova E, Rayner DM, Bhardwaj VR et al. Femtosecond laser
+fabrication of nanostructures in silica glass. Opt Lett 2003; 28: 1043–1045.
+147 Shimotsuma Y, Kazansky PG, Qiu JR, Hirao K. Self-Organized nanogratings in glass
+irradiated by ultrashort light pulses. Phys Rev Lett 2003; 91: 247405.
+148 Yuan HC, Yost VE, Page MR, Stradins P, Meier DL et al. Efficient black silicon solar
+cell with a density-graded nanoporous surface: optical properties, performance
+limitations, and design rules. Appl Phys Lett 2009; 95: 123501.
+149 Li JZ, Ho S, Haque M, Herman PR. Nanograting Bragg responses of femtosecond laser
+written optical waveguides in fused silica glass. Opt Mater Express 2012; 2:
+1562–1570.
+150 Dusser B, Sagan Z, Soder H, Faure N, Colombier JP et al. Controlled nanostructrures
+formation by ultra fast laser pulses for color marking. Opt Express 2010; 18:
+2913–2924.
+151 Vorobyev AY, Guo CL. Colorizing metals with femtosecond laser pulses. Appl Phys Lett
+2008; 92: 041914.
+152 Chen JT, Lai WC, Kao YJ, Yang YY, Sheu JK. Laser-induced periodic structures for
+light extraction efficiency enhancement of GaN-based light emitting diodes. Opt
+Express 2012; 20: 5689–5695.
+153 Zorba V, Stratakis E, Barberoglou M, Spanakis E, Tzanetakis P et al. Biomimetic
+artificial surfaces quantitatively reproduce the water repellency of a lotus leaf. Adv
+Mater 2008; 20: 4049–4054.
+154 Martín-Fabiani I, Rebollar E, Pérez S, Rueda DR, García-Gutiérrez MC et al. Laserinduced periodic surface structures nanofabricated on poly(trimethylene terephthalate) spin-coated films. Langmuir 2012; 28: 7938–7945.
+155 Le Harzic R, Dörr D, Sauer D, Stracke F, Zimmermann H. Generation of high spatial
+frequency ripples on silicon under ultrashort laser pulses irradiation. Appl Phys Lett
+2011; 98: 211905.
+156 Shinoda M, Gattass RR, Mazur E. Femtosecond laser-induced formation of nanometerwidth grooves on synthetic single-crystal diamond surfaces. J Appl Phys 2009; 105:
+053102.
+157 Bonse J, Krüger J. Pulse number dependence of laser-induced periodic surface structures
+for femtosecond laser irradiation of silicon. J Appl Phys 2010; 108: 034903.
+158 Bonse J, Rosenfeld A, Krüger J. On the role of surface plasmon polaritons in the
+formation of laser-induced periodic surface structures upon irradiation of silicon by
+femtosecond-laser pulses. J Appl Phys 2009; 106: 104910.
+159 Huang M, Zhao FL, Cheng Y, Xu NS, Xu ZZ. Origin of laser-induced nearsubwavelength ripples: interference between surface plasmons and incident laser.
+ACS Nano 2009; 3: 4062–4070.
+160 Wang L, Xu B-B, Cao X-W, Li Q-K, Tian W-J et al. Competition between subwavelength
+and deep-subwavelength structures ablated by ultrashort laser pulses. Optica 2017; 4:
+637–642.
+161 Reif J, Costache F, Henyk M, Pandelov SV. Ripples revisited: non-classical morphology
+at the bottom of femtosecond laser ablation craters in transparent dielectrics. Appl
+Surface Sci 2002; 197-198: 891–895.
+162 Le Harzic R, Dörr D, Sauer D, Neumeier M, Epple M et al. Large-area, uniform, highspatial-frequency ripples generated on silicon using a nanojoule-femtosecond laser at
+high repetition rate. Opt Lett 2011; 36: 229–231.
+163 Dufft D, Rosenfeld A, Das SK, Grunwald R, Bonse J. Femtosecond laser-induced
+periodic surface structures revisited: a comparative study on ZnO. J Appl Phys 2009;
+105: 034908.
+164 Borowiec A, Haugen HK. Subwavelength ripple formation on the surfaces of
+compound semiconductors irradiated with femtosecond laser pulses. Appl Phys Lett
+2003; 82: 4462–4464.
+165 Li XF, Zhang CY, Li H, Dai QF, Lan S et al. Formation of 100-nm periodic structures
+on a titanium surface by exploiting the oxidation and third harmonic generation
+induced by femtosecond laser pulses. Opt Express 2014; 22: 28086–28099.
+166 Miyaji G, Miyazaki K. Origin of periodicity in nanostructuring on thin film surfaces
+ablated with femtosecond laser pulses. Opt Express 2008; 16: 16265–16271.
+167 Hou SS, Huo YY, Xiong PX, Zhang Y, Zhang SA et al. Formation of long- and shortperiodic nanoripples on stainless steel irradiated by femtosecond laser pulses. J Phys
+D Appl Phys 2011; 44: 505401.
+168 Bahk SW, Rousseau P, Planchon TA, Chvykov V, Kalintchenko G et al. Generation and
+characterization of the highest laser intensities (1022 W/cm2). Opt Lett 2004; 29:
+2837–2839.
+169 Nathala CSR, Ajami A, Ionin AA, Kudryashov SI, Makarov SV et al. Experimental study
+of fs-laser induced sub-100-nm periodic surface structures on titanium. Opt Express
+2015; 23: 5915–5929.
+170 Straub M, Afshar M, Feili D, Seidel H, König K. Surface plasmon polariton model of
+high-spatial frequency laser-induced periodic surface structure generation in silicon.
+J Appl Phys 2012; 111: 124315.
+171 Derrien TJY, Krüger J, Itina TE, Höhm S, Rosenfeld A et al. Rippled area formed by
+surface plasmon polaritons upon femtosecond laser double-pulse irradiation of silicon.
+Opt Express 2013; 21: 29643–29655.
+172 Derrien TJY, Krüger J, Itina TE, Höhm S, Rosenfeld A et al. Rippled area formed by
+surface plasmon polaritons upon femtosecond laser double-pulse irradiation of silicon:
+the role of carrier generation and relaxation processes. Appl Phys A 2014; 117: 77–81.
+173 Raether H. Surface Plasmons on Smooth and Rough Surfaces and on Gratings.
+Heidelberg: Springer, 1988.
+174 Clark SE, Emmony DC. Ultraviolet-laser-induced periodic surface structures. Phys Rev
+B 1989; 40: 2031–2041.
+175 Stoian R, Boyle M, Thoss A, Rosenfeld A, Korn G et al. Laser ablation of dielectrics
+with temporally shaped femtosecond pulses. Appl Phys Lett 2002; 80: 353–355.
+176 Hommes V, Miclea M, Hergenröder R. Silicon surface morphology study after exposure
+to tailored femtosecond pulses. Appl Surface Sci 2006; 252: 7449–7460.
+177 Kim J, Na S, Cho S, Chang W, Whang K. Surface ripple changes during Cr film
+ablation with a double ultrashort laser pulse. Opt Lasers Eng 2008; 46: 306–310.
+178 Rosenfeld A, Rohloff M, Höhm S, Krüger J, Bonse J. Formation of laser-induced
+periodic surface structures on fused silica upon multiple parallel polarized doublefemtosecond-laser-pulse irradiation sequences. Appl Surface Sci 2012; 258:
+9233–9236.
+179 Barberoglou M, Gray D, Magoulakis E, Fotakis C, Loukakos PA et al. Controlling
+ripples’ periodicity using temporally delayed femtosecond laser double pulses. Opt
+Express 2013; 21: 18501–18508.
+180 Höhm S, Rosenfeld A, Krüger J, Bonse J. Femtosecond laser-induced periodic surface
+structures on silica. J Appl Phys 2012; 112: 014901.
+181 Seifert G, Kaempfe M, Syrowatka F, Harnagea C, Hesse D et al. Self-organized
+structure formation on the bottom of femtosecond laser ablation craters in glass. Appl
+Phys A 2005; 81: 799–803.
+182 Ben-Yakar A, Harkin A, Ashmore J, Byer RL, Stone HA. Thermal and fluid processes of
+a thin melt zone during femtosecond laser ablation of glass: the formation of rims by
+single laser pulses. J Phys D Appl Phys 2007; 40: 1447–1459.
+183 Ladieu F, Martin P, Guizard S. Measuring thermal effects in femtosecond laserinduced breakdown of dielectrics. Appl Phys Lett 2002; 81: 957–959.
+184 Richter S, Heinrich M, Döring S, Tünnermann A, Nolte S et al. Nanogratings in fused
+silica: formation, control, and applications. J Laser Appl 2012; 24: 042008.
+185 Richter S, Jia F, Heinrich M, Döring S, Peschel U et al. The role of self-trapped
+excitons and defects in the formation of nanogratings in fused silica. Opt Lett 2012;
+37: 482–484.
+186 Deng YP, Xie XH, Xiong H, Leng YX, Cheng CF et al. Optical breakdown for silica and
+silicon with double femtosecond laser pulses. Opt Express 2005; 13: 3096–3103.
+187 Liang F, Vallée R, Chin SL. Mechanism of nanograting formation on the surface of
+fused silica. Opt Express 2012; 20: 4389–4396.
+188 Li JF, Huang YF, Ding Y, Yang ZL, Li SB et al. Shell-isolated nanoparticle-enhanced
+Raman spectroscopy. Nature 2010; 464: 392–395.
+189 De Angelis F, Gentile F, Mecarini F, Das G, Moretti M et al. Breaking the diffusion limit
+with super-hydrophobic delivery of molecules to plasmonic nanofocusing SERS
+structures. Nat Photon 2011; 5: 682–687.
+190 Lin CH, Jiang L, Chai YH, Xiao H, Chen SJ et al. One-step fabrication of
+nanostructures by femtosecond laser for surface-enhanced Raman scattering. Opt
+Express 2009; 17: 21581–21589.
+191 Nagpal P, Lindquist NC, Oh SH, Norris DJ. Ultrasmooth patterned metals for
+plasmonics and metamaterials. Science 2009; 325: 594–597.
+192 Le Ru E, Etchegoin P. Principles of Surface-Enhanced Raman Spectroscopy: and
+Related Plasmonic Effects. Amsterdam: Elsevier, 2008.
+193 Otto A, Mrozek I, Grabhorn H, Akemann W. Surface-enhanced Raman scattering.
+J Phys Condens Matter 1992; 4: 1143–1212.
+194 Paradisanos I, Kymakis E, Fotakis C, Kioseoglou G, Stratakis E. Intense femtosecond
+photoexcitation of bulk and monolayer MoS2. Appl Phys Lett 2014; 105: 041108.
+195 Shi HY, Yan RS, Bertolazzi S, Brivio J, Gao B et al. Exciton dynamics in suspended
+monolayer and few-layer MoS2 2D crystals. ACS Nano 2013; 7: 1072–1080.
+196 Jersch J, Dickmann K. Nanostructure fabrication using laser field enhancement in the
+near field of a scanning tunneling microscope tip. Appl Phys Lett 1996; 68:
+868–870.
+197 Tarun A, Daza MRH, Hayazawa N, Inouye Y, Kawata S. Apertureless optical near-field
+fabrication using an atomic force microscope on photoresists. Appl Phys Lett 2002;
+80: 3400–3402.
+198 Lee W, Pruzinsky SA, Braun PV. Multi-photon polymerization of waveguide structures
+within three-dimensional photonic crystals. Adv Mater 2002; 14: 271–274.
+199 Liu ZW, Wei QH, Zhang X. Surface plasmon interference nanolithography. Nano Lett
+2005; 5: 957–961.
+200 Harilal SS, Diwakar PK, Hassanein A. Electron-ion relaxation time dependent signal
+enhancement in ultrafast double-pulse laser-induced breakdown spectroscopy. Appl
+Phys Lett 2013; 103: 041102.
+Electrons dynamics control
+L Jiang et al
+26
+Light: Science & Applications doi:10.1038/lsa.2017.134201 Guo J, Wang TF, Shao JF, Sun T, Wang R et al. Emission enhancement ratio of the
+metal irradiated by femtosecond double-pulse laser. Opt Commun 2012; 285:
+1895–1899.
+202 Axente E, Noël S, Hermann J, Sentis M, Mihailescu IN. Correlation between plasma
+expansion and damage threshold by femtosecond laser ablation of fused silica. J Phys
+D Appl Phys 2008; 41: 105216.
+203 Quentin U, Leitz KH, Deichmann L, Alexeev I, Schmidt M. Optical trap assisted laser
+nanostructuring in the near-field of microparticles. J Laser Appl 2012; 24: 042003.
+204 He F, Cheng Y, Xu ZZ, Liao Y, Xu J et al. Direct fabrication of homogeneous
+microfluidic channels embedded in fused silica using a femtosecond laser. Opt Lett
+2010; 35: 282–284.
+205 Gottmann J, Hermans M, Repiev N, Ortmann J. Selective laser-induced etching of 3D
+precision quartz glass components for microfluidic applications—up-scaling of
+complexity and speed. Micromachines 2017; 8: 110.
+206 Zhao X, Shin YC. Femtosecond laser drilling of high-aspect ratio microchannels
+in glass. Appl Phys A 2011; 104: 713–719.
+207 Döring S, Szilagyi J, Richter S, Zimmermann F, Richardson M et al. Evolution of hole
+shape and size during short and ultrashort pulse laser deep drilling. Opt Express 2012;
+20: 27147–27154.
+208 Xia B, Jiang L, Li X, Yan X, Zhao W et al. High aspect ratio, high-quality microholes in
+PMMA: a comparison between femtosecond laser drilling in air and in vacuum. Appl
+Phys A 2015; 119: 61–68.
+This work is licensed under a Creative Commons Attribution 4.0
+International License. The images or other third party material in this
+article are included in the article’s Creative Commons license, unless indicated otherwise
+in the credit line;if thematerialis not included under the Creative Commons license, users
+will need to obtain permission from the license holder to reproduce the material. To view a
+copy of this license, visit http://creativecommons.org/licenses/by/4.0/
+r The Author(s) 2018
+Supplementary Information for this article can be found on the Light: Science & Applications’ website (http://www.nature.com/lsa).
+Electrons dynamics control
+L Jiang et al
+27
+doi:10.1038/lsa.2017.134 Light: Science & Applications

@@ -1,0 +1,234 @@
+                                                           Journal of Manufacturing Processes 137 (2025) 252–262
+
+
+                                                                   Contents lists available at ScienceDirect
+
+
+                                                     Journal of Manufacturing Processes
+                                                        journal homepage: www.elsevier.com/locate/manpro
+
+
+
+
+Innovative multiscale simulation with experimental validation of ultrafast
+laser processing in silicon carbide (4H-SiC)
+Jianguo Zhao a , Xu Han a , Fang Dong a,1,*, Sheng Liu a,b,*
+a
+    The Institute of Technological Sciences, Wuhan University, Wuhan 430072, China
+b
+    School of Power and Mechanical Engineering, Wuhan University, Wuhan 430072, China
+
+
+
+
+A R T I C L E I N F O                                     A B S T R A C T
+
+Keywords:                                                 This study explores the femtosecond laser ablation mechanism of silicon carbide(4H-SiC), a material renowned
+Laser ablation                                            for its exceptional hardness and challenging machinability. Combining multiscale simulation techniques with
+Multiscale simulation                                     experimental approaches, the ablation process induced by a single femtosecond laser pulse on 4H-SiC was
+Multi-photon ionization
+                                                          successfully replicated. A multi-physics finite element method (FEM) model was developed, integrating the two-
+                                                          temperature model (TTM), the Fokker-Planck equation, and an ablation deformation framework. The FEM results
+                                                          demonstrated a deviation of <29 % from experimental data. Furthermore, an enhanced molecular dynamics
+                                                          (MD) model was established to address laser-semiconductor interactions and overcome challenges associated
+                                                          with semiconductor bandgaps. Simulation results showed strong agreement with experimental observations,
+                                                          validating the models and offering a robust theoretical foundation for semiconductor laser processing. These
+                                                          findings contribute to advancements in laser-based semiconductor manufacturing, with promising implications
+                                                          for high-end industrial applications.
+
+
+
+
+1. Introduction                                                                               Despite the growing interest in femtosecond laser processing, the
+                                                                                          fundamental mechanisms governing its interaction with 4H-SiC remain
+    Silicon carbide (4H-SiC) is a pivotal material in advanced semi­                      inadequately understood. This knowledge gap poses significant chal­
+conductor technology, celebrated for its exceptional thermal stability,                   lenges to optimizing laser parameters, thereby limiting the potential of
+high mechanical strength, and superior electron mobility [1,2]. These                     femtosecond lasers for precise material modification. Gaining a deeper
+attributes make 4H-SiC an optimal choice for high-power applications                      understanding of the interaction mechanisms between femtosecond la­
+operating in extreme environments, including power inverters for                          sers and 4H-SiC is essential for driving advancements in semiconductor
+electric vehicles, RF amplifiers in telecommunications, and critical                      processing technologies.
+components in aerospace and defense systems [3,4]. Despite its dura­                          Existing studies have made notable strides in investigating the
+bility, the exceptional hardness and chemical inertness of 4H-SiC pre­                    mechanisms of 4H-SiC laser ablation [10–15], but significant theoretical
+sent significant challenges for efficient machining. Conventional                         and technical limitations persist. An et al. employed experiments and
+methods, such as mechanical grinding and chemical etching, often result                   MD simulations to uncover sub-nanostructures induced by extreme ul­
+in brittle fractures, excessive tool wear, and subpar surface quality,                    traviolet lasers but did not consider the influence of the semiconductor
+thereby limiting its scalability for industrial use [5–7].                                bandgap on energy deposition [16]. Similarly, Mohammed et al. com­
+    Recent advancements in micro- and nanoscale processing technolo­                      bined experiments with FEM simulations to predict temperature varia­
+gies, such as femtosecond laser ablation [8], offer innovative solutions                  tions during UV laser ablation [17]. However, their single-physics model
+for the high-precision, damage-free machining of 4H-SiC. These tech­                      proved inadequate for quantitatively analyzing ablation morphology
+niques enhance surface integrity, significantly reduce processing time,                   and microscopic mechanisms. Deng et al. demonstrated that material
+and expand the application range of the material. Ultrafast laser tech­                   removal in nanosecond laser ablation of single-crystal SiC is primarily
+nologies, in particular, show exceptional promise in overcoming the                       driven by surface evaporation [18], yet their work failed to address
+challenges of machining 4H-SiC [9].                                                       microscopic mechanisms such as liquid jetting and phase explosion, as
+
+
+    * Corresponding authors at: The Institute of Technological Sciences, Wuhan University, Wuhan 430072, China.
+      E-mail addresses: dongfang@whu.edu.cn (F. Dong), shengliu@whu.edu.cn (S. Liu).
+    1
+      Research work guidance.
+
+https://doi.org/10.1016/j.jmapro.2025.02.002
+Received 4 July 2024; Received in revised form 30 November 2024; Accepted 1 February 2025
+Available online 5 February 2025
+1526-6125/© 2025 The Society of Manufacturing Engineers. Published by Elsevier Ltd. All rights are reserved, including those for text and data mining, AI training,
+and similar technologies.
+J. Zhao et al.                                                                                                  Journal of Manufacturing Processes 137 (2025) 252–262
+
+
+well as the role of carrier density. Wu et al. investigated the effects of          approach to capturing multi-physics coupling effects. It lays a solid
+femtosecond lasers on 4H-SiC machining in various media, revealing                  foundation for future innovations in semiconductor processing and
+that liquid environments significantly reduced surface roughness [19].              contributes to the broader understanding of laser-based material
+However, their model lacked the capability to capture the dynamic                   modifications.
+evolution of ablation morphology. Feng et al. qualitatively examined the
+effects of recoil pressure and Marangoni convection on recast layer                 2. Experiment and methods
+formation through experiments and computational fluid dynamics
+modeling [20], but their analysis did not delve into microscopic mech­              2.1. Experimental details
+anisms. Huang et al. studied the effects of femtosecond laser surface
+modification on the machinability of 4H-SiC using MD, FEM, and                          This experiment aims to investigate the modification characteristics
+experimental methods [21]. However, the MD simulations used a TTM                   of the 4H-SiC wafer surface through femtosecond laser single-pulse
+model to describe electron-ion energy exchange, while the FEM model                 ablation and analyze the influence of laser energy density on the
+focused on thermo-fluid behavior. The use of different physical field               morphology of ablation craters (depth and diameter). The findings will
+models makes direct comparisons difficult, limiting the understanding of            provide critical experimental data to support the validation of theoret­
+the modification mechanisms. In summary, while considerable progress                ical models. By avoiding the thermal accumulation effects that may arise
+has been made in understanding laser-material interactions, existing                from laser spot overlap the single-pulse ablation method directly reflects
+models remain limited in their ability to comprehensively capture the               the intrinsic interaction characteristics between a single laser pulse and
+complex multi-physics coupling effects involved in laser ablation. This             the material [22].
+highlights the urgent need for developing an integrated, multi-scale                    The experimental setup consists of a PHAROS femtosecond laser
+theoretical framework to address these research gaps.                               (wavelength: 1026 nm, pulse width: 190 fs, repetition rate: 200 kHz,
+    To address these challenges, this study, for the first time, proposes a         maximum power: 10 W), a three-dimensional precision translation
+comprehensive multi-scale simulation framework that integrates                      stage, and associated optical components, as illustrated in Fig. 1(a). The
+macroscopic FEM models with microscopic molecular dynamics (MD)                     Gaussian laser beam is focused to a spot with a diameter of approxi­
+models under a unified TTM parameter system. This framework enables                 mately 1.6 μm. Polished 4H-SiC wafers (semi-insulating type, thickness:
+a systematic investigation of the complex physical mechanisms under­                500 ± 20 μm, surface roughness: <1 nm, dimensions: 5 mm × 5 mm)
+lying femtosecond laser ablation of 4H-SiC.Building upon the traditional            were used as samples, which were ultrasonically cleaned with alcohol
+TTM, the FEM model incorporates carrier density and ablation defor­                 before being mounted. During the experiments, dry nitrogen gas was
+mation equations to construct a multi-physics coupling model, allowing              employed to remove ablation debris.
+for a more accurate reproduction of key physical phenomena during the                   The experiments were conducted by gradually reducing the laser
+ablation process. Simultaneously, a novel MD model is developed to                  power from 1000 mW in decrements of 100 mW down to 100 mW. At
+analyze the specific effects of the semiconductor bandgap on laser en­              each power level, five ablation craters were created, resulting in a total
+ergy deposition. For the first time, this study achieves precise quanti­            of 50 craters, with a spacing of 20 μm between adjacent craters. Scan­
+tative agreement between experimental data and simulation results                   ning electron microscopy (SEM, Zeiss SIGMA) was used to observe
+through comparative analysis. This approach not only validates the                  morphological changes and analyze ablation features, while confocal
+proposed models but also provides robust theoretical support for opti­              microscopy (msurf, Nanofocus AG, Germany) was employed to measure
+mizing 4H-SiC processing techniques and advancing semiconductor                     the depth and diameter of the ablation craters. Each crater was
+technologies. Furthermore, this framework addresses critical gaps in                measured three times, and the average values were used to determine
+current laser-material interaction modeling by offering an integrated               the relationship between energy density and morphological
+
+
+
+
+Fig. 1. Experimental setup and model configurations: (a) Schematic of the experimental setup; (b) Details of the FEM model; (c) Dimensions of the 4H-SiC cubic
+unit cell; (d) Details of the MD model.
+
+                                                                              253
+J. Zhao et al.                                                                                                           Journal of Manufacturing Processes 137 (2025) 252–262
+
+
+characteristics.                                                                      Table 1
+                                                                                      Details of the simulation parameters.
+
+2.2. FEM model                                                                         Parameters                                     Symbol       Value and Reference
+
+                                                                                       Ambipolar diffusion coefficient                D            2.5 cm2/s [25]
+    The FEM model is designed to simulate the thermodynamic processes                  single-photon absorption coefficient           α            4.464 × 105 cm− 1 [26]
+and predict the ablation morphology during laser ablation, providing a                 two-photon absorption coefficient              β            0.4 cm/GW [25]
+                                                                                       Planck's constant                              h            6.626 × 10− 34 J⋅s
+robust numerical framework for studying femtosecond laser ablation of
+                                                                                       Single photon recombination coefficient        A            3.846 × 106 1/s [27]
+silicon carbide. This approach bridges experimental observations with                  Two-photon recombination coefficient           B            3 × 10− 11 cm3/s [27]
+theoretical predictions by offering detailed insights into free electron               Auger recombination coefficient                C            7 × 10− 31 cm6/s [28]
+density distribution, temperature dynamics, and material responses                     Specific heat of electron                      Ce           1 J/cm3/K [29]
+                                                                                       Initial electron concentration                 ne0          5 × 1017 1/cm3
+under femtosecond laser pulses, facilitating a comprehensive under­
+                                                                                       Thermal conductivity of electron               κe           2 × 10− 4 W/m/K
+standing of the underlying ablation mechanisms.                                        Electron-phonon coupling constant              G            9.8 × 1018 W/m3/K [30]
+    The interaction of a femtosecond laser beam with 4H-SiC produces                   Heat capacity of lattice                       Cl           690 J/kg/K [31]
+free electrons through the ionization of the substrate material. The                   Thermal conductivity of lattice                κl           370 W/m/K [32]
+evolution of the free electron density is governed by the Fokker-Planck                The average power                              P            100–1000 mW
+                                                                                       Laser frequency                                f            200 kHz
+equation [23]. Concurrently, the time-evolution equations for electronic
+                                                                                       Beam waist radius                              w0           0.8 μm
+and lattice energies offer a comprehensive understanding of the energy                 Pulse width                                    τ            190 fs
+transfer dynamics between electrons and the lattice:                                   Laser wavelength                               λ            1026 nm
+                                                                                       Reflectivity                                   R            0.5 [17]
+           ∂Te                                                                         Vaporization temperature                       Tv           3840 K [33]
+Ce (Te )       = ∇(κe ∇Te ) − G(Te − Tl ) + S(r, z, t)                   (1)
+            ∂t                                                                         Latent heat of vaporization                    Lv           4 × 105 J/mol [34]
+                                                                                       Molar mass                                     M            40 g/mol [34]
+∂ne           αI βI 2
+    = D∇2 ne + +      − Ane − Bn2e − Cn3e                                (2)
+ ∂t           ℏν 2ℏν
+                                                                                      interactions, the MD model provides detailed insights into the ablation
+   ∂Tl                                                                                mechanisms and generates physical quantities like temperature and
+Cl     = ∇(κl ∇Tl ) + G(Te − Tl )                                        (3)
+    ∂t                                                                                density, which are compared with FEM model results for validation. This
+                      √̅̅̅̅̅̅̅̅̅̅̅                                                    approach bridges the gap between macroscopic predictions and micro­
+                                        (         ) (       )
+                P      2.77 1 − R              t2       2r2                           scopic behavior, enabling a deeper understanding of laser-material in­
+I(r, t) =                            exp − 2.77 2 exp −                  (4)
+             f πw20       π        τ           τ        w02                           teractions and supporting the development of more accurate theoretical
+                                                                                      models.
+S(r, z, t) = Iαexp( − αz)                                                (5)              Traditional MD models often overestimate temperature because they
+                                                                                      do not consider the need for multi-photon ionization to bridge the
+    Here, C represents the heat capacity, κ denotes the thermal con­
+                                                                                      bandgap of semiconductors [35]. When a laser interacts with a semi­
+ductivity, ne is the free electron density, T is the temperature, and G is
+                                                                                      conductor, photon energy is initially transferred to electrons. However,
+the electron-phonon coupling coefficient. Subscripts e and l denote the
+                                                                                      if the photon energy is lower than the bandgap of the semiconductor, a
+electrons and lattice, respectively. S(r, z, t) is the volumetric heat source
+                                                                                      single photon is insufficient to excite electron transitions. As a result, an
+following the Beer-Lambert law, while I(r, t) represents the surface heat
+                                                                                      electron must absorb multiple photons to achieve ionization, crossing
+source with Gaussian temporal and spatial distribution. The parameter α
+                                                                                      the bandgap to become a free electron. Once a semiconductor accu­
+and β are the singe- and two-photon absorption coefficient, A, B and C
+                                                                                      mulates enough free electrons, it starts to exhibit properties akin to those
+are recombination coefficient.
+                                                                                      of a metallic conductor.
+    Laser ablation removes material by heating it to a sufficiently high
+                                                                                          For 4H-SiC, with a bandgap of 3.26 eV [36], a single laser photon
+temperature, causing it to melt and subsequently evaporate. In certain
+                                                                                      with an energy of 1.12 eV (at 1026 nm) cannot excite electron transi­
+cases, materials may undergo sublimation, directly transitioning from
+                                                                                      tions. Instead, a minimum of three photons is required to ionize elec­
+the solid to the gas phase without passing through a liquid state.
+                                                                                      trons and transfer them from the valence band to the conduction band.
+Assuming that silicon carbide transitions through a transient liquid
+                                                                                      Approximately 90 % of the energy of photon contributes to electron
+phase during ablation, the material removal rate is expressed as:
+                                                                                      excitation, while the remaining 10 % is used to heat free electrons and
+                 Φ                                                                    lattice atoms. To address this issue, a “multi-photon ionization” model
+vmesh =                                                                  (6)
+            ρ l × Lv                                                                  was developed. This model reallocates energy to compensate for the
+                                                                                      bandgap effect, ensuring that only 10 % of the simulated energy is used
+   Here, vmesh and Lv denotes the moving speed of the grid and the latent
+                                                                                      for heating. The energy distribution scheme was implemented in our
+heat of sublimation of the material, respectively, and the Φ is the
+                                                                                      subsequent MD simulations.
+boundary heat flux [24].
+                                                                                          The MD framework integrates molecular dynamics to simulate
+   Considering the rotational symmetry of the Gaussian beam, a two-
+                                                                                      atomic motion and a continuum-based model to describe the electron
+dimensional axisymmetric FEM model was developed. The FEM model
+                                                                                      subsystem. In the atomic subsystem, Newton's equations of motion
+setup is illustrated in Fig. 1(b), here the center of the Gaussian beam
+                                                                                      govern atomic dynamics [37,38]:
+coincides with the axis of symmetry. A thermal insulation boundary
+condition is applied in the simulation, with the initial temperature of the                ∂ vj                                             ∇Pe
+                                                                                      mj        = − ∇j U(ri , …, rn ) + Fjlang (Te − Ta ) −                               (7)
+material set to room temperature. Details of the simulation parameters                     ∂t                                                n
+are provided in Table 1.
+                                                                                      where mj and vj are the mass and the velocity of the atom j, respectively.
+                                                                                      ∇j U(ri , …, rn ) is the forces from the empirical potential, and Pe = B1 ×
+2.3. MD model — multi-photon ionization model
+                                                                                      Ce (Te ) × Te is the electron pressure, with B1 =1 being material constants.
+                                                                                      The electron subsystem is modeled using a one-dimensional heat diffu­
+    The MD model is used to investigate the microscopic phenomena
+                                                                                      sion equation:
+during laser ablation, such as energy transfer, bond breakage, and ma­
+terial ejection, revealing the ultrafast, non-equilibrium dynamics
+induced by femtosecond laser pulses. By simulating atomistic
+
+                                                                                254
+

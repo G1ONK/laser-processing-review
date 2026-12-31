@@ -1,0 +1,736 @@
+===== PDF PAGE 1 =====
+Article https://doi.org/10.1038/s41467-023-37163-y
+Ultrafast 3D nanofabrication via digital
+holography
+Wenqi Ouyang1,X i a y iX u1,2,W a n p i n gL u1, Ni Zhao 3,F e iH a n 1,2 &
+Shih-Chi Chen 1,2,4
+There has been a compelling demand of fabricating high-resolution complex
+three-dimensional (3D) structures in nanotechnology. While two-photon
+lithography (TPL) largely satisﬁes the need since its introduction, its low
+w r i t i n gs p e e da n dh i g hc o s tm a k ei ti m practical for many large-scale applica-
+tions. We report a digital holography-based TPL platform that realizes parallel
+printing with up to 2000 individually programmable laser foci to fabricate
+complex 3D structures with 90 nm resolution. This effectively improves the
+fabrication rate to 2,000,000 voxels/sec. The promising result is enabled by
+the polymerization kinetics under a low-repetition-rate regenerative laser
+ampliﬁer, where the smallest features are deﬁn e dv i aas i n g l el a s e rp u l s ea t
+1 kHz. We have fabricated large-scale metastructures and optical devices of up
+to centimeter-scale to validate the predicted writing speed, resolution, and
+cost. The results conﬁrm our method provides an effective solution for scaling
+up TPL for applications beyond laboratory prototyping.
+3D printing, which revolutionizes the engineering design and fabrica-
+tion process1–5, is one of the most important inventions in the 20 th
+century. As the most effective 3D printing technique at the nanoscale,
+TPL has been used to create a variety of 3D nanostructures for appli-
+cations in photonics 6,7, robotics 8,9,m a c h i n ed e s i g n10,11, biomimetic
+materials12–14, and metamaterials15–17 etc. Conventionally, TPL creates
+structures of arbitrary shapes by serially scanning a focused femtose-
+cond (fs) laser beam in liquid photo-resin. However, such approach is
+usually too slow for large-scale or practical applications, rendering TPL
+an exotic and expensive laboratory tool to produce microscale
+prototypes.
+To improve the fabrication rate, a multi-focus scanning strategy
+that splits a laser beam into multiple points for parallel printing has
+been developed. Representative examples include multi-beam
+inteference18, micro-lens array 19, and diffractive optical element
+(DOE)20. However, as the generated laser foci cannot be individually
+controlled, these methods are typically limited to writing periodic
+structures. While the use of programmable beam shapers allows the
+generation and dynamic control of individual laser foci 21,22,t h e
+previously reported methods are either limited by the low device
+pattern rate or limited number of commandable foci (< 10) due to
+insufﬁcient laser power22. This is because the initiation of two-photon
+polymerization (TPP) requires high laser intensity (~TW/cm2)23,24;a n d
+using multiple foci directly increases the required laser power. A
+typical fs laser oscillator, i.e., the most widely used light source in TPL,
+can hardly provide the peak power to support over 50 laser foci 22.
+Recently, a projection-based TPL approach was developed based on a
+depth-resolved fs light sheet25; however, the layer-by-layer fabrication
+process prevents it from creating large-scale overhanging structures
+without supporting structures.
+A fs regenerative laser ampli ﬁer, which has a peak power on
+the scale of ~10 GW, may well address the problem of insuf ﬁcient
+power. Yet, it has rarely been used in TPL, owing to its low
+repetition rate (1 − 10 kHz vs. 80 − 100 MHz in an oscillator),
+where previous studies show this could lead to elevated poly-
+merization threshold, reduced dynamic range 24,26–28, and different
+kinetics during the writing process. Although some of the in ﬂu-
+ences have yet to be explored and understood, it is generally
+Received: 5 July 2022
+Accepted: 1 March 2023
+Check for updates
+1Department of Mechanical and Automation Engineering, The Chinese University of Hong Kong, Shatin, Hong Kong.2Hong Kong Centre for Cerebro-
+Cardiovascular Health Engineering, Hong Kong Science Park, Shatin, Hong Kong.3Department of Electronic Engineering, The Chinese University of Hong
+Kong, Shatin, Hong Kong. 4Centre for Perceptual and Interactive Intelligence, Hong Kong Science Park, Shatin, N.T., Hong Kong.
+e-mail: feihan@cuhk.edu.hk; scchen@mae.cuhk.edu.hk
+Nature Communications|         (2023) 14:1716 1
+1234567890():,;
+1234567890():,;
+
+===== PDF PAGE 2 =====
+believed substantial modi ﬁcations in optical con ﬁgurations,
+photoresists, and printing parameters are needed to apply such
+l a s e rs o u r c e sf o rT P L .I na d d i t i o n, whether similar structural
+integrity and sub-microscale resolution can be achieved with the
+laser ampli ﬁer during multi-focus operation has yet to be
+investigated.
+We present a multi-focus TPL platform for ultrafast 3D nano-
+printing based on digital holography. The system employs a 1 kHz fs
+regenerative laser ampliﬁer to support parallel writing with up to 2000
+hologram-generated laser foci. All laser foci can be individually con-
+trolled in terms of amplitude, phase, and location. A photoresist is
+custom-developed to work with the ultrahigh-peak-power light source.
+The kinetic factors that determine the quality of printing, e.g., the
+diffusion and solidiﬁcation processes, have been investigated to opti-
+mize the system. Based on these results, the TPL system achieves a
+volume printing speed of up to 54.0 mm3/h, and a resolution of 90 and
+141 nm in lateral and axial directions, respectively. The random-access
+scanning capability enabled by the digital holography makes our sys-
+tem particularly ef ﬁcient in printing low material ﬁlling ratio struc-
+tures, e.g., 1 – 12%. We have fabricated large-scale mechanical
+metastructures, arrays of magnetic micro-gears, 2D diffractive sur-
+faces, and other complex 3D nanostructures to demonstrate the sys-
+tem performance.
+Results
+Optical setup and synthesis of binary hologram
+The optical conﬁguration of the multi-focus TPL system is presented in
+Fig. 1a, where the light source is a Ti:sapphire fs laser ampliﬁer with an
+800-nm central wavelength, 1 kHz repetition rate, 100 fs pulse width,
+and 4 W average power. A digital micro-mirror device (DMD) displays
+the designed holograms, which generate the laser foci on the Fourier
+plane after L3; a spatial ﬁlter is placed there to block the unused dif-
+fraction orders. The holograms are synthesized based on the weighted
+Gerchberg-Saxton (WGS) algorithm22,29, which contain the designed
+laser foci with pre-determined amplitude, phase, and location with
+high accuracy. By sequentially displaying the synthesized holograms
+on the DMD (synchronized with the laser pulses), the laser foci can
+perform high-speed random-access scanning and 3D fabrication (i.e.,
+2000 foci × 1000 Hz = 2,000,000 voxels/sec). To eliminate the angular
+dispersion introduced by the DMD (owing to its small pixel sizes),
+which would broaden the laser pulses, a reﬂective blazed grating (600
+lines/mm) and a 4-f system (L1 and L2) are placed before the DMD to
+pre-compensate the dispersion (Supplementary Fig. 2). Lastly, the laser
+foci on the DMD Fourier plane are projected to the photoresist under
+the objective lens via a second 4-f system (L4 and L5).
+The multi-focus printing process and results are presented in
+Fig. 1b-d. A ﬂuorine-doped tin oxide (FTO) glass substrate is mounted
+on a hexapod six-axis positioner under the objective lens. A high
+numerical aperture (NA) oil immersion objective is used for dip-in
+fabrication in the liquid photoresist with matching refractive index.
+Next, the laser foci perform parallel scanning along the designed tra-
+jectories to fabricate the nanostructures. Lastly, solid structures are
+formed after developing the printed substrate with propylene glycol
+monomethyl ether acetate (PGMEA) and isopropanol (IPA). To print
+structures of sizes larger than the DMD scanner ’sw o r kv o l u m e( i . e . ,
+299 × 554 × 760μm3 in the x, y and z directions), the sample positioner
+can move around in six axes to stitch the structures on demand.
+Design of the photoresist
+With the ultrahigh peak power, the regenerative laser ampli ﬁer can
+support up to 2000 laser foci for parallel printing. Yet this presents a
+drastically different printing condition comparing with conventional
+TPL processes. As known from previously reported TPP models28,30,t h e
+focus intensity of our laser system (i.e., 3.3 − 22.7 TW/cm2)i ss u fﬁ-
+ciently high to directly initiate multiphoton ionization of the photo-
+initiators (Supplementary Figs. 3 and 4, and Supplementary Note 1 and
+2). In order to suppress the ionization process while promoting two-
+photon absorption (2PA), we have selected initiators with a large 2PA
+cross-section. Speciﬁcally, a molecule with bis-donor structure and
+symmetrically substituted conjugated chains was used (Fig.2a)25,31.T h e
+2PA cross-section of this molecule at 800 nm is estimated to be ~800
+GM, which is nearly two orders larger than commercial photo-initia-
+tors, such as Irgacure 819 and 754. To increase the mechanical strength
+of the resin, 4,4 ’-(4,4’-isopropylidenediphenoxy)-bis-(phthalic anhy-
+dride) (BPADA, 68 wt%) is mixed with pentaerythritol triacrylate (PETA,
+32 wt%) to form the base of monomers. Next, the initiator molecules
+Fig. 1 | Conﬁguration and operation principle of the multi-focus TPL system.
+a Optical setup of the TPL fabrication system. DM: dichroic mirror; L1-L4:
+lenses (f L1,f L2,f L3,f L4 = 225, 250, 150, and 200 mm, respectively); L5: objective
+lens; (see Supplementary Fig. 1 for more details.); b printing process of a 3 × 3
+octahedral truss structure via multi-focus scanning; c SEM images of an octa-
+hedral truss structure printed via 64 foci; and d zoom-in view of the red box in
+c, where the yellow structure shows a unit cell. Scale bars are 100 μmf o r( c),
+and 10 μmf o r( d).
+Article https://doi.org/10.1038/s41467-023-37163-y
+Nature Communications|         (2023) 14:1716 2
+
+===== PDF PAGE 3 =====
+are dissolved in the monomer mixture. After testing different con-
+centrations, the optimal resin consists of 0.4 wt% of the initiator, and
+70 ppm of 4-hydroxyanisole as inhibitor. The ultraviolet-visible
+absorption spectrum of the photoresist was measured and pre-
+sented in Supplementary Fig. 5.
+The photoresist has achieved a low polymerization threshold of
+1.27 nJ under single-pulse exposure and a wide dynamic range of 12.46
+based on the regenerative laser ampliﬁer. With such low polymeriza-
+tion threshold, the photoresist can achieve sufﬁcient degree of cross-
+linking (DC) with relatively low single-pulse energy. The DC of the
+photoresist with different pulse energies was estimated via Raman
+spectroscopy. In the experiment, three characteristic peaks at 1589,
+1630, and 1717 cm −1 were obtained in the liquid photoresist (Fig. 2b),
+indicating the presence of benzyl group, carbon double bond, and
+carbonyl group, respectively. When the pulse energy increased from
+1.37 to 6.85 nJ, the peak intensity of the double bond signi ﬁcantly
+decreased due to polymerization. Accordingly, the corresponding DC
+is calculated32 to be increased from 16.2 to 48.5% (Fig. 2c). The result
+conﬁrmed that our fabrication platform can perform TPL with a single-
+pulse energy of less than 10 nJ, enabling a new printing strategy to be
+discussed in the next section.
+Single-pulse TPP fabrication model for low-repetition-rate lasers
+In general, to write solid structures in liquid photoresists, the laser dose
+in each voxel should be suf ﬁciently high for continuous gelation and
+solidiﬁcation of the photoresist. The size of each voxel is determined by
+the diffusion radius of the startin g radicals and partially reacted
+monomers. Thus, when the exposure duration of a voxel as well as the
+time interval between two successive exposures are controlled within
+the diffusion threshold (e.g., ~20 ms for PETA to diffuse 150 nm 28),
+unwanted voxel expansion beyo n dt h el a s e rf o c a lv o l u m ec a nb e
+minimized. Fig.2d-f graphically illustrate the printing process without
+and with the in ﬂuence of diffusion. The diffusion effects (Fig. 2e) are
+typically not observed in conventional TPL processes, which are based
+on high-repetition-rate laser oscillators (i.e., 80− 100 MHz). The pho-
+toresists are continuously polymerized by low-power laser pulses (e.g.,
+~10,000 pulses to fully cure a voxel). Thus, the diffusion of the partially
+reacted species cannot be observed as each voxel ’se x p o s u r et i m ei s
+Fig. 2 | Optimization of the TPL system under the ultrahigh-peak-power laser.
+a Molecular structure of the photo-initiator. b Raman spectra of the photoresist
+polymerized with different single pulse energies; c DC plotted as a function of
+(single) pulse energy; d, e schematics illustrating the polymerization kinetics of
+fabricating the nanowires “without” and “with” the inﬂuence of diffusion
+respectively; f zoom-in view of the polymerization condition of the initial voxels
+in e, showing how polymerization of the later voxel is in ﬂuenced by the diffusion
+effect. g–j SEM images of nanowires fabricated by 1, 20, 100 and 200 pulses (per
+voxel), respectively; k an array of free-standing nanowires printed by 10 foci; and
+l, m side view and isometric view of the dashed box ink that show a 141 and 90 nm
+axial and lateral resolution, respectively. Scale bars are 1 μm.
+Article https://doi.org/10.1038/s41467-023-37163-y
+Nature Communications|         (2023) 14:1716 3
+
+===== PDF PAGE 4 =====
+always less than a few milliseconds (Fig. 2d). In comparison, for the
+1k H z l a s e r , w h e n e a c h v o x e l’s exposure time is longer than diffusion
+threshold ( ≥ 20 pulses), the diffusion e ffect becomes increasingly
+prominent (Fig.2e). As illustrated in Fig.2f, the partially reacted species
+(green) may diffuse into the vicinity of the second exposure ’sf o c a l
+region (red) and become polymerized, which increases the voxel size
+and eventually forms the tapered structure before it reaches a steady
+state. The diffusion limit (i.e., the steady-state linewidth) is determined
+by the laser intensity around the fo cal spot: Although the partially
+reacted polymers can diffuse to the exposure region of the next voxel,
+the light intensity and size of the focal spot is constant throughout the
+printing process. Thus, the voxel size cannot expand further when the
+partially reacted polymers diffuse outside of the region with sufﬁcient
+laser intensity because polymers with low DC cannot survive the post-
+treatment processes. To verify our hypothesis, we simulated the
+intensity distribution at the focal spot with the printing parameters in
+Fig. 2i. The results are presented in Supplementary Fig. 6, which sug-
+gest that the diffusion limit is ~ 700 nm in the lateral direction, and
+beyond which the light intensity is insuf ﬁcient (< 0.1 TW/cm 2)t o
+polymerize the diffused species. T his agrees with the experimental
+results in Fig. 2i, where the linewidth at the steady state is ~720 nm.
+To minimize the inﬂuence of diffusion, we adopt the single-pulse
+exposure strategy (i.e., each voxel is polymerized via a single laser
+pulse), which simultaneously achieves the best resolution and scan-
+ning rate. It is worthwhile to note that this strategy is opposite to the
+conventional TPL process that demands a combination of low laser
+power and long exposure time to create high-resolution features. In
+other words, our system breaks the trade-offs between resolution and
+rate. Fig.2g-j present an array of parallel nanowires printed using 1-, 20-
+, 100-, and 200-pulse exposure processes with identical total laser
+doses. All structures were fabricated using 20 laser foci and a step size
+(voxel distance) of 250 nm. As the laser pulses increase from 1 to 200,
+one may observe the starting end of the nanowire forms a tapered
+shape with increasing surface roughness. The length of the tapered
+section also increases with the number of laser pulses. As the laser
+pulses continue to accumulate, minor deviations of light can multiply
+during the exposure, leading to roughened surfaces and distorted
+structures, i.e., at 200 pulses, the nanowire became distorted, as pre-
+dicted by our model (Fig. 2j). To examine whether high-pulse energy
+during the single-pulse printing process would induce avalanche
+ionization, we fabricated an array of nanowires, each with different
+pulse energies (from 3 to 18 nJ), and measured their horizontal and
+axial widths. The results are presented in Supplementary Fig. 7, where
+an abrupt direction change in the trendlines was observed at the pulse
+energy of ~10 nJ. This suggests polymerization induced by avalanche
+ionization occurred at high average laser intensity (> 10 nJ or 25.9 TW/
+cm2)33,34. As this energy is much higher than those used in our printing
+experiments (i.e., 3− 7n J ) ,i ti sr e a s o n a b l et ob e l i e v et h a tm u l t i p h o t o n
+absorption is the dominant mechanism of polymerization in our
+single-pulse printing process.
+Fig. 3 | Characterization of the fabrication rate by printing large-scale 3D
+metastructures. aComparison of printing rate and resolution of our method with
+other competing TPL solutions. Referenced works include: S125,S 221,S 322,S 420,S 519,
+S644,S 745,S 846,S 947,S 1 048. The data for the chart are presented in Supplementary
+Table 3. b Photograph of a cubic metastructure with a volume of 1.17 mm3 and sub-
+units of octahedral trusses. c Compressing and recovering processes of the cubic
+metastructure.d SEM images showing the structural details of the cube, where the
+inset shows the top view of the structure; e SEM image of the cube after
+carbonization.f Storage modulus (G’) and loss modulus (G”)c u r v e so ft h et w o
+octahedral trusses (Truss 1 and 2), and the carbonized Truss 1 recorded from the
+time sweep tests. Young’s modulus of the two trusses were measured to be 35 and
+80 MPa, respectively.g Compression stress-strain curves of the three trusses inf,
+where carbonized metastructures have a reduced fracture strain of ~17%.h Stress-
+strain curves of uniaxial cyclic compression of the two trusses. The plot shows that
+the 1st,5 th,1 0th,1 5th,a n d2 0th loading-unloading cycles. Scale bars are 1 mm for (b),
+and 10 μm for (d)a n de.
+Article https://doi.org/10.1038/s41467-023-37163-y
+Nature Communications|         (2023) 14:1716 4
+
+===== PDF PAGE 5 =====
+Optimization of multi-focus fabrication
+With the new ﬁndings and understandings, we apply the single-pulse
+exposure strategy to simultaneously achieve the best resolution and
+scanning rate in the following experiments. We also vary the number of
+laser foci to optimize the fabrication rate and resolution. First, to test
+the resolution, we fabricated an array of hanging nanowires using 10
+laser foci, which reached a lateral and axial resolution of 90 and
+141 nm, respectively, with high uniformity (Fig.2e-g). To the best of our
+knowledge, these features are thinner than any previously reported
+results using parallel18–22 or projection-based fabrication approaches25.
+In our preliminary studies of multi-focus writing, we observed that
+over-polymerization can occasionally occur when 20 or more laser foci
+are simultaneously employed, resulting in expanded linewidths or even
+unwanted bulk solidiﬁcation (Supplementary Fig. 8b: bulk solidiﬁcation
+above a patterned structure). This m ay be attributed to (1) the close
+proximity of the scanning foci and the diffusion of the nearby reaction
+species, which together cause laser doses to accumulate in a speci ﬁc
+region, and (2) nonuniform laser power distribution in the diffraction
+envelope that overlaps with the DMD work volume (Supplementary
+Fig. 8a). Similar phenomenon has been observed and studied by
+Arnoux, C. et al.35, which agrees with our observation. Further experi-
+mental investigation shows that the bulk solidi ﬁcation effect can be
+entirely eliminated, achieving high-quality printing results, for up to
+2000 laser foci when the smallest distance between any two scanning
+foci is larger than 3µm (Supplementary Fig. 9). In parallel, the diffusion
+effect can be largely suppressed by the single-pulse exposure strategy
+(Fig. 2a-d); and the laser intensity distribution can be improved to 99%
+via the WGS algorithm. In fact, our laser system can potentially support
+parallel printing with over 4000 foci (Supplementary Fig. 10). Yet this
+high printing rate comes at the expense of slightly compromised focus
+quality, laser intensity distribution, and the possibility of over-
+polymerization owing to the high proximity of laser foci. These nega-
+tive effects may be alleviated by using a low-magni ﬁcation objective
+lens, which can increase the DMD work volume (at the expense of
+slightly increasing the minimum step size).
+Characterization of the fabrication rate
+The fabrication rate of TPL is often described in two formats, i.e.,
+printed volume per unit time (e.g., mm 3/hour) or printed voxels per
+unit time (e.g., voxels/s). The two formats have been used inter-
+changeably in the past because although they can be quite different in
+describing the fabrication of a solid structure versus a low volume-
+ﬁlling ratio structure, the numbers are the same for a conventional
+point-scanning TPL system, i.e., the laser focus has to scan through the
+entire build volume regardless of the structure porosity due to the
+limitation of inertia-based scanners, e.g., galvanometric mirror. For
+our DMD scanner, which performs multi-focus random-access 3D
+scanning, the fabrication rate for low volume-ﬁlling ratio structures can
+Fig. 4 | Fabrication of complex 3D nanostructures using 36− 400 foci. a–c Meta-
+structures printed by 64, 100, and 400 foci, respectively (with an average pulse
+energy per focus of 5 nJ). d Designed alphabets and numbers to be printed with
+different laser intensities.e Image of in situ 36-focus fabrication.f SEM image of the
+fabrication results of (e). g, h Optical images of a “CUHK” pattern consisting of
+nano-dot arrays with a period of 4 μm; the mono- or rainbow-color effects are
+induced by the reﬂection / diffraction of light.i Zoom-in view of the red box in g; j
+Array of annular structures formed by woodpile sub-units.k Array of self-supported
+egg-beater micro-structures.l Array of micro-lenses.m Magnetic micro-gear, andn
+time-lapse image of the micro-gear driven by a magneticﬁeld. Scale bars are 50μm
+for (a–c); 10 μm for (f)a n di–m;a n d1c mf o r( g)a n dh.
+Article https://doi.org/10.1038/s41467-023-37163-y
+Nature Communications|         (2023) 14:1716 5
+
+===== PDF PAGE 6 =====
+be substantially increased because the laser foci do not need to scan
+over regions without solid structures (Supplementary Fig. 11). In addi-
+tion, the fabrication time remains constant for any designed fabrication
+trajectories. As shown in Fig. 3a, the fabrication rate of most parallel
+TPL methods are below 0.1 mm3/ h o u ro r1 04 voxels/sec. In comparison,
+when printing hollow structures with a ﬁlling ratio of 1 – 12% (i.e., the
+ratio of most lattice materials36,37), our system can reach a rate of 4.5 –
+54.0 mm3/hour when 2000 foci are employed (Supplementary Fig. 12),
+which is among the best reported TPL volumetric processing rates. At
+sub-200 nm resolution, our system has achieved a voxel printing rate of
+up to 2 × 10 6 voxels/s, which is better than state-of-the-artc o m m e r c i a l
+solutions by three orders of magnitude.
+Notably, although two methods in Fig. 3a (S2 and S1), i.e., DOE-
+based multi-focus system20 and projection-based TPL25,s h o ws u p e r i o r
+throughputs, our system still has clear advantages in resolution,
+energy efﬁciency, and fabricating complex and low volume-ﬁlling ratio
+structures. For example, due to its ﬁxed scanning points, the DOE-
+based system can only achieve the promised rate when printing peri-
+odic patterns; and the projection-based TPL method has to compro-
+mise its fabrication rate when printing grayscale structures. In
+contrast, our method can achieve precise grayscale control (accuracy >
+99%, Supplementary Fig. 13) via the single-pulse exposure process as
+the amplitude, phase and position of each laser focus is encoded in the
+design holograms. Further optimization of the hologram can realize
+advanced functions, including intensity error compensation and multi-
+focus beam shaping (Supplementary Fig. 14). Regarding energy ef ﬁ-
+ciency, owing to the ultrahigh peak power of the laser ampli ﬁer, our
+system requires much lower average power (20 − 400 mW for 100 −
+2000 foci) then the aforementioned two systems: The DOE-based
+system20 requires an operating power of ~4 W, and the projection-
+based TPL25 requires ~1.5 W to achieve the best fabrication rate. Overall,
+our method has achieved the best resolution, energy ef ﬁciency, and
+ﬂexibility among all high-throughput TPL methods.
+Fabrication and characterization of large-scale metastructures
+High-throughput fabrication of functional metastructures consisting
+of hundreds to thousands of units with sub-micrometer scale features
+has been one of the greatest challenges in nanotechnology. Due to the
+limited fabrication efﬁciency, previous studies typically fabricate such
+structures with only hundreds of meta-units 11,38,39,o rw i t hs i z e - s c a l e
+gaps of several orders of magnitude, which prevent them from
+showing the predicted bulk properties 40. To address this issue, we
+fabricated a 1.08 × 1.08 × 1 mm3 metastructure that contains 6.82 × 105
+units of octahedral trusses41 (Truss 1, Fig.3b and d) using 100 foci. Each
+meta-unit has a side length of 7.9 μm, and a linewidth of 700 nm. As
+shown in Fig. 3c, the cube can be compressed for ~30%, and fully
+recovered after the load is removed.
+We next studied the mechanical properties of the metastructure
+via a rotating rheometer. A second metastructure consisting of a
+different type of octahedral truss 42 with the same porosity (Truss 2)
+was fabricated and tested as a control group. First, we measured the
+dynamic modulus of the two metastructures via oscillatory time-
+sweep tests, where Truss 2 shows slightly higher stiffness (Fig. 3f). In
+the stress-strain tests, the two metastructures show almost identical
+responses (Fig. 3g), where no signs of fractures were observed at 85%
+strain (Supplementary Fig. 15). Next, we tested the mechanical
+responses of the two metastructures via cyclic compression tests
+from 0 to 30% strain (Fig. 3h), where plastic deformation was
+observed for both structures in the ﬁrst cycle. After that, similar
+loading cycles were observed in the next 5 – 20 testing loops. These
+experiments, which show 20 – 30% mechanical resilience, have
+proved the predicted high compressibility characteristics of
+mechanical metamaterials36,37. The similar mechanical responses of
+the two metastructures indicate the fabrication process is repro-
+ducible with reliable performance.
+Lastly, Truss 1 was carbonized at 900 °C in nitrogen, which
+reduced the scale of the metastructure by ~73% to form a carbonized
+structure (Fig. 3e). The isotropic shrinking result indirectly suggests
+that the internal structures of Truss 1 was uniform; and the photoresist
+was appropriately polymerized. The carbonized structure achieves
+much higher stiffness (G ’ = 22.7 kPa) and Young ’s modulus
+(497.3 MPa), which is close to the modulus of solid polymers (Young’s
+modulus = 520 MPa, Supplementary Fig. 16)43. These results show the
+multi-focus TPL platform to be a powerful tool for fabricating and
+studying macroscale metastructures.
+Fabrication of complex nanostructures and nanodevices
+First, we studied the relation between the part quality and the number
+of laser foci. Three cubes consisting of octahedral trusses and sup-
+porting bases were fabricated using 64, 100, and 400 laser foci,
+respectively (Fig. 4a-c and Supplementary Movie 1). From the results,
+we can con ﬁrm the quality of the printed structures were not com-
+promised by the use of increasing laser foci.
+Next, we demonstrate grayscale writing and independent focus
+control via fabricating a 2D array of numbers and alphabets (Fig. 4d)
+using 36 laser foci, where each focus carries different laser powers to
+achieve 11 different grayscale levels. As shown in Fig. 4e and Supple-
+mentary Movie 2, each number or alphabet was fabricated by a single
+laser focus; and the total fabrication time is reduced to 150 ms. The
+SEM image (Fig. 4f) conﬁrms the quality of the fabrication results. To
+demonstrate large-scale fabrication, a 1 × 4 cm 2 “CUHK” pattern con-
+sisting of nano-dot arrays was printed (Fig. 4g-i) to function as a 2D
+diffractive surface. By adjusting the incident angle of a coherent white
+light, mono- or rainbow-color can be generated. The uniform color
+distribution indirectly suggests accurate size and periods of the nano-
+dot array. We have also fabricated other 3D structures to demonstrate
+the precision and reproducibility of our system, including an array of
+annular structures formed by woodpile sub-units, self-supported egg-
+beater structures, and a micro-lens arrays (Fig.4j-l, respectively).
+The multi-focus TPL system can fabricate functional micro-
+machines with high throughput. As a proof-of-concept demonstra-
+tion, we prepared a magnetic photoresist by mixing polyacrylic acid
+functionalized Fe3O4 nanoparticles (8 nm, 3.0 wt%) with our photo-
+resist. Notably, the resulting photoresist has signi ﬁcantly increased
+writing threshold (8.6×), which is a known drawback of such
+composite-based photoresists. Although this is a problem for con-
+ventional TPL systems that greatly reduces the throughput (e.g., pro-
+longed exposure time and reduced voxel distance10), our multi-focus
+TPL system can effortlessly work with the photoresist due to the high
+peak power laser source. Fig.4m and Supplementary Fig. 17 present an
+array of magnetic micro-gears, fabricated via 32 foci with a voxel dis-
+tance of 500 nm. The total fabrication time for the array was 49 sec-
+onds (or 290 ms for a single micro-gear). Upon removal from the
+substrate, the micro-gear was remotely controlled by a 10 mT mag-
+netic ﬁeld in an aqueous environment to demonstrate complex robotic
+motions including directional moving, rotation (5 Hz), and ﬂipping
+(1 Hz) (Fig. 4n ,a n dS u p p l e m e n t a r yM o v i e3a n d4 ) .
+Discussions
+The multi-focus TPL platform has achieved the best-reported resolu-
+tion, the most ﬂexible scanning strategy, the most accurate grayscale
+control, and one of the highest fabrication rates among all parallel TPL
+solutions. This result is enabled by the unique photopolymerization
+kinetics, fs laser ampli ﬁer, custom-designed photoresist of high
+dynamic range, and holography-based DMD scanner. With the
+improved rate, precision and reduced cost, the multi-focus TPL plat-
+form may ﬁnd important applications in producing functional nano-/
+micro-structures at large scale, thereby creating new opportunities in
+the ﬁelds of photonics, ﬂexible electronics, material sciences,
+mechanics, biomedicine, and micro-robotics.
+Article https://doi.org/10.1038/s41467-023-37163-y
+Nature Communications|         (2023) 14:1716 6
+
+===== PDF PAGE 7 =====
+Methods
+Materials
+PETA (technical grade), BPADA (97%), 4-hydroxyanisole (MEHQ, 99%),
+and isopropanol (IPA, 99%) were purchased from Sigma Aldrich. Fe3O4
+nanoparticles were purchased from US Research Nanomaterials Inc.
+PGMEA (99%) was purchased from Dieckmann. Photoresist IP-Dip ™
+was purchased from Nanoscribe. All chemicals/photoresists were used
+without further puriﬁcation.
+Printing steps
+First, an FTO-coated glass substrate (surface conductivity of 20 ohm)
+was pre-cleaned to remove dusts or possible oxidations. The substrate
+was sequentially sonicated for 20, 10, and 8 min in glass cleaningﬂuid,
+DI water, and IPA, respectively. Next, the substrate was dried in an
+80 °C-oven for two hours. For printing, the cleaned substrate was
+placed on the sample stage, and a drop of photoresist was dispensed
+on it. Next, the laser focus array was generated in the photoresists by
+the holograms to fabricate the designed structures. After printing, the
+patterned substrate was post-processed in PGMEA for 15 min and then
+in IPA for 10 min. After development, the patterned substrate was
+dried in open air at room temperature. For fragile structures (e.g., free-
+s t a n d i n gw i r e so fl e s st h a n3 0 0n m - w i d t h so rm e t a s t r u c t u r e st h a tt e n d
+to distort by surface tension), a freeze dryer was used to maintain their
+shapes: The patterned substrate was immersed in DI water and frozen
+at −40 °C for 12 hours, which was then freeze-dried in a FreeZone 2.5
+Liter −84C Benchtop Freeze Dryer from Labconco for another
+12 hours.
+Characterizations
+SEM images were obtained using a JEOL JSM-7800F ﬁeld-emission
+scanning electron microscope at an acceleration voltage of 5 or 10 kV
+on a tilt stage. Before SEM imaging, the samples were coated with a
+layer of Pt using an Edwards Sputter Coater to enhance its con-
+ductivity. The optical images were collected via a COSSIM CMY-310
+optical microscope. Raman spectrums were obtained via an inVia ™
+confocal Raman microscope system from Renishaw under a
+532 nm laser.
+Preparation of photoresist
+The photo-initiator molecules were synthesized according to reported
+methods25,31. 0.4 wt% of the initiator molecules were dissolved in a
+monomer mixture of PETA (32 wt%) and BPADA (68 wt%) under vig-
+orous sonication for 5 hours. 70 ppm of MEHQ was then added to the
+mixture, followed by another 1 hour of sonication.
+Preparation of magnetic photoresist
+The functional photoresist is a ferro ﬂuid of nanoparticles and pho-
+toresist. Fe3O4 nanoparticles (3.0 wt%) were mixed with our custom-
+designed photoresist using a planetary micro mill (QM-3SP04 from
+Nanjing Instrument) for 30 min to ensure the mixture is uniform. The
+magnetic actuation of the micro-gears was performed in an aqueous
+environment containing polyvinylpyrrolidone (6.0 wt%, Aladdin),
+and a poly-(methyl methacrylate) chamber as the platform. The
+programmable magnetic ﬁeld was generated by Helmholtz coils,
+and magnetic ﬁelds of 10 mT were applied to control the
+micro-gears.
+Testing the mechanical performances
+The mechanical properties of the metastructures were tested on a
+rotating rheometer (Malvern KINEXUS Lab + ). After afﬁxing the sam-
+ple on the testing plate, oscillatory time-sweep measurements (strain
+1%, frequency 1 Hz) were conducted to obtain the dynamic moduli (G’
+and G”) of the sample. For static compression tests, the sample was
+compressed at a ﬁxed strain rate of 0.1 s −1 to the target strain levels.
+Cyclic loading-unloading hysteresis experiments with 20 repeating
+cycles were performed at a strain rate of 0.1 s−1.
+Carbonization of the metastructures
+The polymeric metamaterials were carbonized at 900 °C for 1 hour in a
+tube furnace (model OTF-1200X)ﬁlled with nitrogen with a ramp rate
+of 5 °C·min−1 to the target temperature, and were then naturally cooled
+to the room temperature. The process resulted in a ∼ 73% linear
+shrinkage of their initial dimensions.
+Data availability
+The data that support the ﬁndings of this study will be available from
+the corresponding author upon request.
+References
+1. Malinauskas, M. et al. Ultrafast laser processing of materials: from
+science to industry. Light.: Sci. Appl. 5,1 6 1 3 3–e16133 (2016).
+2. Regehly, M. et al. Xolography for linear volumetric 3D printing.
+Nature 588,6 2 0–624 (2020).
+3. Martin, J. H. et al. 3D printing of high-strength aluminium alloys.
+Nature 549,3 6 5–369 (2017).
+4. Li, Y. et al. Theoretical prediction and experimental validation of the
+digital light processing (DLP) working curve for photocurable
+materials.Addit. Manuf. 37, 101716 (2021).
+5. Han, F. et al. 3D Nanofabrication via Ultrafast Laser Patterning and
+Kinetically-regulated Material Assembly.Science 378,1 3 2 5–1331
+(2022).
+6. Gissibl, T., Thiele, S., Herkommer, A. & Giessen, H. Two-photon
+direct laser writing of ultracompact multi-lens objectives.Nat.
+Photonics 10,5 5 4–560 (2016).
+7. Liu, Y. et al. Structural color three-dimensional printing by shrinking
+photonic crystals.Nat. Commun. 10,1 –8( 2 0 1 9 ) .
+8. Kim, S. et al. Fabrication and characterization of magnetic micro-
+robots for three‐dimensional cell culture and targeted transporta-
+tion. Adv. Mater. 25,5 8 6 3–5868 (2013).
+9. Huang, T. Y. et al. 3D printed microtransporters: Compound
+micromachines for spatiotemporally controlled delivery of ther-
+apeutic agents. Adv. Mater. 27, 6644–6650 (2015).
+10. Xia, H. et al. Ferro ﬂuids for fabrication of remotely controllable
+micro‐nanomachines by two‐photon polymerization.Adv. Mater.
+22,3 2 0 4–3207 (2010).
+11. Bauer, J., Schroer, A., Schwaiger, R. & Kraft, O. Approaching theo-
+retical strength in glassy carbon nanolattices.Nat. Mater. 15,
+438–443 (2016).
+12. Hecht, S. & Fréchet, J. M. Dendritic encapsulation of function:
+applying nature’s site isolation principle from biomimetics to
+materials science.Angew. Chem., Int. Ed. 40,7 4–91 (2001).
+13. Huang, G. et al. Functional and biomimetic materials for engineer-
+ing of the three-dimensional cell microenvironment.Chem. Rev.
+117,1 2 7 6 4–12850 (2017).
+14. Yang, Y. et al. Recent progress in biomimetic additive manu-
+facturing technology: from materials to functional structures.Adv.
+Mater. 30, 1706539 (2018).
+15. Tayalia, P., Mendonca, C. R., Bal dacchini, T., Mooney, D. J. & Mazur,
+E. 3D cell‐migration studies using two‐photon engineered polymer
+scaffolds.Adv. Mater. 20, 4494–4498 (2008).
+1 6 . Z h e l u d e v ,N .I .&K i v s h a r ,Y .S .From metamaterials to metadevices.
+Nat. Mater. 11,9 1 7–924 (2012).
+17. Espinosa-Hoyos, D. et al. E ngineered 3D-printed artiﬁcial axons.Sci.
+Rep. 8,1 –13 (2018).
+18. Moon, J. H., Ford, J. & Yang, S. Fabricating three ‐dimensional
+polymeric photonic structures by multi‐beam interference litho-
+graphy. Polym. Adv. Technol. 17,8 3–93 (2006).
+Article https://doi.org/10.1038/s41467-023-37163-y
+Nature Communications|         (2023) 14:1716 7
+
+===== PDF PAGE 8 =====
+19. Kato, J. I., Takeyasu, N., Adachi, Y., Sun, H. B. & Kawata, S. Multiple-
+spot parallel processing for laser micronanofabrication.Appl. Phys.
+Lett. 86,0 4 4 1 0 2( 2 0 0 5 ) .
+20. Hahn, V. et al. Rapid assembly of small materials building blocks
+(voxels) into large functional 3D metamaterials.Adv. Funct. Mater.
+30, 1907795 (2020).
+21. Vizsnyiczai, G., Kelemen, L. & Ormos, P. Holographic multi-focus 3D
+two-photon polymerization with real-time calculated holograms.
+Opt. Express 22,2 4 2 1 7–24223 (2014).
+2 2 . G e n g ,Q . ,W a n g ,D . ,C h e n ,P .&C h e n ,S .C .U l t r a f a s tm u l t i - f o c u s3 - D
+nano-fabrication based on two-photon polymerization.Nat. Com-
+mun. 10,1 –7( 2 0 1 9 ) .
+23. Malinauskas, M., Žukauskas, A., Bičkauskaitė, G., Gadonas, R. &
+Juodkazis, S. Mechanisms of three-dimensional structuring of
+photo-polymers by tightly focused femtosecond laser pulses.Opt.
+Express 18,1 0 2 0 9–10221 (2010).
+24. LaFratta, C. N. & Baldacchini, T. Two-photon polymerization
+metrology: Characterization methods of mechanisms and micro-
+structures.Micromachines8, 101 (2017).
+25. Saha, S. K. et al. Scalable submicrometer additive manufacturing.
+Science 366,1 0 5–109 (2019).
+26. Kondo, T., Matsuo, S., Juodkazis, S., Mizeikis, V. & Misawa, H. Multi-
+photon fabrication of periodic structures by multibeam interference
+of femtosecond pulses.Appl. Phys. Lett.82,2 7 5 8–2760 (2003).
+27. Jeon, S., Malyarchuk, V., Rogers, J. A. & Wiederrecht, G. P.
+Fabricating three dimensional nanostructures using two pho-
+ton lithography in a single exposure step. Opt. Express 14,
+2300–2308 (2006).
+28. Baldacchini, T. Three-dimensional microfabrication using two-
+photon polymerization: fundamentals, technology, and applications
+Ch. 3, (William Andrew, Norwich, NY, 2015).
+29. Di Leonardo, R., Ianni, F. & Ruocco, G. Computer generation of optimal
+holograms for optical trap arrays.Opt. Express15,1 9 1 3–1922 (2007).
+30. Spanos, I., Vangelatos, Z., Grigoropoulos, C. & Farsari, M. Design
+and characterization of microscale auxetic and anisotropic struc-
+tures fabricated by multiphoton lithography.Nanomaterials11,
+446 (2021).
+31. Rumi, M. et al. Structure-property relationships for two-photon
+absorbing chromophores: bis-donor diphenylpolyene and bis
+(styryl) benzene derivatives.J. Am. Chem. Soc. 122,
+9500–9510 (2000).
+32. Hu, Z. Y. et al. Two-Photon polymerization nanomanufacturing
+based on the deﬁnition-reinforcement-solidiﬁcation (DRS) strategy.
+J. Light. Technol. 39,2 0 9 1–2098 (2021).
+33. Skliutas, E. et al. Polymerization mechanisms initiated by spatio-
+temporally conﬁned light. Nanophotonics10,1 2 1 1–1242 (2021).
+34. Skliutas, E. et al. X-photon laser direct write 3D nanolithography.
+Researchsquarepreprint (2022).
+35. Arnoux, C. et al. Understanding and overcoming proximity effects
+in multi-spot two-photon direct laser writing.Addit. Manuf. 49,
+102491 (2021).
+3 6 . M o e s t o p o ,W .P . ,M a t e o s ,A .J . ,F u l l e r ,R .M . ,G r e e r ,J .R .&P o r t e l a ,C .
+M. Pushing and pulling on ropes: hierarchical woven materials.Adv.
+Sci. 7, 2001271 (2020).
+37. Bauer, J. et al. Tensegrity metamaterials: toward failure ‐resistant
+engineering systems through delocalized deformation.Adv. Mater.
+33, 2005647 (2021).
+38. Tancogne ‐D e j e a n ,T . ,D i a m a n t o p o u l o u ,M . ,G o r j i ,M .B . ,B o n a t t i ,C .&
+Mohr, D. 3D plate‐lattices: an emerging class of low‐density meta-
+material exhibiting optimal isotropic stiffness.Adv. Mater. 30,
+1803334 (2018).
+39. Crook, C. et al. Plate-nanolattices at the theoretical limit of stiffness
+and strength. Nat. Commun. 11,1 –11 (2020).
+40. Zheng, X. et al. Multiscale metallic metamaterials. Nat. Mater. 15,
+1100–1106 (2016).
+41. Jang, D., Meza, L. R., Greer, F. & Greer, J. R. Fabrication and defor-
+mation of three-dimensional hollow ceramic nanostructures.Nat.
+Mater. 12,8 9 3–898 (2013).
+42. Schaedler, T. A. et al. Ultralight metallic microlattices.Science334,
+962–965 (2011).
+43. Ashby, M. F. The properties of foams and lattices. Philos. Trans. R.
+Soc. A. 364,1 5–30 (2006).
+44. Dong, X. Z., Zhao, Z. S. & Duan, X. M. Micronanofabrication of
+assembled three-dimensional microstructures by designable multiple
+beams multiphoton processing.Appl. Phys. Lett.91,1 2 4 1 0 3( 2 0 0 7 ) .
+45. Gittard, S. D. et al. Fabrication of microscale medical devices by
+two-photon polymerization withmultiple foci via a spatial light
+modulator. B i o m e d .O p t .E x p r e s s2,3 1 6 7–3178 (2011).
+46. Yang, L. et al. Parallel direct laser writing of micro-optical and
+photonic structures using spatial light modulator.Opt. Lasers Eng.
+70,2 6–32 (2015).
+47. Manousidaki, M., Papazoglou, D. G., Farsari, M. & Tzortzakis, S. 3D
+holographic light shaping for advanced multiphoton polymeriza-
+tion. Opt. Lett. 45,8 5–88 (2020).
+48. Obata, K., Koch, J., Hinze, U. & Chichkov, B. N. Multi-focus two-
+photon polymerization technique based on individually controlled
+phase modulation.Opt. Express 18,1 7 1 9 3–17200 (2010).
+Acknowledgements
+We thank Dr. Fengtong Ji and Prof. Li Zhang for performing tests on the
+magnetic micro-gears; Prof. Xijiang Han and Mr. Ce Liang for obtaining
+Raman spectrums; Mr. Songyun Gu for useful suggestions in establishing
+the optical platform. This project was partially supported by the Research
+Grants Council, General Research Fund (14209421, 14203020); Innova-
+tion and Technology Commission, Innovation Technology Fund (ITS/178/
+20FP); Science, Technology and Innovation Commission of Shenzhen
+Municipality (STIC) (SGDX2020110309500100), and InnoHK Centre
+projects funded by the Innovation and Technology Commission (A-
+CUHK-16-5-14) and (COCHE-1.5).
+Author contributions
+S.C.C., F.H., and W.O. conceived the study. W.O. designed and built the
+optical system and performed all of the fabrication experiments. F.H.
+designed the photoresists and studiedthe polymerization kinetics. X.X.
+tested the mechanical performance of the printed metastructures. W.L.
+tested the parameters of the photoresists on a Ti:Sapphire laser oscil-
+lator. N.Z. assisted in designing the experiments. F.H. and W.O. prepared
+the ﬁgures and schemes together. F.H. and W.O. prepared the original
+manuscript with revisions from S.C.C.
+Competing interests
+The authors declare no competing interests.
+Additional information
+Supplementary informationThe online version contains
+supplementary material available at
+https://doi.org/10.1038/s41467-023-37163-y.
+Correspondence and requests for materials should be addressed to
+Fei Han or Shih-Chi Chen.
+Peer review informationNature Communicationsthanks the anon-
+ymous reviewer(s) for their contribution to the peer review of this
+work. Peer reviewer reports are available.
+Reprints and permissions informationis available at
+http://www.nature.com/reprints
+Publisher’s note Springer Nature remains neutral with regard to jur-
+isdictional claims in published maps and institutional afﬁliations.
+Article https://doi.org/10.1038/s41467-023-37163-y
+Nature Communications|         (2023) 14:1716 8
+
+===== PDF PAGE 9 =====
+Open Access This article is licensed under a Creative Commons
+Attribution 4.0 International License, which permits use, sharing,
+adaptation, distribution and reproduction in any medium or format, as
+long as you give appropriate credit to the original author(s) and the
+source, provide a link to the Creative Commons license, and indicate if
+changes were made. The images or other third party material in this
+article are included in the article’s Creative Commons license, unless
+indicated otherwise in a credit line to the material. If material is not
+included in the article’s Creative Commons license and your intended
+use is not permitted by statutory regulation or exceeds the permitted
+use, you will need to obtain permission directly from the copyright
+holder. To view a copy of this license, visithttp://creativecommons.org/
+licenses/by/4.0/.
+© The Author(s) 2023
+Article https://doi.org/10.1038/s41467-023-37163-y
+Nature Communications|         (2023) 14:1716 9

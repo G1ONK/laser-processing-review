@@ -1,0 +1,1451 @@
+ORIGINAL ARTICLE
+Backward-link computational imaging using batch learning networks
+Jin Li1 • Fei Xing2,3 • Yanyan Liu4 • Zilong Liu5
+Received: 20 May 2019 / Accepted: 9 January 2020 / Published online: 31 January 2020
+ Springer-Verlag London Ltd., part of Springer Nature 2020
+Abstract
+Optical images are inevitably stained by the multiple aberrations from an optical imaging link itself (OILI, e.g., the camera
+itself involving an optical system, an electronic system, and a sensor). The development of techniques that enable optical
+full-link imaging without the OILI aberrations is desirable. In this paper, we demonstrate an aberration-free backward-link
+imaging method for optical full-link imaging. This method utilizes a batch learning network to reconstruct the invariable
+point spread function (IPSF) of the imaging processing, which is constant and produced by the design, fabrication, and
+assembly. The inverted IPSF in conjunction with a digital ﬁlter can correct the distorted wavefront aberrations caused by
+the OILI. This is conﬁrmed experimentally. This method opens the door to aberration-free full-link optical imaging for the
+involved imaging system applications, such as Coarse Holography Displays.
+Keywords Optical imaging  Point spread function  Full-link imaging
+1 Introduction
+OPTICAL imaging systems (e.g., cameras) are able to
+sense the light from the inﬁnite or ﬁnite objects (e.g.,
+indoor objects in industry applications [1], ground objects
+in earth-observation applications [2–4], and space objects
+in astronomy [5]). Optical imaging systems are considered
+the holy grail of the contactless observation cases, where
+human could not directly observe an interesting scene. For
+example, a viewer is able to use a coarse integral holog-
+raphy display system to directly observe a recorded three-
+dimensional hologram with a large ﬁeld of view [6].
+Another example is a remote sensing integration camera
+(i.e., smart payload camera [7, 8]) in conjunction with star
+cameras [9–12], which is able to dynamically observe
+ground objects and accurately determinate their positions.
+An optical system is usually composed of an optical
+imaging link. The imaging performance of an optical sys-
+tem directly depends on the image quality in the optical
+imaging link. The imaging quality of an optical imaging
+link is a prerequisite for determining the possibility of
+utilization in an imaging application task. The low imaging
+quality may result in the low performance of imaging
+systems or even the failure of an imaging mission.
+Unfortunately, an image from an optical imaging link is
+inevitably stained by the multiple aberrations from the
+imaging link itself (i.e., a camera itself involving an optical
+system, an electronic system, and a sensor). The stained
+This work was supported by the National Key Research and
+Development Program of China under Grant
+2016YFB0501201 and National Key Research and
+Development Plan of China (No. 2017YFF0205103).
+& Fei Xing
+xingfei@tsinghua.edu.cn
+Jin Li
+jl918@cam.ac.uk
+Yanyan Liu
+yl722@cam.edu.cn
+Zilong Liu
+liuzl@nim.ac.cn
+1
+Photonics and Sensors Group, Department of Engineering,
+University of Cambridge, 9 JJ Thomson Avenue,
+Cambridge CB3 0FA, UK
+2
+Department of Precision Instrument, Tsinghua University,
+Beijing 100084, China
+3
+State Key Laboratory of Precision Measurement Technology
+and Instruments, Tsinghua University, Beijing 100084, China
+4
+Department of Electronics and Information Engineering,
+Changchun University Science and Technology,
+Jinlin 130022, China
+5
+Division of Optics, National Institute of Metrology,
+Beijing 100029, China
+123
+Neural Computing and Applications (2020) 32:12895–12907
+https://doi.org/10.1007/s00521-020-04734-9
+(0123456789().,-volV)(0123456789().
+,- volV)
+images would cause the low imaging performance of an
+optical imaging system.
+Optical imaging systems widely use the modulation
+transfer function compensation (MTFC) [13–20] approach
+to remove the total aberrations (e.g., from motions, a
+camera itself, etc.) in the forward imaging link, enabling
+the improvement of the imaging quality. The MTFC
+approach utilizes the speciﬁc ground targets (SGT) (e.g.,
+edge, pulse points, etc.) to measure the total MTF. The
+measured MTF is used to reconstruct the degraded images.
+Unfortunately, the accessible or available SGTs are not
+easy to be achieved in the orbit condition. Another com-
+mon method to improve the imaging performance of an
+optical imaging link is the blind deconvolution [20–30].
+Unfortunately, the blind deconvolution approach suffers
+from the high computation complexity because the prior
+knowledge of the optical imaging link is not used in the
+reconstruction process.
+Currently, many approaches are proposed to improve the
+imaging performance of an optical system based on the
+different aberrations. Adaptive optics aims at removing the
+wavefront distortion [30–39] because the incoming wave-
+front distortions are produced when light from stars passes
+through the Earth’s atmosphere, where atmospheric inter-
+ference such as turbulence, fog, rain, and dust particles can
+distort and move the image in various ways. In adaptive
+optics, two additional hardware components (a wavefront
+sensor and a deformable mirror) are incorporated into a
+camera. The wavefront sensor is used to estimate the
+aberrations present in the imaging system, and the
+deformable mirror is used to correct the wavefront aber-
+rations to improve the imaging quality. The two compo-
+nents can be seen as a feedback loop to maintain high-
+resolution imaging. The motion compensation approaches
+[40–42] have been proposed to correct or suppress motion
+aberrations. Other methods, such as radiation correction
+methods [43, 44], are able to remove the corresponding
+aberrations or noises.
+The invariable aberrations are produced by the optical
+imaging link itself, which are also very interesting because
+they also limit the imaging performance. Therefore, the
+development of techniques which enable the optical full-
+link imaging without the aberrations of the optical imaging
+link itself is very necessary. In this paper, we propose a
+new backward-link imaging method with invariable aber-
+ration-free for optical full-link imaging. First, a spatial light
+modulator (SLM) illumination is used to generate the
+training input set of a learning network. Second, a batch
+learning network is performed to obtain the optimized
+network parameters, which is able to reconstruct the
+invariable point spread function (IPSF) of the optical
+imaging link itself. Here, the IPSF is constant and produced
+by the design, fabrication, and assembly of the optical link
+itself. When the camera performs an imaging task, the
+inverted IPSF in conjunction with a digital ﬁlter is able to
+correct the distorted wavefront aberrations caused by the
+optical imaging link itself. The backward imaging method
+via the batch leaning network is able to compensate the
+drawbacks of the forward imaging link to form the full-link
+imaging with high imaging performance. The proposed
+method is different from blind deconvolution approaches.
+The blind methods directly reconstruct the original image
+from the blurred image. The proposed methods ﬁrst
+reconstruct the IPSF of cameras from several sub-image
+points (not the whole blur image) from the SLM through
+the proposed learning approach. Then, we apply the mea-
+sured IPSF to a digital ﬁlter to reconstruct the original
+image. The proposed method has great potential in the
+involved imaging system applications, such as Coarse
+Holography Displays.
+2 Full-link imaging model
+The conventional optical imaging process of an optical
+imaging system is a forward imaging link, where lights
+from inﬁnite or ﬁnite objects pass through the atmosphere
+and enter into the optical system, sensors, and electronics
+of the optical imaging system, involving the motions and
+noise interference. Here, we take the atmosphere and
+motions as the external link, while the optical system,
+sensors, and electronics as the internal link. Here, we call
+the internal link as an optical imaging link, while the
+external link is the imaging environment link. The aber-
+rations from the external link could be corrected using
+current corrections approaches. The aberrations from the
+external link can also be suppressed by establishing
+imaging conditions, such as a constant temperature room
+and a vibration isolation mechanism. The internal link is
+the optical imaging link itself and has the ﬁxed aberrations
+which could stain the wavefront. Here, the process for
+removing the ﬁxed aberrations is called the backward
+imaging. Thus, a complete imaging link (i.e., full-link
+imaging) should include a forward imaging link and a
+backward imaging link. The backward imaging link is used
+to remove the invariable aberrations produced in the for-
+ward imaging link. The full imaging link is shown in
+Fig. 1.
+An imaging system can be considered as a linear system
+without spatial variation of its response (shift invariant)
+[15, 45–48]. The imaging process can be modeled a con-
+volution operation. In the Fourier transform domain, the
+forward imaging link can be expressed as follows:
+GCðn; gÞ ¼ FCðn; gÞ  HTðn; gÞ þ NCðn; gÞ;
+ð1Þ
+12896
+Neural Computing and Applications (2020) 32:12895–12907
+123
+HTðn; gÞ ¼ HINðn; gÞ  HEXðn; gÞ;
+ð2Þ
+HINðn; gÞ ¼ HCðn; gÞ
+¼ HOPðn; gÞHSEðn; gÞHELðn; gÞ;
+ð3Þ
+HEXðn; gÞ ¼ HMOðn; gÞHATðn; gÞ;
+ð4Þ
+where (n; g), is the coordinates of the frequency domain,
+GC n; g
+ð
+Þ is the frequency spectrum of a captured image,
+FC n; g
+ð
+Þ is the frequency spectrum of the original image,
+HT n; g
+ð
+Þ is the total point spread function (PSF),HIN n; g
+ð
+Þ
+is the PSF of the inside of the camera,HEX n; g
+ð
+Þ is the PSF
+of the outside of the camera, HAT n; g
+ð
+Þ is the atmospheric
+PSF, HMO n; g
+ð
+Þ is the motion PSF, HC n; g
+ð
+Þ. is the PSF of
+the camera itself, HOP n; g
+ð
+Þ. is the PSF of the optical sys-
+tem, HSE n; g
+ð
+Þ is the PSF of the image sensor, HEL n; g
+ð
+Þ is
+the PSF of the electronics, NC n; g
+ð
+Þ is the frequency
+spectrum of noise. At a constant temperature room and by
+means of a vibration isolation platform, HAT n; g
+ð
+Þ
+j
+j  1
+and HMO n; g
+ð
+Þ
+j
+j  1. The HT n; g
+ð
+Þ
+j
+j is approximately equal
+to HIN n; g
+ð
+Þ
+j
+j. The backward imaging link aims at cor-
+recting the aberrations of the optical imaging link itself.
+Firstly, we reconstruct the invariable point spread function
+of the optical imaging link itself. Secondly, the invariable
+point spread function is applied to a digital ﬁlter to
+reconstruct images. In the Fourier transform domain, the
+backward imaging link can be expressed as follows:
+FCðn; gÞ ¼ GCðn; gÞ
+HCðn; gÞ  NCðn; gÞ
+HCðn; gÞ :
+ð5Þ
+Equation (5) can be achieved by a digital ﬁlter, such as
+the Wiener ﬁlter (WF) [26, 27].
+3 Backward imaging method
+3.1 Proposed backward imaging method
+To achieve the backward imaging of an optical imaging
+link, here, we utilize a batch learning network to recover
+the invariable point spread function (IPSF). The IPSF is
+produced by the design, fabrication, and assembly of the
+optical link itself. Thus, the IPSF is a constant value that is
+not changed under the different imaging environment links.
+We use a spatial light modulator (SLM) illumination to
+generate the input of the batch learning network. The
+principle of the IPSF measurements of an optical imaging
+link with the batch learning network is shown in Fig. 2. A
+laser in conjunction with a collimator and expander is used
+to produce the collimation light. A spatial light modulator
+(SLM) attached to a collimator is used to dynamically
+generate the training batch inputs. Each frame image of
+SLM just includes a single grid, which can be regarded as
+one stimulus of the learning network. The SLM produces a
+learning training set of the batch learning network. A batch
+learning network performs the pairwise learning nodes with
+a lift structure, where the IPSF of the optical imaging link
+is adjusted. The learning of the IPSF is stopped when the
+cost function is minimized. Thus, the optimized IPSF is
+reconstructed by the batch learning network. After that, we
+use the recovered IPSF to reconstruct the degraded images
+from the optical imaging link via a digital ﬁlter, such as a
+Wiener ﬁlter (WF).
+In the inverting process of the IPSF, the high-speed
+scene frame (i.e., SLM) can be modeled as a three-di-
+mensional function fk(x,y,), where k is the frame number,
+Objects
+Image
+Noise
+Atmospheric 
+turbulence
+Camera (Optics, 
+sensors and electronics)
+Invariable PSF reconstruction
+Reconstructed image
+Forward imaging
+Backward imaging
+(b)
+Vibrations
+Constant 
+temperature 
+room and 
+vibration 
+isolation 
+Filter
+Reconstruction
+of IPSF
+IPSF
+denoising
+Object lights
+Optics
+Electronics
+Sensors
+L1
+L2
+L3
+L4
+L5
+L6
+S1
+S2
+P1
+P2
+I
+Forward imaging
+Backward imaging
+(a)
+Fig. 1 a A full-link imaging example using an optical camera, where
+L1 is a virtual lens which represents the inﬁnite object; L2 * L5 are
+the lens of the optical system of a camera, S1 is the image sensor, S2
+is the electronics of the camera, P1 is a correction stage for motion
+and atmosphere inferences, P2 is the back-forward imaging stage, I is
+the reconstructed image stage; b the corresponding full-link imaging
+model
+Neural Computing and Applications (2020) 32:12895–12907
+12897
+123
+(x, y) the spatial coordinates of a frame. The captured
+image can be expressed as
+gkðx; yÞ ¼ fkðx; yÞ  hIPSF þ nkðx; yÞ;
+ð6Þ
+where hIPSF is invariable point spread function (IPSF), nk is
+the noise in the k-th frame. In the Fourier domain, Eq. (6)
+can be expressed as
+Gkðn; gÞ ¼ Fkðn; gÞHIPSF þ Nkðn; gÞ:
+ð7Þ
+In an inversion problem, the reconstruction problem of
+the IPSF can be formulated by the following optimization
+of the cost function as:
+^HIPSF ¼
+arg min
+HIPSF;F1;F2;...;Fk;...;FK
+lðHIPSF; F1; F2; . . .; FKÞ;
+ð8Þ
+where, l() is the cost function of the batching learning
+network, which is total instantaneous error energy. The
+discussion of l() is shown in Section B.
+3.2 The cost function of batch learning network
+In an inversion problem, the cost function of the recon-
+struction problem of the IPSF can be deﬁned in conjunction
+with regularization terms as:
+l ¼ EðHIPSF; F1; F2; . . .; FKÞ þ
+X
+K
+k¼1
+Q1ðFkÞ
+þ Q2ðHIPSFÞ þ RðF1; F2; . . .; FKÞ;
+ð9Þ
+where E() is the ﬁdelity term, Q1(), Q2(), and R() are
+regularizers of the observation image and the IPSF, l is the
+cost function of the batching learning network, which is
+total instantaneous error energy. The ﬁdelity term E ()
+indicates the error (produced by the noise) between the
+observed image and the corresponding ideal image, which
+can be expressed using l2 norm as
+EðHIPSF; F1; F2; . . .; FKÞ ¼ 1
+2
+X
+K
+k¼1
+HIPSFFk  Gk
+k
+k2
+2:
+ð10Þ
+The regularizer Q1() and Q2() constrains the IPSF and
+the reconstruction images to prevent over-ﬁtting. The total
+variation (TV) norm method is a common method in the
+inversion problem. An anisotropic TV approach usually is
+a sparse image gradient, i.e., the l1 norm of image gradient,
+which is used to constrain the reconstruction images as
+Q1ðB1Þ ¼ U1 rnB1; rgB1
+
+
+¼ rnB1
+k
+k1þ rnB1
+k
+k1
+¼
+X
+n;g
+rnB1ðn; gÞ
+j
+j þ
+X
+n;g
+rgB1ðn; gÞ
+
+;
+ð11Þ
+where || ||1 is the l1 norm, B1 is the variable of the Q1(),
+i.e., Fk, the notation rnB1 is qB1/qn, rgB1 is qB1/qg. We
+use the l2 norm of image gradient to constrain the IPSF as
+Q2ðB2Þ ¼ U2 rnB2; rgB2
+
+
+¼
+X
+n;g
+ﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃ
+rnB2ðn; gÞ
+ð
+Þ2þ rgB2ðn; gÞ
+
+2
+q
+:
+ð12Þ
+where B2 is the variable of the Q2(), i.e., HIPSF, the
+notation rnB2 is qB2/qn, rgB2 is qB2/qg. In Eqs. (11) and
+(12), the regularizers are performed in the frequency
+domain. Actually, they can be calculated in the spatial
+domain. In the frequency domain, we establish the fre-
+quency domain regularizers Q1(B1) and Q2(B2). We use the
+matrix form to express the DTF transform; thus, the spatial-
+frequency transform can also be expressed as: B = CbCT,
+where B is B1 or B2. Here C-1=CT, where C is the DTF
+kernel matrix, and Ct is a transposed matrix. Based on these
+transform relationship, the inverse transform can be
+expressed as b = CTBC. We deﬁne two constant cyclic
+matrices as the follows:
+Batch learning 
+network
+Stimulus time: 
+N=N+1
+Camera
+Position 
+information
+Laser
+Expander
+Collimator
+Collimator
+Image
+Single pixel
+Learning machine
+Invariable PSF
+Filter
+Blurred image
+Reconstructed
+image
+Original 
+image
+SLM
+(Stimulus input)  
+Fig. 2 The schematic of the
+backward imaging with a batch
+learning network
+12898
+Neural Computing and Applications (2020) 32:12895–12907
+123
+a ¼
+1
+0
+0
+0
+1
+1
+0
+0
+0
+1
+1
+0
+0
+0
+1
+0
+2
+664
+3
+775
+44
+:
+ð13Þ
+Here, a is an example of the 4 9 4 matrix. The size of a
+is equal to one of B. In Eqs. (11) or (12), the matrices form
+performing derivatives with respect to x and y can be
+expressed as
+rxB ¼ BA ¼ CbCtCaCt ¼ CbaCt;
+ð14Þ
+ryB ¼ AtB ¼ CaCt
+ð
+ÞtCbCt ¼ CatbCt:
+ð15Þ
+From Eqs. (13) and (14), the ha is the inverse DTF
+transform of 5xB; the atb is the inverse DTF transform of
+5yb. Furthermore, we deﬁne a new matrix D as the
+following:
+D1 ¼
+X
+n;g
+rnBðn; gÞ
+ð
+Þ2;
+D2 ¼ rgBðn; gÞ
+
+2
+:
+ð16Þ
+The trace of a matrix is deﬁned to the sum of the ele-
+ments on the main diagonal. We use the matrix trace to
+calculate Eq. (15).
+D1 ¼ trace rnB rnB
+ð
+Þt
+
+
+;
+D2 ¼ trace rgB rgB
+
+t
+
+
+ð17Þ
+Based on the trace features of a matrix, the following
+equation can be expressed as:
+D1 ¼ trace bdbt
+ð
+Þ;
+D2 ¼ trace btdb
+ð
+Þ:
+ð18Þ
+where d = aat.
+The regularizer term R() constrains the reconstructed
+original images ({F1,F2,…,FK}) from the stained image
+({G1,G2,…,GK}). We ﬁrst consider a case involved two
+training examples. The noiseless case can be expressed
+G1  F2 ¼ F1  H
+ð
+Þ  F2 ¼ F1  F2
+ð
+Þ  H
+G2  F1 ¼ F2  H
+ð
+Þ  F1 ¼ F1  F2
+ð
+Þ  H
+(
+:
+ð19Þ
+where H is the HIPSF. Thus, G1  F2 ¼ G2  F1. The
+corresponding matrix form can be expressed as:
+W ¼ G2
+ G1
+½
+ F1
+F2
+½
+T¼ 0:
+ð20Þ
+Based on Eq. (20), we deﬁne the regularizer term R() as
+follows:
+R ¼ WTW ¼ F1
+F2
+½
+W F1
+F2
+½
+T;
+ð21Þ
+with
+W ¼ G2
+ G1
+½
+T G2
+ G1
+½
+:
+ð22Þ
+Equation (20) indicates that the ﬁnal Fk is able to make
+the R converge to zero. When the noises exist, Eq. (19)
+becomes
+G1  F2 ¼ F1  H þ N1
+ð
+Þ  F2 ¼ F1  F2
+ð
+Þ  H þ N1F2
+G2  F1 ¼ F2  H þ N2
+ð
+Þ  F1 ¼ F1  F2
+ð
+Þ  H þ N2F1:
+ð23Þ
+Thus, G1  F2 6¼ G2  F1. Equation (20) is changed
+into the following form as:
+G2
+G1
+½
+ FT
+1
+FT
+2
+
+	T
+ Nð0; d2Þ:
+ð24Þ
+We use a discrete Laplacian kernel to calculate W as:
+W ¼ LG2
+ LG1
+½
+T LG2
+ LG1
+½
+:
+ð25Þ
+Here, L is the discrete Laplacian kernel in the frequency
+domain. The term R() with noises can be expressed
+R ¼ F1
+F2
+½
+W F1
+F2
+½
+T:
+ð26Þ
+The ﬁnal term R() can be expressed as:
+RðF1; . . .; FKÞ ¼ 1
+2
+X
+1 	 i;j 	 K
+Fi
+ Fj
+½
+W Fi
+Fj
+½
+T:
+ð27Þ
+3.3 Batch learning network
+To fast perform the minimization of Eq. (8), we split the
+optimization problem into two optimization steps as:
+^HIPSF ¼ arg min
+HIPSF
+lðHIPSF; ^F1; ^F2; . . .; ^FKÞ
+ð28Þ
+^F1; ^F2; . . .; ^FK
+
+
+¼
+arg min
+F1;F2;...;Fk;...;FK
+lð ^HIPSF; F1; F2; . . .; FKÞ
+ð29Þ
+In Eq. (28), we ﬁx F1, F2,…,FK and solve HIPSF. In
+Eq. (29), we ﬁx HIPSF and solve F1, F2,…,FK. To imple-
+ment the Eqs. (28) and (29), we propose a forward-prop-
+agation algorithm using batch learning network structure,
+which is shown in Fig. 3. The batch learning network
+structure is an on-line lifting structure with a pairwise
+operator at each frame. Here, we called each operator a
+‘‘learning node’’. Therefore, the on-line lifting structure of
+the learning network is composed of multilayer learning
+nodes.
+Here, a frame is deﬁned as an example. The K ? 1
+training examples are arranged in the order {HIPSF},
+F = {F1, F2,…, FK}. The K ? 1 training examples are
+deﬁned as a training sample, i.e., X = {HIPSF, F1, F2,…,
+FK}. The batch learning network is a forward-propagation
+algorithm, where adjustments to the IPSF of the pairwise
+node are performed after the presentation of all the K
+examples in the on a batch learning network with a pair-
+wise node structure. One adjustment is composed of one
+epoch of training. Thus, adjustments to the IPSF are per-
+formed on an epoch-by-epoch basis. In each epoch of
+training, the IPSF adjustments are performed using two-
+Neural Computing and Applications (2020) 32:12895–12907
+12899
+123
+steps (i.e., the pairwise node). In Fig. 3b, the ﬁrst step
+implements the estimation of HIPSF as
+^HIPSF ¼ min
+HIPSF
+EðHIPSF; ^FÞ
+þ U2ðrnHIPSF; rgHIPSFÞ
+"
+#
+:
+ð30Þ
+where ^F is the estimation of F. Here, ^Fk is a known vari-
+able. We use Bregman splitting method [49, 50] to solve
+Eq. (30). First, we deﬁne two variables, Zn and Zg, to
+replace 5nHIPSF and 5nHIPSF. Equation (30) can be
+expressed by a constrained optimization equation as:
+^HIPSF ¼ arg min
+HIPSF;Zn;Zg
+EðHIPSF; ^FÞ
+þ U2ðZn; ZgÞ
+"
+#
+s:t:
+rnHIPSF ¼ Zn; rgHIPSF ¼ Zg:
+ð31Þ
+By adding penalty function terms, Eq. (30) can be
+solved by unconstrained optimization equation as
+^HIPSF ¼ arg min
+HIPSF;Zn;Zg
+EðHIPSF; ^FÞ
+þ U2ðZn; ZgÞ
+þ k
+2 rnHIPSF  Zn  bn
+k
+k2
+2
+þ k
+2 rgHIPSF  Zg  bg
+
+
+
+
+2
+2
+2
+66666664
+3
+77777775
+;
+ð32Þ
+where bn and bg are chosen through the Bregman iteration,
+k is the penalty parameter. Equation (32) can be realized
+by an iterative minimization as
+Step1:
+Hnþ1
+IPSF ¼ min
+HIPSF
+EðHIPSF; FnÞ
+þ k
+2 rnHIPSF  Zn
+n  bn
+
+
+
+
+2
+2
+þ k
+2 rgHIPSF  Zn
+g  bg
+
+
+
+
+
+
+2
+2
+2
+66664
+3
+77775
+:
+ð33Þ
+Step2:
+Znþ1
+n
+; Znþ1
+g
+
+
+¼ min
+Zn;Zg
+U2ðZn; ZgÞ
+þ k
+2
+rnHIPSF
+ð
+ÞnZn  bn
+k
+k2
+2
+þ k
+2
+rgHIPSF
+
+n
+Zg  bg
+
+
+
+
+2
+2
+2
+66664
+3
+77775
+:
+ð34Þ
+In Fig. 3b, the second step performs the estimation of F
+as
+^F ¼ arg min
+F
+Eð ^HIPSF; FÞ þ RðFÞ
+þ TðrnF; rgFÞ
+"
+#
+;
+ð35Þ
+with
+TðrnF; rgFÞ ¼
+X
+K
+k¼1
+U1ðFkÞ:
+ð36Þ
+Here, HIPSF is the known variable. Similarly, applying
+the variable splitting method, Eq. (35) can be realized as
+(b)
+(a)
+Fig. 3 The batch learning network with a pairwise learning node
+12900
+Neural Computing and Applications (2020) 32:12895–12907
+123
+Fig. 4 The original images a, blurred images b, and a PSF of a camera c
+Fig. 5 The reconstruction
+results of the invariable PSF at
+the different epochs
+Fig. 6 a The invariable PSF reconstruction under the different grid
+number, the MSSIM results at the different epoch number; the
+contour and bar forms of the blurred image b; the contour and bar
+forms of the reconstructed image using the reconstructed invariable
+PSF in conjunction a digital ﬁlter
+Neural Computing and Applications (2020) 32:12895–12907
+12901
+123
+^F ¼ arg min
+F;Zn;Zg
+Eð ^HIPSF; FÞ þ RðFÞ
+þ TðZn; ZgÞ
+þ U1ðF; ZnÞ
+þ U2ðF; ZgÞ
+2
+66664
+3
+77775
+:
+ð37Þ
+with
+U1ðF; ZnÞ ¼
+X
+K
+k¼1
+c
+2 rnFk  Zk
+ð
+Þnbn
+
+
+
+
+
+
+2
+2
+;
+ð38Þ
+U2ðF; ZgÞ
+X
+K
+k¼1
+c
+2 rgFk  Zk
+ð
+Þgbg
+
+
+
+
+
+
+2
+2
+;
+ð39Þ
+where Zn= {(Z1)n, (Z2)n,…, (ZK)n}, Zg= {(Z1)g, (Z2)g,…,
+(ZK)g},
+(Zk)n = 5nFk,
+(Zk)g= 5gFk,
+c
+is
+the
+penalty
+parameter. Accordingly, Eq. (35) can be realized by the
+iterative minimization approach as
+Step1:
+Fnþ1 ¼ arg min
+F
+EðHn
+IPSF; FÞ þ RðFÞ
+þ U1ðF; Zn
+nÞ
+þ U2ðF; Zn
+gÞ
+2
+64
+3
+75:
+ð40Þ
+Step2:
+Znþ1
+n
+; Znþ1
+g
+
+
+¼ arg min
+Zn;Zg
+TðZn; ZgÞ
+þ U1ðFn; ZnÞ
+þ U2ðFn; ZgÞ
+2
+64
+3
+75:
+ð41Þ
+After each epoch of training, the K ? 1 examples in the
+X are updated. First, the ﬁrst batch of training sample X(1)
+is presented to ﬁrst pairwise node, which leads to further
+adjustments to the IPSF in the learning network. The
+second batch of training sample X(2) is presented to the
+second pairwise node, which leads to further adjustments to
+the IPSF in the learning network. This procedure is con-
+tinued until the last batch of training sample X(N) is
+accounted for.
+4 Experiments and results
+We simulate the imaging process of a camera, where a
+point spread function (PSF) is used as the camera imaging
+function. The simulation demonstrates the capability of the
+proposed method to reconstruct PSF accurately and
+inversion imaging. The PSF is a theoretical value of a
+remote camera, which has the pixel size of 7 9 7. The
+pixel size is 8.75 lm, the focal length is 8000 mm. The
+self-generated grid image (see Fig. 4a) is blurred with the
+PSF of the camera (see Fig. 4c). The nine blurred images
+(see Fig. 4b) are used as the batch input.
+Firstly, we use the batch learning network to reconstruct
+the PSF. We observe the PSF proﬁle at some epochs in the
+batch learning process. Figure 5 shows the reconstruction
+results of the invariable PSF at the different epochs. With
+the increasing of the epoch number, the inverted PSF
+becomes stable.
+We objectively measure the PSF state using a mean
+structural similarity (MSSIM) [51, 52] at some epochs in
+the batch learning process. The MSSIM indicates the
+similarity between the reconstructed PSF and the original
+PSF. Figure 8 shows the MSSIM results at different
+epochs. The MSSIM is increased with the change of the
+epoch number. Figure 8 also compares the MSSIM results
+using the different batch input scales. When the grid
+number is more than two, the MSSIM is above 0.9 over the
+epoch of 45. Finally, the reconstructed PSF is used to
+reconstruct the image (See Fig. 6c).
+We experimentally demonstrate the full-link imaging of
+one camera using the batch learning work. A digital micro-
+mirror device (DMD) is used as a MEMS-SLM. A sketch
+of the imaging setup is shown in Fig. 7. A 5 mW point
+laser with a wavelength of 635 nm is ﬁltered by a spatial
+ﬁlter (AA1). A neutral optical attenuator (NOA) is used to
+reduce the beam intensity. The laser beam is collimated
+and expanded by two lenses (L1 and L2). The collimated
+beam is reﬂected by a mirror (M1) and then passes through
+a linear polarizer (POL) to set the appropriate polarization.
+After that, the beam is diffracted by the DMD (ViALUX
+GmbH
+V-7000
+VIS).
+The
+DMD
+has
+1024 9 768
+micromirrors of a 13.7 lm pitch and an active mirror array
+area of 14 9 10.5 mm2. The maximum global switching
+rate of the DMD can achieve a frame rate of 22,272 Hz, for
+a full bandwidth of 17.5 Gbit/s.
+Camera
+AA1
+AA2
+L1
+L2
+DMD
+M1
+POL
+Analyzer
+L3
+NOA
+Laser
+Fig. 7 Experimental arrangement of the backward imaging for a
+camera using a batch learning network, DMD is a spatial light
+modulator used as the network stimulus generator
+12902
+Neural Computing and Applications (2020) 32:12895–12907
+123
+The DMD, as the stimulus input of the batch learning
+network, dynamically generates a single diffractive grid.
+Multiple diffractive grids form the training set of the batch
+learning network. After images collected by the camera are
+processed, neural network computations are performed on
+an Intel i7 CPU and the updated IPSF is obtained. The
+learning process is repeatedly performed until the whole
+learning task is ﬁnished. To investigate the performance of
+this new approach, we use a high-resolution aerial camera
+with the focal length of 55 mm, a maximum aperture of
+f/5.6, and pixel size of 4.77um. After aligning the DMD to
+the collimated laser beam, a single point image is captured
+by the camera. A single diffractive grid can be imple-
+mented by multiple micro-mirror binning (multiple pixels).
+Figure 8 shows the reconstructed results of the IPSF. We
+also found that the same the IPSF are obtained using dif-
+ferent training set.
+Figure 9 shows the imaging results of the forward
+imaging link and full-link imaging. The original images are
+directly obtained by the camera. The reconstructed images
+are obtained using the measured PSF in conjunction with
+the Wiener ﬁlter. The experimental results indicated that
+the reconstructed image improved the quality compared
+with the original image. The difference between the two
+images also has a basic shape because the common PSF is
+used to reconstruct the image. Moreover,the imaging
+results also indicate that the diffraction effects are pro-
+duced at the different micro-mirror binning ways. The
+proﬁle of the images is different from the object with a
+decreasing micro-mirror number because the diffraction
+effect gradually increases. The imaging results of different
+Epoch=25
+Epoch=30
+Epoch=35
+Epoch=40
+Epoch=45
+Epoch=50
+Epoch=55
+Epoch=60
+(a)
+(b)
+(c)
+(d)
+Fig. 8 The invariable PSF inversion, the reconstructed PSF at the different epoch a, the ﬁnal PSF; the contour image of the ﬁnal PSF, three-
+dimensional form of the ﬁnal PSF
+Neural Computing and Applications (2020) 32:12895–12907
+12903
+123
+micro-mirror binning ways are shown in Fig. 10. When the
+mirror number is 29 9 29, the proﬁle of the image is the
+same as the binned mirror shape. When then the mirror
+number is less than 25 9 25, the proﬁle of the image is
+different from the binned mirror shape.
+Finally, we use the ISO12233 edge method [53] to
+estimate the PSF results for comparing with our method. A
+test image target including multiple points and a slanted
+edge is used as the input of the DMD. The images captured
+by the camera are used to estimate the PSF using the
+proposed method and ISO12233 method. From the results,
+we found that the assessed MTF of the ISO12233 method
+at the Nyquist frequency is 0.118, while the proposed
+method is 0.143. The assessed MTF results are used to
+perform image reconstruction. We use the average gradient
+(AG) and edge intensity (EI) to analyze the reconstructed
+images of two methods. We found that the ISO12233
+method can obtain the AG of 7.18 and EI of 54.21,
+respectively. The proposed method has the AG of 20.64
+and EI of 76.67, respectively. These results indicate that
+the proposed method has a more accurate MTF compared
+with the ISO12233 method.
+This paper proposes batch learning networks to measure
+the invariable PSF of the camera itself. In the batch
+learning network, an efﬁcient method to solve the cost
+function using a frequency-spatial transform is proposed.
+The measured PSF in conjunction with a digital ﬁlter forms
+the backward imaging method to improve the imaging
+quality. From the simulation results, the MSSIM between
+the original and reconstructed PSF is above 0.9, which
+indicates that the proposed method is validated and can
+accurately reconstruct the PSF of imaging systems. From
+Fig. 6, the reconstructed images using the PSF measured
+by the proposed method can obtain a high contrast com-
+pared with original images, which indicates our method can
+improve the imaging quality using the backward imaging
+method. From the actual imaging results, the proposed
+method obtained the PSF (See Fig. 8) of the experimental
+camera. We apply the measured PSF to perform image
+reconstruction. The reconstruction results (see Fig. 9) show
+that the reconstructed images have more high contrast in
+edges, which indicates that the measured PSF from the
+proposed method is validated. Finally, we also used the
+ISO12233 edge method to compare with our method. We
+found that the proposed method has more accurate PSF
+results. Therefore, the proposed method is efﬁcient to the
+PSF measurement of cameras.
+Original image
+Reconstructed image
+Difference between two images
+Original image
+Reconstructed image
+Difference between two images
+29×29
+29×29
+27×27
+27×27
+25×25
+25×25
+23×23
+23×23
+21×21
+21×21
+19×19
+19×19
+17×17
+17×17
+15×15
+15×15
+Fig. 9 Original images, reconstructed image, and the difference between the two images; the original images are captured by the experimental
+camera; the reconstructed images are obtained by the reconstructed invariable PSF in conjunction with a digital ﬁlter
+12904
+Neural Computing and Applications (2020) 32:12895–12907
+123
+Finally, we perform the comparison experiments using
+different methods. SPOT remote sensing images are used
+as the test input of the backward-link computational
+imaging. Three methods, involving a maximum-likelihood-
+based blind reconstruction (MLRM), total variation blind
+reconstruction (TVBR), and an MTF-based Wiener ﬁlter
+(MTF-WF) method, are used as the reference methods. We
+use the average gradient (AG), edge intensity (EI) and
+Entropy to objectively measure the image quality with
+different methods. Table 1 shows the measured results of
+the image quality. We observed that the blind-based
+compensation method using TVBR yields the AG of 4.892,
+EI of 51.109, and Entropy of 6.790, respectively. The
+proposed method can obtain the AG of 5.693, EI of 54.827,
+and Entropy of 7.1222. The measured results indicated the
+proposed method can obtain the better imaging results
+compared with the blind-based method.
+5 Conclusions and future works
+In this paper, a new backward imaging method using batch
+learning networks is proposed to break the limitation of the
+low imaging performance due to the multiple aberrations
+from an optical imaging forward link. The proposed
+method utilizes a batch learning network to reconstruct the
+IPSF of an optical imaging forward link, i.e., a camera
+itself. The inverted IPSF in conjunction with a digital ﬁlter
+is used to complete the reconstruction from the blurred
+images. Using the backward-link imaging method, closed-
+loop full-link imaging can be achieved, where the aberra-
+tions of the optical imaging link itself can be suppressed.
+The proposed method is suitable for optical imaging sys-
+tems, such as remote sensing cameras and star trackers.
+Our method focuses on the compensation of aberrations of
+the imaging system itself. In particular, the proposed
+method can be used more effectively in the static imaging
+environment. Current motion compensation methods [54]
+can be used to remove motion noises when optical imaging
+systems work at the high-vibration environment. This
+method has the potential use in an optical imaging link of
+N=3×3
+N=5×5
+N=7×7
+N=9×9
+N=11×11
+N=13×13
+N=15×15
+N=17×17
+N=19×19
+N=21×21
+N=23×23
+N=25×25
+N=27×27
+N=29×29
+N=31×31
+Fig. 10 Observed shape proﬁles at the different micro-mirror binning
+Table 1 Comparison results using different methods
+Imaging method
+AG
+EI
+Entropy
+Original image
+4.448
+46.463
+6.790
+MLRM
+4.669
+48.786
+6.858
+TVBR
+4.892
+51.109
+6.920
+MTF-WF
+5.248
+54.827
+7.013
+The proposed method
+5.693
+59.473
+7.122
+Neural Computing and Applications (2020) 32:12895–12907
+12905
+123
+Coarse Holography Displays to remove the aberrations
+produced the optical system itself. In the future, three
+possible research directions are developed: (1) we could
+modify the batch networks using Lagrangian or alternative
+optimization methods [55, 56] to improve calculation
+speed. (2) The proposed method could be applied to other
+similar powerful reconstruction methods for big data
+optimizations [57, 58] and compressive sensing problems
+[59, 60]. Moreover, some valuable alternative optimization
+methods [61, 62] also could be applied to the proposed
+method to improve calculation efﬁciency. (3) We could
+optimize the proposed method for hardware design (e.g.,
+FPGA and DSP) to integrate it into camera controllers.
+Compliance with ethical standard
+Conflict of interest The authors declare that they have no competing
+interests.
+References
+1. Zhang Z (2000) A ﬂexible new technique for camera calibration.
+IEEE Trans Pattern Anal Mach Intell 22:1330–1334
+2. Pohl C, Van Genderen JL (1998) Review article multisensor
+image fusion in remote sensing: concepts, methods and applica-
+tions. Int J Remote Sens 19(5):823–854
+3. Hirano A, Welch R, Lang H (2003) Mapping from ASTER stereo
+image data: DEM validation and accuracy assessment. ISPRS J
+Photogramm Remote Sens 57(5):356–370
+4. Li J, Xing F, You Z (2014) Compression of multispectral images
+with comparatively few bands using posttransform Tucker
+decomposition. Math Probl Eng 2014:1–17
+5. Freedman WL, Madore BF, Gibson BK, Ferrarese L, Kelson DD,
+Sakai S, Mould JR, Kennicutt RC Jr., Ford HC, Graham JA,
+Huchra JP (2001) Final results from the Hubble Space Telescope
+key project to measure the Hubble constant. Astrophys J
+553(1):47
+6. Li J, Smithwick Q, Chu D (2018) Full bandwidth dynamic coarse
+integral holographic displays with large ﬁeld of view using a
+large resonant scanner and a galvanometer scanner. Opt Express
+26(13):17459–17476
+7. Li J, Xing F, Chu D, Liu Z (2016) High-accuracy self-calibration
+for smart, optical orbiting payloads integrated with attitude and
+position determination. Sensors 16(8):1176
+8. Li J, Xing F, Shrestha PK, Shi F, Liu Z (2019) On-orbit self-
+focusing using conjugated optical ﬁber waveguides for space
+optical cameras. IEEE Geosci Remote Sens Lett 16:1703–1705
+9. Rome M, Fleck HG, Hines DC (1964) The quadrant multiplier
+phototube, a new star-tracker sensor. Appl Opt 3(6):691–695
+10. Sun T, Xing F, Wang X, Li J, Wei M, You Z (2016) Effective star
+tracking method based on optical ﬂow analysis for stellar cam-
+eras. Appl Opt 55(36):10335–10340
+11. Yadid-Pecht O, Pain B, Staller C, Clark C, Fossum E (1997)
+CMOS active pixel sensor star tracker with regional electronic
+shutter. IEEE J Solid-State Circuits 32(2):285–288
+12. Rousseau GLA, Bostel J, Mazari B (2005) Star recognition
+algorithm for APS star tracker: oriented triangles. IEEE Aerosp
+Electron Syst Mag 20(2):27–31
+13. Li J, Xing F, Sun T, You Z (2015) Efﬁcient assessment method of
+on-board modulation transfer function of optical remote sensing
+sensors. Opt Express 23:6187–6208
+14. Hwang H, Choi YW, Kwak S, Kim M, Park W (2008) MTF
+assessment of high resolution satellite images using ISO 12233
+slanted-edge method. In: Image and signal processing for remote
+sensing XIV. International Society for Optics and Photonics, vol
+7109, p 710905
+15. Oh E, Choi JK (2014) GOCI image enhancement using an MTF
+compensation technique for coastal water applications. Opt
+Express 22(22):26908–26918
+16. Lee J, Chun J, Lee D (2012) MTF compensation algorithm based
+on blind deconvolution for high-resolution remote sensing
+satellite. In: Visual information processing XXI. International
+Society for Optics and Photonics, vol 8399, p 83990R
+17. Blonski S, Pagnutti MA, Ryan R, Zanoni V (2002) In-ﬂight edge
+response measurements for high-spatial-resolution remote sens-
+ing systems. In: Earth observing systems VII. International
+Society for Optics and Photonics, vol 4814, pp 317–327
+18. Guo XJ, Liu XL, Ni C, Liu B, Huang SM, Gu M (2011)
+Improving image quality of x-ray in-line phase contrast imaging
+using
+an
+image
+restoration
+method.
+Opt
+Express
+19(23):23460–23468
+19. Oh E, Ahn KB, Cho S, Ryu JH (2013) A modulation transfer
+function compensation for the geostationary ocean color imager
+(GOCI) based on the wiener ﬁlter. J Astron Space
+Sci
+30(4):321–326
+20. Mee JWS (2010) Modulation transfer function compensation
+through a modiﬁed Wiener ﬁlter for spatial image quality
+improvement. Sel Top Power Syst Remote Sens, 177–182
+21. Kundur D, Hatzinakos D (1996) Blind image deconvolution.
+IEEE Signal Process Mag 13(3):43–64
+22. Chan TF, Wong CK (1998) Total variation blind deconvolution.
+IEEE Trans Image Process 7(3):370–375
+23. Shalvi O, Weinstein E (1990) New criteria for blind deconvolu-
+tion of nonminimum phase systems (channels). IEEE Trans Inf
+Theory 36(2):312–321
+24. Krishnan D, Tay T, Fergus R (2011) Blind deconvolution using a
+normalized sparsity measure. In: 2011 IEEE conference on
+computer vision and pattern recognition (CVPR), pp 233–240
+25. Cannon M (1976) Blind deconvolution of spatially invariant
+image blurs with phase. IEEE Trans Acoust Speech Signal Pro-
+cess 24(1):58–63
+26. Amari SI, Douglas SC, Cichocki A, Yang HH (1997) Mul-
+tichannel blind deconvolution and equalization using the natural
+gradient. In: First IEEE signal processing workshop on signal
+processing advances in wireless communications, pp 101–104
+27. Fish DA, Brinicombe AM, Pike ER, Walker JG (1995) Blind
+deconvolution by means of the Richardson–Lucy algorithm.
+JOSA A 12(1):58–65
+28. Levin A, Weiss Y, Durand F, Freeman WT (2011) Efﬁcient
+marginal likelihood optimization in blind deconvolution. In: 2011
+IEEE conference on computer vision and pattern recognition
+(CVPR), pp 2657–2664
+29. Schulz TJ (1993) Multiframe blind deconvolution of astronomi-
+cal images. JOSA A 10(5):1064–1073
+30. Holmes TJ (1992) Blind deconvolution of quantum-limited
+incoherent imagery: maximum-likelihood approach. JOSA A
+9(7):1052–1061
+31. Liang J, Williams DR, Miller DT (1997) Supernormal vision and
+high-resolution retinal imaging through adaptive optics. JOSA A
+14(11):2884–2892
+32. Zawadzki RJ, Jones SM, Olivier SS, Zhao M, Bower BA, Izatt
+JA, Choi S, Laut S, Werner JS (2005) Adaptive-optics optical
+coherence tomography for high-resolution and high-speed 3D
+retinal in vivo imaging. Opt Express 13(21):8532–8546
+12906
+Neural Computing and Applications (2020) 32:12895–12907
+123
+33. Angel JRP (1994) Ground-based imaging of extrasolar planets
+using adaptive optics. Nature 368(6468):203
+34. Ragazzoni R, Marchetti E, Valente G (2000) Adaptive-optics
+corrections available for the whole sky. Nature 403(6765):54
+35. Ji N, Milkie DE, Betzig E (2009) Adaptive optics via pupil
+segmentation for high-resolution imaging in biological tissues.
+Nat Methods 7(2):141
+36. Angel JRP, Wizinowich P, Lloyd-Hart M, Sandler D (1990)
+Adaptive optics for array telescopes using neural-network tech-
+niques. Nature 348(6298):221
+37. Macintosh B, Troy M, Doyon R, Graham J, Baker K, Bauman B,
+Marois C, Palmer D, Phillion D, Poyneer L, Crossﬁeld I (2006)
+Extreme adaptive optics for the Thirty Meter Telescope. In:
+Advances in adaptive optics II, international society for optics
+and photonics, vol 6272, p 62720 N
+38. Roorda A, Romero-Borja F, Donnelly WJ III, Queener H, Hebert
+TJ, Campbell MC (2002) Adaptive optics scanning laser oph-
+thalmoscopy. Opt Express 10(9):405–412
+39. Sandler DG, Barrett TK, Palmer DA, Fugate RQ, Wild WJ (1991)
+Use of a neural network to control an adaptive optics system for
+an astronomical telescope. Nature 351(6324):300
+40. Ohm JR (1994) Three-dimensional subband coding with motion
+compensation. IEEE Trans Image Process 3(5):559–571
+41. Nakaya Y, Harashima H (1994) Motion compensation based on
+spatial transformations. IEEE Trans Circuits Syst Video Technol
+4(3):339–356
+42. Lareau AG (1993) Electro-optical imaging array with motion
+compensation. In: International society for optics and photonics
+in airborne reconnaissance XVII, vol 2023, pp 65–80
+43. Garivait S, Quiseﬁt JP, De Chateaubourg P, Malingre G (1997)
+Multi-element analysis of plants by WDXRF using the scattered
+radiation
+correction
+method.
+X-Ray
+Spectrom
+Int
+J
+26(5):257–264
+44. Hollands KGT, Crha SJ (1987) An improved model for diffuse
+radiation: correction for atmospheric back-scattering. Sol Energy
+38(4):233–236
+45. Holst GC (2011) Imaging system fundamentals. Opt Eng
+50(5):052601
+46. Viallefont-Robinet F, Helder D, Fraisse R, Newbury A, van den
+Bergh F, Lee D, Saunier S (2018) Comparison of MTF mea-
+surements using edge method: towards reference data set. Opt
+Express 26(26):33625–33648
+47. Viallefont-Robinet F, Le´ger D (2010) Improvement of the edge
+method
+for
+on-orbit
+MTF
+measurement.
+Opt
+Express
+18(4):3531–3545
+48. Storey JC (2001) Landsat 7 on-orbit modulation transfer function
+estimation. SPIE 4540:50–62
+49. Goldstein T, Stanley O (2009) The split Bregman method for L1-
+regularized problems. SIAM J Imaging Sci 2(2):323–343
+50. Goldstein T, Bresson X, Osher S (2010) Geometric applications
+of the split Bregman method: segmentation and surface recon-
+struction. J Sci Comput 45(1–3):272–293
+51. Wang Z, Bovik AC, Sheikh HR, Simoncelli EP (2004) Image
+quality assessment: from error visibility to structural similarity.
+IEEE Trans Image Process 13(4):600–612
+52. Chen GH, Yang CL, Xie SL (2006) Gradient-based structural
+similarity for image quality assessment. In: 2006 IEEE interna-
+tional conference on image processing, pp 2929–2932
+53. Mattia C, De Vendictis L (2009) A procedure for high resolution
+satellite imagery quality assessment. Sensors 9(5):3289–3313
+54. Li J, Liu Z (2019) High-resolution dynamic inversion imaging
+with motion-aberrations-free using optical ﬂow learning net-
+works. Sci Rep 9(1):1–12
+55. Wu C, Tai XC (2010) Augmented Lagrangian method, dual
+methods, and split Bregman iteration for ROF, vectorial TV, and
+high order models. SIAM J Imaging Sci 3(3):300–339
+56. Boyd S, Parikh N, Chu E, Peleato B, Eckstein J (2011) Dis-
+tributed optimization and statistical learning via the alternating
+direction method of multipliers. Found Trends Mach Learn
+3(1):1–122
+57. Daneshmand A, Facchinei F, Kungurtsev V, Scutari G (2015)
+Hybrid random/deterministic parallel algorithms for convex and
+nonconvex big data optimization. IEEE Trans Signal Process
+63(15):3914–3929
+58. Daneshmand A, Facchinei F, Kungurtsev V, Scutari G (2014)
+Flexible selective parallel algorithms for big data optimization. In
+2014 48th Asilomar conference on signals, systems and com-
+puters, pp 3–7. IEEE
+59. Dassios I, Fountoulakis K, Gondzio J (2015) A preconditioner for
+a primal-dual newton conjugate gradients method for compressed
+sensing problems. SIAM J Sci Comput 37:A2783–A2812
+60. Dassios I, Fountoulakis K, Gondzio J (2014) A second-order
+method for compressed sensing problems with coherent and
+redundant dictionaries. arXiv preprint arXiv:1405.4146
+61. Dassios I (2019) Analytic loss minimization: theoretical frame-
+work of a second order optimization method. Symmetry MDPI
+11(2):136
+62. Ni T, Zhai J (2016) A matrix-free smoothing algorithm for large-
+scale support vector machines. Inf Sci 358:29–43
+Publisher’s Note Springer Nature remains neutral with regard to
+jurisdictional claims in published maps and institutional afﬁliations.
+Neural Computing and Applications (2020) 32:12895–12907
+12907
+123
